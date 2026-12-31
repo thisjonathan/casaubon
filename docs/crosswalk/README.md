@@ -1,97 +1,95 @@
 # From a passage to a session answer
 
-**On what grounds can we say that God suffered?** In the
+**If Mary’s child suffered, can we say that God suffered?** In the
 [Ephesus dialogue](../../sources/04-ephesus/dialogue.txt), C asks
-`C ? God suffered` twice. The first time the question goes unanswered.
-The second time C can prove the claim, although no new evidence has
-come to light. By specifying **in the flesh**, C makes the question
-precise enough to answer. The proof itself depends on an identification
-drawn from a passage about birth.
+`C ? God suffered` twice. Specifying **in the flesh** makes the
+question precise. The reason C can answer yes lies in a passage
+about whom Mary bore.
 
 ## Whose suffering does the line describe?
 
-At [line 14](../../sources/04-ephesus/dialogue.txt#L14) the phrase is
+At [line 14](../../sources/04-ephesus/dialogue.txt#L14) the question is
 AMBIGUOUS. Both [readings](../../casaubon/dialogue.py#L48-L51) name the
-Word as subject. They differ over the nature in which he suffered.
-When C [chooses flesh](../../sources/04-ephesus/dialogue.txt#L15),
-the very same words at [line 16](../../sources/04-ephesus/dialogue.txt#L16)
-ask whether the Word suffered in his humanity, `suffered(word,human)`.
-The crosswalk connects that turn, including the speaker’s reading
-and grants, to [Scope-9.answer-32](../../agda/Sessions.agda#L437) in the
-collected proofs. The answer is **SUPPORTED**.
+Word, God’s Son, as the sufferer. They differ over whether he suffered
+in his humanity or in his divinity. Once C [chooses flesh](../../sources/04-ephesus/dialogue.txt#L15),
+the same words at [line 16](../../sources/04-ephesus/dialogue.txt#L16)
+ask about his humanity, `suffered(word,human)`.
 
-C has accepted [one document](../../sources/04-ephesus/dialogue.txt#L2),
-the reading of Cyril’s second letter under the key `431`. Yet the
-[proof of the affirmation](../../agda/Sessions.agda#L427-L431) needs
-two premises. The mapping of [§2 on suffering](../../sources/04-ephesus/case.json#L16-L19)
-names Mary’s child as the sufferer. To attribute the child’s suffering
-to the Word, the proof reaches back to
-[the identity already used for the birth](../../agda/Sessions.agda#L378-L385).
-In `proof-15` the rule `passion` joins that identification (`proof-3`)
-to the child’s suffering (`proof-14`). The name changes while the
-human respect stays fixed. The [other half of the answer](../../agda/Sessions.agda#L433-L438),
-`absent-16`, rules out a derivation of the opposite sign in C’s context.
+C accepts [one document](../../sources/04-ephesus/dialogue.txt#L2),
+Cyril’s second letter as read under the key `431`. The claims a reader
+accepts with a document are called *grants*. In the editor’s mapping
+of [§2 on suffering](../../sources/04-ephesus/case.json#L16-L19),
+the grant `suffered(child,human)` names Mary’s child. What licenses
+the change from `child` to `word`?
+
+The crosswalk links C’s turn, reading and grants to the proof of the
+answer, [Scope-9.answer-32](../../agda/Sessions.agda#L437).
+In the [proof of the affirmation](../../agda/Sessions.agda#L427-L431),
+`proof-14` supplies the child’s suffering. The other premise,
+`proof-3`, is [the identity already used for the birth](../../agda/Sessions.agda#L378-L385),
+`sameperson(child,word)`. Since both names refer to one person,
+the rule `passion` in `proof-15` attributes the suffering to the Word
+while keeping the qualification “in the flesh”. The verdict is **SUPPORTED**
+because the [other half of the answer](../../agda/Sessions.agda#L433-L438),
+`absent-16`, also shows that C cannot derive a denial from these grants.
 
 N’s **OPPOSED** at [line 18](../../sources/04-ephesus/dialogue.txt#L18)
-might seem to contradict C. But N [chose divinity](../../sources/04-ephesus/dialogue.txt#L17).
-In the reply attributed to Nestorius, the phrase πάθους σωματικοῦ δεκτικήν
-concerns susceptibility to bodily suffering in the local gloss.
-The catalog places [nestorius-passion](../../sources/catalog.json#L110-L124)
-after the citations on Christ suffering in the flesh. The [mapping of the reply](../../sources/04-ephesus/case.json#L25-L34) restricts
-the denial to the Son’s divinity. Hence [Scope-10.answer-33](../../agda/Sessions.agda#L489)
-uses [a direct denial](../../agda/Sessions.agda#L444-L448) of
-`suffered(word,divine)`. C accepts that denial too, as the
-[earlier exchange](../../sources/04-ephesus/dialogue.txt#L4-L5) shows.
-Only by extending the denial to the human respect would we get
-an objection to C’s claim from this phrase. On the narrower reading,
-the reply leaves the human question OPEN.
+might seem to contradict C. In the reply attributed to Nestorius, the
+catalog places [nestorius-passion](../../sources/catalog.json#L110-L124)
+after the citations on Christ suffering in the flesh. Yet the local
+gloss warns against thinking **the divinity of the Son** susceptible
+to bodily suffering (πάθους σωματικοῦ δεκτικήν). The
+[mapping of the reply](../../sources/04-ephesus/case.json#L25-L34)
+therefore records `!suffered(word,divine)`, where `!` marks a denial.
+
+Since N [chose divinity](../../sources/04-ephesus/dialogue.txt#L17),
+[Scope-10.answer-33](../../agda/Sessions.agda#L489) uses
+[that direct denial](../../agda/Sessions.agda#L444-L448).
+C accepts it too, as the [earlier exchange](../../sources/04-ephesus/dialogue.txt#L4-L5)
+shows. Only a denial extending to Christ’s humanity would contradict
+C’s affirmation. On the narrower reading the human question remains
+OPEN for N. Neither sign follows from this fragment of the reply.
 
 ## Could the same claim rest on different premises?
 
-Leo’s letter to Flavian offers a closer comparison. Here the question
-stays fixed at `suffered(word,human)`. Both readings support it.
+Compare Cyril’s second letter with Leo’s letter to Flavian. Both
+support `suffered(word,human)`, but only Cyril’s argument needs the
+identification of Mary’s child with the Word.
 
 | Document | Direct premises used | Rule |
 | --- | --- | --- |
 | [Cyril, second letter](../../sources/04-ephesus/case.json#L8-L19) (`431`) | `sameperson(child,word)` and `suffered(child,human)` | `passion` |
 | [Leo, Letter 28, V](../../sources/04-ephesus/case.json#L61-L69) (`Leo28`) | `crucified(word,human)` | `cross` |
 
-Where the mapping of Cyril begins with the child, Leo’s letter
-already names the Son. In [leo-cross](../../sources/catalog.json#L141-L155),
+Leo already names the Son. In [leo-cross](../../sources/catalog.json#L141-L155),
 *Filius Dei crucifixus dicitur* says, in the catalog’s gloss, that the
 Son of God “is said to have been crucified”. The Latin excerpt alone
-leaves the respect unspecified. The [source notes](../../sources/04-ephesus/README.md#god-suffered)
-take it from the following contrast and treat *dicitur* as warrant
-for attributing the crucifixion to the Son. On that reading,
-[`cross`](../../casaubon/corpus.py#L70-L73) takes us from crucifixion
-to suffering. If *dicitur* merely reported another speaker’s words,
-withholding the sole grant would leave the question OPEN in this fragment.
+leaves the nature unspecified. The [source notes](../../sources/04-ephesus/README.md#god-suffered)
+take “in His weak human nature” from the following contrast and read
+*dicitur* as warrant for attributing the crucifixion to the Son.
+If *dicitur* merely reported another speaker’s words, withholding
+that sole grant would leave the question OPEN in this fragment.
 
-Leo enters here as a separate witness. The
-[Agda proof for Leo](../../agda/KnowledgeOrder.agda#L1030-L1050)
-uses `rule-cross` in a context containing only his letter. It supplies
-no premise to C’s line. Even within Cyril’s writings the distinction
-matters. The [twelfth anathema](../../sources/catalog.json#L125-L140)
-grants the Word’s human suffering directly under `Cyril12`.
-C’s proof from the second letter would disappear from view if we
-silently credited it with that grant.
+With the grant in place, [`cross`](../../casaubon/corpus.py#L70-L73)
+infers suffering from crucifixion. The [Agda proof for Leo](../../agda/KnowledgeOrder.agda#L1030-L1050)
+uses `rule-cross` with his letter alone. Leo supplies no premise to C.
+Even Cyril’s [twelfth anathema](../../sources/catalog.json#L125-L140)
+belongs to a separate reading, `Cyril12`. Crediting the second letter
+with its direct affirmation of the Word’s human suffering would hide
+the work done by the passage about birth.
 
-The [Agda analysis of the two premises](../../agda/GrantSupports.agda#L205-L220)
-explains what we can learn from tracing a particular proof. Both
-branches of C’s argument lead to one book. Another proof takes the
-identity from [Chalcedon’s final confession](../../sources/05-chalcedon/case.json#L11-L15)
-(`451`) and the suffering from `431`. It uses
-two books even though `431` suffices alone. If instead we allow only
+A document can figure in a proof without being indispensable. In the [Agda analysis of the two premises](../../agda/GrantSupports.agda#L205-L220),
+one proof takes the identity from [Chalcedon’s final confession](../../sources/05-chalcedon/case.json#L11-L15)
+(`451`) and the suffering from `431`. Without `451` the conclusion still
+follows because `431` supplies both premises. If we allow only
 [the two premises as separate assumptions](../../agda/GrantSupports.agda#L225-L254),
-each is indispensable. A trace tells us what this proof used. Establishing
-what every proof needs depends on which grants can be withdrawn.
+withdrawing either leaves no proof.
 
 The [Ephesus study](../studies/04-ephesus.md#does-the-same-subject-carry-over-to-the-passion)
-follows the identification back to Mary’s title. Two other exchanges
-isolate the choices that matter here. At [Nicaea](#two-claims-in-one-clause)
-the reading of “made” determines a direct denial. In the
-[wills dialogue](#which-other-books-grant-the-same-claim) two documents
-can supply the very same premise.
+traces the identity back to Mary’s title. To see how a single word
+can justify a grant, consider “made” at [Nicaea](#two-claims-in-one-clause).
+The [wills dialogue](#which-other-books-grant-the-same-claim) then shows
+how to tell which of two documents supplied the same grant.
 
 ## Two claims in one clause
 
@@ -106,96 +104,97 @@ as the Father.” The catalog credits Fourth Century Christianity,
 [Urkunde 24, Greek text after Dossetti](https://www.fourthcentury.com/urkunde-24/).
 The edition links record attribution only. No external edition was consulted.
 
-A search for ὁμοούσιον finds the clause by its last expression. The
-editors read that expression as shared essence, `sameessence(word,father)`.
-The ground for denying creation lies a few words earlier. In the contrast
-with γεννηθέντα, **οὐ ποιηθέντα** excludes making. Identifying making
-with creation gives [`325`, Profession §1](../../sources/01-nicaea/case.json#L8-L13)
-the direct signed premise `!created(word)`. The Latin rendering
-[nicaea-latin](../../sources/catalog.json#L48-L63), credited to
-[Early Church Texts](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm),
-has *non factum*. Both records link to the same denial under one document key.
+Searching for ὁμοούσιον finds the clause through its last expression,
+which the editors read as shared essence, `sameessence(word,father)`.
+The denial comes earlier. Contrasted with γεννηθέντα, “begotten”,
+**οὐ ποιηθέντα** excludes making. If making means creating, the Son
+was not created. That is the step the editor records as `!created(word)`
+in [`325`, Profession §1](../../sources/01-nicaea/case.json#L8-L13).
+The Latin rendering [nicaea-latin](../../sources/catalog.json#L48-L63),
+credited to [Early Church Texts](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm),
+has *non factum*. Both excerpts point to one denial under the same key.
 
-The [Nicaea study](../studies/01-nicaea.md#compare-the-two-languages-of-the-profession)
-also distinguishes what the two short records illustrate from what the
-wider profession grants. Neither record links `begotten(word,father)`,
-though it too belongs to §1.
+As the [Nicaea study](../studies/01-nicaea.md#compare-the-two-languages-of-the-profession)
+explains, the links cover only part of the profession. Although the
+Greek begins with γεννηθέντα (“Begotten”), neither record links the further grant
+`begotten(word,father)` in §1.
 
 ### Why the certificate needs two proofs
 
 The invented reader Defender accepts [`325` alone](../../sources/01-nicaea/dialogue.txt#L4)
 and asks `Defender ? created(word)` on [line 10](../../sources/01-nicaea/dialogue.txt#L10).
 In the [typed vocabulary](../../casaubon/corpus.py#L12-L24), `created` takes
-a Person and `word` names the Son. The question asks for the affirmation.
-[Scope-2.answer-6](../../agda/Sessions.agda#L75) gives **OPPOSED**.
+a Person and `word` names the Son. The question asks whether the Son
+was created. Even with grounds for denial, Defender might also have
+grounds for saying yes.
 
-* On the left, [`absent-5`](../../agda/Sessions.agda#L68-L69) maps any
-  derivation of the affirmation to the empty type `⊥`. Its sole case,
-  `given ()`, would require a local grant. [Scope-2](../../agda/Sessions.agda#L43-L45)
-  admits only the book.
-* On the right, [`proof-6`](../../agda/Sessions.agda#L71-L72) applies
-  [`from-325-2`](../../agda/Councils.agda#L90) to `read-325`. This derives
-  the signed denial directly.
+The certificate [Scope-2.answer-6](../../agda/Sessions.agda#L75) pairs
+the two checks. On the right, [`from-325-2`](../../agda/Councils.agda#L90)
+says that anyone accepting `325` may derive `!created(word)`.
+[`proof-6`](../../agda/Sessions.agda#L71-L72) applies it to `read-325`,
+Defender’s acceptance of the creed. This is where the proof uses
+the editor’s reading of “made”.
 
-An absence proof leaves open whether the opposite sign follows.
-A signed denial leaves open whether both signs follow. Together the
-two proofs establish the verdict for these grants. Agda checks
-the pair in the emitted context. It cannot decide how far the Greek
-contrast extends.
+On the left, [`absent-5`](../../agda/Sessions.agda#L68-L69) shows that
+any proof of the affirmation would yield a value of the empty type
+`⊥`, which has no values. The only possible way to affirm creation
+here would be to assume it personally. The notation `given ()`
+rules that out because [Scope-2](../../agda/Sessions.agda#L43-L45)
+admits only the book. Absence alone would supply no denial. Together
+the two proofs establish **OPPOSED**.
 
-The gloss says “made”. A reader might accept the contrast with
-“begotten” yet hesitate to extend it to everything counted as creation.
-In a [hypothetical trial](#hypothetical-trial-without-the-identification),
+Agda checks that pair in the supplied context. How far the Greek
+contrast extends remains a question for the reader. One might
+distinguish “begotten” from “made” yet hesitate to include everything
+counted as creation. In a [hypothetical trial](#hypothetical-trial-without-the-identification)
 the four remaining grants of `325` yield neither sign of `created(word)`.
-Restoring just the denial changes OPEN to OPPOSED. The trial tests the
-consequences of that narrower reading without attributing it to the council.
+Restoring just the denial changes OPEN to OPPOSED. This isolates the
+effect of the reading without attributing the hesitation to the council.
 
 ## Which other books grant the same claim?
 
-In the [dialogue on the wills](../../sources/07-wills/dialogue.txt),
-A and B begin with Constantinople III. Until A specifies what to count,
-“one will” is AMBIGUOUS. On A’s natural reading the answer is OPPOSED
-because the [Exposition on natural volitions and action](../../sources/07-wills/case.json#L16-L21)
-grants two natural wills, excluding one on that axis. B counts personal
-wills instead. The two answers, 61 and 66, share `Scope-15` because
-both readers accept only `681`.
+At Nicaea two excerpts point to one document. In the
+[dialogue on the wills](../../sources/07-wills/dialogue.txt), two documents
+can supply the same premise.
 
-B’s OPEN has [two absence proofs](../../agda/Sessions.agda#L884-L885)
-(`unsettled` in Agda). Neither sign follows in that fragment. When B
-adds the [Cairo agreement of 2014, §8](../../sources/07-wills/README.md),
-answer 67 becomes SUPPORTED because §8 grants one personal will directly. Attributing that count to the council would erase the
-difference the agreement makes.
+A and B begin with Constantinople III (`681`). Until A specifies what
+to count, “one will” is AMBIGUOUS. The [Exposition on natural volitions and action](../../sources/07-wills/case.json#L16-L21)
+counts two natural wills, excluding one, so A’s natural reading gives
+OPPOSED. B counts personal wills. That question is OPEN because the
+selected clauses establish neither sign, as the [two absence proofs](../../agda/Sessions.agda#L884-L885)
+show (`unsettled` in Agda). Answers 61 and 66 share `Scope-15` because
+the readers accept exactly the same evidence.
 
-For **two natural wills**, Cairo supplies another ground for an answer
-already available. At [line 6](../../sources/07-wills/dialogue.txt#L6) and
-[line 15](../../sources/07-wills/dialogue.txt#L15) the question stays fixed
-while the available books change.
+When B adds the [Cairo agreement of 2014, §8](../../sources/07-wills/README.md),
+its direct grant of one personal will makes answer 67 SUPPORTED.
+For **two natural wills**, compare A’s question at
+[line 6](../../sources/07-wills/dialogue.txt#L6) with B’s at
+[line 15](../../sources/07-wills/dialogue.txt#L15). Both ask
+`count(naturalwills,two)`. Only `681` is available for answer-62.
+For [answer-68](../../agda/Sessions.agda#L925), `2014` sorts first,
+yet the proof uses [`from-681-7 read-681`](../../agda/Sessions.agda#L910-L911).
 
-Both questions ask `count(naturalwills,two)`. At line 6 only 681 is active,
-so answer-62 has no unused alternative. At line 15 the books sort with 2014 first,
-but [answer-68](../../agda/Sessions.agda#L925) uses
-[`from-681-7 read-681`](../../agda/Sessions.agda#L910-L911)
-from “Exposition, natural volitions and action”. The two declarations
-in [the council’s entry](../../agda/Councils.agda#L258) and
-[Cairo’s](../../agda/Councils.agda#L276) have the same conclusion.
-Only the first takes the grant `read-681` that the proof supplies.
-The text view therefore points to `agda/Councils.agda:258` and labels
-[2014, §8, natural faculties and personal will](../../sources/07-wills/case.json)
-as an **Unused alternative** for this leaf. The same book supplies the
-selected proof of the personal count one turn earlier.
+Although [the council’s entry](../../agda/Councils.agda#L258)
+and [Cairo’s](../../agda/Councils.agda#L276) have the same conclusion,
+only the council’s entry accepts `read-681`. The text view therefore points
+to `agda/Councils.agda:258` for “Exposition, natural volitions and action”
+and lists [2014, §8, natural faculties and personal will](../../sources/07-wills/case.json)
+as an **Unused alternative**. Cairo was essential to B’s personal
+count one turn earlier.
 
-Each document leaf lists the other active books that directly grant the
-exact signed literal, in document key order. Each entry gives the document,
-locator and local mapping path. These entries add no lemmas, roots or answers.
-The list excludes personal premises, inferred support and inactive books.
-An empty list leaves open whether another derivation exists.
+Each starting premise drawn from a document is a *leaf* of the proof.
+Its alternatives list names the other active books directly granting
+that exact claim with the same sign, in document key order. Each entry
+gives the document, locator and local mapping path without adding lemmas,
+roots or answers. An empty list leaves other derivations possible since
+the lookup excludes inferred support, personal premises and inactive books.
 
 ## Reproduction and command reference
 
-These read-only examples run offline from the repository root with
-Python 3.10 or newer and the standard library. The crosswalk never fetches
-editions. The first command shows C’s two turns and N’s question
-among the other moves. The next two isolate the proofs in the table.
+Run these read-only examples offline from the repository root with
+Python 3.10 or newer and the standard library. The crosswalk shows C’s
+and N’s turns in context without fetching editions. The two `source`
+commands isolate the arguments in the table.
 
 ```sh
 python3.12 -B -m casaubon.crosswalk --case 04
@@ -230,10 +229,9 @@ python3.12 -B -m casaubon.crosswalk
 
 ### Hypothetical trial without the identification
 
-In a fresh `python3.12 -B dialogue.py` session, the following moves
-supply the grants as personal assumptions. No books, commitments or
-readings are active initially. The first four moves reproduce three
-grants from the profession and one from the [closing anathemas](../../sources/01-nicaea/case.json#L14-L16).
+Start `python3.12 -B dialogue.py` with no books, commitments or readings.
+Enter three grants from the profession and one from the [closing anathemas](../../sources/01-nicaea/case.json#L14-L16)
+as personal assumptions before testing the effect of the fifth.
 
 ```plaintext
 Trial + begotten(word,father)
@@ -251,8 +249,8 @@ has no answer number in the bundled Agda sessions.
 
 ### Which questions use the excerpt?
 
-The Python API matches a document and an exact signed grant to the
-catalog records linked to that pair.
+The Python API finds excerpts by matching both the document key and
+the exact signed grant. Here we look for uses of `nicaea-son`.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -269,9 +267,9 @@ PY
 ```
 
 This prints `01-nicaea 10 created(word) Scope-2 answer-6 !created(word)`.
-A document leaf can have an empty excerpt list. Its registry locator still
-identifies the mapping. Excerpt locators, transcriptions, glosses and reading
-notes remain in the catalog.
+Even when a leaf has no linked excerpt, its registry locator identifies
+the mapping. The catalog holds excerpt locators, transcriptions, glosses
+and reading notes.
 
 ### Wills comparison and replay totals
 
@@ -292,10 +290,10 @@ B ? one will
 
 In a fresh `python3.12 -B dialogue.py` session both versions give
 AMBIGUOUS, OPPOSED, OPEN and SUPPORTED for “one will”.
-The case selector below gives the same rows and totals as `build("07")`.
-The Python example prints the selected leaf, its declaration and its
-unused alternatives. Both answers point to line 258 even though only
-the later one has a second book available.
+The selector below returns the same rows and totals as `build("07")`.
+The Python example prints the selected leaf, declaration and alternatives
+for both questions about two natural wills in the full exchange.
+Both point to line 258. Only the later answer lists a second book.
 
 ```sh
 python3.12 -B -m casaubon.crosswalk --case 07
@@ -314,11 +312,11 @@ PY
 
 ### Which questions have no answer?
 
-An OPEN question has a certificate. An ambiguous phrase has yet to
-identify a single question. Each case begins with no documents, readings
-or commitments. The crosswalk keeps physical line numbers including
-comments. These seven `?` moves have an empty `answers` list. The
-interpreter's `diagnostic` gives the alternatives or failed argument check.
+An OPEN question has a certificate. These seven `?` moves have an
+empty `answers` list because the interpreter could not form a single
+well-typed question. Its `diagnostic` gives the alternatives or failed
+argument check. Each case starts with no documents, readings or commitments.
+Line numbers include comments.
 
 | Case and line | Reason |
 | --- | --- |
@@ -335,66 +333,68 @@ where an image occupies the place of a person.
 
 ### Reconcile the counts
 
-* Of 127 question lines, 120 produce a judgment. Their 240 signed roots
-  include 70 direct document grants, 22 rule conclusions, 20 hypothetical
-  personal premises and 128 absence proofs. Counts include repeated uses.
-  A derived root can depend on several direct leaves.
-* Another 23 judgments before commitments, two new clashes after commitments
-  and five successful rule requests bring the total to 150 answers in 50 scopes.
-  [Case 05, line 16](../../sources/05-chalcedon/dialogue.txt#L16) produces
-  both a prior judgment and a clash. Two blocked rule attempts and one
-  report have no answer and fall outside the question count.
-* [Case 04, line 10](../../sources/04-ephesus/dialogue.txt#L10) is a
-  successful `by title` request. Answer 29 derives the title through birth
-  using 431's union and birth mapping. [Case 10, line 13](../../sources/10-premises/dialogue.txt#L13)
-  pools speakers' hypothetical premises and gives BOTH without any book.
-  Pooling brings grants together before closure. Comparing separate closures
-  would lose the distributed argument.
+Of 127 question lines, 120 produce a judgment. Each has two *roots*,
+one for each sign. Counting repeated uses, those 240 roots comprise
+70 direct document grants, 22 rule conclusions, 20 hypothetical personal
+premises and 128 absence proofs. A single rule conclusion can depend on
+several document leaves.
+
+The replay reaches 150 answers in 50 scopes by including 23 judgments
+before commitments, two new clashes after commitments and five successful
+rule requests. [Case 05, line 16](../../sources/05-chalcedon/dialogue.txt#L16)
+produces both a prior judgment and a clash. Two blocked rule attempts
+and one report have no answer and fall outside the question count.
+
+At [Case 04, line 10](../../sources/04-ephesus/dialogue.txt#L10), C’s
+`by title` succeeds. Answer 29 derives Mary’s title, Mother of God,
+through the birth using the union and birth mapping in `431`.
+[Case 10, line 13](../../sources/10-premises/dialogue.txt#L13) reaches
+BOTH without any book. A denies the title, yet pooling A’s and B’s
+hypothetical premises before inference yields the title too.
+Comparing their separate conclusions would miss that argument.
 
 ### Scope of the index
 
-A single `--case` selects a dialogue by number, slug or folder name.
-For example, `7`, `07`, `wills` and `07-wills` all select the same exchange.
-Omitting `--case` includes all 13 cases. To compare Ephesus and the wills
-dialogue side by side, run the command once for each case. Repeating
-`--case` in one command gives an error on stderr and exits with status 2
+Use `--case` once with a number, slug or folder name. The selectors
+`7`, `07`, `wills` and `07-wills` are equivalent. Omit it for all 13 cases
+or run separate commands to compare Ephesus and the wills dialogue.
+Repeating `--case` reports an error on stderr and exits with status 2
 before building a report, leaving stdout empty even with `--json`.
 
-The crosswalk numbers answers in sample order across the full replay
-before filtering, so the wills dialogue still begins with answer 61
-when viewed alone. Equal document and local grant sets intentionally share scopes and
-lemmas across turns, even when readings or speakers differ. Names are local
-to the displayed scope. Physical declaration order can differ from
-answer order.
+The crosswalk numbers answers in full replay order before filtering,
+so even viewed alone the wills dialogue starts at answer 61. Turns
+with identical document and local grants share scopes and lemmas
+regardless of speaker or reading. Names are local to the displayed
+scope, and declarations can appear out of answer order.
 
 An answer’s `agda_line` locates its status declaration in `Sessions.agda`.
-Each selected document lemma also has a one-based `constructor_line` in
-`agda/Councils.agda`. The crosswalk looks up the exact constructor name
-used in the proof, so the location also works for premises of a rule.
-Unused alternatives, personal grants, rules and absence proofs have no
-such field. Both locations belong to the current generated files.
-After input changes, [regenerating the two modules together](../../sources/README.md#add-a-case)
-can move declarations or change names. A fresh crosswalk supplies the
-updated locations.
+For each selected document lemma, even within a rule proof, the exact
+constructor name gives its one-based `constructor_line` in
+`agda/Councils.agda`. Unused alternatives, personal grants, rules and
+absence proofs lack this field. After input changes,
+[regenerating the two modules together](../../sources/README.md#add-a-case)
+can change names and locations. Rerun the crosswalk for current references.
 
-Rows cover questions, rule requests, reports and commitments. JSON adds
+Rows cover questions, rule requests, reports and commitments. The text
+view shows both roots and expands only successful derivations. JSON adds
 supposition depth, active readings, full normalized grants and reachable
 [lemma dependencies](../certify/README.md), including exclusions and
-blocked rules for absence. The text view shows both roots and expands only
-successful derivations. Excluded constructors supply no passage evidence.
-`input-N` indexes sorted personal assumptions from one. All trial premises
-are hypothetical. A requested rule can differ from the proof chosen for
-its conclusion.
+blocked rules for absence. Excluded constructors supply no passage evidence.
+`input-N` numbers sorted personal assumptions from one. All trial premises
+are hypothetical.
 
-The bound is the complete bundled replay with one emitted certificate per
-judgment, without truncation. The lookup of unused direct grants does
-not search for alternative derivations. The crosswalk checks both
-generated modules in memory against the bundled bytes
-and refuses stale output. Forward closure and backward certification share
-the grants and acyclic rules. They can choose different proofs. The index
-follows the emitted one. [Agda](../../agda/README.md) checks emitted contexts.
-The index does not run Agda or certify historical readings, the interpreter
-or the transcript-to-context mapping.
+The index covers the complete bundled replay without truncation, following
+one emitted certificate per judgment. Forward closure and backward
+certification use the same grants and acyclic rules but may select
+different proofs. Even a requested rule can differ from the one chosen
+for its conclusion. The list of unused grants searches only for direct
+matches.
+
+The crosswalk regenerates both modules in memory and rejects any byte
+difference from the bundled files. It does not run [Agda](../../agda/README.md),
+which checks proofs in the emitted contexts. Neither check certifies the
+historical readings, the interpreter or the translation of a transcript
+into those contexts.
 
 The full replay and consistency checks run from the same directory.
 
