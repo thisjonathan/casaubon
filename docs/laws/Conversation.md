@@ -2249,23 +2249,21 @@ Consequently `eventual` gives both inclusions between rounds and scans
 at every stage from *m* onward. Both then contain exactly the signed
 closure. An unchanged complete scan can certify this sooner, since
 `scanStable` puts every finite proof in any such state containing the
-grants. The precision of the Marian example goes further than the
-general result, which concerns membership and allows different proofs
-of the same sign.
+grants. These guarantees concern conclusions. For Mary’s title the
+two orders even gave the same proof.
 
 ### Whose testimony explains the answer?
 
-In the [Latin excerpt from Leo’s Letter 28 to Flavian, V, opening
-paragraph](../../sources/catalog.json#L141-L155), the phrase
-*Filius Dei crucifixus dicitur* raises a difficulty for anyone asking
-whether the Word suffered.
-The catalog gloss gives “the Son of God is said to have been crucified”.
-If *dicitur* merely reports what others say, Leo’s fragment alone would
-leave the question OPEN. The [local reading of `Leo28`](../../sources/04-ephesus/README.md#god-suffered)
-accepts the attribution, identifies the Son with the Word and takes the
-human respect from the accompanying contrast. On that reading the editor
-grants crucifixion alone. The inference from crucifixion to suffering
-belongs to the rule `cross`.
+Two letters offer different grounds for saying that the Word suffered
+in his humanity. In the [Latin excerpt from Leo’s Letter 28 to Flavian,
+V, opening paragraph](../../sources/catalog.json#L141-L155),
+*Filius Dei crucifixus dicitur* means, in the catalog gloss,
+“the Son of God is said to have been crucified”. If *dicitur* merely
+reports what others say, Leo’s fragment alone leaves the question
+OPEN. The [local reading of `Leo28`](../../sources/04-ephesus/README.md#god-suffered)
+accepts the attribution, identifies the Son with the Word and takes
+the human respect from the accompanying contrast. The editor grants
+only crucifixion, from which `cross` infers suffering.
 
 Cyril’s second letter to Nestorius supplies a different argument.
 The [mapping for `431`](../../sources/04-ephesus/case.json#L8-L19)
@@ -2290,105 +2288,106 @@ B ? suffered(word,human)
 A&B ? suffered(word,human)
 ```
 
-All three answers are SUPPORTED. Even after deleting the two individual
-questions, the pooled explanation cites only Cyril. Both rules already
-have their premises when the scan begins, and the interpreter keeps
-the first proof it finds. Exchanging just `passion` and `cross` among
-the 61 rules gives Leo sole credit while preserving all 15 signed
-consequences of the pool. Each speaker alone still gives the original
-argument. Adding the separate `Cyril12` confession as a third document
-would settle the question before either rule ran, since the editor
-grants human suffering there directly. The order of discovery therefore
-cannot tell us whether Leo meant to endorse the attribution.
+All three answers are SUPPORTED. The pool cites only Cyril, even
+if we omit the two private questions. Both rules have their premises
+at the outset, and the interpreter keeps the first proof it finds.
+Exchanging just `passion` and `cross` among the 61 rules gives Leo
+sole credit without changing any of the pool’s 15 signed consequences
+or either reader’s private argument. The order of discovery cannot
+tell us whether Leo endorsed the attribution.
 
-The distinction matters even when we know [which sets of grants
-suffice](../research/hidden-bridges.md). That information identifies
-available arguments, while `eventual` tells us when both scans contain
-the answer. Neither decides which argument a reader sees.
-In [Recovery.Rounds](../../agda/Recovery.agda) a `FirstVisit` can introduce
-a proof only if its head was absent just before the visit. The proof
-already stored for any sign survives every later visit (`unchanged`).
-Forgetting this restriction gives an ordinary scan. Conversely,
-`firstComplete` recovers membership whenever we can decide at each
-visit whether its head is present. If present, its earlier proof suffices.
+Adding Cyril’s separate confession, `Cyril12`, settles the question
+before either rule runs. Its direct grant of human suffering takes
+precedence over both inferences. Knowing [which sets of grants
+suffice](../research/hidden-bridges.md) identifies the available arguments,
+and `eventual` tells us when both scans contain the answer. Neither
+determines which proof the reader sees.
 
-For a fixed traversal, `deterministic` gives agreement at every step
-from agreement on the initial proofs. To vary the order, settle any
-ties among sources first, so each initial sign has a unique selected
-grant. Suppose also that each **ungranted** sign has at most one
-enabled rule, meaning a rule that concludes it and whose premises
-are all provable from the selection. This includes rules that first
-become available on later passes.
+In [Recovery.Rounds](../../agda/Recovery.agda) each visit to a rule
+keeps every proof already on record (`unchanged`). A `FirstVisit`
+can add a proof only if the rule’s conclusion was absent just before
+the visit. Dropping that restriction gives an ordinary scan. For the
+same sequence of visits, both scans reach the same signs if we can
+decide at each visit whether the conclusion is present. Whenever
+the ordinary scan offers another proof of a known sign,
+`firstComplete` uses the proof already on record.
 
-Now two proofs of the same sign must end with the same grant or
-the same rule. Repeating the argument at each premise gives
-`orderIndependent`. The ordered branches agree down to the grants,
-ignoring the evidence used to check absence. Even incomplete lists
-give this agreement on every sign they both reach, though they may
-reach different signs.
+For a fixed order, agreement on the initial proofs ensures agreement
+at every step (`deterministic`). To vary the order, first resolve ties
+among sources so each initial sign has a unique selected grant. For
+each remaining sign, count the **enabled** rules that conclude it.
+A rule counts if all its premises are provable from the selected
+grants, however many passes it takes to find them.
 
-The Marian fragment satisfies both hypotheses, which explains why the
-delay in finding the title leaves its proof intact. In `Recovery.Suffering`
-the two rules compete for an ungranted head. With the three affirmative
-premises and Cyril’s divine denial, either visit order already gives the
-whole closure of this smaller fragment. Yet `forced` fixes the winner
-for each order, and `differentProofs` distinguishes the resulting
-[council derivations](../../agda/Councils.agda#L326-L333). Their leaves
-are clauses 1 and 7 of `431` or clause 1 of `Leo28`. This is a separate
-Agda example. The [regression](../../tests/test_foundations_certificates.py)
-uses the complete documents and traversal.
+If at most one such rule is enabled for each ungranted sign,
+**the first proofs retained in any two orders agree on every sign
+both scans reach**
+(`orderIndependent`). For a granted sign both keep the original
+citation. Otherwise both must have used the same rule, and we can
+repeat the argument for each premise in order, down to the grants.
+The comparison ignores the evidence used to check absence. Even
+incomplete scans agree in this sense, though one may reach more signs.
+
+In the Marian fragment only `birth` can establish the Word’s human
+birth and only `title` can establish Mary’s title. Reversing their
+order delays the proof without changing it. In `Recovery.Suffering`
+both `passion` and `cross` can establish the Word’s human suffering.
+This Agda example keeps just the three affirmative premises and
+Cyril’s denial of divine suffering. Either order yields the whole
+closure, but `forced` fixes which proof each order retains.
+`differentProofs` distinguishes the two [council derivations](../../agda/Councils.agda#L326-L333).
+One cites clauses 1 and 7 of `431`, the other clause 1 of `Leo28`.
+The [regression](../../tests/test_foundations_certificates.py) uses
+the complete documents and traversal.
 
 ### Can every enabled rule supply the first proof?
 
-Each letter supplies all the premises of its own argument before
-the first visit. The title *Theotokos* presents a harder case because
-`title` needs the result of `birth`. Suppose, purely as a test, that a
-second rule licensed the title from the Word’s divinity alone. Visiting
-`title` first would give it no advantage. Its missing premise would
-let the shortcut win even if `birth` came next. Visiting `birth` and
-then `title` before the shortcut reverses the result. What guarantees
-that preparing a rule’s premises can leave its conclusion undecided?
+Either letter’s argument can come first because its premises are
+granted. Now suppose, purely as a test, that a second rule licenses
+*Theotokos* from the Word’s divinity alone. In a pass through `title`,
+`birth` and the shortcut, `title` comes too early to use the result
+of `birth`. The shortcut supplies the first proof. Exchanging the
+first two rules lets Cyril’s argument succeed before the shortcut.
+Can we always prepare a rule’s premises while leaving its conclusion
+unproved?
 
-A decreasing rank gives that guarantee. Each signed claim receives a
-natural number, with every premise strictly below its rule’s conclusion.
-In the Marian argument, the grants can take rank zero,
-the Word’s human birth rank one and the title rank two. In the smaller
-suffering example, human suffering of the Word alone needs rank one.
-The proof also requires a finite list visiting every rule and a way to
-decide at each visit in any finite traversal whether the conclusion is
-already present. A covering traversal may repeat rules, including whole
-passes.
+One way to ensure this is to assign each signed claim a natural
+number, its **rank**, so that every premise ranks strictly below its
+rule’s conclusion. In the Marian argument the grants can take rank
+zero, the Word’s human birth rank one and the title rank two. In the
+smaller suffering example only the Word’s human suffering needs rank
+one. We also need a finite list covering every rule and a way to decide
+at each visit in any finite traversal whether the conclusion is already
+present. A traversal may repeat rules or whole passes.
 
-Under these assumptions `realize` shows that **any** rule with provable
-premises and an ungranted conclusion can supply the retained root.
-Starting with proofs of its premises, the construction visits the rules
-of each proof after preparing their own premises. Earlier discoveries
-remain available as the construction moves to the next branch. Every
-rule visited so far concludes something strictly lower than the intended
-claim, which therefore remains absent. The chosen rule can now introduce
-it. Appending the covering list preserves that proof, as would any
-further passes needed to reach the whole closure.
+Under these assumptions **any enabled rule with an ungranted conclusion
+can supply its first proof** (`realize`). Follow proofs of the chosen
+rule’s premises, visiting each rule only after preparing its own
+premises. Each branch keeps the discoveries made on earlier branches.
+All these steps establish claims of lower rank, so none can have
+introduced the intended conclusion. The chosen rule can now do so.
+Appending the covering list preserves that proof, as does any further
+pass needed to reach the whole closure.
 
-Applying this construction twice gives two covering traversals. If
-their trees agree at the common conclusion, their roots must be the
-same rule. Thus `converse` shows that agreement across all covering
-traversals requires at most one enabled rule per ungranted conclusion. With fixed
-grant witnesses, `orderIndependent` supplies the other direction.
-For the letters, `competingRoots` gives a traversal for each of
-`passion` and `cross`. Either can supply the root because the reading
-of *dicitur* has already admitted Leo’s premise. With the report-only
-reading, no change of order could restore that route.
+If two different rules qualify, we can therefore arrange two covering
+traversals whose retained proofs differ at the last inference, the
+root of the tree. Thus agreement across all covering traversals
+requires at most one enabled rule per ungranted conclusion (`converse`).
+With the initial citations fixed, `orderIndependent` gives the reverse
+implication. For the letters, `competingRoots` gives a traversal for
+each of `passion` and `cross`. The choice depends on accepting Leo’s
+attribution. If *dicitur* merely reports what others say, no change
+of order can restore his argument.
 
-The qualification about rank matters even for one claim. In the
-hypothetical `SelfDependency` example, nothing is granted. One rule
-concludes the claim without premises and another repeats it from
-itself. Once the first has fired, both have provable premises. Yet
-the repetition would need the claim present as a premise and absent
-as a new conclusion at the very same visit. The proof `onlyBase`
-therefore fixes the first rule as the root in every traversal that
-reaches the claim. Here the trees agree despite the two enabled rules.
-The repetition would require a rank strictly below itself. It belongs
-only to this control, outside the registered calculus.
+Without the rank condition even two enabled rules can leave no
+choice. In `SelfDependency` nothing is granted. One rule concludes
+a claim without premises and the other repeats it from itself. Once
+the first has fired, both have provable premises. Yet to introduce
+the claim, the repetition would need it present as a premise and
+absent as a conclusion at the same visit. Hence `onlyBase` fixes
+the first rule as the root wherever the claim is reached. The
+repetition would require a rank strictly below itself and belongs
+only to this hypothetical example, outside the registered calculus.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_certificates
