@@ -1,20 +1,22 @@
 # When can two models share a pattern without sharing a named witness?
 
-**Who points to `c`?** In the fork the answer is `a`. In the chain it is
-`b`. Both models therefore answer yes to “Does anyone point to `c`?”
-Yet no single name answers the first question in both models.
+The creed of 381 says that the Spirit proceeds from the Father.
+What could that account share with a chain in which the last step
+comes from an intermediary? Let each arrow mark an immediate link.
+A **witness** for `E(x,c)` answers the question **Who points to `c`?**
 
 | Model | Immediate arrows | Witness for `E(x,c)` |
 | --- | --- | --- |
 | Fork | `a → b`, `a → c` | `a` |
 | Chain | `a → b`, `b → c` | `b` |
 
-Keeping only the named arrows common to both leaves just `a → b`.
-Pooling the arrows gives `c` two named predecessors. The
+Both rows answer yes to “Does anyone point to `c`?” Keeping only
+the common arrow `a → b` loses that answer. Pooling the arrows gives
+`c` two predecessors where each row has just one. The
 [fork and chain comparison](../patterns/README.md#who-can-fill-the-blank)
-keeps the two answers together as **one unnamed witness**, the pair
-`(a,b)`. With three names fixed, even the smallest model of the shared
-patterns needs four vertices.
+keeps the answers in order, fork first. The pair `(a,b)` records a source
+for `c` without identifying `a` with `b`. How far does that agreement
+extend?
 
 ## Where do the arrows come from?
 
@@ -25,10 +27,11 @@ for the Spirit clause in the 381 column of the parallel creeds
 > τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον, τὸ σὺν πατρὶ καὶ υἱῷ συμπροσκυνούμενον
 
 The editorial gloss is “Who proceeds from the Father, who is worshipped
-together with Father and Son.” The Son appears in the clause about
-worship. The [mapping of the Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
-grants the first claim below directly from the passage on the Son
-and the second from the passage on the Spirit.
+together with Father and Son.” The Son appears here in the clause
+about worship. In the [mapping of the Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
+the passage on the Son grants the first claim below and the Spirit
+clause grants the second. The reader A asks all three questions
+of `381` alone.
 
 ```text
 use 381
@@ -37,43 +40,45 @@ A ? proceeds(spirit,father)     # SUPPORTED
 A ? soleorigin(spirit,father)   # OPEN
 ```
 
-Reading “from the Father” as “from the Father alone” would make the third
-claim a premise. The [exclusivity rule](../../casaubon/corpus.py#L84-L89) would
-then yield the signed denial `!proceeds(spirit,word)`. In this fragment
-neither sign of the exclusivity claim follows.
+`OPEN` means that neither exclusivity nor its denial follows from
+these grants and rules. Reading “from the Father” as “from the Father alone”
+would add the third claim as a premise. The
+[exclusivity rule](../../casaubon/corpus.py#L84-L89) would then yield
+the signed denial `!proceeds(spirit,word)`.
 
-The hypothetical fork assigns `a`, `b` and `c` to Father, Son and Spirit.
-The two predicates put the recipient first. Drawing each arrow from
-source to recipient reverses that order and treats generation and
-procession as instances of one relation `E`. The chain aligns the same
-letters with source, articulation and enactment. Both the alignment
-and the choice of a single relation belong to the experiment. A missing
-arrow supplies no signed denial or dialogue verdict.
+The two supported claims put the recipient first. Reverse that order
+to draw arrows from the Father (`a`) to the Son (`b`) and the Spirit
+(`c`). This hypothetical fork treats generation and procession as one
+relation `E`. For the chain we align the same letters with source,
+articulation and enactment. Both choices belong to the experiment.
+A missing arrow supplies no signed denial or dialogue verdict.
 
 ## What survives the fold?
 
-There is one sort of vertex and one binary relation `E` for immediate
-arrows. A map must preserve sorts, the interpretation of each fixed
-name and every required arrow. Different variables may have the same
-image. In the product each name denotes its diagonal pair, so the only
-arrow into `(c,c)` comes from `(a,b)`. A retraction maps a model onto
-a submodel and fixes every vertex it retains. Here it must fix that
-predecessor as well as the three names.
+The **product** pairs each vertex of the fork with each vertex
+of the chain. Among the nine pairs, only `(a,b)` points to `(c,c)`,
+since an arrow must work in both positions. Each fixed name denotes
+a pair of like letters, so this predecessor is unnamed.
 
-The nine vertices record all pairs of choices. By the
-[product law](../patterns/README.md#the-product-remembers-assignments),
-each pair of maps from the same pattern into the two models determines
-a unique map into the
-product with those projections. For “Where does `a` point?”, the fork
-offers `b` or `c` and the chain offers only `b`. The product records
-both choices as `(b,b)` and `(c,b)`.
+A map assigns each vertex an image, preserving names, sorts
+(kinds of vertices) and facts.
+Here we have one sort and one binary relation `E`. A **retraction**
+folds a model onto part of itself, fixing every vertex it keeps.
+Preserving the arrow into `(c,c)` forces it to keep `(a,b)` alongside
+the three names. A smallest retract, or **core**, has just
+`(a,a) → (b,b)` and `(a,b) → (c,c)`.
 
-A core is a smallest retract. Here the retraction sends both targets
-to `(b,b)`, leaving just `(a,a) → (b,b)` and `(a,b) → (c,c)`.
-Retraction and inclusion carry solutions in both directions. Thus the
-core preserves exactly the shared existential conjunctions of facts
-and equalities. It loses the choice of `c` in the fork and with it the
-product's universal mapping property.
+For “Where does `a` point?”, the fork offers `b` or `c` and the
+chain only `b`. By the [product law](../patterns/README.md#the-product-remembers-assignments),
+each pair of solutions to a pattern gives exactly one joint solution
+from which we can read back both answers. Here the fold sends
+`(b,b)` and `(c,b)` to `(b,b)`. It loses the choice of `c` in the
+fork and with it the product’s universal mapping property.
+
+The core still tells us exactly which lists of facts and equalities
+have solutions in both diagrams. Joint solutions fold into the core
+and solutions there already work in the product. In these existential
+conjunctions different blanks may take the same value.
 
 [Patterns.agda](../../agda/Patterns.agda) proves the product laws for
 sorted maps. [Named.four and unnamed](../../agda/Comparisons.agda#L153-L163)
@@ -82,15 +87,17 @@ searches below run independently and have no Agda certificate.
 
 ## Find a smallest distinguishing question
 
-Without fixed names, either graph can supply a single arrow. The
-question that separates them asks for two successive arrows,
-`E(x,y)` and `E(y,z)`. Sharing `y` forces the first arrow to end
-where the second begins. Only the chain has such a middle vertex.
+In the chain the source of `c` has a source of its own. In the fork
+nothing points to `a`. Cover up the names and either diagram can
+supply a single arrow. But asking for `E(x,y)` and `E(y,z)` forces
+the middle vertex `y` to receive and pass on an arrow. With separate
+blanks we could use one arrow twice.
 
 The examples run offline from the repository root with Python 3.10
 or later and the standard library. `python3 -m casaubon explore`
-prints the five example cores and all six alignments of the names.
-The Python calls below compare the original graphs directly.
+prints the five example cores and all six name alignments.
+Here `distinguish` compares the original graphs directly, looking
+for the fewest requirements (atoms) that separate them.
 
 ```python
 from casaubon.explore import CHAIN, FORK, distinguish, graph
@@ -109,17 +116,23 @@ assert named.side == "left" and named.atoms == (("E", ("a", "c")),)
 assert named.witness == () and named.failed_maps == 1
 ```
 
-The chain uses `b` for variable 1. In the fork no vertex has both
-an incoming and an outgoing edge. All 27 maps fail, including maps that
-merge variables. Fixing the three names makes a single ground arrow
-sufficient. The empty assignment is the only map to check in that case.
-The opposite arrow choice `E(b,c)` also separates, in the other direction.
+The chain answers with `a, b, c`, putting `b` in the middle
+(variable 1). In the fork no vertex can play that part. Three
+choices for each blank give 27 assignments, including those that
+merge variables. At step 45 one remains untried. Only at step 46
+has the search rejected them all. Exhausting the one-atom questions
+explains why two arrows are needed.
+
+Restore the names and `E(a,c)` alone picks out the fork, while
+`E(b,c)` picks out the chain. Neither question has a blank to fill,
+so there is just one assignment to check, the empty one.
 
 ### Specify sorts
 
-In a second trial, a person stands in relation `R` to a text. Does
-`S` lead from that text back to the same person? Only the left model
-allows the return.
+For the fold itself, skip ahead to **Can the model fold even once?**
+To see how the search handles different kinds of answers, try two
+sorts. A person stands in relation `R` to a text. Does `S` lead back
+to that same person?
 
 ```python
 from casaubon.explore import Model, distinguish
@@ -133,23 +146,22 @@ assert r.atoms == (("R", (0, 1)), ("S", (1, 0)))
 assert (r.side, r.witness, r.failed_maps) == ("left", (0, 1), 2)
 ```
 
-The two sort dictionaries cover exactly the respective vertices.
-Omitting `sorts` puts every vertex in sort `vertex`. Sort labels and
-constant names are nonblank strings. Each name must have the same sort
-on both sides. Relation and name keys must agree, as must known arities.
-The search infers a single argument sort per position from all rows on
-both sides. Two empty tables impose no port constraints and contribute
-no true atoms. Invalid signatures and bounds raise `ValueError`. Sorts
-apply to both `distinguish` and `enumerate_homomorphisms`. The Python
-product and core remain single-sort operations.
+Only the left model returns to person 0. On the right, person 0
+can start the trip and person 2 can finish it. With just one text,
+those two choices of person account for both failed assignments.
 
-An empty table can leave the number of arguments undecided. Adding
-`()` to an undeclared empty table asserts that a relation with **zero**
-arguments holds. An empty unary table cannot answer that same question.
-`distinguish`, `enumerate_homomorphisms` and `product` check the current
-rows against each model's recorded arities and compare the two signatures
-without changing either input. Both searches do this before charging
-any steps, even at `limit=0`.
+For `distinguish` and `enumerate_homomorphisms`, give each side
+a dictionary covering exactly its vertices. Omitting `sorts` assigns
+all vertices the sort `vertex`. Sort labels and constant names must
+be nonblank strings. Both models must agree on names, their sorts,
+relation keys and known arities (numbers of arguments). Each argument
+position has one sort across all rows on both sides. Two empty tables
+supply no argument sorts or true atoms. Invalid signatures and bounds
+raise `ValueError`. Python product and core remain single-sort operations.
+
+An undeclared empty table leaves the arity unknown. Adding `()`
+asserts a fact with **zero** arguments. Can the search distinguish
+the models even when there are no vertices to assign?
 
 ```python
 from casaubon.explore import Model, distinguish, enumerate_homomorphisms, product
@@ -168,54 +180,54 @@ assert joint.relations == {"R": set()} and joint.arities == {"R": 0}
 assert ready.arities == empty.arities == {}
 ```
 
-Here the undeclared empty table permits the nullary reading. With no
-vertices, there is exactly one assignment in either direction, the empty
-map. It costs one step to test. From `ready` to `empty` it loses the fact
-`R()`, whereas in reverse there is no fact to lose. At zero steps both
-enumerations would report truncation.
+The undeclared table in `empty` permits the zero-argument (nullary)
+reading. With no vertices, testing the empty map costs one step in
+each direction. Only the forward map loses `R()`. At `limit=0` both
+enumerations would report truncation. The product takes arity zero
+from `ready` but leaves the table empty because only one side has
+the fact.
 
-The product records zero argument positions because `ready` fixes the
-arity. Its table stays empty because only one factor supplies the fact.
-Declaring `arities={"R": 1}` on `empty` would instead make all three
-operations raise `ValueError` with `different arities for R`. A row that
-contradicts its own table's arity fails earlier. For instance, adding
-`("father",)` to a binary `E` gives `mixed arities in E` during validation.
+`distinguish`, `enumerate_homomorphisms` and `product` recheck current
+rows against recorded arities before comparing signatures, leaving
+both inputs unchanged. Both searches validate before charging steps,
+even at `limit=0`. Declaring `arities={"R": 1}` on `empty` would make
+all three raise `ValueError` with `different arities for R`. A row
+inconsistent with its own table fails earlier. Adding `("father",)`
+to a binary `E` gives `mixed arities in E`.
 
 ### Read the result and bounds
 
-* `found` gives a minimum **atom count** across both directions within
-  the variable and atom bounds. Ties need not minimize variables.
-  Each atom pairs a relation key with its terms. Strings refer to
-  `Model.names`, integers index the existential `witness` and
-  `variable_sorts` tuples. A key of `None` means equality of two names.
-  A nullary fact has no arguments. With an empty conjunction a single
-  quantified variable can detect a sort inhabited on only one side,
-  in which case there are zero target maps. `failed_maps` counts complete
-  rejected assignments for the returned question alone.
-* `exhausted` means no separator within the bounds. `truncated` means
-  the next step would exceed the work limit, possibly partway through
-  checking a candidate. Both leave `side` unset. Neither asserts general
-  equivalence.
-* Defaults are `max_atoms=3`, `max_variables=3`, `limit=100_000`.
-  All three take nonnegative integers, excluding booleans. Constants are
-  free. Each candidate costs one step even if over the variable bound.
-  Each target assignment tried costs one more. `steps` is cumulative.
-  Validation, indexing, sorting and the cost of reading individual tuples
-  are outside this count. Fact subsets grow combinatorially
-  and maps can grow exponentially in the variable bound.
+* `found` minimizes **atom count** across both directions within the
+  bounds. Ties need not minimize variables. `failed_maps` counts complete
+  rejected assignments for this question alone.
+* `exhausted` rules out a separator within the bounds. `truncated`
+  means the next step would exceed the limit, possibly mid-question. Both leave
+  `side` unset. Neither establishes general equivalence.
+
+Each atom pairs a relation key with terms. Strings refer to `Model.names`
+and integers index the `witness` and `variable_sorts` tuples. A key of
+`None` tests equality of names. Even without atoms, asking for one
+value of a sort missing on the other side separates the models with
+zero target maps.
+
+The bounds default to `max_atoms=3`, `max_variables=3`, `limit=100_000`.
+Use nonnegative integers excluding booleans. Constants are free.
+The cumulative count `steps` charges one per candidate, even over
+the variable bound, and one per target assignment tried. Validation,
+indexing, sorting and tuple reads cost no steps. Fact subsets grow
+combinatorially and assignments can grow exponentially in the variable bound.
 
 ### Why subsets suffice
 
-Each satisfying assignment on one side gives a diagram of the facts
-it uses. Variables with the same image share a term, a representative
-name stands for each named image and duplicate facts occur only once.
-A target realization of this diagram would give a realization of
-the original by assigning each variable the value
-of its representative. This works because name equalities are checked
-first and isolated variables can be assigned whenever their sorts are
-inhabited. If either condition fails, a name equality or a zero-atom
-question already separates within the relevant bounds. Thus a separator
-has an image separator with no more atoms or variables.
+Take a successful assignment on one side and keep just the facts it
+uses. Drop duplicates, give blanks with the same value a single term
+and use a name wherever possible. If the other side could match this
+shorter list, each original blank could take its representative’s
+value. This assumes that names for the same vertex still agree and
+that isolated blanks have values of the right sort. Otherwise a name
+equality or a zero-atom question already separates the models. Thus
+every separator has a counterpart among the candidates with no more
+atoms or variables.
 
 The search checks missing sorts in vertex order, then aliases against
 the first name in lexical order, then fact subsets by increasing size.
@@ -232,10 +244,9 @@ two-vertex directed graphs with and without a fixed root.
 
 ## Can the model fold even once?
 
-On two unnamed vertices with no relations, either constant map fixes
-its image and preserves every fact. Adding just the arrow `0 → 1`
-rules out both maps. Each would turn the arrow into a loop that the
-model lacks.
+To see why the fourth vertex survives, try folding two unnamed
+vertices into one. With no relations, either constant map works.
+Add `0 → 1` and both would require a missing loop.
 
 ```python
 from casaubon.explore import Model, search_core, search_retraction
@@ -254,53 +265,43 @@ assert (last.status, last.steps, last.pruned) == ("exhausted", 5, 2)
 assert last.witness is None
 ```
 
-`search_retraction` runs one round. It visits the root, fixes 0 and
-then sends 1 to 0. On the bare pair this gives the first proper
-retraction in vertex order (`found`). The search stops before checking
-whether the image can fold again. On the edge, the same third visit
-loses a fact and counts as one prune. The fourth visit reaches the
-identity, which keeps both vertices. Only the fifth rules out the
-other constant map.
+`search_retraction` stops at the first fold that shrinks the model.
+It visits the root, fixes 0, then sends 1 to 0. On the bare pair
+that third visit gives `found`, while `search_core` still needs
+another round to check minimality. On the edge the third visit loses
+the arrow, so the search discards that branch (one prune). The fourth
+reaches the identity. The fifth rules out the other constant map.
 
-Both `truncated` and `exhausted` leave `witness` as `None`. With
-`truncated`, another visit would exceed the limit. With `exhausted`,
-no proper retraction exists, so the finite model is already a core by
-the [finite powers criterion](../laws/Patterns.md#when-has-the-last-fold-been-found).
-Omitting `limit` or passing `None` gives the same witness as
-`proper_retraction`. A nonnegative integer limit (excluding booleans)
-counts visits, including the root, under the same rules as `search_core`.
+Both `truncated` and `exhausted` leave `witness` as `None`. The former
+needs another visit. The latter rules out every proper retraction,
+which by the [finite powers criterion](../laws/Patterns.md#when-has-the-last-fold-been-found)
+makes this finite model a core.
 
 ## Limit a core search
 
-The named fork and chain show why the stopping point matters. The
-first fold leaves five vertices after 13 visits. A second fold brings
-the image down to four, including the unnamed predecessor of `c`.
-Even after 25 visits, one branch remains to be checked before we know
-that all four are needed.
-
-The standalone command shows where each search stops. From the
-repository root, compare the two reports with
+Back in the named product, the first fold leaves five vertices
+after 13 visits. The second leaves four. Compare the reports from
+the repository root to see what remains to check.
 
 ```sh
 python3.12 -B -m casaubon.explore --limit 25
 python3.12 -B -m casaubon.explore --limit 26
 ```
 
-The `Immediate, named` row changes from `truncated` to `complete`.
-Both runs find two retractions, but only the second rules out another
-fold. Its thirteenth prune closes the last branch, so the report can
-give the core size of four vertices. A truncated row leaves the size
-undecided, even when the search has already found a smaller image.
+Both `Immediate, named` rows count two folds. At 25 visits the
+search reports `truncated` because it has yet to try sending `(a,b)`
+to `(c,c)`. The arrow `(a,b) → (c,c)` would then require a loop
+at `(c,c)`. As in the two-vertex example, there is no such loop.
+Visit 26 closes this last branch (the thirteenth prune), so the row
+reads `complete` and reports four vertices.
 
-`--limit N` gives each of the five examples and six alignments a fresh
-budget of N visits. The rounds within a row share that budget. N must
-be a nonnegative integer. At zero all eleven rows report truncation
-with zero visits. Without the option, both `python3.12 -B -m casaubon.explore`
+Only the standalone command accepts `--limit N`, a nonnegative
+integer per example or alignment. At zero all eleven rows truncate
+without a visit. Without the option both `python3.12 -B -m casaubon.explore`
 and `python3.12 -B -m casaubon explore` print the exhaustive report.
-Only the standalone command accepts the option.
 
-The Python search exposes the same counts and, on completion, the
-projection that shows which witnesses survive.
+In Python the completed search also returns the projection from
+the original nine vertices.
 
 ```python
 from casaubon.explore import CHAIN, FORK, core, graph, product, search_core
@@ -323,24 +324,29 @@ assert (w, k.names["c"]) in k.relations["E"]
 assert projection[("c", "b")] == projection[("b", "b")] == k.names["b"]
 ```
 
-`search_core(p)` and `limit=None` run exhaustively, as do the unchanged
-`core(p)` and `proper_retraction(p)` calls. A limit must otherwise be a
-nonnegative integer excluding booleans. Zero stops before the first visit.
-Each call starts fresh.
+Both searches start fresh. Omitting `limit` or passing `None` makes
+`search_retraction` return the same witness as `proper_retraction(p)`
+and `search_core(p)` the same result as `core(p)`. Otherwise use a
+nonnegative integer excluding booleans. Zero stops before the root.
 
-* `steps` counts visited partial and total maps in depth-first vertex
-  order, including the root fixing the names in every round. Choosing an
-  image also fixes it in the same step. Skipped images already mapped
-  elsewhere cost no visit.
-* `pruned` counts visits rejected for losing at least one fact.
-  `retractions` counts completed proper folds. All rounds share the limit.
-* `truncated` means another visit was required. Even after two folds at
-  step 25, minimality is undecided. Only an exhaustive final round with
-  no proper retraction returns a core and the composed map from the input.
-  Finishing exactly at the limit succeeds.
+* `steps` counts partial and total maps in depth-first vertex order,
+  including each round’s root fixing the names. Choosing an image
+  fixes it in the same visit. Images already mapped elsewhere are
+  skipped for free.
+* `pruned` counts visits losing at least one fact. `retractions`
+  counts proper folds. All rounds share the budget. Finishing exactly
+  at the limit succeeds. Only a final round ruling out further folds
+  yields the core and composed map.
 
-The search is practical only for small single-sort models. It can take
-exponential time. Recursion depth depends on the vertex count.
-The limit bounds visits, leaving tuple checks,
-map copies and induced model construction outside the count.
+Use small single-sort models. Search can take exponential time and
+recursion depth depends on vertex count. The limit excludes tuple
+checks, map copies and induced model construction.
 `python3.12 -B -m unittest tests.test_pattern_search` checks the boundaries.
+
+The witness guide (`docs/witness/README.md`) shows how to check
+a proposed projection independently. Even the first fold onto five
+vertices passes that check. The last round explains why we cannot
+fold away the fourth vertex. We need it to record that `c` has a
+source, even though the two diagrams name different sources. That
+agreement gives us no grounds for reading “from the Father” as
+“from the Father alone.”
