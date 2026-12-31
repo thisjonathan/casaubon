@@ -78,6 +78,7 @@ class ImageTests(unittest.TestCase):
                     "“I and the Father are one”",
                     "whether their unity makes this image of the Son an image of the Father too",
                     "if “image of” has the same sense in both passages",
+                    "and “the invisible God” means the Father, §27",
                     "§27 already calls the flesh itself his image",
                     "“of his own Word” by itself cannot secure Cyril’s conclusion"):
             self.assertIn(cue, discussion)

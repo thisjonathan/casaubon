@@ -1,8 +1,21 @@
 # Trace a signed question offline
 
-From the repository root, find a phrase and follow the mapped grant through a rule.
-Open the resulting HTML file directly in a browser.
-It needs no server, scripts or network. Edition addresses are plain text.
+Cyril of Alexandria asks readers to confess that the Word of God
+suffered in the flesh and was crucified in the flesh. To show that
+Cyril attributes suffering to the Word, which words would you underline?
+The first clause says it outright. The second will serve too if we
+accept that crucifixion entails suffering.
+
+The map traces both routes to `suffered(word,human)`. Here `word`
+names the person, God’s Son, and `human` says in what respect he
+suffered. A *signed* question asks about an affirmation or a denial
+(marked with `!`). **Query** traces the sign you chose and **Opposite**
+the other. Both panels pool the documents, so a rule can draw its
+premises from different passages.
+
+From the repository root, the first command finds `crucifixus` and
+the rest write maps. Open `cyril.html` directly in a browser.
+No server, scripts or network are needed. Edition addresses are plain text.
 
 ```sh
 python3.12 -B -m casaubon catalog crucifixus
@@ -14,47 +27,34 @@ python3.12 -B -m casaubon.argument_map 325 Arius '!priorabsence(word)' --output 
 python3.12 -B -m casaubon.argument_map none '!fusion' --local fusion --limit 1 --output trial.html
 ```
 
-The CLI checks document keys before the formula. For example, with
-`Leo29` and `suffered(divine,human)`, it reports the unknown key first.
-The list below shows `Leo28` under `04-ephesus`. Correcting the key alone
-reveals that `divine` names a nature where the formula requires a person.
-With `word` as the subject, the map shows how Leo’s grant of crucifixion
-supports suffering through the rule `cross`.
+The command line checks document keys before formulas. Given `Leo29`
+and `suffered(divine,human)`, it reports the unknown key first.
+Correcting it to `Leo28` (listed under `04-ephesus`) reveals that
+`divine` names a nature where the formula requires a person.
 
 ```sh
 python3.12 -B -m casaubon list
 python3.12 -B -m casaubon.argument_map Leo28 'suffered(word,human)' --output leo.html
 ```
 
-The CLI validates the inputs before writing. It needs write access to the
-output directory, where it writes the complete UTF-8 page to a temporary
-file and closes it before replacing the named file. If validation, writing,
-closing or replacement fails, the command reports the error on stderr and
-exits with status 2. A saved map stays intact and a new destination stays
-absent. The CLI removes failed temporary output.
-
-Use an ordinary file for `--output`. The CLI follows symbolic links in the
-directory path, including before `..`. A link at the final filename is
-itself replaced, leaving its target untouched. The new map inherits the
-temporary file’s permissions. This safeguard covers ordinary file errors
-and cannot guarantee recovery after power loss or forced termination.
-
-Tab to Query or Opposite and press Enter to jump to that panel. Tab and
-Shift+Tab move between controls. Enter or Space toggles a rule or source.
-On a wide screen the query appears on the left. At 320 pixels it comes first
-in a single column. Rules start open.
-Each source label gives the document key, locator and signed formula before
-you open it. Expand the source to inspect its mapping and linked excerpts.
+Tab and Shift+Tab move between controls. Press Enter on Query or Opposite
+to jump to that panel. The query appears on the left on wide screens
+and first in a single column at 320 pixels. Rules start open. Enter or
+Space toggles a rule or source.
 
 ## Why does Cyril appear twice?
 
-In `cyril.html`, both routes to suffering lead to **Cyril12 · Twelve Anathemas, 12**.
-The [case reading](../../sources/04-ephesus/README.md#god-suffered) takes
-both parts of the confession as direct grants. The first label ends in
-`suffered(word,human)`. Under the rule `cross`, the second ends in
-`crucified(word,human)`, the premise from which suffering also follows.
-Recording only crucifixion would preserve the SUPPORTED verdict while
-removing the direct route to suffering.
+In `cyril.html` **SUPPORTED** means only the queried sign follows.
+Any numbered ground suffices. A **Direct grant** leads straight to
+a premise the editor accepts from a passage. A **Rule** requires
+**all** the premises beneath it.
+
+Both source labels give **Cyril12 · Twelve Anathemas, 12** because
+the [case reading](../../sources/04-ephesus/README.md#god-suffered)
+takes both clauses as grants. The formula at the end tells you which
+clause to underline. The first label gives `suffered(word,human)`
+directly. Under `cross` the second gives `crucified(word,human)`,
+from which the rule infers suffering.
 
 With `cyril.html` freshly opened, use this sequence and leave `cross` open.
 
@@ -62,83 +62,85 @@ With `cyril.html` freshly opened, use this sequence and leave `cross` open.
 Tab Tab Tab Enter Space Tab Tab Enter Space
 ```
 
-Enter opens each source and Space closes it. The two Tabs between sources
-pass through `cross`. Both sources show the same `cyril-cross` transcription.
-When crucifixion becomes the current ground, suffering moves to the list
-of other editorial mappings. The query uses all five nodes and warns that further branches
-are truncated. At `--limit 4`, only the first source control remains.
-Its list still mentions crucifixion because the excerpt costs no nodes.
+Enter opens each source and Space closes it. The two Tabs between
+sources pass through `cross`. Both sources show the same `cyril-cross`
+transcription. When crucifixion becomes the **Current ground**,
+suffering moves to **Other editorial mappings**.
+
+The query fills its five places, or *nodes*, with the claim, its
+direct grant, `cross`, the crucifixion claim and that claim’s grant.
+The warning tells us further branches were cut off.
+At `--limit 4` only the first source control remains, but its list
+still mentions crucifixion. The excerpt costs no extra nodes.
 
 ## What survives if we withhold the event?
 
-Cyril’s confession names both suffering and crucifixion. If an editor records only the
-crucifixion, the rule `cross` still establishes that the Word suffered
-in the flesh. In this hypothetical map, the single remaining Cyril source
-opens onto the same [`cyril-cross` transcription](../../sources/catalog.json#L126-L139).
-The header identifies the withheld grant, and **Withheld** beside the
-other mapping explains why the words about suffering supply no direct ground.
+In `shorter.html` we keep only crucifixion, so suffering now depends
+on `cross` but remains SUPPORTED. The remaining source shows the full
+[`cyril-cross` transcription](../../sources/catalog.json#L126-L139).
+The header names the omitted grant and **Withheld** marks it in the
+list of other mappings.
 
 ```sh
 python3.12 -B -m casaubon.argument_map Cyril12 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --output shorter.html
 python3.12 -B -m casaubon.argument_map Cyril12 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --omit Cyril12 'crucified(word,human)' --output neither.html
 ```
 
-Withholding both grants leaves the question OPEN because `cross` now
-lacks its premise. Adding `--local 'suffered(word,human)'` to the second
-command restores SUPPORTED on the reader’s authority alone. Even at
-`--limit 1`, where the map cannot show the leaf, the verdict takes that
-assumption into account.
+Withholding both grants in `neither.html` leaves `cross` without
+its premise. Suffering is OPEN because neither sign follows in this
+fragment under these rules. Adding `--local 'suffered(word,human)'`
+to the second command restores SUPPORTED on the reader’s authority
+alone, even at `--limit 1` where the branch is hidden.
 
-Why does withholding the direct grant of suffering matter more in Gregory’s Letter 101?
-The [catalog’s contrast of flesh and divinity](../../sources/catalog.json#L176-L189)
-describes a capacity to suffer. The [registered reading](../../sources/12-gregory/case.json)
-of the letter goes further and attributes the event. A reader who suspends
-that attribution finds no crucifixion grant in this fragment to recover it.
+In Gregory of Nazianzus’s Letter 101 the
+[catalog’s contrast of flesh and divinity](../../sources/catalog.json#L176-L189)
+describes Christ as *capable* of suffering in the flesh. The
+[registered reading](../../sources/12-gregory/case.json) takes the
+letter to say he *did* suffer. Can we recover the event if we suspend
+that attribution?
 
 ```sh
 python3.12 -B -m casaubon.argument_map Gregory101 'suffered(word,human)' --omit Gregory101 'suffered(word,human)' --output gregory.html
 ```
 
-Human suffering is now OPEN. Changing only the query to
-`suffered(word,divine)` gives OPPOSED, while `theotokos(mary)` remains
-SUPPORTED. Removing the whole passage at “Ep. CI, attribution of the
-passion and the Marian title” would also remove the signed denial and
-the title. Withholding a grant changes one editorial decision and leaves
-the passage available to support the others.
+Gregory’s fragment supplies no crucifixion grant, so human suffering
+is now OPEN. Yet `suffered(word,divine)` is still OPPOSED and
+`theotokos(mary)`, Mary’s title Mother of God, remains SUPPORTED.
+Removing the whole passage at “Ep. CI, attribution of the passion and
+the Marian title” would cost us both the denial of divine suffering
+and the title.
 
-With the rules fixed, the [pooling theorem](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
-explains why the shorter Cyril record preserves every conclusion even
-when further grants enter the pool. What disappears is the direct ground
-that the fuller record shares with the registered Gregory reading.
-Pooling the two documents would obscure that loss if we looked only
-at the verdict.
+With `cross` available, the shorter and fuller records of Cyril yield
+the same conclusions. The [pooling theorem](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+says that with the rules fixed this remains true whatever grants we
+add. Pooling Cyril and Gregory can therefore hide what the editor lost.
+Only the fuller Cyril shares a direct grant of suffering with the
+registered reading of Gregory.
 
 ## Does the shorter confession still suffice without `cross`?
 
-A reader can accept the crucifixion in Anathema 12 while declining to
-infer suffering from it. In that case the words about suffering do work
-that the second clause alone cannot do. The first map below keeps the
-shorter record. The second asks what it still says about crucifixion.
+Keep Cyril’s crucifixion clause but decline the inference to
+suffering. The first map tests the conclusion and the second its premise.
 
 ```sh
 python3.12 -B -m casaubon.argument_map Cyril12 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --without-rule cross --output restricted.html
 python3.12 -B -m casaubon.argument_map Cyril12 'crucified(word,human)' --omit Cyril12 'suffered(word,human)' --without-rule cross --output premise.html
 ```
 
-Both `restricted.html` and `neither.html` leave suffering OPEN, for
-different reasons. In `neither.html` the dashed `cross` branch identifies
-the missing premise. In `restricted.html` the header records the withheld
-rule and its branch disappears. The premise remains SUPPORTED in
-`premise.html`. Restoring the direct suffering grant by removing `--omit`
-and its two arguments from the first command restores SUPPORTED even
-without `cross`. This [trial of rule permissions](../research/theory.md#what-if-the-inference-itself-is-in-dispute)
-changes what a reader accepts, leaving Cyril’s wording fixed.
+Both `neither.html` and `restricted.html` leave suffering OPEN.
+In `neither.html` the **dashed branch** for `cross` marks a blocked rule.
+We may use `cross` but lack evidence for crucifixion. In
+`restricted.html` the header lists `cross` as withheld and its branch
+disappears, although crucifixion remains SUPPORTED in `premise.html`.
+This [trial of rule permissions](../research/theory.md#what-if-the-inference-itself-is-in-dispute)
+leaves Cyril’s wording fixed. Remove `--omit` and its two arguments
+from the first command and Cyril’s first clause restores SUPPORTED.
 
-Pooling can conceal that dependence. Although Leo’s crucifixion grant
-also loses its route to suffering, Cyril’s second letter (`431`) identifies
-the child who suffered with the Word. Its two premises support the sole
-remaining inference, `passion`. With both rules withheld the edited pool
-leaves suffering OPEN.
+The restriction also affects Leo. Neither witness can now establish
+suffering from crucifixion. Yet in `letter.html` Cyril’s second letter
+(`431`) says that Mary’s child suffered and identifies him with the
+Word. The rule `passion` lets us name the Word as the sufferer.
+Withhold that inference too and the edited pool leaves suffering OPEN.
 
 ```sh
 python3.12 -B -m casaubon.argument_map Cyril12 Leo28 431 'suffered(word,human)' --omit Cyril12 'suffered(word,human)' --without-rule cross --output letter.html
@@ -147,23 +149,30 @@ python3.12 -B -m casaubon.argument_map Cyril12 Leo28 431 'suffered(word,human)' 
 
 ## Inspect one passage with several grants
 
-Open `spirit.html` and press Tab three times, then Enter. Scroll down to
-`quicumque-spirit` and press Space to close the source when finished.
-The [catalog](../../sources/catalog.json) maps “a Patre et Filio” distributively.
-The **current ground** for this SUPPORTED query is `proceeds(spirit,word)`.
-**Other editorial mappings** lists the remaining direct grants from this
-excerpt in catalog order, here `proceeds(spirit,father)` and `!created(spirit)`.
-Single-grant excerpts omit the list.
+Does “a Patre et Filio” say that the Spirit proceeds from the Son?
+The [catalog](../../sources/catalog.json) reads “from Father and Son”
+distributively, taking “from” with each name separately. So
+`proceeds(spirit,word)` is itself the **Current ground** for SUPPORTED.
 
-These mappings add no proof branches or nodes. The query uses four nodes
-and its opposite uses three. The [collective reading](../../sources/13-procession/README.md)
-could instead supply `jointorigin(spirit,father,word)`, enabling the blocked
-`jointson` rule. Neither reading alone settles the number of principles.
+In `spirit.html`, press Tab three times, then Enter. Scroll to
+`quicumque-spirit`. **Other editorial mappings** lists
+`proceeds(spirit,father)` and `!created(spirit)` in catalog order.
+Neither is a premise for the Son’s part in procession. The list
+adds no branches or nodes and disappears for single-grant excerpts.
+The query uses four nodes and its opposite three. Press Space to
+close the source.
+
+Why is `jointson` blocked even though the answer is SUPPORTED?
+That rule requires Father and Son to be named together as a joint
+origin. A [collective reading](../../sources/13-procession/README.md)
+could supply `jointorigin(spirit,father,word)` instead and enable
+the inference. Neither reading alone settles the number of principles.
 
 ## Jump from Nestorius to Opposite
 
-Open a fresh `title.html` with focus at the start of the page. Leave both
-rules open and use this sequence without pressing Home.
+The reply attributed to Nestorius calls Mary Mother of Christ.
+Does it rule out Mother of God? To look for a denial, open a fresh
+`title.html` with focus at the top. Leave both rules open and avoid Home.
 
 ```text
 Tab Tab Tab Tab Tab Enter Shift+Tab Shift+Tab Shift+Tab Enter
@@ -180,31 +189,44 @@ in this browser. The test gives no fixed delay to rely on elsewhere.
 
 ## Read the map
 
-* **passion.html** shows SUPPORTED. Pick any numbered ground for a claim.
-  A rule needs **all** its premise claims. [Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm),
-  Twelve Anathemas, 12, grants human suffering directly. In the same
-  [mapping](../../sources/04-ephesus/case.json), 431 at Cyril II, union and
-  birth, supplies personal identity and Cyril II, suffering, supplies the
-  child's human suffering for `passion`. Under `cross`, the shared premise
-  `crucified(word,human)` has two separate grants from Cyril12 and
-  [Leo28](https://www.newadvent.org/fathers/3604028.htm), Letter 28 to
-  Flavian, V, opening paragraph. Three final steps give four complete paths.
-* **title.html** shows OPEN. Follow the dashed blocked rules `title` and
-  `birth`. Nestorius at “Reply on impassibility and the Marian title” grants
-  `god(word)` but leaves the required birth and identity premises unavailable.
-  A blocked rule can coexist with another successful ground.
-* **conflict.html** shows BOTH. The [Nicene mapping](../../sources/01-nicaea/case.json)
-  gives the queried denial to [325](https://www.papalencyclicals.net/councils/ecum01.htm),
-  Closing anathemas §2, and the affirmation to [Arius](https://www.newadvent.org/fathers/27021.htm),
-  Church History I.4, close of letter. Each label evaluates its own signed formula.
-* **trial.html** shows OPPOSED. Only the hypothetical opposite has a grant.
-  Its panel says TRUNCATED because the root consumes the only node.
+In **title.html** the Opposite panel offers no denial of Mary’s
+title. The dashed branches under Query explain why the question
+remains **OPEN**. At “Reply on impassibility and the Marian title”
+Nestorius grants `god(word)`, but `title` also requires the Word’s
+human birth from Mary. To infer it by `birth` we would need evidence
+both that Mary bore the child in the flesh and that the child was the
+Word. The selected reply supplies neither premise.
 
-OPEN means neither sign follows within these fragments and rules. Missing
-means this particular sign lacks support, including when its opposite follows.
-A signed denial is separate from constructive exclusion of a derivation.
-The map emits no certificates. [Agda](../../agda/README.md) checks emitted
-contexts. Forward closure and backward certificates share the same inputs.
+In **passion.html** the [mapping](../../sources/04-ephesus/case.json)
+gives `passion` both premises from `431`. “Cyril II, union and birth”
+supplies identity and “Cyril II, suffering” the child’s human suffering.
+[Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm),
+Twelve Anathemas, 12, grants suffering directly. Under `cross`,
+either Cyril12 or [Leo28](https://www.newadvent.org/fathers/3604028.htm),
+Letter 28 to Flavian, V, opening paragraph, supplies
+`crucified(word,human)`. That choice explains why three final steps
+give four complete paths to the affirmation in this SUPPORTED map.
+The [provenance guide](../provenance/README.md) compares the proofs.
+
+Was there ever a time when the Son did not exist? In **conflict.html**
+the query takes the negative side. The [Nicene mapping](../../sources/01-nicaea/case.json)
+assigns `!priorabsence(word)` to
+[325](https://www.papalencyclicals.net/councils/ecum01.htm), Closing
+anathemas §2, and the affirmation to [Arius](https://www.newadvent.org/fathers/27021.htm),
+Church History I.4, close of letter. **BOTH** records their disagreement
+in the pool.
+
+Each label evaluates its own signed formula. In **trial.html** the
+reader alone grants `fusion`, so the query `!fusion` is **OPPOSED**.
+The opposite panel says TRUNCATED because the claim itself uses the
+only node. **Missing** means that particular sign lacks support, even
+when its opposite follows.
+
+A signed denial is a claim we can argue for. Constructively ruling out
+every derivation of a claim takes a separate proof. Forward closure
+and backward certificate search use the same grants and rules.
+[Agda](../../agda/README.md) checks the emitted contexts. The map
+emits no certificates.
 
 ## Check where the reading matters
 
@@ -212,16 +234,21 @@ The [catalog](../../sources/catalog.json) entry
 [leo-cross](https://la.wikisource.org/wiki/Epistola_ad_Flavianum) transcribes
 “Et rursum Filius Dei crucifixus dicitur ac sepultus”. Its local gloss reads
 “And again the Son of God is said to have been crucified and buried.”
-The [editorial reading](../../sources/04-ephesus/README.md#god-suffered)
-identifies the Son with the Word and uses the contrast to select the human
-respect. Only crucifixion is granted. The rule infers suffering. Reading
-“is said” as mere report would remove Leo's route and leave Leo alone OPEN.
-Granting suffering directly too would add a route. The larger pool stays
-SUPPORTED either way. Only local files were consulted. External editions
-are unconsulted references. Transcriptions and glosses add no grants.
+Does “is said” commit Leo to the attribution? The
+[editorial reading](../../sources/04-ephesus/README.md#god-suffered)
+takes it to do so, identifies the Son with the Word and uses Leo’s
+following contrast with divinity to locate the crucifixion in his
+humanity. Only crucifixion is granted, leaving `cross` to infer
+suffering. Reading “is said” as mere report would leave Leo alone
+OPEN. Taking the following words about suffering as a direct
+assertion too would add a route. The larger pool stays SUPPORTED
+either way.
 
-In a fresh [dialogue](../dialogues/README.md) with no grants or readings,
-try the pooled example.
+Transcriptions and glosses add no grants. Only local files were
+consulted. The edition links are for reference.
+
+To isolate Leo’s contribution, begin with the pool in a fresh
+[dialogue](../dialogues/README.md) with no grants or readings.
 
 ```text
 use 431 Cyril12 Leo28
@@ -230,8 +257,9 @@ A read suffering flesh
 A ? God suffered
 ```
 
-Expect AMBIGUOUS then SUPPORTED directly from Cyril12. Reduce to Leo in
-another fresh session to isolate the inference.
+“God suffered” is AMBIGUOUS until we specify in what respect.
+Choosing flesh gives SUPPORTED directly from Cyril12. Now try Leo
+alone in another fresh session.
 
 ```text
 use Leo28
@@ -239,7 +267,8 @@ A read suffering flesh
 A ? God suffered
 ```
 
-Expect SUPPORTED by `cross`. Omit the first line for the OPEN baseline.
+Here SUPPORTED depends on `cross`. Omit the first line and the
+same question is OPEN.
 
 ## API and bounds
 
@@ -253,8 +282,22 @@ event = "suffered(word,human)"
 shorter = render(event, ["Cyril12"], omissions=[("Cyril12", event)])
 ```
 
-Here `render` returns a string. The caller’s direct `write_text` can
-truncate an existing file on failure. Use the CLI for safe replacement.
+`render` returns a string. The caller’s direct `write_text` can
+truncate an existing file on failure. For safe replacement, use
+the command line (`CLI`) with an ordinary file for `--output`.
+
+The CLI validates inputs before writing and needs write access to
+the output directory. It writes the complete UTF-8 page to a temporary
+file there and closes it before replacing the destination. If validation,
+writing, closing or replacement fails, the CLI reports the error on
+stderr, exits with status 2 and removes failed temporary output.
+A saved map stays intact and a new destination stays absent.
+
+The CLI follows directory links even before `..`. A symbolic link at
+the final filename is itself replaced, leaving its target untouched.
+The map inherits the temporary file’s permissions. This safeguard
+covers ordinary file errors. Recovery after power loss or forced
+termination cannot be guaranteed.
 
 Pass an explicit typed formula, ordered document keys and optionally one
 hypothetical origin string per canonical signed local grant, as in
@@ -282,9 +325,9 @@ Expansion is depth first, with documents in selection order, then the local
 grant, enabled rules and finally blocked rules in declaration order. Premises
 follow rule order. Each panel reports TRUNCATED only when something was
 omitted, possibly inside a rule. The bound applies to displayed occurrences,
-leaving the full [provenance graph](../provenance/README.md), catalog validation
-and verdict unchanged. Alternatives share a claim without multiplying out
-proof combinations. Regenerate after changing inputs.
+leaving the full provenance graph, catalog validation and verdict unchanged.
+Alternatives share a claim without multiplying out proof combinations.
+Regenerate after changing inputs.
 
 ```sh
 python3.12 -B -m unittest tests.test_argument_map

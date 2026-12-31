@@ -9,6 +9,16 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* [Why read the next chapter of Vincent?](docs/history/gregory-and-vincent.md)
+  follows a proposed inference back to two texts. Vincent’s account
+  of Mary’s title turns on when Christ was one person.
+* [The two articles of 381](docs/studies/03-constantinople.md#what-if-we-admit-every-question)
+  determine whether the one independent loop of document agreement
+  can be recovered from passages across all 259,840 groupings.
+* A [claim can occur in several passages](docs/registry/README.md#when-one-claim-occurs-twice)
+  and each use can carry its own speaker and argumentative role.
+  The manager now compares those assignments as well as verdicts.
+
 * [Where should a quotation begin?](docs/history/where-to-begin.md)
   follows one loop of agreement as a quotation from the 1994 declaration
   grows. The loop disappears from the indispensable premises and returns

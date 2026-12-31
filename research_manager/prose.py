@@ -1,4 +1,4 @@
-"""Evidence preserved by the two single-article editing passes."""
+"""Evidence preserved when an editor revises a single article or guide."""
 
 import re
 from collections import Counter
@@ -10,16 +10,24 @@ from .store import Conflict, parse
 PAPER = re.compile(
     r"docs/(?:(?:research|studies|history)/[a-z0-9][a-z0-9-]*|history|language)\.md"
 )
+GUIDE = re.compile(
+    r"docs/(?:(?:[a-z0-9][a-z0-9-]*/)?README|glossary/theology|visualize|"
+    r"laws/(?:Conversation|Fourfold|Healing|KnowledgeOrder|Origins|Patterns))\.md"
+)
 PREFIX = "prose/"
 
 
 def profile(task, changed):
-    """Only operator seeds with an exact one-paper file grant can request this check."""
-    if ((task.get("seed") or "").startswith(("edit_argument_", "edit_prose_"))
-            and task.get("role") == "implement" and len(changed) == 1
-            and PAPER.fullmatch(changed[0]) and parse(task["scope"]) == changed):
+    """An operator must name one file and the corresponding kind of editorial pass."""
+    if task.get("role") != "implement" or len(changed) != 1:
+        return
+    seed = task.get("seed") or ""
+    path = changed[0]
+    article = seed.startswith(("edit_argument_", "edit_prose_")) and PAPER.fullmatch(path)
+    guide = seed.startswith("edit_guide_") and GUIDE.fullmatch(path)
+    if (article or guide) and parse(task["scope"]) == changed:
         # Distinct keys preserve both checks when several patches land together.
-        return PREFIX + changed[0]
+        return PREFIX + path
 
 
 def inventory(text):

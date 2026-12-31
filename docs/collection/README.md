@@ -1,105 +1,112 @@
 # Browse the historical collection offline
 
-**Who says “he was not”?** In [Arius’s letter and the Nicene anathema](../studies/01-nicaea.md),
-the same Greek words, *οὐκ ἦν*, lead to opposite answers. The letter
-affirms what the council quotes to condemn. A search finds both passages.
-The sign of the claim depends on who takes responsibility for the words.
+How could Arius place the Son before the ages and still say “he was not”?
+A search for *οὐκ ἦν* finds the words in both [Arius’s letter and the Nicene anathema](../studies/01-nicaea.md).
+It misses the earlier passage in the letter that makes the claim puzzling.
+
+Open **Documents** in `collection.html` and choose **Arius to Eusebius,
+preserved by Theodoret** (`#document-Arius`). Its **Transcriptions**
+bring together §3 (`arius-ages`), which places the Son before times and
+ages, and §4 (`arius-before`), which speaks of his beginning. The two
+claims can stand together if that beginning itself preceded the ages.
 
 ## Follow a phrase to a question
 
 In [arius-before](../../sources/catalog.json#L18), §4, opening clause,
-the editor singles out the first of several alternatives, the time before
-generation. The [local mapping](../../sources/01-nicaea/case.json) gives
-`Arius` the grant `priorabsence(word)`. Read in isolation, the second
-reported proposition in [nicaea-before](../../sources/catalog.json#L65)
-could give `325` the same grant. The short excerpt omits the condemnation.
-The [case notes](../../sources/01-nicaea/README.md) explain why *Closing
-anathemas §2* instead supplies `!priorabsence(word)`.
+the editor singles out begetting, the first of several alternatives.
+Under **Mapped direct grants**, follow `priorabsence(word)` to
+`Reader ? priorabsence(word)`. Was the Son absent before he was begotten?
+The [local mapping](../../sources/01-nicaea/case.json)
+records that absence as a starting point, or *grant*, for `Arius`.
 
-The **Transcriptions** list leads from `arius-before` to the question
-`Reader ? priorabsence(word)`. **Other sign** leads to the denial and
-its Nicene transcription. The catalog identifies [Urkunde 1](https://www.fourthcentury.com/urkunde-1/)
-and [Urkunde 24](https://www.fourthcentury.com/urkunde-24/) as the Greek
-sources. Edition links record provenance. No external edition was consulted.
+**Other sign** leads to the denial, `!priorabsence(word)`, and through
+**Explicit transcription mappings** to [nicaea-before](../../sources/catalog.json#L65).
+Read alone, this second reported proposition sounds like agreement.
+The [case notes](../../sources/01-nicaea/README.md) restore the frame
+omitted from the excerpt. In *Closing anathemas §2* the bishops quote
+the teaching to condemn it. That is why `325` carries the denial.
+
+For the Greek side by side, open the **reader** at
+`desk.html#arius-before,nicaea-before`. It compares only the grants
+linked to those excerpts. The catalog cites [Urkunde 1](https://www.fourthcentury.com/urkunde-1/)
+and [Urkunde 24](https://www.fourthcentury.com/urkunde-24/).
+No external edition was consulted.
 
 ## When does “one will” gain support?
 
-In the [wills dialogue](../studies/07-wills.md), A and B share `681`
-so that the evidence stays fixed while the meaning changes. “One will”
-is initially `AMBIGUOUS`. A counts natural wills and gets `OPPOSED`
-because the [Exposition](../../sources/07-wills/case.json#L16-L21)
-supplies two. B counts personal wills and gets `OPEN`. The count of
-natural faculties settles neither sign on B’s reading.
+Back in the collection, **Selected in** on a document card leads to
+each case that uses the work. In the [wills dialogue](../studies/07-wills.md),
+**Selected during replay** lists Constantinople III (`681`) and the
+Cairo agreement (`2014`). Yet A and B initially share only `681` to try
+different meanings of “one will” against the same evidence.
 
+Until A chooses a meaning, the question is `AMBIGUOUS`. A counts natural
+wills and gets `OPPOSED` because the [Exposition](../../sources/07-wills/case.json#L16-L21)
+counts two. That count leaves B’s question about the will of the acting
+subject `OPEN`. Only when B adds `2014` does the answer become `SUPPORTED`.
 The [Cairo agreement, §8](../../sources/07-wills/case.json#L34-L38)
-supplies `count(personalwills,one)` directly. When B adds `2014`, the
-same question becomes `SUPPORTED`. The [two turns](#bookmark-a-judgment)
-show where the evidence changes. The collection has no transcription
-for `681`, so the [source notes](../../sources/07-wills/README.md) and
-mapping matter here.
+grants `count(personalwills,one)` directly. Follow B’s [two turns](#bookmark-a-judgment)
+for the replies in context. For `681` the collection has no transcription,
+so the [source notes](../../sources/07-wills/README.md) and mapping
+supply the evidence for the council’s count.
 
-The case lists both documents under **Selected during replay**. Reading
-that list as the evidence for every turn would give Cairo a say in B’s
-earlier question. The builder records each document once, when a shared
-`use` or a speaker’s `uses` first selects it. A later replacement or
-`pop` can take the document out of the argument without erasing its
-place in the history of the exchange.
+For all four occurrences together, find **one will** under **Questions**
+in the offline source index (`reference.md`). Both of B’s rows link to
+the same reading. **Active documents** shows when Cairo enters the argument.
 
-Each transcript line keeps its own reply and links to the judgments
-made on that turn. A commitment can therefore show both the prior
-verdict and a clash that arose only after the speaker committed. The
-builder reads those judgments as the interpreter produces them, without
-saving a copy of every speaker after each line. The interpreter still
-saves the current scope at `push` so that `pop` can restore it.
+The collection lists each document once, when a shared `use` or a
+speaker’s `uses` first selects it. Replacement or `pop` can withdraw it
+without erasing that history. Each line links to its own judgments.
+A commitment can thus show both the prior verdict and a clash that
+arose only afterwards. The builder reads judgments as they arrive
+without copying every speaker after each line. The interpreter saves
+the current scope at `push` for `pop` to restore.
 
 ## What does agreement establish?
 
-In the [procession study](../studies/13-procession.md), the Latin
-[a Patre et Filio](../../sources/catalog.json#L222) in the Quicumque
-gives a direct grant of `proceeds(spirit,word)` when “from” applies to
-each name. That reading leaves the number of principles open.
+Two documents in the [procession study](../studies/13-procession.md)
+agree that the Holy Spirit proceeds from the Son. On the Quicumque
+card, `proceeds(spirit,word)` appears under **Direct signed grants**
+because the editor reads [a Patre et Filio](../../sources/catalog.json#L222)
+as applying “from” to each name. That leaves the number of principles open.
 
-[Augustine’s *unum principium*](../../sources/catalog.json#L239)
-gives the count of one. How does the Son enter the proof? At V.14.15
-the [editorial reading](../../sources/13-procession/README.md) takes
-Father and Son together as the origin of the Spirit. The rule `jointson`
-uses `jointorigin(spirit,father,word)` to reach the same answer as the
-creed. A reading confined to the count would lose that premise.
+[Augustine’s *unum principium*](../../sources/catalog.json#L239) counts
+one principle. On the `Augustine5` card, **Inferences from this document
+alone** shows where the Son enters. The [editorial reading](../../sources/13-procession/README.md)
+takes the preceding argument at V.14.15 to identify Father and Son
+together as the Spirit’s origin. From `jointorigin(spirit,father,word)`
+the rule `jointson` yields the creed’s answer. Restrict the passage
+to the count alone and the inference loses its premise.
 
 ## Build and check the collection
 
-The following examples run offline from the checkout root with Python
-3.10 or later and the standard library. The builder needs a new filename
-and refuses to replace an existing file.
+Run from the checkout root with Python 3.10 or later and the standard
+library. Choose a new filename for each build.
 
 ```sh
 python3.12 -B -m casaubon.collection --output collection.html
 python3.12 -B -m unittest tests.test_collection
 ```
 
-The builder needs permission to create a temporary directory in the
-destination directory and a filesystem that supports hard links. Before
-creating the final name with a hard link, the builder checks that the
-stream accepted every character and that the file closed successfully.
-If another writer claims that name first, their file stays intact.
+Open `collection.html` offline in a modern browser with JavaScript
+enabled. No server is needed. Edition addresses are copyable text.
+Rebuild after source changes. After `from casaubon.collection import render`,
+`render()` returns the same HTML as a Unicode string.
 
-If writing or closing the temporary file fails, the error names the
-requested output and gives the underlying cause. If the stream accepts
-only part of the page, the `incomplete collection` message gives the
-character count. In either case the builder removes its temporary files
-and exits with status 2. Once the cause is fixed, the same command can
-use the same filename if it is still free. An abrupt interruption can
-leave temporary files behind.
+The builder needs permission to create a temporary directory beside
+the output. It checks for a complete write and successful close before
+creating the final name with a hard link. This requires filesystem
+support and protects any file another writer creates there first.
 
-`collection.html` opens in a modern browser with JavaScript enabled.
-It needs no server or connection. Edition addresses are copyable text.
-Source changes require a fresh build. In Python, after
-`from casaubon.collection import render`, `render()` returns the same
-HTML as a Unicode string.
+Write or close errors report the requested path and cause. For a partial
+write, `incomplete collection` gives the character count. The builder
+removes temporary files and exits with status 2. After fixing the cause,
+retry with the same name if still free. Abrupt interruption can leave
+temporary files behind.
 
 The page shows recorded judgments and single-document deductions.
-New questions run in the interpreter. The first pair tests the same
-claim against each document separately.
+Ask new questions in the interpreter. The first two commands check
+the disputed claim separately against the letter and the creed.
 
 ```sh
 python3.12 -B -m casaubon source Arius 'priorabsence(word)'  # SUPPORTED
@@ -108,26 +115,24 @@ python3.12 -B -m casaubon source 325 '!created(word)'
 python3.12 -B -m casaubon run 07
 ```
 
-The third question asks about a signed denial. In **Transcriptions**,
-either `ομοουσιον` or `ὁμοούσιον` finds
-`collection.html#transcription-nicaea-son`. The [Greek clause](../../sources/catalog.json#L33)
-has *οὐ ποιηθέντα*, glossed “not made.” Taking making as creation gives
-`!created(word)`. Its link opens `#claim-!created(word)`, which asks
-`Reader ? !created(word)`. The **325** link
-opens `#document-325`, where *Profession §1* is the registry locator
-for the edition’s *Profession, clause on the Son*. The [Latin rendering, nicaea-latin](../../sources/catalog.json#L49)
-shares the Greek mapping and adds no independent premises.
+The third command asks about a denial. In **Transcriptions**, both
+`ομοουσιον` and `ὁμοούσιον` find `collection.html#transcription-nicaea-son`.
+The [Greek clause](../../sources/catalog.json#L33) includes *οὐ ποιηθέντα*,
+“not made.” Reading making as creation gives `!created(word)`.
+Follow `#claim-!created(word)` for `Reader ? !created(word)` or **325**
+for `#document-325`. There *Profession §1* is the registry locator for
+the edition’s *Profession, clause on the Son*. The [Latin rendering, nicaea-latin](../../sources/catalog.json#L49)
+shares this mapping and adds no independent premises.
 
 ## Follow and print a reading tour
 
-**Reading tours** (`collection.html#tours`) holds one typed question
-fixed along each path. Each answer uses one whole mapped document,
-without speaker commitments or pooling. `OPEN` is relative to that
-fragment and the rules. A direct grant can also have an alternative proof.
+Each path in **Reading tours** (`collection.html#tours`) puts one
+question to successive documents. Each answer uses all the grants mapped
+to that document alone, without speaker commitments or pooling. `OPEN`
+means neither sign follows from that fragment under the rules.
 
-On a fresh `collection.html` page, five presses of Tab reach **Reading
-tours**. Enter brings the **Reading tours** heading into view and gives
-it keyboard focus. The next Tab reaches **Person**, the first path.
+On a fresh page, press Tab five times and Enter to bring **Reading tours**
+into view and focus its heading. Tab again to reach **Person**.
 
 | Start | Question | What changes along the path |
 | --- | --- | --- |
@@ -135,10 +140,11 @@ it keyboard focus. The next Tab reaches **Person**, the first path.
 | `collection.html#tour-nature` | `count(natures,two)` | [Vincent14](../../sources/catalog.json#L286) grants union without fixing a number. The [Definition under 451](../../sources/catalog.json#L157) supplies the count in the [Chalcedon study](../studies/05-chalcedon.md). |
 | `collection.html#tour-procession` | `proceeds(spirit,word)` | [John1526](../../sources/catalog.json#L207) names the Father and leaves the Son’s participation open. Quicumque and Augustine5 [agree on different grounds](#what-does-agreement-establish). |
 
-The [person](../../sources/04-ephesus/README.md) and [nature](../../sources/05-chalcedon/README.md)
-case notes explain the mappings. For the last two stops on procession,
-the following commands reproduce the direct grant and the inference at
-`collection.html#stop-augustine-principle`.
+Leo’s route from crucifixion to suffering is also available to Cyril,
+even though his card lists suffering as a direct grant. The [person](../../sources/04-ephesus/README.md)
+and [nature](../../sources/05-chalcedon/README.md) notes explain the
+mappings. On the procession tour these commands check the creed’s grant
+and the inference at `collection.html#stop-augustine-principle`.
 
 ```sh
 python3.12 -B -m casaubon source Quicumque 'proceeds(spirit,word)'
@@ -153,13 +159,13 @@ return there. The four list filters leave the outline unchanged. The
 browser’s Print command on the outline prints all three paths with stop
 IDs, excerpts, locators and questions. Printing a linked card gives that card.
 
-These eight editorial stops use catalog IDs, independent of display order.
-For example, `collection.html#stop-leo-cross` keeps its work link, excerpt
-and locator if the transcription loses its document mapping. The answer
-then reads **Unavailable · no document mapping.** If the transcription
-itself is missing, the bookmark still opens the stop, which reads
-**Unavailable · transcription missing.** There is no link to a missing
-transcription. Neither case gives a document link or a verdict.
+The eight stops use catalog IDs, so reordering entries preserves
+bookmarks. If `leo-cross` loses its document mapping,
+`collection.html#stop-leo-cross` keeps the work link, excerpt and locator
+but reads **Unavailable · no document mapping.** If the transcription
+itself disappears, the stop omits the work link and reads
+**Unavailable · transcription missing.** Neither case gives a document
+link or verdict.
 
 ## Navigate and check the scope
 
@@ -167,19 +173,16 @@ Tab moves to a list or link and Enter opens it. Each list remembers its
 own filter during the page session. With `zzz` in the filter, Tab reaches
 **Clear** and Enter restores the list.
 
-Why does `she` find only `arius-before` in **Transcriptions**?
-The letters occur in “established” in the editorial gloss. On the
-`arius-ages` card, the heading “Editorial gloss” ends in *s* and
-the gloss begins with “He”. A match cannot cross that
-boundary. Headings, paragraphs, quotations and list items are separate
-searchable blocks. The filter includes notes, link text and the contents
-of closed disclosures, so a match can come from outside the transcription.
-It shows all matching cards and ignores case, combining marks and the
-distinction between final and medial sigma.
+In **Transcriptions**, `she` finds only `arius-before`, in “established”
+in the editorial gloss. On `arius-ages`, the final *s* of “Editorial gloss”
+and the opening “He” belong to separate blocks. Matches stay within
+headings, paragraphs, quotations or list items. The filter searches
+notes, links and closed disclosures too. It shows every match, ignoring
+case, combining marks and the distinction between final and medial sigma.
 
-Back and Forward navigate entries and lists. A fragment bookmark opens
-an item independently of filters. Keys are case-sensitive. An unknown
-fragment shows a warning and leaves all four lists available.
+Back and Forward navigate entries and lists. Bookmarks bypass filters.
+Keys are case-sensitive. Unknown fragments leave all four lists available
+and show a warning.
 
 ### Bookmark a judgment
 
@@ -197,23 +200,22 @@ move before reusing a bookmark.
 
 ### What the lists cover
 
-* **Cases** (`#cases`) shows definitions separately from all selections
-  during replay, including temporary and supplementary ones. See
-  `#case-09` for reuse of 381. A selection list does not imply simultaneous
-  acceptance. In `#case-10` only hypothetical commitments supply premises.
-  The pooled question combines voices for one turn. Comparing document
-  entries keeps their premises separate.
-* **Documents** (`#documents`) includes `#document-681` without a
-  transcription. Absence of a transcription says nothing about derivability.
-* **Transcriptions** (`#transcriptions`) links only the exact grants
-  selected by each catalog record. The registry may supply others.
-* **Claims** (`#claims`) indexes signed grants, consequences of individual
-  documents and replayed judgment questions. This excludes unused
-  combinations of terms. A document appears under inferences only when
-  the claim is absent from its direct grants. The interpreter retains
-  one proof per sign. A judgment before commitment precedes the addition
-  of that hypothetical claim. OPEN concerns only that turn's fragment.
-  Denial differs from a constructive proof of impossibility.
+* **Cases** (`#cases`) separates definitions from selections, including
+  temporary and supplementary ones. Case `#case-09` reuses 381. In
+  `#case-10` only hypothetical commitments supply premises. Pooling
+  combines voices for one question. Comparing document cards keeps
+  their premises separate.
+* **Documents** (`#documents`) includes `#document-681`. A missing
+  transcription says nothing about what follows from the document.
+* **Transcriptions** (`#transcriptions`) links only the grants selected
+  for each excerpt. The registry may supply others.
+* **Claims** (`#claims`) covers signed grants, single-document consequences
+  and replayed judgment questions, excluding unused combinations of terms.
+  A document appears under inferences only if it lacks the direct grant.
+  The interpreter keeps one proof per sign. A verdict before commitment
+  excludes the proposed addition. `OPEN` concerns only that turn’s evidence
+  and rules. A denial differs from a constructive proof that the affirmation
+  cannot be derived.
 
 The page uses [Python replay](../../casaubon/dialogue.py). Forward closure
 and backward certificates use the same premises and rules. [Agda](../../agda/README.md)

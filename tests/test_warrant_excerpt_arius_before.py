@@ -29,6 +29,13 @@ class AriusBeforeTests(unittest.TestCase):
         self.assertEqual(additions(both, AGES), free)
         self.assertEqual(additions(both, BEGETTING), close)
 
+        no_priority = crosswalk.PassageReading(
+            without_links=section_four.without_links, without_grants={("Arius", AGES)})
+        self.assertEqual(additions(no_priority, AGES), ())
+        self.assertEqual(additions(no_priority, AGES, BEGETTING), ())
+        self.assertEqual(additions(no_priority, BEGETTING), close)
+        self.assertEqual(additions(no_priority, ABSENCE), free)
+
         local = {p: entry.id for entry in catalog.load() if entry.document == "Arius"
                  for p in entry.grants if (entry.id, p) not in section_four.without_links}
         self.assertEqual(local, {ABSENCE: "arius-before"})

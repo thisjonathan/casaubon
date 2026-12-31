@@ -1,5 +1,6 @@
 """Trace which passage cycles survive both closure and identification of witnesses."""
 from itertools import combinations
+from math import comb, prod
 import unittest
 
 from casaubon import agreement
@@ -8,8 +9,8 @@ from tests.test_agreement_topology import GRANTS, T, close, dimension, measure, 
 
 
 def passage_grants():
-    return {(d, label): frozenset(g for g, ref in doc.claims.items() if ref == label)
-            for d, doc in DOCS.items() for label in set(doc.claims.values())}
+    return {(d, label): grants for d, doc in DOCS.items()
+            for label, grants in doc.passage_grants().items()}
 
 
 def layers(grants):
@@ -61,6 +62,50 @@ def census(sources, target, parent):
 
 
 class PassageScale(unittest.TestCase):
+    def test_global_class_over_all_within_document_partitions(self):
+        # Choose the block of a distinguished passage, then partition the rest.
+        def bell(n):
+            return sum(comb(n - 1, i) * bell(i) for i in range(n)) if n else 1
+
+        self.assertEqual(prod(bell(len(d.passage_grants())) for d in DOCS.values()), 259840)
+        target = skeleton(GRANTS, True)
+        self.assertEqual(len(target), 65)
+        full = faces(target, target)
+        self.assertEqual(measure(full)[0], 1)
+        rim = ("381", "382", "Quicumque")
+        self.assertEqual(agreement.triangle_class(full, rim), "nonzero")
+        edge = ("382", "Quicumque")
+        self.assertFalse(any(len(f) == 3 and set(edge) <= set(f) for f in full))
+
+        # Every subdivision keeping 381 split maps through this maximal source.
+        split = {(k, ""): row for k, row in GRANTS.items() if k != "381"}
+        articles = DOCS["381"].passage_grants()
+        self.assertEqual(len(articles), 2)
+        split.update({("381", loc): row for loc, row in articles.items()})
+        source = faces(skeleton(split, True), target)
+        self.assertEqual(agreement.map_rank(source, full, {k: k[0] for k in split}), 0)
+        bridge = tuple((k, "") for k in edge)
+        self.assertIn(bridge, source)
+        components = agreement.components(source - {bridge})
+        self.assertFalse(any(set(bridge) <= set(c) for c in components))
+
+        # These pairs of direct grants sit together in a single block even
+        # at the finest allowed division once 381 is joined. No larger block
+        # within a document can make either grant dispensable.
+        essence = "sameessence(word,father)"
+        uncreated, origin = "!created(spirit)", "proceeds(spirit,father)"
+        for key, required in zip(rim, ({essence, origin}, {essence, uncreated},
+                                       {origin, uncreated}), strict=True):
+            blocks = [GRANTS[key]] if key == "381" else DOCS[key].passage_grants().values()
+            self.assertTrue(any(required <= row for row in blocks))
+            for sign in required:
+                self.assertNotIn(sign, close(GRANTS[key] - {sign}))
+
+        for sign, expected in (("count(essences,one)", 1), (essence, 0)):
+            trial = {**GRANTS, "Quicumque": GRANTS["Quicumque"] | {sign}}
+            layer = skeleton(trial, True)
+            self.assertEqual(measure(faces(layer, layer))[0], expected)
+
     def test_all_triples(self):
         passages = passage_grants()
         self.assertEqual((len(passages), sum(map(len, passages.values()))), (37, 114))

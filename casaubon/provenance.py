@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict, namedtuple
 from collections.abc import Mapping
 from graphlib import TopologicalSorter
+from itertools import product
 import json
 import sys
 
@@ -14,6 +15,31 @@ from .theory import minimal
 
 DEFAULT_LIMIT = 10
 _Branch = namedtuple("_Branch", "claim choice children")
+
+
+def passage_routes(routes, budget):
+    """Project minimal grant routes, charging only additional locator choices.
+
+    Labels stay in the route. Two distinct grants may choose the same
+    passage, so minimize only after making all independent choices.
+    """
+    expanded = []
+    for route in routes:
+        choices = []
+        count = 1
+        for item in route:
+            if isinstance(item, str):
+                options = [item]
+            else:
+                key, sign = item
+                options = [(key, loc) for p, loc in DOCS[key].grant_locations() if p == sign]
+            count *= len(options)
+            choices.append(options)
+        if count - 1 > budget:
+            return None, budget
+        budget -= count - 1
+        expanded.extend(product(*choices))
+    return minimal(expanded), budget
 
 
 def voice_trace(reading, claim, *, speaker=None):
@@ -46,7 +72,7 @@ def build_graph(docs=(), local=None):
         if code not in DOCS:
             raise ValueError(f"Unknown document {code!r}.")
         doc = DOCS[code]
-        for claim, locator in doc.claims.items():
+        for claim, locator in doc.grant_locations():
             steps[claim].append(dict(document=code, locator=locator, url=doc.url))
     if local is None:
         local = {}

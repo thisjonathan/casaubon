@@ -1,40 +1,36 @@
 # Casaubon
 
-Cyril of Alexandria asks his readers to affirm that the
-[Word of God](docs/glossary/theology.md#the-word) suffered in the flesh
-and that he was crucified in the flesh. If crucifixion implies
-suffering, does a summary need both clauses?
+Cyril of Alexandria says that the [Word of God](docs/glossary/theology.md#the-word)
+suffered in the flesh and was crucified in the flesh. If crucifixion
+implies suffering, an editor might be tempted to cut the first clause.
+What would a historian lose?
 
-For a reader asking what follows from the passage, the second clause
-alone will do. For a reader comparing Cyril with Gregory of Nazianzus,
-the first may be indispensable. On the reading we explore here,
-**the shorter version preserves every conclusion but loses a shared
-argument**.
+We could still conclude that Christ suffered. But if our next question
+is what grounds Cyril and Gregory of Nazianzus shared for saying so,
+the very words we cut may be the ones we need.
 
-Casaubon is a research tool for studying the history of theological
-arguments. It takes no position on the truth of the doctrines it
-examines. A proof here shows what follows from a particular reading
-of a text under stated assumptions.
+**Casaubon studies what happens to arguments as people quote, shorten
+and reinterpret them.** It lets readers try different readings of a
+passage and trace what follows from each. The project takes no position
+on the truth of the theological doctrines it examines.
 
 [Where to start](#where-to-start) · [Who is the “we” in Genesis?](#who-is-the-we-in-genesis) · [Historical readings](docs/history/README.md) · [Research findings](docs/research/README.md) · [Interactive atlas](docs/atlas.html) · [Glossary](docs/glossary/theology.md)
 
 ## A triangle of agreements
 
 In [Letter 101](docs/studies/12-gregory.md), Gregory describes Christ
-as *capable of suffering* in the flesh. Does the letter also affirm
-that Christ *did suffer*? The adjective alone leaves that question
-open. If the wider argument warrants that reading, Gregory and
-Cyril both affirm directly what we could have inferred from
-Cyril’s second clause.
+as *capable of suffering* in the flesh. The adjective alone leaves
+open whether Christ *did suffer*. Suppose Gregory’s wider argument
+warrants that stronger reading. We can then cite both authors directly
+for the event, even if Gregory says nothing here about crucifixion.
 
-That second clause connects Cyril’s [Twelfth Anathema](docs/research/agreement-topology.md#three-witnesses-three-grounds)
-to a third witness. Both Cyril and the Second Council of
-Constantinople affirm the crucifixion, so the same inference is
-available to both. In our initial reading of the council we record
-the crucifixion but leave suffering to be inferred. Gregory and the
-council then have no common proof of Christ’s suffering. They do,
-however, agree about the identity of the child Mary bore. Both
-call her [*Theotokos*](docs/glossary/theology.md#theotokos),
+The second clause of Cyril’s [Twelfth Anathema](docs/research/agreement-topology.md#three-witnesses-three-grounds)
+connects him to a third witness. Cyril and the Second Council of
+Constantinople both affirm the crucifixion. In our first reading
+of the council we infer suffering from that statement. Gregory and
+the council therefore agree that Christ suffered, though they reach
+that conclusion on different grounds. What they share directly is
+another claim altogether. Both call Mary [*Theotokos*](docs/glossary/theology.md#theotokos),
 Mother of God.
 
 ```mermaid
@@ -83,6 +79,9 @@ would miss the change.
 
 ## Who is the “we” in Genesis?
 
+If a short quotation can hide a shared argument, can a longer one
+make two arguments look like one? Consider a dispute over a pronoun.
+
 “Let **us** make a human being,” God says in [Genesis 1:26](docs/history/divine-plurals.md).
 One verse later the narrator switches to the singular, “and **he**
 created.” How did these two forms come to stand side by side? Whatever
@@ -101,11 +100,9 @@ a woman and the divine presence all take part.
 Does the second answer explain the plural? **Only if “let us make”
 can look ahead to later generations.** Casaubon lets us
 [try the reading both ways](tests/test_warrant_adequacy.py).
-If we allow it, a summary of Samlai’s two replies can both answer
-the objection and explain the wording. Yet **neither reply does both**.
-Where shortening Cyril hid an argument two witnesses shared,
-combining Samlai’s replies makes it easy to credit him with a single
-answer he never gives in this exchange.
+On that reading, a summary that combines Samlai’s two replies can
+refute the objection and explain the wording. **Neither audience heard
+that argument in full.**
 
 Would the plural at least imply a second worker? In [a passage preserved by
 Eusebius](docs/history/divine-plurals.md#the-sculptors-self-address),
@@ -129,13 +126,12 @@ each accepted the other’s explanation. Those who said “one” meant
 the divine essence shared by Father, Son and Spirit, while those who
 said “three” were counting the persons themselves.
 
-The bishops at Alexandria could ask the speakers what they meant.
-How can we study a dispute when no such explanation survives?
-Casaubon’s [type system](docs/language.md) lets us specify what
-each speaker might be counting and trace the consequences of each
-choice. If both count essences, one rules out three. If they count
-different things, their answers can stand together. The case for
-choosing between those readings still rests on the texts.
+The bishops could ask the speakers what they meant. When no such
+explanation survives, Casaubon’s [type system](docs/language.md) lets us
+try each reading in turn. If both speakers count essences, they
+contradict each other. If one counts persons and the other essences,
+the contradiction disappears. Deciding which reading fits the exchange
+takes us back to the texts.
 
 The [reader’s glossary](docs/glossary/theology.md) introduces the
 terms behind these debates, from *Theotokos* to the difference
@@ -159,33 +155,37 @@ below follows a different question through the collection.
 
 ## Selected studies
 
-How can 96 different profiles of evidence give the same five answers?
-The [Quotient view](docs/visualize.md#what-can-another-question-distinguish)
-follows the questions that distinguish them.
+Sometimes a calculation suggests **where to read next**. Could Mary’s
+title “Mother of God”, together with the union of the Word and humanity,
+establish that Christ was one person? Of 231 pairs of excerpts, only the
+pairing of Gregory and Vincent yields a new conclusion under that rule.
+In [the next chapter of Vincent](docs/history/gregory-and-vincent.md)
+we find the argument running the other way. Vincent starts from the
+unity of Christ’s person to explain Mary’s title.
+
+How much evidence can a handful of answers conceal? In one experiment,
+96 different combinations of proofs yield the same five affirmations. The
+[Quotient view](docs/visualize.md#what-can-another-question-distinguish)
+shows how further questions separate them.
 
 ```sh
 python3.12 -B -m casaubon visualize quotient -o positions.html
 ```
 
-Of the 22 fragments in the collection, just two suffice to distinguish
-every pair of meanings of the same phrase. Preserving those distinctions
-after the loss of any one fragment takes five. The study of
-[which witnesses distinguish the readings](docs/research/witnesses.md)
-traces the difference to a handful of passages where the evidence for
-one reading survives and the evidence for another falls silent.
+Three further questions from the [research series](docs/research/README.md)
+and the case studies illustrate how the choice of evidence matters.
 
-The [research series](docs/research/README.md) also asks what we can
-learn by reading documents together. [When is a verdict enough to
-share?](docs/research/theory.md) explains why, under our present rules,
-every affirmation or denial derivable from a collection already follows
-from one of its members. A proposed inference about the Spirit upsets
-that result while leaving every document’s individual answers intact.
-
-[What is restored in the universal return?](docs/studies/14-restoration.md)
-takes up a different question. If human nature is restored, what follows
-about the disposition of each individual will? This exploratory fourteenth
-study compares three translated passages with a constructed position
-outside the registered dialogues.
+* [Which witnesses distinguish the readings?](docs/research/witnesses.md)
+  Two of the 22 fragments suffice for all seven disputed phrases. Keeping
+  every distinction after the loss of any one fragment takes five.
+* [Can we prove more by reading documents together?](docs/research/theory.md)
+  Under the current rules every conclusion already follows from one
+  fragment. A proposed inference about the Spirit changes that result
+  while leaving each fragment’s answers intact.
+* [What is restored in the universal return?](docs/studies/14-restoration.md)
+  Does restoring human nature heal each individual will? This exploratory
+  study compares three translated passages with a constructed position
+  outside the registered dialogues.
 
 | Study | Finding | From text to proof |
 | --- | --- | --- |

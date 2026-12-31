@@ -2,43 +2,35 @@
 
 [Research guides](README.md) · [The type system](language.md) · [Studies by question](studies/README.md)
 
-How could those who confessed one *hypostasis* at Alexandria accept
-the account of those who confessed three? Once the parties explained
-what they counted, one proved to be the number of essences and three
-the number of personal subsistences. Could a distinction of senses
-also reconcile one will with two?
+At Alexandria in 362, bishops heard some Christians confess one
+*hypostasis* and others three. According to Athanasius, each party
+accepted the other’s explanation. If both had been counting the
+same thing, one of them would have had to give way.
 
-The Cairo agreement ascribes one personal will to the acting subject
-while counting two natural wills. The clauses selected from
-Constantinople III likewise count two natural wills, but even when
-we distinguish a personal will from a natural faculty, those clauses
-leave the personal count undecided. Cairo thus shows us how someone
-could affirm both counts without telling us that the council did.
+Could a distinction of senses also reconcile one will in Christ
+with two? The Cairo agreement of 2014 shows how both counts can stand.
+Whether Constantinople III had already given that answer depends
+on what we can attribute to the bishops themselves.
 
-How far we can carry an argument from one passage to another depends
-on **who is speaking, what is being counted and to whom a predicate
-belongs**.
-
-The dates follow the [local source notes](../sources/README.md#reading-order). Each council or
-agreement gives us a question to put to earlier and later witnesses
-alike. The case numbers identify reproducible studies and imply no
-order of composition or historical influence.
+The dates follow the [local source notes](../sources/README.md#reading-order).
+Case numbers identify studies we can replay in Casaubon. Neither
+sequence tells us who read whom.
 
 ## 325–382 · Who affirms the words?
 
-Why do we find *οὐκ ἦν*, “he was not,” in the creed of
-[Nicaea in 325](studies/01-nicaea.md)? In case 01 these words express a claim
-about the Son’s absence before generation that
-[Arius to Eusebius of Nicomedia, §4](../sources/catalog.json#L18-L31)
-affirms and the council quotes to condemn. Casaubon therefore
-records the affirmation as `priorabsence(word)` for `Arius` and
-the denial as `!priorabsence(word)` for
+To find what the bishops at [Nicaea in 325](studies/01-nicaea.md)
+affirmed about the Son, we have to distinguish two voices in their
+creed. The words *οὐκ ἦν*, “he was not,” occur also in
+[Arius to Eusebius of Nicomedia, §4](../sources/catalog.json#L18-L31).
+Arius says the Son did not exist before the Father begot him.
+The bishops quote that claim to condemn it. Case 01 records
+`priorabsence(word)` for `Arius` and marks the denial with
+`!` in `!priorabsence(word)` for
 [`325`, Closing anathemas §2](../sources/01-nicaea/case.json#L14-L16).
 
-Even the name at the head of a work can mislead us about the voice
-we hear. Both *De decretis* headers name Athanasius and give chapters
-41 and 42. Yet the sender who addresses
-[the church at Nicomedia](history/nicomedia.md) in
+Even the name at the head of a work can mislead us. Both *De decretis*
+headers name Athanasius and give chapters 41 and 42, yet the sender
+who addresses [the church at Nicomedia](history/nicomedia.md) in
 [Greek 1.1](../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L115-L121)
 and [Latin 1.1](../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L112-L118)
 is Constantine. His account of the will in 1.3 turns on
@@ -51,68 +43,72 @@ notice leaves their original recipients unnamed.
 Only the Greek continues to [2.1](../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L368-L378),
 where Constantine invokes conciliar agreement in a warning to
 Theodotus. Since the warning leaves the content of that agreement
-unstated, case 01 draws the claim that the Word shares the Father’s
-essence, `sameessence(word,father)`, from the
+unstated, case 01 draws the claim that the Word, God’s Son,
+shares the Father’s essence, `sameessence(word,father)`, from the
 [profession §1](../sources/01-nicaea/case.json#L8-L13).
 
-When Athanasius does speak in his own name,
+Even when Athanasius writes in his own name,
 [whose claim follows?](history/countervoice.md) In
 [*Against the Arians* I §11](../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L508-L530)
-he introduces the claim of the Son’s prior absence with
-*γράφοντες εἰρήκατε* (“you said in writing”). To take the report
-for assent would put Athanasius on Arius’s side. The plural assigns
-the claim to his opponents, though it cannot by itself identify his source
-as Arius’s letter. In the second oration Athanasius disputes
-[what Wisdom says about herself](history/made-and-begotten.md)
-and in the third [what “one” means in the Son’s prayer](history/oneness.md).
+he introduces the claim of the Son’s prior absence with *γράφοντες εἰρήκατε*
+(“you said in writing”). The plural assigns the claim to his
+opponents without identifying his source as Arius’s letter.
+[Eusebius of Caesarea](history/two-speakers.md) claims to refute
+Marcellus by quotation alone, yet his introduction tells us what
+Marcellus meant to disprove.
 
-How much can [Eusebius of Caesarea say by quotation alone](history/two-speakers.md)?
+In his second oration Athanasius disputes
+[what Wisdom says about herself](history/made-and-begotten.md).
+In the third, even knowing who speaks leaves a difficulty about
+[what “one” means in the Son’s prayer](history/oneness.md).
+If the Son asks that believers be one as he and the Father are one,
+must they too share the Father’s essence? Athanasius distinguishes
+the unity believers can acquire in disposition from the unity the
+Son has by nature.
 
-At [Alexandria in 362](studies/02-hypostasis.md) the difficulty runs
-the other way. Where the same words concealed disagreement at Nicaea,
-the difference between one and three *hypostases* seems to preclude
-agreement. Yet each party accepts the other’s explanation. Those who
-say one mean the essence that Father, Son and Spirit share, while
-those who say three distinguish personal subsistences.
+At [Alexandria in 362](studies/02-hypostasis.md) the speakers
+themselves distinguish two senses of *hypostasis*. Those who say
+one mean what Father, Son and Spirit share, the divine essence.
+Those who say three count the persons themselves, or personal
+subsistences. Accepting the other party’s explanation need not mean
+adopting its vocabulary.
 
-How much of that explanation can we recover from Tertullian’s
-earlier Latin *tres unum sunt*? The local reading takes the unity
-Tertullian describes as one essence. In Casaubon an exact count
-excludes any other number for the same thing, so both passages
-rule out three essences. The force of *tres* is another matter.
+Tertullian’s earlier Latin *tres unum sunt* puts both numbers
+side by side. His gloss on John 10:30 gives us reason to take
+*unum* as unity of substance. Does *tres* give us equal reason
+to supply the noun *persons*?
 
 | Reading of “three hypostases” | Claim | Tertullian (`Tert25`) | Alexandria (`362`) |
 | --- | --- | --- | --- |
 | Three essences | `count(essences,three)` | OPPOSED | OPPOSED |
 | Three personal subsistences | `count(hypostases,three)` | OPEN | SUPPORTED |
 
-The speakers’ own explanation at Alexandria warrants our reading
-of three *hypostases* as three personal subsistences. To supply the
-same technical sense for *tres* would conceal the difference in the
-second row. The selected Latin, as read here, neither establishes
-that count nor rules it out. This is the force of OPEN throughout
-these comparisons. It marks the limit of the selected passages and
-rules, leaving Tertullian’s views beyond the excerpt undecided.
+Both passages as read here give one essence, which rules out
+three essences because Casaubon treats these counts as exact. Only at
+Alexandria do we have the speakers’ explanation for the second
+row. Reading that technical sense into *tres* would turn OPEN
+into SUPPORTED. Throughout these comparisons OPEN means that the
+selected passages and rules warrant neither the claim nor its denial.
+Tertullian’s views beyond the excerpt remain a separate question.
 
 ```sh
 python3 -m casaubon.readings 'three hypostases' Tert25 362
 ```
 
-Even when a speaker endorses the words he quotes, we have to ask
-where the quotation ends and his own inference begins. In
+On the Alexandrian account the Spirit shares the one divine
+essence. What reason does Gregory of Nazianzus give for excluding
+the Spirit from the ranks of creatures? In
 [Oration 31 §8](../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L730-L744)
-Gregory of Nazianzus appeals to the Saviour’s words about procession
-from the Father. Where [John 15:26](../sources/_texts/john-wh.txt#L681)
+he quotes the Saviour on the Spirit’s procession from the Father.
+Where [John 15:26](../sources/_texts/john-wh.txt#L681)
 goes on to speak of testimony, Gregory draws a conclusion about the
 Spirit from the source of procession, *οὐ κτίσμα* (“no creature”).
 The printed text repeats the verb of procession just where Gregory
 passes from quotation to inference, though the apparatus records
 the omission of the second occurrence in *f*.
 
-If we took Gregory’s conclusion to follow wherever the procession
-clause occurs, we would settle the question of the Spirit’s
-createdness too soon at
-[Constantinople, case 03](studies/03-constantinople.md).
+Does the creed of [Constantinople, case 03](studies/03-constantinople.md),
+give us Gregory’s conclusion along with the clause he quotes?
 The [`381` Spirit clause](../sources/03-constantinople/case.json#L15-L18)
 grants procession from the Father, `proceeds(spirit,father)`, and
 worship with Father and Son, `coworship(spirit)`. Even together
@@ -124,16 +120,23 @@ of the letter supplies the denial `!created(spirit)` directly. The
 passages leave the relative order of the oration and the creed
 uncertain and establish no borrowing.
 
-Gregory explores the limits of such arguments across the orations.
-Oration 27 asks [who may reason about God, and when](history/reasoning-about-god.md),
-Oration 28 [what lies beyond our grasp](history/negative-language.md),
-Oration 29 [when the Son was begotten](history/generation.md)
-and [what the name “Father” implies](history/relational-language.md),
-Oration 30 [whom the Son brings back](history/names.md)
-and Oration 31 §29 [why the Spirit is called Lord](history/spirit-names.md).
-Gregory’s argument in §12 invites comparison with
-[Athanasius on “all things” in John 1:3](history/quotation-john.md).
-At the close of Oration 31, [how far can an image take the argument?](history/image-model.md)
+In Oration 31 §12 Gregory concedes that *if* the Spirit came into
+being, it was through Christ. As in
+[Athanasius on “all things” in John 1:3](history/quotation-john.md),
+the question is who belongs among the things that came into being.
+In §29 Gregory argues from the names the Spirit shares with God
+as he explains [why the Spirit is called Lord](history/spirit-names.md).
+
+Elsewhere Gregory asks [what the name “Father” implies](history/relational-language.md)
+in Oration 29 and distinguishes the Son’s titles in Oration 30 by
+asking [whom the Son brings back](history/names.md). His opening
+orations set limits to the inquiry. Oration 27 considers
+[who may reason about God, and when](history/reasoning-about-god.md)
+and Oration 28 [what lies beyond our grasp](history/negative-language.md).
+Those limits come into play when Gregory asks in Oration 29
+[when the Son was begotten](history/generation.md)
+and at the close of Oration 31
+[how far an image can take the argument](history/image-model.md).
 
 ### Reading the passages offline
 
@@ -163,154 +166,157 @@ files were consulted.
 
 ## 431–553 · Who was born, and in what respect?
 
-At Alexandria one essence was common to three. For Cyril at
-[Ephesus](studies/04-ephesus.md) it is the person who is one. The child
-Mary bore is the Word. Since the Word is divine, does calling Mary
-*Theotokos* commit Cyril to saying that she gave divinity its
-beginning?
+At Alexandria three persons shared one essence. For Cyril of
+Alexandria at [Ephesus](studies/04-ephesus.md), what matters is that
+two names belong to one person. Mary’s child is the Word, the
+divine Son. If Cyril calls Mary *Theotokos*, Mother of God, must
+he concede that she gave divinity its beginning?
 
-In Cyril’s argument as we reconstruct it, we can change the name
-of the subject without changing the respect in which he was born.
-If Mary bore the child in his humanity and the child is the Word,
-then she bore the Word in his humanity. That human birth, together
-with the Word’s divinity, establishes the title. Whether Mary gave
-divinity its beginning calls for a different predicate. Cyril can
-deny that she did and still call her *Theotokos*.
+On our reading of Cyril, changing the name of the person Mary
+bore leaves the manner of his birth untouched. She bore the child
+in his humanity, so she bore the Word in his humanity. His divinity
+explains the title. Cyril can deny that Mary brought that divinity
+into being.
 
-Who suffered? The question arises also in
+The same distinction lets Cyril say that the Word suffered in his
+humanity if the child suffered in his humanity. The question of who
+suffered also arises in
 [Athanasius’s account of the offering](history/incarnation-agency.md).
-For Cyril, identifying the child with the Word allows him to attribute the child’s
-suffering to the Word in his humanity, provided we have grounds
-for saying that the child suffered. An earlier witness brings out
-the force of that proviso. In its reading of
-[Gregory’s Letter 101](studies/12-gregory.md)
-the catalog distinguishes the capacity to suffer in the flesh
-from the event itself. Knowing who could suffer still leaves us
-to establish that he did.
+But what establishes the event? In [Gregory’s Letter 101](studies/12-gregory.md)
+the words the catalog singles out describe a capacity to suffer in
+the flesh. The editor relies on the wider letter for the claim that
+Christ did suffer.
 
-What we can infer from Gregory’s maxim about healing likewise falls
-short of what he himself affirms. A reader who isolates the maxim
-in the dialogue leaves open whether the Word assumed a human mind,
-a point Gregory expressly affirms elsewhere in the letter.
+Gregory’s maxim about healing poses a similar problem. Whatever
+the Word does not take on remains unhealed. Under the dialogue’s rules
+this maxim alone leaves open whether the Word took on a human mind.
+Elsewhere in the letter Gregory affirms that he did.
 
-If we know who was born and who suffered, how much do we know
-about the union of natures? [Chalcedon in 451](studies/05-chalcedon.md)
-counts one subject and two natures. Under the present rules those
-counts alone leave open both fusion and division, each of which
-the council expressly excludes.
+Even a full account of what happened to one person leaves us
+to explain how humanity and divinity belong to him.
+[Chalcedon in 451](studies/05-chalcedon.md) counts one subject and
+two natures. Under the rules used here those counts alone leave
+open whether the natures blend beyond distinction or Christ divides
+into two subjects. The council expressly excludes both fusion and
+division.
 
-The force of the exclusions becomes clear in the
-[anathemas of 553](studies/06-one-nature.md), where
-“one incarnate nature” admits [three readings](language.md).
-As a count of natures, one conflicts with two. On the second reading,
-the phrase describes the union of the natures without fusion or division.
-The very denial of fusion that helps establish this reading defeats
-the third, on which the phrase means fusion itself.
+Those exclusions help us decide whether “one incarnate nature”
+can stand alongside two natures in the
+[anathemas of 553](studies/06-one-nature.md). Of the
+[three readings](language.md), only one makes the numeral decisive.
+An exact count of one conflicts with two. If the phrase describes
+how the natures are united, the denial of fusion helps establish
+union without fusion or division. On the third reading the phrase
+means fusion itself, so the same denial defeats it.
 
 ## What happened to Cyril’s argument about the Eucharist?
 
-Why did Christ take a child’s hand if his command could raise her?
-For Cyril the touch helps explain the Eucharist. In the seventh century
-Maximus the Confessor uses the same passage to discuss the number of
-Christ’s activities. [Command and touch](history/command-and-touch.md)
-traces the argument across four texts. The [reception of the Fathers](history/reception.md)
-also asks when Leo’s words could authorize a formula of faith.
+Why did Christ take a dead girl’s hand if his command could raise
+her? For Cyril the touch shows how Christ’s flesh gives life.
+If even contact with his hand could do so much, what might someone
+expect from receiving his body in the Eucharist?
+
+Here we can follow a later reader taking up Cyril’s very words.
+In the seventh century Maximus the Confessor has to explain how
+Cyril could speak of one activity through command and touch. Does
+*one* name the divine power that restores life by either means, or
+does it include the human act of reaching for the girl?
+[Command and touch](history/command-and-touch.md) follows that
+question through four works attributed to Maximus. The
+[reception of the Fathers](history/reception.md) also asks when
+Leo’s words could authorize a formula of faith.
 
 ## 680–787 · Whose act is it?
 
-When one subject acts in two natures, do we count wills by the
-subject or by the natures? In the
-[Exposition of Constantinople III](../sources/07-wills/README.md)
-the human will follows the divine. The agreement of the two natural
-wills presupposes their distinction. It is tempting to reason that
-since the acting subject is one, his personal will must also be one.
-Under the rules used here that inference needs a further premise.
-What, then, can we hear in [Gregory’s reading of the prayer about the cup](history/speech-and-will.md)?
+One person speaks and reaches out. Does it follow that he has one
+will? In the [Exposition of Constantinople III](../sources/07-wills/README.md)
+the bishops count two natural activities and two natural wills.
+The human will follows the divine, so their agreement presupposes
+their distinction. Under the rules used here, inferring one personal
+will from one acting subject would take a further premise.
+
+Counting speakers also leaves the question open. In
+[Gregory’s reading of the prayer about the cup](history/speech-and-will.md)
+the Son asks to be spared, yet asks that the Father’s will prevail.
+The prayer distinguishes the speaker from the Father he addresses
+without settling how many capacities for willing the Son himself has.
 
 At [Nicaea II in 787](studies/08-images.md) the question shifts from
-the agent to the recipient of honour. When someone venerates an
-image, the honour reaches the person represented. Does that allow
-us to speak of the image and the person as Cyril spoke of the child
-and the Word? Cyril could change the name of the subject because
-the child and the Word are one person. Representation gives us no
-such identity. Substituting the image for the person in a predicate
-of suffering would fail the type check before we could even ask what
-the council affirmed.
+the agent to the recipient of honour. Honour paid to an image reaches
+the person it depicts. Could we then exchange their names as Cyril
+exchanged the names of Mary’s child and the Word? Representation gives us
+no such identity. Asking whether the image suffered in the flesh
+puts an image where Casaubon requires a person, so the question
+fails the type check before we can consult the council.
 
 ## 1439 · How many principles?
 
-For Cyril, the child and the Word are two names for one person.
-Can two distinct persons count as one principle? The
-[Latin witnesses](studies/13-procession.md) bring that question at
-[Florence](studies/09-florence.md) into focus by taking us back to
-John 15:26. Where Gregory drew a conclusion about the Spirit,
-we are asking what follows about the source of procession.
+Two names can belong to one person, as Cyril argued. Could two
+distinct persons count as one source? At [Florence](studies/09-florence.md)
+Father and Son together form one principle of the Spirit’s eternal
+origin. The [Latin witnesses](studies/13-procession.md) help us
+separate the names from the count.
 
-The selected clause names the Father, but to take him as the
-exclusive source would require a further premise. Even the
-Quicumque, which names both Father and Son, leaves the number of
-principles undecided.
+Where Gregory asked what John 15:26 tells us about the Spirit,
+we can ask what it tells us about his source. The clause names
+the Father. To say the Father alone would take a further premise.
+Even the Latin creed known as the Quicumque, which names both
+Father and Son, leaves the number of principles undecided.
 
-Augustine’s *unum principium* and the Florentine formula give us
-the count of one. Can we reason back from the count to the names?
-In the
+Augustine’s *unum principium* gives the same count as the Florentine
+formula. Can we recover the names from the number? In the
 [worked example](README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
 the Son’s participation stays open as long as we have only
-*one principle*. Our reading of the wider passage in Augustine
-identifies Father and Son together as that one principle.
+*one principle*. It takes the surrounding argument in Augustine
+to identify Father and Son together as that one principle.
 
 ## 1994–2014 · What does a later agreement add?
 
-Agreement on a title can likewise leave its grounds in doubt.
-Our reading of the
+A later agreement can make an earlier argument hard to see. The
 [1994 declaration in the Ephesus comparison](../sources/04-ephesus/README.md)
-grants both Marian titles, *Theotokos* and *Christotokos*, directly.
-Beginning there would obscure the difference between Cyril and the
-reply attributed to Nestorius. For Cyril, identifying the child
-with the Word makes it possible to derive *Theotokos*. The selected
-reply leaves the title open because it does not establish that Mary
-bore the Word in his humanity.
+gives Mary both titles directly, *Theotokos* (Mother of God) and
+*Christotokos* (Mother of Christ). Cyril’s argument for *Theotokos*
+turned on whom Mary bore. The selected reply attributed
+to Nestorius accepts *Christotokos* but leaves *Theotokos* open.
+It lacks the premise that Mary bore the Word in his humanity.
 
-The [Cairo statement of 2014](studies/07-wills.md) affirms two natural
-wills and one personal will. How much of that account could we
-already justify from Constantinople III? Each column gives the
-answers from one document read on its own.
+The [Cairo statement of 2014](studies/07-wills.md) lets us return
+to the puzzle at Alexandria. How far does distinguishing two senses
+of “one will” take us before we need a second witness? Each column
+gives the answers from one document read on its own.
 
 | Reading of “one will” | Claim | Constantinople III (`681`) | Cairo (`2014`) |
 | --- | --- | --- | --- |
 | Natural faculty | `count(naturalwills,one)` | OPPOSED | OPPOSED |
 | Will of the acting subject | `count(personalwills,one)` | OPEN | SUPPORTED |
 
-Both witnesses count two natural faculties and so rule out a single
-natural will. Moving down the council’s column changes only the
-question. Once we ask about the will of the acting subject, the
-answer is OPEN. To reach SUPPORTED we have to move across the row,
-keeping the question fixed while changing the evidence. Cairo
-supplies the count of one personal will directly.
+Both witnesses exclude one natural will because each counts two.
+In the council’s column, changing the question to the will of the
+acting subject removes the objection. It still gives us no reason
+to affirm a single personal will. For that we have to move across
+the row to Cairo, where §8 supplies the count directly.
 
 ```sh
 python3 -m casaubon.readings 'one will' 681 2014
 ```
 
-The two tables look alike. In each, the witnesses agree in excluding
-one proposed count and only the later witness supplies the other.
-At Alexandria, though, the parties themselves explain how one and
-three can agree. Cairo shows how one and two can agree within its
-own account of the will. Reading the whole account back into
-Constantinople III would attribute to the council a premise that
-we owe to Cairo.
+In both tables only the later witness supplies the count in the
+second row. At Alexandria, though, the
+parties themselves explain how one and three can stand together.
+Cairo reconciles one and two within its own account of Christ’s
+will. Reading that reconciliation back into Constantinople III
+would give the council a premise we owe to Cairo.
 
 ## Two experiments outside the chronology
 
-What difference does it make to keep track of who supplied each
-premise? In the [distributed proof](studies/10-premises.md) the grounds for
-*Theotokos* are divided between two speakers. By pooling their
-premises they can establish a title that neither can prove alone. The
-[counterpositions](studies/11-counterpositions.md) turn the question around.
-By introducing one objection at a time we can trace each clash
-to the particular claim that provokes it.
+In the [distributed proof](studies/10-premises.md) two invented
+speakers supply different parts of the argument for *Theotokos*.
+Only by pooling their premises can they show that Mary bore the
+Word in his humanity and so establish the title. The
+[counterpositions](studies/11-counterpositions.md) introduce one
+objection at a time to isolate the claim that provokes each clash.
 
-These constructed exchanges let us isolate the premise on which an
-argument turns. To say who held it we have to return to the witnesses.
-Cairo can show us how to affirm one personal will alongside two
-natural wills. It cannot speak for Constantinople III.
+Had we simply combined the two replies at Alexandria, we could
+have shown how one essence and three persons fit together. To say
+that the speakers agreed, we need the detail Athanasius preserves.
+Each heard the other’s explanation and accepted it.

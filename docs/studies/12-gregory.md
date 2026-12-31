@@ -1,34 +1,24 @@
 # Case 12 · Does healing establish that the Word took a human mind?
 
-In Letter 101 to Cledonius, Gregory of Nazianzus describes Christ
-as capable of suffering in his flesh and incapable of suffering in
-his divinity. Can a reader who accepts that description say that
-the Word, God’s Son, actually suffered in his humanity? The answer
-matters if we want to know whether Gregory and Cyril of Alexandria
-make the same claim about the Passion, Christ’s suffering on the
-cross. Cyril asks his readers to confess that the Word suffered.
-Gregory’s adjectives alone leave the event undecided.
+Could the Word, God’s Son, have taken a human body and soul without
+taking a human mind? In Letter 101 to Cledonius, Gregory of Nazianzus
+answers the objection with a maxim about healing. Whatever the Word
+leaves out when he becomes human remains unhealed. If that holds for
+each part of us, leaving out the mind would cost us the hope that
+our very power of thought has been healed.
 
-Casaubon records the stronger claim in its reading of the wider
-letter. To see how much depends on looking beyond a single phrase,
-follow the same reader through Gregory’s argument about the human
-mind. Could the Word have become human without taking a human mind
-as his own? Gregory’s maxim says that whatever the Word left out
-remains unhealed. Suppose the reader grants that the human intellect
-has been healed. It seems that the Word must have taken it after all.
+A reader who holds to that hope has good reason to resist the objection.
+Suppose we go further and grant that the intellect has been healed.
+Surely the Word must have taken a human mind after all? In Casaubon’s
+dialogue the reader supplies the premise about healing. Even then,
+the rules let us trace the objection to a clash over healing without
+deciding which claim to give up.
 
-The reader has supplied the premise about healing. Even with that
-premise, the rules of the dialogue give the reader grounds neither
-to affirm nor to deny that the Word took a human mind. What they
-bring out is the cost of the objection. If the reader now denies
-that the Word took a human mind, the maxim gives a reason to deny
-the very healing the reader has granted.
-
-The affirmation of a human mind comes from the wider argument of
-the letter. Gregory’s account of what the Son became in Oration 30
-gives us independent grounds for it. The same speech describes how Christ’s
-sufferings rescue us, giving the reader a reason to affirm the
-Passion while leaving the wording of the letter in question.
+Gregory has his own answer about the mind. The case notes trace it to
+the wider argument of the letter, and in Oration 30 we can see him
+name the mind among the things the Son took as his own. The distinction
+between what Gregory says the Son took and what would follow if he
+left something out is the key to reading the maxim.
 
 <a id="read-the-maxim"></a>
 
@@ -49,32 +39,28 @@ the gloss and this account of the argument. Neither the edition above
 nor [the linked letter](https://www.newadvent.org/fathers/3103a.htm) was
 consulted.
 
-To test the argument, Casaubon lets us give a speaker a premise,
-called a *grant*, and ask what follows. The speaker called Reader
-begins by applying the maxim to one human faculty, the power of
-thought. The catalog records this application as a single grant,
-`requires(intellect)`. It means that for the intellect to be healed,
+Compare the short quotation with the editor’s entry for
+[Ep. CI, against a Christ without a human mind](../../sources/12-gregory/case.json#L8-L11).
+The entry gives a speaker two starting premises, or *grants*. One is
+Gregory’s affirmation that the Word took a human mind, `mind(word)`.
+The case notes trace it to the surrounding argument, for which the
+catalog gives no separate Greek quotation. The other grant,
+`requires(intellect)`, is the only one attached to the maxim itself.
+It applies the maxim to the intellect. For this faculty to be healed,
 the Word must have assumed it, that is, taken it as his own.
 
-The [typed vocabulary](../../casaubon/corpus.py#L12-L36) keeps track
-of whom or what each claim concerns. We ask about the healing of a
-faculty (`intellect`) and about the mind of a person (`word`). The
-[healing rule](../../casaubon/corpus.py#L63-L67) connects the two
-questions in one direction. If Reader grants the application and
-denies that the Word took a human mind, `!mind(word)`, the rule
-yields a denial that the intellect was healed, `!healed(intellect)`.
-The exclamation mark records an explicit denial. No rule runs from
-an affirmation of healing back to an affirmation of assumption.
+The [typed vocabulary](../../casaubon/corpus.py#L12-L36) lets us ask
+one question about a person (`word`) and another about a faculty
+(`intellect`). The [healing rule](../../casaubon/corpus.py#L63-L67)
+connects them. Suppose the speaker called Reader accepts the application
+and denies that the Word took a human mind, `!mind(word)`. Reader can
+then deny that the intellect was healed, `!healed(intellect)`. The
+exclamation mark records an explicit denial. No rule takes us back
+from an affirmation of healing to an affirmation of assumption.
 
-Why, then, can a speaker who accepts the letter affirm that the
-Word took a human mind? The editor records two premises under
-[Ep. CI, against a Christ without a human mind](../../sources/12-gregory/case.json#L8-L11).
-Alongside `requires(intellect)` stands the affirmation `mind(word)`.
-The case notes trace it to Gregory’s surrounding argument, for which
-the catalog gives no separate Greek quotation. The editor includes
-neither the objection nor an affirmation or denial of healing. Even
-the first step Reader took, applying the maxim to the intellect,
-calls for a closer look at the wording.
+The editor leaves the objection and both answers about healing out
+of Gregory’s entry. Even applying the maxim to the intellect
+requires a choice about how to read the Greek.
 
 ### Does “what is unassumed” range over each faculty?
 
@@ -106,22 +92,21 @@ we substitute humanity as a whole for the intellect. Both
 is a Nature. Withholding R therefore records neither a denial of the
 maxim nor a proof about the whole.
 
-We can still ask what difference R makes to the reader. In the
-first two rows below, the reader has only the clause and must decide
-whether to apply it to the intellect. In the last two the reader
-already accepts A on the strength of the wider argument. Adding R
-to this reading of the whole gives the two grants of the registered
-**first passage** of Ep. CI. The
-[`assess` comparison](../research/observations.md#a-family-of-mappings-for-augustine)
-draws conclusions from each row separately using the same rules.
+Imagine two readers who agree that the Word took a human mind.
+How could we tell whether either applies the maxim to the intellect?
+The **Whole** row gives the affirmation alone (A). **Passage** adds
+the application (R), completing the registered **first passage** of
+Ep. CI. For comparison, **Clause** and **Application** differ over R
+without drawing on the wider affirmation. The empty set ∅ means
+the clause has supplied no grant in this vocabulary.
 
-Read across a row to follow the reader through two hypothetical
-moves. First comes M, the objection `!mind(word)`. In the last
-column Reader also grants H, the hope that the intellect has been
-healed, `healed(intellect)`. Each answer concerns only the evidence
-and rules available at that point. **SUPPORTED** means that only
-the affirmation follows and **OPPOSED** that only the denial follows.
-The answer is **OPEN** if neither follows and **BOTH** if both do.
+The [`assess` comparison](../research/observations.md#a-family-of-mappings-for-augustine)
+follows each row separately. After the initial questions about mind
+and healing, Reader raises the objection M, `!mind(word)`, then adds
+the hope H, `healed(intellect)`, in the last column. **SUPPORTED**
+means that only the affirmation follows from the evidence and rules
+at that point, **OPPOSED** that only the denial follows. **OPEN**
+means neither follows and **BOTH** means both do.
 
 | Reading | Grants | Mind | Healing | Mind after objection | Healing after objection | Healing with objection and hope |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -130,13 +115,12 @@ The answer is **OPEN** if neither follows and **BOTH** if both do.
 | Whole | A | SUPPORTED | OPEN | BOTH | OPEN | SUPPORTED |
 | Passage | A R | SUPPORTED | OPEN | BOTH | OPPOSED | BOTH |
 
-Imagine hearing only the answers from Whole and Passage. Both
-affirm that the Word took a human mind and leave healing open.
-Even after Reader raises the objection, both retain A alongside
-its denial. To tell which reader applied the maxim we have to ask
-about healing *after* the objection. Passage now gives a reason to
-deny healing, so that when Reader adds the hope of healing it meets
-a denial already in force. In Whole the same hope stands unopposed.
+Even the objection fails to distinguish Whole from Passage if we
+keep asking about the mind. Both readers now have Gregory’s affirmation
+and the objector’s denial. Ask instead what happens to the intellect.
+Only the reader who applied the maxim can say that it goes unhealed.
+For that reader the hope of healing meets a denial already in force.
+For the other it stands unopposed.
 
 Clause and Application part company at exactly the same point,
 although neither grants A. Adding hope alone leaves the mind verdict
@@ -144,30 +128,26 @@ unchanged in every row.
 
 ### When can the answers reveal the application?
 
-The [account of remaining premises](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
-gives a general way to answer this question. For each affirmation
-and denial we want to observe, ask what is still missing from each
-possible proof. We could distinguish the readings immediately by
-asking whether the speaker grants R. Here we want to learn how much
-we can tell from the answers about mind and healing alone.
+We could simply ask whether Reader grants R. To find out when the
+answers about mind and healing alone can tell us, the
+[account of remaining premises](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+suggests looking for what each possible proof still needs.
 
 Start with any set of direct grants, affirmative or negative, that
-omits R. Adding R changes the healing verdict **exactly when M is present and
-a direct denial of healing is absent**. It never changes the mind
-verdict. To see why, we need only look at what the registered rules
-can conclude. None supplies R, M, A or H. For `!healed(intellect)`
-there are just two minimal sets of grants, the denial itself and
-the pair R and M.
+omits R. No registered rule concludes R, M, A or H, so adding R
+cannot change the mind verdict or supply a hope of healing. There
+are just two minimal ways to establish `!healed(intellect)`. Reader
+can grant it directly or supply R and M together. Adding R therefore
+changes the healing verdict **exactly when M is present and a direct
+denial of healing is absent**.
 
-Once both readings include a direct denial of healing, no further
-grants added to both can reveal the difference through these verdicts.
-Otherwise M completes a proof of the denial only on the side with R.
-Whether the verdict changes from OPEN to OPPOSED or from SUPPORTED
-to BOTH depends on H. This is an instance of the general argument
-about observations under extensions.
+A direct denial in both readings hides the difference permanently
+from these questions. Whatever we add to both, each already has the
+conclusion R could help prove. Otherwise M completes the proof only
+for the reader with R. The verdict changes from OPEN to OPPOSED
+unless H is present, in which case it changes from SUPPORTED to BOTH.
 
-Reader’s hope is needed for the clash, but the denial of healing
-already follows without it. To see why, keep just
+To isolate the role of hope, keep just
 lines 3, 8 and 10 of the [original](../../sources/12-gregory/dialogue.txt).
 In a fresh `python3.12 -B dialogue.py` session with no documents,
 commitments or readings, Reader affirms (`+`) the application,
@@ -181,13 +161,15 @@ Reader ? healed(intellect)
 
 The answer is OPPOSED. Removing either commitment leaves healing
 OPEN. With only the objection we are back at the Clause trial.
-The maxim thus exposes the cost of omitting the mind. For independent
-evidence that the Word did take a human mind, we can turn to Gregory’s
-account of the Son.
+Hope makes the denial a source of conflict, but the argument for
+the denial is complete without it. Where, then, might we find
+positive evidence for the mind?
 
 ## Does Oration 30 give the same argument?
 
-**§1** Gregory distinguishes two kinds of sayings about Christ.
+**§1** In Oration 30 Gregory has to explain how the same Son can be
+spoken of in ways that seem incompatible. He distinguishes two kinds
+of sayings about Christ.
 He assigns the higher sayings *τῇ θεότητι* (“to the divinity”)
 and the more human ones *τῷ νέῳ δι’ ἡμᾶς Ἀδὰμ* (“to the new Adam for our sake”).
 This distinction helps us read the editor’s two claims about suffering
@@ -218,9 +200,9 @@ the saying describes such a limitation.
 
 The note’s alternative distinguishes the appearance of the saying from
 its meaning. A casual reader might hear an assertion of absolute
-ignorance where closer attention to “as man” reveals a qualification. The condition would then tell us
-how to hear the saying without specifying which faculties the Son
-assumed. Neither reading alone warrants `mind(word)`.
+ignorance where closer attention to “as man” reveals a qualification.
+The condition would then tell us how to hear the saying without
+specifying which faculties the Son assumed. Neither reading alone warrants `mind(word)`.
 
 What makes the human attribution seem so clear to Gregory? The
 [*γὰρ* (“for”)](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1794)
@@ -241,20 +223,21 @@ relation would no more exclude a human intellect than reporting his
 words as man would establish one. The title supplies neither
 `mind(word)` nor `!mind(word)`.
 
-**§21** When Gregory explains the name “man”, he includes
-*σῶμα, ψυχή, νοῦς* (“body, soul, mind”) in what the Son became,
-sin excepted. The list gives us independent grounds for `mind(word)`.
-Yet in the very sentence that names the mind Gregory speaks of the
-whole. The Son joins to himself *τὸ κατακριθὲν ὅλον* (“the whole that was condemned”)
+**§21** When Gregory explains the name “man”, we no longer have
+to infer a faculty from what the Son says. Gregory lists what the Son
+became, sin excepted, and names *σῶμα, ψυχή, νοῦς* (“body, soul, mind”).
+Mind has its own place beside soul. Here we have independent grounds
+for `mind(word)`. Yet the same sentence speaks of the whole. The Son
+joins to himself *τὸ κατακριθὲν ὅλον* (“the whole that was condemned”)
 to release it from condemnation.
 
-A reader might already hear the letter’s maxim in these words. If the
-mind too came under death, how could it be left out of that union?
-Gregory’s list tells us what the Son included. To conclude further
-that **any faculty left unassumed would remain unhealed**, we would
-have to understand release from condemnation as healing and take
-union to be necessary for the healing of each faculty. On that reading
-we would have grounds for a separate grant, `requires(intellect)`.
+If the mind too came under death, how could it be left out of that
+union? A reader might hear the letter’s maxim here. But the list
+answers a question about what the Son included. To conclude that
+**any faculty left unassumed would remain unhealed**, we would have
+to understand release from condemnation as healing and take union
+to be necessary for the healing of each faculty. Only with those
+further steps would this passage support `requires(intellect)`.
 
 The [local XML](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml)
 attributes *De Filio (Orat. 30)* to Gregorius Nazianzenus (Gregory of
@@ -292,28 +275,25 @@ Trial + requires(intellect)
 Trial ? healed(intellect)
 ```
 
-The opposing claims already give **BOTH** on assumption when Trial
-first asks about healing. Yet healing remains **OPEN** until the
-application of the maxim makes it **OPPOSED**. Without the second move
-both answers about healing are **OPEN**.
+Trial’s two claims about the mind already give **BOTH**, yet healing
+stays **OPEN** until the maxim makes it **OPPOSED**. Which of the
+two claims did the work? Remove the affirmation drawn from §21 and
+the mind verdict falls to OPPOSED, but healing still goes from OPEN
+to OPPOSED. Remove the objection instead and both answers about
+healing are OPEN, just as they are when both mind moves are removed.
 
-Suppose instead that Trial withholds the affirmation drawn from §21.
-With the objection alone, assumption falls from BOTH to OPPOSED,
-yet healing still goes from **OPEN** to **OPPOSED**. With both mind
-moves removed, healing stays **OPEN** before and after the maxim.
-The [remaining premises](#when-can-the-answers-reveal-the-application)
-explain the difference. The objection completes the maxim’s argument
-against healing even when no one has affirmed a human mind. Merely
-declining to draw that affirmation from §15 cannot do the same work.
+The objection supplies the [remaining premise](#when-can-the-answers-reveal-the-application)
+the maxim needs. A reader who hesitates to infer a mind from §15
+has supplied no such denial.
 
 ## Two objections, one clash
 
-Suppose Reader reports a clash over healing. Such a clash arises
-when Reader grants the application of the maxim and
-the hope of healing, then entertains the objection that the Word
-left out the mind. But an objector could accept the need for complete
-humanity and challenge the hope itself. Could we tell from the clash
-which objection the speaker raised?
+Suppose we hear only that Reader has grounds both to affirm and to
+deny healing. Can we infer that someone objected to Christ having a
+human mind? Even someone who accepts the need for complete humanity
+could challenge the hope of healing itself. To compare the objections,
+start each time with Reader’s application of the maxim and hope of
+healing.
 
 | Hypothetical addition to Reader | Healing | Human mind | Ground for denying healing |
 | --- | --- | --- | --- |
@@ -322,37 +302,29 @@ which objection the speaker raised?
 | Denial of healing | BOTH | OPEN | Direct grant |
 | Both denials | BOTH | OPPOSED | Direct grant and an available rule |
 
-The middle rows agree on healing because each objection supplies
-grounds for denying what Reader affirms. Only the objection to
-assumption commits the speaker to a view about Christ’s mind. With
-a direct denial of healing alone, assumption stays OPEN.
+The middle rows sound alike until we ask about the mind. A direct
+denial of healing can coexist with complete silence about the mind.
+An objection to assumption gives us the very premise we need to
+explain the denial by Gregory’s maxim.
 
-When the speaker raises both objections, the verdicts on mind and
-healing are just what they were with the objection to assumption
-alone. What the last row adds is a second way to prove the denial
-of healing.
-
-The [Healing proof note](../laws/Healing.md) asks when we can infer
-a denial of assumption from the negative half of the clash. For any
-fixed grants in this calculus, [`invert` and `necessary`](../../agda/Healing.agda#L84-L104)
-give a necessary and sufficient condition. **Every local grant denying
-healing must yield a derivation denying assumption in that context.**
-
-If a proof denying healing ends with the healing rule, the objection
-is already one of its premises. The only remaining possibility is a local
-grant denying healing, and any proposed reverse inference must work
-for that grant too. Neither positive healing nor the maxim is a
+The [Healing proof note](../laws/Healing.md) gives the exact condition
+for working backwards from a denial of healing to a denial of assumption.
+For any fixed grants, [`invert` and `necessary`](../../agda/Healing.agda#L84-L104)
+show that **every local grant denying healing must yield a derivation
+denying assumption in that context**. A local grant is one the speaker
+supplies directly. Any reverse inference must work for it, and that
+is enough because the only other route, the healing rule, already
+requires the objection. Neither positive healing nor the maxim is a
 separate premise of the reverse inference.
 
-In the original trial, where no one grants a denial of healing
-directly, the rule must account for the denial. In the
-[direct counterfactual](../../agda/Healing.agda#L106-L118),
+In the original trial the rule is the only possible source of the
+denial. In the [direct counterfactual](../../agda/Healing.agda#L106-L118),
 `directConflict` establishes the clash while `noDenial` rules out
 the objection to assumption. Yet excluding all direct denials would
-go too far. In the last row the objection is available even though
-the [interpreter](../../casaubon/dialogue.py#L112-L134) still displays
-the direct grant. Recovering a premise cannot tell us which proof a
-speaker used.
+go too far. Compare the second and last rows. Both make the objection
+available, even though in the last row the [interpreter](../../casaubon/dialogue.py#L112-L134)
+displays the direct grant. We can recover a premise without knowing
+which proof the speaker used.
 
 Reader’s original hope invites a more ambitious inference. If denying
 assumption leads to a clash over healing, why can we not dismiss the
@@ -362,65 +334,64 @@ objection and affirm that the Word took a human mind?
 
 ## What changes with constructive negation?
 
-The difficulty lies in what counts as a denial. In
-[Reports](../../agda/Healing.agda#L9-L46), `undecided` rules out a
-proof of either sign of the mind claim in Reader’s initial context.
-We can therefore prove that Reader cannot derive the affirmation.
-Reader still has no signed denial.
+In the dialogue a denial is a claim a speaker can make. Even if we
+can prove that Reader has no way to affirm a human mind, we have yet
+to hear Reader deny it. In [Reports](../../agda/Healing.agda#L9-L46),
+`undecided` rules out proofs of either sign in Reader’s initial
+context. It takes a new premise, `denyMind`, to produce the clash
+over healing recorded by `conflict`. For the letter, `author` draws
+directly on Gregory’s affirmation.
 
-In the trial it takes a new premise, `denyMind`, to supply that
-denial. The proof `conflict` then pairs the two derivations about
-healing. For the letter, `author` draws directly on the affirmation
-that the Word took a human mind.
+Now imagine that to deny a claim you must show how any proof of it
+would lead to an impossibility. In [Constructive](../../agda/Healing.agda#L48-L65),
+A says that the Word assumed a human intellect and H that the intellect
+is healed. A refutation of A, written ¬A, is a function A → ⊥. The
+arrow says what the function takes as input and what it must return.
+Since ⊥ has no elements, a proof of A and such a function cannot
+coexist. The Author trial below shows how freely the dialogue admits
+both signs of the same claim.
 
-In [Constructive](../../agda/Healing.agda#L48-L65), A means assumption
-of the human intellect and H its healing. Now a negation ¬A is a
-function A → ⊥, where ⊥ is empty. In the dialogue the two signs
-of the mind claim can stand together, as they do in the Author trial
-below. In the constructive argument a witness of A, meaning a proof
-of A, would give the function A → ⊥ exactly what it needs to produce
-an element of the empty type. That is impossible.
+On this reading the maxim itself becomes a function m of type
+¬A → ¬H. Suppose we have a proof h of healing. Anyone offering a
+refutation n of assumption would give us, by the maxim, a refutation
+m(n) of healing. Applying it to h gives the impossibility m(n)(h).
+We have thus refuted any proposed refutation of A. This is the
+double negation **¬¬A** proved by `cannotOmit`.
 
-That difference lets us argue against omission. Given a maxim m of
-type ¬A → ¬H and a witness h of H, we can turn any proposed refutation
-n of A into a refutation m(n) of H. Applying it to h gives m(n)(h)
-of type ⊥. We have refuted any proposed refutation of A. This is
-the double negation **¬¬A** proved by `cannotOmit`.
+Could A and H mean that Reader can prove the corresponding affirmations
+from the initial grants? [`noConstructiveMaxim`](../../agda/Healing.agda#L120-L124)
+rules out the maxim on that interpretation. We know from `undecided`
+that Reader cannot prove the mind claim, yet Reader can prove healing
+by citing the grant. The proposed function would turn the first
+result into a refutation of the second before anyone had raised an
+objection. Reader can grant the signed maxim even where no such
+function exists.
 
-It is tempting to read A and H here as affirmative derivability in
-Reader’s initial context. But [`noConstructiveMaxim`](../../agda/Healing.agda#L120-L124)
-rules out the proposed maxim on that interpretation. We already have
-both a proof that A is impossible and a witness of H, so applying m
-would produce ⊥ before anyone had raised an objection. Reader can
-grant the signed maxim even where no such function exists.
-
-Suppose instead that we have the constructive maxim and a witness
-of healing. How far are we from A? A decision for A suffices by
-`recover`. For this particular A and H the
-[exact condition](../laws/Healing.md#what-if-healing-means-just-the-healing-of-the-intellect)
+With the constructive maxim and a witness of healing, what would
+take us the last step from ¬¬A to A? A decision for A suffices by
+`recover`, since the negative answer is now impossible. For this
+particular A and H the [exact condition](../laws/Healing.md#what-if-healing-means-just-the-healing-of-the-intellect)
 for recovery from **any** constructive maxim and healing is
-`H → Stable A`, where stability means ¬¬A → A.
+`H → Stable A`. In other words, once we have healing we must be able
+to pass from ¬¬A to A. That ability is called stability (¬¬A → A).
 
-In one direction, given h, the condition supplies just the stability
-we need to eliminate the double negation proved above. Conversely,
-given h and a proof d of ¬¬A, we can form a maxim sending n and any
-healing witness to d(n). Recovery with this maxim and h yields A.
-Even in Reader’s initial context affirmative derivability of the mind
-claim is stable, but that stability cannot supply the missing function
-([`noSignedRecovery`](../../agda/Healing.agda#L125-L170)).
+Given h, this condition supplies the step we need after `cannotOmit`.
+Conversely, given h and a proof d of ¬¬A, we can form a maxim sending
+n and any healing witness to d(n). Recovery with this maxim and h
+yields A. Even in Reader’s initial context affirmative derivability
+of the mind claim is stable, but stability cannot supply the missing
+function ([`noSignedRecovery`](../../agda/Healing.agda#L125-L170)).
 
 Uniform recovery for arbitrary A and H is [equivalent to double-negation elimination](../../agda/Healing.agda#L67-L82).
 Elimination takes us from ¬¬A to A. For the converse we take H to be
 the unit type, which has a single element. Ignoring the unit argument
 turns any proof of ¬¬A into a maxim, so uniform recovery yields A.
 
-Gregory’s own logical commitments remain open. We need no decision
-about a general principle of logic to answer the question about the
-letter. The mapping draws the affirmation of a human mind directly
-from Gregory’s wider argument, while his list in the oration gives
-us independent grounds for the same conclusion. The conditional
-explains what omitting the mind would cost. On the distributive
-reading, the very faculty left out would remain unhealed.
+Gregory’s own logical commitments remain open. We can read his list
+in §21 without settling them, since he names the mind alongside the
+soul. On the distributive reading of the letter, the conditional
+explains why that detail matters for us. The very faculty left out
+would remain unhealed.
 
 ## Replay the argument
 
@@ -536,20 +507,12 @@ healing.
 
 ## Who suffered?
 
-The reader who supplied the hope of healing can now put a similar
-question to the editor. When Author affirms in
+The reader supplied the hope of healing. Who supplied the claim in
 [line 18](../../sources/12-gregory/dialogue.txt#L18) that the Word
-suffered in the flesh, where did the claim about an event come from?
-This time the editor has included it among the letter’s premises.
-
-In the [triangle of agreements](../research/agreement-topology.md#what-the-editor-can-change),
-that decision gives Gregory and Cyril a common starting point.
-The other two sides of the triangle join each writer to the Second
-Council of Constantinople. Cyril and the council share the claim
-that the Word was crucified. Gregory and the council share both the
-title Mother of God for Mary and the affirmation of a human mind.
-Either agreement completes a triangle. Withhold the event from
-Gregory and both cycles in the study break at the same point.
+suffered in the flesh? This time the editor counts the event among
+the premises of Letter 101. On that reading Gregory agrees with
+Cyril of Alexandria about the Passion, Christ’s suffering on the
+cross. Here too we need to ask how much the quoted words establish.
 
 For `Gregory101`, [gregory-passion](../../sources/catalog.json#L175-L190),
 “Contrast of flesh and divinity”, the catalog transcribes *παθητὸν σαρκί, ἀπαθῆ θεότητι*.
@@ -572,14 +535,13 @@ takes the content of the confession Cyril requires as a premise of
 his argument. That is an editorial decision, but the event is
 already there in the confession.
 
-Returning to Gregory’s adjectives, our reader can reserve judgment
-about the event in the flesh while keeping the denial
-`!suffered(word,divine)`. If being impassible means being incapable
-of suffering, it rules out any suffering in the divine nature. Being capable of suffering in the
-flesh gives no corresponding assurance that it happened. A reader
+The two halves of Gregory’s phrase have unequal force. If impassible
+means incapable of suffering, we can retain `!suffered(word,divine)`
+while reserving judgment about the event in the flesh. Being able
+to suffer gives no assurance that he suffered. A reader
 who wishes to record only capacities would withhold both claims
 about events, since the vocabulary has no predicate for capacity to
-suffer. Either choice leaves the Marian title intact.
+suffer. Either choice leaves Mary’s title Mother of God intact.
 
 Can Gregory’s other writings help us separate the identity of the
 sufferer from the question of what happened? Return to the new Adam
@@ -623,17 +585,22 @@ Letter 101.
 
 ### How much of the letter must we cite?
 
-Even if the wider letter warrants the event, a reader who cites
-Gregory against a Christ without a human mind has yet to say where
-Gregory affirms the Passion. The [mapping of Ep. CI](../../sources/12-gregory/case.json#L7-L16)
+The [triangle of agreements](../research/agreement-topology.md#what-the-editor-can-change)
+shows what hangs on the editor’s decision. Gregory and Cyril agree
+that the Word suffered. Cyril and the Second Council of Constantinople
+agree that the Word was crucified. To complete the circuit from the
+council back to Gregory we can cite either the human mind or Mary’s
+title. Withhold the event from Gregory and both routes break at the
+same point.
+
+The [mapping of Ep. CI](../../sources/12-gregory/case.json#L7-L16)
 puts the mind beside the maxim in one passage and groups the Passion
-with Mary’s title in another. On that division, the second passage
-alone gives Gregory both his agreement with Cyril about suffering
-and his agreement with Constantinople II about the title. To return
-from the council to Gregory by way of the human mind, we must change
-passages. The catalog excerpt quotes no Marian title. To establish
-that the title and the event belong together in Gregory’s own
-argument, we would need the wording that connects them.
+with Mary’s title in another. The second passage alone would take
+us from Cyril through Gregory to the council by way of the title.
+To make the same journey by way of the mind we must change passages.
+The catalog excerpt quotes no Marian title. To establish that the
+title and the event belong together in Gregory’s own argument, we
+would need the wording that connects them.
 
 We can check the effect of that choice while keeping the other 21
 witnesses intact, including [553](../../sources/06-one-nature/case.json#L15-L34),
@@ -642,9 +609,10 @@ For each comparison, join witnesses whenever their common premises
 prove either suffering in the flesh or the claim named in the second
 column. Three witnesses fill a triangle only if all three share such
 a proof. We count independent circuits that cannot be filled even
-by combining triangles from across the collection, working modulo
-two. The middle count tracks how many independent circuits from the
-split reading survive when both passages become one witness.
+by combining triangles from across the collection. We work modulo
+two, so a side traced twice cancels out. The middle count, Image,
+tells us how many independent circuits from the split reading
+survive when both passages become one witness.
 
 | Event in Gregory | Second claim | Separate passages | Image | Whole letter |
 | --- | --- | --- | --- | --- |
@@ -796,8 +764,8 @@ checks the excerpts and both editorial notes against the XML and replays
 Trial with both mind moves, each alone and neither. Trial lies outside
 the checked-in session certificates.
 
-The replays can neither verify the constructive theorem nor establish
-the historical attribution. The reader still has to judge whether
-the maxim applies to each faculty and whether the letter attributes
-an actual Passion to the Word. In each case the dialogue shows what
-depends on that judgment. The evidence for it must come from the passage.
+The replays check the consequences of a reading. They cannot verify
+the constructive theorem or decide whether the letter attributes an
+actual Passion to the Word. Even a reader persuaded by the list in
+Oration 30 that Christ took a human mind can still ask whether the
+maxim applies to each faculty separately.

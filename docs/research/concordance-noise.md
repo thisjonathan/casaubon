@@ -3,69 +3,74 @@
 Who has ever prayed to the Spirit? Gregory of Nazianzus voices an
 objection in [Oration 31 §12](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1065-L1078)
 and answers it by considering what it means to pray *through* the Spirit.
-A search for three different words from [John 15:26](../../sources/_texts/john-wh.txt#L681)
-can bring a reader here. Yet the third word, *ἐμοῦ*, comes from
-[note 17](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1164-L1165).
-Where the Gospel speaks of bearing witness “about me”, the note directs
-us to [§4](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L388-L390)
-for “with me”. The search has counted the same pronoun despite the
-change of speaker and the different work the pronoun does.
+In [John 15:26](../../sources/_texts/john-wh.txt#L681)
+Jesus promises that the Spirit will bear witness “about me”. How did
+that “me” find its way into a discussion of prayer?
 
-Could we catch such leads by flagging every apparatus that itself
-matches the verse? In §12 the reading shares only *περί* and *πνεῦμα*
-with the verse after filtering. The notes share *πνεῦμα* and *ἐμοῦ*.
-Neither reaches three. Across two verses in the baseline search,
-removing notes costs eleven verse–section pairs. **In nine of those
-pairs neither part qualifies alone.** A search of the notes in
-isolation would miss them.
+A search for three distinct words from the verse leads us to §12.
+After we set aside common words, Gregory’s text supplies only
+*περί* and *πνεῦμα*. The notes repeat *πνεῦμα* and add
+*ἐμοῦ*. In [note 17](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1164-L1165)
+Mason directs us back to [§4](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L388-L390),
+where Gregory considers what it would mean to rank the Spirit “with me”.
+The editor’s cross-reference supplies the third word. It gives us
+no reason to think Gregory quotes Jesus’ promise in §12.
+
+Searching the notes alone for three words would miss this example.
+How often do the notes and the text need each other to qualify?
 
 ## What counts as a match?
 
 The [concordance guide](../concordance/README.md) follows one verb
-from the Gospel to Gregory. Here the question is whether words from
-different parts of an edition can jointly recommend a section. I use
-the whole promise in John 15:26 and a second, shorter query, the opening
-of the Gospel [at 1:1](../../sources/_texts/john-wh.txt#L1), where the
-spelling of *αρχη* makes a difference. Both come from the local
-[Westcott and Hort Greek file](../../sources/_texts/README.md).
+from the Gospel to Gregory. Here I compare two whole verses from the
+local [Westcott and Hort Greek file](../../sources/_texts/README.md),
+the promise in John 15:26 and the shorter opening of the Gospel
+[at 1:1](../../sources/_texts/john-wh.txt#L1). Each search covers 395 numbered
+sections. Gregory’s *Orations* 28 and 31 contribute 31 and 33 respectively
+(Mason, 1899, `oration-28` and `oration-31`), and Athanasius’s
+*On the Incarnation* contributes 331 (Robertson, second edition, 1893,
+`incarnation`).
 
-Each verse is compared with every numbered reading section in Gregory
-of Nazianzus, *Orations* 28 and 31 (Mason, 1899, `oration-28` and
-`oration-31`, 31 and 33 sections), and Athanasius, *On the Incarnation*
-(Robertson, second edition, 1893, `incarnation`, 331 sections).
-The unit is the XML division even when a note comments on earlier
-material. Prose means paragraph text outside marked quotations.
-The reading adds all `q` or `quote` contents. Notes form a separate
-set across the division, including notes inside paragraphs and beside
-them. Headings are excluded. These boundaries describe markup, leaving
-authorship and unmarked speech to the reader.
+Words may occur in any order and at any distance within a section.
+The **reading** adds marked quotations (`q` or `quote`) to the remaining
+paragraph prose. Headings are excluded. Notes inside or beside paragraphs
+count wherever the XML places them, even if they explain an earlier
+section. These boundaries record markup, leaving authorship open.
 
-A lead requires at least three distinct whole words in common, in
-any order and at any distance within the section. Repetition cannot
-supply a third word. With the verse fixed, let R and N be the sets of
-matching words in the reading and notes. At any threshold k, removal
-loses a lead exactly when **|R| < k ≤ |R| + |N ∖ R|**, since only new
-words increase the score. This also explains what happens when marked
-quotations are added to prose. The [pooling theorem](theory.md#one-theorem-about-all-selections)
-asks when individual answers suffice for a union. Here the threshold
-is an observation on vocabulary, outside the registered deductive
-closure. Its failure to distribute over union requires no new inference rule.
+Across the two verses, removing the notes costs eleven verse–section
+pairs in the baseline search. Oration 31 §5 counts twice because it
+drops out for both verses. **Nine of the eleven losses are mixed**,
+like §12, where neither part qualifies alone.
+
+Let R and N be the sets of distinct whole words the reading and notes
+respectively share with the verse. The reading scores |R|, the number
+of words in R. Only new words from the notes (N ∖ R) raise that score.
+Removing notes therefore loses a lead at threshold k exactly when
+**|R| < k ≤ |R| + |N ∖ R|**. The same reasoning applies when we add
+marked quotations to prose.
+
+The [pooling theorem](theory.md#one-theorem-about-all-selections)
+asks when separate conclusions suffice to tell us what follows from
+combined premises. Two reports of “below three” cannot tell us whether
+the combined vocabulary qualifies. The cutoff measures word overlap
+outside Casaubon’s rules of inference.
 
 ## How stable are the losses?
 
-The baseline drops the iota subscript and omits the folded forms of
-`ο η το οι αι τα του της των τω τη τοις ταις τον την τους τας και δε`.
-This also removes homographs. “Keep” retains every word. Words start
-with a letter and continue through letters and marks. Both searches
-ignore case and accents, unifying the two sigmas. “Drop” removes the
-iota subscript with the combining marks after Unicode decomposition.
-“Write” first turns it into an ordinary iota by case folding. Neither
-search repairs line breaks or inflections.
+The baseline (“omit” under **Stops**) excludes
+`ο η το οι αι τα του της των τω τη τοις ταις τον την τους τας και δε`,
+including any other words spelled alike after normalization. “Keep”
+retains every word. “Drop”, the baseline, removes the iota subscript
+under the last letter of *ἀρχῇ* along with the other combining marks
+after Unicode decomposition, giving *αρχη*
+as in John 1:1. “Write” first converts it to an ordinary iota by case
+folding, giving *αρχηι*. All searches ignore case and accents, treat
+both sigmas alike and take a word to begin with a letter and continue
+through letters and marks. None repairs line breaks or inflections.
 
-Each row covers all 395 sections. **All** adds notes to the reading.
-**Mixed** counts lost leads where notes alone also fall short.
-The final column gives every loss by oration and section. The scan
-stops after all eight rows, with no limit on returned matches.
+Each of the eight rows counts qualifying sections out of 395 without
+a cap on matches. **All** includes notes. **Lost** lists each loss by
+oration and section, and **Mixed** counts losses like §12.
 
 | John | Stops | Iota | Prose | Quotes | Notes | Reading | All | Mixed | Lost |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -78,53 +83,63 @@ stops after all eight rows, with no limit on returned matches.
 | 1:1 | keep | drop | 282 | 12 | 36 | 292 | 293 | 0 | 28.25 |
 | 1:1 | keep | write | 282 | 12 | 36 | 292 | 293 | 0 | 28.25 |
 
-Keeping common words almost eliminates losses because so many readings
-already qualify. Even the one remaining loss is new. Conversely, the
-same three losses for 15:26 under both spellings conceal a change in
-the number of surviving leads. For 1:1 the difference reaches the loss
-list itself. [Oration 31 §26](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2415-L2417)
-describes how the Spirit comes to the disciples by degrees, at the
+Keeping common words lets so many readings qualify on their own that
+only one loss remains, at 28.25, a section absent from both baseline
+lists. With common words omitted, the two spellings give the same
+three losses for 15:26 even though the number of qualifying readings
+falls from 20 to 19. For 1:1 the spelling changes the list itself.
+Why does 31.27 disappear?
+
+In [Oration 31 §26](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2415-L2417)
+Gregory describes how the Spirit comes to the disciples by degrees, at the
 beginning of the Gospel (*ἐν ἀρχῇ*), after the Passion and after
 the ascent. [Note 4 in §27](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2444-L2455)
 repeats the phrase and pairs each occasion with a manifestation of
 the Spirit. That correspondence gives us reason to read the note
-with §26 even though the XML places it in §27. Writing the iota
-breaks the match with *αρχη* in both places.
+with §26 even though the XML places it in §27.
 
-What if we keep the baseline spelling and assign just this note to
-the passage it explains? The reading in §27 supplies *εν* and *ην*.
-Only the note adds *αρχη*, whereas §26 already has all three words
-without notes. Moving the note therefore removes one mixed lead
-without creating another. For John 1:1 only 31.27 leaves the loss
-list, bringing losses from eight to seven and mixed losses from
-seven to six. With John 15:26 unchanged, this hypothetical editorial
-assignment yields ten losses across both verses, eight of them mixed.
-Either change takes §27 off the list. Only writing the iota also
-costs us a lead in the reading of §26 itself.
+Suppose we move just that note to §26 and keep the baseline spelling.
+The reading in §27 supplies *εν* and *ην*, leaving the note to supply
+*αρχη*. Since §26 already has all three, moving the note costs §27
+its lead without creating another. For John 1:1 that brings losses
+from eight to seven and mixed losses from seven to six. John 15:26
+is unchanged, giving ten losses across both verses, eight of them mixed.
+
+Writing the iota produces the same shorter list for a different reason.
+It breaks the match with *αρχη* in both the note and Gregory’s own
+words. Only this change costs us the lead in the reading of §26.
 
 ## Can a higher threshold isolate the citation?
 
 At [Oration 31 §8](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L739-L744)
-Gregory cites the procession clause before arguing that the Spirit
-is no creature. At [Oration 28 §28](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L3097-L3100)
-he asks where ice comes from. Both sections score four against 15:26
-after filtering and eight otherwise, with either spelling and with or
-without notes. No cutoff on that score can separate them. Restricting
-the search to marked quotations would lose Gregory’s citation too.
-Conversely, the marked words that match 1:1 in
-[*On the Incarnation* 3.1](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L113)
-include an opening attributed there to Moses. A quotation boundary
-cannot identify the source.
+Gregory appeals to the Gospel, cites the clause about the Spirit
+proceeding from the Father and argues from it that the Spirit is no
+creature. At [Oration 28 §28](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L3097-L3100)
+the same verb serves to ask where ice comes from. Against 15:26 both
+sections score four with common words omitted and eight with them
+kept, with either spelling and with or without notes.
+No cutoff on that score can separate them.
 
-The three editions also limit the comparison. Only the orations have
-notes, while only Athanasius has marked quotations. We cannot separate
-the effect of an editor’s practice from differences between authors by
-comparing their totals. These are leads for reading, with no estimate of influence or of how
-many allusions escape detection. The [case 13 mapping](../../sources/13-procession/case.json#L4-L12)
-still takes `proceeds(spirit,father)` from the Nova Vulgata relative
-clause under `John1526`. Reading the Father as the sole source would
-add `soleorigin(spirit,father)`, which remains OPEN in that fragment.
-The Greek file and the three reader keys supply no grants.
+Restricting the search to marked quotations would lose Gregory’s
+citation altogether. Yet under the baseline settings it would retain
+an apparent echo of John 1:1 in
+[*On the Incarnation* 3.1](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L113).
+We learn from the surrounding sentence that Athanasius attributes
+the opening to Moses. A quotation mark cannot identify the source.
+
+Only the orations have notes in these files, and only Athanasius has
+marked quotations. Their totals cannot separate editorial practice
+from differences between writers, measure influence or tell us how
+many allusions we missed.
+
+Gregory uses the clause to argue about the Spirit’s status. Whether
+the clause names the Father as the sole source is a different question.
+The [case 13 mapping](../../sources/13-procession/case.json#L4-L12)
+takes `proceeds(spirit,father)` from the Nova Vulgata relative clause
+under `John1526`. An exclusive reading would add `soleorigin(spirit,father)`.
+The question remains OPEN because neither answer follows from this
+Latin fragment under the current rules. The Greek file and the three reader
+keys supply no premises.
 
 The short forms above follow the local [Open Greek and Latin editions](../../sources/_texts/first1k/README.md)
 from [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/tree/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data)

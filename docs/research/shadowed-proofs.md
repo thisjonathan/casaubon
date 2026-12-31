@@ -2,105 +2,125 @@
 
 [Research](README.md) · [Computation](../../tests/test_inquiry_shadowed_proofs.py)
 
-How much of an argument for “one incarnate nature” can a reader owe
-to Vincent of Lérins? In the analogy of soul and flesh in the
-*Commonitorium* XIV, Vincent writes *uniendo se homini, non confundendo*.
-The [local gloss](../../sources/catalog.json#L285-L301) has “uniting
-himself to humanity, without confusion”. On the
-[reading registered as Vincent14](../../sources/05-chalcedon/README.md#compare-vincent-on-union),
-this supplies union and a denial of fusion. Neither tells us whether
-the union excludes division. Yet when we read Vincent alongside the
-anathemas of Constantinople II, he supplies two of the three premises
-in the argument the reader sees. Removing him changes **no verdict on
-any question**.
+In the *Commonitorium* XIV, Vincent of Lérins draws an analogy
+between Christ’s union of divinity and humanity and our union of
+soul and flesh. He writes *uniendo se homini, non confundendo*.
+The [local gloss](../../sources/catalog.json#L285-L301) gives “uniting
+himself to humanity, without confusion”. Even if “without confusion”
+excludes blending divinity and humanity into one nature, does it
+also rule out dividing Christ in two?
+
+The [reading registered as Vincent14](../../sources/05-chalcedon/README.md#compare-vincent-on-union)
+leaves division undecided. Yet alongside the Second Council of
+Constantinople, Vincent can supply two of the three premises for
+one reading of “one incarnate nature”. Remove him and **every verdict
+stands**. Depending on which text we read first, even the citations
+in the proof may stay the same.
 
 ## Whose denial completes the argument?
 
-The [council mapping](../../sources/06-one-nature/case.json) assigns
-union and the denial of division to anathemas 4–5 of `553`, and the
-denial of fusion to 7–8. These are just the conditions for `united`,
-the weak reading of “one incarnate nature” as union without fusion
-or division. Vincent’s third grant, denying change, plays no part in
-this [rule](../../casaubon/corpus.py#L74-L75). A denial here is an
-explicit premise. The absence of a proof of division would do no work.
+On the weak reading called `united`, “one incarnate nature” describes
+how divinity and humanity are united, leaving the count of natures
+aside. The [rule](../../casaubon/corpus.py#L74-L75) requires union
+(`union`) and two explicit denials, of fusion (`!fusion`) and of
+division (`!divided`). Silence about division cannot supply the
+second denial. Nor can Vincent’s denial that the Word himself changed.
 
-Pooling the grants lets the argument draw on either witness for
-`union` and either for `!fusion`. Since only the council supplies
-`!divided`, there are four attributed proofs, of which three use Vincent. The
-[dialogue](../../casaubon/dialogue.py#L112-L134) takes the earliest
-available grant for each premise. With Vincent first it takes both
-shared premises from him, while with the council first it takes neither.
-In either order the only inclusion-minimal set of documents sufficient for
-`united` is **{553}**. Comparing the two witnesses separately would
-miss the entire exchange of premises, since Vincent alone leaves the
-question OPEN in this fragment.
+The [council mapping](../../sources/06-one-nature/case.json) credits
+anathemas 4–5 of `553` with union and the denial of division, and
+7–8 with the denial of fusion. Comparing the witnesses separately
+therefore gives SUPPORTED for the council and OPEN for Vincent.
+Under these rules his passage establishes neither `united` nor its
+denial.
 
-An editor who hesitates to identify *non confundendo* with the
-technical exclusion of fusion could withhold Vincent’s `!fusion`.
-This would halve the four proofs while preserving the answer. Even
-removing his whole fragment leaves all 25 signed conclusions intact,
-since the council supplies all three of his grants. The variation
-concerns how much we take Vincent to contribute, without any inference
-of historical dependence. The evidence here is the catalog excerpt
-`vincent-union` and the case notes. [The Latin Library](https://thelatinlibrary.com/vicentius.html)
+Pooling the premises gives us **four proofs**. Only the council
+can exclude division, but we can choose independently whom to cite
+for union and for the denial of fusion. One proof cites the council
+throughout. The other three cite Vincent for union alone, for the
+denial alone, or for both.
+
+The [dialogue](../../casaubon/dialogue.py#L112-L134) displays just
+one proof, crediting each direct premise to the first document that
+grants it. With Vincent first, removing him transfers both citations
+to the council. With the council first, the displayed proof stays
+exactly as it was. Either way, **the same three proofs disappear**.
+All 25 affirmations and denials survive because the council grants
+all three of Vincent’s premises.
+
+An editor might hesitate to give *non confundendo* the technical
+force of `!fusion`. Withholding just that premise from Vincent
+leaves two proofs, since we can still choose whom to cite for union.
+Neither reading changes the answer or implies historical dependence.
+We used the catalog excerpt `vincent-union` and the case notes.
+[The Latin Library](https://thelatinlibrary.com/vicentius.html)
 and the [council edition](https://www.papalencyclicals.net/councils/ecum05.htm)
 are the recorded links, unconsulted here.
 
 ## Does a list of sufficient witnesses record every loss?
 
-The [closure theorem](theory.md#one-theorem-about-all-selections)
-explains why every minimal document support in this collection is
-a singleton. The [study of common ground](common-ground.md) asks
-whether two documents can prove a sign from their shared grants.
-Here the question is whether a document that **cannot** establish
-the sign alone can still occur in a proof of it. If so, deleting
-that document costs a proof even when the list of minimal supports
-does not change.
+A **minimal support** is a set of documents that proves a claim
+and loses that power if any member is removed. For `united` in our
+pair the only such set is **{553}**. The list omits Vincent even
+when the proof cites him twice.
 
-There is a stronger test for this loss. Write W(p) for the documents
-proving sign p individually. Under the union law, minimal supports
-detect every loss of an attributed proof in every pool exactly when
-**every premise** p of every rule enabled in the full collection
-satisfies W(p) ⊆ W(q) for its conclusion q. The union law itself
-requires just one such premise per rule.
+The [study of common ground](common-ground.md) asks what follows
+from shared premises alone. Here we pool all the premises.
+By the [closure theorem](theory.md#one-theorem-about-all-selections),
+every affirmation or denial (a *sign*) that follows from a pool of
+whole documents in this collection already follows from one member
+alone. Under this union law each minimal support is a single document.
 
-Indeed, with all these inclusions a document used at a leaf proves
-each successive conclusion on the path to the root. Its singleton
-support therefore disappears with it. Conversely, if an inclusion
-fails, the offending document can furnish that premise in the full
-pool. Completing the rule with proofs of the other premises gives
-a tree that disappears on deletion. Since the document cannot prove
-the conclusion alone, no minimal support for that conclusion mentions
-it. This argument concerns loss of **some** proof, regardless of
-which one is displayed. It extends the [Agda closure result](../../agda/Closure.agda)
-on paper. Agda checks verdicts in emitted contexts and does not certify
-this census.
+The union law requires just **one premise** per rule with this
+property. Any document proving that premise can also prove the
+conclusion unaided, by any route.
+For `united` the denial of division serves that purpose. Union
+itself fails the test, since Vincent can supply it without proving
+`united`. That failure lets his contribution go unnoticed.
 
-The full collection yields eight distinct combinations of a conclusion
-and a contributing document unable to establish it alone. All eight
-already occur in pairs. The failures concern union, the Marian title
-and the Word’s human suffering. For example, Chalcedon can supply
-the identity of the child and the Word in Cyril’s argument for
-[suffering](../language.md#what-a-document-can-settle) without supplying
-the event. The test explains why all three questions admit such
-losses. Their detection in pairs is a further finite finding.
+Under the union law, minimal supports detect the loss of any
+attributed proof in every pool exactly when **every premise**
+passes the test for each rule usable in the full collection.
+Writing W(p) for the documents proving p individually, we require
+W(p) ⊆ W(q) for each premise p of such a rule with conclusion q.
+
+To see why this suffices, trace a citation from a direct premise
+at the tip of a proof tree to its final conclusion. At each step
+the cited document can prove the next claim on its own. It therefore
+appears by itself on the list for the final conclusion, and deleting
+it removes that entry. Conversely, if an inclusion fails, take a
+document that proves p but cannot prove q. In the full pool we can
+use its proof of p and complete the rule with proofs of the other
+premises. Deleting the document destroys this proof of q while
+leaving every minimal support for q intact.
+
+The argument extends the [Agda closure result](../../agda/Closure.agda)
+on paper. Forward inference and backward certificate search share
+inputs. Agda checks verdicts in emitted contexts, leaving the
+stronger test and the count of proofs outside its scope.
+
+The collection yields eight distinct combinations of a conclusion
+and a contributing document unable to establish it alone. They
+concern union, Mary’s title “Mother of God” and the Word’s human
+suffering. For example, Chalcedon can identify Mary’s child with
+the Word in Cyril’s argument for [suffering](../language.md#what-a-document-can-settle),
+leaving Cyril to supply the event. That all eight combinations
+already occur in pairs is a separate finding of the calculation.
 
 ## How often does the displayed argument change?
 
-For each of the 231 unordered pairs of 22 documents, the calculation
-removes each member in turn. Of 872 well-typed signed grounds, 65
-occur in the full closure. Each sign proved in a pair counts once
-per deletion, including both signs of a clash. The remaining signs
-cannot lose a tree. This gives 6,946 cases under the 61 fixed rules.
-Backward search follows every rule and direct attribution to the
-leaves, even under a directly granted conclusion. The rules are
-acyclic, so exhaustion needs no depth or display limit.
+We remove each member in turn from the 231 unordered pairs of
+22 documents. Of 872 well-typed signed claims, 65 follow under
+the 61 fixed rules in the full collection. Counting each sign
+proved by a pair once per deletion, including both signs of a
+clash, gives 6,946 cases.
 
-The table counts complete trees lost across cases, including distinct
-choices of source at any premise. “First lost” counts cases where
-the dialogue’s selected tree disappears, taking documents in registry
-order and rules in declaration order. “Reverse” exchanges the two
-documents before the same deletions.
+Backward search follows every direct attribution and every applicable
+rule, even for a claim granted directly. With no cycles in the rules,
+it needs no depth or display limit. “Trees lost” counts complete
+proofs, distinguishing each choice of source. “First lost” counts
+cases where the displayed proof disappears with documents in registry
+order and rules in declaration order. “Reverse” swaps the documents
+before the same deletions.
 
 | Effect | Cases | Denials | Trees lost | First lost | Reverse |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -109,41 +129,50 @@ documents before the same deletions.
 | Only mixed proofs lost | 25 | 0 | 31 | 14 | 5 |
 | No proof lost | 3204 | 1426 | 0 | 0 | 0 |
 
+The middle rows both leave a proof in hand. In the second, either
+document alone sufficed, so one name disappears from the list of
+minimal supports. In the third, only the remaining document ever
+sufficed. These 25 cases follow Vincent’s pattern, twelve for
+`united`, twelve for Mary’s title and one for human suffering.
+Reversing the order makes only five of the losses visible instead
+of fourteen, though the same 31 trees disappear.
+
 Of 3,717 surviving signs, **513 lose a proof** and **258 change the
-displayed proof** in registry order. A reader keeping only minimal
-supports can detect the 488 losses in the second row because either
-witness had sufficed.
-In the third row only the surviving witness had sufficed. Twelve cases
-concern `united`, twelve the Marian title and one human suffering.
-Reversing the order reduces the displayed changes in this row from
-fourteen to five while preserving every tree available for selection.
+displayed proof** in registry order. In 230 of those changes, as
+with Vincent, only the attribution shifts. What would a change in
+the reasoning look like? With Cyril’s Twelfth Anathema and Leo’s
+Letter 28 together, Casaubon cites Cyril directly for suffering in
+the flesh. With Leo alone it infers suffering from crucifixion.
 
-How many of the 258 changes would matter to a reader interested only
-in the argument? Erasing the sources and locators of the leaves while
-retaining the claims and rules leaves **28 changes**, all in the second
-row. The other 230, including Vincent’s contribution to `united`, concern
-attribution alone. The count of 28 survives any reordering of the
-documents. The interpreter enters all grants before scanning the rules
-in fixed order, so changing which source gets credit for a grant cannot
-change when a rule becomes available.
+Erasing sources and locators while retaining claims and rules leaves
+**28 changes** of argument, all in the second row. That count holds
+in any document order. Since the dialogue enters all direct grants
+before trying rules in fixed order, the choice of citation cannot
+affect when a rule becomes available.
 
-Counting whole verdicts once per question with at least one proved
-sign gives 3,715 unchanged answers out of 6,944. All 513 hidden losses
-fall among those unchanged answers. Counting the opposite question
-separately would double the totals by exchanging the two signs.
-The difference from 3,717 comes from the two deletions in the
-[prior absence clash](hidden-bridges.md), where one sign survives but
-BOTH does not. Across all 462 deletions, 16 preserve the entire set
-of answers and 11 of those change at least one displayed proof.
-These frequencies describe editorial assignments and proof order in
-this collection. They give no measure of a passage’s historical weight.
+A surviving sign need not mean a surviving verdict. In the
+[prior absence clash](hidden-bridges.md), Arius affirms that the Son
+did not exist before the Father begot him and Nicaea denies it.
+Removing either witness leaves one sign but costs the verdict BOTH.
+Those two deletions explain why 3,717 surviving signs give us
+3,715 unchanged verdicts out of 6,944 questions with at least one
+proved sign, counted once per deletion. All 513 hidden losses fall
+among the unchanged verdicts. Asking the opposite question too
+would exchange the signs and double the totals.
+
+Of the 462 deletions, 16 preserve every answer and 11 of those
+change at least one displayed proof. These frequencies reflect
+editorial choices and proof order. They cannot tell us how much
+historical weight a passage carries. When the council comes first,
+its citation alone cannot tell us whether the editor also took
+*non confundendo* to exclude fusion.
 
 ## Offline replay
 
 In a fresh session with no documents, local grants or readings, the
-explicit formula fixes the question. The two SUPPORTED answers draw
-on different premises by attribution. The final OPEN checks what
-happens if the council is withdrawn instead.
+question specifies the weak reading directly. The first two answers
+are SUPPORTED, with the same premises credited to different sources.
+With Vincent alone the answer is OPEN.
 
 ```text
 use Vincent14 553

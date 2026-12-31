@@ -1,11 +1,14 @@
 # The conciliar dialogues
 
-What does B concede by reading “one will” as the will of the acting
-subject? In the [wills dialogue](../studies/07-wills.md), B fixes the
-question but leaves the answer open. The evidence for one personal will
-comes with a second document. In the [dialogue on the Marian title](../studies/10-premises.md),
-the speakers supply the evidence themselves. Their proof depends on a
-premise they accept only for the duration of a supposition.
+Christ’s human will follows his divine will. If the two agree,
+can we say that Christ has “one will”?
+
+In the [wills dialogue](../studies/07-wills.md), two imaginary
+readers ask the same council for an answer. A counts two wills,
+one for Christ’s human nature and one for his divine nature.
+B asks whether Christ, the one person who acts, has one personal
+will. Only when B brings in the Cairo agreement does the answer
+become yes.
 
 [Runnable sessions](#a-first-session) · [Commands](#commands) ·
 [Judgments](#what-the-results-mean) · [Documents](#choosing-the-documents) ·
@@ -13,69 +16,72 @@ premise they accept only for the duration of a supposition.
 
 ## What does “one” count?
 
-A and B deliberately share a **source**, Constantinople III (`681`), so
-that the evidence stays fixed while their readings differ. In the
-[local account](../../sources/07-wills/README.md) of the *Exposition of faith*,
-the human will follows the divine. Agreement here presupposes two wills.
+A and B share Constantinople III (`681`) so the evidence stays fixed
+while their readings differ. In the [local account](../../sources/07-wills/README.md)
+of the *Exposition of faith*, agreement presupposes two wills.
 The [editorial mapping of natural volitions and action](../../sources/07-wills/case.json#L16-L21)
-grants both `concord` and `count(naturalwills,two)`.
+records both `concord` and `count(naturalwills,two)`.
 
-A **reading** selects a formula for a speaker’s future uses of a phrase.
-Before A chooses, “one will” gives the diagnostic `AMBIGUOUS`. A’s natural
-reading asks about `count(naturalwills,one)`. The [exact count rule](../../casaubon/corpus.py#L94-L101)
-derives its denial from two, so the answer is `OPPOSED`. B’s personal
-reading asks about `count(personalwills,one)`. The answer is `OPEN`
-because neither sign follows in this fragment.
+When A first asks about “one will”, Casaubon replies `AMBIGUOUS`.
+A **reading** selects a meaning for a speaker’s future uses of the
+phrase. A chooses the natural reading, `count(naturalwills,one)`.
+By the [exact count rule](../../casaubon/corpus.py#L94-L101), two
+natural wills exclude one. That gives A a denial (`OPPOSED`).
 
-Could the unity of the acting subject itself imply one personal will?
-Then the [passage following the five synods](../../sources/07-wills/case.json#L8-L15)
-would already settle B’s question through `count(subjects,one)`. The rules
-keep those counts separate. B retains the personal reading and adds the
-Anglican–Oriental Orthodox Agreed Statement on Christology, Cairo revision
-(`2014`). The mapping of [§8, p. 5](../../sources/07-wills/case.json#L34-L39)
-grants one personal will directly. B now gets `SUPPORTED`. A still has
-only the council.
+Could the council already support B’s personal reading? The
+[passage following the five synods](../../sources/07-wills/case.json#L8-L15)
+counts one acting subject (`count(subjects,one)`). If one subject
+implied one personal will, that would settle B’s question. The rules
+keep the counts separate, so neither `count(personalwills,one)` nor
+its denial follows from these clauses. B gets `OPEN`.
+
+B alone adds the Anglican–Oriental Orthodox Agreed Statement on
+Christology, Cairo revision (`2014`). The mapping of
+[§8, p. 5](../../sources/07-wills/case.json#L34-L39) grants one personal
+will directly. B now gets `SUPPORTED`. A still has only the council.
 
 “One will” is an English [dialogue phrase](../../casaubon/dialogue.py#L39-L57).
-For these two documents the local evidence consists of summaries and
+For both documents the local evidence consists of summaries and
 mappings. The catalog supplies neither a transcription nor a translation.
 No external edition was consulted.
 
 ## Who supplies the missing premise?
 
-[Case 10](../../sources/10-premises/README.md) distributes an argument
-from the [reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L15)
-(`431`, union and birth) between two hypothetical speakers. Neither adopts
-a document. A report (`~`) would merely mention a claim. A **commitment**
-(`+` or `-`) adds a signed premise to the speaker’s account.
+In the [dialogue on the Marian title](../studies/10-premises.md),
+A and B try to defend Mary’s title *Theotokos*, Mother of God,
+without adopting any document. [Case 10](../../sources/10-premises/README.md)
+divides an argument from the [reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L15)
+(`431`, union and birth) between them.
 
-A affirms that Mary bore the child in his humanity. B affirms the Word’s
-divinity. Even together they lack a reason to identify the child with
-the Word. After `push`, B grants that identity. In the pool, the
-[rule `birth`](../../casaubon/corpus.py#L68-L69) now gives
-`born(word,mary,human)`. The [rule `title`](../../casaubon/corpus.py#L76-L77)
-combines this with B’s divinity premise to yield `theotokos(mary)`.
-Each speaker alone still gets `OPEN`. Pooling joins their premises for
-one question without transferring either speaker’s claims to the other.
+A affirms that Mary bore the child in his humanity. B affirms that
+the Word, the Son of God, is divine. Even **pooling** their premises
+for one question leaves a gap. Who was the child Mary bore?
 
-A then denies the title. The pool retains the proof and gains a denial
-(`BOTH`). At `pop` the speakers recover the documents, readings and
-commitments they had at `push`. B’s identification and A’s denial both
-disappear. A’s claim about birth and B’s about divinity survive. The
-pooled title returns to `OPEN`. The earlier judgments remain on record.
+For the sake of argument, B identifies the child with the Word.
+The [rule `birth`](../../casaubon/corpus.py#L68-L69) then lets them
+say that Mary bore the Word in his humanity (`born(word,mary,human)`).
+With B’s premise about divinity, the [rule `title`](../../casaubon/corpus.py#L76-L77)
+now gives `theotokos(mary)`. Each reader alone still gets `OPEN`
+because pooling transfers no claims between them.
+
+When A denies the title, the pooled proof survives alongside the
+denial (`BOTH`). Ending the supposition removes both B’s identification
+and A’s denial. The original claims about birth and divinity survive,
+so the pooled title returns to `OPEN`. Earlier judgments stay on record.
 
 ## A first session
 
-All commands start in the [repository root](../../README.md) with Python
-3.10 or newer. Only proof verification requires Agda. Start a fresh
-`python3 dialogue.py` for each block, with no documents, readings or
-commitments. Enter the lines or save them for `python3 dialogue.py my-dialogue.txt`.
-Input is a controlled language. Lines beginning with `#` are comments.
+Start in the [repository root](../../README.md) with Python 3.10 or
+newer. Only proof verification requires Agda. For each dialogue,
+start `python3 dialogue.py` with no documents, readings or commitments.
+Enter the lines at the prompt or save them for `python3 dialogue.py my-dialogue.txt`.
+The language is restricted. `#` begins a comment.
 
 ### Two readings of “one will”
 
-This reduction of [case 07](../../sources/07-wills/dialogue.txt) retains
-the four responses above and the final pooled question.
+In this shortened [case 07](../../sources/07-wills/dialogue.txt),
+`?` marks a question. Compare choosing a reading (`read`) with adding
+a document (`uses`). The last line pools both readers’ evidence (`A&B`).
 
 ```text
 use 681
@@ -89,13 +95,17 @@ B ? one will
 A&B ? count(naturalwills,two)
 ```
 
-The last answer is `SUPPORTED`. Both mappings grant two natural wills.
+The last answer is `SUPPORTED`. Either document alone grants two
+natural wills. The next exchange needs contributions from both readers.
 
 ### A temporary identity premise
 
-This reduction of [case 10](../../sources/10-premises/dialogue.txt) keeps
-all four pooled questions about the title. Each commitment displays the
-status of the signed claim **before** adding it.
+This shorter [case 10](../../sources/10-premises/dialogue.txt) keeps
+all four pooled questions about Mary’s title. Each **commitment**
+(`+` to affirm, `-` to deny) displays the status of the signed claim
+**before** adding it. A report (`~`) would merely mention it.
+`push` saves the speakers’ documents, readings and commitments.
+`pop` restores them.
 
 ```text
 A + born(child,mary,human)
@@ -110,17 +120,18 @@ pop
 A&B ? theotokos(mary)        # OPEN
 ```
 
-**Counterfactual with the same premises.** If `B + sameperson(child,word)`
-moves immediately before `push`, only A’s denial is discharged. The first
-three answers stay the same. The last becomes `SUPPORTED` because B
-keeps the identity needed for `birth`.
+**What if B keeps the identification?** Move `B + sameperson(child,word)`
+immediately before `push`. The first three answers stay the same,
+but now `pop` removes only A’s denial. The last answer is `SUPPORTED`
+because B keeps the premise needed for `birth`.
 
-**Counterfactual with a shared source.** With `use 681` before the block
-as printed, the four pooled answers are `SUPPORTED`, `SUPPORTED`, `BOTH`
-and `SUPPORTED`. The [first passage of the Exposition](../../sources/07-wills/case.json#L8-L15)
-already grants both divinity and the title. Even A alone can prove the
-title, so A’s denial creates a local clash. Discharge removes the denial
-and the identity but leaves the shared grant intact.
+**What if both readers start with the council?** Put `use 681` before
+the block as printed. The four answers become `SUPPORTED`, `SUPPORTED`,
+`BOTH` and `SUPPORTED`. This time the title survives even though B’s
+identification lapses. The [first passage of the Exposition](../../sources/07-wills/case.json#L8-L15)
+already grants both divinity and the title. Even A alone can prove
+the title, so A’s denial creates a clash in A’s own account until `pop`
+removes it.
 
 ### Reproduction and reference
 
@@ -157,16 +168,19 @@ python3 dialogue.py --rules
 | `A&B ? P` | Pool the sources and assumptions of the declared voices for one query. Use an explicit formula. |
 | `push` and `pop` | Open and discharge a supposition, restoring all sources, voices, commitments and readings. Nesting is allowed. |
 
-Use short alphanumeric speaker names beginning with a letter. Document codes are case sensitive. The only permitted English phrases are the ones printed by `--language`. A bare formula such as `!suffered(word,divine)` is a **denial**. `A - !fusion` commits A to fusion. A failed or ambiguous reading adds no claim. A conflicting assertion adds a local commitment and displays any new clashes. Existing commitments do not disappear when a speaker changes source lists.
+Begin speaker names with a letter and use only letters and digits.
+Document codes are case sensitive. `--language` lists the permitted
+English phrases.
+
+A leading `!` marks a **denial**, as in `!suffered(word,divine)`.
+Since `-` reverses the sign, `A - !fusion` commits A to fusion.
+A failed or ambiguous reading adds no claim. A conflicting assertion
+does add a commitment and displays any new clashes. Changing documents
+leaves personal commitments intact.
 
 ### Rejected commands and displayed answers
 
-When `Session.turn` raises `ValueError`, only the line number advances. Shared
-documents, speakers, readings, commitments, saved suppositions and judgment
-samples stay unchanged. The interactive prompt lets you continue after an
-error. A transcript file stops at the first error and reports its line.
-
-For example, try these lines at the prompt in a fresh session.
+Try introducing B with an unknown source at a fresh interactive prompt.
 
 ```text
 A ~ fusion
@@ -174,15 +188,21 @@ B uses missing
 A&B ? fusion
 ```
 
-The report declares A without committing A to anything. The unknown source
-leaves B undeclared, so the pooled question is rejected. An unknown reading
-or rule would have the same effect on B's first turn.
+A’s report registers A without a commitment. The unknown source
+leaves B undeclared, so Casaubon rejects the pooled question.
+An unknown reading or rule on B’s first turn would do the same.
 
-Now enter `B ? one will`. The displayed `AMBIGUOUS` answer declares B, so
-repeating `A&B ? fusion` yields `OPEN` in this empty context. A single speaker's
-`ILL-TYPED` answer or a known rule's `BLOCKED` answer also declares the speaker.
-None of these three answers adds a premise or a judgment sample. A pooled
-question requires an explicit, well-typed formula and already declared speakers.
+Now enter `B ? one will`. Even the diagnostic `AMBIGUOUS` registers B.
+Repeating `A&B ? fusion` yields `OPEN` in this empty context. A pooled
+question needs declared speakers and an explicit, well-typed formula.
+
+A single speaker’s `ILL-TYPED` answer or a known rule’s `BLOCKED`
+answer also registers the speaker. None of these three diagnostics
+adds a premise or judgment sample. When `Session.turn` raises
+`ValueError`, only the line number advances. Documents, speakers,
+readings, commitments, saved suppositions and samples stay unchanged.
+The prompt lets you continue. A transcript file stops at the first
+error and reports its line.
 
 ## What the results mean
 
@@ -193,35 +213,84 @@ question requires an explicit, well-typed formula and already declared speakers.
 | open | no | no |
 | both | yes | yes |
 
-There are also diagnostics before a judgment, including ambiguous phrases, incorrect argument types and a particular rule whose premises are unavailable. A blocked rule does not imply that its conclusion lacks another proof. The interactive engine stores one derivation per sign. The distinction between knowing a denial and failing to derive a claim is essential throughout.
+The last column separates A’s `OPPOSED` from B’s initial `OPEN`.
+The council fragment and rules yield a denial only for A’s question.
+The interactive engine keeps one derivation per sign.
 
-A **person** term is a syntactic name. The `child` names the one Mary bore. `word` names the Son. Two syntactic names need not denote distinct persons. `sameperson(child,word)` authorizes two specified substitutions in the fragment. `sameessence` does not authorize those substitutions. The interpreter has no implicit general equality solver. `mind(word)` refers to the human mind of the incarnate Word. The nature in `born`, `suffered`, and `crucified` gives the respect of predication.
+Ambiguous phrases, incorrect argument types and missing rule premises
+give diagnostics before judgment. Another rule might still prove a
+blocked rule’s conclusion.
 
-Counts of `essences` and `hypostases` concern the Trinity. `subjects`, `natures`, `naturalwills`, `personalwills` and `operations` concern the incarnation. `principles` concerns the Spirit's procession. The finite vocabulary admits counts from one to three. The form `count(axis,n)` is exact, so it excludes alternative counts on that axis. An explicit denial of one value need not fix the other values. `united` is a deliberately weak reading of the one-nature expression. It follows from union together with denial of fusion and division. `icon` denotes a representative image of Christ. `honourreaches` expresses where veneration is directed. It makes no claim that someone actually performed a ritual.
+In the birth argument, `child` names the one Mary bore and `word`
+names the Son. Two **person** terms can name the same person.
+`sameperson(child,word)` allows the change of name in just two rules,
+for birth and suffering. `sameessence` allows neither substitution.
+There is no general equality solver. In `born`, `suffered` and
+`crucified` the nature specifies in what respect the claim holds.
+`mind(word)` refers to the incarnate Word’s human mind.
+
+For `count(axis,n)`, the axis says what we count. `essences` and
+`hypostases` concern the Trinity, `principles` the Spirit’s procession,
+and `subjects`, `natures`, `naturalwills`, `personalwills` and
+`operations` the incarnation. An exact count excludes every other
+count on its axis. With values from one to three, denying one value
+need not tell us which of the others holds.
+
+`united` gives a deliberately weak reading of the one-nature
+expression. It follows from union together with denials of fusion
+and division. `icon` names a representative image of Christ.
+`honourreaches` says where veneration is directed without claiming
+that anyone performed a ritual.
 
 ### Choosing the documents
 
-The seven codes are 325, 381, 431, 451, 553, 681 and 787. The last two stand for Constantinople III (680–681) and Nicaea II. The code 431 selects the received second letter of Cyril. The word `Nestorius` selects his reply. The latter's silence in this fragment about a two-person thesis cannot by itself settle historical attribution. `Arius` represents portions of his letter to Eusebius. Codes 362 and 382 select other fourth-century synodal witnesses. Code 1439 selects a clause of Florence. Codes 1994 and 2014 select modern agreements. `Gregory101` selects Gregory of Nazianzus on the human mind, the passion and the Marian title. Each is a separate fragment and there is no hidden chronological inheritance. The rules are explicit interpretations. A closed table from the first study is never silently applied to an open documentary question.
+Each code selects a separate fragment. Later documents inherit
+nothing automatically from earlier ones. The rules express editorial
+interpretations, and an open documentary question never silently
+uses a closed table from the first study.
 
-`--common` intersects the signed atomic consequences of each specified source **after** taking each closure separately. This is a small comparison language. A pooled question allows a proof to draw on premises from multiple people. [Case 10](../../sources/10-premises/README.md) and the hand-written module [Conversation.agda](../../agda/Conversation.agda) exhibit a strict difference.
+The seven council codes are 325, 381, 431, 451, 553, 681 and 787.
+The last two stand for Constantinople III (680–681) and Nicaea II.
+For the exchange about Mary, 431 selects Cyril’s received second
+letter and `Nestorius` selects his reply. The reply’s silence here
+about a two-person thesis cannot settle its historical attribution.
 
-The [relational product and core](../patterns/README.md) address a different
-question. Which finite existential conjunctions have witnesses in every
-input? For a fixed signature the core preserves their existence. Two
-homomorphisms from a pattern into the respective factors determine a
-unique map into the product, pointwise. Passing to the core can merge
-distinct assignments.
+`Arius` selects portions of his letter to Eusebius. Codes 362 and
+382 select other fourth-century synodal witnesses, 1439 a clause of
+Florence, and 1994 and 2014 modern agreements. `Gregory101` selects
+Gregory of Nazianzus on the human mind, the passion and the Marian title.
+
+`--common` derives the consequences of each source separately, then
+keeps the individual affirmations and denials common to all. Pooling
+combines premises first. In [case 10](../../sources/10-premises/README.md)
+and the hand-written module [Conversation.agda](../../agda/Conversation.agda),
+that lets the readers prove a title neither can defend alone.
+
+The [relational product and core](../patterns/README.md) ask which
+finite lists of conditions can be met together in every input.
+For a fixed signature the core preserves the existence of witnesses
+to these conjunctions but can merge distinct assignments. The product
+keeps each pair distinct. Two homomorphisms from a pattern, one into
+each input, determine a unique map into the product that projects
+back to both. It pairs their values point by point.
 
 ## Identify a missing premise
+
+How far can a reader of each letter get with the argument for Mary’s title?
 
 ```sh
 python3 -m casaubon source 431 'theotokos(mary)'
 python3 -m casaubon source Nestorius 'theotokos(mary)'
 ```
 
-The first query traces a proof through `birth` and `title`. The second reports `OPEN` and lists the premise `born(word,mary,human)` missing from `title`. The checker can show a blocked rule even when its missing premise could itself be the conclusion of another rule.
+Cyril’s reader can apply `birth` and then `title`. The reader of
+Nestorius (N) has the Word’s divinity but lacks `born(word,mary,human)`.
+The second query reports `OPEN` and names that missing premise of `title`.
 
 **Hypothetical trial in a fresh session**
+
+A missing premise can itself be a conclusion. N checks whether `birth`
+supplies it, then tries granting it directly.
 
 ```text
 N uses Nestorius
@@ -234,9 +303,15 @@ pop
 N ? theotokos(mary)
 ```
 
-Adding the birth suffices in this context. It need not be the only way to supply a proof. On `pop`, N loses the assumption and keeps `Nestorius`. The title is `OPEN` again.
+Here `birth` is blocked. Granting the Word’s human birth suffices
+for `title`, though it need not be the only route to a proof. At
+`pop` N keeps `Nestorius` and loses the assumption. The title is
+`OPEN` again.
 
 ## Produce and verify proofs
+
+These commands produce and check proof certificates for the full
+wills dialogue, including B’s `OPEN` answer.
 
 ```sh
 python3 -m casaubon run 07 --emit agda/MyTrial.agda
@@ -245,13 +320,22 @@ python3 -m casaubon run 07 --emit agda/MyTrial.agda
 
 Use a fresh module name beginning with an uppercase letter. The emitter refuses to overwrite a file. For a custom transcript, substitute `python3 dialogue.py my-dialogue.txt --emit agda/MyTrial.agda`. To capture live input, use `python3 dialogue.py --emit agda/MyTrial.agda` and finish with Ctrl-D.
 
-There are certificates for questions, judgments before a commitment, new clashes and successful rule applications. Reports, lexical commands, blocked attempts and failed elaborations produce no signed judgment. Each distinct context gets its own type of grants. The comment above each answer gives the transcript location. Answer numbers follow the original input order even when certificates share lemmas.
+The comment above each answer gives its transcript location. Answers
+keep their original order even when certificates share lemmas.
+Each distinct context has its own type of grants. Certificates cover
+questions, judgments before commitments, new clashes and successful
+rule applications. Reports, lexical commands, blocked attempts and
+failed elaborations produce no signed judgment.
 
-Forward closure and backward certificate search share the same grants and
-rules. [Agda checks each verdict against its emitted context](../../agda/README.md#what-the-check-establishes).
-For `OPEN`, the certificate rules out derivations of either sign. This
-constructive negation of derivability differs from a speaker’s signed
-denial. The check leaves historical interpretation and the translation
-of turns into contexts outside its scope.
+The interpreter works forward from premises to conclusions (forward
+closure). Certificate search works backward from the question using
+the same grants and rules.
+[Agda checks each verdict against its emitted context](../../agda/README.md#what-the-check-establishes).
+For `OPEN` the certificate proves that neither sign is derivable.
+This constructive negation differs from a speaker’s denial, which
+adds a signed premise. Historical interpretation and the translation
+of turns into contexts remain outside the check.
 
-The [Agda guide](../../agda/README.md) explains how Agda checks an open answer. For any change to a checked-in case, follow the [regeneration instructions](../../sources/README.md).
+The [Agda guide](../../agda/README.md) explains the check for `OPEN`.
+For changes to a checked-in case, follow the
+[regeneration instructions](../../sources/README.md).

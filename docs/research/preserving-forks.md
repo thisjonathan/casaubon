@@ -1,99 +1,111 @@
 # Which names force a fourth vertex?
 
-The Spirit proceeds from the Father. In the next phrase of the
-[creed attributed to Constantinople I](../../sources/catalog.json#L79-L94),
-the Son appears alongside the Father in worship. If a comparison
-keeps the Spirit in view but leaves the source of procession unnamed,
-how much of the argument about origins must it retain?
+In the [creed attributed to Constantinople I](../../sources/catalog.json#L79-L94),
+the Spirit proceeds from the Father. The Son appears beside the Father
+in the next phrase, where the subject is worship. The Son’s own
+origin from the Father belongs to a separate clause.
 
-In the original fork and chain comparison, **naming the Spirit fixes
-the pair of answers to “Who points to the Spirit?”** Yet a record of
-that pair can lose the other branch of the fork. To keep two arrows
-we need a second name, either Father or Son, even though neither
-occurs in the question.
+Suppose we keep only the Spirit’s place fixed when comparing two
+accounts of origins. In our example that suffices to preserve both
+answers to “Who points to the Spirit?” Yet one arrow can then stand
+for both generation and procession. To keep two arrows we must also
+fix the place of **either Father or Son**.
 
 ## What does it mean to keep a name?
 
-In the [381 column, Spirit clause](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/),
-the local catalog prints “τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον” and glosses
-it “Who proceeds from the Father”. The [mapping for `381`](../../sources/03-constantinople/case.json#L8-L18)
-grants `proceeds(spirit,father)` and, from the passage on the Son,
-`begotten(word,father)`. Reading “from the Father” as “from the Father alone” would supply
-`soleorigin(spirit,father)` and [exclude procession from the Son](../../casaubon/corpus.py#L84-L89).
-Neither sign of exclusivity follows in this fragment. I used the local
-catalog and mapping only. The linked parallel creeds and
+For the [381 column, Spirit clause](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/),
+the local catalog gives “τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον” and the gloss
+“Who proceeds from the Father”. The [mapping for `381`](../../sources/03-constantinople/case.json#L8-L18)
+records `proceeds(spirit,father)` and, from the Son clause,
+`begotten(word,father)`. Reading “from the Father” as “from the Father alone”
+would add `soleorigin(spirit,father)` and
+[exclude procession from the Son](../../casaubon/corpus.py#L84-L89).
+Exclusivity remains OPEN in this fragment because neither it nor its
+denial follows. I consulted only the local catalog and mapping for
+the passage. The linked parallel creeds and
 [council edition](https://www.papalencyclicals.net/councils/ecum02.htm)
 remain unconsulted.
 
 The [fourth witness study](../patterns/README.md#from-a-clause-to-an-arrow)
-reverses the recipient-first order of both grants and treats generation
-and procession alike as immediate arrows. This gives a fork from Father
-(a) to Son (b) and Spirit (c). A hypothetical chain runs from source
-(a) through articulation (b) to enactment (c). Initially we match like
-letters. Keeping a name means requiring maps to fix that correspondence.
-Releasing the Son leaves the generation arrow intact. No change to the
-Greek or to the document’s grants follows from varying these constraints.
+reads both grants from source to recipient, reversing their written
+order. Treating generation and procession alike as immediate arrows
+gives a fork from Father (a) to Son (b) and Spirit (c). A hypothetical
+chain runs from source (a) through articulation (b) to enactment (c).
+Initially we match like letters. If we keep the Son’s name, every
+shorter record must still pair him with articulation. Releasing the
+name leaves the generation arrow intact in the fork.
 
-There is one sort, a binary relation E and the selected constants.
-The product pairs each possible answer in the fork with each possible
-answer in the chain, requiring an arrow in both coordinates. Pooling
-the two sets of arrows under the original names would give c two named predecessors.
-Here the sole predecessor of C = (c,c) is w = (a,b). Writing A and B
-for the other diagonal pairs, we can see every arrow at once.
+Pooling the arrows would give c two named sources, a and b. To track
+which account supplies each answer, the **product** pairs each fork
+position with each chain position. An arrow requires an immediate
+step in both. Only a points to c in the fork and only b in the chain,
+so the sole arrow into C = (c,c) comes from w = (a,b).
+
+The nine pairs form one sort of vertex. The selected names are
+constants and the arrows form a binary relation E. The table shows
+every arrow, leaving three pairs isolated.
 
 | Source | Recipients |
 | --- | --- |
 | A = (a,a) | B = (b,b) and (c,b) |
 | w = (a,b) | (b,c) and C = (c,c) |
 
-The remaining three pairs are isolated. We seek a smallest retract,
-an induced part onto which the whole product maps while preserving
-arrows and names and fixing every retained vertex. Projection onto
-this part and inclusion back preserve the existence of solutions to
-existential conjunctions of facts and equalities. Only the
-[product law](../../agda/Patterns.agda#L80-L93) guarantees a unique
-pairing for every prescribed pair of assignments. A fold can merge
-the two recipients of A.
+Where does A point? Suppose the fork chooses c and the chain b.
+Only (c,b) records those choices together. In general the
+[product law](../../agda/Patterns.agda#L80-L93) pairs any two prescribed
+assignments uniquely. Folding (c,b) onto B leaves A with a recipient,
+but reading back the first coordinate now gives b. **A solution
+survives even though the fork’s choice of c is lost.**
+
+We seek a **retract** with as few vertices as possible. We keep all
+arrows between retained vertices and fold the whole product onto
+that smaller record. The fold must fix every retained vertex, respect
+the chosen names and send arrows to arrows. Thus any assignment
+satisfying a list of facts and equalities still satisfies them after
+folding, and any solution in the smaller record already works in the
+product. For these existential conjunctions the two records agree
+on whether a solution exists.
 
 ## A fixed answer can survive in a smaller comparison
 
 [WitnessImage.forced and releaseC](../../agda/Comparisons.agda#L165-L189)
-already settle [which names fix w](../laws/Patterns.md#check-the-fourth-witness).
-C forces w by its unique incoming arrow, whereas even A and B together
-allow w to move when C is free. Does fixing w therefore force four
-vertices? With C alone, both sources can go to w and every other
-vertex to C. The answer survives in just two vertices.
+settle [which names fix w](../laws/Patterns.md#check-the-fourth-witness).
+Keeping C forces w because the arrow into C has nowhere else to start.
+Yet with C alone both sources can fold onto w and every other vertex
+onto C. If we release C, both rows can instead fold onto A → B,
+moving w even while A and B stay fixed. Either way two vertices
+suffice. A single vertex would need an arrow back to itself, and
+there is no such loop.
 
-Yet fixing **either** A or B alongside C forces four. A needs a
-recipient, and neither choice belongs to the arrow w → C. B in turn
-requires A as its only predecessor. Thus even without naming the
-Father, keeping both recipients forces two disjoint edges. Four
-suffice by folding the leaves of each row onto its diagonal recipient, fixing both
-sources and sending isolates to A. Without C both rows can fold onto
-A → B. A loop would be needed to do better than two.
+Keeping the Father alongside the Spirit fixes A. Neither of A’s
+possible recipients belongs to w → C, so we need a fourth vertex
+even though we can choose which recipient to keep. Keeping the Son
+alongside the Spirit forces B and hence A, the only source of an
+arrow into B. In either case four suffice. We keep A → B and w → C,
+fold each row’s other recipient onto B and C respectively and send
+the three isolated vertices to A.
 
 ## Why four can have two explanations
 
-The same count works for any finite disjoint union of outward stars
+Each row forms an outward star, a root pointing to its leaves.
+The same reasoning works for any finite disjoint union of such stars
 and isolated vertices with at least one edge and no other relations.
-Each named isolate costs one vertex. Each star containing a name
+A named leaf forces its only parent, while a fixed root needs at least
+one leaf even if none is named. Each star containing a name therefore
 costs its root plus the larger of one and the number of named leaves.
-If no star contains a name, an additional two vertices suffice and
-are necessary for the whole collection of stars.
+Each named isolate costs one vertex. If no star contains a name, we
+still need two vertices beyond the named isolates for one edge.
 
-Indeed, a fixed leaf forces its unique parent, and a fixed parent
-requires at least one of its own leaves. These costs add because the
-stars are disjoint. Keeping precisely those vertices allows every
-other leaf of a retained star to fold onto a retained sibling.
-Every untouched star can map to one retained edge, choosing an edge
-first if necessary. Unnamed isolates may go anywhere in the image.
-This proves the minimum and explains why counting fixed vertices
-alone can miss the cost of a choice between interchangeable leaves.
+These costs add because the stars are disjoint, and they suffice.
+Each remaining leaf of a retained star can fold onto a retained sibling.
+All stars without names can fold onto one retained edge, choosing
+an edge first if necessary. Unnamed isolates can go anywhere.
 
 The [earlier alignment comparison](../patterns/README.md#change-one-assumption-at-a-time)
 keeps all three names. Here each row lists the chain positions matched
-to fork a, b, c in that order. Columns give the names retained on the
-fork side. Entries are computed minimum sizes for immediate arrows.
+to fork a, b, c in order. Each column selects which matches must stay
+fixed, from none (∅) to all three (abc). The entries give the computed
+minimum numbers of vertices for immediate arrows.
 
 | Alignment | ∅ | a | b | c | ab | ac | bc | abc |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -104,21 +116,25 @@ fork side. Entries are computed minimum sizes for immediate arrows.
 | cab | 2 | 3 | 3 | 2 | 4 | 3 | 3 | 4 |
 | cba | 2 | 3 | 2 | 3 | 3 | 4 | 3 | 4 |
 
-In both abc and cab all three names cost four. But in cab the names
-a and b fix the isolates (a,c) and (b,a). Even before c is named,
-these two vertices must accompany a single edge. By contrast, in abc
-the same two names already form an edge and leave the other star free.
-Only in the first two rows does a minimum of four require two arrows.
+With all three names, abc and cab both require four vertices.
+To see what those four preserve, release c. In abc the two remaining
+names already form A → B, so the other star can fold onto that edge.
+In cab they fix two isolates, (a,c) and (b,a). We still need an edge
+beside them, so the count stays at four. Only in the first two rows
+does a minimum of four require two arrows.
 
-Adding a positive binary relation `Apart` changes the argument.
-Two cells must remain apart when they differ in **both** coordinates.
-Now **all 48 minima are nine**. This is an instance of
+The positive binary relation `Apart` holds when two pairs differ in
+**both** coordinates. If folds must also preserve this relation,
+**all 48 minima are nine**. This is an instance of
 [TwoEdges.normal-form](../../agda/Nine.agda#L124-L176).
-Even before names restrict the maps, preservation of apartness and
-the two arrows A → B and w → C permits only the identity or an
-exchange of the fork leaves throughout the board. Both are bijections.
-The nine vertices express a constraint on comparison. They supply
-no additional persons or signed denials in the creed.
+Even without names, preserving apartness and the two arrows A → B
+and w → C allows only the identity or an exchange of the fork leaves
+throughout the product. Both are bijections, so no vertices can merge.
+
+The extra vertices record distinctions we asked the comparison to
+preserve. They add no persons to the creed. The Son’s place beside
+the Father in worship still supplies neither a second source of
+procession nor a signed denial of one.
 
 ## Offline check
 

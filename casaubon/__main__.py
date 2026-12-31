@@ -41,13 +41,17 @@ def show_source(code, query, *, as_json=False):
         selected = [pr for p, pr in proofs.items() if p not in doc.claims]
 
     passages = {}
-    for claim, locator in doc.claims.items():
+    for claim, locator in doc.grant_locations():
         passages.setdefault(locator, []).append(claim)
     if as_json:
+        annotations = {}
+        if any(o.role != "unspecified" for o in doc.occurrences):
+            annotations["occurrences"] = [asdict(o) for o in doc.occurrences]
         return write_json(
             "source", document=code, case=doc.case, path=path, title=doc.title, url=doc.url,
             passages=[dict(locator=loc, grants=grants) for loc, grants in passages.items()],
             query=query, verdict=verdict, proofs=[asdict(pr) for pr in selected], blocked=blocked,
+            **annotations,
         )
     print(f"{doc.title} [{code}]\n{doc.url}\n{path}")
     if query is not None:

@@ -1,122 +1,114 @@
 # Who speaks to Nicomedia in *De decretis*?
 
-Who claims to have ordered the exile of Eusebius and Theognius?
-Near the end of the letter to Nicomedia, in [Greek 1.17](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L346-L353),
-the speaker says “ἐκέλευσα ὡς πορρωτάτω ἐξορισθῆναι” (*I ordered them
-to be banished as far away as possible*). Both XML headers name
+“ἐκέλευσα ὡς πορρωτάτω ἐξορισθῆναι” (*I ordered them
+to be banished as far away as possible*). Who is the *I* in
+[Greek 1.17](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L346-L353)?
+The headers of both the Greek edition and the Latin translation name
 *Athanasius of Alexandria* as the author of
-*De decretis Nicaenae synodi (Chapters 41 and 42)*. If we took our
-cue from the headers alone, we would hear Athanasius telling the
-church that he had ordered the two men into exile. The letter names
-Constantine as its sender, and we can still recognize his voice
-near the close by the way he turns from what he has ordered to
-what he asks of the church.
+*De decretis Nicaenae synodi (Chapters 41 and 42)*. A reader going by
+those headers alone would credit Athanasius with ordering the exile
+of Eusebius and Theognius. But the sentence comes near the end of a
+letter quoted in the work. Its opening tells us whose voice we hear.
 
 ## Who hears the order?
 
-The first two names in [Greek 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L115-L121)
-belong to neither sender nor recipient. They appear in the rubric
-“Κατὰ Εὐσεβίου καὶ Θεογνίου” (*against Eusebius and Theognius*).
-In the next paragraph the salutation names the
-sender, “Κωνσταντῖνος Σεβαστὸς”, and then the recipient,
-“τῇ καθολικῇ ἐκκλησίᾳ Νικομηδέων” (*to the catholic church of the Nicomedians*).
+The first line of [Greek 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L115-L121)
+is a heading, “Κατὰ Εὐσεβίου καὶ Θεογνίου” (*against Eusebius and Theognius*).
+The quotation mark comes **after** those names, just before
+“Κωνσταντῖνος Σεβαστὸς” (*Constantine Augustus*). Constantine
+addresses his letter “τῇ καθολικῇ ἐκκλησίᾳ Νικομηδέων” (*to the catholic church of the Nicomedians*).
 
-Although [Latin 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L112-L118)
-opens instead with a manuscript reference, “cod. Paris. Lat. 1682”,
-the translation preserves the same address.
-“Constantinus Augustus catholicae ecclesiae Nicomedensium” again
-pairs Constantine with the church to which he goes on to speak of
-Father and Son. Both openings provide the starting point for
+Where the Greek gives the heading, [Latin 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L112-L118)
+gives a manuscript reference, “cod. Paris. Lat. 1682”. The greeting
+that follows still pairs the same sender and congregation,
+“Constantinus Augustus catholicae ecclesiae Nicomedensium”.
+Both openings place Constantine’s words about Father and Son
+in a letter to this church, the starting point for
 [the study of the Father’s will](../studies/07-wills.md#whose-will-at-nicomedia).
 
-The church comes back into view just as Constantine finishes
-recounting the fate of the two men. Although both files contain
-1.1–1.17, a reader looking for the order in Latin 1.17 would
-arrive a sentence too late. The order comes at the end of
-[Latin 1.16](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L262-L270),
-where “raptos enim eos iussi” continues with “longissime exterminari”
+Near the close of the letter Constantine accuses two bishops of
+sharing in the wrongdoing of the men they sheltered. His decision
+about the bishops follows at once. In [Latin 1.16](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L262-L270)
+“raptos enim eos iussi” continues with “longissime exterminari”
 (*for I ordered them seized and banished as far away as possible*).
-By opening 1.17 with “Nunc vestrum est” (*now it is for you*),
-the Latin marks the turn to the church with a section break.
+The *them* refers back to the bishops, Eusebius and Theognius,
+the men named in the Greek heading. With “Nunc vestrum est”
+(*now it is for you*), Latin 1.17 turns to the congregation.
 
-The Greek break comes earlier. Greek 1.17 begins with the order,
-continues with the appeal and closes with
-“ἀγαπητοὶ ἀδελφοί” (*beloved brothers*). In either language the turn
-from *I* to *you* recalls the two parties named in the salutation.
-We hear Constantine telling the Nicomedians what he has done and
-what now falls to them.
+Although both texts run from 1.1 to 1.17, a reader looking for the
+order in Latin 1.17 would arrive a sentence too late. Greek 1.17
+keeps the order and the appeal together, ending with “ἀγαπητοὶ ἀδελφοί”
+(*beloved brothers*). In both languages the turn from *I* to *you*
+brings us back to the greeting. Constantine tells the church what
+he has done and what now falls to its members.
 
 ## Which two letters?
 
-The farewell to the congregation ends the Greek letter. In
+The Greek quotation closes with that farewell. In
 [Latin 1.17](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L269-L281)
 the paragraph continues beyond “fratres dilectissimi”
 (*dearest brothers*). The words “Haec exemplaria duarum epistolarum” (*these copies of two letters*)
 introduce a report that the copies were sent “papae Vigilio” (*to Pope Vigilius*)
 and translated “de Graeco in Latino” (*from Greek into Latin*).
-I read this as a notice about transmission. Constantine has already
-taken leave of the church, and Vigilius figures here as the recipient
-of the copies. The German date gloss below the notice belongs to a
-footnote.
+Since Constantine has already taken leave of the church and Vigilius
+receives the copies, I read these lines as a notice about how the
+letters reached him. The German date gloss below belongs to a footnote.
 
-The two addresses in the Greek file offer a tempting way to identify
-the two letters. Greek alone continues through 2.1–2.3, where the
-fate of the same two men becomes the occasion for a warning. In [2.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L368-L378)
-the salutation reads “Νικητὴς Κωνσταντῖνος Σεβαστὸς Θεοδότῳ” (*Victor Constantine Augustus
-to Theodotus*). The singular pronoun in “σὲ μαθεῖν” (*for you to learn*)
-confirms that Constantine addresses one man.
+A second greeting in the Greek suggests which two letters the
+notice might mean. Only the Greek continues through 2.1–2.3.
+In [2.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L368-L378)
+the same sender writes to a new audience.
+“Νικητὴς Κωνσταντῖνος Σεβαστὸς Θεοδότῳ” (*Victor Constantine Augustus
+to Theodotus*) introduces a warning about the fate of Eusebius and
+Theognius. The *you* in “σὲ μαθεῖν” (*for you to learn*) is singular.
 
-How much turns on the farewell? [Greek 2.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L387-L401)
-ends “ἀδελφὲ ἀγαπητέ” (*beloved brother*), though the apparatus records
+[Greek 2.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L387-L401)
+ends “ἀδελφὲ ἀγαπητέ” (*beloved brother*), though the editors record
 a plural, “ἀδελφοὶ ἀγαπητοί A 1”. The plural would echo the
 farewell to Nicomedia, but a continuous address to the congregation
 would still leave both the name of Theodotus and the singular
 pronoun in 2.1 unexplained.
 
-We can distinguish the two Greek audiences with more confidence
-than we can identify the two letters in the Latin notice. The notice
-counts the letters without naming their recipients, and the common
-title offers little help. Each file numbers its own divisions, and
-neither follows the chapter numbering of the title, 41 and 42.
-Matching the letters by title alone would supply the Latin translation
-with a warning to Theodotus for which it gives us no text.
+The Latin notice counts the letters without naming their original
+recipients. The shared title offers little help because neither file
+numbers its sections 41 and 42 to match the chapters it names.
+The Latin file gives us no text of the warning to Theodotus.
+We can identify two Greek audiences with more confidence than
+we can say which letters reached Vigilius.
 
 ## What agreement?
 
-What was Theodotus to learn from the fate of Eusebius and Theognius?
-In Greek 2.1 Constantine invokes
-“τῆς συνόδου ὁμογνώμονα συμφωνίαν” (*the council’s unanimous agreement*)
-at the very point where he says the two men ought to have mended
-their ways. Instead they persisted in their error. One could read
-Constantine’s appeal to the council as an endorsement of the whole
-profession. The warning to Theodotus, however, draws its force from
-what the two men did after the council agreed. The clause leaves
-unsaid what the council agreed upon.
+What was Theodotus to learn from the two men’s fate? In Greek 2.1
+Constantine invokes “τῆς συνόδου ὁμογνώμονα συμφωνίαν” (*the council’s unanimous agreement*).
+We might hear him endorsing the whole profession of faith adopted
+at Nicaea. Yet his warning turns on **when** the men persisted in
+their error. Once the council had agreed, they had every reason to
+mend their ways. Constantine can make that point without saying
+what the council agreed upon.
 
-Does the Son share the Father’s essence? To see what an appeal to
-the whole profession would add, we can trace the answer in Casaubon.
-The keys for the Greek edition and the Latin translation let us read
-the letters, but neither identifies a case document that supplies
-premises. With no grants the question is OPEN in this fragment
-because neither the claim nor its denial follows.
+Does the Son share the Father’s essence? To see what the stronger
+reading would add, we can trace the answer in Casaubon. The Greek
+and Latin editions have keys in the offline reader, but neither
+appears among the documents that supply premises. With no premises
+the question is OPEN in this fragment because the rules establish
+neither the claim nor its denial.
 
 The [Nicene mapping](../../sources/01-nicaea/case.json)
-grants `sameessence(word,father)` directly from `325`, Profession §1.
-To import that premise would be to settle the question by editorial
-choice.
-
-The salutation lets us say who speaks when the letter reports the
-order of exile. We cannot work backwards from a claim about the
-essence shared by Father and Son to say who endorsed the council.
+records the claim directly as `sameessence(word,father)` under
+`325`, Profession §1. Adding the profession therefore settles the
+question in the affirmative. To count that answer as Constantine’s
+own would assume the very endorsement we set out to examine.
+Where the letter to Nicomedia gives us Constantine’s *I* for the
+order of exile, the warning to Theodotus gives us no such declaration
+about the Son’s essence.
 
 ## Reading the witnesses offline
 
-Run these commands from the repository root. The first two show
-the addresses, while the next three place the order beside the
-appeal to the church and include the Latin notice. The last two
-Greek selections give the warning and farewell to Theodotus. For
-the plural variant and other notes omitted by the reader, see the
-linked XML. The final command traces the grant to the Nicene
+From the repository root the first two commands show the addresses.
+The next three recover the order, the appeal and the Latin notice.
+The last two Greek selections give the warning and farewell to
+Theodotus. The reader omits the notes, including the plural variant
+in the linked XML. The final command traces the claim to the Nicene
 profession.
 
 ```sh

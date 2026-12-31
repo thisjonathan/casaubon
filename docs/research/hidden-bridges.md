@@ -16,20 +16,19 @@ reason to call Mary Mother of God. In our reading, Cyril’s second
 letter to Nestorius supplies all three premises. Might other
 documents divide the work among them?
 
-Across the 22 selected documents we found no such triple.
-We found no indispensable pair either. For every affirmation or
-denial a group establishes, some member of that very group already
-establishes it alone. A set of documents that proves a claim is
-a *support* for it. The support is minimal if removing any member
-leaves the rest unable to prove the claim.
-**The largest inclusion-minimal support has one document.**
+We tried to assemble such an argument from 22 documents, taking
+each selected excerpt with all the premises the editor assigns it.
+For every affirmation or denial a group could establish under
+Casaubon’s registered rules, one member of that group could already
+establish it alone. The witness can vary with the claim.
 
-The [union theorem](theory.md#one-theorem-about-all-selections)
-explains why it matters which premises travel together. It also
-shows how a reader who checked every document in isolation could
-miss a decisive change. Allow one further inference about the Holy
-Spirit and two documents become indispensable to a proof, although
-every document still gives exactly the same answers on its own.
+A single change to the rules makes a difference. One excerpt
+says that the Holy Spirit is worshipped with the Father and the
+Son. Another denies that the Spirit was created. If we allow a
+reader to infer from these two premises that the Spirit shares
+the Father’s divine nature, the pair can establish something new
+even though each excerpt yields exactly the same conclusions
+in isolation.
 
 ## Three premises in one fragment
 
@@ -47,9 +46,11 @@ explicit denial. Our evidence here is the local record. Neither the
 nor the [collection](https://www.papalencyclicals.net/councils/ecum03.htm)
 was consulted separately.
 
-For the positive argument we need the editor’s account of the
-wider passage. We call this assignment of premises to a fragment
-its *mapping*, and each premise it supplies directly a *grant*.
+Although Cyril discusses the title, the editor leaves it out of
+the starting premises so we can ask whether it follows. We call
+the assignment of premises to a fragment its *mapping* and each
+premise it supplies directly a *grant*.
+
 The [wider mapping,
 Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15)
 attributes a human birth to the child, `born(child,mary,human)`, and
@@ -60,54 +61,65 @@ of the person leaves the birth human. Given the third grant, that
 the Word is God, `god(word)`, the rule `title` now licenses the
 description of Mary as Mother of God, `theotokos(mary)`.
 
-The quoted denial plays no part in this proof. Suppose we withheld
-only the identity of the child from the mapping. We could still affirm
-the Word’s divinity and deny that it began with Mary, but we would
-have no reason to attribute this birth to the Word. The title would
-remain OPEN. Neither the affirmation nor the denial follows from
-the selected evidence and rules. We call these two possible claims
-the two *signs* of the question. With the full mapping the title is
-SUPPORTED, meaning that only the affirmation follows. Removing the
-sole document leaves it OPEN again.
+Withhold just the identification of the child. We can still affirm
+the Word’s divinity and deny that it began with Mary. What we lose
+is the reason to attribute this birth to the Word. Mary’s title
+remains OPEN because the selected evidence and rules yield neither
+the affirmation nor the denial of the title. These are the two
+*signs* of the question. Restoring the identity gives SUPPORTED,
+the affirmation alone. Removing the sole document leaves the
+question OPEN again.
 
-Any group containing `431` can use that proof intact. To find a
-group in which the witnesses need one another, we must look among
-the fragments that leave us without a proof of the title. Can they
-supply the missing steps for one another?
+Could we recover the title by pooling fragments that each lack
+a proof? Only `431` and the definition of Chalcedon (`451`) grant
+the child’s human birth, and both also grant the child’s identity
+with the Word and the Word’s divinity. Either can therefore complete
+Cyril’s argument. We could bypass the identification if a witness
+told us directly that Mary bore the Word in his humanity. The two
+that do (`1994`, `553`) already grant the title itself.
 
 ## What would certify a guard or a failure?
 
-Suppose we first list everything each document establishes, from
-its grants through all their consequences under the rules. Such a
-list is the document’s *closure*. Collecting the lists gives us
-everything that follows from at least one document. Pooling allows
-us to go further in principle, since we combine the grants *before*
-drawing conclusions. We can then use one document’s account of a
-birth alongside another’s account of the person born.
+The four fragments suggest a test. The Word’s human birth serves
+as a **guard** for the rule `title` because every document supplying
+that premise already establishes the title, by whatever route.
+The child’s human birth likewise guards the earlier rule `birth`.
+Every witness to it can attribute that birth to the Word.
 
-Consider the last step of the proof of Mary’s title. If every
-document that establishes the Word’s human birth already establishes
-the title, what could a second document contribute by affirming his
-divinity? The first witness might have inferred the title or
-simply granted it outright. Either way we have the conclusion
-before the second witness speaks. The birth serves as a **guard**
-for the rule `title` because every document that supplies this
-premise also proves the conclusion.
+Imagine giving each document a page on which we list its grants
+and everything we can infer from them. This is its *closure*.
+Taking the union of several pages means keeping every sign that
+appears on at least one. Pooling means starting with the combined
+grants and drawing all the inferences afresh. Anything on a single
+page will still follow. Could a new sign appear?
 
-We might still need two documents to establish the birth itself.
-The union theorem tells us exactly how far to pursue that worry.
-When we can decide from finite tables who supplies each sign, the
-pooled closure equals the union of the individual closures for every
-group if and only if **each rule** has a guard.
+The [union theorem](theory.md#one-theorem-about-all-selections)
+answers that question when finite tables tell us who supplies each
+sign. **Pooling gives exactly the union of the individual closures
+for every selection if and only if every rule has a guard.**
 
-To check this condition we need the **whole proposed program** of
-rules, since another rule might give a document the same conclusion.
-We use finite ground Horn rules, each specifying a list of concrete
-premises (its body) and a single conclusion (its head). We record
-each document’s closure under that program in a row and write $W(p)$
-for the documents whose rows contain the sign $p$. For a rule with
-premises $p_1,\ldots,p_k$ and head $q$, we can give either of two
-certificates, records that let a reader check the result.
+Suppose every rule has a guard. A direct grant already belongs
+to a member of the pool. For an inference, trace the proof back
+through the guard of its last rule. If the guarded premise was
+itself inferred, follow the guard of that earlier rule. Each step
+takes us to a shorter proof until we reach a direct grant. Going
+forward again, that same document supplies each successive
+conclusion by the definition of a guard. It may do so by a
+different argument from the one we traced.
+
+Conversely, if a rule has no guard, for each premise we can pick
+a document that supplies it but lacks the conclusion. Together
+they can apply the rule. This gives us a failure of the equality
+and tells us which documents to cite.
+
+A *certificate* records the evidence for either answer. Our finite
+ground Horn rules each list concrete premises (the *body*) and
+one conclusion (the *head*). We put each document’s closure in
+a row, using the **whole proposed program** of rules because
+another rule might give the same conclusion. Write $W(p)$ for
+the documents whose rows contain sign $p$. For a rule with
+premises $p_1,\ldots,p_k$ and head $q$, the two certificates
+take the following forms.
 
 * **Guard.** A body position $i$ and a checked row for every document.
   Every row containing $p_i$ must contain $q$. Even a premise with
@@ -116,32 +128,24 @@ certificates, records that let a reader check the result.
   distinct key used. Row $d_i$ must contain $p_i$ and omit $q$. A key
   may recur. The pool enables the rule while no member supplies its head.
 
-To see why guards suffice, work back through a pooled proof.
-A direct grant already belongs to one member of the pool. For
-a proof ending in a rule, apply the same argument to the shorter
-proof of its guarded premise. By induction some member proves
-that premise, and the guard ensures that this same member proves
-the head, however the pool supplied the other premises. Conversely,
-if every premise has a supplier who lacks the conclusion, choose
-one such supplier per premise. Together they prove a conclusion
-that eludes each of them.
+In the registered collection the 22 rows give a guard for each
+of the 61 rules. How can we be sure the rows are accurate?
 
-**Why trust a row?** A failure depends as much on what a document
-cannot prove as on what it can. Starting with the grants, we replay
-a *trace*, a list of rule names. Each step must find all its premises
-already present and add a conclusion we have yet to record. Induction
-on the steps then gives a derivation of every entry. A final scan
-checks for omissions. Whenever all the premises of a rule appear
-in the row, its head must appear too. Since the row contains the
-grants, induction on finite derivations now puts every derivable
-sign in the row.
+A failure depends as much on what a document cannot prove as on
+what it can. Starting with the grants, we replay a *trace*, a list
+of rule names. Each step must find its premises already present
+and add a fresh conclusion. This justifies every entry by induction
+on the steps. To catch omissions we then scan every rule. Whenever
+its premises appear in the row, its head must appear too. Since
+the row contains the grants, induction on the length of a proof
+now puts every derivable sign in the row.
 
-Together these checks identify the least closure. A trace always
-exists because each application that adds a fresh head uses up one
-of the finitely many signs still available. When no such application
-remains, the scan succeeds.
+Together these checks identify the least closure, the set of
+exactly the derivable signs. A trace always exists here. Each
+fresh conclusion uses up one of the finitely many remaining signs,
+and when no rule can add another, the scan succeeds.
 
-The two inductions connect the rows to the general proof in Agda,
+These two inductions connect the rows to the general proof in Agda,
 [Closure.Horn](../../agda/Closure.agda#L38-L87). An inclusion of
 supplier sets gives `Included`. A row containing the premise but
 missing the head gives `Miss`, since any proof of the head would put
@@ -160,18 +164,14 @@ the equality of the two closures for every selection. Given the test,
 `necessary` proves the converse. The argument relating rows to proofs
 and the Python checker lie outside that formal proof.
 
-A guard must hold across the collection, whereas a single group
-can expose a failure. How much evidence must a reader check in
-each case?
-
-With $n$ documents, $a$ possible signs (signed atoms), $m$ rules
-and $b$ premise occurrences in total, each row needs at most $a$
-rule references.
-A positive certificate shares the rows across all rules, so at most
-$na$ references and $m$ premise choices suffice. A failure needs only
-the rows of the witnesses. Its certificate uses a rule identifier,
-$k$ keys and at most $\min(n,k)a$ references. These are counts of
-indices with row boundaries understood.
+A guard requires checking every document, while a failure needs
+only the witnesses’ rows. With $n$ documents, $a$ possible signs
+(signed atoms), $m$ rules and $b$ premise occurrences in total,
+each row needs at most $a$ rule references. Sharing rows across
+rules gives a bound of $na$ references and $m$ premise choices for
+a positive certificate. A failure uses a rule identifier, $k$ keys
+and at most $\min(n,k)a$ references. These counts assume indices
+with row boundaries understood.
 
 With indexed inputs and constant-time membership, replay and the scan
 cost $O(a+m+b)$ per row, including initialization from distinct grants,
@@ -212,15 +212,18 @@ a different premise, that the Spirit is uncreated. Would a reader
 who accepted both premises have grounds to say that the Spirit
 shares the Father’s divine nature?
 
-The [experimental Spirit rule](theory.md#a-rule-invisible-on-every-individual-document)
-allows that step. Only `381` supplies the worship premise, while
-only `382` and the Latin creed known as the *Quicumque* supply
-the denial that the Spirit was created. **The rule changes none
-of the 22 individual closures precisely because no document can
-use it alone.** Yet the question of shared divine nature, OPEN
-even for the whole collection under the registered rules, becomes
-SUPPORTED for either pairing of `381` with a supplier of the denial.
-Each partner is indispensable within its pair.
+Under the registered rules even the whole collection leaves that
+question OPEN. The [experimental Spirit rule](theory.md#a-rule-invisible-on-every-individual-document)
+allows one further step. From shared worship and the denial of
+creation we may infer that the Spirit shares the Father’s essence,
+`sameessence(spirit,father)`.
+
+Only `381` supplies shared worship, while only `382` and the Latin
+creed known as the *Quicumque* deny that the Spirit was created.
+**No document can use the new rule alone**, so all 22 individual
+closures stay fixed. Neither premise guards the rule. Pair `381`
+with either supplier of the denial and the answer becomes
+SUPPORTED. Removing either member leaves it OPEN again.
 
 A reader might accept both premises and still ask what entitles
 us to infer a *shared* nature. Suppose we also require a statement
@@ -232,83 +235,85 @@ apart. In the [Spirit clause following *Filius a Patre solo*](../../sources/cata
 *nec creatus* denies creation of the Spirit. The [mapping of that
 clause](../../sources/13-procession/case.json#L13-L22) supplies no
 count of essences, so the stricter rule leaves that pair’s question
-OPEN. The inference in each trial is the editor’s proposal.
-The wording and the premises
-assigned to the fragments stay fixed.
+OPEN. In both trials only the editor’s proposed inference varies.
+The wording and the premises assigned to the fragments stay fixed.
 
-The order in which we consult the witnesses can make the stricter
-reading look more demanding than it is. For worship, denial of creation
-and the count of essences respectively, the [supplier audit](../../casaubon/theory.py)
-in document registration order gives `381`, `382` and `362`. The last
-is a genuine source for the count in the [*Tomus ad Antiochenos*
-§§5–6](../../sources/02-hypostasis/case.json#L4-L13). Yet removing it
-costs us nothing. The letter already does two jobs, so the witnesses
-in premise order are **`381`, `382`, `382`**. Neither document alone
-proves `sameessence(spirit,father)`. The failure lies at the proposed
-rule itself, where every premise has a supplier who lacks the conclusion.
+Three premises can look like a demand for three witnesses.
+For worship, denial of creation and the count of essences, the
+[supplier audit](../../casaubon/theory.py) takes the first eligible
+document in registration order for each premise. It returns
+`381`, `382` and `362`. The [*Tomus ad Antiochenos*
+§§5–6](../../sources/02-hypostasis/case.json#L4-L13) really does
+supply the count, but the letter already does that work. After
+we drop the *Tomus*, the witnesses in premise order are
+**`381`, `382`, `382`**.
 
-With `Quicumque` in place of `382`, all three documents become
-indispensable under the stricter rule. Allow both inferences together
-and we can again dispense with `362`, this time because the shorter
-rule proves the same conclusion. Reporting the stricter rule beside
-that reduced pair would attribute to the Latin fragment a premise
-its mapping lacks. An explicit count in the selected passage would
-remove this distinction. We used local mappings and catalog
-excerpts. The [parallel creeds](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/),
+Replace the letter with the *Quicumque* and we need the *Tomus*
+back. These three documents form a *minimal support* for the
+conclusion under the strict rule alone. A support is a group
+that proves a sign, and it is minimal under inclusion if we
+cannot remove a member and still prove it. A shorter proof using
+the letter makes no difference to what we can remove from this group.
+
+Allow both rules together and we can again dispense with `362`,
+this time because the shorter rule applies. Crediting the strict
+rule for the surviving pair’s success would silently supply the
+Latin fragment with a count its mapping lacks. An explicit count
+in the selected passage would remove this distinction. We used
+local mappings and catalog excerpts. The [parallel creeds](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/),
 [council collection](https://www.papalencyclicals.net/councils/ecum02.htm),
 [Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp)
 and [*Tomus*](https://www.newadvent.org/fathers/2818.htm) were not
 consulted separately.
 
-How can we check the last step without overlooking another route?
-In an acyclic program consider the first conclusion with an unguarded
-rule, taking prerequisites before their consequences. The union
-theorem applies to the earlier part of the program, since no later
-rule can establish an earlier sign. Thus for **every** rule giving
-this conclusion, each premise provable in a pool already occurs in
-some member’s closure. Within the audit’s witness pool no member
-proves the conclusion, so a guarded rule cannot fire there either.
+To check which argument survives a deletion, we need to consider
+every route to the same conclusion. In an acyclic program we can
+put prerequisites before their consequences. Take the first head
+with an unguarded rule. The union theorem applies to the earlier
+rules, since all have guards and no later rule can establish an
+earlier sign. Thus for **every** route to this head, any premise
+the pool can prove has an individual supplier in it. A guarded
+route cannot work in the audit’s pool, for then the supplier of
+its guard would already prove the head alone.
 
 We can therefore [try deleting each witness](../../casaubon/supports.py)
-while checking all unguarded routes to that conclusion against the
-remaining rows. A deletion that loses the conclusion can never succeed
-after further losses, by monotonicity. One pass leaves an
-inclusion-minimal pool. We name a rule that still fires and assign a
-surviving witness to each premise.
+and check all unguarded routes against the surviving rows. Once
+a deletion costs us the conclusion, taking away more evidence
+cannot restore it. This property, called monotonicity, makes one
+pass enough. We can then name a rule that still applies and a
+surviving witness for each premise.
 
-Now keep all four documents on the desk. Consult them in the order
-`381`, `Quicumque`, `362`, `382` and the first three supply the
-strict rule’s premises in turn. Deletion leaves all three in place
-because it cannot bring the letter into an argument that began
-without it. In the order `381`, `382`, `362`, `Quicumque`, we have
-everything we need by the second document. If we want to know how
-few witnesses the stricter reading requires, we must allow a change
-of witnesses as well as a withdrawal.
+Deletion alone cannot tell us how few witnesses would suffice.
+With the four documents in the order `381`, `Quicumque`, `362`, `382`,
+the first three supply the strict rule’s premises in turn. All
+three survive deletion because removing a document cannot bring
+the letter into the proof. In the order `381`, `382`, `362`,
+`Quicumque`, the first two suffice. To find the minimum we must
+allow substitutions.
 
-The same argument about earlier premises gives an exact test.
-At the first failing head $q$ we restrict the whole pool to
-documents outside $W(q)$, since a member that already proves $q$
-would defeat the example. A pool covers a particular rule’s premises
-if it meets every set $W(p_i)\setminus W(q)$ for that rule. Within
-the restricted collection, a
-pool proves $q$ **if and only if it covers the premises of at
-least one such rule**. A cover suffices by applying the rule.
-Conversely, a direct grant of $q$ is excluded, and the earlier
-premises of any last step must have individual suppliers in the
-pool. A guarded route has an empty supplier set for at least one
-position after the restriction. Comparing the remaining routes at
-each size, we can stop once we have collected every cover at the
-first successful size. The smallest audit pool for this head
-already gives an upper bound.
+For the first failing head $q$, we can search for substitutions
+among all documents outside $W(q)$. A document that proves $q$
+alone would defeat the example. Within this restricted collection,
+**a pool proves $q$ exactly when it covers all the premises of
+at least one rule for $q$**. To cover a rule the pool must include
+at least one document from each set $W(p_i)\setminus W(q)$.
+One document may do several jobs, as the letter does.
+
+A cover lets us apply the rule. Conversely, with direct grants of
+$q$ excluded, every proof ends in a rule whose earlier premises
+must have individual suppliers in the pool. A guarded route drops
+out because at least one of its supplier sets is now empty. We
+compare the remaining routes in order of pool size, finishing the
+first successful size to keep every tie. The smallest pool found
+by the audit sets an upper bound.
 
 Under the strict rule alone, **the unique minimum is `381` with
-`382`** in either order. Only the letter can supply both the denial
-and the count alongside the creed of 381. Allow both trial rules
-and the minimum stays at two, yet the Latin creed can now take the
-letter’s place. The pair with the letter licenses either last step,
-whereas the pair with the Latin creed licenses only the shorter one.
-Recording just the number would conceal precisely what the reader
-who insists on a count has asked us to establish.
+`382`** in either order. Only the letter supplies both the denial
+and the count alongside the creed. Allow both rules and the minimum
+stays at two. That figure conceals a difference important to the
+reader who insists on a count. The pair with the letter licenses
+either last step, while the pair with the Latin creed now succeeds
+only by the shorter route.
 
 Even the letter’s count raises a [question about whom it
 includes](../studies/03-constantinople.md#does-shared-worship-establish-unity-of-essence). If the confession
@@ -322,12 +327,10 @@ rule changes the registered reading.
 
 ## Can a guarded addition break the result?
 
-In the two-premise trial every old guard survived because the
-individual closures stayed fixed. Only the added rule needed
-checking, and neither premise could guard it. But suppose we
-add a rule that has a guard of its own.
-By making a new premise available to a document, it can still
-deprive an older rule of its guard.
+The Spirit rule left every individual closure intact, so all
+the old guards survived. An added rule with a guard of its own
+can have the opposite effect. It can give a document a premise
+of an older rule without giving it the conclusion.
 
 For an extension by rules alone, write
 $\Delta(p)=W'(p)\setminus W(p)$ for the new suppliers.
@@ -414,15 +417,13 @@ and two contain the Spirit triple. Only the full selection contains
 both, so five selections gain a conclusion through pooling. Under
 the registered rules none does.
 
-The difference turns on what we credit to Vincent. If *uniendo se
-homini* leaves the birth unstated and we withhold the inference,
-the triple remains the shortest failure. Granting divinity on the
-strength of *Verbum Deus* while allowing the inference also leaves
-the triple shortest, for the opposite reason. In the first reading
-even the pair lacks a proof of the title. In the second Vincent can
-prove it alone. To defend the pair we would need grounds for reading
-Mary’s maternity into the union while withholding a claim to divinity
-from the very phrase that identifies the Word as God.
+Two readings of Vincent leave the triple shortest for opposite
+reasons. If we withhold the inference from *uniendo se homini*,
+even the pair lacks a proof of the title. If we allow it and grant
+divinity on the strength of *Verbum Deus*, Vincent can prove the
+title alone. To defend the pair we would need grounds for reading
+Mary’s maternity into the union while withholding a claim to
+divinity from the very phrase that identifies the Word as God.
 
 Why can we find the shortest failure by looking only at individual
 suppliers? A later conclusion may depend on a premise that the pool
@@ -447,13 +448,12 @@ might require.
 
 ## What the search covers
 
-Why count either of Vincent’s trial pairs when Cyril already gives
-us the title? Remove the creed from either pair and Vincent cannot
-complete the argument. Cyril’s proof can help only if we bring in
-a different witness. Allowing that substitution would hide the very
-dependence we set out to find.
-For the same reason a search for a triple must keep every minimal
-support, however many shorter proofs we have found elsewhere.
+Cyril can prove Mary’s title alone. Why count either of Vincent’s
+trial pairs? Within each pair, removing the creed costs us the
+proof. Bringing in Cyril would change the witnesses. To find out
+whether any argument requires three documents, we must likewise
+keep every minimal support, even where a shorter proof exists
+elsewhere.
 
 [Witnesses](witnesses.md) compares readings within documents and
 [Silent pairs](silent-pairs.md) asks whether substituting one fragment
@@ -485,56 +485,47 @@ Once we have considered all the alternatives for a sign, we can
 therefore discard strict supersets without losing a minimal support
 later in the argument.
 
-The earlier bound of $k$ limits the number of distinct witnesses
-needed to expose a single unguarded rule. To check the census
-independently we need a bound on the documents required by a
-*whole proof*. The rule for Mary’s title has only two premises,
-yet one of them, the Word’s human birth, may itself require both
-the child’s birth and his identity with the Word.
+For an independent check we need a bound on the documents required
+by a *whole proof*. The earlier bound of $k$ concerns a single
+unguarded rule. The rule for Mary’s title has only two premises,
+yet proving the Word’s human birth may itself require two witnesses.
 
-We can count the direct grants at the leaves of the proof. A direct
-grant needs one leaf, and at a rule we add the bounds for its
-premises. Where several routes lead to the same conclusion, we take
-the largest bound. The two leaves for `birth` and the one for
-`god(word)` thus allow three for `theotokos(mary)`. Only `united`
-also reaches three.
+Think of the proof as a tree with a direct grant at each leaf.
+Count one for a grant, add the counts of the premises at each
+rule and take the largest count where routes differ. The two
+leaves for `birth` and the one for `god(word)` allow three for
+`theotokos(mary)`. Only `united` also reaches three.
 
-One document may supply several leaves, as Cyril’s letter does.
-But every document in a minimal support must supply at least one
-leaf of the proof, since otherwise we could remove it and still have
-the proof. The count of leaves therefore sets an upper bound on the
-size of a minimal support. It suffices to check the empty pool, 22
-singletons, 231 pairs and 1,540 triples.
+Cyril’s letter supplies several leaves, but every document in a
+minimal support must supply at least one. Otherwise we could
+remove it and keep the proof. The leaf count thus limits the
+search to the empty pool, 22 singletons, 231 pairs and 1,540 triples.
 
-In every case the pooled closure equalled the union of the individual
-closures. We also checked the largest pool that could witness a
-failure for each reachable sign. We pooled **all** the documents
-that failed to prove it individually. None of these pools
-recovered the missing sign. Had any smaller pool of those documents
-proved it, adding the rest would have preserved the proof.
+For every pool up to that bound the pooled closure equalled the
+union of the individual closures. A second check works from the
+other end. For each reachable sign we pooled **all** the documents
+that failed to prove it individually. If any smaller group of them
+could prove it, adding the rest would preserve the proof. None of
+these largest possible pools recovered the missing sign.
 
 ## What the singletons establish
 
-Although the bound allows three documents, every minimal support
-uses just one. How often does that document grant the sign directly?
-The table counts each document–sign pair once, giving a direct grant
-precedence when the same document also admits a proof by rule.
+**The largest inclusion-minimal support has one document.**
+Each such support, a *singleton*, tells us who can establish a
+sign. To see how the witness does it, we count each document–sign
+pair once, giving a direct grant precedence if a rule also applies.
 
 | Route | Affirmations | Denials | Total |
 | --- | ---: | ---: | ---: |
 | Direct | 86 | 28 | 114 |
 | Inferred only | 15 | 48 | 63 |
 
-The second row is where we might have expected to find a role
-for a second witness. All 63 supports there require inference,
-including Cyril’s proof of the title, yet each proof can be
-completed within one document. In the first row we have no such
-need to infer anything, even when a proof by rule is also available.
-Together the 114 direct grants and 63 inferred supports give 177
-supports for just 65 distinct signs, since several documents can
-establish the same sign. Of these signs, 46 occur as direct grants
-somewhere and 19 arise only by inference. The remaining 807 signs
-never follow.
+Mary’s title falls in the first row for `553` and in the second
+for Cyril. In all 63 cases like Cyril’s, the witness needs an
+inference and has the means to make it. Together with the 114
+direct grants these give 177 supports for 65 distinct signs.
+Of these, 46 are granted somewhere and 19 arise only by inference.
+The remaining 807 signs never follow.
 
 Two witnesses can still be indispensable to a *verdict*.
 In the [Nicaea mapping](../../sources/01-nicaea/case.json),
@@ -545,21 +536,16 @@ instance of that verdict in the full pool. Each side of the
 disagreement has its own witness. Removing either leaves the
 other’s sign, while removing both leaves the question OPEN.
 
-Why do even the two arguments with room for three witnesses need only
-one? The fragments that grant the child’s human birth (`431`, `451`)
-also grant identity and divinity, so each can follow the argument we
-traced in Cyril. The two that grant the Word’s human birth directly
-(`1994`, `553`) already grant the title. Every supplier of the Word’s
-human birth thus establishes the title, though by different routes.
-
-In the other argument the editor takes union without fusion or
-division as sufficient for a particular reading of the claim that
-Christ has one incarnate nature (`united`). All three fragments
-that deny division (`!divided`) also affirm union (`union`) and
-deny fusion (`!fusion`). Each of `451`, `553` and `2014` can therefore
-complete the proof. Here the guard brings the other premises with
-it, whereas a witness to the Word’s birth might simply grant the
-title. The [general criterion for pooling](theory.md#one-theorem-about-all-selections)
+The two conclusions with room for three witnesses illustrate
+different ways a guard can work. For Mary’s title a direct grant
+can make the last inference unnecessary. For `united`, one premise
+brings the others with it. The editor reads union without fusion
+or division as sufficient for one sense of the claim that Christ
+has one incarnate nature. Every fragment denying division
+(`!divided`) also affirms union (`union`) and denies fusion
+(`!fusion`). The denial of division therefore guards the rule, and
+each of `451`, `553` and `2014` can complete the inference unaided.
+The [general criterion for pooling](theory.md#one-theorem-about-all-selections)
 covers both routes, even in a calculus that allows cycles.
 
 ## Split the argument instead
@@ -596,20 +582,16 @@ cannot attribute the human birth to the Word. With A and C we can
 make that attribution, but without B we still lack the divinity
 premise for the title.
 
-The proof of Mary’s title can indeed require three witnesses.
-Each speaker supplies one leaf of the proof that the mapping of
-Cyril’s letter supplies in full. The Spirit experiment held the
-documents fixed and changed what a reader could infer. Here we
-kept the rules fixed and changed what a witness could contribute.
-Either choice can make collaboration indispensable.
+The Spirit trial changed what a reader could infer. Here the rules
+stay fixed and each speaker supplies just one leaf of the proof
+that Cyril’s letter supplies in full. To draw a historical conclusion
+about whether the authors reasoned independently, we would have to
+defend both the inferences we allow and our decision to treat each
+fragment as an indivisible unit of evidence.
 
-For each sign a group of the selected documents proves under the
-registered rules, we can always find a witness within the group
-that proves it alone. The witness can vary from one sign to the
-next. Before inferring that the historical authors reasoned
-independently, we would have to defend both the inferences we
-allow and our decision to treat each fragment as an indivisible
-unit of evidence.
+The three speakers can now call Mary *Theotokos* on the strength
+of whom she bore. They never needed Cyril’s denial about the
+origin of divinity, and nothing in their proof contradicts it.
 
 ## Reproduce offline
 

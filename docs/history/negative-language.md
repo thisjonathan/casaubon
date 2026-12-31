@@ -1,72 +1,72 @@
 # What lies beyond our grasp?
 
-Gregory of Nazianzus has just called the nature from which all things
-come *ἄληπτός τε καὶ ἀπερίληπτος* (“beyond grasp and comprehension”)
-when he interrupts himself. In [Oration 28 §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L593-L599)
-he adds *οὐχ ὅτι ἔστιν, ἀλλ’ ἥτις ἐστίν* (“not that it is, but what
-it is”). Taken just up to the comma, the first half could sound like
-the very denial of God’s existence that Gregory fears his hearer will
-impute to him. What falls under the negative?
+Gregory of Nazianzus fears that his hearer will accuse him of denying
+God’s existence. In [Oration 28 §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L593-L599)
+he has just called the nature from which all things come
+*ἄληπτός τε καὶ ἀπερίληπτος* (“beyond grasp and comprehension”).
+The charge seems plausible if we stop at the comma in his next words,
+*οὐχ ὅτι ἔστιν, ἀλλ’ ἥτις ἐστίν* (“not that it is, but what
+it is”). Which earlier words should we hear again after “not”?
 
 The [editorial note on §5, line 11](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L631-L638)
-offers two ways to complete the thought. The nearer words are the two
-adjectives. On that reading Gregory does predicate something negative
-of the divine nature, its inaccessibility to understanding, and then
-specifies in what respect. The note tentatively prefers to reach back
-to [the verb in §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L585-L590),
-*ὑπερέχει πάντα νοῦν* (“surpasses every mind”). What surpasses the
-mind is what that nature is. Its existence falls outside the scope
-of “surpasses” on this reading, just as it falls outside the scope
-of “beyond grasp” on the first.
+offers two ways to complete the thought. If we supply the nearby
+adjectives, Gregory calls the divine nature “beyond grasp” in one
+respect. We can grasp **that** it exists, though **what** it is
+eludes us. Arthur James Mason, the editor,
+tentatively prefers to reach back to [the verb in §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L585-L590),
+*ὑπερέχει πάντα νοῦν* (“surpasses every mind”). On this reading the
+divine nature “surpasses” our understanding, yet the fact of its
+existence lies within our reach.
 
-According to [Mason’s summary of §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L576-L579),
-all we can affirm with certainty is that God exists. Does that leave
-us uncertain even about what God does? In
+If, as [Mason’s summary of §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L576-L579)
+suggests, all we can affirm with certainty is that God exists, how
+can we know anything about what God does? In
 [Gregory’s example in §6](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L661-L673)
-the sight of a well-made lyre or the sound of its music brings to
-mind *τὸν τῆς κιθάρας δημιουργὸν* (“the
-maker of the lyre”) and the player. We can infer what each does
-without knowing either by sight. So too, Gregory argues, we can discern
-what makes, moves and sustains things even if it eludes the mind’s
-grasp ([§6, continuation](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L737-L743),
+seeing a well-made lyre or hearing its music brings to mind
+*τὸν τῆς κιθάρας δημιουργὸν* (“the maker of the lyre”) and the player.
+We can infer what each does without knowing either by sight.
+For Gregory, the order we see in nature likewise reveals what makes,
+moves and sustains things, even if that source eludes our grasp
+([§6, continuation](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L737-L743),
 *διανοίᾳ περιλαμβάνηται*, “be encompassed by thought”).
 
 Mason’s [summary of §6](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L675-L680)
-clarifies what he means by existence. The order of nature assures
-us that a Creator exists. Who then denies that what we have imagined
-is God? On the reading Mason reports as usual, the person
-who refuses to follow the inference voices this objection.
-In his [note on §6, line 4](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L754-L793),
+makes clear how much that certainty includes. The order of nature
+assures us that a Creator exists. Who then denies that what we have
+imagined is God? On the usual reading, Mason reports, a person who
+refuses to follow the inference raises this objection. In his
+[note on §6, line 4](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L754-L793),
 Mason objects that this reading requires us to supply a verb of
-speaking. He assigns the denial to Gregory himself. On Mason’s
-reading, we can be certain that God has creative power while lacking
-grounds to identify God with the conception we form from his works.
-The very speaker who draws the inference from the lyre thus sets
-a limit to what it proves.
+speaking. He assigns the denial to Gregory himself, who thus sets
+a limit to his own argument. We can be certain of God’s creative
+power without having grounds to identify God with the picture we
+form from his works.
 
-Where [Oration 27](reasoning-about-god.md) weighs what a hearer can
-bear, the turn to *τὸ δὲ ἡμέτερον* (“as for our part”) at the
-[opening of §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L525-L526)
-sets the bounds of the claim I take Gregory to make here. He expressly
-puts comprehension of what God is beyond our reach. Silence about
-the answer would commit him to considerably less.
+In [Oration 27](reasoning-about-god.md) Gregory weighs how much a particular
+hearer can bear. Here he turns at the [opening of §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L525-L526)
+to *τὸ δὲ ἡμέτερον* (“as for our part”). I take him to put comprehension
+of what God is beyond **our** reach. A speaker who merely left the
+question unanswered might still expect us to find the answer.
 
 ## Can we deny that two share an essence?
 
-To see the risk of carrying the negative over to another question,
-consider [Nicaea’s clause on the Son](../../sources/catalog.json#L32-L46).
-Where [case 01](../studies/01-nicaea.md) asks about the Son’s existence
-before generation, the [mapping of the profession §1](../../sources/01-nicaea/case.json#L8-L13)
-directly grants that the Word shares the Father’s essence,
-`sameessence(word,father)`. Saying that two share an essence need
-give no account of what that essence is. Even a reader who thought
-such a comparison beyond us would still need a reason to say that
-the two **differ** in essence.
+In [Nicaea’s clause on the Son](../../sources/catalog.json#L32-L46)
+the bishops compare the Son with the Father. While
+[case 01](../studies/01-nicaea.md) asks whether the Son existed before
+he was begotten, the [mapping of the profession §1](../../sources/01-nicaea/case.json#L8-L13)
+directly records the council’s affirmation that the Son, called the Word,
+shares the Father’s essence, `sameessence(word,father)`.
 
-In a hypothetical exchange, A starts without documents and B adopts
-only Nicaea (`325`). Neither starts with personal grants or special
-readings. Each tries the same editorial mistake, entering a limit on
-understanding as a denial of shared essence.
+The council can affirm that the Father and Son share the same
+divine nature without explaining what that nature is. Even a reader
+who thought the comparison itself beyond us would still need grounds
+for saying that the two **differ** in essence.
+
+In this hypothetical exchange A has no documents and B adopts only
+Nicaea (`325`). Neither begins with personal grants or special readings.
+A asks (`?`) first about the claim, then about its denial (`!`).
+The mistake comes when each speaker adds the denial (`-`) merely
+because we cannot comprehend the divine nature.
 
 ```text
 A ? sameessence(word,father)
@@ -79,24 +79,24 @@ B - sameessence(word,father)
 B ? sameessence(word,father)
 ```
 
-A gets `OPEN` even on reversing the question. Neither sign follows
-from this fragment and its rules. Only the added denial gives A
-`OPPOSED`. For B the same move takes `SUPPORTED` to `BOTH`, since
-the denial supplies no constructive refutation of the derivation from
+A gets `OPEN` because neither answer follows from A’s evidence and
+the rules. Asking about the denial changes nothing. By the
+[Agda law for reversing a question](../../agda/StatusLaws.agda#L36-L46)
+the two sides simply trade places and both remain empty. Adding
+the denial gives A `OPPOSED`. For B the same move takes `SUPPORTED`
+to `BOTH`. B now accepts the denial alongside the affirmation, since
+the denial supplies no constructive refutation of the proof from
 the profession.
-The [Agda law for reversing a question](../../agda/StatusLaws.agda#L36-L46)
-explains A’s first two answers. Reversal exchanges the two signs and
-leaves an empty pair empty. The [exchange itself](../../tests/test_dossier_negative_language.py)
-is a Python test.
+A Python test checks [the exchange itself](../../tests/test_dossier_negative_language.py).
 
-All [four answers](../../casaubon/dialogue.py#L137-L141) record which
-signs follow. None can distinguish a witness who passes over a
-question from one who expressly says that its answer is inaccessible
-to us, if both supply the same grants. The [relation between two
-persons](../../casaubon/corpus.py#L12-L30) has no argument for a knower
-or for the question whose answer eludes that knower. Gregory’s
-qualification belongs in the account of his argument even where it
-changes no verdict.
+All four answers depend on [what follows](../../casaubon/dialogue.py#L137-L141)
+from the grants. The [relation between two persons](../../casaubon/corpus.py#L12-L30)
+names the Word and the Father, leaving no place for a knower or
+for the question whose answer eludes that knower. With the same
+grants, silence and an express limit on knowledge yield identical
+answers. Gregory’s words tell us where the analogy with the lyre
+stops. Although we can infer a Creator from creation, the divine nature
+remains beyond our grasp.
 
 ## Reading the passages offline
 

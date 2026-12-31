@@ -3,106 +3,114 @@
 [Research](README.md) · [Finite calculations](../../casaubon/theory.py) · [Independent checks](../../tests/test_structures.py)
 
 In his [Twelfth Anathema](../../sources/catalog.json#L126-L139),
-Cyril of Alexandria spells out what Christians must affirm about
-Christ, whom he calls the Word of God. The local translation reads
+Cyril of Alexandria uses the phrase “in flesh” twice. Our translation reads
 “The Word of God having suffered in flesh and been crucified in flesh.”
-If crucifixion entails suffering, why would a historian need to keep
-the first clause?
+If crucifixion implies suffering, what would we lose by omitting the
+first clause?
 
-Consider [Gregory of Nazianzus’s Letter 101](../../sources/catalog.json#L176-L189).
-Gregory calls Christ “capable of suffering in flesh.” Our
+The cost depends on what the next reader wants to do with Cyril’s
+words. Suppose she wants to cite him alongside [Gregory of Nazianzus’s Letter 101](../../sources/catalog.json#L176-L189).
+Gregory calls Christ “capable of suffering in flesh.” The adjective
+alone gives her no second witness to the event. Our
 [reading of the wider letter](../../sources/12-gregory/case.json)
-takes him to affirm that Christ actually suffered. We can then cite
-either author directly for the event. Shorten Cyril to crucifixion
-and we must infer suffering from a premise absent from Gregory’s
-selected passage. If we accept only what the adjective warrants,
-there was no shared assertion of the event to lose.
+takes Gregory to affirm that Christ **did** suffer. On that reading
+she can cite both authors directly for the event only if we keep
+Cyril’s first clause.
 
-Call each affirmation or denial an editor takes directly from a
-passage a *grant*. The grants and everything that follows from them
-form the **closure**. What a historian can recover from this list
-depends on what happens next. When we [pool evidence](#which-distinctions-between-presentations-matter-under-which-operations)
-under fixed rules, we can use an earlier conclusion wherever we
-could have repeated its proof. When we [restrict the evidence](#when-is-a-particular-comparison-safe)
-to grants common to two texts, the premise that made a clause seem
-dispensable may disappear. **The same list of conclusions suffices
-for pooling and can fail for comparison.**
+Suppose instead that she wants to [pool the evidence](#which-distinctions-between-presentations-matter-under-which-operations)
+and see what follows from the two passages together. Even before
+adding Gregory she can infer suffering from crucifixion in the
+shortened Cyril. That inference belongs to the editor. Cyril gives
+both clauses without saying that one can stand for the other.
+For a [reader who withholds the inference](#what-if-the-inference-itself-is-in-dispute),
+the shorter record alone leaves suffering OPEN. Neither affirmation
+nor denial follows from this fragment under that reader’s rules.
 
-The two records of Cyril yield identical lists only because the
-editor infers suffering from crucifixion. Cyril supplies both clauses
-without saying whether he would let one stand for the other. For a
-[reader who withholds the inference](#what-if-the-inference-itself-is-in-dispute),
-the shorter fragment leaves suffering open even before comparison.
-Neither the affirmation nor its denial follows under those rules.
-
-Pooling generally calls for a fresh round of inference because one
-letter might supply a premise missing from another. The
-[theorem on whole documents](#one-theorem-about-all-selections)
-explains why we can omit that step for the 22 fragments as read here.
-Every affirmation or denial a pool yields already follows from one
-member. Dividing a single letter between two speakers can undo that
-result without changing a word of the letter.
+What must a summary preserve? To [compare the authors’ grounds](#when-is-a-particular-comparison-safe)
+we need to know which proofs survive when we take away everything
+that only one author supplies. To combine arguments we need to
+know what another reader can add.
+For the 22 fragments as read here, the [theorem on whole documents](#one-theorem-about-all-selections)
+explains why every affirmation or denial a pool yields already
+follows from one member. Let two speakers divide a letter between
+them and even two inconclusive answers can conceal a complete proof.
 
 ## Which distinctions between presentations matter under which operations?
 
-A *presentation* records which claims we grant directly. In the
-[two presentations of Cyril’s confession](agreement-topology.md#three-witnesses-three-grounds),
-let $K$ mean that the Word was crucified in the flesh and $P$ that
-he suffered in the flesh. In both clauses we take “in the flesh” to
-mean in his humanity. The editor accepts $K\Rightarrow P$, so the
-shorter record $A=\{K\}$ and the fuller $B=\{K,P\}$ have the same
-closure. Write $C$ for the operation of taking closure and $X$ for
-further premises. For any closure operator,
+An editor’s *presentation* lists the affirmations and denials taken
+directly from a passage, its *grants*. The **closure** keeps those
+grants and adds everything the rules let us infer. A reader may
+save just the answers to selected questions about that closure.
+These are the reader’s *observations*.
+
+In the [two presentations of Cyril’s confession](agreement-topology.md#three-witnesses-three-grounds),
+$K$ says the Word, God’s Son, was crucified and $P$ that he suffered,
+both “in the flesh,” understood here as in his humanity. Since the
+editor accepts $K\Rightarrow P$, the short record $A=\{K\}$ and the
+full record $B=\{K,P\}$ have the same closure.
+
+**Pooling** keeps grants from either record. Gregory supplies $P$
+without $K$, so together the two authors supply both clauses even
+if we shorten Cyril.
+
+Even with a different partner we can draw conclusions from Cyril
+before pooling or wait until we have all the evidence. Write $X$
+for the partner’s grants, $\cup$ for pooling and $C$ for closure.
 
 $$
 C(A\cup X)=C(C(A)\cup X).
 $$
 
-The inclusion from left to right follows from $A\subseteq C(A)$.
-In the other direction, $C(A\cup X)$ already contains both $C(A)$
-and $X$, and applying closure again changes nothing. Hence replacing
-$A$ by any $B$ with $C(A)=C(B)$ preserves every answer after pooling.
-This says that we can close the pooled summaries. Whether we can
-dispense with that last closure is the separate
-[supplier question](#one-theorem-about-all-selections).
+Closure keeps every grant. Adding evidence preserves earlier proofs
+(*monotonicity*), and reasoning again from a complete closure adds
+nothing (*idempotence*). The right side therefore starts its last
+round with at least the grants on the left and at most what the left
+already proves. For any closure operator we may thus replace $A$
+by any $B$ with $C(A)=C(B)$. Both sides allow fresh inferences after
+pooling. Whether we need them is the [supplier question](#one-theorem-about-all-selections).
 
-For comparison on common premises we intersect the direct grants
-before drawing conclusions. The answer now depends on $X$. Let
-$X$ be the direct grants of Gregory’s Letter 101 under the registered
-reading. They include $P$ but omit $K$. Consequently
-$P\in C(B\cap X)$ while $P\notin C(A\cap X)$. The shorter record
-preserves the conclusion at the cost of a particular way of sharing it.
+**Comparing grounds** keeps only grants that both records supply
+directly, then draws conclusions. This first step, intersection
+($\cap$), removes crucifixion because Gregory’s selected passage
+lacks it. With Gregory’s grants as $X$, the full record of Cyril
+still shares the event with him, written $P\in C(B\cap X)$. Shorten
+Cyril and the comparison loses the event, $P\notin C(A\cap X)$,
+although both witnesses separately support it.
 
 ### When is a particular comparison safe?
 
-Fix $X$ and allow **every sign** (affirmation or denial) as a
-possible direct premise. Call the comparison safe if equal closures
-always give equal closures after intersection with $X$. The positive
-Horn rules used here require proof of each premise to infer a single
-conclusion. This gives us a local test. For each rule with premises
-$U$ and conclusion $q$, check
+A comparison is *safe* if a reader who saved only the closure can
+recover everything the original grants would establish in common
+with a fixed witness. In other words, equal closures must remain
+equal after intersection with that witness’s grants $X$.
+
+If any affirmation or denial (either *sign*) can be a grant, we
+can test one rule at a time. A positive Horn rule licenses one
+conclusion $q$ once all its premises $U$ are proved. Whenever the
+witness grants $q$, the premises it shares with the rule must
+suffice to recover $q$.
 
 $$
 q\in X \quad\Longrightarrow\quad q\in C(U\cap X).
 $$
 
-**Necessity.** If a rule fails the test, compare $U$ with
-$U\cup\{q\}$. They have the same closure. Only the second record
-establishes $q$ after intersection. The failed rule thus supplies
-an explicit counterexample.
+**Why the test is necessary.** If a rule fails, compare its premises
+$U$ with the fuller record $U\cup\{q\}$. The rule makes their
+closures equal, yet only the fuller record proves $q$ after
+intersection. Cyril’s two records give just such a pair.
 
-**Sufficiency.** Suppose $q\in C(A)\cap X$. We can recover $q$ from
-$A\cap X$ by induction on its proof. A directly granted $q$ survives
-the intersection. At a rule step the test gives a proof of $q$ from
-$U\cap X$. For each of those retained premises the original proof
-has a smaller derivation. By induction each is recoverable from
-$A\cap X$. Substituting their proofs gives the result, even when
-the test found a different final rule. Closing both sides now yields
-$C(C(A)\cap X)=C(A\cap X)$. The middle presentation depends only on
-$C(A)$, as required.
+**Why it suffices.** Suppose the editor can prove a sign that the
+witness grants, so $q\in C(A)\cap X$. Can we rebuild the proof
+from $A\cap X$? A direct grant survives immediately. For a conclusion
+reached by a rule, the test supplies a proof from $U\cap X$, possibly
+by a different rule. Each retained premise had a shorter proof in
+the original argument. By induction we can rebuild each of those
+proofs from $A\cap X$ and substitute them to recover $q$. Closing
+the result gives $C(C(A)\cap X)=C(A\cap X)$. The left side uses only
+the saved closure and the witness’s grants.
 
-Eight fragments fail as the fixed witness $X$. Each listed rule
-supplies the two trial records in the necessity argument above.
+Eight fragments fail the test as the fixed witness $X$. Each listed
+rule supplies a pair of records that the witness distinguishes.
 
 | Retained grants of | Failing rules |
 | --- | --- |
@@ -113,12 +121,13 @@ supplies the two trial records in the necessity argument above.
 | Cyril’s XII | `passion` |
 | Gregory’s Letter 101 | `passion`, `cross`, `title` |
 
-The other fourteen fragments are safe. A failed test need not
-supply two historically attested records. The more explicit reading
-of Ephesus in the [Proof experiment](../visualize.md#how-the-same-answers-can-conceal-different-premises)
-lies outside the lattice generated by unions and intersections of
-the selected grants. Restricting the records or questions we admit
-can exclude a counterexample while leaving the test sufficient.
+The other fourteen fragments are safe. A failure tells us what a
+witness could distinguish if we let an editor enter any premises.
+The two records need not both be historically attested. For instance,
+no series of unions and intersections of the selected grants produces
+the more explicit reading of Ephesus in the [Proof experiment](../visualize.md#how-the-same-answers-can-conceal-different-premises).
+Restricting records or questions can exclude a counterexample.
+Passing the test still guarantees safety.
 
 [Presentations.agda](../../agda/Presentations.agda) proves the pooling
 law for an abstract closure operator and both directions of the test
@@ -128,23 +137,21 @@ also check every program on two signs against every pair of inputs.
 
 ### Which premises may a reader enter directly?
 
-Gregory’s row includes `cross`, the inference that cost us a shared
-assertion when we shortened Cyril. Cyril’s own XII keeps **both**
-$K$ and $P$. Its row turns on `passion`, a route to the same event
-through a different passage. In the [second letter](../../sources/04-ephesus/README.md),
-the reading indexed by `431` identifies Mary’s child with the Word
-($I$) and attributes human suffering to the child ($S$). Together
-these premises yield $P$, yet neither is a direct grant of
-[Anathema XII](../../sources/04-ephesus/case.json). Whether this failure
-matters depends on whether a reader may offer those premises in the
-first place.
+Gregory’s row includes `cross`, but Cyril’s XII keeps both $K$ and
+$P$. Why does it fail? The rule `passion` reaches the same event
+by another route. In the [second letter](../../sources/04-ephesus/README.md),
+our reading under `431` identifies Mary’s child with the Word ($I$)
+and attributes human suffering to the child ($S$). Together they
+yield $P$, yet [Anathema XII](../../sources/04-ephesus/case.json)
+grants neither premise. The failure matters only if a reader can
+offer that route.
 
-Let $V$ be the finite stock of signs available as direct premises.
-Readers may enter **any subset** of $V$, and proofs may still pass
-through signs outside it. For each sign $q$, a minimal support is a
-set $M\subseteq V$ with $q\in C(M)$ and no proper subset proving $q$.
-For a fixed witness with grants $X$, equal full closures remain equal
-after comparison **if and only if**
+Suppose readers may enter **any subset** of a finite stock $V$,
+though proofs may pass through signs outside it. We can test whole
+routes by stripping each proof down to the grants it needs. Such
+a *minimal support* for $q$ is a set $M\subseteq V$ with $q\in C(M)$
+and no proper subset proving $q$. Equal full closures remain equal
+after comparison with $X$ **if and only if**
 
 $$
 \text{for every } q\in V\cap X,\quad
@@ -158,10 +165,12 @@ whereas the second record retains $q$ directly. This explains why
 the test examines only heads in $V\cap X$. A conclusion outside
 $V$ could never be added in this way.
 
-Conversely, take any $A\subseteq V$. Each sign in $C(A)\cap V\cap X$
-has a minimal support inside $A$, by finiteness. Under the test that
-support lies in $A\cap X$, so its conclusion survives comparison.
-Since $A\cap X$ itself lies in $C(A)\cap V\cap X$, monotonicity and
+Conversely, suppose a record $A\subseteq V$ proves a sign that
+we may enter directly and that the witness grants. Discard premises
+from $A$ until no further deletion preserves that sign. Finiteness
+ensures we reach a minimal support. The test puts it inside $X$,
+so every sign in $C(A)\cap V\cap X$ follows from $A\cap X$. Since
+$A\cap X$ itself lies in $C(A)\cap V\cap X$, monotonicity and
 idempotence give the reconstruction formula
 
 $$
@@ -172,44 +181,42 @@ The right side depends on $A$ only through its closure, so even
 inclusion of closures survives comparison. This argument applies to
 any closure operator on signs with finite $V$.
 
-We can also reduce the result to the Agda theorem. For each $q\in V$
-make a rule $M\Rightarrow q$ for every minimal support except $\{q\}$,
-which direct grants already cover. One round gives $C(A)\cap V$,
-since every provable input sign has a minimal support in $A$.
-Idempotence prevents further additions. Closing the projection in
-the original calculus recovers $C(A)$ because the projection contains
-$A$ and lies in $C(A)$. The earlier test with witness $X\cap V$ now
-asks whether $M\cap X$ still proves $q$, equivalently whether
-$M\subseteq X$ by minimality. This reduction is a paper argument.
-Simply dropping rules that mention signs outside $V$ could erase
-an intermediate step.
+This is also an instance of the Agda theorem if we first rewrite
+the rules in the smaller vocabulary. Simply dropping rules that
+mention other signs could erase an intermediate step. Instead,
+for each $q\in V$ use a rule $M\Rightarrow q$ for every minimal
+support except $\{q\}$, already covered by direct grants. One round
+gives $C(A)\cap V$ because every provable input sign has a minimal
+support in $A$. Idempotence prevents further additions. Closing
+this shorter list under the original rules recovers $C(A)$ because
+it contains $A$ and lies in $C(A)$. With witness $X\cap V$ the
+earlier test now asks whether $M\cap X$ proves $q$, equivalent by
+minimality to $M\subseteq X$. This reduction is a paper argument.
 
 The [least support theorem](common-ground.md) asks for agreement to
 survive between **any two suppliers** of one sign. Here several
 minimal supports can coexist, provided the fixed witness keeps
 every one for each eligible sign it grants.
 
-For example, let $V=\{K,P,I\}$ and take `Cyril12` as $X$.
-The two minimal supports of $P$ are $\{P\}$ and $\{K\}$, and $K$
-requires itself. Both routes to suffering survive, even though the
-unrestricted test rejects `passion`. Admitting just $S$ as well
-makes $\{I,S\}$ a third support. Now $\{I,S\}$ and $\{I,S,P\}$
-agree before comparison, yet the first leaves suffering OPEN on
-common premises and the second supports it. These are trial records
-assembled from two passages. The second letter supplies the grounds
-for the inference without granting its conclusion directly.
+With $V=\{K,P,I\}$ and `Cyril12` as $X$, the two minimal supports $\{P\}$
+and $\{K\}$ for $P$ survive, and $K$ requires itself. Admitting
+just $S$ makes $\{I,S\}$ a third support by `passion`, but Cyril’s
+XII keeps neither premise. Now $\{I,S\}$ and $\{I,S,P\}$ agree
+before comparison, yet only the latter
+supports suffering on common premises. The former leaves it OPEN.
+These trial records draw on two passages. The second letter supplies
+the grounds without granting the conclusion directly.
 
 For Gregory’s [Letter 101](../../sources/12-gregory/case.json) the
-smaller stock already suffices to expose the difficulty. Compare
-παθόντα σαρκὶ in [Cyril’s confession](../../sources/catalog.json#L126-L139)
-with παθητὸν σαρκί in [Gregory’s contrast of flesh and divinity](../../sources/catalog.json#L176-L189).
-The local glosses distinguish having suffered from being capable of
-suffering. The wider reading of Gregory used here gives us $P$
-without $K$. If we withhold $P$ from `Gregory101` on the capacity
-reading, none of $K,P,I$ remains among his grants. Every comparison
-then starts from empty common ground and leaves the event OPEN.
-The test now succeeds because both records fall silent. That success
-gives us no reason to prefer the narrower reading.
+smaller stock already exposes the loss of $\{K\}$. The local glosses
+distinguish παθόντα σαρκὶ in [Cyril’s confession](../../sources/catalog.json#L126-L139),
+having suffered, from παθητὸν σαρκί in [Gregory’s contrast of flesh and divinity](../../sources/catalog.json#L176-L189),
+being capable of suffering. The wider reading of `Gregory101`
+grants the event $P$ without the crucifixion $K$. On the capacity
+reading we withhold $P$, leaving none of $K,P,I$ among his grants.
+Every comparison over this stock then leaves the event OPEN.
+Passing the test through common silence gives us no reason to
+prefer that reading.
 
 ~~~python
 from casaubon.corpus import DOCS
@@ -246,37 +253,35 @@ and affirms the Word’s divinity ($D$). The rule `birth` lets us
 attribute the child’s human birth to the Word ($W$). Combining
 $W$ with $D$ by `title` then yields *Theotokos*.
 
-An editor might reasonably record $W$ directly on the strength of
-Cyril’s attribution. The [1994 Catholic–Assyrian declaration](../../sources/04-ephesus/README.md#try-an-extra-premise)
-shows why the decision matters even to a reader interested only in
-the title. Its [mapping](../../sources/04-ephesus/case.json) under
-`1994`, “Union and Marian titles”, grants $D$, $W$ and the title
-itself, but neither $I$ nor $H$. Of the trial record $\{I,H,D\}$,
-only $D$ survives comparison. The declaration’s own affirmation of
-the title cannot help because the editor left it to inference in
-Cyril. On the common evidence the title remains OPEN.
+An editor might take Cyril’s attribution as grounds to record $W$
+directly. Consider the [1994 Catholic–Assyrian declaration](../../sources/04-ephesus/README.md#try-an-extra-premise).
+Our [mapping](../../sources/04-ephesus/case.json) under `1994`,
+“Union and Marian titles”, grants $D$, $W$ and the title itself
+but neither $I$ nor $H$. Only $D$ survives comparison with
+$\{I,H,D\}$. Even the declaration’s affirmation of the title cannot
+help because the editor left it to inference in Cyril. The title
+remains OPEN on common evidence.
 
-Adding $W$ to the trial record changes none of its conclusions.
-It does give the two witnesses both premises of `title`, so their
-common evidence now makes the title SUPPORTED. With [Chalcedon’s
-final confession](../../sources/05-chalcedon/case.json) under `451`
-the same addition makes no difference. The witnesses already share
-$I,H,D$ and can follow the longer argument through birth to the
-title. Direct attribution of $W$ remains a hypothetical addition to
-`431`. This comparison uses the local catalog and mappings. The linked
-editions were not consulted.
+Adding $W$ changes none of Cyril’s conclusions but gives the two
+witnesses both premises of `title`. Their common answer becomes
+SUPPORTED. With [Chalcedon’s final confession](../../sources/05-chalcedon/case.json)
+under `451` the addition makes no difference because the witnesses
+already share the longer route through $I,H,D$. Direct attribution
+of $W$ remains hypothetical for `431`. We used the local catalog
+and mappings without consulting the linked editions.
 
-With $V=\{I,H,D,W\}$, the preceding test reports only $W$, lost
-on $\{I,H\}$. That pair of premises already exposes a difference
-about birth, but neither record in that comparison can prove the
-title without $D$. We need to know which differences reach a given
-**signed observation** $q$, even when $q$ itself lies outside $V$.
+The preceding test on $V=\{I,H,D,W\}$ finds only the loss of $W$
+on $\{I,H\}$ against `1994`. That pair with or without $W$ tells us
+nothing yet about the title, since both versions lack $D$. We need
+a test for one particular sign $q$, even one outside $V$.
 
-Fix the witness’s direct grants $X$. For any $A\subseteq V$, put
-$E(A)=C(A)\cap V$. This is the greatest
-eligible record with the same closure as $A$, since
-$A\subseteq E(A)\subseteq C(A)$ and every record with that closure
-lies in $E(A)$. Consider two families of inclusion-minimal inputs.
+Try the comparison twice. First use the direct record. Then enter
+every conclusion eligible as a grant and compare again. For a
+record $A\subseteq V$ this fullest version is $E(A)=C(A)\cap V$.
+It has the same closure because $A\subseteq E(A)\subseteq C(A)$,
+and every record with that closure lies inside it. With the
+witness’s grants $X$ fixed, collect the minimal inputs that prove
+$q$ in the first trial ($F_q$) and in the second ($G_q$).
 
 $$
 \begin{aligned}
@@ -286,14 +291,14 @@ G_q &= \min_{\subseteq}\{A\subseteq V : q\in C(E(A)\cap X)\}.
 $$
 
 **Equal full closures give the same answer at $q$ after comparison
-exactly when $F_q=G_q$.** Indeed, invariance requires agreement
-between $A$ and $E(A)$ for every $A$, since every subset of $V$
-is admissible. Conversely, agreement recovers the answer from
-$E(A)$ alone. Both tests are monotone on a finite powerset, so their
-successful inputs coincide exactly when their minimal inputs do.
-The same argument works for any monotone yes-or-no observation of
-the compared closure. The whole-closure theorem requires agreement
-at every sign. Its failure alone cannot settle a particular one.
+exactly when $F_q=G_q$.** If closure suffices, the two trials must
+agree because every subset of $V$, including $E(A)$, is admissible.
+If they agree, the second trial recovers the first answer from
+closure alone. Each test is monotone on the finite set of possible
+records. Every success therefore contains a minimal success and
+every extension of one succeeds. Comparing the minima settles the
+question for all inputs. This argument works for any monotone
+yes-or-no observation of the compared closure.
 
 To compute $F_q$ we keep the minimal supports of $q$ contained in
 $X$. For $G_q$ we take each such support, replace each of its grants
@@ -303,14 +308,15 @@ $E(A)$ precisely when some support for it lies in $A$. An empty
 support expands to the empty union, so an unconditional conclusion
 survives even on empty common ground.
 
-Every member of $F_q$ remains minimal in $G_q$, since success
-after recovery still implies $q\in C(A)$ and no proper subset of a
-direct minimal support can do that. Thus **$G_q\setminus F_q$ gives
-exactly the minimal losing records**. Each such $M$ fails directly
-and succeeds through its partner $E(M)$. Conversely, any record
-that loses against some equal-closure partner succeeds through its
-greatest partner and contains a member of $G_q$. That member cannot
-lie in $F_q$, or the record would already succeed directly.
+The difference **$G_q\setminus F_q$ lists exactly the minimal
+records that lose a proof through omission**. To see this, notice
+that even success in the second trial requires $q\in C(A)$.
+No proper subset of a direct minimal support can achieve that,
+so every member of $F_q$ stays minimal in $G_q$. Each extra member
+$M$ thus fails directly and succeeds through $E(M)$. Conversely,
+a record that loses against any partner of equal closure succeeds
+through its fullest partner and contains a member of $G_q$. That
+member cannot lie in $F_q$, or the record would succeed directly.
 
 For the title, $F_q$ contains only $\{W,D\}$. Recovery adds
 $\{I,H,D\}$, precisely the shorter record of the letter. Divinity
@@ -343,26 +349,24 @@ may exclude either trial record.
 
 ### What if only one attribution may be recorded directly?
 
-Cyril’s argument about birth has a parallel in his account of
-[suffering in §2](../../sources/04-ephesus/README.md). The same
-identity that lets us attribute the child’s birth to the Word lets
-us attribute the child’s suffering in the flesh ($S$) to him by
-`passion`. Projecting the [two passages](../../sources/04-ephesus/case.json)
-of `431` onto $V=\{I,H,D,S,W,P\}$ gives $A=\{I,H,D,S\}$. Both
-attributions to the Word, birth ($W$) and suffering ($P$), follow
-from $A$. Cyril’s closing denial about the origin of divinity stays
-fixed in the registered reading and falls outside this projection.
+In Cyril’s second letter the argument about birth has a parallel
+in the account of [suffering in §2](../../sources/04-ephesus/README.md).
+Because the child is the Word ($I$), we can attribute both the
+child’s human birth ($H$) and his suffering in the flesh ($S$)
+to the Word. Keeping only the signs in $V=\{I,H,D,S,W,P\}$ from
+the [two passages](../../sources/04-ephesus/case.json) of `431`
+gives $A=\{I,H,D,S\}$. From these grants we infer the Word’s
+birth $W$ by `birth` and his suffering $P$ by `passion`. Cyril’s
+denial that Mary gave divinity its beginning stays fixed outside
+this projection.
 
-Suppose an editor also records **exactly one** of those attributions
-directly. This hypothetical convention admits just $A\cup\{W\}$ and
-$A\cup\{P\}$. Each yields the same full closure as $A$, yet each
-preserves a different common argument. Only the birth record shares
-enough with `1994` to prove the title. Only the suffering record
-shares the event with `Gregory101`, whose grants lack the premises of
-`passion`. In each comparison the other record leaves the question
-OPEN. On the narrower reading of Gregory’s adjective as capacity
-alone, withholding the event from his grants would erase the second
-difference while leaving the first intact.
+Suppose an editor records **exactly one** of the two attributions
+directly. Both allowed records have the closure of $A$. Only
+$A\cup\{W\}$ shares enough with `1994` to prove the title, while
+only $A\cup\{P\}$ shares the event with `Gregory101`, who lacks
+the premises of `passion`. In each comparison the other record
+leaves the question OPEN. Reading Gregory’s adjective as capacity
+alone would erase only the second difference.
 
 Neither record contains the other. The greatest unrestricted partner
 $A\cup\{W,P\}$ violates the convention, as does the shorter losing
@@ -372,25 +376,25 @@ and only the recording of suffering varies, the allowed records
 are $A$ and $A\cup\{P\}$. Both leave the title OPEN against `1994`.
 Here the unrestricted warning would give a false alarm.
 
-**Endpoint criterion.** Within each class of admissible records
-with equal full closure, a monotone observation is constant exactly
-when **all inclusion-minimal and inclusion-maximal records in that
-class give one common value**. From any record, passing to a proper
-subset in the class whenever possible must end at a minimal record
-by finiteness. Passing to supersets likewise reaches a maximal one.
-Monotonicity places the original value between theirs. The converse
-follows by restriction. Agreement must
-extend across incomparable endpoints, since even two isolated records
-can give different answers. An empty family offers no pair to separate,
-and each singleton class is automatically safe.
+Group the permitted records by full closure. Within a group, look
+at records from which we can remove nothing and those to which we
+can add nothing while staying in the group.
 
-For a signed question the observation is membership of $q$ in
-$C(R\cap X)$, monotone in the record $R$ even for a denial. In a
-class with both answers, a smallest losing record by size must be
-inclusion-minimal, since every smaller subset in the class also loses.
-Dually a largest winner is inclusion-maximal. This supplies actual
-witnesses for the zero-bit test in the conditional response bound
-below, without requiring a greatest admissible record.
+**Endpoint criterion.** A monotone observation is constant exactly
+when **all inclusion-minimal and inclusion-maximal records in the
+group give one common value**. From any record, passing to proper
+subsets in the group must reach a minimal record by finiteness.
+Passing to supersets likewise reaches a maximal one. Monotonicity
+places the original value between theirs. The converse follows by
+restriction. Even incomparable endpoints must agree, as Cyril’s
+two isolated records show. An empty family offers no pair to
+separate and a singleton group is automatically safe.
+
+Asking whether $q$ belongs to $C(R\cap X)$ is monotone in $R$
+even for a denial. Where answers differ, a smallest loser by size
+is inclusion-minimal since every proper subset in the group also
+loses. Dually a largest winner is inclusion-maximal. This gives
+two admissible witnesses even without a greatest record.
 
 ~~~python
 from casaubon.corpus import DOCS
@@ -422,60 +426,59 @@ never adds a record to the supplied family.
 
 ### How much must accompany the conclusions?
 
-An archive that kept the whole closure of Cyril’s letter could
-still lose the distinction exposed by the declaration of 1994.
-It need not preserve every editorial decision to repair that loss.
-What it must retain depends on the comparisons a reader can make
-and on what the reader already knows.
+Imagine an archive that has saved every conclusion of Cyril’s letter.
+To answer the question about `1994` it still needs to tell us whether
+the editor recorded the Word’s birth directly. How much extra
+information would cover all the comparisons its readers can make?
 
-Fix a nonempty family of admissible presentations over a finite
-vocabulary $V$, a closure $C$, questions $Q$ about membership
-of signs and a family of retained
-sets $\mathcal X\subseteq 2^V$. The **response row** of $A$ gives
-$C(A\cap X)\cap Q$ for each $X\in\mathcal X$. Each comparison starts
-afresh from $A$. For each sign $q$ the reader needs only the
-inclusion-minimal sets in $\mathcal X$ on which $q$ survives.
-Every successful set contains a minimal success by finiteness,
-and every allowed set containing one succeeds by monotonicity.
-If none succeeds the list is empty. Since the row itself identifies
-these minima, the lists and the row carry exactly the same information.
-The minima are relative to the offered comparisons. A witness may
-bring along premises that the proof never uses.
+Give each record a row in a table. For each comparison, start
+afresh from that record, keep only the grants the witness shares,
+then mark which of the reader’s questions we can prove. Formally,
+fix a nonempty family of admissible presentations over a finite
+vocabulary $V$, a closure $C$, a set of signs $Q$ to ask about and
+a family of retained sets $\mathcal X\subseteq 2^V$. The **response
+row** of $A$ gives $C(A\cap X)\cap Q$ for each $X\in\mathcal X$.
 
-Successive restrictions require the intersections of the sets used
-along the way. To see why, consider the same four premises
-$A=\{S,I,H,D\}$, adding either the Word’s suffering $P$ or
-his crucifixion $K$. Both presentations occur in the documentary
-lattice below. Each establishes suffering, birth and title. Retaining
-$\{P,K\}$ leaves suffering alone in both, since crucifixion implies
-suffering. Retaining $\{P,S,I,H,D\}$ from the original records leaves
-all three answers intact, since the second record attributes the child’s
-suffering to the Word through $I$. Applied in succession the tests
-retain only $P$. The first record supplies it directly and the
-second has lost both routes to it.
+By the same minimality argument, we can recover the row from the
+minimal successful tests for each sign. Every successful test
+contains one and every allowed test containing one succeeds. An
+empty list records no successes. The row in turn identifies these
+minima. They depend on the tests offered, since a witness may
+bring along premises the proof never uses.
 
-**Conditional response bound.** Given a baseline report $b(A)$
-available to both encoder and reader, let $r$ be the largest number
-of distinct rows among presentations with any one baseline value.
-The least deterministic fixed-width supplement has
-$\lceil\log_2 r\rceil$ bits. Within a single group two different
-rows must receive different messages, since some test separates
-them. Conversely, numbering the rows afresh within each group lets
-the reader recover the row from the baseline and its number. This
-allows a shared decoding table of unrestricted size. The earlier
-safety question for a single sign and witness is the zero-bit case
-with full closure given.
+If readers can **restrict an already shortened record**, the table
+must also cover intersections of tests. Consider two records built
+from the documents below. To the same four grants $A=\{S,I,H,D\}$
+one adds the Word’s suffering $P$, the other his crucifixion $K$.
+Both establish suffering, birth and title. Keeping just $\{P,K\}$
+leaves suffering alone in both, since crucifixion implies suffering.
+Keeping $\{P,S,I,H,D\}$ from the originals leaves all three answers
+intact, since $I$ lets the second record attribute the child’s
+suffering to the Word. In succession the tests keep only $P$.
+The first record grants it and the second has lost both routes to it.
 
-For **all** retained subsets of $V$, the row
-has a useful description. For each question take its minimal supports
-over the whole powerset of $V$, even if some could never be offered
-as presentations. The **proof profile** records which of these
-supports are contained in $A$. A sign survives a test exactly when
-one of its available supports lies inside the retained set. Conversely,
-retaining just a minimal support $m$ and asking its own question
-detects whether $m\subseteq A$, since no proper subset succeeds.
-Thus rows and profiles determine one another. With fewer tests the
-profile can disclose more than the row.
+**Conditional response bound.** Sort the records by the report
+the archive and reader already share, the *baseline* $b(A)$.
+Within each group count the different response rows. If the largest
+count is $r$, the least deterministic supplement of fixed length
+costs $\lceil\log_2 r\rceil$ bits, the fewest yes-or-no choices
+that can distinguish $r$ possibilities. Two different rows in one
+group need different messages because some test separates them.
+Conversely, numbering rows afresh within each group lets the reader
+recover the row from its number and the baseline. This allows a
+shared decoding table of unrestricted size. With full closure given,
+the earlier safety test for one witness and sign asks whether zero
+bits suffice.
+
+When the reader can retain **any** subset of $V$, we can describe
+the row by the proofs available in the record. For each question
+list the minimal supports over all subsets of $V$, including sets
+inadmissible as presentations. The **proof profile** marks which
+supports the record contains. A sign survives exactly when a marked
+support lies inside the retained set. To read a mark back from the
+row, retain just that support and ask its question. Since no proper
+subset succeeds, the answer tells us whether the entire support
+was present. Fewer tests may reveal less than the profile.
 
 The [atlas](../visualize.md#what-can-another-question-distinguish)
 asks about the Word’s human suffering and birth, the Marian title
@@ -496,29 +499,28 @@ fragments’ projected grants for that test.
 | 553 and Augustine5 | 144 | 56 | 9 |
 | Gregory101 | 216 | 96 | 18 |
 
-The two nines measure different losses. Given only the original
-answers, the first comparison can already distinguish nine rows
-within a single group. A reader who knows every signed consequence
-can face that much uncertainty only after the second comparison.
-The successive costs are therefore 0, 4, 6 and 7 bits given the
-answers, or 0, 2, 4 and 5 given closure. At the last stage the cost
-also covers every other restriction, since the profile determines
-the three comparisons and they separate all 216 profiles.
+The two nines measure different losses. Knowing the five original
+answers can leave nine possible rows after just the first comparison.
+A reader who knows every signed consequence faces that much
+uncertainty only after the second. Applying the bound gives successive
+costs of 0, 4, 6 and 7 bits given the answers, or 0, 2, 4 and 5
+given closure. The final costs cover every other restriction too.
+The three comparisons together with the original answers distinguish
+all 216 profiles, and each profile determines every response.
 
-What if each extra bit must say whether a particular minimal support
-is present? The final costs then depend on which proofs can vary
-independently.
+An archive might prefer to give each bit a permanent meaning,
+marking whether a particular minimal support is present. How much
+does that cost?
 
 | Report already available | Most rows in one group | Extra bits | Fixed support flags |
 | --- | ---: | ---: | ---: |
 | Five answers | 96 | 7 | 9 |
 | Full signed closure | 18 | 5 | 5 |
 
-The 18 groups formed by the five answers include one with 96
-profiles. Seven bits can name them because the numbers can be reused
-in each group. A flag for a named proof must keep its meaning
-throughout. To distinguish every pair of profiles within each group,
-the chosen flags must include at least one difference for each pair.
+Seven bits can number the 96 profiles in the largest of the 18
+groups formed by the five answers. Fixed flags cannot reuse numbers
+that way. For each pair of profiles within a group, at least one
+of the supports on which they differ must have its own flag.
 
 The [finite check](../../tests/test_retained_profile.py) finds seven
 flags that can each be the sole difference within a group. The
@@ -532,11 +534,9 @@ all signed consequences of the projected grants gives 116 groups.
 Only four single flags and the pair involving $W$ remain as minimal
 differences. Here five flags attain the coding bound.
 
-A complete profile tells us what remains when a reader removes
-premises. Whether it also predicts what a second speaker can
-[contribute](#when-can-a-partner-complete-a-proof) depends on who
-can supply the parts of an argument separately. Even before we pool
-anything, the response bound assumes that everyone can take the
+What a second speaker can [contribute](#when-can-a-partner-complete-a-proof)
+depends on which premises can travel separately. But even for
+comparisons alone we have assumed that every reader can take the
 same tests. A disputed reading can break that assumption.
 
 ### What if a reader cannot accept a test?
@@ -563,52 +563,50 @@ reply to Pyrrhus and *Opusculum* 9. Agreement on these answers
 conceals a difference in what the readers can be asked next.
 
 Offer the divine reading of “his essential activity” as a second
-test. A and C can now identify the same divine power in both acts,
-but only C infers that Cyril names it. In 7 alone the answers
-diverge, OPEN for A and SUPPORTED for C. **Two messages suffice**
-if the recipient knows that the test is admissible. Give A and B
-one message and C the other. On the second test the first message
-can only come from A. B could equally well share C’s message.
-That freedom explains why a code can work even where the historical
-comparison rules out a partition representing every agreement.
-B agrees with each of the others wherever both can answer, yet putting
-all three together would lose the difference in 7.
+test. A and C now identify the same divine power in both acts,
+but only C infers that Cyril names it. They differ in 7 alone,
+OPEN for A and SUPPORTED for C. If the recipient knows the test
+is admissible, **two messages suffice**. Give A and B one message
+and C the other. On the second test the first message can only
+come from A. B could equally well share C’s message. B agrees
+with each wherever both can answer, yet no partition can preserve
+both agreements without losing the difference in 7.
 
-An editor who must also say which tests were available needs
-**three messages**. Recording OPEN for B in 7 would make B look like
-A. For A the divine reading was admitted and neither sign of the
-claim about Cyril follows in this fragment. For B the trial excludes
-the combination before any such question can be evaluated. Allowing
-B to retract the bodily reading would give the editor a different
-experiment.
+Reporting availability too requires **three messages**. For A the
+divine reading was admitted and neither sign follows in this
+fragment. For B the combination was excluded before evaluation.
+Recording OPEN for B would erase that distinction. Allowing B to
+retract the bodily reading would change the experiment.
 
-**Partial response bound.** Fix a finite family of readers and tests.
-Within one baseline class let reader $i$ have a response function
-$f_i$ on the admissible tests $D_i$. Each reader sends one deterministic
+**Partial response bound.** To decide who needs a different
+message, draw a line between any two readers who disagree on a
+test both can take. Work within one baseline group of a finite
+family of readers and tests. Each reader sends one deterministic
 message before the test is named. The recipient knows the baseline,
-the message and the test. Join $i$ and $j$ by an edge if some
-$t\in D_i\cap D_j$ has $f_i(t)\ne f_j(t)$.
+the message and the test. If reader $i$ gives answers $f_i$ on
+admissible tests $D_i$, the graph has an edge from $i$ to $j$
+whenever some $t\in D_i\cap D_j$ has $f_i(t)\ne f_j(t)$.
 
-Given the promise of admissibility, the minimum alphabet size is
-the **chromatic number** of this graph. The separating test forces
-the ends of every edge to send different messages, so any code gives
-a proper coloring. Conversely, send the color. For the named test
-take the answer of any reader of that color who admits it. The
-promise supplies at least one such reader and the absence of edges
-within a color makes the choice immaterial.
+With admissibility promised, we can give linked readers different
+colors and use one message per color. The fewest colors that work,
+the graph’s **chromatic number**, give the exact message count.
+Each edge forces distinct messages because of the separating test.
+Conversely, send the color. For the named
+test use the answer of any reader of that color who admits it.
+The promise supplies at least one and the absence of edges within
+a color makes the choice immaterial.
 
-If the recipient must detect unavailable tests, fill every missing
-entry with the same marker outside the answer set. Two extended
-rows differ precisely when the original domains differ or the
-readers give different answers on a shared test. Either
-difference forces separate messages, and numbering the distinct
-$(D_i,f_i)$ suffices. When the domains coincide, every two unequal
-rows are adjacent in the original graph. Taking one reader per row
-forces as many colors as rows, and coloring by row attains that
-number. This recovers the [conditional response bound](#how-much-must-accompany-the-conclusions).
-For either task the baseline lets us reuse messages across classes,
-so the largest class minimum $m$ costs $\lceil\log_2 m\rceil$ bits
-at fixed width.
+To report unavailability as well, fill every missing entry with
+the same marker outside the answer set. Now rows differ exactly
+when readers admit different tests or disagree on a shared test.
+Numbering the distinct pairs $(D_i,f_i)$ is necessary and sufficient.
+When everyone admits the same tests, even the original graph links
+every two unequal rows. One reader per row forces as many colors
+as rows, and coloring by row attains that number. This recovers
+the [conditional response bound](#how-much-must-accompany-the-conclusions).
+Either way messages can be reused across baseline groups, so the
+largest group minimum $m$ costs $\lceil\log_2 m\rceil$ bits at
+fixed width.
 
 ### What if the inference itself is in dispute?
 
@@ -644,34 +642,38 @@ assert grounds({K, P}, {"cross"}, P) == {
 }
 ```
 
-The [bounded comparison](../../casaubon/standpoints.py) computes verdicts
-by restricting the named rules. To find minimal grounds it also
-represents each disputed rule by an auxiliary permission required at
-that step. The two routes above are the direct assertion and the pair
-consisting of crucifixion and permission to use `cross`. Undisputed
-rules remain available. Permissions belong only to this experiment.
-They never enter the historical grants or the dialogue certificates.
+The [bounded comparison](../../casaubon/standpoints.py) restricts the
+named rules. To find minimal grounds it treats permission to use
+each disputed rule as an extra premise. Here the alternatives are
+the direct assertion or crucifixion together with permission to use
+`cross`. Undisputed rules remain available. These permissions enter
+neither historical grants nor dialogue certificates.
 
 ## One theorem about all selections
 
-In the editor’s reconstruction of Cyril, a proof of *Theotokos*
-first attributes the child’s human birth to the Word. Suppose every
-document establishing the Word’s human birth already proves the
-title. A second witness to divinity adds nothing, yet the birth itself
-might first be proved by pooling evidence.
+Suppose an editor has saved the conclusions of each document.
+The opening pooling law lets us combine those lists and reason
+again. Can we skip that last round and simply read off whether
+any one document already gives the answer?
 
-The study of [minimal supports](hidden-bridges.md) takes each
-*document* to be a whole fragment as the editor reads it. To decide
-whether any proof needs several such fragments we can check how the
-premises are distributed at each step.
+Consider the two steps to *Theotokos* in Cyril. If every document
+establishing the Word’s human birth already proves the title, a
+second witness to divinity adds nothing at the last step. Yet the
+birth itself might first be proved by pooling evidence. We need
+to check how premises travel at **each** step.
 
-Let $D_d$ be the direct grants of document $d$ and $C$ the least closure
-under finitary positive Horn rules on signed atoms. Each rule takes a
-list of premises to a conclusion, its head. An explicit denial is an
-atom in its own right, so failure to prove an affirmation supplies no
-denial. Write $W(p)$ for the set of documents that individually prove
-$p$, whether by direct grant or by inference. We call these documents
-the suppliers of $p$. For a finite corpus the following are equivalent.
+As in the study of [minimal supports](hidden-bridges.md), a document
+is a whole fragment as the editor reads it. Call a document a
+*supplier* of a sign if it grants the sign or proves it by inference.
+The key test asks whether each rule has at least one premise whose
+every supplier already establishes the conclusion, by any route.
+
+Write $D_d$ for document $d$’s grants and $W(p)$ for the documents
+supplying $p$. Take $C$ to be the least closure under positive Horn
+rules, each with finitely many premises and one conclusion (its
+*head*). An explicit denial is a separate sign, so failing to
+prove an affirmation supplies no denial. For a finite corpus the
+following are equivalent.
 
 1. For every selection $S$, even the empty one,
    $C(\bigcup_{d\in S}D_d)=\bigcup_{d\in S}C(D_d)$.
@@ -708,14 +710,13 @@ this collection.
 
 ### What explains the 177 singleton supports?
 
-The [audit](../../casaubon/theory.py) identifies the suppliers of each
-sign from the 22 individual closures. Of 61 rules, **36** pass the
-inclusion test because some premise has no supplier. Gregory’s
-conditional, for instance, requires a denial of mind, and the empty
-set of witnesses to that denial is included in every $W(q)$. Another
-**20** rules have a single, witnessed premise. Any supplier can apply
-such a rule unaided. Only **five** rules remain for which it might
-matter how the premises are distributed.
+The [audit](../../casaubon/theory.py) needs only the 22 individual
+closures. Of 61 rules, **36** have a premise with no supplier.
+Gregory’s conditional, for instance, requires a denial of mind.
+Its empty supplier set lies in every $W(q)$. Another **20** rules
+have a single, witnessed premise, so any supplier can apply the
+rule unaided. Only **five** require us to examine how witnessed
+premises travel together.
 
 | Rule | A premise whose every supplier establishes the head | Suppliers |
 | --- | --- | --- |
@@ -740,15 +741,17 @@ much of the proof the witnesses share.
 
 ### When can a single grant predict every pooled and shared answer?
 
-The [common ground study](common-ground.md) shows how witnesses
-who all prove the Marian title can lose it by keeping only their
-shared grants. Suppose we alternate pooling and retaining common
-grants, drawing conclusions only at the end. When can we predict
-the answer at a sign $q$ by using OR for pooling and AND for sharing?
+The [common ground study](common-ground.md) shows how witnesses who
+all prove the Marian title can lose it on their shared grants.
+Suppose a reader wants to alternate pooling and keeping common
+grants, drawing conclusions only at the end. Could she predict
+success from the individual answers alone, requiring either input
+to succeed for a pool (OR) and both for a comparison (AND)?
 
-For a finite collection **two tests decide every expression**. Write
-$W$ for the suppliers of $q$, $L$ for their common grants and $U$
-for the pooled grants of all nonsuppliers.
+For a finite collection it suffices to try the weakest common
+ground among supporters and the strongest pool among everyone
+else. For a sign $q$ write $W$ for its suppliers, $L$ for their
+common grants and $U$ for the pooled grants of all nonsuppliers.
 
 $$
 L=\bigcap_{d\in W} D_d,\qquad U=\bigcup_{d\notin W}D_d.
@@ -789,30 +792,26 @@ $q$. Since membership follows OR under union and AND under intersection,
 the presence of **any one** of these grants predicts the answer on
 every expression. It need not entail $q$ on its own.
 
-For the **65 distinct signs** reachable in this collection the
-supplier theorem already settles the second test. A pool of
-nonsuppliers cannot prove the sign. The only remaining question is
-what the suppliers share. Their common grants suffice for 60 signs.
+For the **65 distinct signs** reachable here, the supplier theorem
+already rules out success on $U$. Common grants prove 60 of them.
 For 41 the sign itself occurs directly in exactly the right
 documents, while for 19 a different grant predicts the answer.
 
 The five exceptions concern the Word’s human birth, the Marian
 title, the Word’s human suffering and procession from the Father
-and from the Son. The title illustrates why the direction of the
-inclusion matters. Every witness to the Word’s human birth proves
-the title. To apply the first test we must start with **all witnesses
-to the title**, including those who give us the title without that
-birth. Their common grants no longer prove it.
+and from the Son. The title shows why the direction of the test
+matters. Every supplier of the Word’s human birth proves the title.
+But the common ground of **all suppliers of the title** includes
+only what survives comparison with witnesses who give us the title
+without that birth. It no longer suffices.
 
-Even where prediction succeeds, it can conceal a difference in the
-grounds of proof. In [Augustine and Florence](../studies/13-procession.md)
-the count of one principle and the joint origin of the Spirit each
-predict the denial of two principles. No sequence of unions and
-intersections of the 22 fragments before closure separates the two
-predictors. Yet the count alone yields the denial, while joint origin
-alone leaves the question open. The narrower reading of Augustine
-below keeps the count and withholds joint origin. A change of reading
-can separate what every recombination of the documents leaves together.
+In [Augustine and Florence](../studies/13-procession.md) two grants
+predict the denial of two principles equally well. Counting one
+principle warrants the denial. Naming Father and Son together as
+the Spirit’s origin leaves the count open. No sequence of unions
+and intersections of the 22 fragments before closure separates
+these predictors, but the narrower reading of Augustine below
+keeps only the count.
 
 The [finite test](../../casaubon/theory.py) finds the candidate grants
 in $L\setminus U$ for each supplied sign. An
@@ -841,22 +840,21 @@ denial of creaturehood while asking for a further premise about the
 unity of divine essence. None of the three fragments supplies the rule
 as a quotation.
 
-The supplier theorem tells us where to look for the effect of this
-rule. Suppose the old calculus satisfies 1 and the only addition is
-a rule with a fresh head that no rule uses as a premise. Every proof
-of the head must use the new rule, and by 1 a selection supplies
-each premise exactly when it meets that premise’s set of suppliers.
-The minimal coalitions are therefore the inclusion-minimal sets
-meeting every one of those sets.
+Suppose the old calculus satisfies 1 and we add just this kind of
+rule, with a fresh head that no rule uses as a premise. Only the
+new rule can prove the head. By 1 each premise needs a supplier
+in the selection. The smallest successful groups under inclusion
+are therefore exactly the minimal selections meeting every premise’s
+supplier set.
 
-Here only 381 supplies shared worship, while only 382 and Quicumque
-supply the denial of creation. No document proves the head, so
-neither premise passes the inclusion test. The separation leaves
-**all 22 individual closures unchanged** and forces every successful
-pool to contain **381 with 382** or **381 with Quicumque**. Each pair
-suffices. The independent check of all 231 pairs confirms these two
-changes. It supplies no further evidence that a reader of the creed
-would accept the inference.
+Only 381 supplies shared worship, while only 382 and Quicumque
+supply the denial of creation. Thus **all 22 individual closures
+stay unchanged**. Neither premise passes the inclusion test for
+the new head, and every successful pool must contain **381 with
+382** or **381 with Quicumque**. Each pair suffices. The independent
+check of all 231 pairs confirms just these two changes. It supplies
+no further evidence that a reader of the creed would accept the
+inference.
 
 The experiment leaves the registered calculus intact. Even under
 its existing rules, speakers free to offer just part of a document
@@ -865,49 +863,48 @@ a listener to recover the pooled answer?
 
 ## The smallest report for arbitrary pooling
 
-Suppose one speaker grants only the human birth of Mary’s child and
-another only that the Word is divine. An **observation** reports
-what the closure tells us about particular questions. Asking only
-whether Mary is *Theotokos*, Mother of God, leaves the speakers
-[indistinguishable](silent-pairs.md). Neither can establish or deny
-the title. Yet a partner who identifies the child with the Word
-and grants the Word’s divinity needs the first speaker’s premise
-to [complete the proof](minimal-pool.md). The second can only
-repeat what the partner already grants.
+Suppose one speaker grants only the human birth of Mary’s child
+and another only that the Word is divine. A report confined to
+whether Mary is *Theotokos*, Mother of God, leaves them
+[indistinguishable](silent-pairs.md). Neither can establish or
+deny the title. Yet a partner who identifies the child with the
+Word and grants the Word’s divinity needs the first speaker’s
+premise to [complete the proof](minimal-pool.md). The second can
+only repeat what the partner already grants.
 
 Asking about the child’s birth would distinguish the speakers.
-Which observations coincide matters both to the choice of
-[witnesses](witnesses.md) and to the choice of [questions](minimal-questions.md).
-For [error correction](error-correction.md) we need the distances
-between vectors of observations.
+Which observations coincide matters to the choice of [witnesses](witnesses.md)
+and [questions](minimal-questions.md). For [error correction](error-correction.md)
+we also need to know how many answers differ between two lists
+of observations.
 
-A full account of each speaker’s private grants would suffice, but
-some differences between accounts can never affect the answer,
-whatever a partner contributes. Let $v$ return the verdict or vector
-of verdicts of interest. Two private sets of grants $A$ and $B$ are
-equivalent when every possible partner $X$ gets the same result
-from either.
+Keep the questions fixed and imagine a table with a column for
+each possible partner. Each entry gives the verdict after pooling.
+A speaker can use the same summary for two records if their rows
+agree in every column. Writing $v$ for the verdict or list of verdicts we
+want, call two private sets of grants $A$ and $B$ equivalent when
+every partner $X$ gets the same result with either.
 
 $$
 A \sim B \quad\Longleftrightarrow\quad
 \forall X,\;v(A\cup X)=v(B\cup X).
 $$
 
-With $X$ empty we recover the present verdict. Replacing $X$ by
-$Y\cup X$ shows that adding $Y$ to both states preserves equivalence.
-By commutativity we can replace either partner by an equivalent
-one, so the classes have a well-defined join
+A partner who grants nothing gives us the present verdict. If we add
+the same grants $Y$ to both records, their rows still agree, since
+we could have asked about the partner $Y\cup X$ from the start.
+Because the order of pooling makes no difference, we can replace
+either partner by any record with the same row. So we can pool
+the classes of equivalent records themselves, writing
 $[A]\vee[B]=[A\cup B]$. Each speaker need report only a class.
 
-Could a speaker say less? In a deterministic protocol with one
-simultaneous message per speaker, the decoder sees the same pair of
-messages for $A$ and $B$ whenever the speaker reports them alike
-and the partner’s state stays fixed. For the decoder to be correct,
-the two rows of answers must therefore agree in every column as the
-partner ranges over all possible states. Each speaker’s partition
-refines the partition into classes, even if the two voices use
-different encoders. [Agda](../../agda/Contextual.agda) checks
-equivalence, replacement and this lower bound using laws on
+This is the smallest possible report when each speaker sends one
+deterministic message simultaneously. If two rows differ, fix a
+partner in a column where they disagree. Giving both rows the same
+message would leave the listener with identical messages for two
+different verdicts. Each speaker must therefore distinguish all
+the classes, even if the two use different codes. [Agda](../../agda/Contextual.agda)
+checks equivalence, replacement and this lower bound using laws on
 observations. Interaction and restricted partner choices change
 the problem.
 
@@ -921,63 +918,69 @@ identical with the Word ($I$). At the start of that supposition,
 before A denies the title, each speaker separately leaves it OPEN.
 Together they establish both the Word’s human birth and the title.
 
-In the atlas every record containing $H$ also contains $I$ and $D$,
-even after unions and intersections. Here A can offer $H$ alone.
-On the five atlas questions B’s $\{I,D\}$ looks like the empty record
-under every restriction, yet replacing B with that record would leave
-both birth and title OPEN for the pool.
+On the five atlas questions B’s $\{I,D\}$ looks like the empty
+record under every restriction. Replacing B with that record
+would leave both birth and title OPEN for the pool. The difference
+appears because A can offer $H$ alone. In the atlas every record
+containing $H$ also contains $I$ and $D$, even after unions and
+intersections.
 
-Taking the [response row](#how-much-must-accompany-the-conclusions)
-as $v$ in the preceding pooling theorem gives the smallest report
-for pooling followed by the chosen comparisons. The row itself
-suffices precisely when equal rows remain equal after union with
-each admissible partner. For arbitrary retention the row is equivalent
-to the proof profile, and we can test this condition on the supports
-alone once we know which presentations are admissible.
-Let the admissible presentations form a finite family $L$ of
-subsets of $V$ containing $\varnothing$ and $V$ and closed under
-union and intersection. All members of $L$ are allowed as partners.
-The tests still range over **all** subsets of $V$, with questions
-and rules held fixed. For each minimal support $m$ its **threshold**
+To **pool first and then compare**, take the [response row](#how-much-must-accompany-the-conclusions)
+as $v$. By the pooling theorem the row suffices exactly when equal
+rows remain equal after pooling with any admissible partner. For
+arbitrary retention we can test this on proof profiles.
+
+Allow a finite family $L$ of records drawn from $V$, including
+$\varnothing$ and $V$ and closed under union and intersection.
+Any member can be a partner. Later tests still cover **all**
+subsets of $V$ with questions and rules fixed. Which grants must
+accompany a minimal support $m$? The grants common to all
+allowed records containing it form its **threshold**.
 
 $$
 t_m=\bigcap\{A\in L:m\subseteq A\}
 $$
 
-is the least admissible presentation containing it. On $L$, testing
-for $m$ amounts to testing for $t_m$. This intersection records
-which grants travel together under the permitted assignments. It
-makes no inference about what follows from $m$.
+Because $L$ is closed under intersection, this is itself the least
+such record. Testing for $m$ on $L$
+amounts to testing for $t_m$. The threshold describes permitted
+assignments independently of what follows from $m$.
+
+Can partners divide the threshold between them? Split it wherever
+possible and keep the maximal indivisible pieces.
 
 **Maximal join-irreducible components.** A nonempty member $j$ of
 $L$ is join-irreducible if it cannot be written as the union of two
-strictly smaller members. For each threshold take the maximal such
-members contained in it. Two presentations give identical profiles
-after every admissible pool **if and only if** they contain exactly
-the same components across all thresholds.
+strictly smaller members. For each threshold take all maximal such
+members contained in it. Two records give identical profiles after
+every admissible pool **if and only if** they contain exactly the
+same components across all thresholds.
 
-Indeed, splitting reducible members terminates by finiteness, so
-each threshold is the union of its maximal components. A component
-contained in $A\cup X$ must lie in one of the two records, since
-$j=(j\cap A)\cup(j\cap X)$ and both pieces belong to $L$. Thus the
-partners’ component flags combine by OR, and a threshold is present
-when all its components are present. Conversely, to test one
-component a partner can supply the union of the other maximal
-components of that threshold, using the empty record if necessary.
-By the same union property and maximality, this partner lacks the
-chosen component. The pooled threshold therefore detects exactly
-whether the first speaker supplied it.
+Splitting terminates by finiteness, so each threshold is the union
+of its maximal components. A component found in a pool must come
+intact from one partner. Indeed, if $j$ lies in $A\cup X$, then
+$j=(j\cap A)\cup(j\cap X)$. Both pieces belong to $L$, so one must
+be all of $j$. Component flags thus combine by OR, and a threshold
+is present when all its components are present.
 
-It follows that **the profile suffices for pooling exactly when
-each component is itself a threshold**. If one is missing, compare
-$j$ with the union of all its strict predecessors. That union is
-strictly smaller by irreducibility, yet contains every threshold
-inside $j$. The profiles agree until the partner just constructed
-separates them. This criterion and the conditional bound are paper
-arguments extending the scope of the Agda results cited above.
+Conversely, a partner can test for one component by offering the
+union of all the other maximal components of that threshold, or
+the empty record if there are none. By maximality none of the
+others contains the chosen component, so by the union property
+neither does the partner. The pool reaches the threshold exactly
+when the first speaker supplies that component.
 
-For the documentary lattice, $\{I,H\}$ for birth and $\{I,H,D\}$
-for the title have the same threshold $\{I,H,D\}$. It is irreducible
+Thus **the profile suffices for pooling exactly when each component
+is itself a threshold**. In that case the profile already reports
+every component. Otherwise compare a missing component $j$ with
+the union of all strictly smaller members inside it. By irreducibility
+that union is smaller, yet it contains every threshold inside $j$.
+The profiles agree until the partner just constructed separates
+them. This criterion and the conditional bound are paper arguments
+extending the scope of the Agda results cited above.
+
+In the atlas, $\{I,H\}$ for birth and $\{I,H,D\}$ for the title
+have the same threshold $\{I,H,D\}$. It is irreducible
 because any member supplying $H$ supplies the rest. The
 [calculation](../../tests/test_retained_profile.py) finds every
 required component among the thresholds. The criterion therefore
@@ -999,37 +1002,35 @@ without any change to the letter or the rules.
 
 ### Constructing the classes without a table of partners
 
-When partners may offer **any subset** of the vocabulary, even a
-single premise can travel alone. For a monotone sign we can describe
-a class by what a partner could still supply to complete a proof.
-Let $M$ be the family of minimal
-grant sets that prove the sign. No member properly contains another,
-so they form an antichain. Removing the grants already in $A$ from
-each member may leave some requests larger than necessary. We keep
-only the minimal ones.
+When partners may offer **any subset** of the vocabulary, we can
+describe each row by what a partner still needs to supply. For
+each way of proving a sign, cross off the grants already in hand.
+If one remaining request includes another, the smaller request
+suffices. Start with the family $M$ of minimal supports for a
+monotone sign. No member properly contains another, so they form
+an *antichain*. The outstanding requests for a record $A$ are
 
 $$
 R(A)=\min_{\subseteq}\{m\setminus A:m\in M\}.
 $$
 
-A partner succeeds precisely when its grants contain one of the
-remaining requests. Conversely, the minimal elements of the upward-closed
-set of successful partners recover the requests themselves. Hence two
-different antichains must disagree about some partner. Equality of
-the residual antichains, one per observed sign, is exactly contextual
-equivalence.
+A partner succeeds exactly when it contains one of these requests.
+Conversely, the requests are precisely the minimal successful
+partners, since each can be offered on its own. Thus two records
+are equivalent in every pool exactly when these remaining lists
+(the *residual antichains*) agree for every observed sign.
 
-An empty family means no partner can succeed, whereas a family
-containing the empty set means the sign is already established.
-Since subtraction preserves inclusion, we can update a report by
-removing further grants from the requests and minimizing again.
+An empty list means no partner can succeed. A list containing
+the empty set means the sign is already established. Since
+subtraction preserves inclusion, we can update a report by removing
+further grants and minimizing again.
 
 [The implementation](../../casaubon/theory.py) propagates minimal
-supports to a fixed point. Even with cycles the upward closures grow
-monotonically in a finite powerset, so the calculation terminates,
-though the antichains can be exponentially large. The independent
-test compares the resulting classes with all rows of the actual
-verdict table.
+supports until they stop changing. Even with cycles the sets of
+successful inputs can only grow and the vocabulary has finitely
+many subsets. The calculation therefore terminates, though the
+antichains can be exponentially large. The independent test compares
+the classes with all rows of the actual verdict table.
 
 For the [Marian title](minimal-pool.md) we allow five private grants.
 In this example C denotes the child’s human birth (earlier $H$),
@@ -1046,16 +1047,13 @@ the holder of D without either route to the title.
 | Title and the child’s birth | 20 |
 | Title, the child’s birth and identity | 28 |
 
-For the title alone, W can replace CI in any pool. Either leaves
-only D outstanding for the affirmation. Asking about C separates
-these two reports and raises the number of classes from 16 to 20.
-Adding a question about I brings the number to 28, still short of 32.
-
-The opening pooling law accounts for the four remaining coincidences.
-Since CI already derives W, adding W to CI preserves the full closure
-in every pool. Independent choices about D and N give four such pairs,
-which exhaust the difference between 32 states and 28 classes.
-The three questions together thus distinguish every different closure
+For the affirmation of the title, W and CI each leave only D outstanding.
+Asking about C separates them, raising the count from 16 to 20.
+Even after asking about I we have 28 classes for 32 states.
+The opening pooling law explains the gap. Since CI already derives
+W, adding W to CI preserves closure in every pool. Independent
+choices about D and N give four such pairs, exhausting the gap.
+Together the three questions distinguish every different closure
 of the private grants.
 
 Varying the questions took us as far as the closure. To separate
@@ -1122,27 +1120,27 @@ settle the syntax of the adjoining relative clause in *Opusculum* 7.
 
 ### When do shared permissions force a clash?
 
-Pooling the clauses would let an explicit later gloss answer for
-both early works. Instead we hold each work’s evidence fixed and ask
-what permissions a reader would need to supply. This is the earlier
-calculation of [residual supports](#constructing-the-classes-without-a-table-of-partners)
-with permissions as the partner’s only contribution. The historical
-claim determines how to combine the answers. Uniform reference needs
-a proof in **every** work, whereas a denial in **any** work defeats
-unopposed support.
+Pooling the clauses would let a later gloss answer for both early
+works. Keep each work’s evidence separate and ask what a reader
+must add to establish the same reading throughout. This is the
+[residual supports](#constructing-the-classes-without-a-table-of-partners)
+calculation with permissions as the partner’s only contribution.
+The new demand is that **one choice of permissions** must work
+in every text.
 
-Fix a finite set of permissions $V$ and, for each act $i$, separate
-fixed evidence $D_i$ and a monotone signed closure $C_i$. Under
-$S\subseteq V$ we observe whether $q$ and its explicit denial occur
-in $C_i(D_i\cup S)$. Failure of proof supplies neither a denial nor
-a constructive negation. Let $P_i,N_i$ be the inclusion-minimal choices
-giving the respective signs. Equivalently, compute supports over the
-local evidence and permissions, remove the fixed evidence and minimize
-again. Finiteness gives a minimal witness inside every successful
-choice, and monotonicity makes every extension of that witness succeed
-for the same sign.
+For each work list the minimal permissions that establish the
+claim and, separately, those that establish its denial. Take a
+finite stock $V$ of permissions. For each act of interpretation $i$
+fix evidence $D_i$ and a monotone signed closure $C_i$. A choice
+$S\subseteq V$ lets us look for $q$ and its explicit denial in
+$C_i(D_i\cup S)$. Failure of proof supplies neither a denial nor
+a constructive negation. Write $P_i,N_i$ for the two lists of
+minimal choices, obtained by removing fixed evidence from local
+supports and minimizing again.
 
-Write $\min$ for inclusion minima and form
+For uniform support combine one positive route from **every** work.
+For opposition a negative route in **any** work suffices. Keeping
+only inclusion minima ($\min$) gives
 
 $$
 P=\min\left\{\bigcup_i p_i : p_i\in P_i\text{ for every }i\right\},
@@ -1150,22 +1148,21 @@ P=\min\left\{\bigcup_i p_i : p_i\in P_i\text{ for every }i\right\},
 $$
 
 **A choice works exactly when it contains some member of $P$ and
-contains no member of $N$.** Indeed the separate positive witnesses
-fit inside the choice precisely when their union does. A single
-negative witness suffices to spoil it. An empty positive family in
-one work therefore precludes agreement, while an empty support in
-any negative family precludes escape from opposition.
+contains no member of $N$.** The separate positive witnesses fit
+inside the choice precisely when their union does. If one work
+has no positive route, agreement is impossible. If any work has
+an empty negative support, opposition is unavoidable.
 
-Suppose the editor requires $L$ and allows at most $U$, with
-$L\subseteq U\subseteq V$. There is a solution exactly when some
-$p\in P$ has $L\cup p\subseteq U$ and no $n\in N$ lies inside
-$L\cup p$. This candidate itself works. Conversely every solution
-contains such a candidate, since shrinking cannot introduce a denial.
-This also justifies pruning at each intermediate union. Replacing a
-partial union by a smaller one still proving the same acts leaves
-it smaller after every remaining addition. Although unopposed support
-can be lost on extension, a larger positive route cannot rescue a
-smaller one already opposed.
+Suppose the editor specifies required permissions $L$ and permitted
+ones $U$, allowing every choice in between, with $L\subseteq U\subseteq V$.
+Add the required permissions to each minimal positive route. There
+is a solution exactly when some $p\in P$ has $L\cup p\subseteq U$
+and no $n\in N$ lies inside $L\cup p$. This candidate itself works.
+Conversely every solution contains such a candidate, since shrinking
+cannot introduce a denial. We can discard larger unions at each
+step for the same reason. A smaller union proving the same acts
+stays smaller or equal after every remaining addition. Extending
+a proof can introduce opposition but can never remove it.
 
 With arbitrary admissible assignments we must instead test whether
 one of **those assignments** contains a positive minimum and avoids
@@ -1193,27 +1190,23 @@ no rule of mutual exclusion.
 | Divine reference | 16 | 4 | 2 |
 | Divine reference with broad exclusion required | 8 | 2 | 0 |
 
-The last row isolates the two choices lost between the last columns
-of the preceding row. Requiring broad exclusion still allows two
-ways to prove divine reference throughout, but both incur a denial
-in each early work. The later glosses remain unopposed. The gap
-between proof and unopposed proof thus turns on how far Maximus’s
-objections reach.
+The last row accounts for both losses in the preceding row.
+Requiring broad exclusion still allows two ways to prove divine
+reference throughout, but both incur a denial in each early work.
+The later glosses remain unopposed.
 
-Keeping the clauses while reading the restriction broadly in
-*Opusculum* 7 alone lets the defence succeed in 8. Reversing the
-decisions moves the clash to 8, and withholding the broad reading in
-both removes both clashes. For these choices the six questions give
-exactly the same answers if we withdraw the corresponding restrictions
-from the evidence instead of limiting their scope. A historian who
-wants to tell whether a reader considered an objection and limited
-its force or never saw it must keep a record of the clauses considered.
+Now let the scope vary by passage. Reading only the objection in
+*Opusculum* 7 broadly leaves the defence unopposed in 8. Reversing
+the decisions moves the clash to 8, and limiting both objections
+removes both clashes. Withdrawing the corresponding clauses gives
+identical answers on all six questions. To distinguish a reader
+who limited an objection’s force from one who never saw it, a
+historian needs a record of the clauses considered.
 
-Thus resolving the possessive could close the gap in the argument
-for common efficacy while leaving the history of reference disputed.
-Conversely a broad objection weakens uniform reference without proving
-that the early singular denotes the activities in union. That positive
-reading still needs its own argument. The [finite checks](../../tests/test_reception_supports.py)
+Resolving the possessive could thus settle common efficacy while
+leaving reference disputed. Even a broad objection to divine
+reference supplies no positive argument that the singular denotes
+the activities in union. The [finite checks](../../tests/test_reception_supports.py)
 keep these permissions local to the experiment.
 
 ### Can efficacy single out the later glosses?
@@ -1260,18 +1253,19 @@ alone to determine reference gives all four works the divine gloss
 under every choice, leaving the early joint gloss in place.
 
 The [shared permissions criterion](#when-do-shared-permissions-force-a-clash)
-tests a given stock of inferences by looking for proofs of required
-signs that avoid forbidden ones. Here we can decide **whether any
-uniform monotone inference on the observations could work**. Let $R$
-collect the sets of positive observations where we require a new
-conclusion and $F$ those where we want to withhold it. There exists
-a separating predicate that stays true when observations are added
-exactly when no $r\in R$ is contained in any $f\in F$, equality included.
-Indeed, such an inclusion would carry the conclusion from $r$ to $f$.
-Conversely, accept a set $X$ if and only if it contains some $r\in R$.
-This predicate is monotone, accepts every required set and, by the
-condition, accepts no forbidden set. Every possible solution must
-accept at least these extensions.
+starts with a given stock of inferences. Could **any uniform
+monotone inference** from these observations recover the later
+glosses alone? Once such an inference succeeds it must keep working
+when evidence is added. To distinguish two works, the one requiring
+the gloss must therefore supply some observation missing from the
+other.
+
+This necessary condition suffices. Let $R$ collect the sets of
+positive observations requiring the conclusion and $F$ those where
+we withhold it. Provided no $r\in R$ is contained in any $f\in F$
+(equality included), accept $X$ exactly when it contains some
+$r\in R$. This rule accepts every required set and all its extensions,
+as any solution must, and accepts no forbidden set.
 
 Here even **one** missing later gloss defeats recovery. Its three
 observations occur in each early work, so any such inference supplies
@@ -1298,27 +1292,25 @@ cannot tell us that Maximus endorsed the inference.
 
 ### Can two readings coincide in each text but differ under every common policy?
 
-In Augustine and the Quicumque, requiring one convention across texts
-changes what a reader can distinguish while leaving the local options
-intact. Neither text needs to supply a denial. This time the observation
-is whether two questions receive the same answer.
+A summary can also hide a change of convention between texts,
+even when neither passage supplies a denial.
+In the [procession study](../studies/13-procession.md) two
+propositions about the Spirit’s origin are easily run together.
+One counts a single principle, or source, relative to the Spirit.
+The other identifies Father and Son together as that origin.
+Can a reader make the two propositions receive the same answer
+in each text?
 
-The [procession study](../studies/13-procession.md) distinguishes
-**two propositions** easily run together in reading Augustine. One
-counts a single principle relative to the Spirit. The other identifies
-Father and Son together as the Spirit’s origin.
+A narrow reading of Augustine keeps the count while withholding
+the identification drawn from the surrounding argument. In the
+Quicumque the narrow reading takes the two complements distributively,
+naming each contributor while leaving their joint mode open.
 
-What the narrow reading withholds differs from one passage to the
-other. In Augustine it keeps the count but leaves aside the
-identification of the participants drawn from the surrounding
-argument. In the Quicumque it takes the two complements distributively,
-retaining the named contributors while leaving their joint mode open.
-
-The collective policy admits the identification in Augustine.
-In the creed it **adds** joint origin to the two relations already
-granted. Even on this disputed strengthening, joint origin alone
-supplies no numerical count. Comparing the two propositions under
-both policies takes us beyond the seven registered phrases.
+The collective policy admits the identification in Augustine and
+**adds** joint origin to the two relations granted in the creed.
+Even this disputed strengthening supplies no count in the creed.
+Comparing both propositions under both policies takes us beyond
+the seven registered phrases.
 
 | Passage | Narrow policy | Collective policy |
 | --- | --- | --- |
@@ -1392,36 +1384,29 @@ of the creed.
 
 #### A criterion for a fixed selection
 
-The [maximal group test](common-ground.md#a-test-on-maximal-groups)
-asks, in one of its conditions, whether each successful comparison
-admits representatives. It allows us to choose afresh each time.
-To keep the names fixed we can apply the natural join of alternative
-assignments to those comparisons. The reduction to maximal groups
-is what lets us dispense with all the smaller comparisons at once.
+One condition of the [maximal group test](common-ground.md#a-test-on-maximal-groups)
+allows a fresh choice of representatives for each comparison.
+To fix citations, keep only combinations of choices that agree
+whenever the same block of witnesses appears in two comparisons.
 
-Fix a partition of finitely many names into nonempty blocks. Each
-admissible reading specifies a finite set of grants for each name and a
-monotone closure under its accepted rules. For each reading and
-observed sign, form all inclusion-minimal sets of direct premises
-that prove the sign from the available stock. A block supplies a
-support when its union of grants contains the support. The maximal
-nonempty sets of blocks supplying a common support are exactly the
-maximal successful groups. Indeed, a successful intersection contains
-a minimal support by finiteness, and every intersection containing
-one succeeds by monotonicity.
+Partition finitely many names into nonempty blocks and pool each
+block’s grants. Each admissible reading gives each name finitely
+many grants and fixes a monotone closure under its accepted rules.
+For each reading and sign, list the minimal supports in the available
+stock. By the common ground test, the maximal nonempty groups of
+blocks whose pools contain a common support are exactly the maximal
+successful groups. Every successful intersection contains a minimal
+support by finiteness and any intersection containing one succeeds.
 
-Each maximal group gives a family of rows, with one column per block
-in the group. For a given minimal support, the options in a column
-are the names in that block whose own grants contain the whole
-support. Every combination of these options gives a row. We take
-the union of the rows over all minimal supports for that sign in
-that reading. A support missing a supplier in any block contributes
-no rows.
+Give each maximal group a table with one column per block. For
+each minimal support enter all combinations of names whose own
+grants contain that entire support, choosing one name per block.
+If any block lacks such a name, that support contributes no rows.
 
 **A fixed selection preserving every success exists exactly when
-we can choose one row per family with matching names in all shared
-columns.** Equivalently,
-their natural join across all groups, signs and readings is nonempty.
+we can choose one row per table with matching names in all shared
+columns.** In other words, the natural join of these tables across
+all groups, signs and readings is nonempty.
 If editorial restrictions govern which names may be selected together,
 at least one joined row must extend to an admissible total selection.
 
@@ -1473,9 +1458,9 @@ directly. By contrast, suppose two records grant the title, one
 adding the child’s identity with the Word and the other adding the
 child’s human birth and the Word’s divinity. A third grants just
 those three additional premises. Only the pool shares the complete
-argument by `birth` and `title` with the third record. Here a single
-family is empty, whereas the two readings of the creed gave us two
-nonempty families with no compatible choice.
+argument by `birth` and `title` with the third record. Here one table
+has no rows, whereas the two readings of the creed gave us two tables
+with rows but no compatible choice.
 
 The [finite checks](../../tests/test_reception_supports.py) compare
 the join with direct enumeration of selections and forward closure
@@ -1496,13 +1481,14 @@ two principles. With Augustine alone the editor can meet it by counting
 one contributor. Each pair of constraints admits an answer precisely
 because the editor can choose differently in the two comparisons.
 
-Formally, each local choice is a row assigning values to some of
-the named variables. Restriction forgets variables, and rows that
-agree on their overlaps glue by union. The difficulty arises with
-**families** of possible rows. A row chosen from one family to meet
-a second may fail to meet a third. Here neither of the editor’s rows
-satisfies both texts. The [natural join and deletion test](../../casaubon/theory.py)
-return the three constraints as an inclusion-minimal obstruction.
+The same joining test now fixes counts instead of names. Each
+possible choice gives a row of values for the variables it covers.
+Restricting a row forgets variables. Rows agreeing on overlaps
+combine by union. But when each constraint offers a **family**
+of rows, the choice that meets one constraint may fail another.
+Neither of the editor’s rows satisfies both texts. The
+[natural join and deletion test](../../casaubon/theory.py) return
+the three constraints as an inclusion-minimal obstruction.
 
 Allowing two contributors to constitute one principle restores
 compatibility. The conflict thus depends both on counting in a common
@@ -1518,9 +1504,9 @@ which specifies a finite set of eligible bearers of a common sort,
 the axis of the count, the person relative to whom the claim is made
 and the respect in which it holds.
 
-What varies is the partition of the domain. Distinguishing the persons
-gives two classes, while a stipulated common operation gives one.
-Neither partition follows merely from the presence of two names.
+What varies is how we group the bearers before counting. Distinguishing
+the persons gives two classes, while a stipulated common operation
+gives one. Neither partition follows merely from two names.
 
 ~~~python
 from casaubon.counting import Count, CountFrame
@@ -1534,36 +1520,34 @@ assert persons.refines(operation)
 assert persons.certifies([f, s]) and operation.certifies([s])
 ~~~
 
-The Son alone can represent the single class under the criterion of
-common operation. Under the personal criterion the same choice leaves
-the Father unrepresented. A certificate must cover the eligible domain
-and distinguish its representatives pairwise.
+The Son alone can represent the single class under the criterion
+of common operation. Under the personal criterion that choice leaves
+the Father unrepresented. To certify a count, representatives must
+cover every eligible bearer and no two may represent the same class.
 
-On a fixed frame a refinement induces an injection from coarse classes
-into fine classes. For each coarse representative,
-[Counting.agda](../../agda/Counting.agda) uses coverage to find the
-fine class that contains it, constructing the injection without a
-quotient type. A change from eternal procession to temporal mission
-would change the frame itself, so the Python comparison rejects it.
+If we only subdivide classes, the count cannot fall. On a fixed
+frame each coarse class can be matched to a distinct fine class.
+For each coarse representative, [Counting.agda](../../agda/Counting.agda)
+uses coverage to find the fine class containing it. Representatives
+of different coarse classes cannot fall in the same finer one.
+This constructs the injection without a quotient type. A change
+from eternal procession to temporal mission changes the frame
+itself, so the Python comparison rejects it.
 
-The prototype leaves the original count predicate intact. In
-particular the creed’s two names still supply no count of principles.
-Augustine’s *unum principium* does supply a count relative to the
-Spirit. On the narrower reading of Augustine the denial of two
-principles survives even when we withhold the identification of
-Father and Son together as the Spirit’s origin. The two grants that
-predicted the denial equally well in Augustine and Florence thus
-have different claims to explain it. The count alone warrants the
-denial under the editor’s rule. Which criterion of identity the
-passage supports remains a historical question.
+The prototype leaves the original count predicate intact. The
+creed’s two names still supply no count of principles, whereas
+Augustine’s *unum principium* warrants the denial of two relative
+to the Spirit even on the narrower reading. Of the two predictors
+in Augustine and Florence, only the count explains the denial
+under the editor’s rule. Which criterion of identity the passage
+supports remains a historical question.
 
-The same distinction governed the decision to shorten Cyril. A
-historian reporting what follows under fixed rules can recover
-suffering from crucifixion. A historian citing Cyril alongside
-Gregory needs to preserve the clause that states the suffering and
-to justify reading Gregory’s letter as an assertion of the event.
-No calculation on the two lists of conclusions can supply that
-justification.
+The same distinction explains the cost of shortening Cyril’s
+confession. A historian can recover suffering from crucifixion
+under the editor’s rule. To cite Cyril and Gregory directly for
+the event, she must keep the clause the summary could spare and
+justify reading Gregory’s letter as an assertion of the event.
+Neither list of conclusions can supply that justification.
 
 **Reproduction**
 

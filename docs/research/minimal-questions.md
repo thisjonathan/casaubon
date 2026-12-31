@@ -2,76 +2,78 @@
 
 [Investigations](README.md) · [Typed phrases](../language.md) · [Executable check](../../tests/test_inquiry_minimal_questions.py)
 
-Suppose a slip of paper preserves the word *hypostasis* and the
-Alexandrian verdict SUPPORTED. Did the question concern
-“one hypostasis” or “three hypostases”? At Alexandria those who
-spoke of one could accept the language of three once they understood
-what the other party was counting. In the local reading of
-[`362`, *Tomus ad Antiochenos* §§5–6](../../sources/02-hypostasis/README.md),
-those who said one meant the essence the persons share, while those
-who said three counted personal subsistences. Either claim fits
-the slip. Had the numeral survived, we could have recovered the
-intended sense from the verdict.
+At Alexandria in 362, how could those who said “one hypostasis”
+agree with those who said “three hypostases”? In the local reading
+of [`362`, *Tomus ad Antiochenos* §§5–6](../../sources/02-hypostasis/README.md),
+one party counted the divine essence that Father, Son and Spirit
+share. The other counted the persons themselves, or personal
+subsistences. Each accepted the other’s explanation.
 
-Without the numeral we need a witness who treats the two claims
-differently. Even [`553`, anathema 1](../../sources/06-one-nature/case.json)
-supports both. What makes [Tertullian, *Adversus Praxean*
-25.1](https://www.thelatinlibrary.com/tertullian/tertullian.praxean.shtml)
-useful here is how much the editor leaves open. In his gloss on
-John 10:30 Tertullian speaks of *ad substantiae unitatem*. The
-[local excerpt](../../sources/catalog.json#L271) (`tertullian-unity`,
-The Latin Library) and [case mapping](../../sources/02-hypostasis/case.json)
-supply the evidence used here. External editions were not consulted.
+Imagine a slip recording a question put to this passage. Only
+*hypostasis* and the verdict SUPPORTED survive. If the numeral
+was one, the speaker meant essence, since Alexandria rules out
+one person. If it was three, the speaker meant persons, since
+Alexandria rules out three essences. **The answer leaves us with
+the very two readings that made agreement possible.**
+
+We need a witness who treats those two claims differently.
+[Constantinople II, `553`, anathema 1](../../sources/06-one-nature/case.json)
+supports both. A clue comes from [Tertullian, *Adversus Praxean*
+25.1](https://www.thelatinlibrary.com/tertullian/tertullian.praxean.shtml).
+In his gloss on John 10:30 he speaks of *ad substantiae unitatem*,
+unity of substance. We use the [local excerpt](../../sources/catalog.json#L271)
+(`tertullian-unity`, The Latin Library) and [case mapping](../../sources/02-hypostasis/case.json).
+External editions were not consulted.
 The editor takes unity of substance to license `count(essences,one)`
 but leaves the technical count of hypostases open, even though the
 English gloss supplies “person” for *unus*. So at `Tert25` one essence
 receives SUPPORTED and three personal subsistences OPEN.
 
-We could have chosen Tertullian before we heard the Alexandrian
-verdict. The word *hypostasis* was enough. How much of the question
-must be lost before it pays to let an earlier answer guide the
-choice of a later witness?
+Did the Alexandrian answer help us **choose** Tertullian? Had
+Alexandria returned OPPOSED, we would still have turned to him.
+His count of one essence rules out three essences while leaving
+one person OPEN. The word *hypostasis* alone was enough to plan
+both consultations.
 
-With accurate answers, an examiner who knows the phrase needs just
-one consultation. Even if only the family of the phrase survives,
-such as hypostasis or will, a list chosen in advance for that family
-does as well in the worst case as a sequence of questions adapted
-to the replies. **Only when the family too is lost does that freedom
-save two consultations**, bringing the cost down from five to three.
+With accurate answers, a single witness suffices if we know the
+phrase. If we know only its family, such as hypostasis or will,
+adapting to the replies can sometimes save us a question. **Only
+when the family too is lost does adapting improve the worst case**,
+cutting five consultations to three.
 
 ## What does the examiner know?
 
-In the [fixed selection study](witnesses.md) the examiner chooses
-a single list to serve across phrases. Here we let the examiner
-use whatever survives of the wording before choosing the first
-witness. For now we assume that every verdict is accurate. We will
-return to the risk identified in the [error study](error-correction.md),
-where one wrong entry can defeat even a reader with the whole
-collection in hand.
+A respondent chooses one of the seven phrases below without a
+denial sign and fixes its sense. The examiner tries to recover
+the resulting claim by naming documents one at a time. Each time
+the respondent reports only the verdict on that same claim.
 
-The respondent chooses a registered phrase without a denial sign
-and fixes its sense. The examiner’s task is to recover the claim
-those choices determine. At each consultation the examiner names
-one of 22 document keys and hears only the verdict on that claim
-under the rules and the premises of the selected fragment. No
-local assertions enter the argument. We consider each fragment
-separately, since pooling Tertullian with Alexandria would supply
-the very personal count whose absence made the Latin witness useful.
+Each of the 22 document keys names a *fragment*, the passages
+selected from one document. We apply the rules to the premises
+the editor takes from those passages (the *grants*), with no
+local assertions. Pooling Tertullian with Alexandria would supply
+the personal count whose absence made Tertullian useful, so we
+keep the answers separate.
 
-SUPPORTED means that only the claim follows, OPPOSED that only its
-denial follows and BOTH that each sign follows. A signed denial
-differs from a proof that no affirmation can be derived. OPEN means
-that neither sign follows in this fragment. AMBIGUOUS belongs to
-the stage before the choice of sense, so it never figures among
-the replies.
+If only the claim follows, the verdict is SUPPORTED. If only its
+denial follows, it is OPPOSED. A denial is a claim in its own
+right and can coexist with an affirmation, giving BOTH. It
+doesn’t prove that an affirmation is impossible to derive.
+OPEN means neither follows from this fragment under these rules.
+AMBIGUOUS arises before a sense is chosen, so the examiner never
+hears it. We assume accurate replies until we take up the risk of
+a wrong entry in the [error study](error-correction.md).
 
-We count every consultation on a fixed list. An examiner who
-chooses the next key after each reply may finish sooner on some
-branches of the resulting tree than on others, so we compare the
-longest path with the size of the list. **When the phrase is given**,
-every optimal tree has just one question. Without an answer at least
-two senses would remain, but any one of the keys in the last column
-distinguishes them all.
+A *fixed list* commits the examiner to consult every witness on it.
+An *adaptive* examiner can choose the next witness or stop after
+each reply. Draw a branch for each possible reply and the plan
+forms a tree. Its depth is the number of consultations on the
+longest path. We compare that cost with the length of the list,
+giving both examiners the same clues before they start.
+
+**When the phrase is given**, at least two senses remain. Any one
+key in the last column gives a different verdict for each sense
+in its row, so one question is both necessary and sufficient.
 
 | Phrase | Adaptive depth | Fixed size | All optimal first keys |
 | --- | ---: | ---: | --- |
@@ -83,37 +85,30 @@ distinguishes them all.
 | one incarnate nature | 1 | 1 | 2014 |
 | god suffered | 1 | 1 | 431, Nestorius, Cyril12, Leo28, 451, 553, Gregory101 |
 
-The cost is the same in every row, yet a witness indispensable
-in one may be useless in another. [Cairo, `2014`, §§4–5](../../sources/07-wills/case.json)
-grants union and denies fusion and division. Those premises support
-the weak union reading and oppose fusion while leaving an exact
-count of one nature open. Cairo alone gives three distinct answers
-to the nature question. It can also settle either will phrase, yet
-it tells us nothing about the senses of “one hypostasis”.
+Only Cairo can settle either nature phrase on its own.
+[Cairo, `2014`, §§4–5](../../sources/07-wills/case.json) describes
+Christ’s divinity and humanity as united without blending them
+or dividing Christ. That gives SUPPORTED for union without fusion
+or division (the weak union reading, `united`) and OPPOSED for
+fusion, leaving an exact count of one nature OPEN. Cairo can also
+settle either will question, yet tells us nothing about the senses
+of “one hypostasis”.
 
-Suppose the examiner must choose a single list before the phrase
-is announced and only the reader learns it when interpreting the
-answers. If just two witnesses are to cover every row, one must
-settle the will questions. Since neither witness for will can help
-with hypostasis or suffering, the other must serve for both.
-Only `553` does. Paired with either `681` or `2014`, it also
-distinguishes union from its rivals while its companion separates
-fusion from number. These are the two minimum lists of the fixed
-selection study.
+In the [fixed selection study](witnesses.md) only the reader who
+interprets the answers knows which row to use. The examiner must
+choose one list for all seven. Either `681` or `2014` is needed for
+will, leaving only `553` to cover both hypostasis and suffering
+if we want to manage with two. These two pairs work because `553`
+also separates union from its rivals and either companion separates
+fusion from number.
 
 ## When only the family is known
 
-If the slip preserves *hypostasis* but loses the numeral, the
-examiner must recover both what was counted and how many there
-were. Even after SUPPORTED at Alexandria we still face the choice
-between one essence and three personal subsistences.
-
-Every distinct claim in the [vocabulary family](../language.md)
-is now a candidate. Since both examiners learn the family **before**
-choosing any keys, even the fixed list can vary from one row to the
-next. Only the adaptive examiner can take earlier verdicts into
-account as well. In the last column a plus joins keys in one list
-and a slash separates alternatives.
+With just *hypostasis* on the slip, the examiner must recover
+both the numeral and what it counts. Each distinct claim in the
+[vocabulary family](../language.md) is a candidate. Both examiners
+know the family in time to choose witnesses for that row. A plus
+joins keys in one list and a slash separates alternatives.
 
 Family | Claims | Adaptive depth | Fixed size | All optimal first keys | All minimum fixed lists
 --- | ---: | ---: | ---: | --- | ---
@@ -122,49 +117,43 @@ will | 4 | 2 | 2 | 681, 2014 | 681 + 2014
 nature | 3 | 1 | 1 | 2014 | 2014
 suffering | 2 | 1 | 1 | 431, Nestorius, Cyril12, Leo28, 451, 553, Gregory101 | 431 / Nestorius / Cyril12 / Leo28 / 451 / 553 / Gregory101
 
-The equality of the two costs follows from a simple bound.
-**If a minimum fixed list has size at most two, the optimal adaptive
-depth equals that size.** Asking the list in order gives the upper
-bound. Any shorter tree could ask at most one question, leaving
-no occasion for an answer to influence the choice of witness.
-Its questions would themselves form a shorter fixed list. The same
-argument covers every known phrase above, however many verdicts
-the examiner allows.
+In each of the first two rows, the order of the questions can
+decide whether we need to ask both. For **hypostasis**, Alexandria
+divides the four claims into the two pairs we met on the slip.
+Either way we need `Tert25`. If we begin with him instead,
+SUPPORTED identifies one essence and OPPOSED three. Only OPEN leaves a choice between one and three personal
+subsistences, which any of `362`, `382` and `553` can settle.
 
-Equal costs need not give the two examiners the same choice of
-first witness. When two questions are needed, a key can come first
-in an optimal tree exactly when each group of claims still tied
-after its verdict can be separated by a single further key. The
-choice may depend on the reply. For a fixed pair, one key must
-work on every unresolved branch. In these families every optimal
-first key admits such a common choice.
+For **will**, the corresponding first choice is
+[Constantinople III, `681`, Exposition](../../sources/07-wills/case.json).
+The council counts two natural wills, the capacities for willing
+that belong to Christ’s two natures. Since an exact count excludes
+a rival number of the same thing, OPPOSED identifies one natural
+will and SUPPORTED two. **OPEN tells us what the speaker was
+counting.** Only the two claims about the will of the acting
+person remain. Cairo (`2014`, §8) supports one personal will and
+opposes two.
 
-The two four-claim families show how this happens. An opening
-question can divide the claims into two pairs, or it can identify
-two claims outright and leave only the other pair tied.
+Beginning with Cairo leaves a tie either way. Cairo supports both
+two natural wills and one personal will, and opposes both one natural
+will and two personal wills. The council separates either pair by
+leaving the personal count open, just as Tertullian did for
+hypostasis. Starting with the council saves a consultation on
+either natural reading, but the longest path still takes two.
 
-For **hypostasis**, `362` divides the field evenly. After SUPPORTED,
-`Tert25` supports one essence and leaves three personal subsistences
-open. After OPPOSED, the same key opposes three essences and leaves
-one personal subsistence open. The Latin fragment’s silence about
-personal counts breaks the tie on either branch. If we begin with
-`Tert25` instead, SUPPORTED identifies one essence and OPPOSED three.
-Only OPEN leaves us to choose between one and three personal
-subsistences, a question any of `362`, `382` and `553` can settle.
+**If a minimum fixed list has size at most two, the optimal
+adaptive depth equals that size.** We can always ask the list
+in order. Any shorter tree could ask at most one question, chosen
+before hearing any reply. It would itself give a shorter fixed
+list. This covers the known phrases too, however many verdicts
+are possible.
 
-For **will**, [Constantinople III, `681`, Exposition](../../sources/07-wills/case.json)
-counts two natural wills. Since an exact count excludes a rival
-number on the same axis, OPPOSED identifies one natural will and
-SUPPORTED two. Only OPEN calls for a second witness.
-Cairo (`2014`, §8) supports one personal will and opposes two.
-Beginning with the council therefore saves a consultation on either
-natural reading, although the longest path still takes two.
-
-Beginning with Cairo leaves a tie whichever answer we hear. Cairo
-supports both two natural wills and one personal will, and opposes
-both one natural will and two personal wills. Like Tertullian in
-the Alexandrian example, the council separates either pair by
-leaving the personal count open.
+Even when both plans cost two, they needn’t allow the same first
+witness. A key can start a successful two-question tree exactly
+when each group still tied after its verdict can be separated by
+one further key. Different groups may call for different witnesses.
+For a fixed pair, one key must work on every unresolved branch.
+In these families every optimal first key has such a companion.
 
 In the other two families losing the wording costs nothing.
 [“One nature” and “one incarnate nature”](../../casaubon/dialogue.py#L53)
@@ -175,42 +164,46 @@ identity](../../sources/04-ephesus/case.json), the child’s suffering
 and his identity with the Word together yield SUPPORTED for suffering
 in humanity. The direct denial yields OPPOSED for suffering in divinity.
 
-The number of possible replies gives us a lower bound that will
-still apply when we lose the family name. With at most $v$ verdicts
-per question, each level can multiply the number of paths by at
-most $v$, giving at most $v^d$ leaves at depth $d$. Each distinct
-claim needs its own leaf. Here no individual fragment gives BOTH
-on any candidate, so there are at most three replies. Four claims
-require at least two questions and two or three claims at least
-one. In each family a fixed list reaches that bound.
+Each claim needs its own endpoint, or *leaf*, in the tree.
+With at most $v$ replies to each question, each level multiplies
+the number of paths by at most $v$, giving at most $v^d$ leaves
+at depth $d$. No individual fragment gives BOTH on these claims,
+so there are just three possible replies. Four claims therefore
+require at least two questions, two or three claims at least one.
+Each family’s fixed list reaches that bound.
 
-Suppose now that only the reader learns the family, after the
-examiner has committed to a single list. The only minimum list is `Tert25`, `553`, `681`, `2014`.
-Both will witnesses are indispensable, and Cairo already covers
-nature. Only Tertullian separates the pair on the Alexandrian slip.
-Of his three possible companions for hypostasis, only `553` also
-distinguishes the two readings of suffering. The reader can put
-that one entry to either use so long as the family name survives.
+What if the family name reaches the reader only after the examiner
+has chosen the list? Now the list must cover every row.
+The only minimum list is `Tert25`, `553`, `681`, `2014`.
+Both will witnesses are indispensable and Cairo already covers
+nature. Every list for hypostasis includes Tertullian, and of his
+three possible companions only `553` can also settle suffering.
+The reader needs the family name to know which use to make of
+that answer.
 
 ## A tree for the lost question
 
-Once the family name is gone, how is the reader to interpret
-SUPPORTED at `553` and OPEN at its three companions? The record
-fits three personal subsistences just as well as suffering in
-humanity. A list that served every family now fails to distinguish
-claims from different families.
+Suppose the record reads SUPPORTED at `553` and OPEN at its three
+companions. With *hypostasis* on the slip, the reader can identify
+three personal subsistences. With *suffering*, the same record
+means suffering in humanity. Lose the family name and we have to
+distinguish those claims from each other too.
 
-Even the entire collection cannot recover all 16 phrase–sense
-labels, since the two nature expressions always agree for the same
-sense. For the **13 distinct typed claims**, however, three adaptive
-questions suffice where a fixed list needs five.
+Even all 22 witnesses cannot recover the 16 combinations of phrase
+and sense. The two nature expressions give the same claim whenever
+the sense is the same. That leaves **13 distinct claims** to identify.
 
-The very witness whose answer we could read two ways makes a good
-first choice. At `553` all the will claims fall on the OPEN branch,
-so only there need we consult Constantinople III about natural
-wills. The two claims on the Alexandrian slip fall together on
-the SUPPORTED branch, where the next question is whether Alexandria
-itself supports the claim.
+Start with `553`. Its answer needn’t tell us the family to tell us
+where to look next. OPEN leaves all four claims about will and
+just one other possibility, suffering in divinity. Alexandria
+leaves all five open, whereas Constantinople III can pick out
+either natural count. A verdict of SUPPORTED or OPPOSED at `553`
+rules out every will claim. Now Alexandria can tell us whether
+we have a pair of counts to take to Tertullian or a different
+pair to take to Cairo.
+
+Here is the whole tree, starting each branch with the answer at
+`553`.
 
 - **OPEN** leads to `681`. OPPOSED identifies one natural will and
   SUPPORTED two natural wills. On OPEN, `2014` gives SUPPORTED for one
@@ -224,14 +217,15 @@ itself supports the claim.
   personal subsistences. If `362` gives OPEN, `2014` supports `united`
   and leaves suffering in humanity open.
 
-With at most nine leaves, two questions could never distinguish
-all the claims. The tree therefore has the least possible depth,
-and only `553` and `2014` can start a depth-three solution. Across
-its branches the tree uses five different witnesses. Taken
-together they form one of eight smallest fixed lists.
+Two questions give at most nine leaves for 13 claims, so three
+is the best possible depth. The search finds just two starting
+keys that attain it, `553` and `2014`. Across its branches this
+tree uses five different witnesses. Together they form one of
+eight smallest fixed lists.
 
-Why must a fixed list include so many witnesses when no path
-visits more than three? Three pairs leave us no choice of witness.
+Why can’t we drop even one consultation from a fixed list?
+For each of three pairs there is only one witness in the collection
+that gives different verdicts.
 
 - One essence and three personal subsistences require `Tert25`.
 - One natural will and two personal wills require `681`.
@@ -242,60 +236,62 @@ To separate one from three personal subsistences we still need
 we need `451` or `553`. If we had room for just one more witness,
 only `553` could do both jobs. But those four keys give us exactly
 the record we could read two ways at the start of this section.
-A fifth key is unavoidable. The tree saves two consultations by
-choosing between Constantinople III and Alexandria on the second
-question and between Cairo and Tertullian on the third. No path
-needs both the question about natural wills and the appeal to
-Tertullian.
+A fifth key is unavoidable.
+
+On the tree, OPEN at `553` lets us consult `681` knowing we will
+never need Tertullian. After SUPPORTED we go straight to Alexandria.
+If Alexandria agrees, Tertullian settles the puzzle on the slip
+and we can leave Cairo unread. No path needs more than three of
+the five witnesses.
 
 ## What if unity carries no exact count?
 
-The force of that appeal depends on how much we hear in Tertullian’s
-language of unity. As the [source note](../../sources/02-hypostasis/README.md#compare-tertullian-on-substance)
+But does Tertullian give us an exact count? As the
+[source note](../../sources/02-hypostasis/README.md#compare-tertullian-on-substance)
 suggests, *non ad numeri singularitatem* gives us reason to take
 unity as a description of what the three share without specifying
 a number of essences. If we withhold the sole grant of `Tert25` on
 that reading, we lose both the affirmation of one essence and the
 premise from which the rule excludes three.
 
-The consequence depends on what survives of the wording. Given
-the phrase, we can still identify every sense in one step. Given
-only the family, we face two ties across all 22 keys. One essence
-coincides with three personal subsistences, and three essences
-with one personal subsistence. Each tie crosses numerals within
-the same family, so disclosing the numeral resolves both and
-disclosing the family resolves neither. No tree or fixed list can
-recover all four claims, although every optimum for will, nature
-and suffering survives unchanged. The trial tells us what depends
-on the editorial choice without settling whether Tertullian
-intended an exact count.
+Now the two claims on the slip agree at all 22 keys. So do the
+two that Alexandria opposes, three essences and one personal
+subsistence. No choice of questions can divide claims that give
+the same answer at every step. Whether we plan ahead or adapt,
+we cannot identify all four claims even knowing the family.
+
+Each tie crosses numerals, so restoring the numeral breaks both.
+With the phrase given, one question still settles every sense.
+All the optima for will, nature and suffering also survive unchanged.
+The trial shows how much depends on reading an exact count into
+Tertullian’s words while leaving his intention unsettled.
 
 ## One wrong verdict
 
-Even a reader who accepts the count may have reason to hesitate
-over a slip marked OPEN at `Tert25`. It could be a faithful copy
-for three personal subsistences or a miscopy of SUPPORTED for one
-essence. Since the other 21 entries agree, the examiner would follow
-the same path on either account, however ingeniously the next
-question was chosen.
+Even if we accept the count, OPEN at `Tert25` could be a faithful
+copy for three personal subsistences or a miscopy of SUPPORTED
+for one essence. Since the other 21 entries agree, the examiner
+would follow the same path on either account.
 
-The mistake belongs to the copy. The respondent holds one of the
-13 claims throughout, and each document has one entry. At most one
-entry can be replaced by any other verdict, including BOTH. Since
-consulting the same copy again would repeat its mistake, no path
-asks the same key twice. A fresh answer on every visit would pose
-a different problem.
+Suppose the respondent holds one of the 13 claims throughout.
+The copy records one verdict per document, with at most one entry
+replaced by any other verdict, including BOTH. Consulting the
+same copy again would repeat its mistake, so no path asks the
+same key twice. Fresh answers on each visit would pose a different
+problem.
 
 The [distance argument](error-correction.md#how-far-apart-are-the-readings)
-explains which distinctions we can still ask the examiner to preserve.
-Two claims form a **robust pair** if their answers differ at three
-or more keys. A single copy could explain away at most two differences,
-one charged to each original, as in
+gives a test for which distinctions can survive. Compare the two
+original records. Wherever they differ, a copy that fits both must
+be wrong about at least one of them. Each original allows us to
+explain away one such difference. With two differences we could
+copy the first original at one place and the second at the other.
+With just one we could copy either throughout.
+
+Three differences put a shared copy out of reach, as in
 [Agda’s pairwise incompatibility proof](../../agda/Separation.agda#L65-L83).
-Conversely, where the originals differ at only one or two keys, we
-can divide those differences between them to make a copy compatible
-with both. The argument works across phrases just as it does within
-one phrase.
+We call two claims a **robust pair** if they differ at three or
+more keys, whether or not they come from the same phrase.
 
 Of the 78 pairs, five differ at just one key and four at two.
 Grouping the nine vulnerable pairs by those keys brings out a
@@ -320,12 +316,10 @@ guarantee a choice between them.
 
 ### How much can a seventh question settle?
 
-With all 13 candidates in play, several claims may still fit the
-answers. The most we can demand is that no two members of a robust
+With all 13 claims in play we can still insist that no robust
 pair survive together. **Seven adaptive questions or eight fixed
-preserve all 69 robust pairs.** Here the examiner can commit to
-the first six witnesses in advance and still get the full benefit
-of adapting the last question.
+preserve all 69 robust pairs.** Only the last question needs to
+depend on earlier answers.
 
 The first six keys are `362`, `431`, `451`, `Vincent14`, `553`, `2014`,
 in that order. With OPEN written as `.`, OPPOSED as `-`, SUPPORTED as
@@ -334,16 +328,20 @@ in that order. With OPEN written as `.`, OPPOSED as `-`, SUPPORTED as
 prefix leads to `681`. The reader retains each claim agreeing with at
 least six of the seven entries.
 
-Consider `....+.`. Either claim on the Alexandrian slip fits if
-the entry at `362` is wrong, and suffering in humanity fits if the
-entry at `431` is wrong. On each account the copyist has already
-made the one allowed error. We can trust the seventh entry.
+Consider `....+.`. Only `553` reports SUPPORTED. Either claim on
+the Alexandrian slip fits if the entry at `362` is wrong, and
+suffering in humanity fits if the entry at `431` is wrong. On
+each account the copyist has already made the one allowed error.
+We can trust the seventh entry.
 
-At `681` all three claims would receive OPEN. At `382`, SUPPORTED
-leaves the opening pair together, whereas OPEN identifies suffering
-in humanity. Across 871 records, counting each original with its
-clean copy and 66 possible changes, the tree reaches 226 paths
-and leaves exactly the nine vulnerable pairs tied somewhere.
+Asking `681` would waste that certainty because it leaves all
+three claims open. At `382`, SUPPORTED leaves the opening pair
+together, whereas OPEN identifies suffering in humanity. That
+is all we can hope to settle, since even a complete copy can
+leave the opening pair tied. Across 871 records, counting each
+original with its clean copy and 66 possible changes, the tree
+reaches 226 paths and leaves exactly the nine vulnerable pairs
+tied somewhere. The search rules out every six-question tree.
 
 A fixed list has to provide for both kinds of ending. Whenever a
 pair differs in exactly three places, omitting even one would let
@@ -355,14 +353,13 @@ keys only `362` and `382` distinguish three personal subsistences
 from suffering in humanity. We need an eighth, and only `431` and
 `Gregory101` complete the list for all 69 pairs.
 
-For **exact identification**, then, what would a reader have to
-know in advance? The candidate set must contain at most one member
-of each vulnerable pair. That condition suffices because the same
-tree separates every other pair.
+To guarantee **exact identification**, we must rule out at
+least one member of each vulnerable pair in advance. That suffices
+because the same tree separates every other pair.
 
-We can read off the maximal sets from the table of vulnerable
-pairs. A set is maximal if adding any further claim would spoil
-the guarantee. Since fusion, one nature by number and both readings
+How many claims can we keep? A set is maximal if adding any
+further claim would spoil the guarantee. Since fusion, one nature
+by number and both readings
 of suffering occur in no collision, every maximal set includes all
 four. It also contains one claim from each of the two `Tert25` pairs
 and exactly one of the four will claims, since any two will claims
@@ -376,15 +373,12 @@ worst-case cost.
 
 ### What if only four claims matter?
 
-The four claims common to every maximal set can be recognized
-from the full record even when the reader has no such set in hand.
-Fusion and one nature by number each differ from their nearest
-rival at three keys. For suffering in humanity the distance rises
-to six, and for suffering in divinity it is five. A single error
-cannot disguise any of the four as another claim.
+Even without such a promise, the full record identifies the four
+claims common to every maximal set. Fusion and one nature by
+number each differ from their nearest rival at three keys, suffering
+in humanity at six and suffering in divinity at five.
 
-The cost of recognizing them depends on what the reader can rule
-out. If the examiner knows that the original belongs to these four,
+If the examiner knows that the original belongs to these four,
 the six pairs take five adaptive questions or six fixed. In an
 unsorted collection the reader must also be able to answer
 “none of the four”. Each target must then be distinguished from nine
@@ -445,12 +439,13 @@ without knowing which reading the editor adopted?
 
 ## How much must the editor disclose?
 
-Suppose the heading still says “one nature” and the copyist has
-marked the place of one missing answer. The editor may have kept
-the registered mapping or withheld any one of its 114 direct grants.
-Each of the 115 assignments admits all three readings. The examiner
-commits to a fixed list of witnesses before seeing the editor’s
-note, which reaches the reader intact.
+Suppose the heading still says “one nature”. This time the copyist
+has marked one missing answer and copied the rest accurately.
+The uncertainty now concerns what the editor took from the texts.
+The editor may keep all 114 grants in the registered mapping or
+withhold any one. Each of these 115 assignments admits all three
+readings. The examiner chooses a fixed list before seeing the
+editor’s note, which reaches the reader intact.
 
 The editor can leave Vincent’s *non confundendo* unexplained.
 It suffices to report **whether `681` lost `count(natures,two)`**.
@@ -463,12 +458,11 @@ reading for another.
 
 ### When do two assignments need different labels?
 
-Once the list of witnesses is fixed, each assignment gives us
-a row of separate verdicts for every reading it admits. The distance
-between two rows counts the positions where they disagree. If the
-editor gives two assignments the same label, the surviving entries
-alone must distinguish **different readings**. Two accounts that
-yield the same reading can safely remain indistinguishable.
+For each assignment, write down a row of verdicts from the chosen
+witnesses for each reading it admits. If the editor gives two
+assignments the same note, or *label*, the surviving entries alone
+must distinguish **different readings**. Two accounts yielding the
+same reading can safely remain indistinguishable.
 
 How far apart can two originals be if both fit the same copy?
 With up to $e$ marked erasures and $t$ arbitrary changes elsewhere,
@@ -479,25 +473,27 @@ erasing up to $e$ of them leaves at most $2t$. We can split the
 remainder into two groups of at most $t$ and copy a different
 original on each group. The resulting copy fits both.
 
-For decidable reading equality we can now apply the
-[Agda coloring criterion](../../agda/Manifestation.agda#L139-L157)
-to the conflicts identified by this
-[distance argument](README.md#how-many-differences-must-survive).
-Each vertex of the graph represents an assignment. An edge joins
-two assignments if they admit different readings with rows at
-distance at most $e + 2t$. A reliable label depending only on the
-assignment permits recovery of the reading **exactly when it differs
-across every edge**. Equal labels on an edge would require two
-answers to the same input. Conversely, if the endpoints always
-receive different labels, all explanations matching a copy and its
-label agree on the reading, so any match supplies the answer.
+To see which assignments need different labels, draw a dot for
+each assignment. Join two dots by an edge if they allow different
+readings whose rows differ in at most $e + 2t$ places. By the
+[distance argument](README.md#how-many-differences-must-survive),
+each edge marks a possible [shared copy](../../agda/Separation.agda#L107-L121).
 
-The least number of labels is therefore the least number of colors
-needed for this graph. A self-loop makes recovery impossible even
-with full disclosure, since an assignment always receives the same
-label as itself. For one marked loss the test within each label
-reduces to [two distinct witnesses](../../agda/Separation.agda#L107-L121)
-for every rival pair.
+A reliable label determined by the assignment permits recovery
+**exactly when the labels differ across every edge**. Equal labels
+on an edge would require two answers to the same input. Conversely,
+if the labels differ across every edge, all explanations matching
+a copy and its label agree on the reading. Any match supplies the
+answer.
+
+This is the [Agda coloring criterion](../../agda/Manifestation.agda#L139-L157)
+applied here, where we can decide whether two readings are equal.
+Think of each label as a color. The least number of labels is
+the least number of colors needed to give adjacent dots different
+colors. An edge from a dot to itself, a *self-loop*, makes recovery
+impossible even with full disclosure. For one marked loss we need
+two distinct witnesses for every rival pair within each label,
+since one difference might be erased.
 
 ### Why the council’s count suffices
 
@@ -520,13 +516,11 @@ the account for fusion withholds Vincent’s denial. In the second
 row both editors retain that denial, and the missing entry could
 be Vincent’s own. The same note would then be useless.
 
-The council’s count divides the accounts in both rows. In each,
-the assignment for the numerical reading withholds the count and
-the assignment for fusion retains it. One bit about the council
-therefore separates both pairs of accounts, while a constant label
-fails on either. We have reached that conclusion with the whole
-collection in view. How many witnesses must the examiner actually
-consult?
+In both rows the editor withholds the council’s count for the
+numerical reading and retains it for fusion. A single yes or no
+about that count separates both pairs of accounts, while a
+constant label fails on either. With that one bit of information,
+how many of the 22 witnesses must the examiner consult?
 
 ### Why four witnesses are necessary
 
@@ -580,18 +574,14 @@ one personal will. Erasing `2014` leaves identical records under
 the very same assignment. This is the self-loop that no editorial
 note can cure.
 
-On the Alexandrian slip, knowing the numeral would have settled
-the sense of *hypostasis*. The word alone told us enough to choose
-Tertullian in advance. Only when the family name was lost as well
-could an examiner with accurate answers improve on a fixed list
-in the worst case by letting one verdict guide the next question.
-
-The editor’s note narrows the field in a different way. For the
-nature question it rules out rival accounts that depend on different
-treatments of the council’s count. Where the accounts agree on every
-editorial choice, as they do for the natural and personal readings
-of will after the withdrawal, only a surviving witness can tell
-them apart.
+On the Alexandrian slip, the missing numeral mattered because
+it would have told us which of two claims the very same verdict
+supported. An editor’s note can sometimes do similar work. For
+the nature question it rules out one of two accounts that treat
+the council’s count differently. For the will question the two
+accounts agree on every editorial choice. Once Cairo is lost, neither
+a fuller note nor a better choice of questions can recover
+what the speaker was counting.
 
 ## Reproduction
 

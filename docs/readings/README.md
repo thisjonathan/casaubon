@@ -1,58 +1,61 @@
 # Compare readings of a phrase
 
 How can the [Cairo agreement of 2014, §8](../../sources/07-wills/README.md)
-affirm one will in Christ while acknowledging two? If each nature has
-its own faculty of willing, the count is two. If the question concerns
-the will of the one who acts, the same passage gives a count of one.
-**The apparent disagreement disappears when the counts refer to different
-things.** A claim of one *natural* will would still contradict the passage.
+affirm one will in Christ while acknowledging two? It assigns a power
+of willing to each of Christ’s two natures, human and divine. When it
+speaks of one will, it attributes that will to the person who acts.
+A claim of one *natural* will would still contradict the passage.
 
-The [wills dialogue](../../sources/07-wills/dialogue.txt) tests how much
-of this distinction a reader could recover from Constantinople III alone.
-The [counterpositions](#where-the-disagreement-survives) put the rival
-count into a speaker’s mouth. A [comparison of Cyril and Leo](#trace-a-grant-to-an-excerpt)
-then asks how much two readers share even when their answers coincide.
+Could Constantinople III alone have given us both answers?
+The [wills dialogue](../../sources/07-wills/dialogue.txt) lets us
+change one thing at a time. The [counterpositions](#where-the-disagreement-survives)
+test a genuine disagreement about the number. A [comparison of Cyril and Leo](#trace-a-grant-to-an-excerpt)
+shows how agreement can hide a difference in reasoning.
 
 ## Read the results
 
-A and B begin with the same clauses of the council’s *Exposition of
-faith* (`681`). Before either reader chooses a sense, “one will” is
-**AMBIGUOUS**. Even a document that supports just one alternative cannot
-tell us which question the speaker meant to ask.
+A and B deliberately share the same clauses of the council’s
+*Exposition of faith* (`681`). At first “one will” is **AMBIGUOUS**.
+Even if the evidence favours just one reading, it cannot tell us
+what the speaker meant to ask.
+
+**Read down a column to change the sense. Read across a row to change
+the evidence.** Each row spells out a claim and each column tests it
+against one document alone.
 
 | Reading of “one will” | Signed question | 681 | 2014 |
 | --- | --- | --- | --- |
 | natural | `count(naturalwills,one)` | OPPOSED | OPPOSED |
 | personal | `count(personalwills,one)` | OPEN | SUPPORTED |
 
-A asks about natural faculties. The [mapping of natural volitions and
-action](../../sources/07-wills/case.json#L16-L21) grants two, so the
-[rule for exact counts](../../casaubon/corpus.py#L94-L101) excludes one
-on that same axis. The human will’s agreement with the divine (`concord`)
-presupposes the distinction here. Reading agreement as numerical identity
-would put the passage in conflict with its own count.
+A counts natural faculties. The
+[mapping of natural volitions and action](../../sources/07-wills/case.json#L16-L21)
+records two as a *grant*, a premise the editor takes directly from the
+passage. By the [rule for exact counts](../../casaubon/corpus.py#L94-L101),
+two excludes one when we count the same thing. The human will’s
+agreement with the divine (`concord`) presupposes the distinction.
+Equating agreement with identity would contradict the council’s count.
 
-B asks instead about the will of the acting subject. Although the
-council fragment counts one subject, no rule transfers that number to
-personal wills. **OPEN** means that neither the claim nor its denial
-follows from these clauses and rules. B’s choice of words fixes the
-question. Only when B adds [Cairo §8](../../sources/07-wills/case.json#L34-L39)
-does the answer become **SUPPORTED**.
+B counts personal wills. Although the council counts one acting subject,
+no rule transfers that number to personal wills. **OPEN** means B has
+asked a precise question and neither the claim nor its denial follows
+from the selected clauses and rules.
 
-The table gives each document a column of its own. B now has both
-documents, but Cairo alone already supplies the personal count. This
-is an instance of the [result about pooling whole documents](../research/theory.md).
-The distinction matters for attribution. Reading B’s final answer back
-into the *Exposition* would credit the council with Cairo’s premise.
+Follow B’s row across to [Cairo §8](../../sources/07-wills/case.json#L34-L39).
+B now accepts both documents, yet the table shows that Cairo alone
+supplies one personal will while retaining both natural faculties.
+
+This illustrates the [result about pooling whole documents](../research/theory.md).
+Under the registered rules, every conclusion from such a pool already
+follows from at least one of its documents. To credit the council with
+B’s answer would be to read §8 back into the *Exposition*.
 
 ## Where the disagreement survives
 
-Two speakers might agree with A about what to count and still
-disagree about the number.
-In [case 11](../../sources/11-counterpositions/README.md), `Third` takes
-the council’s side and `Monothelite` grants exactly one natural will.
-The latter is a hypothetical position. The name does not identify a
-historical witness.
+In [case 11](../../sources/11-counterpositions/README.md), both speakers
+count natural wills. `Third` accepts the council’s two and `Monothelite`
+grants exactly one. The name marks a hypothetical position and identifies
+no historical witness.
 
 These four lines from the [full exchange](../../sources/11-counterpositions/dialogue.txt#L37-L43)
 retain [Third’s initial document](../../sources/11-counterpositions/dialogue.txt#L9)
@@ -66,22 +69,25 @@ Third&Monothelite ? count(naturalwills,two)
 Third&Monothelite ? count(operations,two)
 ```
 
-For two natural wills the answer is **BOTH**. The council supplies two natural wills
-directly, while the speaker’s count of one entails the denial of two.
-Yet two activities remain **SUPPORTED**. The same council passage gives
-both counts, but the rival count of wills supplies no premise
-against two activities. The [two Agda certificates](../../agda/Sessions.agda#L1634-L1668)
-show the difference. For wills the second proof derives a signed denial.
-For activities it shows that a derivation of the denial in this context
-would lead to contradiction. Only the latter establishes nonderivability.
+Although the council counts two natural wills and two activities,
+only the former receives **BOTH**. One natural will entails a denial
+of two wills and says nothing about activities, so the council’s
+second count remains **SUPPORTED**.
+
+The [two Agda certificates](../../agda/Sessions.agda#L1634-L1668)
+make the distinction precise. For wills the second proof derives
+the denial. For activities it shows that any derivation of the denial
+from these premises would lead to a contradiction. That proves the
+denial is underivable in this context.
 
 ## Trace a grant to an excerpt
 
-Even agreement on a precise question can conceal a difference in the
-argument. On the `flesh` reading, “God suffered” attributes suffering
-to the Word in his humanity. Changing to `divinity` keeps the subject
-and changes the respect. Neither excerpt below settles that second
-question, although both oppose the denial `!suffered(word,human)`.
+On the `flesh` reading, “God suffered” means that the Word, God’s Son,
+suffered in his humanity. Both excerpts oppose the denial
+`!suffered(word,human)`. Switching to `divinity` asks whether the same
+subject suffered in his divine nature, a question neither excerpt
+settles. To see what the authors share on the first reading, trace
+each proof back to the words that warrant its grants.
 
 | Document and passage | Words in the local catalog | Grounds for affirming suffering in the flesh |
 | --- | --- | --- |
@@ -95,17 +101,19 @@ and draws the human qualification from the following contrast.
 If Leo were merely reporting what others say, withholding the grant
 would leave suffering in the flesh open for `Leo28`.
 
-Cyril also supplies crucifixion. The two readings therefore share a
-route through the [rule *cross*](../../casaubon/corpus.py), even though
-the table displays Cyril’s direct proof and Leo’s inference. It retains
-one proof per sign. The excerpts alone do not establish the rule.
+The table shows only one proof per sign, so it can obscure an
+agreement. Cyril also supplies crucifixion. Both arguments can
+therefore proceed by the [rule *cross*](../../casaubon/corpus.py)
+that crucifixion entails suffering, though the excerpts alone do
+not establish that rule. Only Cyril’s excerpt lets us dispense with it.
+
 The catalog credits Early Church Texts for the Greek and Latin Wikisource
 for the Latin. The linked editions were not consulted here.
 
 ## Reproducing the comparisons
 
-The commands run offline from the repository root. The first produces the
-comparison of the two counts of will. The two dialogues show what each speaker adds.
+Run these commands offline from the repository root. The first compares
+the documents separately. The two dialogues show what each speaker adds.
 
 ```sh
 python3 -m casaubon.readings 'one will' 681 2014
@@ -126,19 +134,23 @@ A single leading `!` asks about the denial. Unknown phrases (including
 raw formulas), unavailable readings and unknown keys give an error on
 stderr and exit 2. `python3 -m casaubon source` accepts raw formulas.
 
-`--reading union` marks the selected row and changes the header to
-**RESOLVED** while keeping every alternative visible. Under
-[553](../../sources/06-one-nature/README.md), union without fusion or
-division supports `united`. The other two readings illustrate why
-a shared verdict can hide a change of question.
+A choice such as `--reading union` marks a row and changes the header
+to **RESOLVED**. The alternatives remain visible. For “one nature”
+[553](../../sources/06-one-nature/README.md) supports `united`, the union
+of humanity and divinity without blending them or dividing Christ.
+It opposes both fusion and an exact count of one, for different reasons.
 
-Each cell reports proofs of the signed question alone (**SUPPORTED**),
-its opposite alone (**OPPOSED**), both (**BOTH**) or neither (**OPEN**).
-`--with-passages` follows each proof to its grants and prints edition
-links without fetching them. In the last command **No linked transcription**
-means the grant of two natural wills lacks a catalog match. It still
-counts against one. The table computes forward closure and emits no
-new [Agda certificates](../../agda/README.md).
+Each cell uses the document’s *closure*, its grants and everything the
+rules let us infer from them. A signed question asks for an affirmation
+or a denial. The cell reports whether we can prove the requested sign
+alone (**SUPPORTED**), its opposite alone (**OPPOSED**), both (**BOTH**)
+or neither (**OPEN**).
+
+Use `--with-passages` to trace proofs to grants and print edition links
+without fetching them. In the last command **No linked transcription**
+means the catalog lacks a match for the grant of two natural wills.
+The grant still counts against one. The table computes closure forwards
+and emits no new [Agda certificates](../../agda/README.md).
 
 ### Python and JSON
 
@@ -170,21 +182,23 @@ print(cyril["passages"][0]["id"])                 # cyril-cross
 print(leo["premises"][0]["passages"][0]["id"])    # leo-cross
 ```
 
-With `with_passages=True` or `--with-passages --json`, only direct proof
-leaves gain a `passages` list. It includes every match in catalog order
-for the cell's document and the leaf's exact signed grant. Each entry gives
-`id`, `language`, `locator`, `url`, the original `excerpt`, a local `gloss`
-and the editorial `reading`. An empty list means no linked transcription.
-With `credits=True` or `--credits`, entries also include `work` and
-`edition`. By default the table skips the catalog and omits this field.
+Cyril’s proof leads straight to the passage. For Leo we must follow
+`premises` back one step to crucifixion. With `with_passages=True` or
+`--with-passages --json`, only documentary leaves of the proof gain
+a `passages` list. It gives every catalog match in order for that
+document and exact signed grant, or an empty list if none is linked.
+
+Each entry includes `id`, `language`, `locator`, `url`, the original
+`excerpt`, a local `gloss` and the editorial `reading`. Asking for
+`credits=True` or `--credits` includes passages with `work` and `edition`.
+By default the table skips the catalog and omits `passages`.
 
 ### Which questions change when the readings change?
 
-Before B introduces Cairo, the two speakers disagree about what “one
-will” counts. Repeating `--reading` in a table checks every choice but
-marks only the last one. The following command compares A’s reading on
-the left with B’s on the right over the same council clauses. It runs
-offline from the repository root.
+Repeating `--reading` checks every choice but marks only the last.
+To compare two choices across a list of questions, use `--batch`.
+Here the left and right sides represent A and B *before* B introduces
+Cairo. Both read the same council clauses.
 
 ```sh
 python3.12 -B -m casaubon.readings --batch 681 <<'JSON'
@@ -192,27 +206,10 @@ python3.12 -B -m casaubon.readings --batch 681 <<'JSON'
 JSON
 ```
 
-The JSON list contains one change at position 1, from `opposed` on the
-natural reading to `open` on the personal reading. With `personal` on
-both sides the result is `[]`. Since each comparison holds one document
-fixed, neither choice can supply Cairo’s additional premise.
-
-`--batch DOCUMENT` takes no other options or positional arguments. It
-reads one UTF-8 JSON object from standard input and writes UTF-8 JSON
-even when the shell uses another encoding. For example, a nonbreaking
-space in “one will” separates the words for lookup and survives in the
-returned question. The input object has exactly three fields.
-`questions` is an array of question bodies without speaker names or
-`?`, and `left` and `right` are objects mapping axes to senses. Keys
-must be unique within each object. The command returns the same list
-as `reading_delta` in Python.
-
-If standard input is missing, a read raises `OSError`, or the request
-is invalid, batch mode exits with status 2 and writes a diagnostic to
-stderr. For a read failure, the diagnostic identifies stdin and includes
-the operating system’s error message. An empty stream counts as invalid
-JSON. Stdout stays empty even if an earlier question changed. Tables and
-`--cost` work without standard input.
+The JSON list records one change at position 1, from `opposed` to
+`open`. Using `personal` on both sides gives `[]`. The Python equivalent,
+`reading_delta`, shows why even a change that leaves the verdict
+untouched can count.
 
 ```python
 from casaubon.readings import reading_delta
@@ -225,14 +222,17 @@ print(reading_delta(["one will"], "681", {}, {"will": "personal"}))
 print(reading_delta(["one nature"], "553", {"nature": "fusion"}, {"nature": "number"}))
 ```
 
-Only position 1 changes in the first Python comparison. Under the
-[681 Exposition](../../sources/07-wills/case.json), `count(naturalwills,one)`
-is **OPPOSED** and `count(personalwills,one)` is **OPEN**. The explicit
-formula stays fixed and both sides leave “one nature” ambiguous. In the
-second comparison the left side has `ambiguous=True` and both `claim` and
-`verdict` are `None`. The right side has a resolved claim and verdict
-`open`. Adding Cairo §8 as in case 07 would change the evidence. To inspect
-Cairo alone, repeat the call with document `"2014"`.
+Only “one will” depends on the choice of `will` in the first call.
+The [681 Exposition](../../sources/07-wills/case.json) gives A grounds to
+deny `count(naturalwills,one)` and leaves B’s `count(personalwills,one)`
+open. The explicit formula already names what to count, while “one
+nature” remains ambiguous on both sides.
+
+The second call captures the step from ambiguity to an open question.
+On the left, `ambiguous=True` and both `claim` and `verdict` are `None`.
+On the right, choosing `personal` supplies a claim with verdict `open`.
+To test Cairo alone, change the document to `"2014"`. Neither side can
+add a document as B does in case 07.
 
 The last comparison keeps **two different claims with the same verdict**.
 [553, anathemas 7–8](../../sources/06-one-nature/case.json) grants
@@ -240,20 +240,31 @@ The last comparison keeps **two different claims with the same verdict**.
 inference. Both questions are **OPPOSED**. The proof trees in
 `reading_table` preserve the difference.
 
-The result is a JSON-ready list in input order. Each changed occurrence
-keeps its original `question` spelling and one-based `position`, including
-repetitions. Each side has `claim`, `verdict` and `ambiguous`. Identical
-answers disappear, so an empty list means no changes among the questions
-asked. Both sides use the same document closure without local commitments
-or pooling. Neither `--batch` nor `reading_delta` produces proof trees
-or Agda certificates.
+Both interfaces use one document’s closure without local commitments
+or pooling. The JSON-ready list keeps changed occurrences in order,
+including repetitions, original `question` spelling and one-based
+`position`. Each side records `claim`, `verdict` and `ambiguous`. An empty
+list means all three agree for every question asked. Neither interface
+produces proof trees or Agda certificates.
 
-In Python the questions form a list or tuple of signed phrases or typed
-formulas. Each environment maps case-sensitive reading axes to senses
-as in `A read will natural`.
-An omitted axis stays unresolved. Invalid axes or senses on either side
-raise `ValueError` even when unused, as do unknown document keys and invalid
-questions. An ill-typed question stops the comparison.
+In Python supply a list or tuple of signed phrases or typed formulas.
+Each side maps case-sensitive axes to senses as in `A read will natural`.
+Omitted axes stay unresolved. Invalid axes or senses (even unused ones),
+unknown keys and invalid or ill-typed questions stop the comparison
+with `ValueError`.
+
+`--batch DOCUMENT` takes no other arguments. Standard input must be one
+JSON object with exactly three fields and unique keys in each object.
+`questions` lists question bodies without speaker names or `?`.
+`left` and `right` map axes to senses. Input and output use UTF-8 even
+under another shell encoding. A nonbreaking space in “one will” separates
+the words for lookup and survives in the returned question.
+
+Missing standard input, a read failure (`OSError`) or an invalid request
+(including an empty stream) gives exit status 2 and a diagnostic on
+stderr. Read errors identify stdin and include the operating system’s
+message. Stdout stays empty even if an earlier question changed.
+Tables and `--cost` work without standard input.
 
 ### When does a new premise matter only on the other reading?
 
@@ -286,32 +297,32 @@ for premise in ("suffered(child,human)", "!mind(word)"):
 | `suffered(child,human)` | opposed | open | opposed | supported |
 | `!mind(word)` | opposed | open | opposed | open |
 
-The first two answers use the document alone, first on the divine
-reading and then on the flesh reading. The last two repeat that order
-after adding the trial premise and applying the rules. Both trials
-leave the divine denial intact. Only in the first does the
-[`passion` rule](../../casaubon/corpus.py#L70-L71) combine the confession’s
-identity grant with the hypothetical event to derive `suffered(word,human)`.
-The attribution depends on the supposition. Recording the event as a
-grant of `451` would already make `reading_only` supported in both rows.
-Here `open` means neither sign follows in the selected fragment under
-these rules. A denial would give evidence against the claim.
+Read the divine and flesh answers first without the premise, then
+with it. Neither supposition challenges the divine denial. The first
+three answers agree across trials, yet we cannot predict the fourth
+from them.
 
-The three default answers therefore cannot predict the fourth.
-The keyword-only option `joint=True` adds `reading_and_premise` for
-every question. Unlike `reading_delta`, this comparison retains even
-unchanged formulas and repeated questions in order. An unresolved right
-reading stays ambiguous in both right-hand answers, even with a premise.
-The call accepts one canonical signed premise and returns no proof
-certificates. The `--batch` command still compares readings alone.
+The difference appears only when we ask about the flesh *and* allow
+the new evidence. The [`passion` rule](../../casaubon/corpus.py#L70-L71)
+needs both the identity of child and Word and an event to attribute
+to that person. Only the first supposition supplies the event, yielding
+`suffered(word,human)`. Had the editor credited `451` itself with the
+event, `reading_only` would already show support in both rows.
+
+The keyword-only option `joint=True` adds `reading_and_premise` to the
+three default answers. The call accepts one canonical signed premise
+and keeps every question in order, including repetitions and unchanged
+formulas. An unresolved right reading stays ambiguous in both right-hand
+answers. The call returns no proof certificates. The `--batch` command
+compares readings alone.
 
 ### How many documents separate the readings?
 
-`reading_cost` finds a smallest set of columns that preserves every
-verdict distinction visible in the full table. Each document costs one. By default
-the search compares closure verdicts alone, so different formulas or proofs can still tie.
-
-With `--cost`, omitting the document keys searches the full registry.
+How could we tell fusion from an exact count of one if we saw only
+the verdicts? `reading_cost` finds a smallest set of columns preserving
+every distinction in the full table. Each document costs one. By
+default only closure verdicts count, so different claims or proofs
+can tie. With `--cost`, omitting the keys searches the full registry.
 
 ```sh
 python3.12 -B -m casaubon.readings 'one nature' 553 --cost
@@ -320,18 +331,8 @@ python3.12 -B -m casaubon.readings 'one nature' 553 681 --cost --max-checks 2
 python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost
 ```
 
-The first report shows the fusion and number tie. The second returns the
-same JSON object as the Python result below. It checks the empty set, each
-singleton and then the pair, which is the minimum. The third stops after
-two checks. It still shows every verdict, with minimum size bounds
-`[1, 2]` and no confirmed minimum (`null` in JSON). In the last report
-`2014` alone separates the three senses.
-
-`--max-checks N` requires `--cost` and accepts a nonnegative integer
-(default 10,000). Zero shows the full vectors and ties without testing
-any subset. To mark a reading or inspect proof sources, rerun the ordinary
-table with document keys. Combining `--cost` with `--reading`,
-`--with-passages` or `--credits` exits with status 2 and no stdout.
+The second command returns the Python result below as JSON. Each
+row’s `vector` is the sequence of answers across the table.
 
 ```python
 from casaubon.readings import reading_cost, reading_table
@@ -352,37 +353,52 @@ print(reading_table(result["phrase"], result["minimum"])["rows"][0]["cells"])
 | fusion | opposed | open |
 | number | opposed | opposed |
 
-[553, anathemas 4–5 and 7–8](../../sources/06-one-nature/case.json)
-supports the weak union reading but leaves fusion and number tied.
-[681, Exposition following the five synods](../../sources/07-wills/case.json)
-grants two natures. That excludes one, while neither sign follows for
-`fusion` or `united` in this fragment. Together the columns separate all
-three rows. If Cairo is available, its §§4–5 supply the premises for
+Cover the second column of verdicts. In
+[553, anathemas 4–5 and 7–8](../../sources/06-one-nature/case.json),
+union without fusion or division stands out, but the two objections
+look alike. Now cover the first column instead. The count of two
+natures in the [681 Exposition](../../sources/07-wills/case.json)
+excludes one, while the selected clauses settle neither `fusion` nor
+`united`. Each council breaks the other’s tie. We need both.
+
+Cairo alone can do the same job. Its §§4–5 supply the premises for
 `united` and deny fusion, while the numerical reading stays open.
-Each column uses its own grants. The search neither pools them nor chooses
-a preferred sense.
+The search compares each document’s answers separately. It neither
+pools their premises nor chooses a preferred sense.
+
+With just the councils the search checks the empty set, each council
+alone and finally the pair. Stopping after two checks leaves the size
+between 1 and 2 (`[1, 2]`) and the minimum unconfirmed (`null` in JSON).
+Even zero checks show all verdicts and ties.
+
+`--max-checks N` requires `--cost` and accepts a nonnegative integer
+(default 10,000). To mark a reading or inspect sources, use the ordinary
+table with document keys. Combining `--cost` with `--reading`,
+`--with-passages` or `--credits` exits with status 2 and no stdout.
 
 #### Does the council deny both readings directly?
 
-The two **OPPOSED** entries under `553` conceal a difference in what
-the editor records. The [mapping of anathemas 7–8](../../sources/06-one-nature/case.json)
-denies fusion directly (`!fusion`). For the numerical reading it grants
-two natures. Neither sign of the count of one appears among the grants,
-so the direct answer is **OPEN**. Only the [rule for exact counts](../../casaubon/corpus.py#L94-L101)
-turns two into a denial of one on the same axis. Reading “one” as a
-claim about union instead leaves room for two distinguishable natures.
+Before adding a second council, try keeping one more fact about
+each answer in `553`. Could we give it from the grants alone?
+The [mapping of anathemas 7–8](../../sources/06-one-nature/case.json)
+denies fusion directly (`!fusion`). It also grants two natures, but
+neither affirms nor denies a count of one directly. Only the
+[rule for exact counts](../../casaubon/corpus.py#L94-L101) turns two
+into a denial of one on that same axis. Union still leaves room for
+two distinguishable natures.
 
 ```sh
 python3.12 -B -m casaubon.readings 'one nature' 553 681 --cost --paired
 python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost --paired --all-minima --json
 ```
 
-The first search needs only `553`. With the direct verdict first, fusion
-gives **(OPPOSED, OPPOSED)** and number **(OPEN, OPPOSED)**. The grants
-also leave `united` open until the rule for union combines premises from
-anathemas 4–5 and 7–8, giving **(OPEN, SUPPORTED)**. Either coordinate alone loses a
-distinction. With Cairo available, the second search finds two equally
-small choices, `["553"]` and `["2014"]`.
+With `--paired` the direct answer comes first. Fusion and number
+now differ, **(OPPOSED, OPPOSED)** against **(OPEN, OPPOSED)**.
+Why keep the second answer? On the grants alone, number would tie
+with union. Only by combining the premises from anathemas 4–5 and
+7–8 do we get `united`, giving **(OPEN, SUPPORTED)**. Together the
+answers separate all three readings in `553` alone. Adding Cairo
+gives two equally small choices, `["553"]` and `["2014"]`.
 
 In Python, `reading_cost("one nature", ["553", "681"], paired=True)`
 returns the same paired vectors as the first command with `--json`.
@@ -395,54 +411,49 @@ remains incompatible with `--cost`, and `--paired` requires `--cost`.
 
 #### Which distinctions survive the loss of a document?
 
-Cairo alone distinguishes all three readings of “one nature” by their
-conclusions. Could one council take its place if the Cairo column were
-lost? In `553` fusion and number are both opposed, while in `681` union
-and fusion are both open. Each council resolves the other's tie, so
-both are needed to replace Cairo. Keeping all three documents preserves
-every distinction after **any one loss**.
+To preserve every distinction after **any one loss** using conclusions
+alone, we need all three documents. Losing Cairo leaves the two councils,
+each of which breaks a tie the other cannot. Losing either council
+leaves Cairo.
 
-The direct denial of fusion in `553` changes that answer when we keep
-paired observations. Now `553` and `2014` each distinguish every reading
-alone, so either can be lost from the pair. The interpretation of
-anathemas 7–8 stays fixed. What changes is whether the reader can tell
-which denial depended on the rule for exact counts.
+With paired answers we can keep just `553` and `2014`. Either can
+stand alone because we can now tell which denial in anathemas 7–8
+depends on the rule for exact counts. The interpretation of the
+passage stays fixed.
 
 ```sh
 python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost --survive-loss --all-minima
 python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost --survive-loss --all-minima --paired
 ```
 
-The Python option `survive_loss=True` and the cost-only flag
-`--survive-loss` apply the [one-deletion theorem](../../agda/Separation.agda#L148)
-to the distinct rows of the original table. Each pair that differs there
-must differ at two distinct selected keys. Losing one leaves the other,
-whereas losing a sole witness erases the distinction. Repeating a key
-adds no witness, and both coordinates of a paired answer disappear
-together. Losing a document removes its column. Withdrawing an individual
-grant requires recomputing what follows in that fragment.
+`survive_loss=True` and the cost-only flag `--survive-loss` apply the
+[one-deletion theorem](../../agda/Separation.agda#L148). Each pair of
+rows that differs in the original table must differ at two distinct
+selected keys. Losing one witness leaves the other, whereas losing a
+sole witness erases the distinction. Repeating a key adds no witness.
+Both parts of a paired answer disappear with their column.
 
 With just `553` and `681`, only `553` distinguishes union from fusion
 in either mode. Even the full selection fails. The report shows
 `INFEASIBLE` (`feasible=false`, `truncated=false`, with the minimum and
-both bounds null). This check uses the full vectors before trying any
-subsets, even with a zero budget. When `feasible=true`, the usual
-limit of 10,000 subset checks by default still applies, with at most
-2ⁿ subsets for *n* distinct keys. A truncated search may leave the
-minimum unknown or the list of minima incomplete.
+both bounds null). This check precedes the subset search even at zero
+budget. When `feasible=true`, the search can still run out of checks
+before finding a minimum or listing all minima.
 
 #### Can two witnesses depend on the same inference?
 
-In [Leo’s Letter 28, V](../../sources/catalog.json#L141), the force of
-*dicitur* matters. Our [reading of the passage](../../sources/04-ephesus/README.md#god-suffered)
-allows Leo to attribute crucifixion to the Son in the human respect.
-Taking the words as a report alone would leave even that attribution
-open. On the adopted reading, Leo and [Constantinople II, anathema 10](../../sources/06-one-nature/case.json#L31)
-each distinguish the two senses of “God suffered”. Both support suffering
-in the flesh and leave suffering in divinity open. We can lose either
-document because the other still supplies crucifixion. Yet if we withhold
-the inference from crucifixion to suffering (`cross`), both answers become
-**OPEN** in each fragment. The scope of the council excerpt matters here.
+Losing a document tests whether we have a second witness. It tells
+us little about whether we have a second argument. Consider
+[Leo’s Letter 28, V](../../sources/catalog.json#L141) alongside
+[Constantinople II, anathema 10](../../sources/06-one-nature/case.json#L31).
+On our [reading of *dicitur*](../../sources/04-ephesus/README.md#god-suffered),
+Leo attributes crucifixion to the Son in his humanity. Taking the
+words as a report alone would leave that attribution open.
+
+On the adopted reading either witness suffices. Each supplies
+crucifixion, so each supports suffering in the flesh and leaves
+suffering in divinity open. But both depend on `cross`. Withhold
+that inference and both readings become **OPEN** in each fragment.
 If we also [read anathema 3 as affirming suffering directly](../research/agreement-topology.md#what-did-the-council-itself-say),
 `553` would retain the distinction without `cross`.
 
@@ -469,14 +480,13 @@ docs.append("431")
 print(reading_cost("God suffered", docs, survive_loss=True, **trial)["minima"])  # [['Cyril12', '431']]
 ```
 
-The Python option `survive_rules` fixes every pair of readings that differs
-in the full baseline table. One selection must distinguish each such pair
-at baseline and with each listed rule withheld **one at a time**. Each
-document keeps its own grants. With `paired=True` the direct verdict stays
-fixed while closure is recomputed. Applying the one-deletion criterion
-to each required pair in each setting gives the combined test for
-`survive_loss=True`. Two distinct keys must witness that difference in
-each setting, though the keys can vary between settings.
+Use `survive_rules` to look for one selection that separates every
+pair distinguished in the original table, first with all rules and
+then with each listed rule withheld **one at a time**. Each document
+keeps its grants, so with `paired=True` only the closure answer can
+change. Adding `survive_loss=True` requires two distinct witnesses
+for each difference in each setting. By the one-deletion theorem
+the witnesses can vary between settings.
 
 For *n* distinct documents and *r* distinct rule labels, the trials add
 *nr* separate closures before the subset search. Each subset check covers
@@ -488,13 +498,15 @@ unknown label raises `ValueError`.
 
 #### Can an editor shorten Cyril’s confession?
 
-Where Cyril’s [Anathema 12](../../sources/catalog.json#L126) asks the
-reader to confess that the Word suffered in the flesh, the contrast in
-[Gregory’s Letter 101](../../sources/catalog.json#L176) describes a
-capacity to suffer. Our reading of the wider letter goes further in
-attributing an event. Both documents therefore start with direct support
-for “God suffered” on the flesh reading. How much depends on recording
-that event separately in each case?
+Since `cross` lets us infer suffering, an editor might shorten Cyril’s
+[Anathema 12](../../sources/catalog.json#L126) by recording only crucifixion.
+In [Gregory’s Letter 101](../../sources/catalog.json#L176) there is a
+different reason to reconsider the event. The contrast between flesh
+and divinity describes a *capacity* to suffer. Only our reading of
+the wider letter warrants the stronger attribution.
+
+Both records include suffering in the flesh directly. With `omissions`
+we can withdraw just that grant from each.
 
 ```python
 from casaubon.readings import reading_table
@@ -518,22 +530,22 @@ whole = reading_table("God suffered", "Cyril12",
 print(whole["rows"][0]["cells"][0]["verdict"])  # open
 ```
 
-The two **OPEN** direct answers conceal a difference in what remains.
-Cyril’s crucifixion clause still yields suffering by `cross`, so the
-passage link belongs to the crucifixion premise. Withdrawing the whole
-passage removes both grants and closes off that route. This illustrates
-the [closure replacement theorem](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations).
-Keeping crucifixion alone preserves every consequence even after further
-premises are added, although the displayed proof changes.
+The edit leaves neither author with a direct answer about the event.
+Only Cyril’s remaining words let us recover it. His crucifixion clause
+yields suffering by `cross`, so the passage link now belongs to that
+premise. Under these rules the [closure replacement theorem](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+explains why the shorter record preserves every consequence even
+after further premises are added. Withdrawing the whole passage would
+remove both grants and close off that route.
 
-Gregory’s fragment supplies no such route. Neither sign follows for
-suffering in the flesh, while the retained denial of suffering in
-divinity still distinguishes the readings. Withholding both grants of
-the catalog excerpt would leave both readings open. Adding
-`premise=event` to the first call instead restores support in Gregory’s
-column only as a hypothesis. Its proof has no passage link and the
-direct answer remains open. The premise applies independently to both
-columns, so Cyril too would now display the hypothetical leaf.
+Gregory still distinguishes the readings because he denies suffering
+in divinity while the event in the flesh remains open. Withdrawing
+both grants of the catalog excerpt would leave both readings open.
+
+We can restore support by adding `premise=event` to the first call.
+Gregory’s direct answer stays open because we supplied the event
+ourselves. The hypothesis applies independently to both columns,
+so even Cyril now shows a hypothetical leaf without a passage link.
 
 The Python keyword `omissions` takes a finite iterable of (document,
 signed claim) tuples for one hypothetical edit. The table lists distinct
@@ -543,10 +555,9 @@ document’s direct grants raise `ValueError`. The registry stays fixed.
 
 #### What if the reader declines the inference?
 
-Cyril’s shorter confession preserves the conclusion only while the
-reader accepts `cross`. A reader who declines it can still point to the
-words about suffering in the full confession. In the shortened version
-the same reader has no grounds left for either sign.
+A reader who declines `cross` can still point to the words about
+suffering in Cyril’s full confession. The shortened version leaves
+that reader without grounds for either sign.
 
 ```python
 from casaubon.readings import reading_table
@@ -562,12 +573,11 @@ for edit in ([], [("Cyril12", event)]):
 # open open []
 ```
 
-The absence of one inference can be harder to detect when two arguments
-reach the same conclusion. [Constantinople II](../../sources/06-one-nature/case.json)
-supplies crucifixion in Anathema 10 and identifies the child with the Word
-in Anathemas 2–3. Suppose we add, **as a hypothesis**, that the child
-suffered in his humanity. The identity now lets `passion` attribute that
-suffering to the Word even if the reader declines `cross`.
+Now consider two independent inferences. [Constantinople II](../../sources/06-one-nature/case.json)
+supplies crucifixion in Anathema 10 and identifies the child with the
+Word in Anathemas 2–3. Suppose, as we did for Chalcedon, that the child
+suffered in his humanity. With that **hypothesis**, `passion` can
+attribute the child’s suffering to the Word independently of `cross`.
 
 ```python
 from casaubon.readings import reading_table
@@ -599,11 +609,11 @@ registry and batch format unchanged.
 
 #### Does one citation suffice for both arguments?
 
-An editor who cites [Cyril’s Twelfth Anathema](../../sources/04-ephesus/case.json#L51)
-can point to the same passage before and after shortening the confession.
-Yet a reader who declines `cross` can verify the conclusion from that
-citation only in the full version. To see why, we can ask which grants
-and permissions together suffice for a proof.
+An editor can cite [Cyril’s Twelfth Anathema](../../sources/04-ephesus/case.json#L51)
+before and after the cut. What else must a reader accept to verify
+the conclusion? With `requirements` we can ask which combinations
+of grants and permissions suffice and lose that power if we remove
+any part. Here the disputed permission is the use of `cross`.
 
 ```python
 from casaubon.readings import reading_table
@@ -623,22 +633,25 @@ for edit in ([], [("Cyril12", event)]):
 # 1 ('Cyril12', 'Twelve Anathemas, 12') ('cross',)
 ```
 
-Each pair gives the evidence first and the required permissions second.
-At **grant** scale the direct event and the crucifixion with `cross`
-are incomparable because they use different signed claims. At **passage**
-scale both cite the same (document, case locator). The direct route
-requires less, so it alone survives minimization. Dropping the event
-from that shorter list would lose the second argument. The table instead
-discards routes using omitted grants or withheld rules **before** replacing
-claims by locators and minimizing again.
+Each pair lists evidence first and permissions second. At **grant**
+scale neither argument includes the other. One needs the statement
+of suffering, the other the statement of crucifixion and permission
+to use `cross`.
 
-This is an application of [grant replay](../../agda/GrantSupports.agda)
-with [disputed permissions](../research/theory.md#what-if-the-inference-itself-is-in-dispute).
-Any selection that contains a route also contains every smaller route
-included in it. Consequently, if a withdrawal blocks a minimal route,
-it blocks all its supersets too. Mapping each remaining grant to its
-locator preserves inclusion. The resulting pairs tell us whether a proof
-exists under further selections of whole passages and permissions.
+At **passage** scale both cite the same (document, case locator).
+The direct argument needs no permission, so it alone survives
+minimization. Cutting the event from this shorter list would lose
+the alternative. The table therefore removes arguments using omitted
+grants or withheld rules **before** replacing claims by locators and
+minimizing again.
+
+By [grant replay](../../agda/GrantSupports.agda) with
+[disputed permissions](../research/theory.md#what-if-the-inference-itself-is-in-dispute),
+a withdrawal blocking a minimal route also blocks every route that
+includes it. Mapping grants to locators preserves inclusion, so the
+remaining pairs suffice to decide whether a proof survives further
+selections of whole passages and permissions.
+
 The passage pairs alone cannot recover proof counts, the argument a
 writer intended or the effect of cutting another clause. In the
 [mapping of Gregory’s Letter 101](../../sources/12-gregory/case.json#L12),
@@ -657,18 +670,18 @@ An empty family means that sign lacks a proof in this fragment, whereas
 Each cell shares `max_checks` (a nonnegative integer, default 4096) between
 its two signs. The [provenance calculation](../../casaubon/provenance.py)
 counts one seed per relevant step and one union per pair in a premise
-product before withdrawals. Graph construction and passage minimization
-fall outside this count. If the next seed or product would exceed the
-limit, the cell reports `checked`, `truncated=True` and `families=None`.
-The ordinary verdict and displayed proofs remain available.
+product before withdrawals. Extra choices of locators for a route
+also count. Graph construction and passage minimization fall outside
+the budget. If the next step would exceed it, the cell reports
+`checked`, `truncated=True` and `families=None`. The ordinary verdict
+and displayed proofs remain available.
 
 #### Which distinctions survive an edit and a rule withdrawal?
 
-Where `without_rules` withdraws rules together, `reading_cost` tests
-each name in `survive_rules` independently.
-After the cut to Cyril alone, losing Gregory would erase the distinction
-for a reader who declines `cross`. The selection test below asks which
-distinctions survive such losses.
+Cyril can distinguish the readings after the cut if we accept `cross`,
+or without `cross` if we keep the full confession. Can we still lose
+either Cyril or Gregory when the editor and reader **both** make
+their changes?
 
 ```python
 from casaubon.readings import reading_cost
@@ -688,18 +701,22 @@ print(survives([event]), survives([event, denial]))
 # True False
 ```
 
-The Python option `survive_omissions` treats the tuples as **one
-simultaneous hypothetical edit**. Withholding a grant leaves the other
-grants from its passage available. Losing the entire passage would also
-remove Cyril’s crucifixion premise, while losing a document removes its
-whole column. The registered texts and grants stay fixed.
+Once we cut the clause **and** decline the inference, only Gregory
+can distinguish the readings. Losing him would erase the distinction.
+In the second trial even a shortened Gregory still distinguishes the
+readings by denying suffering in divinity. Removing both grants erases
+that difference.
 
-One selection must separate every originally distinct pair before and
-after the edit, both with all rules and with each named rule withdrawn
-individually. The same one-deletion theorem applies in each setting when
-`survive_loss=True`. Each document is evaluated separately, and paired
-mode recomputes both direct and closure verdicts from the remaining grants.
-The reported vectors and ties always describe the original table.
+`survive_omissions` treats the tuples as **one simultaneous hypothetical
+edit**. Other grants from the passage remain available and the registry
+stays fixed. Where `without_rules` withdraws rules together, `reading_cost`
+tests each name in `survive_rules` individually, before and after the edit.
+
+One selection must separate every originally distinct pair in all
+these settings and with all rules available before and after the edit.
+With `survive_loss=True` the one-deletion theorem applies in each.
+Paired mode recomputes both answers from each document’s remaining
+grants. Reported vectors and ties describe the original table.
 
 A nonempty edit adds at most *n*(*r* + 1) closures, for at most
 2*n*(*r* + 1) in total. Each subset still costs one check across all
@@ -711,26 +728,29 @@ the selected documents.
 
 #### How are ties and bounds reported?
 
-The Python function accepts the same signed phrase and nonempty key
-input as `reading_table`. Omitting `documents` includes all keys in
-registry order. The JSON-ready
-result gives the normalized `phrase`, axis `key` and each typed row's
-`vector` in `documents` order. Groups in `indistinguishable` have identical
-full baseline vectors. No subset can separate their members at baseline.
-A trial may split a tie without creating a new requirement. Any successful
-selection separates the original groups, and the minimum is `[]` if all
-readings tie. For a nonempty minimum, `reading_table` as above shows the
-baseline proofs.
+`reading_cost` accepts the same signed phrase and nonempty key input
+as `reading_table`. Omitting `documents` includes all keys in registry
+order. The JSON-ready result gives the normalized `phrase`, axis `key`
+and each typed row’s `vector` in `documents` order.
 
-For a feasible table the search tries the empty set first, then larger subsets
-in input order within each size. By default it stops at the first success. With *n* distinct keys
-there are at most 2ⁿ subsets. `max_checks` defaults to 10,000 and must be
-a nonnegative integer. It limits only subset checks, after the full table
-is built. If the next required check exceeds the budget, `truncated` is true.
-Until a subset succeeds, `minimum` is `None`. The full vectors and ties remain available.
-`checked` counts attempted subsets. The inclusive `lower_bound` and
-`upper_bound` give the current size and full document count before success
-(1 and 2 in the limited example). Both equal the minimum size on success.
+Groups in `indistinguishable` have identical original vectors. Keeping
+fewer columns cannot break such a tie. An edit or rule withdrawal
+might break it, but the search requires only the distinctions in the
+original table. If all readings tie, the minimum is `[]`. For a
+nonempty minimum, `reading_table` shows the original proofs.
+
+For a feasible table the search starts with the empty set and tries
+larger subsets in input order within each size. There are at most
+2ⁿ subsets for *n* distinct keys. The nonnegative integer `max_checks`
+(default 10,000) limits only these attempts, counted by `checked`
+after the full table is built. If the next check would exceed the
+budget, `truncated` is true and all vectors and ties remain available.
+
+Until a subset succeeds, `minimum` is `None`. The inclusive bounds
+`lower_bound` and `upper_bound` give the size under consideration and
+the full document count (1 and 2 in the limited example). At the
+first success both bounds equal the minimum size. By default the
+search stops there.
 
 #### Which other sets are equally small?
 
@@ -751,13 +771,9 @@ print(result["minimum"], result["minima"])  # ['681'] [['681'], ['2014']]
 print(result["checked"], result["truncated"])  # 3 False
 ```
 
-The empty set fails. Each singleton separates natural from personal,
-even though the personal verdict is **OPEN** under 681 and **SUPPORTED**
-under 2014. The [Agda proof for these two witnesses](../../agda/Separation.agda#L122-L177)
-shows why the distinction survives the loss of either document.
-Reversing the keys reverses the list and changes which set
-appears first in `minimum`. By default only that first set is reported
-after two checks.
+With no documents we cannot tell the readings apart. Either document
+alone suffices, so the first success after two checks depends on key
+order. Reversing the keys reverses the list and changes `minimum`.
 
 With enumeration enabled, two checks give `minima=[["681"]]` and size
 bounds `[1, 1]`. The size is settled, but `truncated=true` means the list
@@ -766,3 +782,11 @@ When all readings tie, as for “one will” under 553 alone, one check
 completes the search with `minima=[[]]`, the single empty set.
 The same 10,000-check default and exponential 2ⁿ limit apply. The opt-in
 report stores every minimum found within the budget.
+
+The [Agda proof for these two witnesses](../../agda/Separation.agda#L122-L177)
+shows why the distinction survives the loss of either `681` or `2014`.
+
+What we can attribute to each witness is another matter. The council
+alone distinguishes the readings because it opposes one natural will
+while leaving one personal will **OPEN**. Only Cairo makes that same
+personal claim **SUPPORTED**.

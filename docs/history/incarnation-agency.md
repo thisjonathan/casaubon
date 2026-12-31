@@ -1,84 +1,92 @@
 # Who suffers when the Word offers his body?
 
 In [*On the Incarnation* §20.6](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L366-L367)
-Athanasius of Alexandria explains why the Word took a body capable
-of dying. His reason seems to exclude the Word from what follows.
-Of *ὁ Λόγος* he says *ἀθάνατος γὰρ ἦν* (“for he was immortal”).
-Yet within the same sentence the one who makes the offering appears
-as the sufferer. The difficulty turns on the difference between
-“it” and “he himself.”
+Athanasius of Alexandria explains why the Word, God’s Son, took a
+body capable of dying. The Word himself could not die. Of *ὁ Λόγος*
+(“the Word”) Athanasius says *ἀθάνατος γὰρ ἦν* (“for he was immortal”).
+We might expect a neat division between what the body undergoes
+and what the Word accomplishes through it. Yet in the same sentence
+the Word who offers the body appears as the sufferer.
 
-The distinction is clearest if we begin with the death. In
-[§20.4](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L362-L363)
-*Τὸ μὲν οὖν σῶμα* (“the body, then”) supplies the subject for
-*καὶ ἀπέθνησκε* (“and it died”). Athanasius explains what the body
-shares with others, *σῶμα γὰρ ἦν ἀνθρώπινον* (“for it was a human
-body”). The indwelling Word accounts for its escape from corruption.
-We could thus distinguish what the body undergoes from what the
-Word accomplishes through it.
+In [§20.4](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L362-L363)
+the opening words *Τὸ μὲν οὖν σῶμα* (“the body, then”) supply the
+subject of *καὶ ἀπέθνησκε* (“and it died”). Why did the body share
+our mortality? Athanasius answers *σῶμα γὰρ ἦν ἀνθρώπινον* (“for it
+was a human body”). It escaped decay because the Word dwelt in it.
 
-That distinction holds for the offering in §20.6. In the purpose
-clause *αὐτὸ προσενέγκῃ* (“that he might offer it”), the neuter
-pronoun picks out the body as the object. But Athanasius continues
-*ὡς αὐτὸς ὑπὲρ πάντων πάσχων* (“as he himself suffers for all”).
-Both the emphatic pronoun and the participle are masculine nominative
-singular. They take us back to the Word. The XML marks a quotation
-beginning with *καταργήσῃ* (“that he might bring to nothing”).
-The edition thus places the suffering participle in Athanasius’s own
-account of how the Word acts, before the words he cites.
+In §20.6 the body becomes the object of the verb. When Athanasius
+gives the Word’s purpose, *αὐτὸ προσενέγκῃ* (“that he might offer it”),
+“he” is the Word and the neuter *αὐτὸ* (“it”) is the body.
+Then comes *ὡς αὐτὸς ὑπὲρ πάντων πάσχων*
+(“as he himself suffers for all”). The emphatic pronoun *αὐτὸς*
+and the participle *πάσχων* are both masculine nominative singular.
+They agree with *ὁ Λόγος*. The Word is the subject of “suffers”
+just as he is the subject of “offer.”
+
+The edition marks the start of a quotation only at *καταργήσῃ*
+(“that he might bring to nothing”), leaving the description of
+the sufferer in Athanasius’s own words.
 
 ## How much does “as” concede?
 
-A cautious reader could hear in *ὡς* a qualification of the whole
-attribution. The Word offers his own body, so he can figure as
-suffering for all while the experience belongs to the body
-alone. On this reading even the emphatic “himself” tells us who can
-be spoken of in this way without settling who underwent the suffering.
-The [Ephesus study](../studies/04-ephesus.md) finds a reason for such
-personal language in the ownership of the body at §18.1.
+Suppose *ὡς* (“as”) qualifies the whole attribution. As the
+[Ephesus study](../studies/04-ephesus.md) explains, Athanasius
+allows such language in §18.1 because the body that suffered
+belonged to the Word. A cautious reader could take “he himself”
+to tell us whom we may speak of as suffering even if the body
+alone underwent the experience.
 
-The account of the cross in
-[§19.3](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L350-L351)
-makes that restriction harder to sustain. Athanasius has all creation
-confess *τὸν ἐν τῷ σώματι γνωριζόμενον καὶ πάσχοντα* (“the one
-made known in the body and suffering”) to be *Θεοῦ Υἱὸν* (“Son of
-God”). A single article joins the two masculine participles under
-one description. Even if “in the body” attaches most closely to
-“made known,” the one whom creation recognizes as Son is also the
-one who suffers. I therefore read §20.6 as attributing suffering to
-the Word himself. Its human respect is an inference from the account
-of the body in §20.4. The gender of the participle alone cannot supply it.
+At the cross in
+[§19.3](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L350-L351),
+all creation confesses *τὸν ἐν τῷ σώματι γνωριζόμενον καὶ πάσχοντα*
+(“the one made known in the body and suffering”) to be *Θεοῦ Υἱὸν*
+(“Son of God”). Here the English “the one” does the work of a
+single Greek article governing both masculine participles. Even if
+“in the body” goes only with “made known,” creation recognizes
+the sufferer himself as the Son of God.
+
+Since Athanasius needs no “as” here to bring the Son and the
+sufferer together, I read §20.6 as saying that the Word himself
+suffered. To say that he suffered **in his humanity** takes a
+further step. I infer this from the account of the body in §20.4.
+The gender of the participle alone cannot tell us in what respect
+he suffered.
 
 ## When the two readings give the same answer
 
-Casaubon asks separately who suffered and in what respect. In
-[`suffered(Person,Nature)`](../../casaubon/corpus.py#L12-L41) the
-body has no place among the personal names. Calling it the child
-would introduce an identification the clause never makes. Reader A
-therefore grants `suffered(word,human)` directly on the personal
-reading. Reader B, who confines the experience to the body, has no
-corresponding premise to enter. B withholds assent without denying
-that the Word suffered. Neither reader takes inability to die as
-a denial of suffering in the divine respect.
+Casaubon keeps those questions separate. In
+[`suffered(Person,Nature)`](../../casaubon/corpus.py#L12-L41)
+the first place names the sufferer and the second specifies whether
+he suffered in his humanity or in his divinity. Reader A accepts
+my reading and enters `suffered(word,human)`. Reader B confines
+the experience to the body. But the body has no place among the
+personal names, and calling it the child would introduce an
+identification the clause never makes. B therefore withholds A’s
+claim without denying it.
 
-With just those choices the human question is `SUPPORTED` for A
-and `OPEN` for B. But suppose both also accept the
+Asked whether the Word suffered in his humanity, A now gets
+`SUPPORTED` and B gets `OPEN`. Suppose both accept the
 [local reading of Leo’s Letter 28 to Flavian, V, opening paragraph](../../sources/04-ephesus/case.json#L61-L68).
-Its sole grant, `crucified(word,human)`, suffices by the
-[`cross` rule](../../casaubon/corpus.py#L70-L73) to establish human
-suffering independently. Both now answer `SUPPORTED`. Agreement
-after adding Leo would conceal precisely what was disputed in
-Athanasius. Whenever the shared evidence already establishes a claim,
-granting it again changes nothing in what either reader can derive.
-Yet the grounds remain visible in the dialogue. A can still cite the
-initial commitment where B must appeal to Leo.
+It supplies just one premise, `crucified(word,human)`. By the
+[`cross` rule](../../casaubon/corpus.py#L70-L73), crucifixion in
+the flesh entails suffering in the flesh. Both readers now get
+`SUPPORTED`.
 
-Throughout, `suffered(word,divine)` stays `OPEN`. Neither sign
-follows from these selections and rules. The trial illustrates a
-limit of [comparing answers](../research/theory.md). Here the readers
-differ over a local premise and we compare them separately, so the
-theorem about pooling whole documents does not decide the issue.
-The comparison implies no dependence between the authors.
+The question about his divinity, `suffered(word,divine)`, stays
+`OPEN` for both. Neither reader takes the Word’s inability to die
+as a denial that he suffered in his divinity, and neither an
+affirmation nor a denial follows from the selected evidence and rules.
+
+Why does [comparing answers](../research/theory.md) now hide the
+disagreement over “as”? Once the shared evidence establishes a
+claim, adding it as a premise changes nothing a reader can derive.
+We compare the readers separately, so the theorem about pooling
+whole documents does not decide this case. The comparison implies
+no dependence between the authors.
+
+The dialogue still shows where each answer came from. B must
+appeal to Leo, while A can cite the original commitment based on
+“he himself” in Athanasius.
 
 ## Text and offline reading
 

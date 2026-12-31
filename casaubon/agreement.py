@@ -699,12 +699,12 @@ def dowker_comparison(grants, requirements, questions):
 
 
 def components(facets):
-    """Include isolated vertices, omitting the empty face."""
+    """Include isolated vertices, omitting empty faces even from iterators."""
     groups = []
     for face in facets:
-        if not face:
-            continue
         part = set(face)
+        if not part:
+            continue
         rest = []
         for group in groups:
             if group & part:

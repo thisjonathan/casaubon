@@ -21,11 +21,40 @@ _LITERAL = re.compile(rf"!?{_NAME}(?:\({_NAME}(?:,{_NAME})*\))?")
 
 
 @dataclass(frozen=True)
+class Occurrence:
+    """One use of a signed claim. Its role and its force are separate decisions."""
+    literal: str
+    locator: str
+    role: str = "unspecified"
+    grant: bool = True
+    speaker: str | None = None
+    grammar: str | None = None
+
+
+@dataclass(frozen=True)
 class Document:
     title: str
     url: str
     claims: dict[str, str]
     case: str
+    _records: tuple[Occurrence, ...] = ()
+
+    @property
+    def occurrences(self):
+        """In passage order. Legacy documents have one grant per literal."""
+        return self._records or tuple(Occurrence(p, loc) for p, loc in self.claims.items())
+
+    def grant_locations(self):
+        """Each literal and passage pair once, even if two speakers use it there."""
+        return dict.fromkeys((o.literal, o.locator) for o in self.occurrences if o.grant).keys()
+
+    def passage_grants(self):
+        result = {}
+        for item in self.occurrences:
+            row = result.setdefault(item.locator, set())
+            if item.grant:
+                row.add(item.literal)
+        return {loc: frozenset(row) for loc, row in result.items()}
 
 
 @dataclass(frozen=True)
@@ -125,6 +154,26 @@ def _https(value):
         return False
 
 
+def _occurrence(value, anchor, location, index):
+    fields = {}
+    if isinstance(value, dict):
+        required = {"literal", "role", "grant"}
+        if not required <= value.keys() or value.keys() - required - {"speaker", "grammar"}:
+            raise ValueError(f"{location} needs literal, role and grant at index {index}")
+        fields = {k: v for k, v in value.items() if k != "literal"}
+        if fields["role"] not in ("asserted", "presupposed", "quoted", "conceded", "argued"):
+            raise ValueError(f"{location} has invalid role at index {index}")
+        if type(fields["grant"]) is not bool:
+            raise ValueError(f"{location} needs a boolean grant at index {index}")
+        for name in ("speaker", "grammar"):
+            if name in fields:
+                _require_text(fields[name], f"{location} {name} at index {index}")
+        value = value["literal"]
+    if not isinstance(value, str) or not _LITERAL.fullmatch(value):
+        raise ValueError(f"{location} has invalid literal {value!r} at index {index}")
+    return Occurrence(value, anchor, **fields)
+
+
 def _document(key, record, folder):
     if not re.fullmatch("[A-Za-z0-9]+", key) or key in {"seven", "none"}:
         raise ValueError(f"invalid document key {key!r}")
@@ -138,18 +187,24 @@ def _document(key, record, folder):
     if not isinstance(passages, dict) or not passages:
         raise ValueError(f"{key} needs a nonempty passages object")
     claims = {}
+    occurrences = {}
+    annotated = False
     for anchor, statements in passages.items():
         location = f"{key} passage {anchor!r}"
         _require_text(anchor, location)
         if not isinstance(statements, list) or not statements:
             raise ValueError(f"invalid {location}, expected a nonempty list")
         for index, statement in enumerate(statements):
-            if not isinstance(statement, str) or not _LITERAL.fullmatch(statement):
-                raise ValueError(f"{location} has invalid literal {statement!r} at index {index}")
-            if statement in claims:
-                raise ValueError(f"{location} repeats literal {statement!r} from {claims[statement]!r}")
-            claims[statement] = anchor
-    return Document(record["title"], record["url"], claims, folder.name)
+            item = _occurrence(statement, anchor, location, index)
+            if item in occurrences:
+                raise ValueError(f"{location} repeats literal {item.literal!r} at index {index}")
+            occurrences[item] = None
+            annotated |= isinstance(statement, dict) or item.literal in claims
+            if item.grant:
+                # A single-proof reader uses the first granting locator.
+                claims.setdefault(item.literal, anchor)
+    return Document(record["title"], record["url"], claims, folder.name,
+                    tuple(occurrences) if annotated else ())
 
 
 def discover(directory=SOURCES):

@@ -1,26 +1,33 @@
 # What was divided in the letter to Nicomedia?
 
-“οὐχὶ δὲ μερισθεῖσαν ἐκ τῆς τοῦ πατρὸς οὐσίας τὴν βούλησιν διέστησεν.”
-A reader citing [these words on page 193, lines 15–16](facsimiles/gelasius-1918-193.jpg)
-against division has a good reason to stress *μερισθεῖσαν*, “divided”.
-Constantine has just asked the church of Nicomedia whether anything
-stands between Father and Son. His answer is “nothing”. Does he
-then deny that the Father’s will was divided? Without the final nu
-the participle could describe creation itself.
+When Constantine asks the church of Nicomedia whether anything
+stands between Father and Son, he answers “nothing”. Yet creation
+received the will’s command. Did the Father’s will have to divide
+for the command to reach the world?
 
-We know [who addresses the church](nicomedia.md) from “Κωνσταντῖνος Σεβαστὸς”
-in [Greek 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L117-L119),
-despite the attribution of *De decretis* to Athanasius in the file header.
-In [Greek 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
-the transcription takes us straight from the article *τὴν* to the verb
-*διέστησεν*. I can read *βούλησιν*, “will”, at the right edge of
-printed line 15. That settles what the edition gives as the object
-of “separated”, even if we reject its choice of participle.
+The salutation “Κωνσταντῖνος Σεβαστὸς” in
+[Greek 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L117-L119)
+tells us [who addresses the church](nicomedia.md) despite the file
+header’s attribution of *De decretis* to Athanasius. The difficulty
+in [Greek 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
+is a missing noun. Where Constantine tells us what creation did
+not separate, the transcription passes straight from *τὴν*, “the”,
+to the verb *διέστησεν*, “separated”.
+
+At the right edge of line 15 I can read *βούλησιν*, “will”.
+Across [page 193, lines 15–16](facsimiles/gelasius-1918-193.jpg) the edition reads
+“οὐχὶ δὲ μερισθεῖσαν ἐκ τῆς τοῦ πατρὸς οὐσίας τὴν βούλησιν διέστησεν.”
+
+The page settles what the transcription dropped. The will is the
+object of “separated”. But the editors record two endings for the
+participle meaning “divided”. With the final nu (ν), *μερισθεῖσαν*
+describes the will. Without it, *μερισθεῖσα* could describe creation.
 
 ## A second occurrence?
 
-Below the Greek text I read the following two entries. I retain the
-printed line break and space the words for clarity.
+Below the Greek text the last two entries pair each printed word
+with an alternative. I retain the printed line break and space the
+words for clarity.
 
 ```text
 15 μερισθεῖ-
@@ -28,112 +35,112 @@ printed line break and space the words for clarity.
 ```
 
 In [Greek 1.4, second note](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L157-L163)
-the first entry follows *las L* without the printed **15**. The **17**
-survives. Joining the split lemma gives this search copy of the first entry.
+the transcription preserves **17** but loses **15** after *las L*.
+Joining the word split across the break makes the first entry searchable.
 
 ```text
 μερισθεῖσαν = divisam L] μερισθεῖσα HSS Athan. B
 ```
 
-What looks like a second occurrence of the participle is the editors’
-citation of line 15. To the right of the bracket they give the
-nominative *μερισθεῖσα* with *HSS Athan. B*. At 17 the position of
-*Athan. B* changes. It accompanies the printed *ὀπαδὸς* on the left,
-beside Latin *sequax L*, while *παιδὸς* has *HSS* alone on the right.
-That question concerns a follower of Christ. Its evidence for the
-printed Greek cannot be carried back two lines to support the final nu.
-I leave the sigla unexpanded.
+What looks like a second occurrence of *μερισθεῖσαν* is the editors’
+quotation of line 15. To the left of the bracket they give the word
+they printed (the *lemma*) followed by *= divisam L*. To the right
+they record the shorter *μερισθεῖσα* with *HSS Athan. B*. I leave
+these abbreviations unexpanded.
 
-The [recovery criterion](../../agda/Manifestation.agda#L117-L130)
-explains what a count loses here. Ask only how often each proposed
-alternative occurs as a whole word in the note. Both *μερισθεῖσα*
-and *παιδὸς* occur once. No function of that number can say which
-belongs to line 15. The brackets and line numbers restore the distinction.
+The position of *Athan. B* matters. At line 17 it moves to the left,
+beside *ὀπαδὸς* and Latin *sequax L*, while *παιδὸς* has *HSS* alone
+on the right. Support for the printed word in a question about a
+follower of Christ cannot be carried back two lines to support the nu.
 
-On the left at 15 the editors give just *= divisam L* after their
-lemma. Below the horizontal rule I read the same clause as in the
-[Latin translation, 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139),
+Counting whole words would lose this distinction. Both alternatives,
+*μερισθεῖσα* and *παιδὸς*, occur once in the note. As the
+[recovery criterion](../../agda/Manifestation.agda#L117-L130) explains,
+a count that gives the same answer for both can never tell us which
+belongs to line 15. The brackets and line numbers can.
+
+What favours the longer ending, then? Below the horizontal rule
+I read the same clause as in the [Latin translation, 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139),
 “non autem divisam ex patris substantia voluntatem separavit”.
-The accusative *divisam* agrees with *voluntatem*, just as *μερισθεῖσαν*
-agrees with *βούλησιν*. Latin thus offers a reason to print the nu.
-The entry names no independent Greek witness for it. We cannot count
-the editors’ choice as a second confirmation of the Latin or infer
-from the equation alone how they reached it.
+In Latin *divisam* describes *voluntatem*, the will. Both take the
+form of the object (the accusative), just as *μερισθεῖσαν* agrees
+with *βούλησιν*. That agreement favours the nu.
+The entry names no independent Greek witness for it, and the equals
+sign alone cannot tell us how the editors decided. We cannot count
+their choice as a second confirmation of the Latin.
 
 ## Which denial would a reader be granting?
 
-The case for hearing a denial of division is stronger than the verb
-“separated” alone suggests. In lines 1–2 Constantine calls the Son
-the Father’s will, and line 10 describes an undivided coming forth
-(*ἀμερίστῳ προελεύσει*). When “οὐχὶ δὲ μερισθεῖσαν” follows the
-answer “nothing”, a reader can hear the emphasis fall on *divided*.
-Creation received the command without the will having to break away
-from the Father’s substance. On this reading the denial answers a
-possible objection to the Son’s coming forth.
+Even with the nu, much depends on where we hear the emphasis.
+My tentative gloss is “the fullness of things received the will’s
+command, but did not separate off a will divided from the Father’s
+substance”. The two verbs contrast what creation received with what
+it did not separate. Denying that whole act need neither assert nor
+independently deny the division.
 
-Yet the two verbs also make good sense as a contrast between what
-creation did and what it did not do. My tentative gloss is “the
-fullness of things received the will’s command, but did not separate
-off a will divided from the Father’s substance”. Denying that whole
-act need neither assert nor independently deny the division.
+Yet Constantine has called the Son the Father’s will in lines 1–2
+and described an undivided coming forth (*ἀμερίστῳ προελεύσει*) in
+line 10. Coming so soon after “nothing”, “οὐχὶ δὲ μερισθεῖσαν” invites
+us to stress *divided*. On this reading Constantine answers an
+objection to the Son’s coming forth. Creation could receive the
+command without the will breaking away from the Father’s substance.
 
-The shorter ending gives the contrast a further point. The nominative
-in “πραγμάτων συμπλήρωσις” supplies a subject for *μερισθεῖσα* as well
-as for both verbs. Lines 11–12 have just distinguished the care each
-thing needs according to its quality. Suppose we take “from the Father’s
-substance” with “separated”. Then even a creation divided into many
-things did not separate the will from the Father’s substance. That
-would explain why the diversity of the recipients poses no threat
-to unity. It requires us, however, to hear a division into parts
-where the preceding lines specify only differences of quality. I
-favour the printed attachment because it answers the question about
-Father and Son directly and echoes the undivided coming forth.
+With the shorter ending, *μερισθεῖσα* takes the form of the subject
+(the nominative). Now “πραγμάτων συμπλήρωσις”, the fullness of things,
+can be the subject of the participle as well as of both verbs.
+If we take “from the Father’s substance” with “separated”, even a
+creation divided into many things did not separate the will from
+the Father’s substance. The diversity of those receiving the command
+would pose no threat to unity. But lines 11–12 distinguish the care
+each thing needs according to its quality. To infer a division into
+parts from differences of quality takes a further step. I favour
+the printed reading because it answers the question about Father
+and Son directly and echoes the undivided coming forth.
 
-Even if the commanding will is the Son himself, identifying one who
-commands does not tell us how many wills he has. On the alternative
-[reading of the command](../studies/07-wills.md#whose-command-does-creation-receive)
-the will illustrates how the Son can act while remaining in the Father.
-Neither reading supplies an exhaustive count of the incarnate Christ’s
-natural faculties or an exact count of personal wills.
+What would we be granting if we cited the letter about the union
+of Christ’s two natures? Chalcedon’s [final confession](../../sources/catalog.json#L156-L174)
+describes that union as without division (*ἀδιαιρέτως*) and without
+separation (*ἀχωρίστως*). Casaubon’s [mapping under `451`](../../sources/05-chalcedon/README.md)
+records the two denials separately as `!divided` and `!separated`.
+The `!` marks a denial, but neither formula has a place to say what
+is divided or separated. Using either for Constantine would silently
+transfer a claim about the will or creation to the two natures.
+I therefore leave that translation undefined. Both Greek readings
+supply the same empty set of premises here. By the
+[result about pooling premises](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations),
+they yield identical conclusions whatever other premises we add to both.
 
-A reader citing the letter about the union of Christ’s two natures
-would also have to change the subject of the denial. Chalcedon’s
-[final confession](../../sources/catalog.json#L156-L174)
-has two adverbs, *ἀδιαιρέτως* and *ἀχωρίστως*. The
-[mapping under `451`](../../sources/05-chalcedon/README.md) lets each
-do separate work. It records the first as `!divided` and the second as
-`!separated`, with a leading `!` for denial. Neither formula has a
-place to name its subject. I therefore leave the translation of the
-letter into these two formulas undefined. Both Greek readings contribute
-the same empty set of premises here, even though they give different
-answers about the participle.
-
-To see why the distinction matters, consider [Vincent of Lérins](../studies/05-chalcedon.md).
+Chalcedon itself would hide the cost of making that transfer, since
+it supplies both denials. Consider instead [Vincent of Lérins](../studies/05-chalcedon.md).
 His [*uniendo se homini* and *non confundendo*](../../sources/catalog.json#L285-L301)
 give us union without confusion. The [mapping of *Commonitorium* XIV](../../sources/05-chalcedon/case.json#L28-L39)
-thus gives `Vincent14` union and denial of fusion, alongside a denial
-of change drawn from *absque ulla sui conversione*. Whether
-the union excludes both fusion and division (`united`) remains
-`OPEN` in this fragment, meaning that neither answer follows.
-Suppose for the sake of argument that we let the denial of separation
-travel across the change of subject. Adding `!separated` still leaves
-the question open. Substitute `!divided` for that concession and the
-answer becomes `SUPPORTED`. The [rule for union](../../casaubon/corpus.py#L74-L75)
-requires exactly union, denial of fusion and denial of division.
-Vincent supplies the first two. Chalcedon supplies all three on its
-own, which is why beginning with the council would hide the difference.
+credits `Vincent14` with union and denial of fusion, as well as denial
+of change from *absque ulla sui conversione*. Does this union exclude
+both fusion and division (`united`)? The answer is `OPEN` because
+neither the claim nor its denial follows from this fragment.
 
-The two Greek readings thus give a simple instance of the
-[result about pooling premises](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations).
-With identical grants they retain identical consequences whatever
-other premises we add. The concession about separation poses a harder
-test because it changes the consequences themselves. We can now prove
-`!separated` where Vincent alone left separation undecided. Yet no
-[registered rule](../../casaubon/corpus.py) takes that sign as a premise.
-Any proof using the new grant must therefore end at that grant. For
-**any** starting collection, adding it leaves every other signed
-conclusion unchanged. The failure to establish `united` survives
-even this generous reading of the Latin.
+Suppose we allow the denial of separation to travel from the letter
+to the union. Adding `!separated` settles a question Vincent left
+undecided, yet `united` stays open. Indeed, no [registered rule](../../casaubon/corpus.py)
+uses `!separated` as a premise, so any proof using that grant must end
+there. Whatever we start with, every other signed conclusion stays
+the same.
+
+Substitute `!divided` for that concession and the answer for Vincent
+becomes `SUPPORTED`. The [rule for union](../../casaubon/corpus.py#L74-L75)
+requires exactly union, denial of fusion and denial of division.
+Vincent supplies the first two and Chalcedon all three.
+
+At Nicomedia the command reaches creation. Even if Constantine
+means that the will remains undivided, identifying the Son as
+that will tells us who commands without telling us how many wills
+he has. On the alternative
+[reading of the command](../studies/07-wills.md#whose-command-does-creation-receive)
+the will illustrates how the Son can act while remaining in the Father.
+The restored noun tells us what creation did not separate. Neither
+ending tells us whether that one word names all the incarnate
+Christ’s natural faculties of willing or how many personal wills
+he has.
 
 ## Checking the two locations offline
 

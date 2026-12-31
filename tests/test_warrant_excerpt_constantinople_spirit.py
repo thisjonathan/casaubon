@@ -3,7 +3,7 @@ import re
 import unittest
 
 from casaubon import catalog, crosswalk, dialogue
-from casaubon.registry import ROOT, get_case
+from casaubon.registry import DOCS, ROOT, get_case
 
 
 ESSENCE = "sameessence(word,father)"
@@ -93,3 +93,21 @@ class ConstantinopleSpiritTests(unittest.TestCase):
             self.assertEqual((books, query, status), (docs, ESSENCE, verdict))
             self.assertEqual(move.text.partition("#")[2].strip(), verdict.upper())
         self.assertEqual(questions(["use 381", f"A ? {ESSENCE}"]), [(ESSENCE, "supported")])
+
+    def test_letter_ties_for_one_answer_but_only_son_recovers_all_seven(self):
+        son = ("381", "Exposition of the 150, Son")
+        letter = ("382", "Letter to the western bishops, confession of the Trinity")
+        grants = DOCS["381"].claims
+        self.assertEqual(len(grants), 7)
+        pooled = dialogue.close(("382",), local=self.local)
+        missing = grants.keys() - pooled.keys()
+        self.assertEqual(missing, {
+            "begotten(word,father)", "!created(word)", "beforeages(word)", "god(word)",
+        })
+        for sign in missing:
+            self.assertEqual(dialogue.status(pooled, sign), "open", sign)
+        restore = crosswalk.minimum_joint_passage_additions
+        self.assertEqual(restore(self.local, docs=("381",)), ((),))
+        self.assertEqual(restore((ESSENCE,), docs=("381", "382")), ((son,), (letter,)))
+        for docs in (("381",), ("381", "382")):
+            self.assertEqual(restore(grants, docs=docs), ((son,),))

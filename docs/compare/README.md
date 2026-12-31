@@ -2,144 +2,156 @@
 
 # Does agreement on a conclusion establish common premises?
 
-The *Quicumque* names Father and Son in its account of the Spirit’s
-procession. Augustine speaks of *unum principium*, one principle.
-If both witnesses agree that the Spirit proceeds from the Son, what
-premise could a reader cite on the authority of both?
+The Latin creed known as the *Quicumque* names Father and Son when it
+says where the Holy Spirit comes from. Augustine speaks of *unum principium*,
+one principle or source. Can we cite both for the claim that the Spirit
+proceeds from the Son? The answer depends on how far back we read in
+Augustine.
 
-On the readings adopted here, **the two fragments share two conclusions
-and no direct premise**. The difficulty lies in getting from Augustine’s
-count to the persons he counts together.
+On the reading adopted here we can cite both, yet **the two passages
+have no premise in common**.
 
 [The Latin evidence](../studies/13-procession.md) · [Common ground across the collection](../research/common-ground.md) · [Offline examples](#reproduction-and-reference)
 
 ## Read the comparison
 
 In the Spirit clause of the [Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp),
-*a Patre et Filio* names both persons. The catalog glosses the phrase
-as “from Father and Son” ([quicumque-spirit](../../sources/catalog.json#L221-L237)).
-Reading the complements distributively gives us a separate claim for
-each person. The [case mapping](../../sources/13-procession/case.json)
-therefore grants `proceeds(spirit,word)` directly to `Quicumque`.
-Here `word` designates the Son.
+the catalog glosses *a Patre et Filio* as “from Father and Son”
+([quicumque-spirit](../../sources/catalog.json#L221-L237)).
+On a distributive reading, *from* goes with each name in turn.
+The [case mapping](../../sources/13-procession/case.json) therefore
+records two **grants**, premises the editor takes directly from the
+passage. One says the Spirit proceeds from the Father, the other
+from the Son. In the second, `proceeds(spirit,word)`, the Word is the Son.
 
-In [Augustine, *De Trinitate* V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm),
-the catalog renders *sic relative ad Spiritum Sanctum unum principium*
+Now try to find the Son in the words quoted from
+[Augustine, *De Trinitate* V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm).
+The catalog renders *sic relative ad Spiritum Sanctum unum principium*
 as “So in relation to the Holy Spirit, one principle.”
-The [augustine-principle](../../sources/catalog.json#L238-L253) record
-distinguishes what the excerpt counts from what the preceding argument
-identifies. On the editor’s account of that argument, `Augustine5`
-grants `jointorigin(spirit,father,word)` as well as
-`count(principles,one)`. From joint origin alone the rules
-[`jointfather` and `jointson`](../../casaubon/corpus.py#L78-L81)
-derive the two relations the creed grants outright.
+That gives us a count, `count(principles,one)`. Who constitutes that
+one principle? According to the [augustine-principle](../../sources/catalog.json#L238-L253)
+record, the preceding argument identifies Father and Son together.
+The editor therefore grants `Augustine5` a second premise,
+`jointorigin(spirit,father,word)`.
 
-A **grant** is a premise the editor assigns to a passage. A fragment’s
-**closure** consists of all its grants and everything that follows from them.
-The first two columns below give each fragment’s answer after inference.
-The last two start the reasoning afresh, first from just the grants
-found in both fragments, then from every grant found in either.
+From joint origin alone, the rules
+[`jointfather` and `jointson`](../../casaubon/corpus.py#L78-L81)
+let us name each participant separately. That is how Augustine’s
+argument yields both relations that `Quicumque` grants outright.
+
+A passage’s **closure** includes its grants and everything the rules
+let us infer from them. The first two answers in each row come from
+the passages’ separate closures. For **Shared grants** we start again
+with only the premises both passages grant. For **Pooled grants**
+we start with every premise either grants. In each case we apply the
+same rules.
 
 | Question | Quicumque | Augustine5 | Shared grants | Pooled grants |
 | --- | --- | --- | --- | --- |
 | `proceeds(spirit,word)` | SUPPORTED | SUPPORTED | OPEN | SUPPORTED |
 | `count(principles,two)` | OPEN | OPPOSED | OPEN | OPPOSED |
 
-Both pooled answers coincide with Augustine’s, for different reasons.
-Each witness independently establishes procession from the Son, whereas
-only Augustine’s exact count excludes two principles. Naming two persons
-leaves the count open in the creed. Neither question can be settled from
-shared grants. Even the creed’s remaining premise, a denial that the
-Spirit was created, has no counterpart among Augustine’s grants.
+Although the pooled column matches Augustine’s in both rows, only
+the first records agreement. Each passage supports procession from
+the Son. On the second question, naming two persons leaves the creed
+silent about the number of principles (OPEN), whereas Augustine’s
+exact count of one excludes two (OPPOSED).
 
-The order of comparison matters. Intersecting the two closures preserves
-both relations of procession. Intersecting the grants first leaves
-nothing from which to derive either relation. A difference between two
-chosen proofs alone could never show this, since a further proof might
-use only shared premises.
+Why does even the first question remain OPEN on shared grants?
+Neither of the creed’s two relations appears among Augustine’s
+premises, and his list contains no counterpart to the creed’s remaining
+grant, a denial that the Spirit was created. Comparing conclusions
+keeps both relations. **Comparing premises first leaves nothing from
+which to infer either.** We need the full lists to see this, since two
+different proofs on display could hide a third argument available to both.
 
 The [alternative readings](../../sources/13-procession/README.md#three-readings)
-show where the result turns. If we read the creed collectively, replacing
-its two relations with joint origin, both witnesses can derive procession
-from the Son on **the same grounds**. If instead we restrict Augustine
-to the count alone, his answer about the Son becomes OPEN even as he
-continues to exclude two principles. The pooled verdicts would look the
-same in all three comparisons.
+show how much the pooled answers conceal. Read *a Patre et Filio*
+collectively, replacing the two relations with joint origin, and both
+passages now support procession from the Son on the same grounds.
+Keep the original creed reading but quote Augustine only for the count,
+and his answer about the Son becomes OPEN. He still excludes two
+principles. In all three comparisons the creed can supply procession
+from the Son and Augustine can supply the count, so neither pooled
+answer changes.
 
 ### Where silence ends
 
-Could pooling ever supply a conclusion that neither side reaches alone?
-For [whole documents under the registered rules](../research/theory.md#one-theorem-about-all-selections),
-each rule has a premise whose every supplier already proves the conclusion.
-Consequently every sign in a pool has an individual witness. The Latin
-pair illustrates this result. The guarantee depends on how the premises
-are distributed, as we can see by giving speakers parts of an argument.
+In the Latin example we could trace each pooled conclusion to at least
+one passage. This holds for [whole documents under the registered rules](../research/theory.md#one-theorem-about-all-selections).
+For each rule there is a premise such that every document establishing
+it already establishes the conclusion. What happens if two readers
+divide the premises of a single argument between them?
 
-The question in [Who can prove the title?](../studies/10-premises.md)
-is whether Mary may be called *Theotokos*. In the
+In [Who can prove the title?](../studies/10-premises.md) the title
+at issue is *Theotokos*, Mother of God. The speakers in the
 [hypothetical case 10 dialogue](../../sources/10-premises/dialogue.txt#L1-L16)
-the speakers start without documents, commitments or readings. A grants
-`born(child,mary,human)` and B grants `god(word)`. Even together they
-lack a link between the child and the Word. Inside the supposition B adds
-`sameperson(child,word)`. Now [`birth` and `title`](../../casaubon/corpus.py#L68-L77)
-can run in succession. The first attributes the child’s human birth to the
-Word. The second combines that result with the Word’s divinity. Neither
-speaker alone can take even the first step.
+begin without documents, commitments or readings. A says that Mary
+bore the child in his humanity, `born(child,mary,human)`. B affirms
+the Word’s divinity, `god(word)`. Even together they lack a reason
+to identify the child with the Word.
 
-The pool therefore answers SUPPORTED in both studies. Only in the
-argument for the title do two OPEN answers precede it.
+Suppose B now grants `sameperson(child,word)`. With A’s account of
+the birth and B’s identification, we can say that Mary bore the Word
+in his humanity. B’s remaining premise tells us that the person she
+bore is divine. These are the two steps called
+[`birth` and `title`](../../casaubon/corpus.py#L68-L77).
+Neither speaker alone can take the first step. Here the pooled
+SUPPORTED answer comes from **two OPEN answers**.
+
 The [two hypothetical controls](../studies/10-premises.md#two-controls-with-the-same-pooled-grants)
-make the distinction exact. A grants the intermediate conclusion
-`born(word,mary,human)` directly and B grants `god(word)`. If each also
-grants the other’s premise, the pooled claims stay the same.
-Only in the second trial does each speaker independently prove the title.
+isolate the last step. A grants the intermediate conclusion
+`born(word,mary,human)` directly and B grants `god(word)`. Only the
+pool proves the title until each speaker also grants the other’s
+premise. Then each can prove it independently, although the pool
+contains exactly the same claims.
 
-In the original exercise A next denies the title. The pooled proof
-survives, so the verdict becomes BOTH. Whether Mary gave divinity its
-beginning remains OPEN. The exercise borrows an argument from Cyril’s
-second letter without importing [`431`’s denial about origin](../studies/10-premises.md#what-does-cyril-deny).
-After `pop`, both the identity premise and A’s denial expire. The pooled
-title returns to OPEN.
+When A denies the title in the original supposition, the pooled proof
+survives alongside the denial (BOTH). Whether Mary gave divinity its
+beginning remains OPEN because the exercise borrows Cyril’s argument
+without importing [`431`’s denial about origin](../studies/10-premises.md#what-does-cyril-deny)
+from his second letter. Ending the supposition with `pop` removes
+B’s identification and A’s denial, leaving the pooled title OPEN.
 
 ### Who says “he was not”?
 
-Even where pooling adds no conclusion, it can reveal a conflict.
-In [Nicaea I and Arius](../studies/01-nicaea.md) both witnesses affirm
-that the Father begot the Son. They divide over the claim that before
-he was begotten he did not exist.
+A pooled clash can also arise when each side already has a complete
+argument. In [Nicaea I and Arius](../studies/01-nicaea.md) the same
+Greek ending, οὐκ ἦν, appears on opposite sides of a dispute.
 
 The [local catalog](../../sources/catalog.json) transcribes the second
 reported proposition in the closing anathemas of `325` as
 “πρὶν γεννηθῆναι οὐκ ἦν” ([nicaea-before](../../sources/catalog.json#L64-L78)).
 Its English gloss reads “Before he was begotten he was not.”
-The same ending, οὐκ ἦν, occurs in the opening clause of §4 of Arius’s
-letter to Eusebius ([arius-before](../../sources/catalog.json#L17-L31)).
-The editorial reading takes the first of the letter’s alternatives,
-“begotten.” Arius affirms the absence. The negative sense of “was not”
-is already in `priorabsence(word)`.
+In the opening clause of §4 of Arius’s letter to Eusebius
+([arius-before](../../sources/catalog.json#L17-L31)), the editor takes
+the first of several alternatives, “begotten.” On this reading Arius
+affirms that the Son once did not exist. The claim `priorabsence(word)`
+already includes the negative sense of “was not”.
 
-The short Nicene quotation omits the condemnation recorded in the
-catalog note. That framing accounts for the direct denial
-`!priorabsence(word)` in [Closing anathemas §2](../../sources/01-nicaea/case.json#L14-L16).
+Why then does [Closing anathemas §2](../../sources/01-nicaea/case.json#L14-L16)
+give the council `!priorabsence(word)`? The catalog note restores
+what the short quotation leaves out. The council **condemns** the
+proposition it quotes. The `!` marks its denial of the whole claim.
+
 In the [case mapping](../../sources/01-nicaea/case.json), Profession §1
-and the close of the letter in *Church History* I.4 each grant
-`begotten(word,father)`. It is their only common claim. Pooling brings
-the two signs of prior absence together without adding a single claim.
+and the close of the letter in *Church History* I.4 agree that the
+Father begot the Son, `begotten(word,father)`. This is their only
+common claim. Pooling brings the affirmation and denial of prior
+absence together without adding a single claim.
 
-**Counterfactual.** A transcription stripped of its frame could be read
-as a bare report. With the profession intact and the denial omitted,
-`!priorabsence(word)` becomes OPEN for `325` and OPPOSED in the pool.
-Attributing the quoted assertion to the council instead would make prior
-absence a second point of agreement. The words alone cannot decide
+If we treated the quotation as a bare report, keeping the profession
+but omitting the denial, `!priorabsence(word)` would be OPEN for `325`
+and OPPOSED in the pool because Arius affirms prior absence. Crediting
+the quoted assertion to the council would instead make prior absence
+a second point of agreement. The quoted words alone cannot decide
 between these attributions.
 
 The [last question in case 01](../../sources/01-nicaea/dialogue.txt#L13)
-asks about two natural wills. Neither sign follows even in the pool.
-That silence belongs to the selected grants and rules. The
-[`681` fragment](../../sources/07-wills/case.json) grants precisely
+asks about two natural wills. The clash about prior absence supplies
+no answer either way, even in the pool. The
+[`681` fragment](../../sources/07-wills/case.json) supplies the missing
 `count(naturalwills,two)` at “Exposition, natural volitions and action”.
-The clash about prior absence gives no reason to answer the wills question
-either way.
 
 ## Reproduction and reference
 
@@ -157,8 +169,9 @@ python3.12 -B -m casaubon source 681 'count(naturalwills,two)'
 
 ### Compare two fragments
 
-The two case-sensitive document keys come from `python3.12 -B -m casaubon list`.
-The optional signed formula is quoted for the shell.
+The comparison uses two case-sensitive document keys from
+`python3.12 -B -m casaubon list`. Quoting the optional formula protects
+it from the shell. A leading `!` asks about a denial.
 
 ```sh
 python3.12 -B -m casaubon.compare Quicumque Augustine5 'proceeds(spirit,word)'
@@ -167,27 +180,25 @@ python3.12 -B -m casaubon.compare 325 Arius '!priorabsence(word)'
 python3.12 -B -m casaubon.compare John1526 Quicumque 'proceeds(spirit,word)' --json
 ```
 
-The optional query adds three verdicts to the full report without changing
-the grants. It takes an explicit formula such as `count(personalwills,one)`.
-The [dialogue language](../dialogues/README.md) also lets a speaker choose
-a reading for “one will”. Invalid keys and ill-typed queries give a
-diagnostic on stderr and exit status 2.
+A query adds verdicts for the two sides and the pool without changing
+the grants. It requires an explicit formula such as `count(personalwills,one)`.
+In the [dialogue language](../dialogues/README.md) a speaker can also
+choose a reading for “one will”. Invalid keys and ill-typed queries
+produce a diagnostic on stderr and exit status 2.
 
-* **Common** lists the signed claims each side establishes independently.
-  **Left only** and **Right only** give the two differences. A claim missing
-  on one side may be open there. A clash requires the opposite sign.
-* **New after pooling** starts with the two sets of original grants together,
-  closes them under the same rules, then removes everything either side could
-  already derive. A new proof of an old claim doesn't count.
-* **Conflicts** lists each pair of opposite signs in the pooled closure,
-  including any clash already present on one side. The independent
-  sections show where each sign first appears. A conflict can occur with
-  zero new claims.
+* **Common** lists claims both sides establish independently, counting
+  affirmations and denials separately. **Left only** and **Right only**
+  include differences due to silence as well as disagreement.
+* **New after pooling** lists claims that require combining grants.
+  A new proof of an old claim adds nothing here.
+* **Conflicts** pairs opposite signs in the pool, including clashes
+  already present on one side. The independent results show where each
+  sign arose. A conflict need add no new claim.
 
-The first command reports two common conclusions. To recover the shared
-grants column as well, the following example intersects the keys of the
-two direct grant indexes before applying the rules. The passage labels
-can differ even when the signed claims match.
+For the creed and Augustine, **Common** gives the two relations of
+procession. To recover the table’s **Shared grants** column, compare
+the direct grants before drawing inferences. The keys below match
+signed claims even when the passage labels differ.
 
 ```python
 from casaubon.compare import compare
@@ -203,16 +214,16 @@ known = close(local=dict.fromkeys(shared, "shared"))
 assert status(known, "proceeds(spirit,word)") == "open"
 ```
 
-These indexes record direct document grants only. A speaker’s local
-commitments would need separate treatment.
+These indexes cover direct document grants only. A speaker’s local
+commitments need separate treatment.
 
-The last command pairs [John 15:26, Nova Vulgata](../../sources/catalog.json#L206-L220)
-with the creed. The relative clause on the Spirit of truth gives `John1526`
-procession from the Father without exclusivity. For `proceeds(spirit,word)`
-John answers OPEN, the creed SUPPORTED and the pool SUPPORTED. Under a
-hypothetical exclusive reading of John,
-`soleorigin(spirit,father)` would let `solenotson` derive the opposite
-and the pool would give BOTH.
+[John 15:26, Nova Vulgata](../../sources/catalog.json#L206-L220)
+offers a third reading of procession. The relative clause on the Spirit
+of truth names the Father without saying *alone*. Asked about the Son,
+`proceeds(spirit,word)`, `John1526` answers OPEN. The creed supplies
+the pool’s SUPPORTED answer. On an exclusive reading of John,
+`soleorigin(spirit,father)` would let `solenotson` derive the denial,
+giving BOTH in the pool.
 
 ### Find direct grants that another fragment derives
 
@@ -221,10 +232,10 @@ python3.12 -B -m casaubon.compare --proof-diff Quicumque Augustine5
 python3.12 -B -m casaubon.compare --proof-diff Quicumque Augustine5 'proceeds(spirit,word)' --json
 ```
 
-The first command shows two differences, for the Father and the Son. The
-second selects just the signed claim about the Son. Both sides say SUPPORTED.
-The right-hand proof starts with `jointson` and leads back to the grant
-of joint origin.
+Both relations of procession qualify. For the Son alone the report
+shows SUPPORTED on both sides, with the creed as a direct witness.
+Reading Augustine’s proof backwards takes us from `jointson` to the
+grant of joint origin.
 
 ```python
 from casaubon.compare import proof_diff
@@ -248,35 +259,32 @@ assert proof_diff(john, "Augustine5") == proof_diff("John1526", "Augustine5")
 ```
 
 Each side of `compare`, `proof_diff` or `pooled_proof` takes a document
-key or a `Speaker`. The comma in `("John1526",)` makes a one-element tuple.
-Validation reads the keys once and each context needs them again, so
-`Speaker.books` requires a tuple of document keys with standard tuple
-iteration. Iterators and tuple subclasses that override iteration raise
-`ValueError` before the first key is read. A bare string in `Speaker.books`
-or a list or `None` passed as a side also raises `ValueError` before
-the query is checked.
+key or a `Speaker`. The comma in `("John1526",)` makes a one-element
+tuple. Validation and the contexts must be able to read the same keys
+repeatedly, so `Speaker.books` requires standard tuple iteration.
+Iterators and tuple subclasses overriding iteration raise `ValueError`
+before the first key is read. A bare string in `Speaker.books`, or a
+list or `None` as a side, raises `ValueError` before query validation.
 
-The JSON report from `proof_diff` includes
-`documents`, the normalized `query` (or null) and sorted `rows`. Each side
-reports its status and the chosen proof, conclusion first, visiting each
-signed premise once per side per row. `premises` links each step to its
-support. Origins retain rule names and reasons, document locators or local
-labels for hypothetical grants.
+The `proof_diff` filter keeps signs established independently by both
+sides and granted directly by exactly one. A direct grant takes
+precedence over a deduction. The opposite sign can still make a verdict
+BOTH. Two direct grants with different citations or two deductions by
+different rules yield no row. Pooled results and alternative proofs
+are excluded. The filter accepts two positional inputs and an optional
+exact signed formula. It cannot accompany `--matrix` or `--claim`.
 
-Only signs established independently on both sides and granted directly
-on just one side qualify. A direct grant takes precedence over any available deduction.
-The other sign can still make a status BOTH. An empty list means no matching
-difference, even if two grants cite different passages or two deductions
-use different rules. The filter excludes pooled results and alternative
-proofs. It takes two positional inputs and an optional exact signed
-formula. It cannot be combined with `--matrix` or `--claim`.
+JSON gives `documents`, the normalized `query` (or null) and sorted
+`rows`. Each side reports its status and chosen proof, conclusion first,
+visiting each signed premise once per side per row. Each step’s
+`premises` link to its support. Origins retain rule names and reasons,
+document locators or local labels for hypothetical grants.
 
 ### Which passages supply the same premise?
 
-John’s relative clause names the Father. On the [distributive reading of
-the creed](../../sources/13-procession/README.md), the creed grants that
-same relation alongside procession from the Son. When a speaker accepts
-John first, the chosen proof cites John. Where does the creed appear?
+John and the [creed read distributively](../../sources/13-procession/README.md)
+both grant procession from the Father. If a speaker accepts John
+first, the chosen proof cites John. Where does the creed appear?
 
 ```python
 from casaubon.compare import proof_diff
@@ -293,16 +301,15 @@ assert rule["origin"].startswith("jointfather · ")
 assert premise["direct_origins"][0]["document"] == "Augustine5"
 ```
 
-Augustine’s citation belongs to the premise of joint origin. Reading
-*De Trinitate* V.14.15 only as a count of principles would remove that
-premise and with it the comparison row.
+On the left, `direct_origins` lists both John and the creed. On the
+right, Augustine’s citation belongs to the premise of joint origin.
+Reading *De Trinitate* V.14.15 for the count alone would remove that
+premise and the entire row.
 
-The Python option adds `direct_origins` only to direct steps in retained
-rows. Each list gives `document`, `locator` and `url` for every book on
-that side granting the exact sign, once per book in first-use order.
-A purely local grant has an empty list. Rule steps keep their usual
-fields, and the selected proof stays the same. Omitting the option
-preserves the default output.
+This Python option adds a list to each direct step in retained rows,
+leaving rule steps and proof choice unchanged. Each granting book
+appears once in first-use order with `document`, `locator` and `url`.
+A purely local grant has an empty list. The default omits these lists.
 
 ### Can one citation serve every comparison?
 
@@ -311,15 +318,18 @@ in one entry on procession from the Father. Which passage should appear
 in the margin? The [Spirit clause of 381](../../sources/03-constantinople/case.json#L15-L18)
 shares John’s direct affirmation. [Florence, *Laetentur caeli* §1300](../../sources/catalog.json#L255-L269)
 shares Augustine’s premise of joint origin, from which `jointfather`
-derives the same conclusion. The choice of citation depends on which
-council the reader sets beside the entry.
+derives the same conclusion.
 
-Each block pools its members’ direct grants. A group of blocks succeeds
-when the grants common to those pools prove the signed claim under the
-reading’s accepted rules. Since the two councils share neither route,
-the group of all three blocks fails. That leaves `common_representatives`,
-which tests only that group, free to accept both citations vacuously.
-The two successful pairs impose incompatible demands on the first block.
+Each entry forms a **block** whose passages contribute their grants
+to a pool. A group of blocks succeeds when the grants shared by their
+pools prove the claim under the accepted rules.
+
+Since the councils share neither route, all three entries together
+have no success to preserve. Testing just that group,
+`common_representatives` accepts either citation. The difficulty
+appears when `fixed_representatives` checks the pairs too. To preserve
+the shared argument with 381 the editor must cite John, and to preserve
+the one with Florence the editor must cite Augustine.
 
 ```python
 from casaubon.compare import common_representatives, fixed_representatives
@@ -342,42 +352,40 @@ assert early["truncated"] and early["possible"] is True
 assert early["selections"] == [["John1526", "381", "1439"]]
 ```
 
-Withholding the inference removes the comparison that required Augustine,
-so John works throughout. Restricting Augustine to the count alone would
-also free the editor to cite John, but Florence would still prove the
-claim on its own under the registered rules. Neither change supplies a
-denial.
+Withholding `jointfather` removes the comparison that required Augustine,
+so John works throughout. Reading Augustine for the count alone also
+frees the editor to cite John, but leaves Florence able to prove the
+claim on its own. Neither change supplies a denial.
 
 The [fixed-selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
-explains why the report gives only maximal successful groups, indexed
-from zero. Dropping a block leaves every shared premise available.
-One selection must therefore work on each maximal group in every supplied
-reading. The names stay fixed while the proof can vary. A passage granting
-both premises could share a different argument with each council.
-The test preserves the existence of a proof of one sign, without requiring
-a particular derivation or testing the opposite sign.
+explains why `maximal_groups` reports just the two pairs, numbered by
+block from zero. Dropping a block preserves every shared premise.
+The same names must work in every maximal successful group across all
+supplied readings, though a passage granting both premises could use a
+different proof with each council. The test concerns one sign and leaves
+its opposite unchecked.
 
-Both helpers take nonempty, disjoint blocks of names and at least one
-reading. Each reading pairs direct grants for every name (possibly empty)
-with accepted registered rule names. The product of block sizes gives
+Both helpers require nonempty disjoint blocks and at least one reading.
+Each reading pairs direct grants for every name (possibly empty) with
+accepted registered rule names. The product of block sizes gives
 `total`. The nonnegative integer `max_checks` (default 10,000) limits
-complete choices in input product order, excluding the computation of
-supports and maximal groups. Support enumeration can be exponential.
-`fixed_representatives` lists every successful selection among the
-`checked` choices. When `truncated` is true, a witness still establishes
-`possible=True`, while an unsuccessful prefix gives `None`. Only an
-exhaustive failure gives `False`.
+complete choices in input product order. `fixed_representatives` lists
+all successes among the `checked` choices. Even when `truncated` is true,
+one witness establishes `possible=True`. Without a witness the result
+is `None` until exhaustion establishes `False`.
 
 ### Can the reader withhold either inference?
 
-[Leo’s Letter 28 V](../../sources/catalog.json#L141-L155) gives the editor
-a crucifixion to set beside [Cyril’s Anathema XII](../../sources/catalog.json#L125-L140).
-The anathema also affirms suffering directly. On the registered reading,
-Leo needs `cross` to get there. [Cyril’s second letter](../../sources/04-ephesus/case.json#L4-L23)
-(`431`) takes another route. The child suffered, and the child is the
-Word, so `passion` attributes that suffering to the Word in his humanity.
-Can Leo represent an entry combining the two letters whenever the
-reader can establish that the Word suffered in the flesh?
+[Leo’s Letter 28 V](../../sources/catalog.json#L141-L155) and
+[Cyril’s Anathema XII](../../sources/catalog.json#L125-L140) both
+affirm crucifixion in the flesh on the registered reading. Cyril also
+affirms suffering directly, whereas Leo needs the inference from
+crucifixion to suffering (`cross`).
+
+In [Cyril’s second letter](../../sources/04-ephesus/case.json#L4-L23)
+(`431`), the child suffered and the child is the Word, so `passion`
+attributes that suffering to the Word in his humanity. Can Leo
+represent the two letters if a reader accepts only one inference?
 
 ```python
 from casaubon.compare import fixed_representatives
@@ -396,22 +404,22 @@ independent = fixed_representatives(blocks, both, claim,
 assert independent["checked"] == 2 and independent["possible"] is False
 ```
 
-When the two rules stand or fall together, Leo works. With both rules
-the letters’ entry shares crucifixion with the anathema, and with neither
-only the anathema succeeds on its own. Allowing `cross` alone still
-requires Leo for the pair. Allowing `passion` alone breaks the pair,
-yet the letters’ entry still succeeds **on its own**. Only `431` can
-preserve that success. If the editor instead [records suffering directly
-in Leo](../../sources/04-ephesus/README.md#god-suffered), Leo works under
-all four assignments. The choice turns on how the editor uses Leo’s
-contrast between the two natures.
+If the rules stand or fall together, Leo works. With both, the
+combined entry shares Leo’s crucifixion premise with the anathema
+and both can infer suffering. With neither, only the anathema succeeds.
 
-With `withdrawable`, one selection must work across every supplied reading
-and every subset of its designated accepted rules. Other accepted rules
-stay fixed and absent rules stay absent. For restrictions such as accepting
-both rules together or neither, the admissible readings can be listed
-explicitly with the option omitted. In either mode `maximal_groups`
-describes each supplied reading before any withdrawals.
+Accepting just `cross` still requires Leo for the pair. But with
+`passion` alone the combined entry loses its shared argument with the
+anathema while retaining a proof **on its own**. Only `431` can
+preserve it. If Leo’s contrast between the two natures warrants
+[recording suffering directly in Leo](../../sources/04-ephesus/README.md#god-suffered),
+he works under all four assignments.
+
+With `withdrawable`, one selection must work for every subset of the
+designated accepted rules in every reading. Other rules stay as supplied.
+To tie the two decisions together, list the admissible readings explicitly
+and omit the option. Either way, `maximal_groups` describes each reading
+before withdrawals.
 
 ### When can the editor shorten Cyril?
 
@@ -443,18 +451,18 @@ assert report["maximal_groups"] == {"registered": [[0, 1]]}
 assert report["checked"] == 2 and report["possible"] is False
 ```
 
-Either liberty by itself leaves Cyril available. With `cross` in force,
-only Cyril shares Leo’s premise. Without the rule, the comparison with
-Leo falls away, but the first entry can still succeed alone. If the
-editor has also shortened Cyril, **only Gregory can account for that
-success**. No single citation covers both situations.
+As long as the reader accepts `cross`, only Cyril shares Leo’s
+premise, even after the cut. If the reader withholds `cross`, Leo
+drops out of the comparison. The uncut anathema can still establish
+suffering directly. After the cut, **only Gregory can preserve the
+entry’s independent answer**. No single citation covers both situations.
 
-This last obligation depends on the [case reading](../../sources/12-gregory/case.json#L12-L16)
-of Gregory as affirming an event. His contrast between flesh and divinity
-speaks of capacity. If the editor withholds the event grant from Gregory
-at the outset, the shortened entry loses its last proof when the reader
-withholds `cross`. Cyril then works throughout because there is no longer
-a success to preserve in that situation.
+That last result depends on the [case reading](../../sources/12-gregory/case.json#L12-L16).
+Gregory describes Christ as capable of suffering in the flesh. Does
+that warrant saying he did suffer? If we withhold the event grant
+from Gregory at the outset, the shortened entry loses its last proof
+when the reader withholds `cross`. Cyril then works throughout because
+there is no longer a success to preserve in that situation.
 
 Each pair in `withdrawable_grants` makes a direct signed grant optional
 for that name alone. Every subset can be withdrawn independently of the
@@ -464,27 +472,25 @@ intact. It supplies no denial.
 
 #### Why one check per support suffices
 
-The fixed-selection criterion applies to every edited reading. To avoid
-listing them all, the helper finds minimal supports consisting of direct
-grants and required rule permissions. For each support it takes the
-largest nonempty group of blocks whose pools supply all its grants and
-allows just the required permissions alongside the fixed rules.
+A **minimal support** gives just enough premises and rule permissions
+to prove the claim. For each support, the test takes all blocks whose
+pools supply all its grants, skipping empty groups. It allows only the
+required permissions alongside the fixed rules.
 
-For a particular selection, leave every unchosen witness intact. A chosen
-name must retain its fixed grants and each optional premise of this
-support that nobody else in its block supplies. All its other optional
-grants can go at once. The pools still supply the support, so this is an
-admissible test that any working selection must pass. Two supports covering
-the same blocks can force different premises to remain.
+Leave uncited passages intact. Each citation keeps its fixed grants
+and any optional premise needed by this support that it alone supplies
+in its block. Even after removing its other optional grants, the pools
+still have the support, so the citations must pass this test. Different
+supports for the same group can force different premises to remain.
 
-Conversely, every successful edited comparison contains a minimal support.
-Its group lies inside the group tested for that support, and its selected
-names retain at least the grants forced there. Whatever proof those names
-shared in the test survives dropping blocks and allowing the additional
-grants and permissions. The proof may differ from the one in the pools.
-Finding minimal supports can take exponential time. That search, indexing
-suppliers, computing retained grants and finding maximal groups all lie
-outside the `max_checks` bound on complete selections.
+Every successful edited comparison contains a minimal support. Its
+group lies within the one tested for that support. The citations keep
+at least the grants forced there, so their proof survives, even if it
+differs from the pools’ proof.
+
+The potentially exponential search for supports, indexing suppliers,
+computing retained grants and finding maximal groups all fall outside
+`max_checks`.
 
 ### Use the API with distributed premises
 
@@ -501,26 +507,26 @@ assert report["query"] == {"claim": "theotokos(mary)", "left": "open",
                            "right": "open", "pooled": "supported"}
 ```
 
-This takes a snapshot inside the [case 10 supposition](../../sources/10-premises/dialogue.txt).
-The rule `birth` needs grants from both speakers. Its conclusion feeds
-`title`. With `a.claims["!theotokos(mary)"] = "A"`, a fresh comparison
-shows the deduction clashing with a local denial.
+Inside the [case 10 supposition](../../sources/10-premises/dialogue.txt),
+both `birth` and the ensuing `title` need the pool. After
+`a.claims["!theotokos(mary)"] = "A"`, a fresh comparison shows the
+deduction clashing with a local denial.
 
-Each input can be a document key or a `Speaker` with a tuple of document
-keys in `books` and canonical signed literals mapped to origin strings in
-`claims`. Shared books belong on both sides. The API leaves speakers
-unchanged and ignores their phrase readings. Invalid keys or formulas raise
-`ValueError`.
+A `Speaker` lists document keys in the tuple `books` and maps canonical
+signed literals to origin strings in `claims`. Include shared books on
+both sides. The API ignores phrase readings, leaves speakers unchanged
+and raises `ValueError` for invalid keys or formulas.
 
-The returned dictionary is the `--json` payload. `documents` records the
-input keys by side. `left`, `right` and `pooled` index proofs by signed claim.
-Each proof’s `premises` refer to entries in the same index. Grants have
-empty premise lists. `origin` names a document and passage, a local label or a rule
-and its reason. The interpreter keeps one proof per sign per context. Swapping
-inputs can change which shared origin wins in the pool while preserving
-membership. The lists `common`, `left_only`, `right_only` and `new` are sorted.
-Each `conflicts` pair gives the affirmation and denial as keys into `pooled`.
-Without a formula, `query` is null.
+In the returned dictionary (the `--json` payload), `documents` records
+keys by side. Each of `left`, `right` and `pooled` indexes one proof per
+sign. Its `premises` point within that index and are empty for grants.
+The `origin` names a document and passage, local label or rule and reason.
+Swapping inputs can change the chosen pooled origin without changing
+membership.
+
+The lists `common`, `left_only`, `right_only` and `new` are sorted.
+Each `conflicts` pair gives the affirmation and denial as keys into
+`pooled`. Without a formula, `query` is null.
 
 ### Follow a phrase into a matrix
 
@@ -578,15 +584,13 @@ Two-way comparison provides proof indexes and accepts hypothetical grants.
 
 ### Which formula replaces “one will”?
 
-In the [wills dialogue](../../sources/07-wills/dialogue.txt), A and B can
-choose different readings of “one will”. A matrix needs the same question
-across every column. With `--matrix 681 --claim union --claim 'one will'`,
-the error identifies **matrix claim 2** as the row that needs an explicit
-signed formula. An unprefixed formula asks about an affirmation and a
-leading `!` asks about its denial.
-
-To ask B’s question while keeping the council as the only witness,
-the typed formula names what B counts and gives the proposed number.
+In the [wills dialogue](../../sources/07-wills/dialogue.txt), A and B
+share the council text so that only the meaning of “one will” varies.
+A counts natural faculties and B counts the will of the acting person.
+A matrix must ask the same question across every column, so
+`--matrix 681 --claim union --claim 'one will'` flags **matrix claim 2**.
+An explicit formula asks about an affirmation unless prefixed by `!`.
+B’s question specifies a personal count of one.
 
 ```sh
 python3.12 -B -m casaubon.compare --matrix 681 --claim 'count(personalwills,one)'

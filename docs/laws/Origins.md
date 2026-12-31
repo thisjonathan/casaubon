@@ -1,27 +1,63 @@
 # Which source pairs come from one term?
 
-In [Origins](../../agda/Origins.agda), `split` projects each participant
-of a source over P × Q. For arbitrary P and Q in Agda's `Set`, a pair
-(x,y) has a preimage **exactly when x and y have the same constructor**.
+The creed attributed to Constantinople I names the Father when it
+speaks of the Holy Spirit’s procession, his eternal origin. It names
+both Father and Son when it turns to worship. Does the change from
+one name to two mean that the Spirit proceeds from the Father alone?
 
-* `splitShape` proves equality of the projected shapes by cases on the
-  term. Substituting the equality `Preimage.projects` gives the necessary
-  condition for any proposed preimage.
-* `rebuild` supplies a term and its projection equation. Two singles pair
-  their participants. Two joints pair first with first and second with
-  second, even when a participant repeats. Neither mixed order admits
-  the required shape equality.
-* `splitInjective` proves that equal projections determine equal terms.
-  For a joint, each projection retains both slots in order. Together they
-  determine both coordinates of each slot, even if the slots coincide.
-* `preimageTermUnique` composes one projection equation with the reverse
-  of the other and applies injectivity. This proves equality of the
-  `term` fields only. It leaves equality of the `projects` proofs and
-  of the complete records unclaimed.
+That inference requires us to take the first list as complete. On the
+inclusive reading in [Case 09](../../sources/09-florence/README.md),
+[381, Exposition of the 150, Spirit](../../sources/03-constantinople/case.json)
+gives us “from the Father” directly. We reach the same conclusion from
+[1439, Laetentur caeli, procession](../../sources/09-florence/case.json)
+because Florence includes the Father in a joint origin with the Son
+(`jointfather`). That joint origin also rules out “the Father alone”
+(`jointnotsole`). For `381` exclusivity is `OPEN`. The selected
+premises and rules yield neither the claim nor its denial.
 
-For example, try this in a fresh `agda/Trial.agda` and run
-`(cd agda && agda --no-libraries Trial.agda)`. The left participant
-repeats, so the right projection alone determines the order here.
+John 15:26 in Case 13 likewise gives us the Father without “alone”.
+Even two names need not settle how many principles, or sources of
+procession, to count. On the distributive reading of the *Quicumque*
+we grant procession from the Father and from the Son separately. No rule combines
+those grants into a joint origin or a count. The reading of Augustine’s
+*De Trinitate* V.14.15, like that of Florence, supplies joint origin
+and one principle separately. A reader could accept Augustine’s count
+while questioning the editor’s identification of Father and Son from
+the preceding argument.
+
+What changes if we take the list of origins as complete?
+[Origins](../../agda/Origins.agda) compares two such accounts, one
+giving the Father alone and the other Father and Son jointly. Can one
+expression for a source, called a *term*, yield both descriptions?
+
+A source has one place in `single a` and two ordered places in
+`joint a b`. These ways of building a term are called *constructors*.
+Put a pair of people in each place, one from each reading. Then
+`split` gives two *projections* by collecting left and right entries
+separately. For example, `joint (a , b) (a , a)` gives `joint a a` on the
+left and `joint b a` on the right.
+
+For any two types of people P and Q in Agda’s `Set`, a term over
+pairs P × Q that splits into (x,y) is a *preimage* of that pair.
+**A preimage exists exactly when x and y have the same constructor.**
+Neither projection changes the number of places, so a single and a
+joint cannot be the two projections in either order. Checking both constructors proves
+`splitShape`, and the equation `Preimage.projects` transfers this
+agreement in shape to x and y. Conversely, `rebuild` pairs the
+participants of two singles or matches first with first and second
+with second for two joints, supplying both term and projection equation.
+
+Since the two projections recover both entries of each place in order,
+equal projections determine equal terms (`splitInjective`), even when
+the same pair fills both places. Given two preimages, `preimageTermUnique` combines
+one projection equation with the reverse of the other to apply this
+result. It proves equality of the `term` fields only, leaving equality
+of the `projects` proofs and of the complete records unclaimed.
+
+In the example above the left participant repeats, so the right
+projection alone determines the order. To check it, put the following
+in a fresh `agda/Trial.agda` and run
+`(cd agda && agda --no-libraries Trial.agda)`.
 
 ```agda
 {-# OPTIONS --safe --without-K #-}
@@ -38,35 +74,63 @@ example u = preimageTermUnique u (rebuild (joint a a) (joint b a) refl)
 
 ## One witness, two different constructors
 
-The signature `Σ₀` names people a, b, c (Father, Son, Spirit).
-`isSingle` takes a person and a principle. `isJoint` takes two ordered
-persons and a principle. `begets` and `proceedsTo` each take a principle
-and a person. Maps preserve sorts, names and facts. In the product
-`both`, names are diagonal and each fact requires the same relation on
-both projections.
+The closed [tables](../../agda/Trinity.agda) list every allowed
+origin in each account. Their vocabulary, the signature `Σ₀`,
+distinguishes people from principles and names the Father a, the Son b
+and the Spirit c. While `begets` and `proceedsTo` each link a principle
+to a person, two other relations record how the principle is built.
+`isSingle` links one person to the principle and `isJoint` links two
+ordered persons to it.
+
+The product `both` pairs people with people and principles with
+principles. Each name goes with itself. A fact holds exactly when
+the same relation holds on both sides.
 
 | Fact | sole | jointPrinciple | Product principle |
 | --- | --- | --- | --- |
 | begets b | single a | single a | split (single (a,a)) |
 | proceedsTo c | single a | joint a b | mixed |
 
-The closed [tables](../../agda/Trinity.agda) make `mixed` the unique
-witness for procession to c (`common`, `onlyMixed`). The projections
-`mixedLeft` and `mixedRight` recover the exact terms in the table.
-But `noSingleRow` and `noJointRow` exclude **every** constructor row
-ending at that witness. Pairing the two graph equations of such a row
-would exhibit a term splitting to `mixed`, contradicting `noMixedTerm`.
-Thus projections preserve graph facts, yet a graph fact in one factor
-alone need not lift. The relational product allows principles outside
-both graphs. Sharing an existential witness by pairing does not require
-a common constructor. The [product law `unique`](../../agda/Patterns.agda)
-compares homomorphisms into the product. Given both projected maps, it
-determines the value at every element of every sort. That law applies
-even at a value like `mixed`, where there is no source term to reconstruct.
+For the Son’s generation the two accounts give us the same construction.
+We can put the pair (a,a) in a single place. For the Spirit’s procession
+the constructions differ, yet we can still pair the principles. The
+pair `mixed` = (`single a`, `joint a b`) witnesses procession to c
+because each side supplies the required fact (`common`). Since each
+table allows just one answer, this witness is unique (`onlyMixed`).
+`mixedLeft` and `mixedRight` recover the exact terms shown.
+
+Now ask how to build that principle from paired people. An `isSingle`
+or `isJoint` row ending at `mixed` would give us two equations, one
+in each table. Pairing the equations would give a term splitting to
+`mixed`, which `noMixedTerm` rules out. Thus `noSingleRow` and
+`noJointRow` exclude every such row. The projections preserve facts
+about construction, but a row on one side alone need not lift to the
+product. Here the unique witness to procession lies outside both
+constructor graphs.
+
+Maps that preserve sorts, names and facts are called homomorphisms.
+Given two such maps from a common model, one into each table, we can
+pair their values to get a map into the product. By the
+[product law `unique`](../../agda/Patterns.agda), any map with those
+projections agrees with it at every element of every sort.
+Even `mixed` is fully determined by its two coordinates, although
+no term constructs it from paired people.
 
 ## Check the example
 
-From the repository root run
+In Case 09, pooling the readers’ premises gives us Florence’s
+affirmation of joint origin. Only when the reader of `381` temporarily
+adds “alone” does `solejoint` give us a signed denial as well.
+Florence’s affirmation survives, so the pooled answer changes from
+`SUPPORTED` to `BOTH` and back to `SUPPORTED` on withdrawal.
+
+The proof that no term splits to `mixed` supplies no such denial in
+either case. The mismatch follows from the number of places in each
+term. Closing the tables makes those terms the only choices. To apply
+`sole` to the creed or to John we would still need evidence that
+naming the Father excludes the Son.
+
+To check the tables and replay the dialogue from the repository root, run
 
 ```sh
 python3.12 -B -m unittest tests.test_law_origins
@@ -83,25 +147,13 @@ all constructor rows and both origin tables. Python's one-sort product
 also contains cross-sort pairs, which the test excludes from the two
 domains. The tuple encoding and its correspondence to Agda are informal.
 
-[Case 09](../../sources/09-florence/README.md) uses an inclusive reading.
-[381, Exposition of the 150, Spirit](../../sources/03-constantinople/case.json)
-grants procession from the Father. [1439, Laetentur caeli, procession](../../sources/09-florence/case.json)
-grants joint origin and separately counts one principle. The rule
-`jointfather` gives the inclusive conclusion for 1439. Exclusivity remains
-OPEN for 381 in this fragment. Adding it hypothetically gives a signed
-denial of joint origin via `solejoint` and makes the pooled answer BOTH
-until discharge. Neither that denial nor the closed `sole` table follows
-from the missing clause. The Agda obstruction concerns the chosen tables
-and constructor graphs, independently of these dialogue judgments.
-
 ## What if each projection forgets the order?
 
-Florence’s *ex utroque* raises a question about comparison. If two readers
-each report both participants, what tells us whom to pair across reports?
-The [catalog note for 1439](../../sources/catalog.json#L255) identifies
-Father and Son from the preceding clause. Matching by name fixes the
-correspondence. Suppose instead that each report gives two participants,
-retaining repetitions, with no rule for matching names across reports.
+Order told us whom to pair. In Florence’s *ex utroque* (“from both”),
+names can do the same work. The [catalog note for 1439](../../sources/catalog.json#L255)
+identifies Father and Son from the preceding clause. Suppose instead
+that each reader reports two participants, retaining repetitions,
+with no rule for matching names across reports.
 
 In [`UnorderedJoints`](../../agda/Origins.agda), `Fits` allows each
 projection to exchange its slots independently. On a reconstructed term,
@@ -128,10 +180,10 @@ then agree in order with the aligned term or its reversal, so
 two distinct participants on each side. No decision procedure for equality
 is required.
 
-The crossed row would be inadmissible if both readers had to preserve
-the same names. It adds no procession fact to the grants of `1439`.
-The ordered constructor graph and the product law for maps stay fixed.
-Even independent swaps preserve shape, so the mixed case above persists.
+Preserving names would exclude the crossed row. Allowing swaps here
+changes only the comparison, leaving the grants of `1439`, the ordered
+constructor graph and the product law intact. A swap cannot change the
+number of places, so the mixed case persists.
 
 The [finite check](../../tests/test_theorem_symmetry.py) groups all 16
 ordered joints over two people per side. Eight of the nine report pairs
@@ -144,37 +196,38 @@ python3.12 -B -m unittest tests.test_theorem_symmetry
 
 ## Can the first pair settle a comparison of three readings?
 
-What does Florence count in *ex utroque ... ab uno principio*? The
+Does agreement on one principle help us extend a match between two
+readings to a third? Consider *ex utroque ... ab uno principio*. The
 [local catalog](../../sources/catalog.json#L255) records the phrases
 under `florence-principle`, document `1439`, *Laetentur caeli*
 ([Clerus.org, Denzinger §1300, concluding clause](https://www.clerus.org/bibliaclerusonline/en/dvr.htm)).
-A tentative local gloss is “from both ... from one principle.” The
-[case mapping](../../sources/09-florence/case.json) lets a single
-principle have two participants. The catalog attributes the identification
-of Father and Son to the preceding clause, which lies outside the excerpt.
-The numeral in *ab uno principio* counts principles. If it counted persons,
-the very pair to which *utroque* refers would pose a difficulty. Only the
-local excerpt, editorial note and mapping were consulted for this reading.
+A tentative local gloss is “from both ... from one principle.” If
+*uno* counted persons, the pair indicated by *utroque* would pose a
+difficulty. It qualifies *principio*, so the
+[case mapping](../../sources/09-florence/case.json) lets two persons
+share one principle. Only the local excerpt, editorial note and mapping
+were consulted. The preceding clause identifying the pair lies outside
+the excerpt.
 
-In [`ThreeViews`](../../agda/Origins.agda#L142), the first two factors
-both use the closed `sole` table. Repeating it holds the first pair
-fixed while we vary the third reading. These are three positions in
-a comparison of two tables. Neither copy attributes exclusivity to
-the Spirit clause of `381`.
+In [`ThreeViews`](../../agda/Origins.agda#L142) we hold the count
+at one source for the Spirit and vary who participates in the third
+reading. Repeating the closed `sole` table fixes the first two positions.
+Neither copy attributes exclusivity to `381`.
 
 | First two sources | Third source | One term over triples of people? |
 | --- | --- | --- |
 | `single a`, `single a` | `single a` | `single (a , a , a)` |
 | `single a`, `single a` | `joint a b` | Impossible |
 
-In both rows `firstPair` supplies `single (a , a)`. In the second,
-`processionWitness` combines two copies of `proceeds` with `together`.
-Thus the product has a principle related to the Spirit even though
-`thirdObstruction` rules out a source term projecting to that principle.
-Could another principle work? The closed tables force exactly those
-three sources for procession to c. Hence `noUniform₃` rules out every
-such term. This constructive impossibility supplies no signed denial
-to the dialogue.
+The first two sources give `single (a , a)` in both rows (`firstPair`).
+In the first row we can extend the pair to a triple. In the second,
+the third source needs two places. We still have a witness in the
+product because `processionWitness` combines two copies of `proceeds`
+with `together`. But `thirdObstruction` rules out a term projecting
+to that witness.
+Since the tables allow no other witness for procession to c,
+`noUniform₃` rules out every such term. This constructive impossibility
+supplies no signed denial to the dialogue.
 
 ### Which comparisons suffice?
 
@@ -185,18 +238,18 @@ of a source over P × (Q × R) onto each coordinate. A `Preimage₃` of
 shape y = shape z. The second comparison already detects the failure
 in the table. There can be no further obstruction once both pass.
 
-* `necessary` uses the projection equation. Each constructor projects
-  to three sources with that constructor.
-* `rebuild₃` gathers the participants of three singles into one triple.
-  For three joints it gathers the first slots into one triple and the
-  second slots into another. A change of constructor contradicts one
-  of the two shape equalities.
-* `split₃Injective` recovers every coordinate of each ordered slot.
-  For example, `joint a a`, `joint b b` and `joint a b` determine
-  `joint (a , b , a) (a , b , b)`. Reversing the last source alone
-  reverses the two triples. By `preimage₃TermUnique`, any two witnesses
-  for the same projections have equal terms. Equality of their equation
-  proofs or of the complete records remains unclaimed.
+Each constructor projects to three sources with that constructor
+(`necessary`). A change of constructor therefore contradicts one of
+the two shape equalities. When both hold, `rebuild₃` gathers the
+participants of three singles into one triple or, for joints, the
+first slots into one triple and the second slots into another.
+
+For example, `joint a a`, `joint b b` and `joint a b` determine
+`joint (a , b , a) (a , b , b)`. Reversing the last source alone
+reverses the two triples. Since `split₃Injective` recovers every
+coordinate of each ordered slot, `preimage₃TermUnique` gives equality
+of the terms for any two witnesses with the same projections. As
+before, this leaves equality of equation proofs and records unclaimed.
 
 The criterion requires neither finiteness nor origin facts. Whether a
 term witnesses procession depends on the tables. The product law still
@@ -214,13 +267,10 @@ python3.12 -B -m unittest tests.test_theorem_three_views
 
 ## What if there is no first reading?
 
-Florence’s *ab uno principio* gives us no reason to expect a single
-participant in every reading. Even if all the readers count one
-principle, a single report of the form `single a` among reports of
-the form `joint a b` prevents reconstruction. Conversely, once the
-readers have supplied **ordered** sources, agreement on the constructor
-suffices however many readings we compare. The pair and triple above
-are finite instances of this existence criterion.
+One `single a` among reports of `joint a b` prevents reconstruction
+even if everyone counts one principle. The pair and triple illustrate
+a general rule for **ordered** reports. What takes the place of a
+pair or triple when we have no fixed list of readings?
 
 Let I be a type of readings and P(i) the type of people in reading i,
 all in Agda’s `Set`. A person in the product is an assignment f giving
@@ -242,16 +292,15 @@ functions or uniqueness of the reconstructed term is asserted.
 ### Does pairwise agreement supply the shape?
 
 Any reconstruction makes the shapes agree in pairs
-(`IndexedSources.pairwise`). Given one index j, its report supplies
-the common shape (`IndexedSources.fromIndex`). This explains why the
-two successive comparisons in `ThreeViews` suffice. If I is provably
-empty, every projection requirement is vacuous. Both a single empty
-assignment and a joint of two empty assignments work
-(`IndexedSources.emptyChoices`), so the reports cannot determine the
-constructor. A decision giving either an index or a proof of emptiness
-therefore suffices.
+(`IndexedSources.pairwise`). Conversely, if the shapes agree in pairs,
+any one reading j supplies the common shape (`IndexedSources.fromIndex`).
+In `ThreeViews` the middle reading serves this purpose. If we can
+prove there are no readings, there is nothing to check. Both a single
+empty assignment and a joint of two empty assignments work
+(`IndexedSources.emptyChoices`). So it suffices to have either an
+index or a proof of emptiness.
 
-When neither is supplied, the difficulty is choosing a constructor
+Without either, the difficulty is choosing a constructor
 before we know whether any report will constrain it. **Turning pairwise
 agreement into a reconstruction for every family is equivalent to
 [weak excluded middle](Fourfold.md)**. For every proposition A this
@@ -286,16 +335,16 @@ python3.12 -B -m unittest tests.test_theorem_uniform_many
 
 ## Can three pairings describe the same two participants?
 
-Suppose three readers of *ex utroque* set aside the common names and
-propose identifications independently in pairs. Each comparison tells
-us which participant in one reading corresponds to which in another.
-It can list those two pairs in either order. Since every source here is
-joint, the ordered shape test always passes. Yet the pairings themselves
-can prevent the readers from recovering two consistent triples.
+The shape test settles whether three ordered reports can come from
+one term. Suppose instead that three readers of *ex utroque* set
+aside the common names and propose identifications in pairs. All
+three sources are joint, but now we must respect the proposed
+pairings as well.
 
-Let X, Y and Z label the readings, each with local labels a and b.
-The notation `aa, bb` pairs a with a and b with b. In both examples
-every reading contributes the same two labels to each of its comparisons.
+Call the readings X, Y and Z, each with local labels a and b. A
+report `aa, bb` pairs a with a and b with b, in either order. In
+both examples each reading contributes the same two labels to its
+two comparisons.
 
 | XY | XZ | YZ | Triples |
 | --- | --- | --- | --- |

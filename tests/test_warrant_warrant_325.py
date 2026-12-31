@@ -57,6 +57,19 @@ class NiceneProfessionTests(unittest.TestCase):
                 self.assertEqual(losses(("325", sign)),
                                  {"conclusions": expected, "grounds": expected})
 
+    def test_inferred_divinity_costs_six_shared_proofs(self):
+        trial = dict(RULES, divinity=Rule(
+            ("!created(word)",), "god(word)", "Hypothesis for the Son alone."))
+        for key, doc in DOCS.items():
+            self.assertEqual(closure(doc.claims, trial), closure(doc.claims), key)
+        partners = {k: doc.claims for k, doc in DOCS.items() if k != "325"}
+        losses = supports.single_grant_comparisons(DOCS["325"].claims, partners, trial)
+        loss = losses["withdrawals"]["god(word)"]
+        self.assertEqual(loss["lost"], set())
+        self.assertEqual(loss["separate"], {})
+        self.assertEqual(loss["common"], {k: {"god(word)"} for k in
+                                          ("431", "Nestorius", "1994", "451", "553", "681")})
+
     def test_inferred_suffering_preserves_only_the_conclusion(self):
         losses = getattr(supports, "agreement_losses", None)
         self.assertTrue(callable(losses), "Expected supports.agreement_losses")

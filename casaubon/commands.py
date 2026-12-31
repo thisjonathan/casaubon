@@ -84,6 +84,8 @@ def command_inventory():
     add("casaubon.provenance", "Inspect alternative signed proofs", "Leo28", passion, "--limit", "2")
     add("casaubon.reader", "Build the offline reading desk", "--output", "desk.html",
         formats=html, writes="create")
+    add("casaubon.reading_probes", "Find proposed rules that change only pooled answers",
+        formats=text, guide="docs/history/gregory-and-vincent.md")
     add("casaubon.readings", "Compare senses in separate fragments", "one will", "681", "2014")
     add("casaubon.replay_html", "Build a step-by-step replay", "07", "--output", "wills.html",
         formats=html, writes="create")
