@@ -2,109 +2,113 @@
 
 In the [Spirit clause of the creed attributed to Constantinople I](../../sources/catalog.json#L79-L94),
 *τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον* names the Father as the one from whom
-the Spirit proceeds. Only when the creed turns to worship do we hear
-*σὺν πατρὶ καὶ υἱῷ*. If the writer could name both so readily, perhaps
-the first list was meant to be exhaustive. But even a reader who
-expressly rejects that inference still owes us an account of who else
-contributes to procession.
+the Holy Spirit proceeds. Only when the creed turns to worship do we
+hear *σὺν πατρὶ καὶ υἱῷ*, “with Father and Son”. A writer so ready
+to name both may have meant the first name to exhaust the list.
 
-That reader can reach **the Son’s participation** in two hypothetical
-steps, by denying exclusivity and accepting a rule that identifies the
-other contributor. **Joint origin** presents a different difficulty.
-As long as joint origin itself entails procession from the Father, no
-acyclic extension of these rules can make that Father premise necessary
-to establish joint origin. The same obstacle faces the reader who
-wants to infer “alone”.
+Suppose a reader expressly denies that the Spirit proceeds from
+the Father alone. Who else contributes to the Spirit’s eternal
+origin? If the denial requires another contributor and only the
+Son can fill that place, the reader has a way to infer **the Son’s
+participation**. Even with this extra rule the reader falls short
+of Florence’s claim of joint origin.
 
 ## What would be missing if we erased the Father premise?
 
-The [381 column, Spirit clause](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/)
+In Casaubon an editor records the premises drawn from a passage
+as *grants*. The [381 column, Spirit clause](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/)
 supplies two [editorial grants](../../sources/03-constantinople/case.json#L15-L18),
 **F** for procession from the Father (`proceeds(spirit,father)`) and a
 separate claim about worship. To isolate F I use [John1526](../../sources/catalog.json#L206-L220).
 The [Nova Vulgata, John 15:26](https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html)
-has *qui a Patre procedit*. The mapping takes only this relative clause,
-leaving aside the earlier verb of sending. Neither mapping adds **E**,
-`soleorigin(spirit,father)`.
+has *qui a Patre procedit*. I take only this relative clause,
+leaving aside the earlier verb of sending. Neither reading grants **E**,
+the Father alone as origin (`soleorigin(spirit,father)`).
 
-At [Florence, 1439](../../sources/catalog.json#L254-L269), *ex utroque*
-supplies **J**, `jointorigin(spirit,father,word)`, on the catalog’s
-identification of the pair from the preceding clause. In the same
+At [Florence, 1439](../../sources/catalog.json#L254-L269), the catalog
+identifies the pair in *ex utroque* from the preceding clause and
+reads “from both” collectively. This gives **J**, joint origin
+(`jointorigin(spirit,father,word)`). In the same
 [definition, conclusion of Denzinger §1300](https://www.clerus.org/bibliaclerusonline/en/dvr.htm),
-*ab uno principio* separately warrants a count of one. J yields both F
-and **S**, `proceeds(spirit,word)`, where `word` names the Son. The
-[Quicumque, Spirit clause after *Filius a Patre solo*](https://sourcebooks.fordham.edu/source/quicumque.asp)
-shows why S falls short of J. The [distributive reading](../../sources/catalog.json#L222-L236)
-of *a Patre et Filio* grants F and S while leaving J open. A collective
-reading would supply J as well. I consulted the local catalog and
-mappings throughout. The linked external editions remain unconsulted.
+*ab uno principio* separately warrants a count of one principle.
+From J we can infer F and **S**, procession from the Son
+(`proceeds(spirit,word)`, where `word` names the Son).
+
+Why can’t we put F and S back together to get J? In the
+[Quicumque, Spirit clause after *Filius a Patre solo*](https://sourcebooks.fordham.edu/source/quicumque.asp),
+the [distributive reading](../../sources/catalog.json#L222-L236)
+of *a Patre et Filio* applies “from” to each person. That gives
+us F and S while leaving open how they act together. A collective
+reading would supply J. I consulted the local catalog and mappings
+throughout. The linked external editions remain unconsulted.
 
 The [Florence study](../studies/09-florence.md#try-the-rival-readings)
-already shows what happens when a reader adds E or denies it. My test
-asks whether the original wording still does any work **after** an
-addition succeeds. The [minimal support argument](theory.md#constructing-the-classes-without-a-table-of-partners)
-reduces this to deleting F with every other input fixed. If the conclusion
-survives, some minimal support omits F. Here we can say more about
-every proof, even under changes to the rules.
+tries adding E and denying it in separate trials. Does a successful
+argument still need F? The [minimal support argument](theory.md#constructing-the-classes-without-a-table-of-partners)
+suggests removing F with every other input fixed. If the conclusion
+survives, we can discard unnecessary premises until we have a
+minimal set that proves it without F.
 
-Draw an arrow from each signed premise to its rule’s conclusion.
-Whenever there is a nonempty path from a conclusion to a grant, that
-grant cannot occur as a leaf of any proof of the conclusion in an
-acyclic graph. Following that leaf up the proof would close a cycle.
-Thus [`jointfather` and `solefather`](../../casaubon/corpus.py#L78-L89)
-preclude dependence on F for J and E respectively, even through
-intermediate claims. This applies to deletion of one grant. Removing
-the whole creed would also remove the worship clause. And a reader
-could change the translation of the clause itself, as in the
-[exclusive replacement trial](sign-repair.md), thereby supplying E
-directly.
+For J and E we can say more. **No proof of either can use F**
+as long as we retain [`jointfather` and `solefather`](../../casaubon/corpus.py#L78-L89)
+and keep the rules acyclic. Both J and E already lead to F.
+Any route from F back to either would complete a cycle, however
+many steps we added. The same argument works whenever arrows from
+signed premises to conclusions trace a path of one or more steps
+from a conclusion to a grant. Using that grant in a proof of the
+conclusion would give us a path back.
+
+This test removes just one grant. Removing the whole creed would
+also remove the worship clause, while changing the translation in
+the [exclusive replacement trial](sign-repair.md) supplies E directly.
 
 ## How little would suffice for the Son?
 
-All six edits below are **hypothetical**. Each costs one, whether a
-local grant or a ground rule. The first two grants deny specific accounts
-of origin. A signed denial (`!`) requires evidence of its own. Silence
-on joint origin gives us no such denial.
+No path leads from S back to F. To see what would let us reason
+from F to S or its denial (!S), I allow six **hypothetical** edits.
+Each costs one, whether it adds a local grant or a ground rule.
+A denial (`!`) needs evidence. Silence about joint origin won’t do.
 
-* **N** grants `!soleorigin(spirit,father)`. **D** grants `!jointorigin(spirit,father,word)`.
-* **P** licenses F and N together to yield S. This supposes that denying
-  sole origin warrants a further contributor and that only the Son can
-  fill that place.
-* **M** licenses F and D together to yield !S. This supposes that the
-  Son could contribute only jointly with the Father. A reader allowing
-  separate contributions has reason to resist M.
+* **N** denies that the Father alone is the origin (`!soleorigin(spirit,father)`).
+  **D** denies joint origin (`!jointorigin(spirit,father,word)`).
+* **P** takes F and N to S. It requires a further contributor and
+  identifies the Son as the only candidate.
+* **M** takes F and D to !S. It assumes the Son could contribute only
+  jointly with the Father. A reader who allows separate contributions
+  has reason to resist M.
 * **C** and **T** grant `count(principles,one)` and `count(principles,two)`
   respectively. They test whether the count can settle participation.
 
-Neither sign of S, a paraphrase of it, nor a rule giving it from F
-alone is eligible. Neither E nor J is offered as an edit. Each would
-settle participation even after deletion of F. The counts serve only
-as controls for S. None of the six edits supplies J, so even a reader
-who grants C cannot recover the full Florentine formula here.
+I exclude giving either answer outright, paraphrasing it or making
+it follow from F alone. Granting E or J would settle participation
+even after we erased F, so I exclude those grants too.
 
-With F alone the unique minimal additions are **NP** for S and **DM**
-for !S. With P fixed in advance, N alone suffices. Without either new
-rule no selection of the four grants works. Even NP leaves J and the
-count open. Indeed NP adds exactly N and S to the original closure.
-Here OPEN means that neither sign follows in the selected fragment.
+Starting from F alone, **NP** is the unique minimal addition for S
+and **DM** for !S. A reader who already accepts P needs only N.
+Without either new rule even all four grants fail. NP adds exactly
+N and S to the closure, the full set of consequences. Joint origin
+and the count remain OPEN, meaning that neither affirmation nor
+denial follows in this fragment. Adding C settles the count, but
+no combination of the six edits supplies J.
 
-The lower bound for John survives a much larger choice of edits.
+Why must John’s reader make at least two edits even with more choices?
 Suppose one edit can add any single signed grant or any one acyclic
-ground rule with a nonempty body, keeping the same exclusions.
+ground rule with at least one premise, keeping the same exclusions.
 No registered rule uses F, so adding a grant cannot make F necessary.
-Starting with F alone, a new rule must first fire on F alone. To
-reach S it would have to give S directly or supply J, the sole
-registered premise for S. The first move simply asserts the disputed
-inference, and the second closes a cycle. The same argument applies
-to !S through E. This explains why isolating John matters. With the
-whole creed a hypothetical rule from F and shared worship to S could
-succeed in one step, at the cost of reading the worship clause as
-evidence about procession.
+Since F by itself yields nothing further, a new rule would have
+only F to work with. It would have to give S directly or supply J,
+the sole registered premise for S. The first move is excluded
+and the second closes a cycle. The same goes for !S through E.
+
+With the whole creed a single rule could take F and shared worship
+to S, if we treated worship as evidence about procession. None of
+the six edits does so, which explains why John and the creed agree
+below.
 
 The table counts all 64 subsets per row, including the empty set.
 Each sign column includes cases with both signs. A clash is the
-presence of both signs of any claim. Letters written together form
-one inclusion-minimal set of edits.
+presence of both signs of any claim. Each group of letters in the
+last column causes a clash that disappears if we remove any member.
 
 | Starting evidence | S | !S | Both | Any clash | Minimal clashes |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -114,35 +118,39 @@ one inclusion-minimal set of edits.
 | Quicumque | 64 | 16 | 16 | 28 | CT, DM |
 | 1439 | 64 | 16 | 16 | 48 | D, T |
 
-The first row removes F from John. The count conflict survives,
-whereas even all six edits together now fail to decide participation.
-With F restored, NDPM produces a clash over the Son alone. The count
-conflict CT is independent and affects both numerical claims. One
-selection contains both minimal conflicts, hence 16 + 4 − 1 = 19.
+Erasing F from John gives the first row. Even all six edits now
+leave participation open, though CT still produces a clash over
+each count. Restoring F lets NDPM produce a clash over the Son
+alone. Just one selection contains both minimal conflicts, giving
+16 + 4 − 1 = 19 trials with a clash.
 
-The last two witnesses agree on the Son in every trial, yet D alone
-clashes only at Florence. There it meets *ex utroque* directly. In the
-Quicumque it takes M as well to contradict the distributive reading.
-Accepting M would therefore make a denial of joint mode costly even
-for someone who had never affirmed that mode.
+The last two witnesses support S in every trial. Yet at Florence
+D alone contradicts *ex utroque*, whereas on the distributive
+reading of the Quicumque we need M as well. By accepting M a reader
+who denies joint origin would have to deny the very participation
+the creed affirms.
 
 ## Could we tell which rules a reader accepts?
 
 The [study of rule deletion](minimal-rule-set.md) asks which rules
-the recorded replies can reveal. Here even asking every question of
+the recorded replies can reveal. Even asking every question of
 every pool of registered documents would fail to reveal P or M.
-Neither denial N nor D occurs as a direct document grant. The only
-registered ways to derive them start from J and E respectively, which
-already yield the very signs P and M would supply. Thus every such
-closure is already closed under both additions. Agreement even on
-every signed consequence could conceal a disagreement about inference.
+No document grants N or D directly. The only registered way to
+derive N starts from J, which already gives S. Likewise D comes
+only from E, which already gives !S. Readers could disagree about
+both rules and agree on every signed consequence.
 
-One question separates all four policies exactly when the original
-closure contains F, N and D and leaves S open. Each rule must be able
-to add its own sign, and neither supplies a premise of the other.
-Among all 128 subsets of F, E, J, N, D, S and !S as diagnostic inputs,
-only the three grants F, N and D do this. The hypothetical reader
-allows another contributor while rejecting joint origin.
+Can we tell whether a reader accepts P, M, both or neither? One
+question about the Son distinguishes all four policies exactly when
+the original closure contains F, N and D and leaves S open.
+Each rule can then add its own sign. An existing answer would hide
+one rule’s effect, and neither rule can supply a missing premise
+for the other.
+
+Of the 128 subsets of F, E, J, N, D, S and !S tried as starting
+premises, only the three grants F, N and D together work. In a fresh session the
+reader takes F from John and adds both denials with the minus signs,
+allowing another contributor while rejecting joint origin.
 
 ```dialogue
 Reader uses John1526
@@ -151,16 +159,16 @@ Reader - jointorigin(spirit,father,word)
 Reader ? proceeds(spirit,word)
 ```
 
-The registered answer is OPEN. With P alone it becomes SUPPORTED,
-with M alone OPPOSED, and with both rules BOTH. These are consequences
-of hypothetical policies. The Latin supplies neither denial.
+The registered answer is OPEN. P alone gives SUPPORTED, M alone
+OPPOSED and both rules together BOTH. John’s Latin supplies neither
+denial. Florence gives us a way to include the Son without P.
 
 ## The registered comparison
 
 In the [original exchange](../../sources/09-florence/dialogue.txt)
 both readers start without documents, local grants or readings.
-Keeping only the moves needed to see the pooled answer before,
-during and after the hypothetical commitment gives this reduction.
+This shorter exchange keeps the pooled question (`&`) before, during
+and after GreekText temporarily adds “alone”.
 
 ```dialogue
 GreekText uses 381
@@ -173,9 +181,18 @@ pop
 GreekText&UnionText ? jointorigin(spirit,father,word)
 ```
 
-Pooling retains Florence’s J throughout. E supplies its denial until
-withdrawn, giving SUPPORTED, BOTH and SUPPORTED. Comparing the readers
-separately would find only F in common before the trial.
+Read separately before the trial, the two fragments share only F.
+Pooling lets one argument draw on both texts. Florence supplies J
+throughout, while the temporary “alone” supplies a denial of J
+between `push` and `pop`. Hence the sequence SUPPORTED, BOTH and
+SUPPORTED.
+
+A reader could reject P and still give all three answers. To credit
+the writers of the creed with P we would need evidence that they
+reasoned from a denial of “alone” to the Son as the only possible
+further contributor. When the creed does name the Son, it has turned
+from procession to worship.
+
 [Agda’s emitted contexts](../../agda/Sessions.agda#L1034-L1074)
 cover the original pooled judgments. The [offline test](../../tests/test_inquiry_extra_axiom.py)
 checks the reduction and compares two calculations for every table
