@@ -3,19 +3,15 @@
 Cyril of Alexandria calls Mary *Theotokos*, Mother of God, yet
 denies that the divinity of the Word, God’s Son, began with her.
 If the title tells us **whom Mary bore**, the claims can stand
-together. What connects the birth of a human child to the claim
-that the Word is God?
+together. What entitles us to say that the child Mary bore in
+his humanity was the Word himself?
 
-In [case 10](../../sources/10-premises/README.md) two invented readers
-divide the argument from [the Ephesus study](04-ephesus.md). A speaks
-of the birth, B of the Word. Once B identifies the child with the
-Word, we can prove the title from their combined testimony. Could
-we then say that both readers agree on the title? At that moment
-they have no conclusion in common.
-
-Their [document list](../../sources/10-premises/case.json) is empty
-so neither can borrow a missing premise from the letter. The dialogue
-records no exchange between Cyril and Nestorius.
+The [Ephesus study](04-ephesus.md) follows the argument through
+Cyril’s letter. In [case 10](../../sources/10-premises/README.md)
+we divide the work between two invented readers. Together they
+can prove the title at a point when they have no conclusion in
+common. To see how much each needs the other, we have to look
+one step earlier, at what each can say about the birth.
 
 ## What does Cyril deny?
 
@@ -42,49 +38,58 @@ signals denial, so the affirmative question `originates(mary,divine)`
 gets the answer `OPPOSED` in the selection labelled `431`.
 
 On the [editorial reading](../../sources/README.md#where-the-interpretation-enters),
-the title identifies the person Mary bore. To see whether it follows,
-the editor omits the title from the grants even though the letter
-discusses it. The answer to `theotokos(mary)` in `431` is `SUPPORTED`
-by inference. All three premises come from the wider mapping
-[Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
-The quoted denial supplies none of them.
+the title identifies the person Mary bore. Although the letter
+discusses the title, the editor leaves it out of the grants to
+see whether it follows. The answer to `theotokos(mary)` in `431`
+is `SUPPORTED` by inference. All three premises come from the wider
+mapping [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+The quoted denial supplies none of them. It tells us what did
+not begin with Mary while leaving us to establish whom she bore.
 
 ## Where the speakers need each other
+
+Suppose we give A the account of the birth and leave it to B to
+say who the Word is. Their [document list](../../sources/10-premises/case.json)
+is empty, so neither can borrow a missing premise from the letter.
+The dialogue records no exchange between Cyril and Nestorius.
 
 A grants that Mary bore the child in his humanity,
 `born(child,mary,human)`. The three places in
 [`born(Person,Person,Nature)`](../../casaubon/corpus.py#L37-L42)
 tell us who was born, to whom and in what respect. B grants that
-the Word is God, `god(word)`. Even if we accept everything both
-speakers have said, we still lack a reason to think that the child
-A speaks of is the person B calls divine.
+the Word is God, `god(word)`. We now know whom B calls God, but
+what reason have we to put the Word’s name where A has written
+`child`?
 
-Now B grants for the sake of argument that the child and the Word
-are the same person, `sameperson(child,word)`. B still says nothing
-about a birth. And A still has only the account of the birth, since
-each speaker’s commitments are private. Neither can draw on the
-other’s grants when answering alone.
+B supplies just that reason by granting, for the sake of argument,
+that the child and the Word are the same person,
+`sameperson(child,word)`. With this identification we can apply
+the first of the [two rules](../../casaubon/corpus.py#L68-L77),
+`birth`, to A’s account. Only the name in the first place changes.
+In `born(word,mary,human)` the mother is still Mary and the birth
+is still human. Now B’s earlier claim that the Word is God tells
+us why we can call Mary Mother of God. The rule `title` combines
+that claim with the Word’s human birth to give `theotokos(mary)`.
 
-Already the first of the [two rules](../../casaubon/corpus.py#L68-L77)
-needs both speakers. By `birth`, B’s identification lets us put the
-Word’s name in the first place of A’s statement, giving
-`born(word,mary,human)`. The mother is still Mary and the birth is
-still human. The rule `title` combines this first joint conclusion
-with B’s affirmation that the Word is God to yield `theotokos(mary)`.
+The speakers already need each other at the first step. B has
+identified the child without saying anything about a birth, while
+A has given an account of the birth without making the identification.
+Each speaker’s commitments remain private.
 
-Imagine giving each speaker a page just before A objects to the
-title. On it we write the speaker’s grants and everything that
-follows from them, keeping affirmations and denials distinct.
+Imagine giving each speaker a page at this point in the exchange,
+just before A objects to the title. On it we write the speaker’s
+grants and everything that follows from them, keeping affirmations
+and denials distinct.
 For grants G this list is called the [signed closure](../../casaubon/dialogue.py#L111-L140),
 written C(G). Here A and B stand for the grants on the two pages.
 
-No entry appears on both pages. In symbols, the intersection C(A) ∩ C(B)
-is empty. Even copying every entry from either page into one list,
-C(A) ∪ C(B), gives us just the three premises. A
-[pooled question](../dialogues/README.md#commands) lets us **reason
-from the combined list** for one turn. The five claims in C(A ∪ B)
-include two we could find on neither page, the Word’s human birth
-and Mary’s title.
+No entry appears on both pages, so the intersection C(A) ∩ C(B)
+is empty. Copying everything from the two pages onto one sheet
+gives us their union, C(A) ∪ C(B). We still have just the three
+premises. A [pooled question](../dialogues/README.md#commands)
+lets us **reason from the combined list** for one turn. The five
+claims in C(A ∪ B) include two we could find on neither page,
+the Word’s human birth and Mary’s title.
 
 ## Replay the original
 
@@ -114,16 +119,18 @@ are `OPEN` in the original. The table follows the subsequent questions
 | 12–14 | A adds `!theotokos(mary)` | Pool gets `BOTH` for the title and `OPEN` for `originates(mary,divine)` |
 | 15–16 | `pop` removes identity and the denial | Pool gets `OPEN` for the title |
 
-On line 12 A denies the very title the pair has just proved. The
-pooled question added nothing to A’s page, where the title was
-still open. Since A’s objection withdraws none of the premises of
-the proof, the pool can now both affirm and deny the title (`BOTH`).
+Why does A still get `OPEN` just before denying the title on
+line 12, when the pair has just proved it? Asking the pooled
+question left A’s own page unchanged. A’s objection in turn
+withdraws none of the premises of the joint proof, so the pool
+now has grounds both to affirm and to deny the title (`BOTH`).
 
-Cyril’s denial concerns the origin of divinity. Without that clause
-the pool has grounds for neither answer about origin (`OPEN`).
-The difference from `OPPOSED` in `431` marks the limits of the
-selected evidence and rules, leaving the wider historical question
-undecided.
+It matters here that A objects to the title itself. Cyril denies
+that Mary gave divinity its beginning. Neither speaker has supplied
+that clause, so on the question of origin the pool has grounds for
+neither answer (`OPEN`). The difference from `OPPOSED` in `431` marks
+the limits of the selected evidence and rules, leaving the wider
+historical question undecided.
 
 ### What does discharge remove?
 
@@ -214,16 +221,18 @@ A&B ? theotokos(mary)          # SUPPORTED
 | Shared | Both inputs and `theotokos(mary)` | Both inputs and `theotokos(mary)` |
 
 The right column gives the complete signed closure in each trial.
-Even knowing everything the pool can prove, we could never tell
-which speakers need each other. The intersection distinguishes them
-by keeping only what appears on both speakers’ pages.
+If we knew only what the pool could establish, we could never
+tell whether the speakers needed each other. The intersection
+reveals the difference by keeping only what appears on both
+speakers’ pages.
 
-Must speakers who agree on the title share a premise? In the
+Even finding the title on both pages would leave us wondering
+how it got there. In the
 [conversation proof note](../laws/Conversation.md#two-routes-to-the-title),
 A adopts `431` and infers the title, while B grants it outright.
-They share a conclusion without a single common grant. Even when
-two speakers use the same words, the meaning each gives them can
-make it hard to tell whether they share a premise.
+They share a conclusion without a single common grant. And before
+we credit two speakers with a common grant, we need to know whether
+they mean the same thing by the words they use.
 
 ## Who concedes that the Son is God?
 
@@ -283,16 +292,19 @@ Each speaker either reports (`~`) or grants (`+`) the claim.
 | `+` | `~` | SUPPORTED | OPEN | SUPPORTED | SUPPORTED |
 | `~` | `~` | OPEN | OPEN | OPEN | OPEN |
 
-The first two rows show what hangs on the sense of the concession.
-If the objectors grant divinity in Gregory’s sense, A can prove the
-title without B. Yet the only conclusion both can reach is `god(word)`,
-since B still lacks the birth. In the third row A can again prove
-the title alone, this time with no conclusion in common with B.
+In the first row A can repeat the claim about the Son and still
+need B to prove the title. If we take the objectors to concede
+divinity in Gregory’s sense, as in the second row, A can complete
+the proof alone. Even then the only conclusion both can reach is
+`god(word)`, since B still lacks the birth. In the third row A’s proof
+survives even when B merely reports the claim and the two have
+no conclusion in common.
 
-All three readings give the same pooled answer. Given the Word’s
-human birth, either speaker can supply divinity. Only when both
-merely report the claim does the proof fail. This is the direct
-birth case of [WordBirthObservations.reconstruct](../../agda/Pooling.agda#L272-L279).
+The pool gives the same answer in all three rows because either
+speaker can supply divinity once we have the Word’s human birth.
+Only when both merely report the claim does the proof fail. This
+is the direct birth case of
+[WordBirthObservations.reconstruct](../../agda/Pooling.agda#L272-L279).
 Any redistribution preserving the union of grants leaves its closure
 fixed. To judge who made the concession we must return to the exchange.
 
@@ -308,20 +320,25 @@ identifies the key `oration-29` and credits
 
 ## How many witnesses does a coalition need?
 
-B supplies two premises in the original proof. Should we count
-that as one contribution or two? In the
-[document search](../research/hidden-bridges.md) each of the 22
-mappings stands or falls as a whole, so `431` supplies all three
-premises together. Our deletion test lets us withdraw each separately.
-A reader who accepts part of an editor’s account falls between
-these extremes.
+Once A grants both the Word’s human birth and his divinity in
+the hypothetical trial, we can dispense with B altogether. In
+the original dialogue, withdrawing B’s testimony would cost us
+two premises at once, the Word’s divinity and the identification
+of the child. Should those premises count as one contribution or two?
 
-Suppose A and B keep their parts of the reduced dialogue and an
-editor E offers further evidence. Each letter after `#` marks a unit
-we can withdraw. B’s grants travel together, while E offers identity
-(I), divinity (D) and the Word’s human birth (W) separately. I and D
-repeat B’s grants on purpose. If the proof survives the loss of B,
-we can ask which of B’s premises it still needs.
+The deletion test let us withdraw them separately. At the other
+extreme, the [document search](../research/hidden-bridges.md)
+takes each of the 22 mappings as a whole. In that search we
+accept or set aside all three premises from `431` together.
+
+A reader who accepts only part of an editor’s account falls between
+these extremes. Suppose A and B keep their parts of the reduced
+dialogue and an editor E offers further evidence. Each letter
+after `#` marks a unit we can withdraw. B’s grants travel together,
+while E offers identity (I), divinity (D) and the Word’s human
+birth (W) separately. I and D repeat B’s grants on purpose. If
+the proof survives the loss of B, we can ask which of B’s premises
+it still needs.
 
 With W the editor can dispense with the identification altogether.
 The precedent for granting the Word’s human birth directly comes from
@@ -358,19 +375,19 @@ contribution.
 | ABIDW | 32 | 17 | AB, BW, DW, AID |
 | ABE | 8 | 5 | E, AB |
 
-AB is minimal in both rows because without editorial help the
-original witnesses need each other. BW and DW explain the difference.
-Both use the editor’s direct grant of the birth. In BW divinity
-comes from B, while in DW the editor supplies that premise too.
+Without editorial help A and B still need each other, which is
+why AB is minimal in both rows. To see why the rows differ, follow
+the editor’s direct grant of the birth, W. In BW it is B who supplies
+divinity, whereas in DW the editor supplies that premise too.
 Counting DW as two witnesses would turn one editor into two people.
 When we count by witness, E alone suffices.
 
-AID is minimal even though DW is shorter. Without W the editor
-needs A’s account of the birth, and A needs both I and D from the
-editor. No contribution can be spared. Withholding W thus leaves E
-unable to prove the title alone, while AB still proves it. Since no
-subset supplies a denial, every unsuccessful pool gives `OPEN` in
-this fragment.
+Withhold W and E can no longer prove the title alone, though AB
+still proves it. The editor now needs A’s account of the birth,
+and A needs both I and D from the editor. That makes AID minimal
+even though DW is shorter. No contribution to AID can be spared.
+Since no subset supplies a denial, every unsuccessful pool gives
+`OPEN` in this fragment.
 
 Now give A and B a single page on which to record what they can
 establish together. How much of it could E write independently?
@@ -421,11 +438,13 @@ python3.12 -B -m unittest tests.test_foundations_coalitions
 
 ## How much does a reply save?
 
-Suppose neither speaker can see the other’s page. Exchanging their
-private answers would tell them too little. In the original dialogue
-B’s identification changes the pooled verdict on Mary’s title while
-both private answers remain `OPEN`. How much of each page must the
-other speaker learn?
+We could tell whether B was needed because we could see every
+speaker’s page. Suppose A and B in the original dialogue can
+see only their own pages and want to find out whether together
+they can prove the title. Exchanging their private answers would
+tell them too little. Both answers remain `OPEN` when B identifies
+the child with the Word, yet that is the very moment the joint
+proof becomes possible.
 
 For messages sent **before hearing the other**, the
 [contextual equivalence theorem](../research/theory.md#the-smallest-report-for-arbitrary-pooling)
@@ -487,11 +506,13 @@ a partner without a denial can detect a difference in the other’s
 denial bit even when the positive sign holds. Exchanging the full
 reports meets the resulting bound.
 
-In the interactive protocol A sends the whole report first. B then
-answers the following questions in order, omitting each bit that
-A’s report has already settled.
+When B can wait to hear from A, we can shorten the exchange.
+A sends the whole report first. B then answers the following
+questions in order, omitting each bit that A’s report has
+already settled.
 
-1. Does B cover every gap? A full report settles this in advance.
+1. Does B cover every gap? If A covers all the positions, there
+   is no gap to fill.
 2. If N is allowed, does B deny the title? A’s own denial already
    settles the pooled negative sign whenever A gives it.
 
@@ -578,14 +599,17 @@ python3.12 -B -m unittest tests.test_structure_protocol
 
 ## What the proofs cover
 
-Proving that A cannot establish the title puts no denial on A’s
-page. In [Conversation.agda](../../agda/Conversation.agda#L84-L145),
+In counting the bits we allowed A to deny the title independently
+of anything either speaker could prove about the birth. The
+original exchange shows why the denial needs a place of its own.
+In [Conversation.agda](../../agda/Conversation.agda#L84-L145),
 `pooled` builds the proof from both speakers’ contributions, while
 `neither` rules out a proof by either alone. A lacks the premise
 about divinity and B the one about birth. Formally, `neither` maps
 a purported proof to the empty type, which has no inhabitants.
-This constructive negation concerns derivability. A’s denial on
-line 12 is a further commitment.
+This constructive negation concerns derivability. Proving that A
+cannot establish the title puts no denial on A’s page. A adds
+that commitment on line 12.
 
 We can follow the distinction through the certificates for the
 original exchange. [Answer 93](../../agda/Sessions.agda#L1437-L1439)
@@ -601,10 +625,16 @@ generator works backward from the question, using the same grants
 and rules. [Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes).
 The scope variation and controls are Python replays.
 
-What would we lose by saying that A and B agree to call Mary
-*Theotokos*? We would credit each with the very step for which
-they need each other. Only together can they say that Mary bore the
-Word in his humanity. Given the Word’s divinity, that step warrants
-the title without making Mary the source of divinity. Whether the
-title bears this reading in Cyril’s letter remains a question for
-the text.
+If we said that A and B agreed to call Mary *Theotokos*, we would
+credit each with the very step for which they need each other.
+Only together can they say that Mary bore the Word in his humanity.
+Given the Word’s divinity, that step warrants the title without
+making Mary the source of divinity. Whether the title bears this
+reading in Cyril’s letter remains a question for the text.
+
+The editor finds all three premises in Cyril’s letter. We could
+divide them between A and B because we chose what to give each
+reader. If we keep each document’s selected evidence together,
+the question becomes whether the witnesses themselves divide
+the work. Could we establish Mary’s title by reading several
+documents together when none of them could establish it alone?
