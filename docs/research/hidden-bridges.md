@@ -107,43 +107,47 @@ forward again, that same document supplies each successive
 conclusion by the definition of a guard. It may do so by a
 different argument from the one we traced.
 
-Conversely, if a rule has no guard, for each premise we can pick
+Conversely, if a rule has no guard, we can pick for each premise
 a document that supplies it but lacks the conclusion. Together
-they can apply the rule. This gives us a failure of the equality
-and tells us which documents to cite.
+these witnesses can prove something none can prove alone.
 
-A *certificate* records the evidence for either answer. Our finite
-ground Horn rules each list concrete premises (the *body*) and
-one conclusion (the *head*). We put each document’s closure in
-a row, using the **whole proposed program** of rules because
-another rule might give the same conclusion. Write $W(p)$ for
-the documents whose rows contain sign $p$. For a rule with
-premises $p_1,\ldots,p_k$ and head $q$, the two certificates
-take the following forms.
+How do we know a witness lacks the conclusion? If we stopped
+at `birth` on Cyril’s page, it would look as though we could
+establish that Mary bore the Word in his humanity yet had no
+grounds for calling her Mother of God.
 
-* **Guard.** A body position $i$ and a checked row for every document.
-  Every row containing $p_i$ must contain $q$. Even a premise with
-  no suppliers qualifies. A sign outside the body cannot qualify.
-* **Failure.** A document key $d_i$ for each position and a checked row for each
-  distinct key used. Row $d_i$ must contain $p_i$ and omit $q$. A key
-  may recur. The pool enables the rule while no member supplies its head.
+Each page becomes a row in a table, subject to two checks.
+Starting from the grants, we replay a *trace*, a list of rule
+names. Each step must find its premises already present and add
+a fresh conclusion. Cyril’s unfinished page would pass this check.
+To catch omissions we scan the **whole proposed program** of rules,
+since several routes may lead to the same conclusion. Whenever
+a rule’s premises appear in the row, its conclusion must appear
+too. Finding both the birth and the Word’s divinity would expose
+the missing title.
 
-In the registered collection the 22 rows give a guard for each
-of the 61 rules. How can we be sure the rows are accurate?
+A *certificate* records which rows to check and what to look for.
+Each ground Horn rule lists concrete premises (its *body*) and
+one conclusion (its *head*). Write $W(p)$ for the documents whose
+rows contain sign $p$. For premises $p_1,\ldots,p_k$ and head $q$,
+the two certificates take the following forms.
 
-A failure depends as much on what a document cannot prove as on
-what it can. Starting with the grants, we replay a *trace*, a list
-of rule names. Each step must find its premises already present
-and add a fresh conclusion. This justifies every entry by induction
-on the steps. To catch omissions we then scan every rule. Whenever
-its premises appear in the row, its head must appear too. Since
-the row contains the grants, induction on the length of a proof
-now puts every derivable sign in the row.
+* **Guard.** Choose a position $i$ in the body and check every row.
+  Every row containing $p_i$ must contain $q$. A premise with no
+  suppliers qualifies. A sign outside the body cannot qualify.
+* **Failure.** Give a document key $d_i$ for each position and
+  check one row per distinct key. Row $d_i$ must contain $p_i$
+  and omit $q$. One document may supply several premises.
 
-Together these checks identify the least closure, the set of
-exactly the derivable signs. A trace always exists here. Each
-fresh conclusion uses up one of the finitely many remaining signs,
-and when no rule can add another, the scan succeeds.
+<details>
+<summary>Why the two checks suffice and how much evidence they require</summary>
+
+Replay justifies every entry by induction on the steps. Conversely,
+since the row contains the grants and passes the scan, induction
+on proof length puts every derivable sign in the row. Together
+these checks identify the least closure. A trace always exists
+here because each fresh conclusion uses up one of finitely many
+signs. When no rule can add another, the scan succeeds.
 
 These two inductions connect the rows to the general proof in Agda,
 [Closure.Horn](../../agda/Closure.agda#L38-L87). An inclusion of
@@ -164,13 +168,32 @@ the equality of the two closures for every selection. Given the test,
 `necessary` proves the converse. The argument relating rows to proofs
 and the Python checker lie outside that formal proof.
 
-A guard requires checking every document, while a failure needs
-only the witnesses’ rows. With $n$ documents, $a$ possible signs
-(signed atoms), $m$ rules and $b$ premise occurrences in total,
-each row needs at most $a$ rule references. Sharing rows across
-rules gives a bound of $na$ references and $m$ premise choices for
-a positive certificate. A failure uses a rule identifier, $k$ keys
-and at most $\min(n,k)a$ references. These counts assume indices
+The registered rules have no cycles. A separate example with a
+cycle shows why a scan alone could let us invent a proof. Suppose
+$p\to q$, $q\to p$ and $q,!p\to r$. A grants $p$ and B grants
+$!p$. A can derive $q$, but B cannot start the cycle, so only
+together can they prove $r$. Adding $p,q,r$ to B’s row would
+conceal that failure. The row passes the scan, yet replay cannot
+justify the first step around the cycle. A’s bare grant passes
+replay but fails the scan because $q$ is missing.
+
+Adding $\varnothing\to q$ lets B derive $r$ alone. Now the
+unconditional rule itself witnesses failure. At $k=0$ the empty
+list of keys suffices. Although every document proves $q$, it
+follows even in the empty pool, where the union of the individual
+closures contains nothing.
+
+At the other extreme the bound of $k$ distinct keys is sharp.
+Suppose the sole rule has a fresh, ungranted head and each of its
+$k\ge 2$ distinct premises has a different sole supplier. Only
+a pool containing all $k$ can apply it.
+
+With $n$ documents, $a$ possible signs (signed atoms), $m$ rules
+and $b$ premise occurrences in total, each row needs at most $a$
+rule references. Sharing rows across rules gives a bound of $na$
+references and $m$ premise choices for a positive certificate.
+A failure uses a rule identifier, $k$ keys and at most
+$\min(n,k)a$ references. These counts assume indices
 with row boundaries understood.
 
 With indexed inputs and constant-time membership, replay and the scan
@@ -181,25 +204,11 @@ the choices. A failure adds $O(k)$ position checks. We can also
 recompute the rows to save transmitting them. Neither approach requires
 enumerating subsets or expanding shared derivations into trees.
 
-The bound of $k$ distinct keys is sharp. Suppose the sole rule has a
-fresh, ungranted head and each of its $k\ge 2$ distinct premises has a
-different sole supplier. Only a pool containing all $k$ can fire it.
-At $k=0$ the empty list already certifies failure. Even if every
-document proves the unconditional head individually, the head follows
-in the empty pool while the union of the empty family of closures
-contains nothing.
+</details>
 
-The collection’s rules contain no cycles, but the need for both
-checks on a row is clearest when a rule can lead back to its own
-premise. In a separate example, suppose $p\to q$, $q\to p$ and
-$q,!p\to r$. A grants $p$ and B grants $!p$. A can derive $q$,
-but B cannot start the cycle, so only together can they prove $r$.
-Adding $p,q,r$ to B’s row would conceal that failure. The enlarged
-row passes the scan, yet replay cannot justify the first step around
-the cycle. A’s bare grant has the opposite defect. It passes replay
-but fails the scan. Adding $\varnothing\to q$ lets B derive $r$
-alone, though now the unconditional rule witnesses failure at the
-empty pool.
+The 22 checked rows give a guard for each of the 61 registered
+rules. The proposed inference about the Spirit lets us see what
+a genuine failure looks like.
 
 ## Does the stricter reading need a third witness?
 
@@ -208,12 +217,11 @@ in 381](../../sources/catalog.json#L80-L94), the Holy Spirit receives
 worship together with the Father and the Son. Our reading of the
 [synodal letter of 382 to the western bishops, confession of the
 Trinity](../../sources/03-constantinople/case.json#L21-L31) supplies
-a different premise, that the Spirit is uncreated. Would a reader
-who accepted both premises have grounds to say that the Spirit
-shares the Father’s divine nature?
+the denial that the Spirit was created. Even with both premises
+and the rest of the collection, the registered rules leave OPEN
+whether the Spirit shares the Father’s divine nature.
 
-Under the registered rules even the whole collection leaves that
-question OPEN. The [experimental Spirit rule](theory.md#a-rule-invisible-on-every-individual-document)
+The [experimental Spirit rule](theory.md#a-rule-invisible-on-every-individual-document)
 allows one further step. From shared worship and the denial of
 creation we may infer that the Spirit shares the Father’s essence,
 `sameessence(spirit,father)`.
@@ -248,12 +256,12 @@ supply the count, but the letter already does that work. After
 we drop the *Tomus*, the witnesses in premise order are
 **`381`, `382`, `382`**.
 
-Replace the letter with the *Quicumque* and we need the *Tomus*
-back. These three documents form a *minimal support* for the
-conclusion under the strict rule alone. A support is a group
-that proves a sign, and it is minimal under inclusion if we
-cannot remove a member and still prove it. A shorter proof using
-the letter makes no difference to what we can remove from this group.
+In the original three, replace the letter with the *Quicumque*.
+Now only the *Tomus* supplies the count. Under the strict rule
+alone this group forms a *minimal support* for the conclusion.
+A support is a group that proves a sign. It is minimal under
+inclusion if removing any member leaves the rest unable to prove
+that sign, even when a different group needs fewer witnesses.
 
 Allow both rules together and we can again dispense with `362`,
 this time because the shorter rule applies. Crediting the strict

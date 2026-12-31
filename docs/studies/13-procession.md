@@ -313,38 +313,31 @@ of what *unum* contributes.
 
 ### Can we exclude “the Father alone” without saying “from the Son”?
 
-So far we have varied what readers take from the passage. Suppose
-they agree on both premises, N and J, but disagree about the step
-from “together” to “from the Son”. In the
-[comparison of two readings of Cyril](../research/theory.md#what-if-the-inference-itself-is-in-dispute),
-a reader who declines to infer suffering from crucifixion can still
-cite Cyril’s words about suffering. Augustine’s excerpt gives us
-no such second way to say “from the Son”.
+Suppose two readers agree on both premises, exactly one principle
+(N) and joint origin (J), but disagree about what follows from J.
 
-For one reader the catalog’s “Father and Son together” identifies
-two contributors. “From the Father” and “from the Son” each acknowledge
-a contribution without implying that either acts separately. This
-reader accepts both `jointfather` and `jointson`. A second reader
-hears *unum principium* as a description of the pair. The words
-*relative ad Spiritum Sanctum* specify the relation in which the
-pair is one, but supply no separate “from” clause for either person.
-This reader withholds both inferences.
+For the first reader, “from the Son” acknowledges the Son’s part
+in the Spirit’s origin without implying that he acts separately.
+The same holds for the Father, so this reader accepts both
+`jointson` and `jointfather`. The second reader points out that
+*relative ad Spiritum Sanctum* tells us in what respect the pair
+is one. Finding no separate “from” clause for either person in
+the excerpt, this reader withholds both inferences.
 
-Even for the second reader the pair includes the Son, so both
-accept `jointnotsole` and rule out “the Father alone”. Both also
-retain the exclusions warranted by an exact count. The difficulty
-for the second reader is to say what more the separate attributions
-would assert if “from” already means participation in any capacity.
-These are hypothetical choices about how to read the passage.
+The second reader still has to explain what a separate attribution
+would add if “from” means participation in any capacity. Yet even
+on this reading, the catalog’s “Father and Son together” includes
+the Son. Both readers therefore accept `jointnotsole` and exclude
+“the Father alone”, just as both exclude two principles on the
+strength of *unum*.
 
-The [reader model](../../casaubon/standpoints.py) keeps every other
-rule fixed. Each row gives both readers the same direct grants,
-pooling the indicated passages **before** comparing the readers.
-With all the rules the first reader supports both attributions in
-every row and opposes both sole origin and two principles. The table
-shows what the second reader can establish. These are also the answers
-on common grounds, since the first reader accepts every inference
-the second allows.
+Could another passage supply the missing words? For each row the
+[reader model](../../casaubon/standpoints.py) pools the passages’
+grants **before** comparing the two hypothetical readers. The first
+accepts every rule and can always affirm both attributions. The
+table gives the second reader’s answers. These are also the answers
+on common grounds because the two share every premise and all but
+the two disputed rules.
 
 | Passages | From Father | From Son | Father alone | Two principles |
 | --- | --- | --- | --- | --- |
@@ -353,36 +346,43 @@ the second allows.
 | Augustine5 + Quicumque | SUPPORTED | SUPPORTED | OPPOSED | OPPOSED |
 
 The first row reverses the difficulty we met with Participants.
-There we could affirm procession from the Son without ruling out
-the Father alone. Here we can rule out the Father alone and still
-lack grounds for either affirming or denying procession from the
-Son. John’s *a Patre* fills the gap for the Father. Only the creed
-also gives us *et Filio*.
+There we could affirm “from the Son” without ruling out “the Father
+alone”. Here we can rule out “the Father alone” while lacking grounds
+either to affirm or to deny “from the Son”. John’s *a Patre* helps
+only with the Father.
 
-The agreement in the last row can therefore conceal a disagreement
-about Augustine. On the distributive reading the creed gives us S
-directly, just as Cyril explicitly affirms suffering.
-Neither reader needs to infer S from J. On the collective reading of the creed
-[examined below](#does-the-quicumque-rule-out-the-father-as-sole-origin),
-the creed repeats J in place of F and S. Pooling it with Augustine
-then leaves both attributions OPEN for the second reader.
+In the last row both readers can cite *et Filio* for “from the Son”
+without settling their dispute about Augustine. That agreement
+depends on reading the creed distributively. On the
+[collective reading](#does-the-quicumque-rule-out-the-father-as-sole-origin),
+the creed repeats the claim of joint origin (J) in place of the
+separate attributions (F and S). Both remain OPEN for the second
+reader.
 
-This is an instance of the [permission argument](../../agda/Agreement.agda#L143-L218).
-When permissions are fixed in advance, limiting readers to the rules
-they accept gives the same conclusions as asking them to supply
-permission each time they use a disputed rule. For S in the last
-row there are two minimal sets of inputs that suffice. One consists
-of S alone, the other of J and permission to use `jointson`. In the
-first two rows we have only the route that requires permission.
+In the
+[comparison of two readings of Cyril](../research/theory.md#what-if-the-inference-itself-is-in-dispute),
+a reader who declines to infer suffering from crucifixion can
+cite Cyril’s own words about suffering. Augustine’s excerpt offers
+no such alternative. In the first two rows the only route to
+“from the Son” (S) requires both J and permission to use `jointson`.
+Only the first reader accepts that step, which is why the shared
+answer is OPEN even though we can count one route. The distributive
+reading of the creed adds a second route, S alone. Each set of
+inputs is *minimal* because no smaller part of it suffices.
 
-In general, a conclusion survives withdrawal of permissions exactly
-when some minimal set of inputs sufficient to prove it needs none
-of the withdrawn permissions. A proof from such a set still works.
-Conversely, we can discard unnecessary inputs from any surviving
-proof until we reach a minimal sufficient set, since the inputs
-are finite. Agda, the proof checker, verifies the equivalence of
-the two ways of handling fixed permissions. Python computes these
-comparisons separately from the proofs of the dialogue answers.
+The [permission argument](../../agda/Agreement.agda#L143-L218)
+explains why we can count permission as an input. Agda, the proof
+checker, verifies that when permissions are fixed in advance,
+requiring permission at each use of a disputed rule gives the same
+conclusions as restricting readers to rules they accept.
+
+A conclusion survives the withdrawal of permissions exactly when
+some minimal set of inputs sufficient to prove it avoids them all.
+Such a set still supplies a proof. Conversely, if a proof survives,
+we can remove inputs as long as the conclusion still follows.
+Since the inputs are finite, we reach a minimal set without ever
+restoring a permission. Python computes the reader comparisons
+separately from the proofs of the dialogue answers.
 
 ## Reproduction
 
@@ -711,12 +711,13 @@ the absence of its own count with a proof that uses the absence of
 both other counts to block the denial. All three rely on withholding
 the numeral even as we retain the collective reading.
 
-What would we look for in the argument to which *sic* refers?
+What would we look for in the argument to which *sic* points?
 Even if the editor has identified the pair correctly, we would
 want to know whether Augustine says of each person what he says
-of both. When we pool the passages, the creed’s *et Filio* lets us
-affirm the Son’s participation even if we leave that question about
-Augustine unanswered.
+of both. A reader who withholds `jointson` can still cite *et Filio*
+for the Son’s participation if the creed’s “from” applies to each
+name. If the creed too speaks of the pair collectively, neither
+passage gives that reader separate grounds for “from the Son”.
 
 Read as an exact count of principles of procession, *unum principium*
 already excludes two. What the numeral leaves unexplained is why

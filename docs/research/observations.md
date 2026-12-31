@@ -238,9 +238,12 @@ verdicts. The reader decides which mappings to admit.
 
 ## Does a rebuttal explain the plural?
 
-In Augustine the count stays fixed while the answer about the Son
-changes. Much the same difficulty arises even when two readers agree
-on every detail of a reported exchange. In the [local paraphrase of
+Both editors find one principle in Augustine, though only one
+includes the surrounding argument. In Samlai’s exchange with his
+visitors and students, we can keep every word of both replies and
+still disagree about what they explain.
+
+In the [local paraphrase of
 *Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
 Rabbi Samlai answers visitors who hear several gods in “let us make”
 (Genesis 1:26). He points to the singular verb and possessive in 1:27.
@@ -269,42 +272,39 @@ chosen test. It says nothing about denial or the audience’s satisfaction.
 | First pair alone | (1, 0) | (0, 0) |
 | Includes descendants | (1, 0) | (0, 1) |
 
-Consider the students. In both rows their reply scores 0 for
-rebuttal. To know whether it explains the plural we still need
-the editor’s decision about descendants. Even a record of **who
-received which rebuttal** leaves that decision hidden.
+Cover the last column. Within either row the rebuttal score
+identifies the reply. To recover its explanation score, always
+return zero in the first row and reverse the rebuttal score in
+the second. In neither row does a successful rebuttal explain
+the plural.
 
-Within either row the rebuttal score identifies the reply and so
-determines the explanation score. In the first row the explanation
-score is always zero. In the second it is the reverse of the
-rebuttal score. Neither procedure licenses inferring explanation
-from a successful rebuttal.
+Now hide the editor’s choice as well. Even if we know **who
+received which rebuttal**, the students’ zero could go with either
+explanation score. The same record would have to yield two answers.
 
-The difficulty in using one procedure across both rows has a simple
-test. On the cases we admit, let $R$ be the record we see and $E$
-the answer we want. We can recover the answer from the record
-alone, writing $E=h\circ R$ for a function $h$ on the image of $R$,
-exactly when
+This gives a general test. Let $R(x)$ be the record we see for
+case $x$ and $E(x)$ the answer we want. One procedure $h$ can
+recover the answer from the record alone ($E=h\circ R$) exactly when
 
 $$
 R(x)=R(y) \quad\Longrightarrow\quad E(x)=E(y).
 $$
 
-Equal records must give equal answers. Conversely, for a record
-$r=R(x)$ we can return $E(x)$ because every case giving $r$ requires
-that same answer. This fixes the procedure uniquely on the records
-that occur and requires nothing elsewhere. Two editors who can each
-recover the answers separately can thus share one procedure exactly
+Equal records must give equal answers. Conversely, if the condition
+holds, any case $x$ giving the record $r=R(x)$ supplies the same
+answer $E(x)$. This fixes $h$ uniquely on the records that occur
+(the image of $R$) and requires nothing elsewhere. Editors who can
+each recover the answers separately can share a procedure exactly
 when they agree wherever their records overlap.
 
 [`OnImage.criterion`](../../agda/Observations.agda) specializes the
 [reception theorem](../../agda/Manifestation.agda) to one record per
 case with no editorial label disclosed. `TwoAudiences.obstruction`
-uses the two rows as cases. If we credited the students alone with
-the rebuttal in both rows, the same proof would go through. Yet
-Samlai cites the singular while the visitors are still present.
-To check that attribution, the [finite check](../../tests/test_warrant_explanation.py)
-derives the scores for each reply separately and compares both columns
+uses the two rows as cases. The proof would still work if we
+mistakenly credited the students alone with the rebuttal in both
+rows. The [finite check](../../tests/test_warrant_explanation.py)
+therefore tests the attribution separately. It
+derives the scores for each reply and compares both columns
 in visitor–student order with the Agda definitions. Agda verifies the
 two resulting equalities, `first-pair` and `descendants`.
 
@@ -325,36 +325,37 @@ we rely on the linked local paraphrases. The editions were not consulted.
 
 ## A limit on the equivalence relation
 
-Samlai’s replies stay distinguishable by rebuttal whichever scope
-we give the plural. Can we still group readings by their answers
-when the editor’s choice changes **which readings tie**?
+Samlai’s replies always differ on rebuttal. They **tie** on
+explanation until we let the plural anticipate later births.
+Then only the students’ reply explains it. With three readings
+of a phrase, an editor’s choice can move a tie from one pair
+to another.
 
-Return to Constantinople II. This time keep anathema 10 intact
-and vary a single grant from anathemas 7–8. The exclamation mark
-in `!fusion` records a denial of fusion. The same denial helps
-establish union without fusion or division.
+Consider *one nature* at Constantinople II. Keep anathema 10 intact
+and vary just one premise from anathemas 7–8. The exclamation mark
+in `!fusion` records a denial that does two jobs. It rules out
+fusion (F) and helps establish union without fusion or division (U).
+The council’s count of two natures independently rules out an
+exact count of one (N).
 
-With the denial in place, fusion (F) and an exact count of one
-nature (N) tie at OPPOSED, while union (U) is SUPPORTED. Withhold
-it and we lose both the objection to fusion and a premise needed
-to establish union. U and F now tie at OPEN. The count of two
-natures still rules out one, so U and N remain distinguishable.
+With the denial, F and N tie at OPPOSED while U is SUPPORTED.
+Withhold it and U loses its support just as F loses its opposition.
+U and F now tie at OPEN, while N remains OPPOSED.
 
-If we grouped readings whenever they could tie, F would belong
-with N and U with F. Putting all three in one group would erase
-the distinction between U and N that survives both mappings.
-Thus “can tie under some mapping” fails the test of transitivity.
-Each mapping gives a partition, but no single partition captures
-all these possible ties.
+Grouping readings that “can tie under some mapping” would put F
+with N and U with F. All three would then belong together, although
+U and N differ on **both** mappings. This is where transitivity
+fails. Each mapping gives a partition, but the two ties depend on
+incompatible decisions about the same premise.
 
 ### When do local ties combine?
 
-Fix two claims and a selection of witnesses. We can guarantee a
-distinction only if **every permitted reading of the collection**
-leaves at least one witness that separates those claims. To show
-that the guarantee fails, we need a single permitted reading on
-which they tie at every witness. The verdicts can differ from
-witness to witness.
+At the council we tried to combine two ties in one fragment.
+Now fix **one pair of claims** and ask whether they can tie at
+every selected witness. The verdicts may differ between witnesses,
+but the editor must be able to obtain all the ties in a single
+permitted reading of the collection. Otherwise every permitted
+reading leaves at least one witness that distinguishes the claims.
 
 Consider the claims that there is one principle of the Holy Spirit
 and that Father and Son together are the Spirit’s origin. In

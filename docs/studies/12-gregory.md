@@ -302,96 +302,96 @@ healing.
 | Denial of healing | BOTH | OPEN | Direct grant |
 | Both denials | BOTH | OPPOSED | Direct grant and an available rule |
 
-The middle rows sound alike until we ask about the mind. A direct
-denial of healing can coexist with complete silence about the mind.
-An objection to assumption gives us the very premise we need to
-explain the denial by Gregory’s maxim.
+The middle rows give the same clash over healing. In the original
+trial we can trace the denial back to the objection about the mind
+because only the healing rule could have produced it. In the
+[direct counterfactual](../../agda/Healing.agda#L106-L118) Reader
+denies healing outright. Here `directConflict` establishes the clash
+while `noDenial` rules out any derivation of the objection.
 
-The [Healing proof note](../laws/Healing.md) gives the exact condition
-for working backwards from a denial of healing to a denial of assumption.
-For any fixed grants, [`invert` and `necessary`](../../agda/Healing.agda#L84-L104)
-show that **every local grant denying healing must yield a derivation
-denying assumption in that context**. A local grant is one the speaker
-supplies directly. Any reverse inference must work for it, and that
-is enough because the only other route, the healing rule, already
-requires the objection. Neither positive healing nor the maxim is a
-separate premise of the reverse inference.
-
-In the original trial the rule is the only possible source of the
-denial. In the [direct counterfactual](../../agda/Healing.agda#L106-L118),
-`directConflict` establishes the clash while `noDenial` rules out
-the objection to assumption. Yet excluding all direct denials would
-go too far. Compare the second and last rows. Both make the objection
-available, even though in the last row the [interpreter](../../casaubon/dialogue.py#L112-L134)
-displays the direct grant. We can recover a premise without knowing
+The last row shows why excluding all direct denials would go too far.
+Although the [interpreter](../../casaubon/dialogue.py#L112-L134)
+displays the direct grant, the objection is still among Reader’s
+premises. We can tell what evidence was available without knowing
 which proof the speaker used.
 
-Reader’s original hope invites a more ambitious inference. If denying
-assumption leads to a clash over healing, why can we not dismiss the
-objection and affirm that the Word took a human mind?
+For fixed grants, the [Healing proof note](../laws/Healing.md)
+shows exactly when we can infer a denial of assumption from a denial
+of healing. We must be able to derive the objection whenever the
+speaker denies healing directly. That condition suffices because the
+only other route already requires the objection. Neither the maxim
+nor an affirmation of healing is needed as a separate premise
+([`invert` and `necessary`](../../agda/Healing.agda#L84-L104)).
+
+The hope of healing gives Reader a reason to question the objection itself.
+If it forces us to deny the very healing we have granted, can we
+reject the objection and affirm that the Word took a human mind?
 
 <a id="change-the-meaning-of-negation"></a>
 
 ## What changes with constructive negation?
 
-In the dialogue a denial is a claim a speaker can make. Even if we
-can prove that Reader has no way to affirm a human mind, we have yet
-to hear Reader deny it. In [Reports](../../agda/Healing.agda#L9-L46),
-`undecided` rules out proofs of either sign in Reader’s initial
-context. It takes a new premise, `denyMind`, to produce the clash
-over healing recorded by `conflict`. For the letter, `author` draws
-directly on Gregory’s affirmation.
+In the original trial, withdrawing the objection removes the denial
+of healing. It gives Reader no new grounds for affirming a human mind.
+As `undecided` shows in [Reports](../../agda/Healing.agda#L9-L46),
+the maxim and the hope of healing support neither answer about the
+mind. Reader must add the denial as a separate premise, `denyMind`,
+to produce the clash over healing in `conflict`. The Author trial
+below admits that same denial alongside the affirmation that
+`author` draws from the wider letter.
 
-Now imagine that to deny a claim you must show how any proof of it
-would lead to an impossibility. In [Constructive](../../agda/Healing.agda#L48-L65),
+Suppose instead that denying a claim means showing how any proof
+of it would lead to an impossibility. In [Constructive](../../agda/Healing.agda#L48-L65),
 A says that the Word assumed a human intellect and H that the intellect
-is healed. A refutation of A, written ¬A, is a function A → ⊥. The
-arrow says what the function takes as input and what it must return.
-Since ⊥ has no elements, a proof of A and such a function cannot
-coexist. The Author trial below shows how freely the dialogue admits
-both signs of the same claim.
+is healed. A refutation of A, written ¬A, is a function A → ⊥. It
+takes a proof of A and must return an element of ⊥, which has none.
+A proof and a refutation can no longer coexist.
 
-On this reading the maxim itself becomes a function m of type
-¬A → ¬H. Suppose we have a proof h of healing. Anyone offering a
-refutation n of assumption would give us, by the maxim, a refutation
-m(n) of healing. Applying it to h gives the impossibility m(n)(h).
-We have thus refuted any proposed refutation of A. This is the
-double negation **¬¬A** proved by `cannotOmit`.
+The maxim now turns a refutation of assumption into a refutation
+of healing. Write m for this function (¬A → ¬H). Given a proof h
+of healing, we can rule out any proposed refutation n of assumption,
+since applying m(n) to h would give the impossibility m(n)(h).
+What we have proved is that **no refutation of A can stand**.
+This is the double negation ¬¬A in `cannotOmit`.
 
-Could A and H mean that Reader can prove the corresponding affirmations
-from the initial grants? [`noConstructiveMaxim`](../../agda/Healing.agda#L120-L124)
-rules out the maxim on that interpretation. We know from `undecided`
-that Reader cannot prove the mind claim, yet Reader can prove healing
-by citing the grant. The proposed function would turn the first
-result into a refutation of the second before anyone had raised an
-objection. Reader can grant the signed maxim even where no such
-function exists.
+A proof of A itself would take one more step. If we can decide A,
+producing either a proof or a refutation, only the proof remains
+possible (`recover`). More generally, the ability to pass from ¬¬A
+to A is called *stability* (¬¬A → A). With healing in hand, stability
+takes us from the result of `cannotOmit` to A. For fixed A and H,
+`H → Stable A` is the
+[exact condition](../laws/Healing.md#what-if-healing-means-just-the-healing-of-the-intellect)
+for recovering A from **any** constructive maxim and proof of healing.
 
-With the constructive maxim and a witness of healing, what would
-take us the last step from ¬¬A to A? A decision for A suffices by
-`recover`, since the negative answer is now impossible. For this
-particular A and H the [exact condition](../laws/Healing.md#what-if-healing-means-just-the-healing-of-the-intellect)
-for recovery from **any** constructive maxim and healing is
-`H → Stable A`. In other words, once we have healing we must be able
-to pass from ¬¬A to A. That ability is called stability (¬¬A → A).
+Conversely, suppose we can recover A this way. Given h and a proof
+d of ¬¬A, we can construct a maxim ourselves. Any refutation n of A
+already leads to the impossibility d(n), whatever proof of healing
+we offer. Using this maxim and h to recover A gives us stability
+whenever we have healing.
 
-Given h, this condition supplies the step we need after `cannotOmit`.
-Conversely, given h and a proof d of ¬¬A, we can form a maxim sending
-n and any healing witness to d(n). Recovery with this maxim and h
-yields A. Even in Reader’s initial context affirmative derivability
-of the mind claim is stable, but stability cannot supply the missing
-function ([`noSignedRecovery`](../../agda/Healing.agda#L125-L170)).
+Recovery for *every* A and H is [equivalent to double-negation elimination](../../agda/Healing.agda#L67-L82),
+which allows that last step for any A. To see why uniform recovery
+implies this principle, take H to be the unit type. Its single
+element supplies h in the preceding argument, whatever A may be.
 
-Uniform recovery for arbitrary A and H is [equivalent to double-negation elimination](../../agda/Healing.agda#L67-L82).
-Elimination takes us from ¬¬A to A. For the converse we take H to be
-the unit type, which has a single element. Ignoring the unit argument
-turns any proof of ¬¬A into a maxim, so uniform recovery yields A.
+Why can’t Reader use this argument? Try taking A to mean that
+**Reader can prove** the mind claim from the initial grants, and H
+that Reader can prove healing from them. Now `undecided` gives us a
+refutation of A, while Reader’s own grant proves H. A constructive
+maxim would refute H at once, before anyone raised the objection.
+So no such function exists ([`noConstructiveMaxim`](../../agda/Healing.agda#L120-L124)).
 
-Gregory’s own logical commitments remain open. We can read his list
-in §21 without settling them, since he names the mind alongside the
-soul. On the distributive reading of the letter, the conditional
-explains why that detail matters for us. The very faculty left out
-would remain unhealed.
+The missing step comes before stability even enters the argument.
+Indeed, A is stable here because any proof of ¬¬A would contradict
+our refutation of A. Even so, Reader’s signed grant of the maxim
+cannot supply the missing function
+([`noSignedRecovery`](../../agda/Healing.agda#L125-L170)).
+
+We can leave Gregory’s own logic undecided. In Oration 30 §21 he
+names the mind alongside the soul, so we need no argument from
+healing to learn what he thought the Word assumed. On the distributive
+reading of Letter 101, the maxim explains what we would lose if the
+Word had left the mind out. Our power of thought would remain unhealed.
 
 ## Replay the argument
 

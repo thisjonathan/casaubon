@@ -911,57 +911,67 @@ the problem.
 ### When can a partner complete a proof?
 
 The [constructed exchange](../../sources/10-premises/README.md)
-divides the argument of Cyril’s second letter between two speakers
-who adopt no documents. A grants only the child’s human birth $H$.
-B grants the Word’s divinity $D$ and temporarily supposes the child
-identical with the Word ($I$). At the start of that supposition,
-before A denies the title, each speaker separately leaves it OPEN.
-Together they establish both the Word’s human birth and the title.
+divides the argument for *Theotokos* in Cyril’s second letter
+between two speakers who adopt no documents. A grants only the
+child’s human birth $H$. B grants the Word’s divinity $D$ and
+temporarily identifies the child with the Word ($I$). During that
+supposition, before A denies the title, each speaker alone leaves
+it OPEN. Together they can attribute the birth to the very person
+B calls divine, establishing the title.
 
 On the five atlas questions B’s $\{I,D\}$ looks like the empty
-record under every restriction. Replacing B with that record
-would leave both birth and title OPEN for the pool. The difference
-appears because A can offer $H$ alone. In the atlas every record
-containing $H$ also contains $I$ and $D$, even after unions and
-intersections.
+record under every restriction. Yet with an empty record in B’s
+place, the pool leaves both birth and title OPEN. A exposes the
+difference by offering $H$ alone.
 
-To **pool first and then compare**, take the [response row](#how-much-must-accompany-the-conclusions)
-as $v$. By the pooling theorem the row suffices exactly when equal
-rows remain equal after pooling with any admissible partner. For
-arbitrary retention we can test this on proof profiles.
+In the atlas A cannot make that offer. Every fragment granting $H$
+also grants $I$ and $D$. Unions and intersections preserve that link.
+Attributing the birth to the Word requires only $I$ and $H$, yet
+the smallest available record containing both already includes the
+divinity premise for the title. The two arguments have the same
+**threshold**, $\{I,H,D\}$.
 
-Allow a finite family $L$ of records drawn from $V$, including
-$\varnothing$ and $V$ and closed under union and intersection.
-Any member can be a partner. Later tests still cover **all**
-subsets of $V$ with questions and rules fixed. Which grants must
-accompany a minimal support $m$? The grants common to all
-allowed records containing it form its **threshold**.
+Let any member of a finite family $L$ of records over $V$ serve as
+a partner. Assume $L$ includes $\varnothing$ and $V$ and is closed
+under union and intersection. For each minimal support $m$, its
+threshold collects the grants common to all records containing it.
 
 $$
 t_m=\bigcap\{A\in L:m\subseteq A\}
 $$
 
-Because $L$ is closed under intersection, this is itself the least
-such record. Testing for $m$ on $L$
-amounts to testing for $t_m$. The threshold describes permitted
-assignments independently of what follows from $m$.
+Since the intersection belongs to $L$, $t_m$ is the least allowed
+record containing $m$. A proof profile marks which minimal supports
+a record contains and thus which thresholds it meets.
 
-Can partners divide the threshold between them? Split it wherever
-possible and keep the maximal indivisible pieces.
+To **pool first and then compare**, let the listener retain **any**
+subset of $V$ after pooling, with questions and rules fixed. The
+[response row](#how-much-must-accompany-the-conclusions) for these
+tests carries the same information as the pooled profile. Taking
+that row as $v$ in the pooling theorem, we must distinguish two
+records whenever a partner can complete a threshold with only one
+of them. How can the partners divide the work?
 
-**Maximal join-irreducible components.** A nonempty member $j$ of
-$L$ is join-irreducible if it cannot be written as the union of two
-strictly smaller members. For each threshold take all maximal such
-members contained in it. Two records give identical profiles after
-every admissible pool **if and only if** they contain exactly the
-same components across all thresholds.
+**Maximal join-irreducible components.** A nonempty record $j$ in
+$L$ is *join-irreducible* if it cannot be written as the union of
+two strictly smaller allowed records. The birth threshold in the
+atlas is one example, since whoever supplies $H$ supplies the rest.
+List all irreducible records inside a threshold and discard any
+properly contained in another on the list. Those left are its
+maximal components.
 
-Splitting terminates by finiteness, so each threshold is the union
-of its maximal components. A component found in a pool must come
-intact from one partner. Indeed, if $j$ lies in $A\cup X$, then
-$j=(j\cap A)\cup(j\cap X)$. Both pieces belong to $L$, so one must
-be all of $j$. Component flags thus combine by OR, and a threshold
-is present when all its components are present.
+Two records give identical profiles after every admissible pool
+**if and only if** they contain exactly the same components across
+all thresholds.
+
+Split a threshold into smaller allowed records wherever possible.
+Finiteness ensures that splitting stops. Each nonempty piece left
+lies in a maximal component, so the components together recover the
+threshold. If a component $j$ lies in a pool $A\cup X$, then
+$j=(j\cap A)\cup(j\cap X)$. Both parts are allowed records, so
+irreducibility forces one partner to supply $j$ intact. We can
+therefore combine component flags by OR and mark a threshold when
+all its components are present.
 
 Conversely, a partner can test for one component by offering the
 union of all the other maximal components of that threshold, or
@@ -979,26 +989,21 @@ The profiles agree until the partner just constructed separates
 them. This criterion and the conditional bound are paper arguments
 extending the scope of the Agda results cited above.
 
-In the atlas, $\{I,H\}$ for birth and $\{I,H,D\}$ for the title
-have the same threshold $\{I,H,D\}$. It is irreducible
-because any member supplying $H$ supplies the rest. The
-[calculation](../../tests/test_retained_profile.py) finds every
-required component among the thresholds. The criterion therefore
-lets us use the same 216 profiles for pooling before comparison.
+In the atlas the [calculation](../../tests/test_retained_profile.py)
+finds every required component among the thresholds, so the same
+216 profiles suffice for pooling before comparison. Suppose we keep
+the registered reading and add a version of the projected letter
+that grants the Word’s human birth $W$ directly. The comparison
+with 1994 changes, but the 288 profiles of the enlarged family of
+432 presentations still suffice for pooling.
 
-Two changes bring out what that number measures. Recording $W$
-directly in the projected letter **alongside** the registered reading
-alters the comparison with 1994. The enlarged family has 432
-presentations and 288 profiles, but all 288 still suffice for pooling.
-Allowing a speaker to offer just $\{H\}$ instead leaves the number
-of profiles at 216. Yet among the resulting 456 presentations we
-now need 360 classes for pooling before comparison.
-
-Offering $\{H\}$ alone splits the old birth threshold into $\{H\}$
-and $\{I,D\}$. Neither part is a threshold for these questions.
-Both $\{I,D\}$ and the empty record were already available. A’s
-freedom to offer the birth alone forces us to distinguish them
-without any change to the letter or the rules.
+Allowing A to offer $\{H\}$ alone instead leaves the number of
+profiles at 216. Yet the birth threshold splits into $\{H\}$ and
+$\{I,D\}$, neither a threshold for these questions. B’s record
+and the empty record were available all along. A’s offer now
+distinguishes them, without changing the letter or the rules.
+Across the resulting 456 presentations we need 360 classes for
+pooling before comparison.
 
 ### Constructing the classes without a table of partners
 

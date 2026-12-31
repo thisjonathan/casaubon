@@ -231,55 +231,51 @@ and the denial of creation together. Either pairing succeeds.
 **If we require a count of one essence as well, 381 and 382 still
 suffice, but 381 and the Quicumque need a third witness.**
 
-Before asking whom that count includes, it helps to see just where
-the two creeds and the letter already agree. In particular, when
-the Greek creed speaks of shared essence, whom does it name?
+Before applying either rule, we need to distinguish counting one
+essence from naming two who share it. Whom does the Greek creed name?
 
 ### Can one article of the creed sustain both comparisons?
 
-The Son clause relates the Word to the Father by essence. That is
-where we must look for the creed’s agreement with the letter of 382.
-The Spirit clause tells us who receives worship with Father and Son.
-It gives no count of essences, and to carry the affirmation of shared
-essence over from the Son clause would change its subject.
+In the **Son** article the creed agrees with the letter of 382 that
+the Word shares the Father’s essence. To extend that claim to the
+Spirit would change its subject. The **Spirit** article speaks of
+shared worship and gives no count of essences.
 
-For agreement with the Quicumque on procession from the Father we
-must cite the **Spirit** clause. Nor can we get a count from the
-[Latin Spirit clause](https://sourcebooks.fordham.edu/source/quicumque.asp)
-in the [Quicumque mapping](../../sources/13-procession/case.json#L13-L22).
-Whether we take the two sources of procession separately or together,
-the denial of creation leaves the number of essences undecided.
+Yet only the Spirit article agrees with the [Latin Spirit clause](https://sourcebooks.fordham.edu/source/quicumque.asp)
+on procession from the Father. Whether we take Father and Son
+separately or together as sources, the denial of creation in the
+[Quicumque mapping](../../sources/13-procession/case.json#L13-L22)
+leaves the number of essences undecided.
 
-Each comparison has a precise citation in 381, yet no one article
-serves for both. This is the simplest case of the
+Each comparison has a citation in 381, but no single article serves
+for both. This is the simplest case of the
 [fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection).
-We can see the effect by tracing a path of agreements. From the Son
-article we reach the letter by shared essence. From the letter we
-reach the Quicumque by the denial that the Spirit was created.
-Procession from the Father takes us back to the creed, **in a
-different article**.
+Because the letter and the Quicumque both deny that the Spirit was
+created, we can trace a path from the Son article to the letter,
+on to the Quicumque and back to the creed **in a different article**.
 
-Citing the creed as a whole closes the path into a loop. For these
-three claims the [merger argument](../research/agreement-topology.md#which-loops-survive-a-merger)
-explains why the loop is independent. The path already connects the
-two articles, yet no other witness supplies both shared essence and
-procession from the Father. Joining the articles adds one loop
-without adding a premise.
+Citing the whole creed brings the two ends of the path together.
+For these three claims the [merger argument](../research/agreement-topology.md#which-loops-survive-a-merger)
+explains why we gain one independent loop without adding a premise.
+The articles were already connected by the path, and no other witness
+supplies both the Word’s shared essence with the Father and the
+Spirit’s procession from him.
 
 ### What if we admit every question?
 
-Perhaps some fourth claim unites all three witnesses. Imagine drawing
-a line between any two documents that agree on a conclusion. Whenever
-three agree on the same conclusion, fill in their triangle. A loop
-counts as independent here if it cannot be built from the boundaries
-of filled triangles and the other loops already counted.
+Could a fourth claim unite all three witnesses? Draw a line between
+two documents whenever they agree on a conclusion. If three agree
+on one conclusion, fill in their triangle. Several filled triangles
+can also cover a loop. Where two triangles meet, their common side
+cancels, leaving only the outer edges. A loop counts as independent
+if we cannot build it from the outlines of filled triangles and the
+other loops already counted.
 
-Across **all 65 reachable affirmations and denials** the circuit
-through 381, 382 and the Quicumque gives the only independent loop
-among the 22 documents. Can we trace it back to agreements between
-passages? Exactly when the two articles of 381 stay together. Every
-other document may be divided along its registered boundaries in
-any way.
+Across **all 65 reachable affirmations and denials** among the 22
+documents, the circuit through 381, 382 and the Quicumque gives the
+only independent loop. We can trace it back to agreements between
+passages exactly when the two articles of 381 stay together, however
+we divide the other documents along their registered boundaries.
 
 The [check over the field of two elements](../../tests/test_passage_scale.py)
 covers 259,840 groupings of 37 passages by considering two extremes.
@@ -298,27 +294,37 @@ It still counts when we return to all the documents’ conclusions,
 since no filled triangle contains the line from the letter to the
 Quicumque.
 
-Consider two ways of extending the Latin reading. The wider
-[Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp)
-names Father, Son and Spirit before *una est divinitas*. Recording
-one divine essence preserves the loop, since the Greek creed gives
-no such count. Recording specifically that Father and Son share an
-essence fills it, since all three witnesses would then agree on
-that claim. Which reading does the preceding list of names warrant?
+In the wider [Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp),
+Father, Son and Spirit appear before *una est divinitas*.
+If we record one divine essence, the Quicumque agrees with both
+the letter and Alexandria in 362 on the count. Their filled
+triangle now includes the very line we relied on.
 
-Whether the two creeds share a premise at all turns on how we read
-the Latin *a Patre et Filio*.
-Reading the complements separately gives both creeds the same premise
+To see why the loop survives, mark the four lines from the Quicumque
+to witnesses that affirm procession from the Father. These lead to
+381, John, Florence and Augustine. None of the four gives the count
+or denies that the Spirit was created. A filled triangle that uses
+one marked line must therefore rest on agreement about procession
+and use a second marked line. Cancelling sides in pairs can never
+leave just **one** marked side. Our loop has exactly one, from the
+Quicumque to 381.
+
+Does the list of names warrant saying specifically that Father and
+Son share an essence? On that reading all three witnesses affirm
+the same relation, filling the triangle at once.
+
+Returning to the Spirit clause alone, we can read the two complements
+in *a Patre et Filio* separately. Both creeds then share a premise
 about the Father. Taking them together as a single grant of joint
-origin puts the Quicumque alongside Florence and Augustine in the
-[procession comparison](#could-the-creed-leave-procession-to-inference).
+origin puts the Quicumque alongside Florence and Augustine
+in the [procession comparison](#could-the-creed-leave-procession-to-inference).
 All four witnesses still agree with 381 in conclusion, but only John
 now shares its premise. The circuit through the Quicumque survives
 only when we compare conclusions.
 
 The [passage comparison](../../tests/test_warrant_scope_381.py)
-turns on how we read the Latin and how much of the Greek creed one
-citation covers. Even a circuit of shared premises cannot show that
+thus depends on both the sense of the Latin and the extent of the
+Greek citation. Even a circuit of shared premises cannot show that
 the bishops followed Gregory’s argument from procession or took
 worship to reveal what the Spirit is.
 

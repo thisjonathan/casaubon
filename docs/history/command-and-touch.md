@@ -500,77 +500,74 @@ the earlier possessive can establish.
 
 ### Can the possessive make a difference to the gloss?
 
-Consider the two readings of “his essential activity” at 85C–88A.
-One reader assigns it to divinity, the other to the flesh on the
-strength of the bodily parallel in 8. Both take “his” to refer to
-Christ and agree that his hand moved humanly. If they suspend the
-inference from the iron and make no further concessions, their
-answers about divine reference coincide. Both early passages leave
-it open and both later passages affirm it.
+Two readers of *Opusculum* 7 (85C–88A) agree that “his” refers
+to Christ and that his hand moved humanly. One takes “his essential
+activity” to mean the divine activity that restored the girl to life.
+The other, persuaded by the bodily parallel in 8, assigns it to the
+flesh. With the inference from the iron suspended and no further
+concessions, both leave divine reference open in the early works
+and affirm it in the later ones.
 
-Let both readers now infer what Cyril names from what gave life.
-Only in 7 do their answers diverge. There the first reader has
-identified the power and the second has yet to do so. Since both
-still lack that premise in 8, asking only whether the gloss holds
-throughout would miss the difference.
+At 85D–88A both learn from the concurrence of command and touch
+that the two activities are united. Whether Cyril names them
+together remains open. Taking the lesson to settle that question
+would give both readers the joint gloss. Neither this inference
+nor the early prohibitions distinguish them.
 
-Neither the early prohibitions nor the inference from the lesson
-of union distinguishes these readers. Even the first must reckon
-with the joint gloss at 85D–88A. An explicit identification with
-the Father’s activity, such as the dossier finds at 344A–D, would
-give that reader independent grounds for the divine gloss. The
-selection from 7 offers none.
+If both infer what Cyril names from what restored the girl to life,
+**their answers diverge in 7 alone**. The divine reading of “his
+essential activity” identifies one power in command and touch.
+The bodily reading leaves that question open, and 7 offers no
+independent identification with the Father’s activity such as the
+dossier finds at 344A–D. Since neither reader has identified the
+power in 8, asking whether the divine gloss holds throughout would
+hide the difference.
 
-There is a limit to this test. Replace the first reader with one who
-reserves judgment on the essential activity. That reader alone could
-still adopt the divine reading. Offering it to both would ask the
-second reader to retract the human reading. **No common addition**
-that respects both commitments can now distinguish their answers
-about divine reference. Yet they already differ over whether the
-essential activity in 7 belongs to the flesh. The choice of question
-determines which disagreement comes into view.
+Compare the reader who favors the bodily reading with someone who
+reserves judgment. They already differ over whether the phrase
+attributes the activity to the flesh. Yet **no common addition**
+in this trial separates their answers about divine reference.
+The only route so far to one power in 7 requires the divine reading
+of the phrase. The undecided reader could adopt it, but the other
+would have to retract the bodily reading.
 
-The [argument from outstanding premises](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
-applies with one restriction. An addition must be compatible with
-both readers’ commitments. Wherever their answers differ, keep only
-what completes a minimal proof of the affirmation or denial available
-to one reader alone. Removing the rest can neither give that proof’s
-conclusion to the other reader nor introduce rival assignments.
-Conversely, any such addition that leaves the other reader without
-that conclusion distinguishes them. We can thus test each request
-against both readings before minimizing across works and signs.
+How little must an editor add to reveal a disagreement? If the
+editor may offer any combination of assumptions both readers can
+accept, the [argument from outstanding premises](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
+applies. Wherever one reader alone can affirm or deny a claim,
+keep just what completes one minimal proof of that affirmation or
+denial. Dropping the rest cannot give the other reader the missing
+conclusion or introduce incompatible readings. Conversely, any offer
+that completes such a proof for one reader alone distinguishes them.
+We can thus check each offer against both readers and keep only the
+minimal ones across all works, affirmations and denials.
 
-That argument assumes that the editor may offer the smaller proof
-on its own. To see why this matters, keep the reader who takes “his
-essential activity” as divine and compare that reader with one who
-reserves judgment. As before, letting the power determine the referent
-suffices by itself to separate their answers in 7. But suppose the
-editor offers that step only together with the divine reading of
-“his essential activity.” The second reader can now make the very
-inference that distinguished the first. Their answers coincide in
-all four works because the convention has settled the disputed reading
-for them.
+Suppose instead that the editor offers two assumptions only as a
+pair. Compare the undecided reader this time with the reader who
+takes “his essential activity” as divine. Letting power determine
+meaning would again separate them in 7. If the offer includes the
+divine reading of the phrase, the undecided reader gains the missing
+premise. The two now agree in all four works.
 
-Suppose instead that the only offer couples the same step with the
-broad reading of the prohibition at 85D–88A. Both readers now have
-grounds to oppose divine reference in 7, yet the first alone also has
-grounds to affirm it. The whole pair is the smallest permitted addition
-that distinguishes them. Counting only unopposed affirmations would
-miss the difference. As in the [argument about admissible assignments](../research/theory.md#when-do-shared-permissions-force-a-clash),
-we must ask which proofs each complete offer supplies before discarding
-larger offers. Neither editorial convention settles how Maximus himself
-understood the prohibition.
+Pair the same inference instead with a broad reading of the prohibition
+at 85D–88A. Both readers now have grounds to oppose divine reference
+in 7, but the reader who began with the divine reading can also
+affirm it. Counting only unopposed affirmations would miss the
+difference. The whole pair is the smallest permitted offer that
+reveals it. As in the [argument about admissible assignments](../research/theory.md#when-do-shared-permissions-force-a-clash),
+we must check what each complete offer proves before discarding
+larger offers. Neither convention tells us how Maximus understood
+the prohibition.
 
 ### Can cooperation establish identity of power?
 
-The objection about the voice concerned what the body does.
-A reader persuaded by the bodily parallel in 8 can still ask
-where the hand gets its power. At 85C–88A the flesh gives life
-because it is united to the Word (`coworker`), while the command
-displays divinity and the touch humanity (`division`). Suppose
-the united flesh conveys **the very divine power displayed in
-the command**. The reader can now identify the power without
-revising the interpretation of “his essential activity.”
+For the reader who assigns touch and voice to the flesh, the
+possessive leaves the source of the hand’s power unexplained.
+The rest of the passage offers another way to identify it.
+At 85C–88A the flesh gives life because it is united to the Word
+(`coworker`), while the command displays divinity and the touch
+humanity (`division`). Suppose the united flesh conveys **the very
+divine power displayed in the command**.
 
 This step is the editor’s. Cooperation could mean simply that
 distinct activities concur. We would need to see whether Maximus
@@ -578,10 +575,11 @@ attributes the command’s own efficacy to the touch at 85C–88A.
 Neither the list of proper acts nor the separate claim that the
 singular teaches union (`union`) supplies that link.
 
-The last row of the table changes because the reader now has a
-second way to establish common power in 7. By the [shared permissions criterion](../research/theory.md#when-do-shared-permissions-force-a-clash),
-cooperation there and the inference from the iron in 8 together
-suffice for common efficacy throughout, even on the bodily reading.
+This second argument in 7 changes the last row of the table comparing
+readings of the iron. By the [shared permissions criterion](../research/theory.md#when-do-shared-permissions-force-a-clash),
+cooperation in 7 and the inference from the iron in 8 together
+establish common power throughout, even for a reader who retains
+the bodily reading of “his essential activity.”
 **Both glosses remain open in 7.** Unopposed divine reference would
 also require the inference from power to meaning and a narrower
 reading of both early prohibitions.

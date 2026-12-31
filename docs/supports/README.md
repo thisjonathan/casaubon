@@ -417,42 +417,44 @@ the required signs.
 
 ## Can Chalcedon supply what Cyril’s letter has lost?
 
-If “Cyril II, union and birth” drops out of `431`, we still have the
-child’s suffering. The [final confession at Chalcedon](../../sources/05-chalcedon/case.json)
-(`451`, “Definition, final confession”) supplies the identity of the
-child with the Word. As long as the reader accepts `passion`, the two
-fragments together recover the attribution that neither can now make
-alone. Before the loss, `431` sufficed by itself. Reducing the proofs
-to minimal sets of documents at that point would discard the very
-argument we need after the loss.
+Without “Cyril II, union and birth”, Cyril’s second letter (`431`)
+still tells us that Mary’s child suffered. The
+[final confession at Chalcedon](../../sources/05-chalcedon/case.json)
+(`451`, “Definition, final confession”) identifies that child with the
+Word. Together the fragments let us infer by `passion` that the Word
+suffered in the flesh. Neither alone now suffices.
 
-Across the collection, suppose we again allow at most one passage loss
-and one rule omission from `cross` and `passion` in each trial.
-**Chalcedon appears in none of the five minimal sets** that survive
-every such trial. It can replace the identification,
-but it cannot replace the suffering clause. If that clause is lost
-and the reader withholds `cross`, only a direct assertion will do.
-The twelfth anathema and Gregory’s letter together give us two such
-assertions, so one always remains. With just one of the two, we must
-allow for the loss of its passage. We then need `431` when the reader
-withholds `cross` and either `553` or `Leo28` when the reader withholds
-`passion`. These choices give the four minimal triples. Reading Leo’s
-*dicitur* as mere report would remove the two triples that rely on
-his letter while leaving the pair intact.
+Suppose we must choose from the whole collection **before the loss**.
+Each trial can cost us at most one passage and at most one inference
+(`cross` or `passion`). If we lose the passage on the child’s suffering
+and the reader rejects `cross`, knowing who the child is no longer
+helps. We need direct testimony to the Word’s suffering. Cyril’s
+twelfth anathema and Gregory’s letter form a minimal pair. Either
+assertion can be lost, but never both at once.
 
-The [minimal passage and rule requirements](../provenance/README.md#which-of-the-four-proofs-can-decide-the-verdict)
-let us keep Chalcedon’s contribution in view. Any proof needing a
-subset of another’s inputs survives whenever the other does, so we
-can keep just the minimal requirements. **First discard proofs that
-use a withdrawn input. Only then list the documents each surviving
-proof needs.** A pool succeeds in that trial exactly when it contains
-one of those lists. As before, combine trials by taking unions and
-discarding strict supersets.
+With just one direct witness we need help only if its passage goes.
+**That loss leaves Cyril’s second letter intact.** If the reader
+rejects `cross`, the letter supplies both premises of `passion` without
+help from Chalcedon. If the reader rejects `passion`, we need the
+crucifixion attested by Constantinople II (`553`) or Leo (`Leo28`).
+That gives four minimal triples. Each combines Cyril’s second
+letter with one direct witness and either the council or Leo.
+Reading Leo’s *dicitur* as mere report would remove the two triples
+that rely on him while leaving the pair intact.
 
-Each withdrawal removes every use of the selected passage or grant.
-For Cyril’s anathema the distinction comes down to the two verbs.
-Drop only the first and we can still argue as Leo does. Lose the
-passage and we need another witness.
+Chalcedon thus appears in **none of the five minimal sets**. Yet
+reducing proofs to document lists too soon would hide how Chalcedon
+helps, since `431` alone suffices before the loss. We can keep just
+the [minimal passage and rule requirements](../provenance/README.md#which-of-the-four-proofs-can-decide-the-verdict)
+because a proof needing a subset of another’s inputs survives whenever
+the other does. **Discard proofs that use a withdrawn input before
+listing the documents each surviving proof needs.** A pool succeeds
+in that trial exactly when it contains one such list. As before,
+combine trials by taking unions and discarding strict supersets.
+
+Each withdrawal affects every proof that uses the passage or grant.
+Drop Cyril’s first verb and we can still argue as Leo does.
+Lose the whole anathema and we need another witness.
 
 ## Reproducing the comparison
 
