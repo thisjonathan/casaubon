@@ -4,8 +4,8 @@
 
 How old shall we be when we rise from the dead? In Gregory of
 Nyssa’s dialogue the teacher answers by describing what happens
-to the human nature we all share. Suppose I regain the ability to choose
-the good. Could I still resent it?
+to the human nature we all share. I wonder about my own will.
+If I regain the ability to choose the good, could I still resent it?
 
 Even if restoring our nature heals every will, we still need to
 explain why everyone will share in God’s goodness and why those
@@ -55,10 +55,12 @@ each person will use it. A reader who takes our original condition
 to include always choosing the good could draw a stronger conclusion.
 On that reading, restoring our nature would itself heal each will.
 
-I take the definition to give us a restored human nature if all
-rise. The reply about bodily age offers no explicit reason to go
-further, though other parts of the dialogue might. The difference
-matters especially for someone who rises to face punishment.
+If all rise, I take the definition to tell us that our common
+nature is restored. I find no explicit reason in the reply about
+bodily age to say how each of us will choose, though other parts
+of the dialogue might supply one. Consider someone who rises to
+face punishment. How much could we learn about that person’s will
+from knowing how long the punishment lasts?
 
 ### Augustine · How long does punishment last?
 
@@ -74,9 +76,9 @@ for those condemned has no end.
 If eternity lies outside the succession of moments, we need a
 further argument to draw any conclusion about duration. Even on
 a temporal reading, the parallel leaves the source of suffering
-uncertain. Someone might impose a penalty from without. But what
-if the very good in which everyone shares is painful to someone
-who resents it?
+uncertain. Someone might impose a penalty from without. But suppose
+the very good in which everyone shares is painful to someone who
+resents it.
 
 ## A constructed position
 
@@ -87,23 +89,27 @@ resistance lasts while leaving open whether anyone actually resists,
 let alone forever.
 
 I attribute this position to no historical witness or living author.
-In the [offline calculation](../../tests/test_restoration.py) I first
-grant only that all human persons rise (**R**). In the second trial
+I want to see how close we come to showing that everyone consciously
+enjoys the good (**J**) if we grant that even the reluctant
+recipient shares in it.
+
+In the first trial of the [offline calculation](../../tests/test_restoration.py)
+I grant only that all human persons rise (**R**). In the second
 I grant the whole constructed position. Everyone rises and remains
 distinct, everyone participates in divine goodness (**P**), and
 resistance to that good causes pain. Whether participation amounts
 to deification, or becoming divine, remains open throughout.
 
-The question in both trials is whether everyone consciously enjoys
-the good (**J**). Gregory’s reply suggests why two readers might
-agree that human nature is restored (**N**) yet disagree over
-whether every individual will is healed (**W**).
+In both trials I leave room for the two readings of Gregory’s
+reply. Readers who agree that human nature is restored (**N**)
+may differ over whether every individual will is healed (**W**).
+I therefore separate the premise I call Healing from the one
+that applies Gregory’s definition.
 
-I try every combination of four editorial premises. Each licenses
-a positive inference. Only the first applies Gregory’s definition,
-and none is a quotation. The experiment has its own vocabulary and
-leaves the thirteen registered dialogues and their certificates
-unchanged.
+I try every combination of the four editorial premises below.
+Each licenses a positive inference and none is a quotation.
+The experiment has its own vocabulary and leaves the thirteen
+registered dialogues and their certificates unchanged.
 
 | Premise | Conditional admitted in the trial |
 | --- | --- |
@@ -131,35 +137,39 @@ distinctness of persons and the explanation of pain.
 | R and P, with endless punishment for some | Same three | Supported |
 | Same commitments | Same three, plus incompatibility of endless punishment and universal enjoyment | Both |
 
-In the first row we infer participation from restored nature.
-In the second we grant it outright. Either way everyone shares in
-the good. To see why healing changes the verdict, withhold that
-premise in the second row too. We now have grounds neither to
-affirm nor to deny that every will is healed. Since we can no
-longer apply reception, universal enjoyment also stays open.
-Even with healing, we need reception to conclude that those who
+Everyone shares in the good in the first two rows, by inference
+in the first and by assumption in the second. Only the second
+gives us reason to say that every will is healed. If we withhold
+Healing there too, we have grounds neither to affirm nor to deny
+that every will is healed. We can no longer apply Reception,
+so universal enjoyment stays open. Even if we
+grant Healing, it takes Reception to conclude that those who
 share in the good with healed wills delight in it.
 
-Adding endless punishment for at least one person leaves the proof
-of enjoyment intact. None of its steps depends on how long punishment
-lasts. To get grounds for denying universal enjoyment I stipulate
-in the last row that endless punishment excludes it. We now have
-support for both enjoyment for all and its denial (**BOTH**). Since
-the clash depends on the exclusion I added, it cannot by itself
-establish a disagreement between the authors.
+The third row takes up the difficulty raised by Augustine’s reading
+of Matthew. Adding endless punishment for at least one person
+leaves the proof of enjoyment intact because none of its steps
+depends on how long punishment lasts. Only in the last row do I
+stipulate that endless punishment excludes universal enjoyment.
+We then have support both for enjoyment for all and for its denial
+(**BOTH**). The clash depends on the exclusion I added, so it cannot
+by itself establish a disagreement between the authors.
 
-Duration matters to the will even if we set punishment aside.
-Suppose the reluctant recipient eventually welcomes the good and
-never resists again. If we could say as much of each person, would
-resistance ever cease altogether?
+The question about the sufferer’s will remains. In my example,
+resistance explains the reluctant recipient’s pain. Before we
+could infer that someone punished forever must resist forever,
+we would need to know whether the punishment could continue
+once that person welcomed the good.
 
 ## Does “one end” require one time?
 
 The trial has no clock. Its *closure* consists of the starting
 assumptions and everything that follows by the rules we accept.
-Finding W there tells us nothing about anyone’s date of healing.
-Two readers can agree on every conclusion in the table while
-disagreeing over whether the dates must fit within a common span.
+Finding W there gives us no date for the healing of the reluctant
+recipient’s will. Suppose we go further and say that this person
+eventually welcomes the good and never resists again. If we could
+say as much of each person, would there come a day when no one
+still resists?
 
 Suppose one person recovers on Monday and another on Thursday.
 If each recovery lasts, Thursday will do for both because every
@@ -170,12 +180,15 @@ person’s lasting recovery. Collecting such dates is an instance
 of the [local theorem about witnesses](../research/observations.md#when-do-local-ties-combine)
 proved in [Observations.agda](../../agda/Observations.agda).
 Given a witness for each person, **Independent.combine** assembles
-a function assigning each person a date. Those dates can differ.
-If two people each have only one acceptable choice and the choices
-differ, no single choice serves both. **Correlated.impossible**
-illustrates this difficulty. For lasting recoveries we can use
-later dates, as we did with Thursday. Can we always find one late
-enough for everyone?
+a function assigning each person a date. It could assign Monday
+to the first person and Thursday to the second.
+
+If those were the only acceptable choices, no single choice
+would serve both. **Correlated.impossible** illustrates this
+difficulty. What made Thursday work in our example was the
+freedom to use a later date for the first person. Two readers
+who agree on every conclusion in the table might still disagree
+over whether we can find a date late enough for everyone.
 
 Suppose a fixed nonempty population $X$ shares a time scale
 $\mathbb N=\{0,1,\ldots\}$. Let $H(x,t)$ mean that the will of $x$ is
@@ -278,15 +291,21 @@ we would have to suppose, for example, that every will is permanently
 healed by then. Neither the definition nor the many ears of grain
 supplies that premise or a finite census.
 
-Alongside **Augustine, XXI.23**, the difference between a succession
-of unhealed persons and one person who never heals becomes decisive.
-Suppose at least one person in $X$ undergoes punishment forever and
-punishment excludes a healed will at each time. That same person
-would defeat every proposed date of healing, so even I would fail
-and with it U. If punishment can coexist with healing, the argument
-from equal durations alone decides neither formula. Whether endless
-punishment rules out universal enjoyment J is the separate question
-we answered by stipulation in the final row of the trial.
+In the example where each person heals in turn, someone is still
+unhealed at every proposed date, yet no one stays unhealed forever.
+That distinction matters for **Augustine, XXI.23**. Suppose at least
+one person in $X$ undergoes punishment forever and punishment
+excludes a healed will at each time. The very same person would
+defeat every proposed date of healing. Even I would fail, and
+with it U.
+
+Knowing why the reluctant recipient suffers while resisting the
+good leaves open whether punishment can continue
+after the will is healed. If punishment and healing can coexist,
+the argument from equal durations alone decides neither formula.
+Whether endless punishment rules out universal enjoyment J is the
+separate question we answered by stipulation in the final row of
+the trial.
 
 Even if Gregory’s teacher could tell me the very day on which our
 nature will be restored, I would still want to know whether I could

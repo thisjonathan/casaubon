@@ -6,15 +6,15 @@ with the same two words. A search for them brings up what looks
 like an agreement on the very point at issue between the bishops
 and Arius.
 
-The clue lies in where the words occur. Near the close of his letter
-to Eusebius of Nicomedia, Arius has finished reporting an opponent’s
-teaching and is giving his own account. In the closing anathemas,
-the formal condemnations at the end of the creed, the bishops repeat
-a teaching in order to reject it. On this reading the two sides agree
-that the Father begot the Son, but disagree over whether the Son
-lacked existence before then.
+Earlier in his letter to Eusebius of Nicomedia, Arius reports an
+opponent’s teaching. By the time he writes οὐκ ἦν near the close,
+he is giving his own account. The bishops use the same words in the
+closing anathemas, the formal condemnations at the end of the creed.
+There they repeat a teaching in order to reject it. On this reading
+the two sides agree that the Father begot the Son, but disagree over
+whether the Son lacked existence before then.
 
-Even in Arius’s own account, “he was not” comes as a surprise.
+Hearing “he was not” in Arius’s own voice leaves us with a puzzle.
 He has just placed the Son **before times and ages**. How can
 someone who precedes time itself have a beginning?
 
@@ -26,12 +26,14 @@ identify their sources. No external edition or variant was consulted.
 
 ## Two points of reference in the letter
 
-Theodoret preserves the letter in his *Church History* I.4.
-The [case mapping](../../sources/01-nicaea/case.json#L19-L28)
-groups both passages below under `Arius`. That name identifies
-the letter. We rely on the [case notes](../../sources/01-nicaea/README.md)
-to place the end of Arius’s report before these passages. The catalog
-follows [Urkunde 1, Theodoret column](https://www.fourthcentury.com/urkunde-1/)
+To ask how Arius reconciles the two statements, we first have to
+be sure he makes both himself. Theodoret preserves the letter in
+his *Church History* I.4. The [case mapping](../../sources/01-nicaea/case.json#L19-L28)
+groups both passages under `Arius`, but that name identifies the
+letter. We rely on the [case notes](../../sources/01-nicaea/README.md)
+to place the end of Arius’s report before the first of the two
+passages quoted below. The catalog follows
+[Urkunde 1, Theodoret column](https://www.fourthcentury.com/urkunde-1/)
 (GCS 44, pp. 25–26).
 
 **[arius-ages](../../sources/catalog.json#L3) · §3, Arius states his own position**
@@ -57,16 +59,15 @@ we need the next clause.
 >
 > And before he was begotten or created or appointed or established, he was not.
 
-Take the first alternative, “begotten.” In §3 Arius places the
-Son’s existence before the ages. In §4 he places the Son’s
-**nonexistence** before his generation, the act of begetting him.
-A beginning before the ages would fit both clauses.
-Reading §3 as excluding any beginning would put it in tension with §4.
+The point of reference changes with the first alternative, “begotten.”
+Where §3 places the Son’s existence before the ages, §4 places
+his **nonexistence** before his generation, the act of begetting
+him. A beginning before the ages would fit both clauses, whereas
+reading §3 as excluding any beginning would put it in tension with §4.
 
 The editor takes each claim directly from the letter. Casaubon calls
-such a premise a *grant*. The second grant, `priorabsence(word)`,
-can look odd at first. Why record an affirmation when the Greek
-says οὐκ? The claim already includes the negative. Arius **affirms**
+such a premise a *grant*. In the second grant, `priorabsence(word)`,
+the word *absence* already carries the force of οὐκ. Arius **affirms**
 that the Son was absent before his generation.
 
 Who begot him? The passive γεννηθῇ leaves the begetter unnamed,
@@ -77,11 +78,11 @@ For the further claim that the Father begot the Son,
 An independent check would require the surrounding text to identify
 the begetter in Arius’s own voice.
 
-Selecting begetting gives us the closest comparison with Nicaea.
-It leaves open whether the Son was created, a question we would
-settle by taking “created” as a separate assertion, `created(word)`.
+Selecting begetting leaves open whether the Son was created.
+Taking “created” as a separate assertion would give us `created(word)`.
 The catalog notes variant wording in another Greek column but
-supplies no second transcription.
+supplies no second transcription. Of the alternatives in the
+letter, begetting gives us the closest comparison with Nicaea.
 
 <a id="read-the-quoted-proposition-in-its-frame"></a>
 
@@ -95,14 +96,17 @@ supplies no second transcription.
 > Before he was begotten he was not.
 
 Where Arius writes πρὶν γεννηθῇ and continues with a list, the
-creed goes straight from πρὶν γεννηθῆναι to οὐκ ἦν. The bishops
-repeat the claim we drew from the first alternative in the letter.
-The shared ending cannot tell us that they quoted the letter verbatim.
+creed goes straight from πρὶν γεννηθῆναι to οὐκ ἦν. Here in a
+single clause is the claim we drew from the first alternative
+in the letter. The shared ending cannot tell us that the bishops
+quoted the letter verbatim.
 
-Read **πρὶν γεννηθῆναι οὐκ ἦν** as part of what the bishops profess
-and we have a second witness affirming the Son’s prior absence.
-Read it as reported speech and we know only what the person they
-quote says. The bishops could still be quoting with approval.
+In the letter we had to establish where Arius stopped reporting
+someone else’s teaching. In the creed we risk taking
+**πρὶν γεννηθῆναι οὐκ ἦν** for part of what the bishops profess.
+That would give us a second witness affirming the Son’s prior
+absence. Even recognizing a quotation leaves the bishops’ position
+uncertain, since they could be quoting with approval.
 
 What warrants a denial is the [catalog note](../../sources/catalog.json#L73).
 It identifies this proposition as the object of a condemnation,
@@ -114,16 +118,17 @@ bishops’ rejection of that whole claim.
 
 ## How much does each frame supply?
 
+Neither excerpt identifies the speaker or pronounces condemnation,
+and the notes give us no transcription of the surrounding Greek.
+Even the full Nicene clause occurs in a [rhetorical question in Athanasius, I §12](../laws/Conversation.md#does-the-speaker-endorse-the-quotation).
+An exact match would miss the challenge.
+
 If we already knew that one witness affirms prior absence and the
 other denies it, we could work out either answer from the other,
 provided each gives at most one answer, affirmation or denial.
 The [attribution study](../research/attribution.md) examines that
 situation. Here we still have to establish that there is a clash
-at all. Neither excerpt identifies the speaker or pronounces
-condemnation, and the notes give us no transcription of the
-surrounding Greek. Even the
-full Nicene clause occurs in a [rhetorical question in Athanasius, I §12](../laws/Conversation.md#does-the-speaker-endorse-the-quotation).
-An exact match would miss the challenge.
+at all.
 
 The **Excerpt** rows below show how far we can get without the notes.
 We supply the Son as subject, take οὐκ to negate existence and select
@@ -177,53 +182,56 @@ We can even acknowledge the council’s act of exclusion and decline
 to infer a doctrinal denial. Each decision gives the same verdict
 as reading the bare excerpt.
 
-Why does all the extra evidence in those readings make so little
-difference? No [ground rule](../../casaubon/corpus.py#L65-L101)
+The other grants cannot resolve either hesitation. No
+[ground rule](../../casaubon/corpus.py#L65-L101)
 (a rule with fully specified premises and conclusion) has either
-sign of prior absence as its conclusion. So nothing else we grant
-can settle the question. Neither sign occurs as a premise either,
-so changing the answer cannot affect which rules apply, even after
-several rounds of inference. For any claim isolated in both ways,
-only questions about that claim can change their answers. Moving
-from Undivided list or Exclusion only to the corresponding registered
-reading changes **two verdicts**, one on prior absence and one on
-its denial.
+sign of prior absence as its conclusion. Neither sign occurs as a
+premise either, so changing the answer cannot affect which rules
+apply, even after several rounds of inference. For any claim isolated
+in both ways, only questions about that claim can change their
+answers. Moving from Undivided list or Exclusion only to the
+corresponding registered reading changes **two verdicts**, one on
+prior absence and one on its denial.
 
-Consider by contrast what happens if we add to a hypothetical copy
-of `325` the premise that Mary bore the Word as a human being,
-`born(word,mary,human)`. Together with `god(word)` this allows the
-rule `title` to call Mary *Theotokos*, Mother of God. Withholding
-the Word’s divinity now changes the answer to a further question,
-`theotokos(mary)`, from SUPPORTED to OPEN.
+The council’s affirmation of the Word’s divinity can do more work.
+Suppose we add to a hypothetical copy of `325` the premise that
+Mary bore the Word as a human being, `born(word,mary,human)`.
+Together with `god(word)` this allows the rule `title` to call Mary
+*Theotokos*, Mother of God. Withholding the Word’s divinity now
+changes the answer to a further question, `theotokos(mary)`, from
+SUPPORTED to OPEN.
 
-Withholding a disputed grant here removes the document’s only
-source of that sign. When we pool two speakers’ grants and ask what
-follows from them together, the same change can escape notice.
-If one speaker already supplies an affirmation locally,
-the other can add it without changing any pooled verdict, as the
-proof checker [Agda verifies for repeated grants](../laws/Conversation.md#does-the-speaker-endorse-the-quotation).
+In each example we can see the effect of withholding a grant
+because we have taken away the document’s only source of that sign.
+When we pool two speakers’ grants and ask what follows from them
+together, a second source can escape notice. If one speaker has
+already made a local grant by affirming a claim in the dialogue,
+the other can add the same affirmation without changing any pooled
+verdict, as the proof checker
+[Agda verifies for repeated grants](../laws/Conversation.md#does-the-speaker-endorse-the-quotation).
 
-These arguments explain what depends on the attribution. For
-evidence of how a writer actually introduces and judges a report,
-we can turn to a passage where the surrounding Greek survives in
-the local collection.
+Suppose the second speaker is reporting what the first has said.
+The pooled answers alone cannot tell us whether the reporter also
+assents. With Arius and the bishops we had to rely on notes for the
+setting of οὐκ ἦν. In Athanasius we can follow the Greek on either
+side of those words.
 
 ## What does Athanasius hear in “before”?
 
 In [*Against the Arians* I, §11](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L508-L530),
-we know whose words we hear in **οὐκ ἦν ὁ Υἱὸς πρὶν γεννηθῇ** (“the Son was not before
-he was begotten”) because Athanasius introduces them with
-**γράφοντες εἰρήκατε** (“you said in writing”). The plural “you” addresses
-his opponents. Athanasius neither endorses their words nor identifies
-the sentence as a quotation from Arius’s letter.
+Athanasius introduces **οὐκ ἦν ὁ Υἱὸς πρὶν γεννηθῇ** (“the Son was not before
+he was begotten”) with **γράφοντες εἰρήκατε** (“you said in writing”).
+The plural “you” addresses his opponents. Athanasius tells us what
+they wrote without endorsing their words or identifying the sentence
+as a quotation from Arius’s letter.
 
-The printed page ends just after the report, in the middle of a
-sentence. Read on across the break and we hear Athanasius speak
-for himself. With **ταὐτόν ἐστι λέγειν ὑμᾶς** (“it amounts to your saying the same thing”)
-he equates his opponents’ words with a second formula, **ἦν ποτε ὅτε οὐκ ἦν**
-(“there once was when he was not”). What Athanasius endorses here
-is the inference. In his view both formulas imply that there was
-time before the Word.
+The printed page ends just after the report, but the sentence
+continues. Across the break Athanasius adds **ταὐτόν ἐστι λέγειν ὑμᾶς**
+(“it amounts to your saying the same thing”). He is still addressing
+his opponents, but the comparison is his own. He equates what they
+wrote with a second formula, **ἦν ποτε ὅτε οὐκ ἦν** (“there once was when he was not”).
+What Athanasius endorses here is the inference that both formulas
+imply a time before the Word.
 
 A reader of Arius might accept the report and challenge precisely
 that inference. If the Son came to be before times and ages (§3),
@@ -259,11 +267,13 @@ The English renderings here are tentative local glosses.
 
 ## What the profession contributes
 
-Athanasius draws a conclusion about time from what his opponents
-say about begetting. Could we likewise recover the council’s denial
-of prior absence from what the bishops say about begetting in their
-own voice? If so, we could set the anathema aside and rely on the
-profession of faith, where the bishops declare what they believe.
+Athanasius finds more in his opponents’ words about begetting than
+a reader of Arius might concede. What can we infer when the bishops
+at Nicaea speak of begetting in their own voice? We can set aside
+the claim they quote to condemn and turn to their profession of
+faith. If the profession implies that the Son could never have
+lacked existence, we can recover the council’s denial of prior
+absence without the anathema.
 
 **[nicaea-son](../../sources/catalog.json#L33) · Profession, clause on the Son**
 ([Urkunde 24, Greek text after Dossetti](https://www.fourthcentury.com/urkunde-24/))
@@ -347,11 +357,12 @@ alone in the pool (OPPOSED).
 
 ## Which part of the creed agrees with Arius?
 
-The anathema mentions begetting in the very words it condemns.
-Could §2 alone supply both the agreement and the dispute? As in
-the letter, the passive γεννηθῆναι leaves the begetter unnamed.
-Only the wider reading of the profession in §1 identifies the
-Father as begetter for this comparison.
+Shortening the letter lets us keep either the agreement or the
+dispute. In the creed the two seem harder to prise apart, since
+the anathema in §2 mentions begetting in the very words it condemns.
+But as in the letter, the passive γεννηθῆναι leaves the begetter
+unnamed. Only the wider reading of the profession in §1 identifies
+the Father as begetter for this comparison.
 
 To see whether any argument needs both passages, we can
 [follow each conclusion together with its grounds](../research/agreement-topology.md#which-loops-survive-a-merger).

@@ -557,56 +557,67 @@ there are.
 Nothing in either local record ties a view of synodal assent to a
 particular reading of the Latin. We therefore pair each of the four
 choices for `362` with each of the five for `Tert25`, keeping each
-document’s mapping fixed across both numbers. The [Agda lemma Independent.combine](../../agda/Observations.agda)
-explains why independence matters. For a fixed phrase, suppose that
-each document admits a choice giving both readings the same verdict.
-If we can choose independently, all those ties can occur together.
-The lemma warrants neither the independence assumption nor the
-mappings.
+document’s mapping fixed across both numbers.
 
-In 18 of 20 assignments at least one of the two witnesses
-distinguishes both phrases on its own. In the other two even the
-pair falls short. Accommodation with Sharing loses both distinctions,
-whereas Accommodation with Denial loses only “three hypostases”.
-Even without either positive count, the denial rules out one
-person while leaving one essence open.
+Accommodation and Denial each leave three essences and three
+persons open. The [Agda lemma Independent.combine](../../agda/Observations.agda)
+explains why both witnesses can fail us at once. For a fixed pair
+of readings, if each document admits a choice that gives them the
+same answer, independent choices let all those ties occur together.
+The lemma assumes independence and leaves the choices to the editor.
+
+In 18 of the 20 assignments at least one witness distinguishes
+both phrases on its own. The two exceptions differ over “one
+hypostasis”. With Accommodation and Denial we can still tell the
+readings apart because the Latin rules out one person and leaves
+one essence open. With Accommodation and Sharing we lose both
+distinctions.
 
 ### Which minimum selections still work across all seven phrases?
 
-Of the 22 documents, four originally distinguish both hypostasis
-phrases. Only `382` and `553` do so across all 20 choices. We varied
-`362` and `Tert25` alone, keeping the other 20 documents fixed.
+Even if Alexandria and Tertullian fall silent, the letter of `382`
+and the council of `553` still distinguish both hypostasis phrases.
+Of the four witnesses among 22 that do so under the registered
+readings, only these two do so across all 20 assignments. We vary
+`362` and `Tert25` alone.
 
-Across the collection the seven phrases give eleven pairs of
-readings to compare, always within a single phrase. For each pair
-we need one document whose answers differ. If we want the distinction
-to survive the loss of any one document, we need two. With only one,
-we could lose that very witness. With two, at least one remains.
-This is the [deletion theorem](../../agda/Separation.agda#L103).
-Its result `classification` requires the selection to work both
-before and after any single loss.
+To find the smallest selection that works for all seven phrases,
+we need eleven comparisons. The two hypostasis phrases, “one will”,
+“two wills” and “God suffered” each give us one pair of readings.
+“One nature” and “one incarnate nature” have three readings each,
+so each adds three pairs.
 
-That explains why Essence and Subsistences are interchangeable
-here. Reversing which distinction rests on a denial leaves the
-same documents available for each pair, even after deletions.
+One witness per pair suffices until we ask what happens if we lose
+that very witness. The [deletion theorem](../../agda/Separation.agda#L103)
+(`classification`) says that a selection works before and after
+any single loss exactly when each pair has at least two distinct
+witnesses.
+For this purpose Essence and Subsistences are interchangeable.
+They reverse which distinction rests on a denial, yet both keep
+`362` available for both hypostasis phrases.
 
 The [finite check](../../tests/test_foundations_hypostasis.py) compares
 full verdicts using [`assess` and `distinctions`](../research/observations.md).
-Starting with the empty selection, it examines successively larger
-subsets of the 22 documents under the registered readings. Two
-documents suffice to distinguish every pair of readings. It takes
-five to do so after any single loss. In each search the check stops
-after examining every selection of the first size that works.
+Each search starts empty and tries successively larger subsets of
+the 22 documents under the registered readings, examining every
+selection of the first size that works. Since the trial mappings
+can only remove distinctions, we need retest only the original
+winners.
 
-The trial mappings can only remove distinctions from this baseline.
-A selection that failed before cannot succeed under a new mapping,
-so we need retest only the original winners.
+**Both minimum pairs survive every choice.** Each combines `553`
+with `681` or `2014`, so neither relies on the disputed passages.
+If we lose `553`, however, neither witness to wills can distinguish
+essence from person or suffering in Christ’s humanity from suffering
+in his divinity.
 
-**Both minimum pairs survive every choice.** Each combines `553` with
-`681` or `2014`, so neither relies on the disputed passages. The
-cost of uncertainty appears only when we require a second witness.
-Each entry below counts how many of the 18 minimum five-document
-selections still work after every possible single deletion.
+Surviving any single loss takes **five documents**. Every minimum
+selection includes `553` and both witnesses to wills, `681` and
+`2014`. The two remaining documents divide the work of `553` if we
+lose it. Any of three witnesses for hypostasis (`362`, `Tert25` or
+`382`) can go with any of six for suffering (`431`, `Nestorius`,
+`Cyril12`, `Leo28`, `451` or `Gregory101`). The table counts how many
+of these 18 selections still withstand every single deletion under
+each combination of readings.
 
 | 362 / Tert25 | Substance | Gloss | Three | Sharing | Denial |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -615,34 +626,34 @@ selections still work after every possible single deletion.
 | Subsistences | 18 | 18 | 18 | 12 | 12 |
 | Accommodation | 12 | 12 | 12 | 6 | 6 |
 
-The eighteen selections fall into three groups of six. If `553`
-disappears, the second witness for both hypostasis phrases is
-`362`, `Tert25` or `382`. In the Substance column, where `Tert25`
-keeps its registered E, either Alexandrian count saves the six
-selections that rely on `362`. Only Accommodation loses them.
-That leaves **twelve** selections across all four Alexandrian
-readings.
+The two ways of reaching **twelve** cost us different witnesses.
+In the Substance column, where `Tert25` keeps its registered count
+of one essence, either Alexandrian count preserves all 18 selections.
+Only Accommodation costs us the six that rely on `362`, leaving
+twelve that work across all four Alexandrian readings.
 
-The difference between Gloss and Denial explains why six more
-are at risk. Suppose the second witness is `Tert25` and the fifth
-member is `451`. Both readings oppose one person, but dropping
-the count of substance removes the reason to exclude three essences.
-If we now lose `553`, each of the four remaining documents gives
-the same answer to both readings of “three hypostases”.
+Now follow the Agreement row from Gloss to Denial. The six we
+lose this time rely on `Tert25`. Take the selection with `Tert25`
+for hypostasis and `451` for suffering and remove `553`. Both Latin
+readings rule out one person, but only Gloss retains the count of
+one essence that excludes three essences. Under Denial all four
+remaining documents give the same answer to both readings of
+“three hypostases”.
 
-**Six selections work across all twenty assignments.** In each,
-`382` supplies the second witness alongside `553`. The other members
-are `681`, `2014` and one witness to suffering from `431`, `Nestorius`,
-`Cyril12`, `Leo28`, `451` or `Gregory101`.
+**Six selections work across all twenty assignments.** Each has
+`382` alongside `553` for hypostasis, both witnesses to wills and
+one of the six for suffering. Sharing and Denial look alike in the
+table because it counts only selections that preserve *every*
+distinction.
 
 ### Can one comparison survive alone?
 
-The change from Sharing to Denial isolates what the denial alone
-can do. In a fresh `python3.12 -B dialogue.py` session B starts
-without documents, commitments or readings and uses explicit
-formulas throughout. All four initial questions return OPEN, as
-does the denial itself before commitment. Afterwards only the
-claim that there is one person is OPPOSED.
+In a fresh `python3.12 -B dialogue.py` session B starts without
+documents, commitments or readings and uses explicit formulas
+throughout. With no grants, as in Sharing, all four questions
+return OPEN. B then moves to Denial by ruling out one person.
+The denial itself returns OPEN before commitment. Afterwards
+only the claim that there is one person is OPPOSED.
 
 ```dialogue
 B ? count(essences,one)

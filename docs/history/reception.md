@@ -2,22 +2,21 @@
 
 [What the councils counted](../history.md) · [Why Christ took the girl’s hand](command-and-touch.md) · [How to tell whether two authors share an argument](../research/agreement-topology.md)
 
-Cyrus of Phasis reports appealing to Leo’s letter to Flavian as
-openly proclaiming two activities in Christ. He also reports that
-he hesitated. What could have given him pause if he found the
-number so plain?
+Cyrus of Phasis reports that he appealed to Leo’s letter to Flavian
+as openly proclaiming two activities in Christ. Yet he also tells
+us that he hesitated. If the number seemed so plain to him, what
+could have given him pause?
 
 In the exchange that followed, Sergius asked for an authority who
-had used the number. His request changes the question we put to
-Leo. We might work out a count from his words and still lack a
-precedent for saying **two**. Another reader, John Maxentius,
-quotes the same section of the letter just before a passage from
-Cyril of Alexandria. There the question is what Leo’s words might
-have led a reader to hear in Cyril’s.
+had used the number. A reader might distinguish what Christ does
+as God from what he does as a human being and find grounds in Leo
+for counting two activities. That reader would still have to show
+Sergius where an authority had actually said **two**.
 
 The [open reading exercise](../research/reading-test.md) invites
 readers to judge Leo’s paragraph independently before considering
-its later uses. Neither comparison here is a submission to it.
+its later uses. Neither of the comparisons here is a submission
+to that exercise.
 
 ## When could Leo’s words authorize a formula?
 
@@ -25,22 +24,24 @@ In the English excerpt preserved in the
 [reading exercise](../research/reading-test.md#first-reading),
 [Letter 28 to Flavian, §IV](https://www.newadvent.org/fathers/3604028.htm)
 reads “For each form does what is proper to it with the co-operation
-of the other”. Where Cyrus found two activities, the cooperation
-clause never says “two”.
+of the other”. The clause never says “two”, but “each” and “the other”
+give Cyrus a reason to count. The two forms, as I understand them,
+are Christ’s divinity and humanity.
 
-The contrast between “each” and “the other” gives Cyrus a reason
-to count. I take the two forms to be Christ’s divinity and humanity.
-The next sentences distribute works between the Word, the divine
-Son, and the flesh. Yet miracles and injuries could distinguish
-kinds of work within one undertaking. What would entitle us to
-count their sources?
+The step from forms to activities begins with the verb *does*.
+What Leo calls proper to each form becomes clearer as he distributes
+works between the Word, the divine Son, and the flesh in the next
+sentences. Yet miracles and injuries could distinguish kinds of
+work within one undertaking. How do we get from the difference
+between the works to a count of their sources?
 
-For comparison with the council of 681, I take the formula to count
-**two natural principles of action**, one by virtue of which Christ
-acts as God and one by virtue of which he acts as a human being.
-To infer that count I must assume that each form has exactly one
-such principle, that they are distinct and that there are no others.
-Whether Cyrus counted in precisely this sense remains open.
+For comparison with the council of 681, I take the formula of two
+activities to count **two natural principles of action**, one by
+virtue of which Christ acts as God and one by virtue of which he
+acts as a human being. To get that count from Leo’s two forms I
+must assume that each has exactly one such principle, that the
+principles are distinct and that there are no others. Whether Cyrus
+counted in precisely this sense remains open.
 
 In the exchange recorded in
 [Pauline Allen’s edition of the dossier, pp. 163–167](https://almuslih.org/wp-content/uploads/2024/11/Allen-P-%E2%80%93-Sophronius.pdf#page=169),
@@ -49,21 +50,25 @@ reply suggests two reasons to hesitate. He demands fidelity to the
 wording as well as the sense of earlier authorities and asks for an
 approved precedent for speaking of two. Even a reader persuaded
 by the argument from “each” might struggle to meet that demand.
-But Sergius also invokes Cyril on a single life-giving activity.
-Does that singular give him grounds to dispute the count itself?
+Sergius also invokes Cyril of Alexandria on a single life-giving
+activity. That appeal might challenge the count itself if Sergius
+took Cyril’s singular as a complete count of natural principles
+of action.
 
-To make that case we would need evidence that Sergius took Cyril’s
-singular as a complete count of natural principles of action.
-We cannot even identify his passage from Cyril here. But we can
-see the difficulty in a passage another reader explains.
+The evidence here does not identify the passage Sergius had in
+mind. A passage that Maximus the Confessor discusses illustrates
+the difficulty of deciding what Cyril counts. In his commentary
+on John 6:53 Cyril describes Christ commanding a dead girl to rise
+and taking her hand. “He shews that there was
+one kindred operation through both.” For Cyril the touch makes a
+point about the Eucharist, the meal in which Christians receive
+Christ’s body and blood. If a touch can restore life, how much
+more might one expect from receiving the flesh itself?
 
-In his commentary on John 6:53 Cyril describes Christ commanding
-a dead girl to rise and taking her hand. “He shews that there was
-one kindred operation through both.” If a touch can restore life,
-how much more might one expect from receiving Christ’s flesh in
-the Eucharist, the meal in which Christians receive his body and
-blood? Maximus the Confessor asks how that one operation, or
-activity, can be reconciled with two natural activities.
+Maximus asks how that one operation, or activity, can be reconciled
+with two natural activities. Even if the same divine power restores
+life through command and touch, Christ reaches for the girl as a
+human being. Does the operation Cyril names include that human act?
 
 On [Hans van Loon’s interpretation of Maximus](https://doi.org/10.31802/BCA.2021.10.2.004),
 as summarized in the [local account of his argument, notes 50–70](command-and-touch.md#what-did-maximus-take-cyril-to-mean),
@@ -82,7 +87,8 @@ later reply in the *Disputation with Pyrrhus* (*Patrologia Graeca*
 [study of command and touch](command-and-touch.md) also asks whether
 he accepts his opponent’s wording only for argument’s sake.
 
-An objection and its reply can belong to different voices. The
+To distinguish an opponent’s objection from Maximus’s own reply,
+we need to know who is speaking at each turn. The
 [record](../../sources/_reception/command-and-touch.json) therefore
 lets us question the editor’s account clause by clause. For each
 of four works attributed to Maximus it gives the reader, approximate
@@ -94,12 +100,14 @@ us four independent witnesses to an event.
 
 ### What approving citation can show
 
-In his [second letter, p. 179](https://almuslih.org/wp-content/uploads/2024/11/Allen-P-%E2%80%93-Sophronius.pdf#page=185)
-Sergius himself invokes Leo’s cooperation clause in welcoming the
-Alexandrian agreement of 633. That appeal rules out any account
-on which he could not cite Leo approvingly. Yet a reader who doubts
-the inference can appeal to cooperation just as readily as one who
-accepts the count and requires a precedent for its expression.
+For Sergius we have a further clue in his own use of Leo. In his
+[second letter, p. 179](https://almuslih.org/wp-content/uploads/2024/11/Allen-P-%E2%80%93-Sophronius.pdf#page=185)
+he invokes the cooperation clause in welcoming the Alexandrian
+agreement of 633. We know, then, that he could cite Leo approvingly
+despite the difficulty he raised with Cyrus. But a reader who doubts
+that the two forms imply two principles of action can appeal to
+cooperation just as readily as one who accepts the count and
+requires a precedent for its expression.
 
 A reservation confined to wording would tell us something decisive
 if Sergius also conceded that the count follows from Leo. Conversely,
@@ -173,12 +181,12 @@ precedent. These permissions belong only to the experiment. They
 receive no dialogue verdict or proof checked by Agda, the proof
 assistant.
 
-The test also checks the excerpts used in Casaubon’s dialogues.
-There [`Leo28`](../../sources/04-ephesus/case.json#L61-L69) covers
-only the crucifixion in §V. Its verdict **OPEN** means that neither
-the count of two operations nor its denial follows from that
-fragment under the collection’s rules. It tells us nothing about
-the argument from cooperation in §IV.
+The test also checks which part of Leo’s letter a reader can cite
+in Casaubon’s dialogues. There [`Leo28`](../../sources/04-ephesus/case.json#L61-L69)
+covers only the crucifixion in §V. The count of two operations is
+**OPEN** because neither the count nor its denial follows from that
+fragment under the collection’s rules. The argument from cooperation
+in §IV never comes before the speakers.
 
 ```sh
 python3.12 -B -m unittest -v tests.test_reception_warrant
@@ -186,9 +194,11 @@ python3.12 -B -m unittest -v tests.test_reception_warrant
 
 ## Why this passage and in this order?
 
-The words of §IV that John Maxentius quotes raise a different
-problem. If God is impassible, meaning incapable of suffering,
-how could he have suffered?
+We have been asking whether Leo’s account of what each form does
+in §IV warrants the count Cyrus found there. In the same section
+John Maxentius finds words about what Christ could undergo. If
+God is impassible, meaning incapable of suffering, how could he
+have suffered?
 
 In *Libellus fidei* XIII.26.329–339 Maxentius quotes
 [Leo, Letter 28, §IV](https://www.newadvent.org/fathers/3604028.htm)
@@ -197,8 +207,9 @@ On [Anna Zhyrkova’s identification of the passages, “A Paradigm for Reunifyi
 Schism,” p. 53, note 16](https://www.analogiajournal.com/wp-content/uploads/2025/12/Analogia_Vol10.pdf#page=55)
 Leo explains how the impassible God became a man capable of
 suffering. Cyril then requires the reader to affirm that the Word
-actually suffered. Yet Cyril himself specifies in what respect
-the Word suffered. What work was left for Leo to do?
+actually suffered. By the time we reach Cyril, Leo may already
+have settled for us in what respect the Word could suffer. Much
+depends on how far Cyril’s own words settle the point.
 
 In the [catalog fragment, `cyril-cross`](../../sources/catalog.json#L125-L140)
 the same Word is the subject of παθόντα σαρκὶ (having suffered in the flesh)
@@ -206,15 +217,16 @@ and ἐσταυρωμένον σαρκὶ (having been crucified in the flesh). 
 catalog takes each σαρκὶ to mean in his humanity. Could a reader
 affirm both statements and add that the Word suffered **also in
 his divinity**? The repetition weighs against the addition. If
-it already excludes it, Leo need supply no further restriction.
+Cyril’s repeated qualification already excludes divine suffering,
+Leo need supply no further restriction.
 
-Suppose, though, that a reader still entertains the addition.
-If Leo has convinced him that God remains incapable of suffering
-in his divinity even after becoming human, the event Christians
-call the Incarnation, he comes to Cyril with a reason to reject it.
-On this reading Leo sets a limit on how far the reader may go
-with Cyril. I infer that possibility from the reported order.
-The local notice gives no such argument by Maxentius.
+Suppose, though, that Cyril’s wording alone leaves the addition
+possible. A reader might take Leo to mean that even after the
+Incarnation, when God became human, God remains incapable of
+suffering in his divinity. Such a reader would come to Cyril
+with a reason to reject the addition. I infer this possible use
+of Leo from the reported order. The local notice gives no such
+argument by Maxentius.
 
 On a rival account the two authors offer complementary testimony.
 Leo explains how suffering was possible for this subject and Cyril
@@ -226,9 +238,11 @@ supplies no premise here.
 
 ### What would Leo V have changed?
 
-An editor can test the difference by substituting the opening
-of §V. This is a modern comparison. We do not know whether
-Maxentius had that passage before him.
+The opening of §V takes us from the capacity to suffer to the
+crucifixion itself. Substituting it for §IV lets an editor ask
+whether a passage closer to Cyril’s account of the event would
+place the same limit on how we read him. This is a modern
+comparison. We do not know whether Maxentius had §V before him.
 
 In the [Latin excerpt, `leo-cross`](../../sources/catalog.json#L141-L155),
 *Filius Dei crucifixus dicitur* means that the Son of God is said
@@ -380,21 +394,23 @@ python3.12 -B -m unittest -v tests.test_reception_order
 
 ## What would count as evidence against a reconstruction?
 
-The strongest evidence for a change in Maximus would pair two
-explanations of the same words in his own voice. For van Loon’s account
-to hold, the dating must put the explanation that includes both
-activities before the one that names the divine activity alone,
-with human action affirmed in both. A different chronology could reverse
-the direction of the change.
+Even if we could show why Maxentius put Leo before Cyril, we
+would still need to know which passages of Leo he could consult.
+If he lacked §V, an editor could still compare the passages but
+could hardly explain his choice as a preference for §IV over §V.
 
-For Maxentius the corresponding question is which passages he
-could consult. If he lacked §V, an editor could still compare
-the passages but could hardly explain his choice as a preference
-for §IV over §V. In each case a rival account helps us see just
-where a difference in the evidence would change the history we tell.
+In the case of Maximus it is the order of his own explanations
+that matters. The strongest evidence for a change would pair two
+explanations of Cyril’s singular in Maximus’s own voice. For van
+Loon’s account to hold, the explanation that includes both activities
+must come before the one that names the divine activity alone,
+with human action affirmed in both. A different chronology could
+reverse the direction of the change.
 
-For Sergius that difference could be as small as a reservation
-about a word. We know he could cite Leo for cooperation. Until we
-know whether he granted the inference from “each” and “the other”,
-we cannot tell whether a precedent for saying “two” would have
-answered his objection.
+Sergius’s two letters show why even a known sequence can leave
+room for rival accounts. His request for a precedent came before
+his approving citation of Leo for cooperation. His reservation
+might have concerned a single word. Until we know whether he
+granted the inference from “each” and “the other”, we cannot tell
+whether a precedent for saying “two” would have answered his
+objection.

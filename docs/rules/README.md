@@ -1,70 +1,70 @@
 # What justifies transferring a predicate between two names?
 
-If Mary’s child suffered in the flesh, on what grounds can Cyril
-say that the Word suffered in the flesh? A confession of one Son
-tells us how many subjects Cyril counts. To attribute the child’s
-suffering to the Word we still need to know **whether the two
-names designate the same person**.
+If Mary’s child suffered in the flesh, what entitles Cyril of
+Alexandria to say that the Word, the Son of God, suffered in the
+flesh? Even if we agree with Cyril that there is one Son, we
+still need to know whom he identifies as that Son.
 
 In the [reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L22)
-used for Ephesus (`431`), the editor draws on two passages. The
-account of union and birth identifies the child with the Word,
-`sameperson(child,word)`. The account of suffering in §2 supplies
-`suffered(child,human)`. Given both premises, the
-[rule `passion`](../../casaubon/corpus.py#L68-L77) yields
-`suffered(word,human)`. The name changes while the respect in which
-the person suffered stays the same. The denial of suffering in his
-divinity, `!suffered(word,divine)`, comes separately from the reading
-of §2.
+used for Ephesus (`431`), the editor takes the identification
+of the child with the Word, `sameperson(child,word)`, from the
+account of union and birth.
+From §2 the editor takes the child’s suffering in the flesh,
+`suffered(child,human)`. Casaubon calls these starting claims *grants*.
 
-The same identification does a second job. From the child’s human
-birth, `born(child,mary,human)`, the rule `birth` lets us say that
+If **both names designate the same person**, we can name the
+Word as the sufferer and keep the qualification “in the flesh”.
+The [rule `passion`](../../casaubon/corpus.py#L68-L77) permits
+exactly this change, yielding `suffered(word,human)` from the
+two grants. The denial of suffering in his divinity,
+`!suffered(word,divine)`, comes separately from the reading of §2.
+
+With the same identification, `birth` takes us from the child’s
+human birth, `born(child,mary,human)`, to the claim that
 Mary bore the Word in his humanity, `born(word,mary,human)`.
-Since the editor also grants that the Word is God, the rule
-`title` yields *Theotokos*, Mother of God. An editor could name
-the Word directly at the birth and still recover the title.
-But if §2 continues to name the child, giving up the identification
-would cost us the inference about suffering.
+Since the editor also grants that the Word is God, `title`
+yields *Theotokos*, Mother of God.
+
 The [Ephesus study](../studies/04-ephesus.md#does-the-same-subject-carry-over-to-the-passion)
-compares these readings.
+shows why the identification matters even if we name the Word
+directly at the birth. We could then recover the title without
+it, but we would lose the inference about suffering if §2 still
+named the child.
 
 ## Can the inference run backwards?
 
 In the [opening paragraph of Leo’s Letter 28, V](../../sources/catalog.json#L141-L155),
-*Filius Dei crucifixus dicitur* already names the Son of God.
-The [case notes](../../sources/04-ephesus/README.md#god-suffered)
-take the Son to be the Word and supply the human respect from
-the contrast that follows. On this reading, “is said” warrants
-attributing the crucifixion to him. If Leo were merely reporting
-someone else’s words, we would lose the sole premise of `Leo28`.
+*Filius Dei crucifixus dicitur* already names the Son of God as
+the one said to have been crucified. The [case notes](../../sources/04-ephesus/README.md#god-suffered)
+identify the Son with the Word and take the following contrast
+to locate the crucifixion in his humanity. If “is said” merely
+reports someone else’s words, we lose the sole grant of `Leo28`,
+`crucified(word,human)`.
 
-With `crucified(word,human)` granted, the rule `cross` gives us
-the Word’s suffering in the flesh. Suppose we now grant Leo’s
-reader the very identification that Cyril’s reader used. Can we
-conclude that Mary’s child suffered in the flesh?
+By `cross`, the crucifixion entails the Word’s suffering in the
+flesh. If we also grant Leo’s reader the identification Cyril’s
+reader used, can we infer that Mary’s child suffered in the flesh?
 
-**The question stays open.** Casaubon uses ground rules, each
-of which specifies the exact premises and conclusion, down to
-the names in each position. Only `birth` and `passion` use the
-identification, and both go from `child` to `word`. Treating
-`sameperson` as equality with unrestricted substitution would
-let us go back from the Word to the child.
+Treating `sameperson` as equality with unrestricted substitution
+would allow it. Casaubon uses *ground rules*, each of which fixes
+the exact premises and conclusion down to the names in each
+position. Only `birth` and `passion` use the identification,
+and both go **from `child` to `word`**.
 
-The converse of `cross` would license a different leap. Cyril’s
-reader could then infer crucifixion from suffering. The present
-rules leave that question open too. The [rule dependencies](../rulecheck/README.md)
-show why the proofs converge on suffering even though neither
-letter alone supplies what the other proof needs.
+For Cyril’s reader the temptation is to reverse `cross`. Here
+the name stays fixed, but knowing that the Word suffered in the
+flesh does not tell us how he suffered. The [rule dependencies](../rulecheck/README.md)
+show the two ways to establish his suffering. Neither letter
+alone supplies the premises for the other’s argument.
 
 ## Checking ground rules
 
 ### Two readers in a fresh dialogue
 
-From the repository root, `python3.12 -B dialogue.py` opens a
-session with no documents, commitments or readings. C and L select
-their letters separately. The addition marked `+` is a hypothesis
-for L alone. Its output describes the identity claim before L
-accepts it.
+From the repository root, `python3.12 -B dialogue.py` starts
+with no documents, commitments or readings. C and L select
+their letters separately. The `+` line reports the verdict on
+the identity claim before adding it as L’s hypothesis alone.
 
 ```text
 C uses 431
@@ -77,26 +77,28 @@ L ? suffered(word,human)      # SUPPORTED
 L ? suffered(child,human)     # OPEN
 ```
 
-C’s proof cites `passion`, while L’s cites `cross` even with the
-extra premise available. Each `OPEN` means that neither the claim
-nor its signed denial follows from that reader’s grants and the
-current rules.
+Although L now accepts the identification used in C’s proof by
+`passion`, L’s proof still rests on `cross`. C cannot infer
+crucifixion and L cannot infer the child’s suffering.
+Each `OPEN` means neither the claim nor its signed denial
+follows from that reader’s grants and the current rules.
 
 In the [original exchange](../../sources/04-ephesus/dialogue.txt),
-C asks about “God suffered” after choosing the reading `flesh`.
-[Answers 28 and 32](../../agda/Sessions.agda#L377-L438) reuse the
-same proof of identity for birth and suffering. The interpreter
-works forwards and the certificate generator searches backwards
-from the same grants and rules. [Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes).
-The proof that no denial is derivable in Answer 32 is distinct
-from a signed denial. L’s hypothetical addition lies outside
-those certificates.
+C asks about “God suffered” after choosing `flesh`.
+[Answers 28 and 32](../../agda/Sessions.agda#L377-L438) reuse one
+proof of identity for birth and suffering. Answer 32 also proves
+that no denial of this suffering follows from C’s grants.
+This is distinct from denying that the Word suffered.
+
+The interpreter works forwards and the certificate generator
+searches backwards from the same grants and rules.
+[Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes),
+which here exclude L’s hypothesis.
 
 ### What would the converse change?
 
-Adding the converse of `cross` to a copy of the rules would create
-a cycle. This Python example runs from the repository root and
-leaves the shared rules unchanged.
+Adding the converse of `cross` creates a cycle. This example
+runs from the repository root on a copy of the rules.
 
 ```python
 from casaubon.corpus import RULES, Rule
@@ -108,15 +110,15 @@ trial["reverse"] = Rule(("suffered(word,human)",), "crucified(word,human)",
 validate_rules(trial)
 ```
 
-The expected `ValueError` traces a path from crucifixion to
-suffering by `cross` and back by `reverse`. Each arrow runs from
-a premise to a conclusion. A backward search might never visit
-the cycle if it finds a direct grant of suffering or succeeds
-via `passion`. The [validator](../../casaubon/rulecheck.py)
+The expected `ValueError` traces the cycle from crucifixion to
+suffering by `cross` and back by `reverse`. Each arrow points
+from premise to conclusion. A backward search could miss the
+cycle by finding a direct grant of suffering or a proof by
+`passion`. The [validator](../../casaubon/rulecheck.py) therefore
 checks every alternative before considering any grants.
 
-At import the [corpus](../../casaubon/corpus.py) validates the
-complete dictionary after building the exact-count rules.
+At import the [corpus](../../casaubon/corpus.py) builds the exact-count
+rules before validating the full dictionary.
 `RULE_ORDER` lists signed literals with each premise before its
 conclusion. The interpreter and certificate generator still
 read `RULES` in declaration order.
@@ -132,5 +134,5 @@ first label.
 Temporary symbols outside the vocabulary are valid in a trial
 graph. For corpus edits, `python3 -m casaubon check` separately
 checks literals and compares the generated Agda text with the
-checked-in modules. The [Agda guide](../../agda/README.md)
-covers regeneration and proof coverage.
+checked-in modules. See the [Agda guide](../../agda/README.md)
+for regeneration and proof coverage.

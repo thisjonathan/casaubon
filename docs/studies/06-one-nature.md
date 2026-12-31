@@ -6,14 +6,17 @@ another who acts as man. Must the speaker also give up the distinction
 between Christ’s divinity and his humanity?
 
 In [two successive exchanges](../../sources/06-one-nature/dialogue.txt#L4-L7)
-A and B ask what the Second Council of Constantinople (553)
-allows them to say. A hears in “one” a union without division
-or loss of distinction. B hears [fusion](../glossary/theology.md#fusion),
+A and B put the same words to the Second Council of Constantinople
+(553). A hears in “one” a union without division or loss of
+distinction. B hears [fusion](../glossary/theology.md#fusion),
 a blending that effaces the distinction. On the editors’ reading,
 the council’s rejection of fusion helps A and defeats B’s reading.
-A third reader, C, could agree that nothing has blended and still
-object that **one nature excludes two**. That objection turns on
-whether the speaker meant to count.
+
+A third reader, C, could accept A’s whole account of the union
+and still object to the wording. If *one* tells us how many
+natures we can distinguish in Christ, **one nature excludes two**.
+A and C can agree about what the union preserves and disagree
+about whether the formula gives a count.
 
 <a id="start-with-the-evidence"></a>
 
@@ -35,10 +38,10 @@ gives neither transcription nor gloss for Constantinople II, called
 The external links identify editions cited in the local records,
 which alone were consulted here.
 
-At Chalcedon the count and the restrictions on its sense appear
-together in a single Greek clause. The catalog entry
-[chalcedon-natures](../../sources/catalog.json#L156-L174) records
-**451**, Chalcedon, Definition, **Final confession, four adverbs**
+At Chalcedon we can see both dangers addressed in the very
+clause that tells us how many natures to distinguish.
+The catalog entry [chalcedon-natures](../../sources/catalog.json#L156-L174)
+records **451**, Chalcedon, Definition, **Final confession, four adverbs**
 ([Early Church Texts · Greek text](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml)).
 
 > ἐν δύο φύσεσιν ἀσυγχύτως ἀτρέπτως, ἀδιαιρέτως, ἀχωρίστως γνωριζόμενον
@@ -51,35 +54,44 @@ In the [Chalcedon reading](05-chalcedon.md), *ἐν δύο φύσεσιν* gives
 `count(natures,two)`. Two of the adverbs specify what such recognition
 excludes. The editors render *ἀσυγχύτως* as `!fusion` and
 *ἀδιαιρέτως* as `!divided`, using the exclamation mark for denial.
-Chalcedon shows how a writer can count two and guard against
-both dangers in the same breath. The dialogue leaves `451` out,
-so we must find grounds for all three claims within `553`.
+A speaker can thus count two natures without either blending
+them or dividing Christ. Since the dialogue leaves `451` out,
+we must look within `553` for both exclusions and the count.
 
 <a id="locate-the-disputed-step"></a>
 
 ## Three readings of one phrase
 
-A *direct grant* is a claim the editors take from a passage
-before drawing any further conclusions. The [editorial mapping](../../sources/06-one-nature/case.json#L4-L34)
-of `553` distributes the evidence for A’s reading across two
-groups of anathemas.
+In Casaubon a *direct grant* is a claim the editors take from a
+passage before drawing any further conclusions. The
+[editorial mapping](../../sources/06-one-nature/case.json#L4-L34)
+of `553` puts the two exclusions in different groups of anathemas.
+Each group also supplies a count.
 
 | Locator | Direct grants used here |
 | --- | --- |
 | [Anathemas 4–5](../../sources/06-one-nature/case.json#L16-L21) | `union`, `!divided`, `count(subjects,one)` |
 | [Anathemas 7–8](../../sources/06-one-nature/case.json#L25-L30) | `count(natures,two)`, `!fusion` |
 
-Although division is at issue in 7, A must look to 4–5 for
-`!divided` and the affirmation of union. The denial of fusion
-comes from 7–8. We cannot narrow that attribution further from
-the mapping, which groups 7 and 8 together even though
-[case 11](../../sources/11-counterpositions/README.md#L13-L14)
+The first group gives us one subject, the bearer of Christ’s
+actions. The second counts the natures we distinguish in that
+subject, his divinity and his humanity. No rule turns two natures
+into two subjects. An exact count excludes other numbers only for
+the kind of thing counted, here called its *axis*. By that rule,
+one subject in 4–5 excludes a second subject, while two natures
+in 7–8 exclude C’s single nature.
+
+A needs neither count to describe the union. Although division
+is at issue in 7, A must look to 4–5 for the affirmation of union
+and for `!divided`, which the editors grant independently of the
+count of subjects. The denial of fusion comes from 7–8. We cannot
+narrow that attribution further from the mapping, which groups
+7 and 8 together even though [case 11](../../sources/11-counterpositions/README.md#L13-L14)
 associates fusion with 8.
 
-All three readers have both rows before them. Each chooses
-privately what to ask. The middle column gives the precise claim
-Casaubon tests at the indicated line of the exchange. A count
-is exact only for the kind of thing counted, here called its *axis*.
+All three readers have both rows before them. What each chooses
+privately is the question to put to that evidence. The middle
+column gives the precise claim Casaubon tests at each line.
 
 | Original line and sense | Typed question | Why the answer changes |
 | --- | --- | --- |
@@ -87,26 +99,20 @@ is exact only for the kind of thing counted, here called its *axis*.
 | 7 · B · `fusion` | `fusion` | **OPPOSED** directly by `!fusion`. The very denial that helped A now defeats B. |
 | 9 · C · `number` | `count(natures,one)` | **OPPOSED** by `!count(natures,one)`. The [exact count rule](../../casaubon/corpus.py#L94-L101) derives it from `count(natures,two)` on the same axis. |
 
-Suppose C concedes everything A says about union. The objection
-to B would then be common ground, yet C would still have to explain
-how exactly one distinguishable nature could be two. Only A can
-affirm both “one nature” and “two natures” here. A uses the first
-formula to say how divinity and humanity are united and leaves
-the counting to the second.
-
-The same care about **what we count** answers the danger in 7.
-No rule turns two natures into two subjects, two distinct bearers
-of Christ’s actions. Indeed, `count(subjects,one)` excludes two
-subjects by the very rule that defeats C. The editors grant
-`!divided` independently.
+B and C get the same answer for different reasons. Rejecting fusion
+would answer B, yet C would still have to explain how exactly
+one distinguishable nature could be two. Of the three readers
+only A can affirm both “one nature” and “two natures” here. A uses
+the first formula to say how divinity and humanity are united and
+leaves the counting to the second.
 
 A’s weak reading leaves much of miaphysite Christology unspecified.
 The checker cannot decide what a historical speaker meant or
-pronounce an anathema on anyone. Even an explicit count of
-**one nature** can raise a further question, as in
-[Athanasius’s example](#what-does-athanasius-count). Whose nature
-is it? First we can see how far the disagreement among our three
-readers turns on the denial of fusion.
+pronounce an anathema on anyone. Even when a writer plainly
+counts one nature, as in [Athanasius’s example](#what-does-athanasius-count),
+we still need to know whose nature it is. In the dialogue we can
+tell why the two objections differ by varying just one premise,
+the denial of fusion.
 
 <a id="replay-the-change-of-sense"></a>
 
@@ -201,27 +207,28 @@ T ? fusion                  # OPPOSED
 T ? count(natures,one)      # OPPOSED
 ```
 
-T can affirm union from the start. What remains OPEN is whether
-that union meets A’s conditions. Denying fusion supplies the last
-condition and directly opposes B’s claim, which was also OPEN.
-The count of two has ruled out C’s one all along.
+T affirms union from the start, yet whether it meets A’s conditions
+remains OPEN. Denying fusion supplies the last condition A needs
+and directly opposes B’s claim, which was also OPEN. C’s answer
+never changes because T has counted two natures all along. In the
+council’s case the denial that changes two answers comes from 7–8,
+while the affirmation it qualifies comes from 4–5.
 
 ## Which argument can the council share?
 
-A has made one argument out of two passages. Could a reader
-cite either passage alone, as one can cite
+How much of the council must A cite to make that argument?
 [Chalcedon, final confession](../../sources/05-chalcedon/case.json)
-(`451`) or [Cairo, §§4–5](../../sources/07-wills/case.json) (`2014`)?
-Each of those witnesses supplies all three premises in one place.
-If we require the same of `553`, neither comparison yields agreement
-on `united`. Only by combining 4–5 with 7–8 can we give the same
-proof from the council as from each partner.
+(`451`) and [Cairo, §§4–5](../../sources/07-wills/case.json) (`2014`)
+each supply all three premises in one place. If we require the
+same of `553`, neither comparison yields agreement on `united`.
+Only by combining 4–5 with 7–8 can A give the same proof from
+the council as from each partner.
 
 The [supplier theorem](../research/theory.md#one-theorem-about-all-selections)
-explains why the unit of reading matters. Treat each passage as
-a witness. For every premise of A’s rule we can find a witness
-that supplies it yet cannot establish the conclusion. Together
-those witnesses supply everything the rule requires.
+explains why the unit of reading matters. If we treat each passage
+as a witness, every premise of A’s rule has a witness that supplies
+it yet cannot establish the conclusion. Together those witnesses
+supply everything the rule requires.
 
 But if the [account of 7](../../sources/06-one-nature/README.md)
 describes the council rejecting division, why look elsewhere for
@@ -245,14 +252,15 @@ from the whole fragment, since 4–5 already supply both additions.
 
 ### Who can still give the argument for Mary’s title?
 
-For union, reading passages together gives A an answer. For
-Mary’s title it gives A a second reason for an answer already
-in hand. When [A asks whether Mary is *Theotokos*](../../sources/06-one-nature/dialogue.txt#L15),
-Mother of God, the [proof](../../agda/Sessions.agda#L796-L804)
+A needed two passages to establish union on the weak reading.
+When [A asks whether Mary is *Theotokos*](../../sources/06-one-nature/dialogue.txt#L15),
+Mother of God, a single passage suffices. The
+[proof](../../agda/Sessions.agda#L796-L804)
 cites [Anathema 6](../../sources/06-one-nature/case.json#L22-L24)
-directly. The editors also take 2–3 to say that Mary bore the Word,
-the Son of God, in his humanity. Taking the Word’s divinity from
-10, A can use the [rule for the title](../../casaubon/corpus.py#L76-L77)
+directly. Reading passages together gives A a second way to
+establish the title. The editors take 2–3 to say that Mary bore
+the Word, the Son of God, in his humanity. Taking the Word’s
+divinity from 10, A can use the [rule for the title](../../casaubon/corpus.py#L76-L77)
 to explain the name by identifying the person Mary bore.
 
 The [Catholic–Assyrian declaration of 1994, “Union and Marian titles”](../../sources/04-ephesus/case.json#L37-L49)
@@ -274,14 +282,15 @@ In the second row both readings omit 6.
 | Without 6 | 1994, 431, 451, 681, Gregory101 | 1994 |
 
 Without 6, combining passages gives the council its first proof
-of the title, so all five agreements are new. Why does only
-`1994` appear in the last column in both trials? Only the declaration
-grants both the Word’s human birth and his divinity directly.
-[Ephesus](../../sources/04-ephesus/case.json) and Chalcedon must
-first identify Mary’s child with the Word to establish his birth.
-They reach the same last step from different starting points.
+of the title, so all five agreements are new. The last column
+stays the same because only `1994` grants both the Word’s human
+birth and his divinity directly. [Ephesus](../../sources/04-ephesus/case.json)
+and Chalcedon must first identify Mary’s child with the Word to
+establish his birth. They reach the same last step from different
+starting points.
 
-Now keep the passages together and remove just the title.
+What happens to those shared proofs if we keep the passages
+together and withdraw just the direct grant of the title?
 Of the [fifteen direct grants](../../tests/test_warrant_warrant_553.py)
 in `553`, only this one can be withdrawn on its own while leaving
 every affirmation and denial derivable as before. All 21 comparisons
@@ -312,31 +321,32 @@ appeals to the human birth and divinity of the one born or simply
 requires confession of the title. The catalog gives no wording
 for 6 and the linked edition remains unconsulted.
 
-The denial of fusion has no such alternative proof. Withhold it
-from 7–8 and even the rest of `553` together leaves A’s and B’s
-questions OPEN, while the count of two still opposes C. Likewise,
-although 10 helps recover Mary’s title, no other passage here
-can restore the crucifixion if we withhold it from 10.
+On the registered reading we can recover the title without 6.
+The denial of fusion has no such alternative proof. Without it
+in 7–8, even the rest of `553` together leaves A’s and B’s
+questions OPEN, while the count of two still opposes C.
 
-Anathema 10 alone shares with [Leo’s Letter 28, V](../../sources/04-ephesus/README.md#god-suffered)
-the premise that the Word was crucified in the flesh. Both witnesses
-can therefore affirm that he suffered in the flesh. Combining
-passages adds nothing to this comparison. Losing the premise,
-however, would affect our ability to tell two readings apart.
+Anathema 10 helps us recover Mary’s title by affirming the Word’s
+divinity. Its other grant, that the Word was crucified in the
+flesh, is one we cannot recover from any other passage here.
+From that premise alone, 10 and [Leo’s Letter 28, V](../../sources/04-ephesus/README.md#god-suffered)
+both support the conclusion that the Word suffered in the flesh.
+Combining passages adds nothing to this comparison, but losing
+the premise would cost us a way to distinguish suffering in
+Christ’s humanity from suffering in his divinity.
 
 ## Does the minimum depend on crucifixion?
 
-B and C both hear OPPOSED. A reader given only that answer could
-never tell which question was asked. To distinguish the readings
-by their answers, we need a witness that responds differently
-to the two questions.
+We have already seen how an answer can conceal the question.
+B and C both hear OPPOSED from `553`. To tell from the answers
+which reading a speaker chose, we need at least one witness that
+responds differently to the two questions.
 
-How many witnesses would let us do this for every disputed phrase?
-Across seven phrases there are eleven pairs of senses. For each
-pair, at least one selected witness must give different answers
-when read on its own. With the registered readings just two
-selections of two witnesses succeed. Both depend on what `553`
-says about the passion.
+Across seven disputed phrases there are eleven pairs of senses
+to tell apart. For each pair, at least one selected witness must
+give different answers when read on its own. With the registered
+readings just two selections of two witnesses succeed. Both rely
+on `553` to distinguish the two senses of suffering.
 
 In the [single omissions study](../research/observations.md#the-clause-that-changes-the-minimum)
 only one omission from `553` raises the minimum from two witnesses
@@ -495,9 +505,13 @@ It checks both signs by independent rule saturation and tries all
 subsets of the 22 keys from size zero through the first successful
 size (at most three). [Answers 57–58](../../agda/Sessions.agda#L758-L784)
 certify the registered inference from crucifixion through `cross`,
-while the alternatives and counts are Python checks. Neither the
-certificate nor the recovery of the original minimum can establish
-a translation.
+while the alternatives and counts are Python checks.
+
+The minimum comes back to two whether we begin with the Word’s
+suffering or with the child’s. To tell whom Anathema 10 actually
+names as the sufferer we would need its wording. Neither the
+certificate nor the recovery of the minimum can establish a
+translation.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_cross
@@ -505,22 +519,23 @@ python3.12 -B -m unittest tests.test_foundations_cross
 
 ## What does Athanasius count?
 
-For anathema 10 we lack the words we would need to assess the
-editors’ choice. With Athanasius we can follow the argument all
-the way to an explicit count of one nature. Whether C can appeal
-to it depends on whose nature he counts.
+Knowing whom a writer is speaking about matters just as much
+when we return to C’s objection. In *Against the Arians* III we
+have the wording both of a saying Athanasius quotes and of his
+own explanation. We can follow *one* from the saying to an
+explicit count of one nature. Whose nature is it?
 
-In *Against the Arians* III,
-[`arians-3` §3](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L211-L214),
+In [`arians-3` §3](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L211-L214)
 the Son speaks in a quotation marked John 10:30 in the margin.
-In “ἐγὼ καὶ ὁ Πατὴρ ἕν ἐσμεν” (“I and the Father are one”) the verb
-remains plural. Athanasius reads the saying alongside the language
-of each being in the other (John 14:10). Together the sayings show,
-on his reading, identity of divinity and “ἑνότητα τῆς οὐσίας”
+In “ἐγὼ καὶ ὁ Πατὴρ ἕν ἐσμεν” (“I and the Father are one”)
+the verb remains plural. To explain in what sense the two are one,
+Athanasius reads the saying alongside the language of each being
+in the other (John 14:10). Together the sayings show, on his
+reading, identity of divinity and “ἑνότητα τῆς οὐσίας”
 (“unity of essence”).
 
-If the same things can be said of Father and Son, could one individual
-simply bear two names? In
+If the same things can be said of Father and Son, could one
+individual simply bear two names? In
 [`arians-3` §4](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L218-L243)
 Athanasius rejects that inference, pairing “δύο μέν εἰσιν” (“they are two”)
 with “Μία δὲ ἡ φύσις” (“yet the nature is one”). What the two
@@ -530,14 +545,17 @@ denies that the Son is another God. He compares the sun and its
 radiance. We can count them as two even though the light from
 the sun shining in the radiance is one.
 
-C has the strongest verbal claim here, for the numeral really does
-qualify *nature*. But Athanasius counts the divine nature shared
-by Father and Son. C counts the distinguishable natures of the
-incarnate Christ. Nor can A or B infer from the relation of begetter
-to begotten how divinity and humanity are related, whether united
-without loss of distinction (`union`) or mixed (`fusion`). All three
-readings belong to the modern dialogue about `553`. The analogy
-establishes no historical influence on the council.
+Of our three readers C has the strongest claim on the wording
+of §4. The numeral really does qualify *nature*. But just as
+the one light belongs to the sun and its radiance, the one
+divine nature is what Father and Son share. C counts the
+distinguishable natures of the incarnate Christ.
+
+Nor can A or B infer from the relation of begetter to begotten
+how divinity and humanity are related, whether united without loss
+of distinction (`union`) or mixed (`fusion`). All three readings
+belong to the modern dialogue about `553`. The analogy establishes
+no historical influence on the council.
 
 ### Which extra premise would exclude two?
 
@@ -563,20 +581,23 @@ pop
 R ? count(natures,two)       # OPEN
 ```
 
-Sharing an essence leaves all three questions OPEN in this fragment.
-Between `push` and `pop`, R tries the extra assumption that “one”
-counts Christ’s natures. Only then does the count rule exclude two.
-Withdrawing the assumption restores `OPEN`. Under `553` the same
-rule excludes one because the editors grant two.
+Sharing an essence leaves all three readers’ questions OPEN in
+this fragment. Between `push` and `pop`, R tries the extra assumption
+that “one” counts Christ’s natures. Only then does the count rule
+exclude two. Withdrawing the assumption restores `OPEN`. Under
+`553` the same rule excludes one because the editors grant two.
 
 ### Would one essence also exclude two natures?
 
-Perhaps the first rendering lost something by leaving the unity of
-essence in §3 without an explicit count. In a fresh session R borrows
-`count(essences,one)` from the [`553` mapping of Anathema 1](../../sources/06-one-nature/case.json#L8-L11),
-leaving aside the count of three hypostases. The selection is
-hypothetical. Taking all of `553` would settle the very question
-at issue, since Anathemas 7–8 already supply two natures.
+R’s first rendering tells us that Father and Son share an essence
+but gives no number. Perhaps that omission alone explains why the
+count of two natures remains OPEN. To try an explicit count while
+keeping the subject of §3 in view, R borrows `count(essences,one)`
+from the [`553` mapping of Anathema 1](../../sources/06-one-nature/case.json#L8-L11)
+in a fresh session, leaving aside the count of three hypostases.
+The selection is hypothetical. Taking all of `553` would settle
+the very question at issue, since Anathemas 7–8 already supply
+two natures.
 
 ```dialogue
 R + sameessence(word,father)
@@ -618,12 +639,13 @@ python3.12 -B -m casaubon.patristics arians-3 4
 
 ## What the certificates establish
 
-The [certificates for Answers 52–54](../../agda/Sessions.agda#L691-L732)
-let us trace the very same piece of evidence through two arguments.
-All three readers have `553` alone. In Answer 52, `proof-2` supplies
-the denial of fusion needed to derive `united`. In Answer 53 it
-directly opposes B’s reading. Answer 54 derives a different denial,
-that of C’s claim, from the count of two.
+Once we return to `553` alone, B and C again receive the same
+answer. The [certificates for Answers 52–54](../../agda/Sessions.agda#L691-L732)
+let us see which of the two objections depends on the very
+evidence A needs. In Answer 52, `proof-2` supplies the denial of
+fusion needed to derive `united`. In Answer 53 it directly opposes
+B’s reading. Answer 54 derives a different denial, that of C’s
+claim, from the count of two.
 
 As Mixture showed, a denial can coexist with an affirmation.
 To establish OPPOSED for B, Answer 53 also needs `absent-6`.

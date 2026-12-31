@@ -392,55 +392,59 @@ cuts the detour.
 
 ## Which proofs travel together?
 
-The detour works because one witness carries two proofs of the
-title. Cyril did the same for the Passion. To see where a reader
-can change arguments, draw a point for each proof and join two
-points when one witness supplies both. Cyril XII now appears as
-the edge between the direct and inferred routes to suffering.
-Whenever one witness supplies a whole group of proofs, fill in
-the group as a face, including all its smaller faces. Such a
-filled group is called a **simplex**.
+The detour through 1994 works because the declaration supplies two
+proofs of Mary’s title. Where else can we change arguments? This
+time **draw a point for each proof**. Cyril’s Twelfth Anathema,
+once a corner of the triangle, now gives us a side. It joins the
+direct affirmation of suffering to the argument from crucifixion
+because we can cite both clauses in one passage. In general,
+each witness gives us a **simplex**, the filled group of proofs it
+supplies together, including all smaller faces.
 
 For each signed assertion $q$, a **minimal support** is a set of
 direct grants sufficient for $q$ from which no grant can be dropped.
 Write $\mathcal M_q$ for all such sets and $D_d$ for the grants of
-witness $d$. For a selection $Q$ of questions the following relation
-records which proofs each witness supplies.
+witness $d$. Imagine a table with a row for each witness and a
+column for each proof. For the selected questions $Q$, we mark
+the entries where the witness supplies every premise of the proof.
 
 $$
 d\mathrel{R}(q,S)\quad\Longleftrightarrow\quad
 q\in Q,\quad S\in\mathcal M_q,\quad S\subseteq D_d.
 $$
 
-The label $q$ distinguishes questions even when their supports
-coincide. Read down a column for a proof and we find the documents
-that share it. These groups and their subgroups form the union
-$\bigcup_{q\in Q}K_q$ of the document complexes for the selected
-claims. Read across a row for a document and we find the proofs it
-supplies together. Unused columns supply no vertices. These two
-drawings are the **Dowker complexes** of the same relation. Their
-realizations are homotopy equivalent, so in particular they give
-the same count of independent loops.
+We keep the label $q$ because the same premises can prove different
+claims. Reading down a column gives the witnesses who share a proof.
+These groups and their subgroups form our original drawing, the union
+$\bigcup_{q\in Q}K_q$ of the document complexes. Reading across a row
+gives the proofs we can cite together. Unused columns supply no vertices.
+
+The two drawings are the **Dowker complexes** of this relation.
+Their realizations are homotopy equivalent, so we can count
+independent loops in either.
 For nested relations the equivalences respect inclusion up to
 homotopy, as shown by [Chowdhury and Mémoli, Theorem 3](https://samirchowdhury.github.io/assets/2018-dowker.pdf#page=6).
 A change of documentary unit can change the vertex set itself, so
 comparisons across scales require a separate argument.
 
-We can simplify the drawing by keeping one support for each
-supplier family that lies in no larger one. Every document face
-remains. The resulting proof complex is the **nerve** of the maximal
-families, with a face wherever they share a witness. For instance,
-553 and 1994 supply the title proof from birth and divinity. Since
-both belong to the larger family granting the title directly, the
-proof from birth drops from view. The [atlas](../visualize.md#what-fills-the-triangle)
-keeps the full list of labelled supports alongside this reduced view.
+On the registered reading, 553 and 1994 both grant the title
+directly. We can drop the column for the argument from the Word’s
+birth and divinity because its only two witnesses already appear
+together in the larger group granting the title.
+
+We can thus preserve every document face by keeping one proof for
+each maximal family of suppliers, one contained in no larger family.
+The reduced drawing is the **nerve** of these families, with a face
+wherever they share a witness. The [atlas](../visualize.md#what-fills-the-triangle)
+also keeps the full list of labelled supports.
 
 ### A certificate for the shape of the loop
 
-For the three questions together we can draw the nerve with just
-five points. The letters here label arguments, so B stands for
-the direct attribution of suffering where it previously marked
-the child’s birth.
+For the Passion ($P$), Mary’s title ($T$) and the human mind ($M$)
+together, five points suffice. Each row below lists the witnesses
+in one of the surviving columns. A through E label arguments.
+The letter B, used earlier for the child’s birth, now stands for
+the direct attribution of suffering.
 
 | Family | Sufficient argument | Documents |
 | --- | --- | --- |
@@ -450,40 +454,39 @@ the child’s birth.
 | D | Direct Marian title | Gregory, 553, 681, 1994 |
 | E | Direct affirmation of a human mind | Gregory, 382, 451, 553, 681 |
 
-For $P$ with $T$ the nerve has an isolated A and the three edges
-BC, BD and CD. The witnesses to these edges are Cyril, Gregory and
-553 respectively. No document belongs to all three families. For
-$P$ with $M$ the mind family replaces D and the isolated point is
-the singleton 431, which supplies a proof of suffering through the
-identity of the child. In each case we obtain a circle and one
-isolated point.
+For $P$ and $T$, trace the triangle through the last column.
+Cyril XII joins B to C, 553 joins C to D and Gregory joins D back
+to B. No document appears in all three rows and A stands apart,
+leaving a circle and an isolated point.
 
-For $P,T,M$ together, the maximal faces are AE, BC, BDE and CDE.
-For instance, Gregory carries all three arguments in BDE, and 451
-supplies the link AE. We can remove A with AE, BD with BDE, CD with
-CDE, then D with DE. At every step the smaller face has exactly one
-proper coface. Each removal is an elementary collapse, leaving the
-three sides BC, BE and CE of a circle.
+For $P$ and $M$, E replaces D on the circle. Dropping A along
+with the title brings a different isolated point into view.
+Only 431 attributes the child’s suffering to the Word by identifying
+the two. Its proof was hidden while the larger family A included 431.
 
-This gives the homotopy types $S^1\sqcup\lbrace\ast\rbrace$ for each exceptional
-pair and $S^1$ for the triple. In particular these spaces have no
-higher homology or integral torsion. The conclusion uses the incidence
-relation and the collapses. The first Betti number alone could never
-establish it. The [test](../../tests/test_presentations.py) reconstructs
-the co-occurrences and replays every proposed collapse.
+With all three questions the maximal faces are AE, BC, BDE and CDE.
+Chalcedon (451) supplies AE and Gregory supplies BDE. To see the
+circle here, remove A with AE, the only larger face containing it.
+We can likewise remove BD with BDE, CD with CDE, then D with DE.
+At each step the smaller face has exactly one proper coface, so
+the removal is an elementary collapse. Only BC, BE and CE remain.
+
+These collapses and the incidence relation give the homotopy types
+$S^1\sqcup\lbrace\ast\rbrace$ for each exceptional pair and $S^1$
+for the triple. They rule out higher homology and integral torsion,
+which the first Betti number alone cannot do. The [test](../../tests/test_presentations.py)
+reconstructs the co-occurrences and replays every collapse.
 
 ## What counts as one witness?
 
-Suppose we print both clauses of XII but give each its own entry.
-We can still cite one alongside Gregory and the other alongside
-the council. Where can we pass from one argument to the other?
+If we give each clause of XII its own entry, we can still cite one
+alongside Gregory and the other alongside the council. Where can
+we change proofs of suffering?
 
-To isolate the effect of moving a boundary, keep the same stock
-of grants within each comparison. In particular both trials with
-Anathema I include its affirmation of the title. The last three
-columns count independent loops over $\mathbf F_2$ for the Passion
-($P$), the title ($T$) and the human mind ($M$) in the combinations
-shown.
+Each comparison moves a boundary while keeping the grants fixed.
+Both trials with Anathema I include its affirmation of the title.
+The last three columns count independent loops over $\mathbf F_2$
+for combinations of Passion ($P$), title ($T$) and human mind ($M$).
 
 | Unit chosen for Cyril | Witnesses | $P,T$ | $P,M$ | $P,T,M$ |
 | --- | ---: | ---: | ---: | ---: |
@@ -493,29 +496,26 @@ shown.
 | Title from I attached to XII | 22 | 0 | 1 | 0 |
 | Second letter (431) and XII as one witness | 21 | 1 | 1 | 2 |
 
-Splitting XII leaves two paths that stop at different entries.
-Reuniting the clauses gives us the missing link BC between the two
-proofs of suffering. Attaching the title from I to XII goes further.
-Now the very witness that connects the proofs also shares the title
-with Gregory and the council. The triangle fills whenever the title
-counts, a change invisible if we ask only about suffering and mind.
+Splitting XII preserves both proofs of suffering but removes the
+edge BC, since no witness now supplies both. Attaching the title
+from I to intact XII keeps BC and lets all three witnesses share
+the title. The triangle fills whenever the title counts, leaving
+the loop on suffering and mind untouched.
 
-The last row is harder to explain. Joining the Second Letter to XII
-produces a *second* loop when we ask all three questions. Both texts
-already establish the Passion, and the [supplier theorem](theory.md#one-theorem-about-all-selections)
+Why does joining Cyril’s Second Letter to XII produce a *second*
+loop on all three questions? Both texts already establish the Passion,
+and the [supplier theorem](theory.md#one-theorem-about-all-selections)
 ensures that pooling registered documents adds no signed conclusion
-beyond those available separately. To explain the extra loop we need
-to know which proofs we can now cite together and whether another
-route already connected them.
+beyond those available separately. The clue lies in which proofs
+we can now cite together.
 
 ### Which loops survive a merger?
 
-Merging two documents changes the list of witnesses. By drawing
-points for proofs we can keep every old point and watch the merger
-bring arguments together. It can fill an old circuit and close a
-new one by joining the ends of an old path. The Mayer–Vietoris
-sequence used below for two questions separates these effects even
-when the old complex already has loops.
+A merger changes the witnesses but keeps every old proof. In the
+drawing of proofs we can see how it closes a new circuit by joining
+the ends of an old path. It can also fill an existing circuit.
+The Mayer–Vietoris sequence used below for two questions separates
+these effects even when the old complex already has loops.
 
 Fix the questions, the vocabulary of direct grants and the accepted
 rules. Write $R(D)$ for all labelled minimal supports $(q,S)$ with

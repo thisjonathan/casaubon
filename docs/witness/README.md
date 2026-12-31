@@ -1,12 +1,16 @@
 # Check a proposed finite map
 
-Run `python3 -B -m casaubon.witness` from the repository root. Each block
-lists the fixed vertices, any names and all nine assignments from the
-original product. [The search](../../casaubon/explore.py) proposes a
-retraction. The [verifier](../../casaubon/witness.py) checks it independently.
-Use the two functions directly to check your own proposal without a search.
-Each returns `None` on success or raises `WitnessError`, a subclass of
-`ValueError`, for the first failed obligation.
+The creed attributed to Constantinople in 381 speaks of the Son begotten
+of the Father and the Spirit proceeding from the Father. If we draw
+both links of origin as arrows from the Father, can one arrow stand
+for both?
+
+In the fork `p`, call the Father 0, the Son 1 and the Spirit 2.
+The map `fold` keeps 0 and 1 and sends 2 to 1. **Replace both ends of
+each arrow and look up the result.** Both `0 → 1` and `0 → 2` become
+`0 → 1`, an arrow in `k`. The only name, `root`, still picks out 0.
+We can still tell that an arrow leaves the Father, though we can
+no longer tell which recipient it led to.
 
 ```python
 from casaubon.explore import Model
@@ -19,11 +23,25 @@ verify_homomorphism(p, k, fold)
 verify_retraction(p, k, fold)
 ```
 
+The first check asks whether the map preserves names and facts
+(a **homomorphism**). Here the retained arrow already belongs to
+`p` and both endpoints stay fixed, so the fold also passes the
+second check (**retraction**). Neither function searches. Each returns
+`None` on success or raises `WitnessError`, a subclass of `ValueError`, at the
+first failure.
+
 ## Check a JSON file
 
-Use `--check TITLE FILE` at most once per invocation. Repeating it, even
-with the same title and file, exits with status 2 before opening any input.
-Run the command separately for each proposal.
+Run `python3 -B -m casaubon.witness` from the repository root.
+[The search](../../casaubon/explore.py) proposes a fold and the
+[verifier](../../casaubon/witness.py) checks it independently.
+Each block lists the fixed vertices, any names and all nine
+assignments from the original product.
+
+In `Immediate, named` the [fork and chain](../patterns/README.md#reproduce-the-fourth-witness)
+use a, b, c for 0, 1, 2. Pair each fork arrow (a → b or a → c)
+with each chain arrow (a → b or b → c). Each product arrow must work in both positions.
+For instance, pairing a → c with a → b gives (a,a) → (c,b).
 
 Copy a title exactly as printed before the first ` |` in the default report.
 For `Immediate, named`, save this alternative projection as `fold.json`.
@@ -41,16 +59,23 @@ python3.12 -B -m casaubon.witness --check 'Immediate, named' fold.json
 ```
 
 Expect `Immediate, named | retraction verified (minimality unchecked)`.
-The isolated cell (a,c) goes to (c,c) here. The default sends it to (a,a).
-Both preserve the four product arrows and fix all four retained cells.
-Change only the image of (c,b) to (a,a) to see the absent loop described
-below. Invalid input gives a diagnostic on stderr and exit status 2.
+No arrow touches the unnamed cell (a,c), so sending it to (c,c)
+instead of the default (a,a) preserves all four product arrows.
+Both maps fix all four retained cells.
 
-Each row is `[source, image]`. Each vertex is an ordered pair of strings
-in fork then partner order. Supply all nine sources exactly once, including
-fixed and isolated vertices, in any row order. Repeated images are allowed.
-Use UTF-8 and at most 65,536 characters including whitespace. Longer inputs
-fail even if the first part contains a complete witness.
+The file supplies only the map. Search determines which vertices
+to keep for each of the 17 bundled titles. For another retained set
+or signature use the Python functions above.
+
+Supply a JSON array of `[source, image]` rows. Each vertex is a pair
+of strings, fork first, partner second. Include all nine sources
+exactly once in any order, even fixed and isolated vertices. Images
+may repeat. Use UTF-8 and at most 65,536 characters including whitespace.
+Longer inputs fail even after a complete witness.
+
+Invalid input gives a diagnostic on stderr and exit status 2. Use
+`--check TITLE FILE` at most once per invocation. Repeating it, even
+with identical arguments, exits with status 2 before opening any input.
 
 ```python
 from pathlib import Path
@@ -61,20 +86,16 @@ verify_json("Immediate, named", Path("fold.json").read_text(encoding="utf-8"))
 
 `verify_json(title, text)` takes JSON text with the same character limit.
 It returns `None` on success. Catch `ValueError` for invalid titles or data.
-It checks each row's shape and then its source in file order. Only after
-all rows pass does it call `verify_retraction`.
-Only the 17 bundled comparisons are available. Search determines the
-retained model for the selected title. The file supplies only the map.
-For a different retained set or signature use the model API above.
+It checks each row’s shape and then checks for a repeated source
+in file order. Only after all rows pass does it call `verify_retraction`.
 
 ## Did the second row change the assignment?
 
-Suppose the eighth row of `fold.json` sends (c,b) to (a,a). Appending
-the correct assignment leaves two competing images for the same source.
-Even if the two rows agree, the file still breaks the rule that each
-source occurs once. At the first repeated source, `--check` exits with
-status 2 and leaves stdout empty. The diagnostic on stderr identifies
-both assignments. For the competing rows in the full file it ends with
+Change only row 8 of `fold.json` to send (c,b) to (a,a). Appending
+the original row to correct it leaves two images for one source.
+The checker rejects the first duplicate even if the images agree.
+It leaves the file unchanged and stdout empty. For the competing
+rows the diagnostic on stderr ends with
 
 ```text
 assignment 10: duplicate source ('c', 'b') with conflicting images (assignment 8: ('a', 'a'), assignment 10: ('b', 'b'))
@@ -82,12 +103,10 @@ assignment 10: duplicate source ('c', 'b') with conflicting images (assignment 8
 
 If row 10 simply repeats row 8, the diagnostic instead says
 `with the same image (assignments 8 and 10: ('a', 'a'))`. In either
-case the checker stops before testing whether the images belong to
-the target. The file stays unchanged.
+case `--check` exits with status 2 before checking target membership.
 
-In Python, `verify_json` exposes both proposals on `WitnessError`, a
-subclass of `ValueError`. Here are just the competing rows, renumbered
-from one.
+In Python, `verify_json` records both proposals on `WitnessError`.
+Here are the competing rows on their own.
 
 ```python
 from casaubon.witness import WitnessError, verify_json
@@ -103,17 +122,18 @@ except WitnessError as error:
     assert error.repeated_image == ("b", "b")
 ```
 
-The indices count assignments, regardless of line breaks. In the full
-file they are 8 and 10. The images record what each row proposes, so
-their order alone cannot settle which row to keep. Removing row 8
-restores the verified map. Removing row 10 instead leaves a map that
-would send an arrow to a missing loop, as the next example shows.
+The indices count assignments from one, regardless of line breaks.
+Removing row 8 from the full file restores the verified map. Removing
+row 10 also resolves the duplicate, but leaves an arrow to check.
 
 ## Inspect the first failure
 
-Try changing one assignment in the [named fork and chain](../patterns/README.md#reproduce-the-fourth-witness).
-The changed map needs a loop in the target. Inspect the source edge and
-its required image directly, without parsing the message.
+Trace (a,a) → (c,b) again. Row 8 sends the second endpoint to (a,a)
+while the first stays fixed. The result would be a **loop**, an arrow
+from (a,a) to itself. The retained diagram has none.
+
+Making the same change to the default projection gives both the
+original arrow and its required image in the error fields.
 
 ```python
 from casaubon.explore import core, examples
@@ -132,13 +152,13 @@ except WitnessError as error:
     assert error.image not in kept.relations[error.symbol]
 ```
 
-The failed tuple shows which assignments participate. There may be several
-ways to repair the map. The verifier checks one proposal and stops at the
-first failure.
+The first failed tuple (row of vertices) identifies the assignments
+involved. Several repairs may be possible.
 
 A single map has phase `homomorphism`. A retraction checks `projection`,
-then `inclusion` from retained to original, then `fixed_point` in retained
-vertex order (code `not_fixed`). Each map follows this order.
+then `inclusion` (each retained vertex goes back to itself in the
+original), then `fixed_point` in retained vertex order (code `not_fixed`).
+Both maps follow this order.
 
 1. Check the mapping type, signatures, known arities by relation name and
    optional sort declarations (`mapping`, `signature`, `arity`, `sort_signature`).
@@ -152,16 +172,15 @@ vertex order (code `not_fixed`). Each map follows this order.
    name and lexicographic tuples of source vertex indices (`lost_tuple`).
    Legacy single-sort models with non-string names use name insertion order.
 
-Read `vertex` and `image` for an assignment, `symbol` for a name or
-relation, and `row` and `image` for a fact and its required target tuple.
-For `moved_name` and `not_fixed`, `expected` gives the required vertex.
-For `sort` and `arity`, `expected` and `actual` give the source and target
-labels or arities. Unused fields default to `None`. Branch on `code` since
-`None` can itself be a vertex.
+Read `vertex` and `image` for assignments or `row` and `image` for facts.
+`symbol` names the constant or relation. For `moved_name` and
+`not_fixed`, `expected` gives the required vertex. For `sort` and
+`arity`, `expected` and `actual` give source and target labels or arities.
 
-If formatting fails, the message gives the phase and code. The fields
-retain the original objects, even for a tuple containing an integer
-that exceeds Python's decimal conversion limit.
+Branch on `code` because `None`, the default for unused fields, can
+itself be a vertex. If formatting fails, the message gives phase and
+code while the fields retain the original objects, even a tuple with
+an integer exceeding Python’s decimal conversion limit.
 
 ## Which symbol is missing?
 
@@ -183,23 +202,27 @@ except WitnessError as error:
     assert error.expected is True and error.actual is False
 ```
 
-For `signature`, the two booleans record presence in the source and target,
-respectively. Reversing these models reverses the flags. A retraction
-reports this difference during `projection`.
+For `signature`, `expected` and `actual` record presence in source
+and target. Reversing the models reverses the flags. A retraction
+reports this during `projection`.
 
-The verifier checks constants (`symbol_kind == "constant"`) before relations
-(`"relation"`). Within each kind it selects the lexically first key present
-on just one side. If either model has a non-string constant key, it checks
-constants in source insertion order followed by target insertion order,
-skipping shared keys. This allows incomparable keys in legacy models.
-Once the keys agree, conflicting known arities give the separate `arity`
-diagnostic. Only `signature` sets `symbol_kind`.
+The verifier checks constants (`symbol_kind == "constant"`) before
+relations (`"relation"`), choosing the lexically first unshared key
+within each kind. If either model has non-string constant keys,
+which may be incomparable, it checks unshared constants in insertion
+order, source before target.
+
+Only `signature` sets `symbol_kind`. Once the keys agree, the verifier
+compares known arities (numbers of places in a row). A mismatch gives
+`arity`, even for empty tables with explicit declarations. An undeclared
+empty table leaves the arity unknown.
 
 ## Check sorts explicitly
 
-Both checks accept the same pair of vertex dictionaries as
-[distinguish](../explore/README.md#specify-sorts). In this trial,
-vertex 2 occurs in no fact. Only its declared sort prevents the merge.
+Even a vertex that occurs in no fact can have a specified kind, or
+**sort**. Here the proposed merge sends person 2 to text 1. Only
+the sort rules it out. Both checks accept the same pair of vertex
+dictionaries as [distinguish](../explore/README.md#specify-sorts).
 
 ```python
 from casaubon.explore import Model
@@ -216,9 +239,10 @@ except WitnessError as error:
     assert (error.expected, error.actual) == ("person", "text")
 ```
 
-Supply a nonblank string for every vertex on each side. Names must be
-nonblank strings with matching sorts. Each relation position must have
-one sort across all observed rows. Empty tables supply no argument sorts.
+Each dictionary must cover exactly its model’s vertices with nonblank
+string labels. Names must be nonblank strings with matching sorts.
+Each relation position needs one sort across all rows on both sides.
+Empty tables supply no argument sorts.
 Invalid declarations give `sort_signature` before assignments are checked.
 Inclusion reverses the dictionaries. Omitting `sorts` keeps the single-sort
 check. Product and core search remain single-sort.
@@ -229,9 +253,7 @@ to check the examples and failure order.
 ## What passes
 
 Use valid finite [models](../patterns/README.md) and a Python mapping.
-The relation and constant keys must match across models. Known arities must
-agree, including explicit declarations on empty tables. An undeclared empty
-table leaves the arity unknown.
+Match the constant and relation keys and all arities known on both sides.
 
 Every source vertex needs one hashable target vertex as its image. Extra
 keys fail. Dictionary lookup enforces hashability even for an empty
@@ -239,12 +261,13 @@ signature. For example, if the sole vertex is `x = frozenset()`, then
 `{x: x}` passes and `{x: set()}` fails. The mutable set compares equal to
 the vertex but cannot serve as a dictionary key or in a set of facts.
 
-Each named vertex must map to the value of that name in the target.
-Every positive tuple must map position by position into the corresponding
-table, including `()` for a true nullary relation. Vertices may merge.
-For a retraction, identity inclusion must also preserve names and facts,
-and the projection must fix every retained vertex. Together these checks
-establish the exact image.
+Each named vertex must map to that name’s value in the target.
+Apply the arrow test to every positive fact, replacing each entry
+in order and looking up the resulting tuple in the same relation.
+Even a true nullary relation (no arguments) requires its row `()`
+in the target. Vertices may merge. For a retraction, identity inclusion
+must also preserve names and facts. Fixing every retained vertex
+ensures that the projection reaches them all, giving the exact image.
 
 Name and fixed-point checks recognize object identity before equality.
 If the model admits `x = float("nan")`, use that same object in the
@@ -265,24 +288,28 @@ with fork names a, b, c.
 | Immediate | 4 | 4 | 3 | 3 | 4 | 4 |
 | Reachability | 3 | 3 | 3 | 3 | 4 | 4 |
 
-In the immediate abc alignment, a points to c in the fork and b points
-to c in the chain. The fixed vertex (a,b) witnesses their shared claim
-that c has a predecessor. Changing the image of (c,b) from (b,b) to
-(a,a) loses the edge from (a,a) to (c,b) because its image would be
-an absent loop at (a,a).
+In the immediate abc alignment, a points to c in the fork and b
+points to c in the chain. Only (a,b) points to the fixed (c,c),
+so the fold must keep this fourth vertex alongside the three names.
+With reachability, the chain’s path a → b → c lets the named (a,a)
+serve as predecessor too. Three vertices now suffice.
 
-Composing with projection and inclusion transfers solutions of positive
-existential conjunctions both ways. A fold can merge solutions, so the
-product's unique pairing property need no longer hold.
-See [Patterns.agda](../../agda/Patterns.agda).
+Projection and inclusion carry solutions to lists of positive facts
+and equalities both ways. The retained diagram thus tells us whether
+both inputs have a solution. Yet (c,b) and (b,b) both fold to (b,b)
+in the immediate example. We lose the reader’s choice of recipient
+in the fork and with it the product’s ability to represent each
+prescribed pair of answers uniquely. See [Patterns.agda](../../agda/Patterns.agda).
 
 ## Minimality is a separate test
 
-Even the identity on the three-vertex fork above passes verification.
-The command leaves minimality unchecked. Run
-`python3 -B -m unittest -v tests.test_witness` for independent enumeration
-on all 17 retained binary graphs. The test fixes names and tries every
-assignment of the remaining vertices, pruning only after a fully assigned
-fact fails. The largest unpruned bound is 9⁹ maps per graph. All surviving
-endomorphisms have full image. A smaller retract would yield a smaller-image
-endomorphism by composing projection with inclusion.
+Leaving all three vertices of the opening fork in place also passes.
+This identity map shows why the command leaves minimality unchecked.
+
+Run `python3 -B -m unittest -v tests.test_witness` for an independent
+check on all 17 retained binary graphs. For each graph the test tries
+every assignment back into that graph with names fixed, pruning only
+when a fully assigned fact fails. Before pruning the largest bound
+is 9⁹ maps per graph. Every surviving map (endomorphism) reaches every
+vertex. A smaller retract would contradict this result, since folding
+onto it and including it back would miss the vertices dropped by the fold.
