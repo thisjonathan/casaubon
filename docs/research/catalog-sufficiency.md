@@ -220,83 +220,81 @@ Anathemas 2–3 at `553` can take the Word’s human birth directly.
 The two readers can agree on the last inference while disagreeing
 about what warrants its first premise.
 
-Count an argument by the **direct signed premises** sufficient to
-establish the title, dropping any premise whose removal would leave
-the rest sufficient. This gives exactly three arguments. A reader
-can cite the title itself, combine the Word’s human birth with his
-divinity, or combine the child’s human birth and identity with the
-Word’s divinity. These exhaust the alternatives because only `title`
-concludes the title and only `birth` can supply its first premise by
-inference. Divinity can come from the confession or Anathema 10
-without changing the argument.
+Two readers share an argument if they can start from the same
+**direct premises**. Dropping any premise we can spare leaves
+exactly three arguments here. We can cite the title directly.
+The only rule that yields it, `title`, requires the Word’s human
+birth and divinity. We can take the birth directly or, by `birth`
+alone, trace it back to the child’s human birth and identity with
+the Word. Taking divinity from the confession or Anathema 10 makes
+no difference to this count.
 
 Consider three editors who have both councils before them. Each
 suspends just one attribution in the wider mappings, leaving the
 excerpt links intact. The first withholds the title at Anathema 6,
 the second the Word’s human birth at Anathemas 2–3 and the third the
-child’s human birth in the confession. The first two can still start
-with the child. The first and third can start with the Word, while
-the second and third can cite the title itself. **Every pair shares
-grounds, but each argument loses one reader.** Even the entire
-collection of eight passages cannot give the three a common argument.
-The omissions are trials of the mappings. None asserts a denial.
+child’s human birth in the confession. None denies the claim in question.
 
-Allow two arguments and **two passages suffice in exactly two ways**.
-In both, Chalcedon supplies the argument from the child for the first
-two readers. Adding Anathema 6 lets the third cite the title. Adding
-Anathemas 2–3 instead lets that reader combine the Word’s birth at
-Constantinople with his divinity at Chalcedon. The tie conceals a
-difference in attribution. Only the first selection includes the
-later council’s direct grant of the title in this mapping.
-Without Chalcedon the first reader needs both Anathemas 2–3 and
-Anathema 10, while the second still needs Anathema 6. The later
-council alone can satisfy everyone, but it takes a third passage.
+The first two editors can still start with the child. The first and
+third can start with the Word, while the second and third can cite
+the title itself. **Every pair shares grounds, but each argument
+loses one reader.** Even with all eight passages before them, the
+three cannot agree on where to begin.
+
+If we allow two arguments, **two passages suffice in exactly two ways**.
+Chalcedon gives the first two readers the argument from the child.
+The third can either cite Anathema 6 or combine the Word’s birth
+in Anathemas 2–3 with his divinity at Chalcedon. Only the first
+choice lets us cite the later council directly for the title on
+this mapping. Without Chalcedon the first reader needs Anathemas
+2–3 and 10, while the second still needs Anathema 6. The later
+council alone can satisfy everyone at the cost of a third passage.
+
+No selection forces the three readers to use three arguments. An
+[independent check](../../tests/test_warrant_coverage.py) tried all
+256 selections of the eight passages. In each of the 112 where all
+three could establish the title, a pair could do so on the same
+direct premises, leaving just one reader to argue separately.
 
 The [common support criterion](theory.md#a-criterion-for-a-fixed-selection)
-explains the result for any finite family under fixed rules. For a
-given selection, associate each minimal argument with the readers
-who have **all** its premises directly. At most $k$ arguments suffice
-exactly when at most $k$ of these groups cover the readers. Indeed,
-each reader can use an argument from any group containing that reader.
-Conversely, each successful assignment puts every reader in the group
-for the assigned argument. One group gives the usual test on common
-grants. With as many arguments as readers we recover independent
-derivability.
+applies to any finite family of readers under fixed rules. For a
+given selection, list beside each minimal argument everyone who
+grants all its premises directly. **At most $k$ arguments suffice
+exactly when at most $k$ lists cover everyone.** Anyone on a
+list can use its argument, and anyone who uses that argument must
+appear on its list. One list covering everyone gives
+a proof on common grounds. With as many arguments as readers, each
+need only reach the conclusion independently.
 
-The same proof covers the dispute over *ἀσυγχύτως*. For each minimal
-set of premises, choose one supplier for each sign. A supplier is
-either a catalog excerpt ID or a document key together with its
-wider passage locator. Each complete assignment defines a group of
-readers who accept every indicated attribution. For one argument
-we can therefore intersect the readers’ sets of **signed premises
-paired with suppliers**, then forget the suppliers and apply the
-rules. Forgetting them before intersection gives the original test
-and lets the two Chalcedonian attributions count together. The
-[search](../../casaubon/crosswalk.py) uses that original test by
-default and counts complete assignments with `preserve_suppliers=True`.
-Neither convention alters what follows for an individual reader.
+Requiring agreement on citations changes who appears on each list.
+Recall the two editors who exclude fusion at Chalcedon. One cites
+*ἀσυγχύτως* alone, the other the confession as a whole. Setting
+citations aside before comparing premises gives them a common
+denial. Comparing **each premise together with its citation** first
+eliminates both attributions of that denial. We can then set the
+citations aside and apply the rules to what remains.
 
-To minimize citations under either convention the search keeps
-both the passages used and the arguments used. A choice can safely
-replace another when it requires a subset of each, since combining
-either with further readers preserves both inclusions. After imposing
-the argument limit we take the smallest passage sets. An [independent
-check](../../tests/test_warrant_coverage.py) tried all 256 selections
-for the three readers of the Marian title under the original convention.
-In all 112 selections where each reader could reach the title, some
-pair shared direct premises sufficient for it. One argument for
-that pair and another for the remaining reader therefore cover
-every selection that works with unrestricted choice.
+For this stricter test, each way of assigning a source to every
+affirmation or denial gets its own list of readers who accept all
+those citations. A source is a catalog excerpt ID or a document key
+with a wider passage locator. The [search](../../casaubon/crosswalk.py)
+counts arguments by premises alone unless `preserve_suppliers=True`
+requests these complete assignments. Neither convention changes
+what an individual reader can prove.
 
-One might read the confession’s identification of the Son as itself
-attributing the birth to the Word. The wording that governs the birth
-clause, especially the subject to which it attaches the qualification
-about humanity, would bear on that reading. Recording the Word’s
-birth directly at `451` would let all three start with that premise
-and divinity there, even with the three omissions in force. The
-confession alone would then suffice. We would still need evidence from
-Constantinople to say whether that council used the title. Here it
-matters whether we count only the passage that defends it.
+Under either convention we can discard a choice if another uses
+a subset of its passages and a subset of its arguments. Adding
+the requirements of further readers preserves both inclusions.
+We then keep the shortest passage lists within the argument limit.
+
+For the three editors, agreement may turn on the subject of
+Chalcedon’s birth clause. If the qualification about humanity
+attaches to the Son identified as the Word, a reader might take
+the confession to attribute the birth directly to the Word.
+Recording that birth at `451` would give all three both premises
+of `title` in the confession alone, even with their omissions in
+force. Whether Constantinople itself **used** the title calls for
+a different kind of evidence.
 
 ## What can Gregory and the council prove on the same grounds?
 
@@ -317,44 +315,46 @@ Mary in passing and we can point to the title in both passages.
 Require the defence in Anathema 6 and only Gregory supplies the
 title in our selection.
 
-Even adding Anathema 10 would give only the council a route from
-birth and divinity to the title. Neither premise occurs anywhere
-in Gregory’s mapping. The only argument the witnesses can share
-for the title is the direct attribution itself.
+Adding Anathema 10 would let the council’s reader infer the title
+because Mary bore the Word in his humanity and the Word is God.
+Gregory’s mapping supplies neither premise. The only argument the
+two witnesses can share for the title is the direct attribution itself.
 
-Starting again with the catalog excerpts, we have Gregory’s claims
-about suffering but lack his title. Of the eight passages we can
-add, two complete the letter (`Gregory101`) and six come from the
-council (`553`). On the registered reading, **one addition** suffices
-for a pooled proof, either Gregory’s passage on the title or Anathema 6.
-A shared proof needs **both**. Across all 256 selections,
-[forward inference](../../tests/test_warrant_coverage.py) gives the
-title in 208 pooled selections. Exactly 64 contain both attributions,
-since each of the other six passages can be included or left out.
+Starting with the catalog excerpts, we have Gregory’s claims about
+suffering but lack the title. We can add any of six council passages
+(`553`) and two from the letter (`Gregory101`). On the registered
+reading, **one addition** suffices for a pooled proof, either
+Gregory’s passage on the title or Anathema 6. A shared proof needs
+**both**. Of the [208 selections with a pooled proof](../../tests/test_warrant_coverage.py),
+exactly 64 contain both passages, since each of the other six can
+be included or left out.
 
-Counting the earlier occurrence as a grant raises the shared count
-**from 64 to 96** across the same [256 selections](../../tests/test_occurrences.py).
-The extra selections all include Gregory’s title and Anathemas 2–3
-but omit Anathema 6. The pooled count rises **from 208 to 224**.
-Here the earlier occurrence helps only when Gregory’s title and
-Anathema 6 are both missing and we lack Anathema 10, which would
-let us infer the title from the birth and the Word’s divinity.
+Counting the earlier use as a grant raises the shared count
+**from 64 to 96** across all [256 selections](../../tests/test_occurrences.py).
+The additional selections all include Gregory’s title and Anathemas
+2–3, which now supply the council’s testimony in the absence of
+Anathema 6.
+
+For a pooled proof the extra citation helps only **when Gregory’s
+title is missing**, since his testimony alone would suffice.
+Even then, Anathema 6 would supply the title directly and Anathema
+10 would let us infer it from the birth in Anathemas 2–3. Only
+selections with the birth and neither alternative gain a proof,
+raising the pooled count **from 208 to 224**.
 
 **The whole documents give the same answers under either reading.**
 With Anathema 6 always present, a second occurrence adds a place
 to cite the title while leaving the council’s direct claims and
 everything that follows from them intact.
 
-This is the [common support criterion](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title)
-applied to passage costs. For each minimal set of premises sufficient
-for a conclusion, every witness must supply every premise. If one
-is missing even from a witness’s full mapping, that route fails.
-Otherwise we choose among [occurrences](../registry/README.md#when-one-claim-occurs-twice)
-at each witness for the premises still missing from its excerpts.
-Every successful selection contains such a route. Combining the
-citations and counting each passage once gives all the
-[minimum additions](../../casaubon/crosswalk.py) when we take the
-shortest lists.
+The [common support criterion](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title)
+tells us which gaps a further citation can fill. Every shared proof
+rests on some minimal set of premises that all witnesses grant.
+If even one witness lacks a premise in its full mapping, as Gregory
+lacks the birth, that route fails. Otherwise, for each premise missing
+from a witness’s excerpts, we can choose among its [occurrences](../registry/README.md#when-one-claim-occurs-twice)
+in that witness. Combining the citations, counting each passage once
+and keeping the shortest lists gives all the [minimum additions](../../casaubon/crosswalk.py).
 
 For suffering in the flesh, **no selection succeeds on common grounds**.
 Gregory’s full record affirms the event, whereas the editor infers it
