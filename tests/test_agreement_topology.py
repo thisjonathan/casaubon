@@ -185,6 +185,17 @@ class SimultaneousAgreement(unittest.TestCase):
         n, cycle = measure(faces[P] | faces[T] | faces[M])
         self.assertEqual(layer["triple"], dict(betti1=n, triangle=cycle))
 
+    def test_census_accepts_one_shot_families_and_facets(self):
+        basis = theory.supports(frozenset.union(*GRANTS.values())).requirements
+        families = {q: faces for q, supports in basis.items()
+                    if (faces := agreement.complex_data(GRANTS, supports)["facets"])}
+        self.assertEqual(len(families), 65)
+        expected = [{"claims": [M, P], "betti1": 1}, {"claims": [P, T], "betti1": 1}]
+        self.assertEqual(agreement.census(families), expected)
+        for constructor in (lambda fs: list(map(iter, fs)), iter, lambda fs: map(iter, fs)):
+            self.assertEqual(agreement.census({q: constructor(f) for q, f in families.items()}),
+                             expected)
+
     def test_full_census_under_all_edits(self):
         self.assertEqual(self.model["pairs"], 2080)
         self.assertEqual(len(self.model["trials"]), 64)

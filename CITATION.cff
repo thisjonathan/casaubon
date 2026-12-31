@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite Casaubon with the commit or release you used. Cite the editions of historical texts separately."
+type: software
+title: "Casaubon"
+authors:
+  - family-names: Sparling
+    given-names: Jonathan
+repository-code: "https://github.com/thisjonathan/casaubon"
+abstract: >-
+  Tools and studies for reconstructing historical arguments, comparing
+  the readings of a passage and examining the effects of editorial choices.

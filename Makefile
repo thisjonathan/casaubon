@@ -1,7 +1,7 @@
 PYTHON ?= python3
 AGDA ?= agda
 
-.PHONY: test check verify generate agda dist
+.PHONY: test check verify generate agda dist verify-dist
 
 test: check
 	$(PYTHON) -m unittest -v
@@ -19,3 +19,7 @@ verify: test agda
 
 dist: test
 	$(PYTHON) scripts/package.py
+
+# Build the archive once, then test its contents outside this checkout.
+verify-dist:
+	$(PYTHON) scripts/verify_dist.py --agda "$(AGDA)"

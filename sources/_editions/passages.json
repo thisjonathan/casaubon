@@ -1,0 +1,110 @@
+[
+  {
+    "id": "E01",
+    "document": "451",
+    "locator": "Definition, recognition in two natures",
+    "language": "grc",
+    "url": "https://azbyka.ru/otechnik/greek/o-theologikos-dialogos-orthodoxon-kai-antichalkedonion/14",
+    "excerpt": "ἐν δύο φύσεσιν ἀσυγχύτως, ἀτρέπτως, ἀδιαιρέτως, ἀχωρίστως",
+    "context": "The adverbs qualify the recognition of Christ in two natures."
+  },
+  {
+    "id": "E02",
+    "document": "681",
+    "locator": "Exposition following the five synods, recognition in two natures",
+    "language": "grc",
+    "url": "https://azbyka.ru/otechnik/greek/o-theologikos-dialogos-orthodoxon-kai-antichalkedonion/14",
+    "excerpt": "ἐν δύο φύσεσιν ἀσυγχύτως, ἀτρέπτως, ἀχωρίστως, ἀδιαιρέτως",
+    "context": "The last two adverbs change order. Distinguish this sentence from the subsequent formulation on willing and action."
+  },
+  {
+    "id": "E03",
+    "document": "1994",
+    "locator": "Common Christological Declaration, paragraph beginning Our Lord Jesus Christ is true God",
+    "language": "en",
+    "url": "https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html",
+    "excerpt": "His divinity and his humanity are united in one person, without confusion or change, without division or separation.",
+    "context": "The four qualifications occur in the same sentence as the personal union."
+  },
+  {
+    "id": "E04",
+    "document": "Gregory101",
+    "locator": "Letter 101, condition about Mary",
+    "language": "grc",
+    "url": "https://www.apotre.org/livres/gregoire-nazianze-lettre-cledonius/grc",
+    "excerpt": "Εἴ τις οὐ Θεοτόκον τὴν ἁγίαν Μαρίαν ὑπολαμβάνει",
+    "context": "The continuation excludes the dissenter from divine fellowship."
+  },
+  {
+    "id": "E05",
+    "document": "Gregory101",
+    "locator": "Letter 101, condition preceding the healing maxim",
+    "language": "grc",
+    "url": "https://www.apotre.org/livres/gregoire-nazianze-lettre-cledonius/grc",
+    "excerpt": "Εἴ τις εἰς ἄνουν ἄνθρωπον ἤλπικεν",
+    "context": "The writer rebukes this position. The maxim about what is assumed follows."
+  },
+  {
+    "id": "E06",
+    "document": "Gregory101",
+    "locator": "Letter 101, worship of the crucified",
+    "language": "grc",
+    "url": "https://www.apotre.org/livres/gregoire-nazianze-lettre-cledonius/grc",
+    "excerpt": "Εἴ τις μὴ προσκυνεῖ τὸν ἐσταυρωμένον, ἀνάθεμα ἔστω",
+    "context": "A worship formula. Ask what identifies the subject and the respect of the crucifixion."
+  },
+  {
+    "id": "E07",
+    "document": "553",
+    "locator": "Anathema 2, second birth",
+    "language": "en",
+    "url": "https://www.papalencyclicals.net/councils/ecum05.htm",
+    "excerpt": "Mary, mother of God and ever-virgin",
+    "context": "The title occurs while the writer discusses birth."
+  },
+  {
+    "id": "E08",
+    "document": "553",
+    "locator": "Anathema 3, common subject of miracles and sufferings",
+    "language": "en",
+    "url": "https://www.papalencyclicals.net/councils/ecum05.htm",
+    "excerpt": "the sufferings which he voluntarily underwent in the flesh",
+    "context": "The canon rejects a division of the acting and suffering subject."
+  },
+  {
+    "id": "E09",
+    "document": "553",
+    "locator": "Anathema 4, union with human flesh",
+    "language": "en",
+    "url": "https://www.papalencyclicals.net/councils/ecum05.htm",
+    "excerpt": "a rational and intellectual soul",
+    "context": "The canon rejects a defective account of the union. Make the move from soul to mind explicit."
+  },
+  {
+    "id": "E10",
+    "document": "553",
+    "locator": "Anathema 6, grounds of the title",
+    "language": "grc",
+    "url": "https://azbyka.ru/otechnik/greek/o-theologikos-dialogos-orthodoxon-kai-antichalkedonion/14",
+    "excerpt": "κυρίως καί κατά ἀλήθειαν Θεοτόκον αὐτήν ὁμολογεῖ",
+    "context": "The canon condemns a refusal to confess the title. It grounds the title in the birth from Mary of the Word begotten of the Father."
+  },
+  {
+    "id": "E11",
+    "document": "553",
+    "locator": "Anathema 10, crucifixion",
+    "language": "en",
+    "url": "https://www.newadvent.org/fathers/3812.htm",
+    "excerpt": "our Lord Jesus Christ who was crucified in the flesh is true God",
+    "context": "The canon condemns a refusal to confess this. Explain the identification with the Word."
+  },
+  {
+    "id": "E12",
+    "document": "Gregory101",
+    "locator": "Contrast of flesh and divinity",
+    "language": "grc",
+    "url": "https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml",
+    "excerpt": "παθητὸν σαρκί, ἀπαθῆ θεότητι",
+    "context": "Reused from the local catalog, gregory-passion. Its external edition was not recollated for this packet."
+  }
+]

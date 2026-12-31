@@ -5,6 +5,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = ROOT / "dist" / "Casaubon.zip"
 PATTERNS = (
+    "CITATION.cff", "docs/history/facsimiles/gelasius-1918-193.jpg",
+    "sources/_editions/*.json", "sources/_editions/*.md",
     ".gitignore", "Makefile", "README.md", "CHANGELOG.md", "dialogue.py",
     "casaubon/README.md", "casaubon/figures.html", "casaubon/**/*.py", "scripts/*.py", "tests/*.py", "docs/**/*.md", "docs/atlas.html",
     "sources/_texts/README.md", "sources/_texts/john-wh.txt", "sources/_texts/john-clementine.txt",
