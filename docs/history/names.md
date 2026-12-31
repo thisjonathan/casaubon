@@ -1,68 +1,75 @@
 # Whom does the Son bring back?
 
-In *Oration 30* Gregory of Nazianzus uses the same word for bringing
-back when he explains why the Son is called Resurrection and why he
-is called Shepherd. Yet he divides his list of names between the two.
-What difference can the choice of name make if the verb stays the same?
+In *Oration 30* Gregory of Nazianzus gives Christ two names that
+seem to tell much the same story. As Resurrection the Son brings
+us back to life. As Shepherd he brings back a lost sheep.
+We might recognise ourselves in that sheep. If Gregory has the same
+rescue in mind, why does he put the two names in different groups?
 
 At the end of [§20](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2434-L2438)
 the noun *ἀνάστασις* (Resurrection) might lead us to expect an account
-of our rising. Gregory gives the Son the active part. In *ἡμᾶς ἀπανιστάς*
-(raising us up), we are the object. The next phrase, ending in
-*ζωὴν ἐπανάγων* (bringing back to life), gives the destination, and
-*νενεκρωμένους ὑπὸ τῆς ἁμαρτίας* (put to death by sin) tells us why
-we need bringing back. The [edition’s note](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2477-L2483)
-takes this second clause to favour a moral and spiritual reading of
-the first. Sin gives that reading real force, though Gregory supplies
-no express exclusion of bodily resurrection here.
+of how we rise. Gregory explains the name by what the Son does
+for us, *ἡμᾶς ἀπανιστάς* (raising us up). The next clause gives
+the destination, *ζωὴν ἐπανάγων* (bringing back to life), and tells
+us why we need bringing back. We have been
+*νενεκρωμένους ὑπὸ τῆς ἁμαρτίας* (put to death by sin).
+The mention of sin leads [the editor](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2477-L2483)
+to read the rising itself as moral and spiritual. Gregory does
+not expressly rule out bodily resurrection.
 
 With [*ποιμὴν* (Shepherd) in §21](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2519-L2521)
-we might expect an agent from the outset. Yet the [sequence of his acts](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2566-L2571)
-makes distinctions the title alone could hardly convey. Gregory pairs
-*τὸ ἀπολωλὸς* (what was lost) with *ἐπανάγων* (bringing back), then
-continues with *τὸ συντετριμμένον καταδεσμῶν* (binding up what was broken).
-Each injury calls for its own care. Where Resurrection directs attention
-to the life to which we return, Shepherd invites us to recognise our
-plight among the several needs of a flock.
+we know at once who tends the flock. What each sheep needs emerges
+from [the sequence of the Shepherd’s acts](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2566-L2571).
+Gregory pairs *τὸ ἀπολωλὸς* (what was lost) with the same word
+*ἐπανάγων* (bringing back), then continues with
+*τὸ συντετριμμένον καταδεσμῶν* (binding up what was broken).
+Where Resurrection directs attention to the life to which we return,
+Shepherd invites us to recognise our plight by the care the Son gives us.
 
-The repeated participle makes it tempting to read the lost sheep as
-another picture of those dead in sin. Even if the two pictures describe
-a single rescue, they occupy different places in Gregory’s argument.
 At the [turn into §21](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2441-L2444)
-he looks back on names *ἔτι κοινὰ* (still common) to what is
-*ὑπὲρ ἡμᾶς* (above us) and what is [*δι’ ἡμᾶς* (for our sake)](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2503-L2506).
-He then turns to names *ἰδίως ἡμέτερα* (peculiarly ours), associated
-with what the Son took on from us. Resurrection closes the first list.
-Shepherd belongs to the second, which opens with the name Man and
-[the account of what the Son assumed](../studies/12-gregory.md#does-oration-30-give-the-same-argument).
+Gregory calls the names up to and including Resurrection
+*ἔτι κοινὰ* (still common) to what is *ὑπὲρ ἡμᾶς* (above us)
+and what is [*δι’ ἡμᾶς* (for our sake)](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2503-L2506).
+The next names, Shepherd among them, are *ἰδίως ἡμέτερα*
+(peculiarly ours). How can a name for the Son be ours?
 
-My tentative glosses follow the neuter reading entertained in
-[the editorial apparatus](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2484-L2501).
-The note also allows a masculine reading, turning attention to him who
-is above us and him who became what he is for our sake. On that reading
-the contrast concerns how we speak of the bearer of the names. It would
-be especially hazardous to assign each act to a nature on the strength
-of its place in the list. Neither construction settles whether Gregory
-means the two acts of bringing back to coincide.
+Gregory begins this group with Man. In
+[his account of what the Son assumed](../studies/12-gregory.md#does-oration-30-give-the-same-argument)
+he lists body, soul and mind. The name Man belongs to the Son
+because he took on our humanity. As Arthur James Mason explains in
+[his notes on §21](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2484-L2501),
+the first group names the Son both as God and as man, the second
+specifically as God become man.
+
+My glosses follow the neuter reading Mason suggests. The Greek
+article can also be masculine. In that case the earlier names are
+common to him who is above us and him who became what he is for
+our sake. On this reading Gregory distinguishes two ways of speaking
+about the same Son. It would be especially risky to infer from a
+title’s place in the list whether the Son acts by his divine or
+his human nature. Neither reading settles whether bringing back the
+lost sheep and raising us from sin are the same act.
 
 ## What would a single type conceal?
 
-An index that records only “the Son brings back” answers one question
-well. Both passages belong in the results. But did Gregory introduce
-the name among those peculiarly ours? An editor who kept only that
-description of the action would have to give the same answer twice.
-Keeping the name and its place in the argument lets us answer no for
-Resurrection and yes for Shepherd.
+An index entry for “the Son brings back” would lead us to both passages.
+But did Gregory introduce the title among the names peculiarly ours?
+An index that kept only the action would give the same answer twice
+where we need *no* for Resurrection and *yes* for Shepherd.
 
 This is an instance of the [condition for an exact representation](../../agda/Manifestation.agda#L36-L46).
-Two entries can share a type without loss if they remain distinguishable
-where the question requires it. The loss comes from giving them the same
-value and discarding the context. Casaubon’s [registered vocabulary](../../casaubon/corpus.py#L12-L50)
-can ask whether there is one operation, `count(operations,one)`, but has
-no way to ask where Gregory places a title. Counting the repeated verb
-once would supply no warrant for that theological count. The proof
-concerns what a representation preserves, leaving the division of the
-names to the reader of Gregory.
+Both entries can be of the same type, a title of the Son. Whenever
+a question requires different answers, the index must preserve
+enough information to tell the entries apart. Here it suffices to
+keep each title with its place in Gregory’s list. The proof takes
+the reader’s judgment about that division as given.
+
+Casaubon’s [registered vocabulary](../../casaubon/corpus.py#L12-L50)
+has no way to ask where Gregory places a title. It can ask whether
+Christ has one operation, `count(operations,one)`. An operation is
+the exercise of a power to act. Gregory’s use of one verb for both
+Resurrection and Shepherd gives us no warrant for counting one
+operation.
 
 ## Text and access
 
