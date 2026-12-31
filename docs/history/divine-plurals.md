@@ -1679,121 +1679,108 @@ inference to **moral corruption**. It need trouble Julian only if the
 differences he attributes to the companions involve deterioration.
 
 In [comparing the two reports](../../tests/test_warrant_plural_12.py)
-we set Julian’s claims beside the claims Cyril contests, keeping
-Cyril’s own reasons for objecting separate. Rank and character are
-common topics. To get a match on rank we have to move from resemblance
-to equal honour, and on character from difference to corruption.
-An editor could allow either step alone or withhold both.
+we set Julian’s claims beside those Cyril contests, leaving Cyril’s
+reasons for objecting aside. Both writers discuss rank and character.
+Whether Cyril’s objections reach Julian on either point depends on
+which inferences we allow. We might read resemblance as equal honour
+or difference as corruption. We could accept either step alone,
+both together or neither.
 
-Even if we allow both steps, **two matches can rest on a single
-source**. Imagine first that we could retain either report independently.
-Each alone would then supply both claims on this reading. Much of Julian’s
-text, however, survives through Cyril’s rebuttal. If both reports here
-depend on that one source, losing it costs us both routes to each claim.
-The matches stay the same, but each claim now has only one supplier.
-Imagine finding an independent witness to Julian’s argument about
-character. We would regain a second supplier for the charge of
-corruption while still having just one for equal honour. This is the
-[same test of what survives withdrawal](../research/theory.md#how-much-must-accompany-the-conclusions)
-applied to sources. We keep the reading fixed and ask which sources
-would suffice on their own.
+Suppose we allow both steps. How many independent sources do we
+then have for each claim? Much of Julian’s text survives through
+Cyril’s rebuttal.
+If we owe both reports to that one source, losing it would cost us
+both routes to each claim. **Two matches can rest on a single source.**
 
-Suppose we could even name the same two independent sources for
-each claim. Would either preserve both parts of our report of Julian?
-Consider [two hypothetical arrangements](../../casaubon/plurals.py).
-In the first, one source carries both observations attributed to
-Julian and the other carries both targets reconstructed from Cyril.
-In the second, one source pairs Julian’s resemblance with the charge
-of corruption, while the other pairs his differences of character
-with the claim of equal honour. Allow both identifications and each
-source still supplies both claims. In the second arrangement, however,
-**neither source carries either report intact**.
+The [test of what survives withdrawal](../research/theory.md#how-much-must-accompany-the-conclusions)
+shows what an independent fragment of Julian would add. A fragment
+on differences of character alone would give us a second source for
+inferring corruption while leaving us just one for equal honour.
+If the two reports survived independently and in full, either
+would support both claims on our reading.
 
-The list of suppliers for equal honour alone cannot tell us which
-source speaks of equality and which mentions only resemblance.
-To find a witness to both parts of Julian’s report we must look for
-the same source on the original lines about resemblance and diversity.
-Withholding the inference from resemblance to equal honour removes
-the match over rank without moving a line from one source to another.
+A list of sources for equal honour would then name both witnesses
+without telling us which one mentions only resemblance. Consider
+[two hypothetical arrangements](../../casaubon/plurals.py). In the
+first, X preserves both parts of Julian’s argument and Y both claims
+that Cyril contests. Now exchange their lines about character.
+X pairs resemblance with corruption, Y differences of character
+with equal honour. We can still get both claims from either source,
+yet **neither source carries either report intact**. To find Julian’s
+argument in one place we need a witness to both resemblance and
+differences of character. Withholding the inference from resemblance
+to equal honour costs us the match on rank without moving a line
+from one witness to another.
 
-If neither report survives intact, must we rely on the same sources
-to reconstruct both? In the crossed arrangement we must. Call the
-two sources X and Y. Whichever report we try to recover, one of its
-lines comes from X and the other from Y. Now suppose A preserves
-resemblance, B differences of character, C equal honour and D moral
-corruption. We still lack an intact witness to either report, yet we
-can reconstruct Julian’s argument from A and B and the targets of
-Cyril’s objections from C and D. Lose C and an editor could still
-infer equal honour from the resemblance recorded in A. That inference
-cannot replace the missing evidence for what Cyril contested.
+With the lines crossed, we need X and Y together whichever report
+we hope to recover. What matters is how the lines are scattered.
+Suppose instead that four fragments survive, A on
+resemblance, B on differences of character, C on equal honour and D
+on moral corruption. We can reconstruct Julian’s argument from A
+and B and the targets of Cyril’s objections from C and D. If we lose
+C, we can still infer equal honour from A. What we lose is evidence
+that Cyril contested it.
 
-An intact witness can even obscure that possibility. Suppose X now
-preserves all four lines alongside the separate fragments A through D.
-Choosing the shortest reconstruction twice leads us back to X, though
-we could use X for either report and the fragments for the other.
-The [test for a fixed selection](../research/theory.md#a-criterion-for-a-fixed-selection)
-here asks whether we can choose one set of sources for each report
-with no name in common. It suffices to keep every cover from which
-no source can be dropped. Any two disjoint reconstructions can be
-trimmed that far without introducing a shared source.
+Now imagine finding all four lines together in X. If we always cite
+the fewest sources possible, we will cite X twice. Yet we could use
+X for either report and the fragments for the other, or rely on the
+fragments alone. For this [test of a fixed selection](../research/theory.md#a-criterion-for-a-fixed-selection)
+we want two lists of sources with no name in common. It suffices to
+keep every list that would lose part of its report if we dropped
+any source. Shortening two lists that share no name can never give
+them one in common.
 
-What if two copies descend from the same excerpt? Return to the
-first arrangement, with X preserving both parts of Julian’s argument
-and Y both targets of Cyril’s objections. Suppose X owes its account
-of resemblance and Y its mention of equal honour to a single excerpt,
-while the two lines about character come from separate traditions.
-Although we can reconstruct the reports without repeating a source
-name, both reconstructions still depend on that excerpt.
+But two copies can descend from the same excerpt. Return to the
+first arrangement, where X preserves Julian’s argument and Y the
+claims Cyril contests. Suppose X took its line about resemblance
+and Y its line about equal honour from a single excerpt, while their
+lines about character came from separate traditions. Citing X for
+one report and Y for the other would count the same excerpt twice.
 
-Now let A preserve the resemblance independently. Since X already
-supplies both claims, we could drop A and still recover Julian’s
-argument. Yet **on this genealogy, dropping A costs us the only
-independent reconstruction**.
-Take the resemblance from A and the differences of character from X.
-Neither line now depends on the excerpt used by Y. The same test
-of compatible choices works if we first choose a witness for each
-line and then compare the origins of the lines we actually use.
-Trimming the list of names first would force us back to X for the
-very line we need from A.
+Here the fragment A on resemblance could give us **the only
+independent reconstruction**. If A preserves the resemblance
+independently, we can cite A for that line and X for differences
+of character. Neither line then depends on the excerpt behind Y.
+If we trimmed our list of sources first, we would drop A because
+X already preserves Julian’s whole argument. We have to choose
+which lines to cite before comparing their origins.
 
-Suppose instead that A drew on the excerpt behind Y’s claim of equal
-honour and that X preserved the resemblance independently. We would
-now have to take both of Julian’s lines from X. If the evidence leaves
-these two genealogies in play, we can defend an independent reconstruction
-on either account, but only by changing which witness we cite for
-resemblance. **Neither choice survives both accounts.** Set either
-genealogy aside and the difficulty disappears. A third witness B to
-resemblance, independent on both accounts, would give us just one
-choice that works throughout. We would cite B for resemblance, X for
-differences of character and Y for both targets.
+On a rival account of how the lines came down to us, A drew on
+the excerpt behind Y’s claim of equal honour while X preserved
+the resemblance independently. We must now take both of Julian’s lines
+from X. Each genealogy allows an independent reconstruction, but
+**neither choice of witness for resemblance survives both accounts**.
+Set either genealogy aside and the difficulty disappears. A third
+witness B to resemblance, independent on both accounts, would give
+us exactly one choice that works throughout. We would cite B for
+resemblance, X for differences of character and Y for both targets.
 
 The [fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
-explains why we can compare these hypothetical genealogies line by
-line. Each reconstruction names a witness for each of the four lines, so we
-keep exactly the reconstructions common to every list. Equivalently,
-we must avoid any pair of lines from opposite reports that share an
-origin in even one account. Suppose X’s resemblance shares an origin
-with Y’s equal honour in the first account, but in a rival account
-X and A draw their resemblance from a tradition independent of Y.
-We can still use A with Y in both. To trace A back to Y through X
-we would have to change genealogies halfway through the argument.
+asks us to choose a witness for each of the four lines and keep
+only choices that work in every genealogy. A single genealogy in
+which two lines from opposite reports share an origin rules out
+that pairing. The danger lies in combining parts of rival accounts.
+Suppose again that X and Y owe their lines about rank to the same
+excerpt. This time the alternative is that X and A take resemblance
+from a common source independent of Y. We can still use A with Y
+in both accounts. To trace A back to Y through X we would have to
+change genealogies halfway through the argument.
 
 The [trial](../../tests/test_warrant_plural_12.py) requires an explicit
 origin for each line in each witness. Even one compilation could
 preserve two independent accounts. Our paraphrases supply no such
 genealogy. In IV.15 we would need to locate the boundaries of
-Cyril’s quotations, distinguish his reply from Julian’s wording and trace each line through
-the witnesses. Even then, Cyril may have drawn out implications he
-thought Julian should accept. To credit Julian with either step we
-would need wording specifying the respect in which the companions
-resemble God or the direction of the change in character.
+Cyril’s quotations, distinguish his reply from Julian’s wording and
+trace each line through the witnesses. Cyril may have drawn out
+implications he thought Julian should accept. To credit Julian
+himself with either inference we would need wording specifying how
+the companions resemble God or in what direction character changes.
 
-Even if we could recover Julian’s exact words, we would still have to
-ask how much of the argument he accepts. He questions the tower story
-before arguing on its terms.
-A reader might reasonably take differences of character for
-something Julian already observes among peoples. On that reading he
-borrows from the story only an account of who brought them about.
+Even Julian’s own words could leave us unsure how much he grants
+for the sake of argument. He questions the tower story before
+arguing on its terms. He might already have observed differences
+of character among peoples and borrowed from the story only an
+account of who brought them about.
 
 The [comparison](../../tests/test_warrant_plural_11.py) separates two
 steps that we as editors can allow or withhold. Given the division of
