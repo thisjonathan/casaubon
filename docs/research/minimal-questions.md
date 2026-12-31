@@ -439,88 +439,89 @@ without knowing which reading the editor adopted?
 
 ## How much must the editor disclose?
 
-Suppose the heading still says “one nature”. This time the copyist
-has marked one missing answer and copied the rest accurately.
-The uncertainty now concerns what the editor took from the texts.
-The editor may keep all 114 grants in the registered mapping or
-withhold any one. Each of these 115 assignments admits all three
-readings. The examiner chooses a fixed list before seeing the
-editor’s note, which reaches the reader intact.
+The heading reads “one nature”. This time the copyist has marked
+one entry as missing and copied the rest accurately. Suppose we
+lose Cairo and find OPEN at both Vincent and Constantinople III
+(`681`). Can we tell fusion from a count of exactly one nature?
 
-The editor can leave Vincent’s *non confundendo* unexplained.
-It suffices to report **whether `681` lost `count(natures,two)`**.
-The [Exposition following the five synods](../../sources/07-wills/case.json#L8-L15)
-supplies a count of two that excludes exactly one nature. Withholding
-that premise leaves the number open. To see why a note about the
-council settles a difficulty raised by Vincent, we need to find
-the editorial choices that could lead a reader to mistake one
-reading for another.
+With Vincent’s denial withheld, both passages leave fusion open.
+The council’s
+[Exposition following the five synods](../../sources/07-wills/case.json#L8-L15)
+counts two natures, ruling out exactly one. If instead the editor
+withheld that count and kept Vincent’s denial, both passages leave
+the number open and Vincent opposes fusion. **Which reading we can
+rule out depends on which premise the editor withheld.**
+
+The examiner must choose a fixed list before seeing the editor’s
+note, which reaches the reader intact. The editor may keep all
+114 grants in the registered mapping or withhold any one. Each
+of these 115 *assignments* admits all three readings, including
+union without fusion or division.
 
 ### When do two assignments need different labels?
 
-For each assignment, write down a row of verdicts from the chosen
-witnesses for each reading it admits. If the editor gives two
-assignments the same note, or *label*, the surviving entries alone
-must distinguish **different readings**. Two accounts yielding the
-same reading can safely remain indistinguishable.
+Each reading under each assignment gives a row of verdicts from
+the chosen witnesses. If two different readings can yield the
+same copy, the editor’s note, or *label*, must distinguish the
+assignments. When the readings agree, the reader can safely
+leave the editor’s choice undecided.
 
-How far apart can two originals be if both fit the same copy?
-With up to $e$ marked erasures and $t$ arbitrary changes elsewhere,
-they can disagree only at the erased positions or at entries that
-one account or the other charges as errors. That allows at most
-$e + 2t$ disagreements. Conversely, given that many or fewer,
+With one marked loss, a single difference can disappear. With
+one wrong entry, even two differences can admit a
+[shared copy](../../agda/Separation.agda#L107-L121). The same
+[distance argument](README.md#how-many-differences-must-survive)
+covers up to $e$ marked erasures and $t$ arbitrary changes elsewhere.
+Two originals that fit one copy can differ only where an entry
+is missing or one account or the other requires an error.
+That allows at most $e + 2t$ disagreements. Given that many or fewer,
 erasing up to $e$ of them leaves at most $2t$. We can split the
 remainder into two groups of at most $t$ and copy a different
 original on each group. The resulting copy fits both.
 
-To see which assignments need different labels, draw a dot for
-each assignment. Join two dots by an edge if they allow different
-readings whose rows differ in at most $e + 2t$ places. By the
-[distance argument](README.md#how-many-differences-must-survive),
-each edge marks a possible [shared copy](../../agda/Separation.agda#L107-L121).
+Draw a dot for each assignment. Join two dots by an edge if they
+allow different readings whose rows differ in at most $e + 2t$
+places. For the two assignments in our example, the question is
+whether any witness on the list can break the tie once Cairo is lost.
 
 A reliable label determined by the assignment permits recovery
-**exactly when the labels differ across every edge**. Equal labels
-on an edge would require two answers to the same input. Conversely,
-if the labels differ across every edge, all explanations matching
-a copy and its label agree on the reading. Any match supplies the
-answer.
+**exactly when the labels differ across every edge**. Otherwise
+the reader could receive the same copy and label for two different
+readings. If the labels differ across every edge, any explanation
+that fits both copy and label gives the same answer.
 
 This is the [Agda coloring criterion](../../agda/Manifestation.agda#L139-L157)
 applied here, where we can decide whether two readings are equal.
-Think of each label as a color. The least number of labels is
-the least number of colors needed to give adjacent dots different
-colors. An edge from a dot to itself, a *self-loop*, makes recovery
-impossible even with full disclosure. For one marked loss we need
-two distinct witnesses for every rival pair within each label,
-since one difference might be erased.
+Give each label a color. We need just enough colors to keep
+adjacent dots different. An edge from a dot to itself, a
+*self-loop*, makes recovery impossible
+even with full disclosure. For one marked loss, every pair of
+rival readings under the same label needs two distinct witnesses.
 
 ### Why the council’s count suffices
 
 For each of the three pairs of readings, the
 [calculation](../../tests/test_inquiry_minimal_questions.py) compares
 13,225 ordered pairs of assignments across all 22 keys. Rows for
-different readings never coincide. Only two comparisons differ at
-a single key, so only these two can leave the reader in doubt after
-one marked loss.
+different readings never coincide. Only two comparisons leave a
+single difference that one marked loss could erase.
 
 Grant withheld for fusion | Grant withheld for exactly one nature | Only differing key
 --- | --- | ---
 `Vincent14` · `!fusion` | `681` · `count(natures,two)` | `2014`
 `2014` · `!fusion` | `681` · `count(natures,two)` | `Vincent14`
 
-In the first row, losing Cairo conceals the last opposition to
-fusion that the numerical reading does not also face. A note
-about Vincent would distinguish those two accounts, since only
-the account for fusion withholds Vincent’s denial. In the second
-row both editors retain that denial, and the missing entry could
-be Vincent’s own. The same note would then be useless.
+The first row shows that even the rest of the collection cannot
+break the tie when Cairo is missing. A note about Vincent’s
+*non confundendo* would help here, since only the account for
+fusion withholds his denial. In the second row both editors
+retain that denial, and the missing entry could be Vincent’s own.
+The same note would then be useless.
 
+It suffices to report **whether `681` lost `count(natures,two)`**.
 In both rows the editor withholds the council’s count for the
-numerical reading and retains it for fusion. A single yes or no
-about that count separates both pairs of accounts, while a
-constant label fails on either. With that one bit of information,
-how many of the 22 witnesses must the examiner consult?
+numerical reading and retains it for fusion. A constant label
+fails on either row. With that one bit of information, how many
+of the 22 witnesses must the examiner consult?
 
 ### Why four witnesses are necessary
 
