@@ -2,142 +2,158 @@
 
 # Who says οὐκ ἦν?
 
-**Arius affirms what Nicaea quotes to condemn.** The words οὐκ ἦν,
-“he was not” in the catalog’s English gloss, end both Greek excerpts.
-In his letter to Eusebius of Nicomedia, Arius speaks for himself.
-In the creed’s closing anathemas the voice belongs to someone whose
-teaching the council rejects.
+Arius writes οὐκ ἦν, “he was not”, in his letter to Eusebius of
+Nicomedia. The same words end a clause in the creed of Nicaea. Did
+the bishops agree with Arius that the Son did not exist before he
+was begotten?
 
-The [Nicaea study](../studies/01-nicaea.md) puts the two passages side by
-side. Did the Son lack existence before he was begotten? In the typed
-question `priorabsence(word)`, `word` names the Son and the predicate
-already includes the absence. The positive sign records Arius’s assent.
+Open `desk.html#arius-before,nicaea-before` on the [reading desk](#the-offline-desk).
+Each card gives a Greek **transcription** followed by the editor’s
+English rendering, the **Editorial gloss**. Neither tells us who
+stands behind “he was not”. For that, look at **Local reading**.
+Arius speaks for himself. The bishops quote a teaching they condemn.
+
+**Linked direct grants** lists the claims the editor takes as starting
+points. In `priorabsence(word)`, `word` names the Son. Since the claim
+already includes his absence, Arius **affirms** it by saying “he was not”.
+The `!` on the council’s card denies the whole claim.
 
 | Passage and catalog locator | Direct grant | Answer to `priorabsence(word)` |
 | --- | --- | --- |
 | [arius-before](../../sources/catalog.json#L18) · §4, opening clause | `priorabsence(word)` | `SUPPORTED` |
 | [nicaea-before](../../sources/catalog.json#L65) · Closing anathemas, second reported proposition | `!priorabsence(word)` | `OPPOSED` |
 
-One offline check from the repository root finds both occurrences and
-asks the same question of each excerpt and its document.
+The [Nicaea study](../studies/01-nicaea.md) sets the passages side by
+side. To check whether the wider documents change either answer,
+run this search offline from the repository root.
 
 ```sh
 python3.12 -B -m casaubon catalog --case 01 --phrase 'οὐκ ἦν' --with-mapping --question 'priorabsence(word)'
 ```
 
 The two adjacent words yield two hits within the default limit of 100.
-Each document gives the same answer as its excerpt even after the
-rules have been applied. The [reading desk](#the-offline-desk) shows the signed grants
-side by side at `desk.html#arius-before,nicaea-before`.
+Each excerpt’s answer holds after applying the rules to its document
+alone. Why do the same words carry opposite signs?
 
 <a id="read-the-links-critically"></a>
 
 ## Where does the denial come from?
 
 In [Arius’s letter](../studies/01-nicaea.md#read-the-letter-in-two-steps)
-(Urkunde 1, Theodoret column), “begotten” is the first of several
-alternatives. The editorial reading selects that one. The
-[case mapping](../../sources/01-nicaea/case.json#L19-L28) locates the
-grant under `Arius`, Church History I.4, close of letter. Arius also places the Son
-before the ages. That grant alone leaves the question of prior absence
-open in this fragment.
+(Urkunde 1, Theodoret column), “begotten” comes first in a list of
+alternatives. The editor singles it out for comparison because the
+[Nicene quotation](../studies/01-nicaea.md#read-the-quoted-proposition-in-its-frame)
+(Urkunde 24) goes straight from begetting to absence, πρὶν γεννηθῆναι
+οὐκ ἦν. The shared ending cannot establish that the bishops quoted
+the letter verbatim.
 
-The [Nicene quotation](../studies/01-nicaea.md#read-the-quoted-proposition-in-its-frame)
-(Urkunde 24) reads πρὶν γεννηθῆναι οὐκ ἦν. Taken as the council’s own
-assertion, it would agree with Arius. A mere report would leave the
-question `OPEN` on this excerpt alone. The [source notes](../../sources/01-nicaea/README.md)
-supply the missing frame. The council excludes the claim, so
+The [case mapping](../../sources/01-nicaea/case.json#L19-L28) places the
+affirmation under `Arius`, Church History I.4, close of letter. Arius also
+places the Son before the ages. Since his beginning could itself precede
+the ages, that grant alone leaves prior absence open under these rules.
+
+If the bishops were speaking for themselves in the quoted clause, they
+would agree with Arius. If they merely reported the claim, their answer
+would be `OPEN` on this excerpt alone. The [source notes](../../sources/01-nicaea/README.md)
+supply what the transcription omits. The clause belongs to the closing
+anathemas, the creed’s formal condemnations. On this reading
 [`325`, Closing anathemas §2](../../sources/01-nicaea/case.json#L14-L16)
-supplies the denial directly. The shared ending cannot establish a
-verbatim quotation of the letter.
+supplies the denial directly.
 
-In the [dialogue](../../sources/01-nicaea/dialogue.txt), Reader accepts
-`Arius` and Defender accepts `325`. Pooling their premises yields `BOTH`.
-Comparing cards keeps the premises separate. The [atlas](../atlas/README.md)
+The cards keep the two voices separate. In the [dialogue](../../sources/01-nicaea/dialogue.txt),
+Reader accepts `Arius` and Defender accepts `325`. Pooling their premises
+gives `BOTH` because each supplies one sign. Even an explicit denial can
+therefore coexist with a proof of the affirmation. The [atlas](../atlas/README.md)
 traces deductions. The [Agda guide](../../agda/README.md#what-the-check-establishes)
-explains why a signed denial and a constructive proof that the affirmation
-cannot be derived in an emitted context are separate claims.
+explains the separate constructive proof needed to rule out a derivation
+in a particular context supplied to the proof checker.
 
 ## The offline desk
 
-The generated file opens offline in a browser with JavaScript enabled. These commands use
-Python 3.10 or later from the repository root.
+From the repository root, use Python 3.10 or later to build the desk
+and run its tests. Open `desk.html` offline in a browser with JavaScript enabled.
 
 ```sh
 python3 -B -m casaubon.reader --output desk.html
 python3 -B -m unittest tests.test_reader tests.test_reader_notes tests.test_reader_compare
 ```
 
-Each new HTML file carries a snapshot of the [catalog](../../sources/catalog.json)
-and grant locators from the [registry](../../casaubon/registry.py).
+The opening cards pair the Greek profession in Urkunde 24 with the
+Latin rendering in Early Church Texts. Both cite `325`, Profession §1.
+Reading “not made” as a denial of creation gives `!created(word)`,
+while the substance clause gives `sameessence(word,father)`. Counting
+the two languages as independent witnesses would count one mapping twice.
+
+Each file captures the [catalog](../../sources/catalog.json) and grant
+locators from the [registry](../../casaubon/registry.py) at build time.
 Edition addresses are copyable text. No external editions were consulted.
 
-The generator writes a temporary copy in the output directory. It creates
-`desk.html` with a hard link only after the stream reports writing every
-character and closes successfully. A `short write` diagnostic gives the
-number of characters written and the number expected, even if closing
-subsequently fails. On a write or close error, the command names the
-requested path, exits with status 2 and removes its temporary copy
-without publishing a partial desk.
-After fixing the cause, run the same command again with the same name.
-For example, if the disk filled up, free some space first.
+Choose a new name for each revision on a filesystem that supports hard
+links. The generator writes a temporary copy in the output directory.
+Only after a complete write and successful close does it create the
+hard link. If another writer takes the name first, their file stays intact.
 
-If another writer has taken the name, the generator leaves that file
-untouched. Choose a new name for a revised catalog and a filesystem that
-supports hard links.
-
-The opening cards show the Greek profession in Urkunde 24 and the Latin
-rendering in Early Church Texts. Both point to `325`, Profession §1.
-Reading making as creation gives `!created(word)`. The substance clause
-gives `sameessence(word,father)`. Counting the two languages as independent
-witnesses would count one mapping twice.
+On a write or close error the generator names the requested path,
+removes its temporary copy and exits with status 2. A `short write`
+reports the actual and expected character counts even if closing also
+fails. Fix the cause (for instance, free space on a full disk) and retry
+with the same name if still available.
 
 ### Choose two passages
 
-Both `ομοουσιον` and `ὁμοούσιον` find `nicaea-son`. Lookup ignores case,
-accents and final sigma while the cards retain the transcription.
-Search covers IDs, works, editions, passage locators, transcriptions,
-glosses and readings. With the search empty, **Latin** and **Unlinked**
-isolate `john-word-la` (John 1:1, final clause) and
-`john-flesh-la` (John 1:14, opening clause). The document keys for
-Tertullian and Vincent are **Tert25** and **Vincent14**.
+To find a word in the profession, try `ομοουσιον` or `ὁμοούσιον`. Both
+find `nicaea-son` because lookup ignores accents, case and the difference
+between final and medial sigma. Check the transcription for the spelling
+itself. A match can also come from a gloss, reading, ID, work, edition
+or passage locator.
 
-Tab to the result list. The preview gives the selected work and locator.
-**Open A** or **Open B** replaces that card and moves focus to it. On
-small screens B follows A. Further searches keep both cards in place.
-With no matches both buttons are disabled. **Reset desk** restores all results
-and the opening pair.
+With the search empty, **Latin** and **Unlinked** isolate
+`john-word-la` (John 1:1, final clause) and
+`john-flesh-la` (John 1:14, opening clause).
+For Tertullian and Vincent the document keys are **Tert25** and **Vincent14**.
 
-A bookmark preserves the exact catalog IDs in order. Each card’s ID link
-opens that passage alone in A, as in `desk.html#vincent-union`. An unknown
-ID clears the panels and shows a warning. Filters stay local to the page.
+Tab to the results and check the work and locator in the preview.
+**Open A** or **Open B** replaces that card and moves focus to it.
+On small screens B follows A. Filtering leaves both cards in place
+and disables both buttons if nothing matches. **Reset desk** clears all
+filters and restores the opening pair.
+
+Bookmarks keep the exact catalog IDs in order. Filters stay local to the
+page. Each card’s ID link opens just that passage in A, as in
+`desk.html#vincent-union`. An unknown ID clears the panels and shows a warning.
 
 ### Find a direct signed grant
 
-From a fresh desk, Tab past the Greek examples to **Direct signed grant**.
-Type `pri` to select `priorabsence(word)`. The only result is `arius-before`.
-Tab twice and press Enter to open A. Shift+Tab four times back to the grant
-and type `!p` to select `!priorabsence(word)`. Only `nicaea-before` remains.
-Tab three times and press Enter to open B. Compare the two signs below B.
+If you know the claim, **Direct signed grant** lists each linked formula
+once. It matches the exact sign and formula, excluding unlinked passages
+and claims reached only by inference.
 
-Use **Back to search** and choose `suffered(word,human)` in the grant list.
-The results are `cyril-cross` and `gregory-passion`. The open pair stays put.
-Leo's `leo-cross` links crucifixion directly and needs a rule for suffering.
-Gregory's [catalog note](../../sources/catalog.json) distinguishes the
-excerpt's capacity to suffer from the event attributed in the local mapping.
+To reconstruct the opening dispute from a fresh desk, Tab past the Greek
+examples to this list. Type `pri` for `priorabsence(word)`. Only
+`arius-before` matches. Tab twice and press Enter to open A. Shift+Tab
+four times returns to the list. Type `!p` for `!priorabsence(word)` to find
+`nicaea-before` alone, then Tab three times and press Enter to open B.
 
-Each linked formula appears once in the list. The filter matches one
-exact sign and formula, excluding inferences and unlinked passages.
-All active filters apply together. With the suffering grant selected,
-**Greek**, **Gregory101** and `passion` isolate `gregory-passion`.
-Changing the language to **Latin** leaves no matches. **All** under
-**Direct signed grant** clears just that filter. **Reset desk** clears
-all filters and restores the opening pair.
+Use **Back to search** and select `suffered(word,human)`, the claim that
+the Word suffered in the flesh. Why do we find `cyril-cross` and
+`gregory-passion` but miss Leo’s `leo-cross`? Cyril names both suffering
+and crucifixion. Leo’s card links only crucifixion, from which a rule
+**infers** suffering.
+
+Gregory’s [catalog note](../../sources/catalog.json) shows how much
+interpretation a direct grant can involve. His adjective describes a
+capacity to suffer. Only the editor’s reading of the wider letter
+supplies the stronger claim that Christ actually suffered.
+
+To isolate `gregory-passion`, keep the suffering grant and add **Greek**,
+**Gregory101** and `passion`. All filters must match, so switching to
+**Latin** leaves no results. **All** under **Direct signed grant** clears
+just that filter.
 
 ### Compare direct grants
 
-With both cards open, **Compare direct grants** appears below B. Each
-address selects a different pair in the same file.
+Open both cards to see **Compare direct grants** below B. Each address
+selects a pair in the same file. With only one card the comparison clears.
 
 | Address | Expected comparison |
 | --- | --- |
@@ -146,39 +162,41 @@ address selects a different pair in the same file.
 | `desk.html#cyril-cross,leo-cross` | Both link `crucified(word,human)`. Only A links `suffered(word,human)` directly, even though Leo's document can derive it. |
 | `desk.html#nicaea-son,john-flesh-la` | B has no linked grants. The two grants on A appear under **A only**. |
 
-**Shared grants** requires the same formula including its sign. **Opposite
-signs** pairs the exact same predicate and arguments with and without a
-leading `!`. Each side cites its document key and grant locator. **A only**
-and **B only** list grants for which the other excerpt links neither sign.
-An omission says nothing about the author's position. A single open card
-clears the comparison.
+Compare **A only** in the last two rows. A rule supplies the missing
+claim for Leo, whereas John’s passage has no linked grants at all.
+**A only** and **B only** mean the other excerpt links neither sign.
+An omission tells us nothing about the author’s position.
+
+For **Shared grants** the entire formula must match, sign included.
+**Opposite signs** pairs the same predicate and arguments with and
+without a leading `!`. Each side cites its document key and grant locator.
 
 Python compares every ordered pair in catalog order without truncation.
-The page stores one layout number per pair and reuses lists of grant
-positions. The table grows quadratically with the number of passages.
-It excludes other grants of the same document and all inferred consequences.
-See [the dialogue guide](../dialogues/README.md) for comparison after closure.
-The display supplies no judgment or Agda certificate.
+The page reuses lists of grant positions and stores one layout number
+per pair, so the table grows quadratically with the number of passages.
+It omits other grants of the same document and all inferred consequences.
+For comparison after applying the rules, see [the dialogue guide](../dialogues/README.md).
+The desk issues no judgment or Agda certificate.
 
 ### Keep a personal reading list
 
 1. From the opening pair, Tab past **Back to search** to **Add or edit A**
-   for `nicaea-son`. Press Enter, type `Compare ὁμοούσιον with the Latin.`,
-   then Tab to **Save to list** and press Enter. Add B with a blank note
-   to bookmark `nicaea-latin`. These IDs keep separate notes even though
-   they share document 325.
-2. Use **Open in A** to revisit a saved passage while keeping B. **Edit**
-   updates the entry in place. Clear the text and save to keep just the
-   bookmark. **Cancel** discards the draft. **Delete** immediately removes
-   the entry and note. Changing cards leaves an open editor bound to its
-   original ID. Finish or cancel the edit to use other list controls.
-3. **Export JSON** downloads `casaubon-reading-list.json`. Export before
-   closing or reloading the tab. **Reset desk** keeps the list in the open
-   page. There is no automatic storage, sync or encryption. Personal text
-   never changes the catalog, search, grants or judgments.
-4. On another desk, choose the file and activate **Import and replace list**.
-   Export a backup first. A valid file replaces all entries in file order.
-   An error leaves the list intact.
+   and press Enter. Type `Compare ὁμοούσιον with the Latin.`, Tab to
+   **Save to list** and press Enter. Add B with a blank note to bookmark
+   it. Although both cite document 325, `nicaea-son` and `nicaea-latin`
+   keep separate notes.
+2. **Open in A** keeps B in view. **Edit** updates an entry in place,
+   even if you change cards while writing. Save empty text to keep just
+   the bookmark or **Cancel** to discard the draft. Finish or cancel
+   before using other list controls. **Delete** removes the entry and
+   note immediately.
+3. **Reset desk** keeps the list, but reloading or closing the tab loses
+   it. First use **Export JSON** to download `casaubon-reading-list.json`.
+   There is no automatic storage, sync or encryption. Personal text never
+   changes the catalog, search, grants or judgments.
+4. On another desk, back up any existing list, choose the file and select
+   **Import and replace list**. A valid file replaces all entries in file
+   order. An error leaves the list intact.
 
 Save this example as UTF-8 `example.json` and import it against the current
 [catalog](../../sources/catalog.json).
@@ -211,40 +229,37 @@ fail. The browser must permit local downloads and file selection.
 
 ## Reproduce the keyboard checks
 
-Start each JSON plan with a fresh copy of the generated page, no fragment,
-and focus on the page body. Each step continues from the last. Use the
-letters as native select type-ahead keys. The **Expand
-Greek iota subscripts** checkbox comes just after **Reset desk**.
-Leave it unchecked for both plans. The two Greek example buttons supply
-the literal queries with an ASCII keyboard. Check for visible focus,
-zero horizontal overflow, no script errors and no network requests.
-The [unit tests](../../tests/test_reader.py) compare the embedded records
-against `catalog.load()` and the registry independently of these browser checks.
-The [comparison test](../../tests/test_reader_compare.py) expands the embedded
-layouts for every ordered pair and checks signs, order and both citations.
-It does not run JavaScript. To check rendering, run the plans below in a
-browser and compare each selector's visible texts in order, including repeats.
-As a negative control, insert `return;` immediately after the opening brace
+The [unit tests](../../tests/test_reader.py) check the embedded records
+against `catalog.load()` and the registry. The [comparison test](../../tests/test_reader_compare.py)
+expands the layouts for every ordered pair and checks signs, order and
+both citations. It does not run JavaScript. To check what readers see,
+compare each selector’s visible texts in order, including repeats.
+
+Start each JSON plan in a browser on a fresh desk with no address
+fragment and focus on the page body. Follow the steps in sequence,
+typing letters to select options. Leave **Expand Greek iota subscripts**
+(just after **Reset desk**) unchecked. The Greek example buttons supply
+both queries on an ASCII keyboard. Check for visible focus, no horizontal
+overflow, no script errors and no network requests.
+
+As a negative control, insert `return;` just inside the opening brace
 of `function compare(left, right)` in a disposable HTML copy. The first
 320-pixel step must fail on `#shared code` and `#comparison small` even
 though both article links still match. Discard the copy.
 
-For a short check of the note editor at 320 × 800 CSS pixels, start with
-a fresh desk and focus on the page body. Press Tab 15 times for **Add or
-edit A**, then Enter. Repeat from a fresh desk with 16 Tabs for **Add or
-edit B**. On each run, check the text area as soon as it receives focus,
-then press Tab once for **Save to list** and once more for **Cancel**.
-At all three stops the focus outline should be visible and the entire
-editor, including the label, text area and both buttons, should fit in
-the viewport without horizontal scrolling.
+Check the note editor at 320 × 800 CSS pixels from a fresh desk with
+focus on the page body. Press Tab 15 times for **Add or edit A**, then
+Enter. Repeat from a fresh desk with 16 Tabs for **Add or edit B**.
+Inspect the text area on focus, then Tab to **Save to list** and again
+to **Cancel**. At each stop the focus outline and entire editor (label,
+text area and both buttons) should fit without horizontal scrolling.
 
-At 320 CSS pixels, Greek and 325 leave two passages. Each spelling narrows
-them to `nicaea-son`. Inspect the stacked cards, wrapping edition URL and
-grants, single-passage link, return to search and reset. Then type ahead
-in the results for Arius and Nicaea. From A, Shift+Tab three times returns
-to the results. Scroll below B to inspect the two signs and their locators.
-Return through **Back to search** and swap the passages. The denial and
-its citation now come first.
+At 320 CSS pixels, Greek and 325 leave two passages. Either spelling
+narrows them to `nicaea-son`. Inspect the stacked cards, wrapping edition
+URL and grants, single-passage link, return to search and reset. When
+selecting Arius and Nicaea, Shift+Tab three times from A returns to the
+results. Scroll below B to check that swapping the cards moves the
+denial and its citation together into first place.
 
 ```json
 {"width":320,"height":850,"steps":[
@@ -265,23 +280,18 @@ its citation now come first.
 ]}
 ```
 
-At 1280 CSS pixels, Tab eight times to **Direct signed grant**. Type
-`pri` for `priorabsence(word)`, `!p` for `!priorabsence(word)` and `suf` for
-`suffered(word,human)`. Between selections, Tab to the results and Shift+Tab
-back to start a fresh type-ahead sequence. Check each preview while the grant
-still has focus. Expect `arius-before`, then `nicaea-before`, then `cyril-cross`.
-Tab and type `g` to preview the second suffering result, `gregory-passion`.
-The opening cards and their two shared grants should stay in place throughout.
-In a disposable copy, removing `grant` from the search listener list should
-leave the count at 24 and fail the first preview check.
+At 1280 CSS pixels, the first three selections in **Direct signed grant**
+should change the preview while focus stays on the filter. Tab to the
+results and type `g` to preview the second suffering result. Throughout,
+the opening cards and their two shared grants should stay in place.
+In a disposable copy, removing `grant` from the search listener list
+should leave the count at 24 and fail the first preview check.
 
-Shift+Tab eight times to search for `zzz` and reset. From the search box,
-Tab to **Language** and type `l`, then Tab to **Document** and type `u`.
-Check the John 1:1 preview. Tab six times to the results and type `john-f`
-without pausing for John 1:14. Tab twice and press Enter to open it in B. Check the locator
-and **Catalog only** message, then Tab and press Enter to follow its link
-into A alone. Tab three times to **Add or edit A**, press Enter and save
-the blank note with Tab and Enter.
+After the unsuccessful search for `zzz` and reset, **Latin** and
+**Unlinked** should preview John 1:1. Type `john-f` without pausing in
+the results to reach John 1:14. Check the locator and **Catalog only**
+message in B before following its link into A alone and saving a blank
+note.
 
 ```json
 {"width":1280,"height":1000,"steps":[
