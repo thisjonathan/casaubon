@@ -4,15 +4,16 @@
 
 Chalcedon says that Christ is recognized in two natures *ἀσυγχύτως*,
 “without confusion” in the [local catalog’s gloss](../../sources/catalog.json#L156-L174).
-If a reader repeats that objection to fusion, whose denial have we heard?
-The [mapping of the Definition’s final confession](../../sources/05-chalcedon/case.json#L11-L25)
-already gives the council’s answer. Under `451` the adverb supplies
-`!fusion` directly. Counting two natures alone would leave the manner
-of their union undecided.
+Why add the adverb? Counting two natures leaves open how Christ’s
+humanity and divinity are united. In the [mapping of the Definition’s final confession](../../sources/05-chalcedon/case.json#L11-L25),
+the adverb itself rules out fusion. Casaubon records this denial as
+`!fusion` under the council’s document key `451`.
 
-**A speaker can take on a commitment and give it up again without
-changing a single answer about fusion.** To see when the denial becomes
-the reader’s own, we need to know who supplies each ground for it.
+If a reader repeats the objection, whose denial have we heard?
+**A reader can adopt the council’s denial and give it up again
+without changing the answer about fusion.** What changes is who
+supplies the grounds for that answer.
+
 The catalog credits [Early Church Texts](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml)
 for the Greek of the four adverbs. Only the local excerpt and mapping
 were consulted for this passage.
@@ -20,26 +21,32 @@ were consulted for this passage.
 ## Reading the trace
 
 In the [Chalcedon dialogue](../../sources/05-chalcedon/dialogue.txt#L12-L21),
-A and B share the Definition. B first reports the rival thesis
-(`B ~ fusion`, line 13). Asked about fusion, B gets `OPPOSED` from
-the council’s denial. Only inside a supposition does B venture
-`B + fusion` (line 16). The first judgment is still `OPPOSED` because
-the interpreter judges the claim **before** adding it. Once B has
-affirmed fusion, B has grounds for both signs. So does the pool of A
-and B, although A alone still has only the council’s denial.
+A and B share the Definition. On line 13 B reports the rival thesis
+(`B ~ fusion`). When B asks about fusion on the next line, the answer
+is `OPPOSED`. Merely mentioning the thesis gives B no grounds to
+affirm what the council denies.
 
-At line 20, `pop` discharges the supposition. B’s answer returns to
-`OPPOSED`. The [certificates for the original exchange](../../agda/Sessions.agda#L641-L674)
-preserve both judgments at line 16. The second needs the extra premise
-from B. Neither judgment attributes that premise to a historical opponent.
+Now `push` opens a supposition and B tries accepting the thesis.
+Line 16, `B + fusion`, produces two judgments. The **reply** says
+`OPPOSED` because Casaubon checks the claim against the evidence B
+already has. The timeline’s **watch** follows one fixed question
+before and after each move. For B it goes from `OPPOSED` to `BOTH`.
+B’s affirmation now stands alongside the council’s denial.
+
+Pooling A’s and B’s premises gives the same clash, although A alone
+still has only the denial. At line 20, `pop` closes the supposition.
+B loses the trial premise and returns to `OPPOSED` because the speakers
+adopted the Definition before the trial began. The [certificates for the original exchange](../../agda/Sessions.agda#L641-L674)
+record both judgments at line 16. Only the second uses B’s premise.
+Neither attributes it to a historical opponent.
 
 ### What if B voices the council’s objection?
 
 Suppose B takes “one incarnate nature” to mean fusion, as B does in
 [another exchange](../../sources/06-one-nature/dialogue.txt#L6-L7).
-Keeping Chalcedon as the shared source, we can now let B first report
-the denial and then make it. This hypothetical dialogue starts empty.
 The English phrase belongs to the [dialogue language](../../casaubon/dialogue.py#L43-L59).
+This hypothetical exchange starts empty. The first two moves make
+Chalcedon the shared source and fix B’s reading before the trial.
 
 ```text
 use 451
@@ -51,10 +58,8 @@ pop
 B ? one incarnate nature
 ```
 
-The fourth and fifth moves concern exactly the same signed claim.
-The `!` inside the report makes the denial part of what B mentions.
-The minus sign on the next line commits B to the opposite of the
-affirmative phrase. **Only turn 5 adds a premise in B’s name.**
+The `!` on turn 4 puts the denial inside B’s report. The minus sign
+on turn 5 commits B to that same denial, `!fusion`.
 
 | Turn | Who supplies `!fusion` after this move? | B’s answer about `fusion` |
 | --- | --- | --- |
@@ -62,73 +67,82 @@ affirmative phrase. **Only turn 5 adds a premise in B’s name.**
 | 5 · Denial | Chalcedon and B | OPPOSED |
 | 6 · Discharge | Chalcedon | OPPOSED |
 
-Why does the reply at turn 5 say `SUPPORTED`? It judges the denial
-B is about to make, while the timeline keeps asking about fusion.
-Even the displayed proof against fusion stays the same throughout.
-The evidence history records a second ground at turn 5 and its
-withdrawal at turn 6. Since B chose the reading before opening the
-supposition, the final question still means `fusion`.
+Why does the reply at turn 5 say `SUPPORTED`? It judges B’s denial,
+which Chalcedon already supports. The table follows the claim B denies.
+Even the displayed proof against fusion stays the same because Casaubon
+selects the council’s grant first. The evidence history shows B’s second
+ground appear on turn 5 and disappear on turn 6.
+B’s earlier reading survives `pop`, so the final question still asks
+about fusion.
 
 On the [union reading](../language.md#what-does-one-nature-mean),
-the same words would express `united`. Then B would deny a claim
-that [follows](../../casaubon/corpus.py#L74-L75) from the council’s
-affirmation of union **together with** its denials of fusion and
-division. B would face a clash over `united` even as the answer about
-fusion stayed fixed. After discharge the final question would receive
+B would instead deny `united`. Here the very words “without confusion”
+help establish what B denies. The conclusion [follows](../../casaubon/corpus.py#L74-L75)
+from the council’s affirmation of union together with its denials of
+fusion and division. B would get `BOTH` for `united` while fusion
+remained `OPPOSED`. After discharge the final question would receive
 `SUPPORTED`.
 
-The [law for a conversation](../laws/Conversation.md) explains what
-the two exchanges share. In the two-voice calculus a report preserves
-the grants, a commitment extends one voice and a completed supposition
-returns to its starting grants. The council’s proof therefore survives
-both trials. This is an instance of [preservation for each speaker](../../agda/Conversation.agda#L29-L52)
-once the phrase has a fixed meaning. The theorem concerns proofs at
-the endpoints. It leaves the choice of reading and the interpretation
-of the transcript to us.
+Both trials illustrate the [law for a conversation](../laws/Conversation.md).
+In the two-voice calculus, reports leave premises untouched, commitments
+add premises for one speaker and completed suppositions restore the
+starting premises. Hence the council’s proof survives both trials.
+This [preservation for each speaker](../../agda/Conversation.agda#L29-L52)
+concerns proofs at the endpoints for a fixed claim. We still have to
+choose the reading and interpret the transcript.
 
 ## What else can a verdict hide?
 
-**A change of question.** In [case 07](../../sources/07-wills/dialogue.txt)
-the replies to “one will” on lines 3, 5, 11 and 14 are `AMBIGUOUS`,
-`OPPOSED`, `OPEN` and `SUPPORTED`. A and B deliberately share
-Constantinople III (`681`) to hold the evidence fixed. A counts natural
-faculties, so two exclude one. B counts the will of the acting subject.
-Neither sign follows on that reading from these clauses and rules.
-A timeline following the personal count stays `OPEN` through both
-choices. The [Cairo mapping](../../sources/07-wills/case.json) grants
-one personal will in §8. B’s supplement (`2014`) reaches B and the pool
-at line 13, before the question at 14. A still has only the council.
+In [case 07](../../sources/07-wills/dialogue.txt), “one will” gets
+four replies on lines 3, 5, 11 and 14. At first the phrase is
+`AMBIGUOUS`. A and B deliberately share Constantinople III (`681`)
+to hold the evidence fixed. A counts natural faculties and gets
+`OPPOSED` because the council counts two. B counts the will of the
+acting subject and gets `OPEN`. Neither the claim nor its denial
+follows from these clauses and rules on B’s reading.
 
-**A change of grounds.** In [case 13](../../sources/13-procession/dialogue.txt)
-the Quicumque names two relations without counting principles.
-Augustine (`Augustine5`, *De Trinitate* V.14.15) supplies one principle,
-which excludes two. Only Q’s trial claim at line 20 gives the pool
-a reason to count two as well. Discharge at line 22 takes the pool
-from `BOTH` back to `OPPOSED`. Even a [collective reading of the creed](../../sources/13-procession/README.md)
-would leave the count open for Q. Attributing two principles to the
-creed itself would make the clash survive discharge.
+Follow the personal count alone and the first change comes **on
+line 13**, before B asks again at 14. B adds the [Cairo agreement](../../sources/07-wills/case.json)
+(`2014`), whose §8 grants one personal will. B and the pool go from
+`OPEN` to `SUPPORTED` while A keeps only the council. All three still
+have grounds for two natural wills.
 
-**A proof that needs two speakers.** In [case 10](../../sources/10-premises/dialogue.txt)
-neither speaker adopts a document. A grants the child’s human birth
-at line 3 and B the Word’s divinity at 4. When B identifies the child
-with the Word at 8, the pool can apply `birth` and then `title` to
-derive that Mary is *Theotokos*. Comparing the speakers’ separate
-conclusions would miss the proof. Each still finds the title `OPEN`.
-Giving A the whole [reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L15)
-would let A derive it alone.
+In [case 13](../../sources/13-procession/dialogue.txt), the timing helps
+us decide whom to credit with a count. Q’s creed, the Quicumque,
+names two relations of the Spirit to Father and Son without counting
+principles of procession. Even a [collective reading of the creed](../../sources/13-procession/README.md)
+would leave that count open. A’s source, Augustine
+(`Augustine5`, *De Trinitate* V.14.15), counts one principle and so
+excludes two. Only Q’s trial claim at line 20 gives the pool grounds
+for two as well. When the trial ends at 22, Augustine’s objection
+survives and the pool returns from `BOTH` to `OPPOSED`. If the creed
+itself supplied two principles, the clash would survive too.
 
-For a timeline following the **denial** `!theotokos(mary)`, the pooled
-answer thus goes from `OPEN` to `OPPOSED` at 8. A’s denial at 12
-makes it `BOTH`. Discharge at 15 removes B’s identity premise and A’s
-denial, leaving the title `OPEN` again. The [study of the pooled proof](../studies/10-premises.md)
-explains why the speakers’ remaining grants still matter.
+In [case 10](../../sources/10-premises/dialogue.txt) the decisive move
+connects two earlier premises. Neither speaker adopts a document.
+At line 3 A grants that Mary bore the child in his humanity. B grants
+the Word’s divinity at 4. When B identifies the child with the Word
+at 8, the pool can attribute that human birth to the Word (`birth`)
+and conclude that Mary is *Theotokos*, Mother of God (`title`). Comparing individual
+answers would miss this proof, since each speaker still gets `OPEN`.
+With the whole [reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L15),
+A could derive the title alone.
+
+If we follow the **denial** `!theotokos(mary)`, the proof of the title
+counts against it. The pooled answer goes from `OPEN` to `OPPOSED`
+at 8, then to `BOTH` when A denies the title at 12. Discharge at 15 removes the
+denial and B’s identification. A’s birth premise and B’s divinity
+premise survive, but without the link between child and Word the title
+is `OPEN` again. The [study of the pooled proof](../studies/10-premises.md)
+explains why the remaining premises still matter.
 
 ## Replaying the exchanges
 
 From the repository root, `python3 -m casaubon.timeline CASE WHO QUESTION [--json]`
-follows one explicit typed formula through a case number or slug. Names
-are case sensitive. Quotes protect ordered pools and formulas containing
-`&`, `!` or parentheses from the shell.
+follows one explicit formula through a case. In the first command,
+`05` selects Chalcedon, `B` selects the speaker and `fusion` fixes the
+question. A case slug also works. Names are case sensitive. Quote pools
+and formulas to protect `&`, `!` and parentheses from the shell.
 
 ```sh
 python3.12 -B -m casaubon.timeline 05 B fusion
@@ -137,32 +151,29 @@ python3 -B -m casaubon.timeline 10 'A&B' '!theotokos(mary)'
 python3 -B -m casaubon.timeline 13 'Q&A' 'count(principles,two)' --json
 ```
 
-Each case starts with no grants, readings or commitments. The **reply** is the
-first line returned by the [actual turn](../../casaubon/dialogue.py). A commitment
-is judged before insertion. The **watch** gives the verdict before and after the
-whole turn, including any restoration on `pop`. Text shows scope depth, changes to
-the selected speakers' context and the affected proof branches. A report can
-leave the watch entirely unchanged. Blank lines and comments count toward
-source locations but have no rows.
+Each replay starts empty. In the first example, look at line 17.
+A asks about fusion and gets `OPPOSED`, yet B’s watch stays at `BOTH`.
+The reply shows the first line returned by the [actual turn](../../casaubon/dialogue.py),
+whoever spoke. The watch follows B through the whole turn, including
+any restoration on `pop`. The text also shows how many suppositions
+are open, what changed for the selected speakers and which branches
+of the proof changed. Blank lines and comments count toward line
+numbers but have no rows.
 
-The observer never declares a speaker. Until a name has appeared, even if it
-never appears, its contribution is empty and shared documents still apply.
-Pool questions **in the transcript** must still use declared speakers.
-The shared list comes first, then supplements in pool order. Duplicate local
-claims retain the first speaker's attribution in the effective context.
-Each member keeps their own commitments and readings.
+Watching B does not declare B as a speaker. Even if B never appears,
+shared documents apply and B contributes nothing else. Pooled
+questions in the transcript require declared speakers.
+The pool uses shared documents first, then supplements in pool order,
+crediting duplicate commitments to the first member holding the claim.
+Each speaker keeps their own commitments and readings.
 
 ### Inspecting JSON or a custom transcript
 
-JSON includes `source`, `perspective`, the canonical `question`, `initial` and
-`turns`. Each row gives the physical `line`, stripped `text`, full `reply`,
-`before` and `after` snapshots, `verdict_changed` and `evidence_changes`.
-Each snapshot records `depth`, `shared`, per-member `speakers` (documents,
-claims and readings), effective `documents` and `local`, `verdict` and `proofs`.
-Each sign maps to indented proof lines or null. Origins identify document
-grants, local turns and rule applications. Only changed signs appear in
-`evidence_changes`. A proof can be gained, lost or replaced. For example,
-both 681 and 2014 supply the same natural count in this legal transcript.
+Suppose Cairo replaces Constantinople III as the shared source.
+Both `681` and `2014` count two natural wills. The same rule excludes
+one, but the proof now cites a different source for its premise.
+In Python, `trace` takes one string per physical
+line, a speaker or pool, a typed question and an optional source label.
 
 ```python
 from casaubon.timeline import render, trace
@@ -174,25 +185,39 @@ assert not record["turns"][1]["verdict_changed"]
 assert not session.samples
 ```
 
-Only the proof selected by forward closure is shown for each sign. A different
-premise origin can change that proof even if its last rule stays the same.
-The observer adds no questions or certificates. Forward closure and backward
-certificate search share grants and rules. [Agda](../../agda/README.md#what-the-check-establishes)
-checks emitted contexts. A signed denial differs from a constructive proof
-that a derivation is impossible. The timeline itself lies outside that check.
+In the JSON record, `source`, `perspective` and the canonical `question`
+identify the replay. Compare the `initial` snapshot with the `before`
+and `after` snapshots in `turns`. Each row includes the physical `line`,
+stripped `text` and full `reply`. Here `verdict_changed` is false on
+the second turn, while `evidence_changes` records a replacement.
+Only signs whose selected proof was gained, lost or replaced appear there.
 
-Pass one string per physical line and an optional fourth argument for the
-source label. Invalid moves raise `ValueError` with the label and line.
-An unmatched push points to the innermost unclosed opening. AMBIGUOUS,
-ILL-TYPED and BLOCKED replies remain ordinary [dialogue](../dialogues/README.md)
-events. The CLI exits with an error before printing any partial trace.
+A snapshot gives the scope `depth`, `shared` sources and each member’s
+documents, claims and readings under `speakers`. The effective `documents`
+and `local` premises determine the `verdict`. Under `proofs`, each sign
+(affirmation or denial) has indented lines tracing document grants,
+local turns and rules, or null if no proof exists in this fragment.
+
+Forward closure draws all available conclusions and selects one proof
+per sign. Backward certificate search uses the same grants and rules.
+[Agda](../../agda/README.md#what-the-check-establishes) checks verdicts
+in emitted contexts. A speaker’s denial can coexist with an affirmation,
+whereas a constructive proof of non-derivability rules out a derivation
+in that context. The timeline lies outside this check and adds no
+questions or certificates.
+
+Invalid moves raise `ValueError` with the source label and line.
+An unmatched `push` points to the innermost unclosed opening.
+The command exits on error without printing a partial trace.
+AMBIGUOUS, ILL-TYPED and BLOCKED remain ordinary [dialogue](../dialogues/README.md)
+replies.
 
 ### Find first grounds and later changes
 
-`--evidence` shows when a signed formula or its opposite first becomes
-available to each member and to the ordered pool. The line is the move that
-changes the grounds, even if nobody asks the question until later. Turn order
-says nothing about historical influence.
+To find a second ground that the selected proof leaves out, use
+`--evidence`. It follows both signs for each member and the ordered
+pool, dating changes to the move that supplies or removes evidence.
+Turn order says nothing about historical influence.
 
 ```sh
 python3.12 -B -m casaubon.timeline 04 'C&N&R' 'theotokos(mary)' --evidence --first
@@ -200,9 +225,9 @@ python3.12 -B -m casaubon.timeline 07 'A&B' 'count(personalwills,one)' --evidenc
 python3.12 -B -m casaubon.timeline 10 'A&B' '!theotokos(mary)' --evidence --speaker 'A&B' --json
 ```
 
-In B’s hypothetical denial of fusion, limiting the history to the
-first direct ground would show only the council’s grant. The complete
-history also shows B’s contribution.
+For B’s hypothetical denial, `--first` would show only Chalcedon’s
+grant. With `fusion` as the question, `side="opposite"` follows
+`!fusion`. Keeping the full history reveals B’s contribution.
 
 ```python
 from casaubon.timeline import evidence_history, trace
@@ -215,23 +240,24 @@ assert [(e["line"], e["change"]) for e in events] == [
     (1, "gained"), (5, "gained"), (6, "retracted")]
 ```
 
-In [04](../../sources/04-ephesus/dialogue.txt), C can deduce the title
-at line 2. The [mapping](../../sources/04-ephesus/case.json) for
+In [case 04](../../sources/04-ephesus/dialogue.txt), two grounds arrive
+on a single turn. C can already deduce Mary’s title at line 2 because
+the [mapping](../../sources/04-ephesus/case.json) for
 [431](https://www.papalencyclicals.net/councils/ecum03.htm), “Cyril II, union
-and birth”, gives the premises for `birth` and `title`. Treating the title
-itself as a grant would add a direct ground. At line 20 R gets **both routes**
-from [1994](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html),
-“Union and Marian titles”. The verdict is SUPPORTED. BOTH requires evidence
-on opposite sides. These examples use local mappings, with linked editions
-unconsulted.
+and birth”, supplies the premises for `birth` and `title`. Treating
+the title itself as a grant would add a direct ground. R gets exactly
+that combination at line 20 from
+[1994](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html),
+“Union and Marian titles”. Both routes support the title, so R gets
+`SUPPORTED`. Only evidence on opposite sides yields `BOTH`.
+These readings use local mappings. We did not consult the linked editions.
 
-Combine `--speaker` (one listed name or the entire ordered pool), `--kind`
-(`direct` or `deduction`) and `--side` (`query` or `opposite`). The side is
-relative to the signed watch. Omit filters for all changes. `--first` retains
-all ties on the earliest line per perspective, sign and kind across the
-whole replay. Omit it to see withdrawals and returns. Filtering leaves
-verdicts and line numbers intact. No matching events can also mean that
-the filters excluded every change.
+To isolate one route, combine `--speaker` (a listed member or the
+whole ordered pool), `--kind` (`direct` or `deduction`) and `--side`
+(`query` or `opposite`, relative to the signed question). Filters can
+hide every event without changing verdicts or line numbers. Omit them
+for all changes. Across the replay, `--first` keeps all ties on the
+earliest line for each perspective, sign and kind.
 
 ```python
 from casaubon.timeline import evidence_history, trace
@@ -244,58 +270,55 @@ assert [(r["line"], r["change"]) for r in rows] == [
 assert [r["line"] for r in evidence_history(record, first_only=True)] == [1, 1, 5]
 ```
 
-With the default `first_only=False`, the history shows when A withdraws
-the title and when `pop` restores it. With `first_only=True`, line 1
-appears twice because A gains both a direct grant and a deduction.
-The denial on line 5 is the first ground for the other sign.
-Only Python Booleans are valid for `first_only`. A string such as
-`"false"`, an integer or `None` raises `ValueError` before the function
-scans any turns, even on an empty trace.
+With the default `first_only=False`, we see A set aside the document
+at line 3 and recover it on `pop` at 4. With `first_only=True`, line 1
+appears twice because A gains a direct grant and a deduction together.
+Line 5 supplies the first denial. Only Python Booleans are valid for
+`first_only`. A string such as `"false"`, an integer or `None` raises
+`ValueError` before any scan, even on an empty trace.
 
-Selecting a speaker filters the events of a recorded pool. To change
-the pool itself, replay the moves with `trace`. After checking the filters,
-`evidence_history` checks both the speaker names and the pooled local
-attributions in every snapshot against `perspective`, even when `speaker`
-selects just one view. A mismatch raises `ValueError` before any evidence
-is computed.
+`evidence_history` scans the complete trace without truncation and
+returns the list under `events` in evidence JSON. The file also records
+`source`, `perspective` and `question`. Each event gives `line`,
+`text`, post-turn `depth` and `verdict`, observing `speaker` (member or
+pool), `sign`, `side`, `kind`, `first`, `change` and indented `proof` lines.
 
-The Python function takes a complete trace and returns the list under
-`events` in evidence JSON. The envelope also carries `source`, `perspective`
-and `question`. Each event records `line`, `text`, post-turn `depth`,
-`speaker` (the observing member or pool), `sign`, `side`, `kind`, `first`,
-`change`, post-turn `verdict` and indented `proof` lines. A retraction shows
-the withdrawn proof. Other changes show the incoming proof. A changed
-premise witness for the same rule is `replaced`. A returning ground or
-witness on `pop` is `restored`. When the same rule remains enabled with
-a changed witness, `previous_proof` shows the outgoing proof. Otherwise
-it is null. Each direct origin has its own row, so withdrawing one document
-can leave another grant and the verdict intact.
+Each direct origin gets a row, so one document can disappear while
+another still supports the claim. Direct origins include document
+grants and local commitments identified by turn, with the pool’s first
+attribution for duplicates. For deductions the [provenance graph](../provenance/README.md)
+supplies every available final step for either sign, with one forward
+proof per premise. It leaves alternative internal proofs unexplored.
 
-Direct grounds include document grants and local commitments with their
-turn origins. Duplicate pooled commitments use the trace's first attribution.
-The [provenance graph](../provenance/README.md) supplies every enabled last
-step for the two signs. Each deduction shows one forward proof per premise.
-Alternative internal trees are outside this view. The history scans the
-complete trace without truncation and adds no judgment or Agda certificate.
+A retraction shows the withdrawn proof. Other changes show the incoming
+one. A different proof of a premise for the same rule gives `replaced`,
+or `restored` if `pop` brings the old proof back. In either case
+`previous_proof` shows the outgoing proof. Otherwise it is null.
+A ground regained on `pop` is also `restored`. The history adds no
+judgment or Agda certificate.
 
 ### Compare each speaker with the pool
 
-`--compare` shows the same signed question after every move, including
-questions and reports. Each speaker gets the shared documents plus their own
-supplements and commitments. The ordered pool combines grants before closure.
-A **distributed** sign is present in that closure and absent from every
-individual closure. Each sign is tested separately. A pool can reach BOTH
-through two speakers taking opposite sides without either sign being distributed.
+In case 10 the title is **distributed** because the pool can prove
+it and neither speaker can. In case 07 the pool’s support for one
+personal will is never distributed because B can supply it alone.
+
+After every move, even a question or report, `--compare` tests each
+sign separately. Each member uses shared documents plus their own
+supplements and commitments. The pool combines premises before drawing
+conclusions. If two members take opposite sides, the pool can reach
+`BOTH` without either sign being distributed.
 
 ```sh
 python3.12 -B -m casaubon.timeline 10 'A&B' '!theotokos(mary)' --compare
 python3.12 -B -m casaubon.timeline 07 'A&B' 'count(personalwills,one)' --compare --json
 ```
 
-Here is case 10 reduced to its three commitments. Removing any one loses
-the proof. This reduction tests sufficiency outside the original scope.
-By contrast, B’s support for one personal will in case 07 already
-suffices individually, so the pool’s support there is never distributed.
+Here we keep just the three commitments needed for the title in
+case 10, outside the original supposition. Removing any one breaks
+the proof. On turn 3 only the identity is new to the pool, yet A
+would still need both identity and divinity to make the argument alone.
+B lacks only the birth premise.
 
 ```python
 from casaubon.timeline import compare, trace
@@ -310,11 +333,11 @@ assert detail["additions"] == {
     "A": ["god(word)", "sameperson(child,word)"], "B": ["born(child,mary,human)"]}
 ```
 
-Suppose the only move is `C + theotokos(mary)`. C’s commitment supports
-the title for `A&B&C`, while A, B and `A&B` each leave it `OPEN`.
-Changing only the saved `perspective` to `A&B` would leave C’s proof in
-the pooled snapshot. A fresh trace gives the smaller pool its own
-verdict and shows that it gained no evidence for the title.
+Filtering by speaker keeps the recorded pool. To change its membership,
+replay with `trace`. Suppose the only move is `C + theotokos(mary)`.
+C’s commitment supports the title for `A&B&C`. Merely changing the saved
+`perspective` to `A&B` would leave C’s proof in the snapshot. A fresh
+trace shows that neither A, B nor their pool gained any evidence.
 
 ```python
 from casaubon.timeline import compare, evidence_history, trace
@@ -345,16 +368,15 @@ assert [(e["line"], e["change"]) for e in events] == [
     (1, "gained"), (2, "retracted"), (2, "gained")]
 ```
 
-Both `compare` and `evidence_history` take the order from the saved
-`perspective` string, so sorting JSON keys leaves the result intact.
-In the initial snapshot and every `before` and `after` snapshot, they
-check the `speakers` keys and reconstruct `local` from the individual
-`claims` in that order. Relabeling an `A&B` trace as `B&A` leaves A’s
-origin on turn 2 and fails this check. A mismatch or a missing or
-non-string perspective raises `ValueError` before either function
-computes results. The search budget or evidence filters are checked
-before the snapshots. When two orders select the same origins, this
-check cannot distinguish them. It cannot authenticate saved proofs.
+Sorting JSON keys leaves the result intact because `compare` and
+`evidence_history` take pool order from `perspective`. After checking
+the search budget or filters, both functions check the `speakers` keys
+and reconstruct `local` from individual `claims` in that order. This
+covers `initial` and every `before` and `after` snapshot, even for a
+single selected member. Relabeling `A&B` as `B&A` above would wrongly
+credit A on turn 2. A mismatch or a missing or non-string perspective
+raises `ValueError` before computation. The check cannot distinguish
+orders that select the same origins or authenticate saved proofs.
 
 `compare(record)` returns the comparison JSON's `turns` list. The envelope
 keeps `source`, `perspective` and `question`. Each row has `line`, `text`,
@@ -365,33 +387,35 @@ trace for replies and readings or `--evidence` separately for changes of ground.
 * `first_line` remembers the first distributed occurrence across scopes.
   `gained` means the preceding pool lacked the sign. A withdrawal can remove
   an individual route while the pooled proof survives.
-* `proof` is the default pooled witness. Its distinct direct `grants` give the
-  signed `claim`, selected `origin`, all members holding that direct claim
-  (`providers`, including shared sources), the subset holding that specific origin
-  (`origin_providers`), and whether the claim is `new`
-  among pooled direct grants since the previous move. Changing attribution
-  alone adds nothing.
-* `additions` gives one inclusion-minimal set of hypothetical extra signed
-  grants per member. Starting with the witness leaves, try deleting each
-  once in sorted formula order, keeping the deletion if the member can still
-  derive the sign. This takes one closure check per distinct leaf per member.
-  Removing further grants cannot make a failed deletion succeed. Other
-  proofs or smaller sets outside that witness are not enumerated. No grants,
-  samples or certificates are added to the dialogue.
+* `proof` shows the selected pooled argument. Its distinct direct
+  `grants` each name a signed `claim` and its selected `origin`.
+  `providers` lists everyone holding the claim directly, including
+  through shared sources. `origin_providers` lists those who have
+  that particular source or commitment. A claim is `new` only if
+  the pool lacked it as a direct grant before this move.
+* `additions` gives each member one set of hypothetical extra premises
+  from that proof. The search tries deleting each distinct starting
+  premise once in sorted formula order, keeping the deletion if the
+  member can still derive the sign. This costs one closure check per
+  premise per member. Removing more premises cannot rescue a failed
+  deletion, so none of the remaining additions can be spared.
+  A different proof might need fewer. The dialogue gains no grants,
+  samples or certificates.
 
 ### Must A accept the premise used in the pooled proof?
 
-In the [local reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L15)
-(`431`, “Cyril II, union and birth”), identifying the child with the Word
-lets the reader attribute the child’s human birth to the Word. Suppose B
-also grants the Word’s human birth outright. The pooled proof can now
-skip the identification. Yet for A, who already grants the child’s birth,
-the identification alone can still supply the missing step.
+No. In the [local reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L15)
+(`431`, “Cyril II, union and birth”), identifying the child with the
+Word lets us attribute the child’s human birth to the Word. Suppose
+B also grants the Word’s human birth outright. The pool can skip
+the identification, but A can still use it.
 
-This variation on case 10 starts empty and gives the divinity premise
-to A. The fourth move brings **one new grant to the pool**, `god(word)`.
-It gives A no reason to choose between B’s two earlier grants. Either
-would suffice as a **hypothetical addition to A’s own premises**.
+This variation on case 10 starts empty. A grants the child’s birth
+and, on turn 4, supplies the one new premise that completes the pooled
+proof, `god(word)`. For A alone there are now two ways to finish.
+A could borrow B’s statement about the Word’s birth, as the displayed
+proof does, or borrow the identification and infer that birth.
+Both additions are hypothetical.
 
 ```python
 from casaubon.timeline import compare, trace
@@ -406,11 +430,13 @@ assert detail["alternatives"]["A"]["sets"] == [
 assert detail["alternatives"]["B"]["sets"] == [["god(word)"]]
 ```
 
-The distinction matters even when [pooling preserves every conclusion](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations).
-If B also grants the child’s birth, B can derive the Word’s birth without
-stating it. Withdrawing that direct statement then leaves both speakers’
-closures and the pooled closure unchanged. A loses one option all the
-same, because only direct grants can be offered in this search.
+Why does it matter whether B states the Word’s birth outright?
+Suppose B also grants the child’s birth. B can now infer the Word’s
+birth from the identification. Omitting the direct statement leaves
+each speaker’s conclusions intact, so [pooling preserves every conclusion](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+too. Yet A loses one option because the search offers only direct
+grants. A must now borrow the identification to recover the argument
+from Cyril’s letter.
 
 For the original dialogue the same search runs offline from the repository root.
 
