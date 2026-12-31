@@ -456,56 +456,68 @@ only the count in Augustine, the agreement against the Father as
 sole origin disappears before comparison. Withholding the count
 instead costs both numerical agreements and preserves the third.
 
-Why can we [predict which denials survive](common-ground.md#why-do-all-the-denials-survive)?
-With the 46 distinct direct signs as possible grants, each of the 30
-reachable denials has a unique minimal support consisting of one grant. Both witnesses
-must share that grant if they still reach the denial. Whether we
-compare grants first or conclusions first, neither order loses any
-of the 9,520 denial matches remaining across the 114 single withdrawals.
+We can [predict which denials survive](common-ground.md#why-do-all-the-denials-survive).
+Among the 46 possible direct grants, each of the 30 reachable denials
+has a unique minimal support of one grant. Two witnesses who reach the
+same denial must therefore share that grant. Whether we compare grants
+or conclusions first, neither order loses any of the 9,520 denial matches
+remaining across the 114 single withdrawals.
 
-What if John’s reader takes the Father to be the sole source and
-records only that stronger claim? The reader can still derive
-procession from the Father, but withdrawing exclusivity now costs
-the reader that conclusion. The [study of repair](sign-repair.md)
-shows when recording the relation separately changes even the ways
-the speakers can resolve a dispute. Each former minimum withdrawal
-survives exactly when restoring the relation to the surviving
-conclusions and closing again leaves the pool free of clashes.
+Suppose John’s reader records only that the Father is the sole source.
+Procession from the Father follows, but withdrawing exclusivity now
+costs the reader that conclusion too. Recording procession separately
+can change how speakers [resolve a dispute](sign-repair.md). A withdrawal
+that settled the dispute at minimum cost still does so exactly when
+adding the relation back to the remaining conclusions and reasoning
+again leaves the pool free of clashes.
 
-Even when the agreement itself survives, its sources may all change.
-Suppose the speakers use disjoint documents in each record and keep
-exactly the same nonempty set of common conclusions. If they replace
-every supplier of those conclusions, at least one pooled verdict
-must change. Starting from the named and pooled
-[phrase answers](masked-consensus.md#what-do-the-phrase-answers-conceal),
-we can guarantee a visible difference with two extra questions fixed
-in advance or one chosen after the answers are known. Agreement that
-the Word suffered in his humanity tells us when to ask about Mary’s
-child instead of the worship of the Spirit.
+What if the agreement survives but every source for it changes?
+A reads Cyril’s Second Letter and B his Twelfth Anathema. When A
+turns to Gregory and B to Leo, their sole agreement remains that
+the Word suffered in his humanity. Even their separate and pooled
+[phrase answers](masked-consensus.md#what-do-the-phrase-answers-conceal)
+stay the same. Both readings of the suffering question name the
+Word. Neither asks whether **Mary’s child** suffered.
 
-The [second fixed question](masked-consensus.md#when-does-the-second-question-matter)
-is necessary only if we take Gregory’s letter to affirm actual suffering
-in the flesh and Leo to endorse the crucifixion he reports. With either
-attribution withheld, shared worship alone suffices to force a visible
-difference, even if we choose the question in advance.
+In the Second Letter, Cyril attributes suffering directly to the child.
+Identifying the child with the Word lets A attribute that suffering
+to the Word as well. On our reading of Gregory, A starts with the
+Word’s suffering. The inference runs only from child to Word, so
+A’s answer about the child changes from SUPPORTED to OPEN.
 
 Even a complete record of verdicts can leave us unsure whether every
-supplier changed. Suppose we restore both attributions. When A turns
-from Cyril’s second letter to Gregory, the question of the child’s
-suffering becomes OPEN for A. Whether
-[B kept Cyril’s twelfth anathema](masked-consensus.md#can-the-answers-tell-us-whether-b-kept-cyril)
-or turned to Leo affects B’s proof of the Word’s suffering without
-altering any answer.
+supplier changed. A’s answer would change even if
+[B kept Cyril’s Twelfth Anathema](masked-consensus.md#can-the-answers-tell-us-whether-b-kept-cyril).
+Once A reads Gregory, switching B from Cyril to Leo changes neither
+B’s verdicts nor the pool’s. B’s proof reveals the choice because
+the Anathema affirms suffering directly, while Leo’s reader infers
+it from crucifixion.
 
-Why should worship identify a source for procession? The creed of
-381 alone supplies shared worship in this collection. If an editor
+Suppose, as here, the readers use disjoint sets of documents in each
+record and retain exactly the same nonempty set of common conclusions.
+Replacing every supplier of each common conclusion must change at least
+one pooled verdict. We can detect a change with two extra questions
+fixed in advance or one chosen after the answers to the phrases are
+known. If both readers affirm the Word’s human suffering, ask about
+the child’s suffering. Otherwise ask whether the Spirit is worshipped
+together with the Father and Son.
+
+Only the creed of 381 affirms shared worship here, so that answer
+identifies a witness to procession from the Father in the preceding
+clause. If an editor
 [keeps only procession from the Spirit clause](masked-consensus.md#what-if-the-editor-omits-shared-worship),
 even the full answers of both readers and their pool can conceal
 a complete change of witnesses to procession from the Father.
 
-These comparisons depend on which premises the historian accepts.
-Agda checks consequences in specified contexts, distinguishing a
-signed denial from a proof that an affirmation cannot be derived.
+A [second fixed question](masked-consensus.md#when-does-the-second-question-matter)
+alongside worship is necessary only if we take Gregory’s letter to
+affirm actual suffering in the flesh and Leo to endorse the crucifixion
+he reports. With either attribution withheld, shared worship alone
+suffices.
+
+The historian decides which premises to accept. Agda checks consequences
+in the contexts supplied to it, distinguishing a signed denial from a
+proof that an affirmation cannot be derived.
 
 ## Investigations
 
