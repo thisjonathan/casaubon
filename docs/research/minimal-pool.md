@@ -291,48 +291,54 @@ It might seem that we could recover both routes by asking for
 everything a speaker can establish. Yet this list, called the
 **closure**, includes grants and their consequences without telling
 us which is which. CI and CIW have the same closure because CI
-already implies W. If we settle for what follows, how many questions
-will distinguish the reports we still need?
+already implies W. If we care only about what follows, how many
+yes-or-no questions will distinguish the different closures?
 
 ## How many signs distinguish a system of reports?
 
-For CID we used just one question, whether the title follows, to
-distinguish eight reports. We could do that because we could vary
-the partner. Suppose instead we want answers we can combine by
-**OR**. For each question the pool should answer yes exactly when
-at least one speaker answers yes. The title fails this test.
-Neither C nor ID proves it alone.
+With just C, I and D, one question distinguishes eight reports
+when we vary the partner. Does the title follow from the pool?
+A partner supplying identity and divinity (ID) makes
+the answer turn on the child’s birth (C). With CD we learn whether
+the speaker has I, and with CI whether the speaker has D.
 
-Asking separately about C, I and D would work. To see why all three
-are necessary, consider ID. The only way to add information is to
-supply C, which takes us straight to CID. A partner supplying C
-therefore erases the very difference we want to detect. Any other
-partner leaves the pair unchanged. Somewhere among our questions
-there must be one that distinguishes ID from CID on its own.
-The same reasoning applies wherever there is only one way up.
+Suppose the listener must combine private answers by **OR**. The
+pool answers yes exactly when at least one speaker answers yes.
+Asking separately about C, I and D works. Asking about the title
+fails because C and ID together prove it although neither does alone.
 
-Pooling two reports gives their **join**, the least report that
-contains the information in both. For CID this is simply union.
-More generally, let $L$ be a nonempty finite join-semilattice, an
-ordered set in which every pair has such a join. Write $x\le y$
-when $x\vee y=y$. A **sign** is a yes-or-no test, a monotone map to
-$0<1$, so adding evidence can turn a no into a yes but never the
-reverse. A verdict pairs two independent signs, affirmation and
-denial, in the order of increasing evidence.
+Why are three questions necessary? Each of ID, CD and CI falls
+one premise short of CID. To distinguish each from CID we need a
+no for the incomplete report and a yes for CID. But any two of the
+incomplete reports pool to give CID. If both answered no to the
+same question, OR would give CID a no as well.
 
-A family of signs distinguishes **in context** if for every distinct
-$x,y$ some partner $z$ gives different vectors of answers at $x\vee z$
-and $y\vee z$. For the stronger requirement, the vectors must already
-separate the states and each sign must preserve joins, meaning that
-its answer on a join is the OR of its two answers. Such a sign is
-called a join homomorphism.
+Even when we can vary the partner, our questions must distinguish
+ID from CID unaided. A partner supplying C erases the difference
+and every other partner leaves both reports unchanged. Asking about
+the title alone works for all three pairs once we drop the OR
+requirement.
 
-An upper cover of $m$ is an element strictly above it with nothing
-in between. Let $M$ consist of the elements $m$ with exactly one
-upper cover $m^+$. In a chain every two elements are comparable.
-Let $h$ be the largest number of members of $M$ in a chain, zero
-for empty $M$. The difference between our two tasks is whether
-one question can serve several members of $M$.
+Write $x\vee y$ for the **join** of two reports, the least report
+containing the information in both. For CID this is union. We
+allow any nonempty finite join-semilattice $L$, an ordered set
+where every pair has a join. Thus $x\le y$ means $x\vee y=y$.
+
+A **sign** is a yes-or-no test, a monotone map to $0<1$. Adding
+evidence can turn a no into a yes but never the reverse. A verdict
+pairs two independent signs, affirmation and denial, ordered by
+increasing evidence. Signs distinguish **in context** if for every
+distinct $x,y$ some partner $z$ gives different lists of answers
+at $x\vee z$ and $y\vee z$. For the OR task the lists must already
+distinguish the reports unaided and each sign must take joins to
+OR. Such a sign is called a join homomorphism.
+
+ID has just one immediate step up, to CID. An **upper cover** of
+$m$ lies strictly above it with nothing in between. Let $M$ collect
+the reports $m$ with exactly one upper cover $m^+$. For CID these
+are CI, CD and ID. None contains another. In a chain every two
+reports are comparable. Let $h$ be the largest number of members
+of $M$ in a chain, zero if $M$ is empty.
 
 **Claim.** The least number of signs is $|M|$ for separating join
 homomorphisms and $h$ for contextual distinction by monotone queries.
@@ -361,13 +367,12 @@ successor of $m$ lies at or above $x$ and hence at or above
 $m\vee x>m$. This makes $m\vee x$ the unique cover of $m$. So $m$
 belongs to $M$ and its cut separates $x$ from $y$.
 
-The same choice of $m$ explains how a general monotone sign can do
-more work in context. Pooling with $m$ takes $y$ to $m$ and $x$
-strictly above it. Any sign with a maximal zero at $m$ now separates
-the joins, however many other maximal zeros it has. Together with
-the argument for the critical pairs, this gives an exact test for
-a fixed family of monotone signs. The family distinguishes in context
-if and only if its maximal zeros together cover $M$.
+For any monotone sign with a maximal zero at $m$, that same $m$
+serves as a partner. It takes $y$ to $m$ and $x$ strictly above
+it, so the sign distinguishes them however many other maximal
+zeros it has. Since each pair $m,m^+$ also forces such a zero,
+a fixed family distinguishes in context exactly when its maximal
+zeros together cover $M$.
 
 No two distinct maximal zeros of one sign are comparable, so they
 form an antichain. A chain of $h$ members of $M$ therefore requires
@@ -406,13 +411,9 @@ needs no questions. The cut embedding itself never requires a bottom.
 On a four-element chain the three elements below the top form a
 chain in $M$. Despite its four possible answers, one verdict fails
 even in context because each of its two signs can change only once.
-
-The eight CID reports, ordered by inclusion with union as join, are
-easier to distinguish. The three members of $M$ are CI, CD and ID,
-precisely the partners that tested the three letters. All three are
-maximal zeros of the positive title, so one sign suffices in context.
-Combining reports by OR still takes three bits, one for each of the
-premises C, I and D.
+For the eight CID reports ordered by inclusion, CI, CD and ID are
+all maximal zeros of the same sign, support for the title. Here
+$h=1$ even though OR takes three signs.
 
 ## Which distinctions does the title leave out?
 
@@ -428,18 +429,22 @@ CI changes under this completion, becoming CIW. The four choices of D
 and N thus give $7\cdot 4=28$ states, ordered by inclusion. Their join
 is the completion of their union.
 
-In the CIW factor, C and I each have a single upper cover, CW and IW
-respectively. Each of those has only CIW above it, whereas the empty
-set and W each have multiple covers. A cover in a product increases
-just one factor by a cover, so a unique cover requires all other
-factors at their tops. The four cases in CIW therefore occur with D
-and N both present. D and N contribute one further case each.
+Among the seven birth records, C has only one immediate step up,
+to CW. Adding I takes us past CW to CIW because CI implies W.
+Likewise I has only IW as its upper cover. CW and IW lead straight
+to CIW, while the empty set and W each allow several next steps.
 
-All six cuts are therefore indispensable for OR. In context we
-can do better. CDN lies below CDWN, so a single sign cannot have
-both as maximal zeros. Two signs suffice because we can arrange
-all six elements in two groups, each with no comparable pair.
-Together the signs make one hypothetical verdict.
+Once we include D and N, a speaker with C alone could also add
+divinity or a denial. Only with both present is there just one
+step up, from CDN to CDWN. In general a cover in a product advances
+one factor by a cover, so a unique step requires every other factor
+at its top. The four birth cases thus occur with D and N present,
+and D and N contribute one further case each.
+
+OR requires all six cuts. In context CDN and CDWN still need
+separate signs because one lies above the other. Grouping the six
+cases into two rows with no comparable pair in either shows that
+two signs suffice. Together they form one hypothetical verdict.
 
 | One hypothetical verdict | Members of $M$ |
 | --- | --- |
@@ -1155,13 +1160,15 @@ silent. Eight messages cover every such possibility for CID and
 still suffice with W, provided both speakers accept the inference
 from CI and neither can supply N.
 
-The moment the colleague asks whether the proof survives without
-that inference, she needs to know whether anyone granted W directly.
-That is also what decides which proof the dialogue displays, so
-either question raises the minimum to ten. A direct grant can
-still hide an argument from identity. Recovering every route takes
-sixteen messages, as does answering even the title question if
-the reader may freely restrict the evidence before pooling it.
+If she wants only the verdict after withdrawing that inference,
+four messages suffice. She needs to know whether the speakers
+granted W and D between them. To recover **both the original and
+the later verdict**, she must also recognize a proof that depended
+on CI. That takes ten messages, as does identifying which birth
+route the dialogue displays. A direct grant can still hide an
+argument from identity. Recovering every route takes sixteen messages,
+as does answering even the title question if the reader may freely
+restrict the evidence before pooling it.
 
 These minima apply to the hypothetical divisions of premises here.
 They leave interactive questioning, other grants and fully attributed
