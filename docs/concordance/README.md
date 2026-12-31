@@ -1,51 +1,53 @@
 # Greek and Latin concordance
 
-**Would a search for the verb in John 15:26 find every passage about
-procession?** The [Greek catalog excerpt](../../sources/catalog.json#L354-L365)
-has *ἐκπορεύεται*. A whole-word search for `εκπορευεται` finds it once,
-even without the accents. Yet the [creed attributed to Constantinople I](../../sources/catalog.json#L79-L94)
-also speaks of procession from the Father. Its participle *ἐκπορευόμενον*
-has a different ending. Searching for the shorter string `εκπορευ`
-brings both excerpts into view.
+John 15:26 and the [creed attributed to Constantinople I](../../sources/catalog.json#L79-L94)
+both speak of the Spirit proceeding from the Father. Why does a
+search for the Greek verb find only John?
 
-The difference matters if we want to ask whether the Spirit proceeds
-**from the Father alone**. The Greek John excerpt carries no formal
-premises. Case 13 takes `proceeds(spirit,father)` for
-[John1526](../../sources/13-procession/case.json#L4-L12) from the Latin
-*qui a Patre procedit* in the Nova Vulgata. The [381 mapping](../../sources/03-constantinople/case.json#L15-L18)
-grants that same relation on the strength of the Greek participle
-that our search missed. The creed names the Son in the next clause,
-about worship. To take the Father’s mention in the procession clause
-as exhaustive would add `soleorigin(spirit,father)`.
-That question remains **OPEN** for each fragment separately, since
-neither the claim nor its denial follows under the present rules.
+The catalog concordance finds the whole word `εκπορευεται` once,
+in the [Greek excerpt from John](../../sources/catalog.json#L354-L365),
+where *ἐκπορεύεται* means “proceeds”.
+The search ignores accents but keeps word endings. The shorter
+string `εκπορευ` also finds the creed’s participle *ἐκπορευόμενον*.
+
+Once we have chosen two catalog excerpts, collation pairs matching
+words in order. Here *τοῦ πατρὸς* (“of the Father”) lines up, but
+the two forms of the verb do not.
 
 ## Why does Gregory use the verb twice?
 
-The [local Westcott and Hort text of John](../../sources/_texts/john-wh.txt#L681)
-has the unaccented spelling *εκπορευεται*. Reading the whole verse
-shows that the Father figures both in the promise of sending and in
-the description of the Spirit’s procession. Gregory of Nazianzus
-takes up the latter clause in [Oration 31, §8](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L730-L744).
-He then repeats the verb as he argues from the Spirit’s origin against
-classifying the Spirit as a creature.
+Even a match for the entire verb can lead us far from John. Of the
+three matches for `εκπορευεται` in the local First1KGreek collection,
+the first comes in [Oration 28, §28](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L3097-L3100),
+where Gregory of Nazianzus asks from whose womb ice comes forth.
 
-The two matches thus belong to different stages of the argument.
-Even the repetition depends on the witness. Mason’s apparatus records
-that *f* omits the second verb, while the reading text retains it.
-A search of the reading text alone misses that qualification.
-The only other match in the local First1KGreek collection, in
-[Oration 28, §28](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L3097-L3100),
-concerns ice. Counting all three as testimony about the Spirit would
-give a false impression of the evidence.
+In the [local Westcott and Hort text of John](../../sources/_texts/john-wh.txt#L681),
+“from the Father” occurs twice, first in the promise to send the
+Spirit and then in the clause describing how the Spirit proceeds
+(*εκπορευεται*). Gregory quotes the second clause in
+[Oration 31, §8](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L730-L744).
+He repeats the verb to draw a conclusion. Since the Spirit proceeds
+“from there” (from the Father), Gregory says, the Spirit is no creature.
 
-The [procession study](../studies/13-procession.md#what-does-gregory-take-from-john-1526)
-tests whether Gregory’s conclusion would settle the question of
-exclusivity. The [edition guide](../../sources/_texts/first1k/README.md)
-identifies the two orations in Arthur James Mason’s 1899 edition,
-preserved locally by [Open Greek and Latin, First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/tree/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022)
-under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-The search term drops the accents. The XML is unchanged.
+The concordance counts both occurrences in Mason’s reading text.
+It skips his apparatus, the notes on variant readings where we learn
+that the witness he labels *f* omits the second verb.
+
+Does Gregory’s conclusion settle whether the Spirit proceeds **from
+the Father alone**? The [procession study](../studies/13-procession.md#what-does-gregory-take-from-john-1526)
+examines that inference.
+
+The Greek John excerpt supplies no premise. Case 13 credits
+[John1526](../../sources/13-procession/case.json#L4-L12) with
+`proceeds(spirit,father)` on the strength of the Nova Vulgata’s Latin
+*qui a Patre procedit*. The [381 mapping](../../sources/03-constantinople/case.json#L15-L18)
+draws the same claim from the Greek participle our first search missed.
+
+The creed names the Son alongside the Father in the next clause,
+about worship. To read “from the Father” as “from the Father alone”
+would add `soleorigin(spirit,father)`. For each fragment
+separately that question is **OPEN** because neither the claim nor
+its denial follows under the present rules.
 
 ## What gets counted
 
@@ -60,22 +62,27 @@ python3.12 -B -m casaubon.patristics --concordance εκπορευεται --limi
 
 * **Catalog.** `--word` and `--frequencies` count only the `excerpt` fields
   of the [Greek and Latin transcriptions](../../sources/catalog.json).
-  The positional query searches substrings in those excerpts and in
+  A positional query like `εκπορευ` looks for a substring in excerpts,
   IDs, works, editions, locators, English glosses and editorial readings.
-  A match in a gloss can therefore return a passage without the word.
-  Each invocation uses one mode.
-* **John.** The `wh` search examines substrings in every verse of the
+  A gloss alone can yield a match. Each search uses one mode.
+* **John.** The `wh` search looks for the string in every verse of the
   [Greek Gospel file](../../sources/_texts/README.md) from Robinson’s
-  Westcott and Hort text. The accented catalog excerpt comes via Bible
-  Hub. The search leaves the Clementine Latin file aside.
+  Westcott and Hort text. It skips the Clementine Latin. The accented
+  catalog excerpt comes via Bible Hub.
 * **First1KGreek.** The concordance searches overlapping substrings in
   the numbered reading sections of all 13 local editions, including
   quotations but omitting headings, notes and marked deletions.
   Here the three matches fit the limit, with up to 60 code points
   per window. A further hit would trigger a truncation notice.
 
-The following commands ask the same question of each registered
-document. Reading the Gospel files or the orations adds no premises.
+The [edition guide](../../sources/_texts/first1k/README.md)
+identifies the two orations in Arthur James Mason’s 1899 edition,
+preserved locally by [Open Greek and Latin, First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/tree/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022)
+under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Ignoring accents for lookup leaves the XML unchanged.
+
+These commands ask about the Father alone in each registered
+fragment. Searching the Gospel files or the orations adds no premises.
 
 ```sh
 python3.12 -B -m casaubon source John1526 'soleorigin(spirit,father)'
@@ -100,7 +107,7 @@ python3 -m casaubon catalog --frequencies --language grc
 python3 -m casaubon catalog --frequencies --case procession --json
 ```
 
-The first query finds two occurrences in one passage.
+The two matches for `ΠΡΟ` come from a single passage.
 
 ```text
 προ  2
@@ -114,10 +121,10 @@ commentary. In Python, `excerpt[7:10]` recovers the first spelling.
 Offsets count Unicode code points from zero, including combining marks,
 and exclude the end. Edits to a transcription can shift them.
 
-Language, document, defining case and exact direct signed grant filters
-apply together before counting. Unlinked excerpts participate by default.
-Filtering by case `procession` therefore drops the unlinked Greek John
-excerpt even though it concerns the very question of that case.
+The catalog filters by language, document, defining case and exact
+direct signed grant before counting. All selected filters must match.
+Unlinked excerpts count by default, so the Greek John excerpt drops
+out when we restrict the search to case `procession`.
 
 With `--json`, both word and frequency searches return an array of rows.
 Each has the folded `word`, its `count` and an `occurrences` array of
