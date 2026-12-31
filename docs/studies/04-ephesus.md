@@ -1,41 +1,35 @@
 # Ephesus · Whom did Mary bear, and who suffered?
 
-In the closing lines of his second letter to Nestorius, Cyril of
-Alexandria defends a title for Mary that seems to invite the very
-conclusion he rules out. He calls her [*Theotokos*](../glossary/theology.md#theotokos),
-Mother of God. If a mother gives her child life, how can Cyril deny
-that the Son of God owes his divinity to Mary?
+At the close of his second letter to Nestorius, Cyril of Alexandria
+calls Mary [*Theotokos*](../glossary/theology.md#theotokos), Mother of
+God, and denies that the Son of God owes his divinity to her. What
+could it mean to call Mary his mother if he did not begin to be God
+when she bore him?
 
-In this letter the Word is a name for the Son of God. Suppose we
-agree that the Word is God and that Mary bore a child. Nothing so
-far connects the two statements. On the reading examined here,
-Cyril supplies the missing premise when he identifies Mary’s child
-with the Word. If the child was born of Mary as a human being, we
-can now say that **the Word was born of Mary as a human being**.
-Since the one she bore is God, the title Mother of God identifies
-her son without making her the source of his divinity.
+Cyril’s answer, on the reading examined here, turns on the identity of
+the child. The Word is Cyril’s name for the Son of God. Suppose we
+agree that the Word is God and that a child was born of Mary. The
+two claims tell us nothing about each other until Cyril identifies
+the child with the Word. If the child was born as a human being,
+then **the Word was born of Mary as a human being**. The title tells
+us who her son is without making her the source of his divinity.
 
-We can see how much depends on that identification by trying to do
-without it. An editor who names the Word directly as the one born of
-Mary can still account for her title. Yet if the account of the
-passion, the suffering and death of Jesus, names only the child as
-sufferer, the editor has lost the reason for saying that the Word
-suffered in the flesh. One identification warrants [both conclusions](#does-the-same-subject-carry-over-to-the-passion).
+We might shorten the argument by naming the Word as Mary’s son from
+the outset. The difficulty with that shortcut appears in the account
+of the passion, the suffering and death of Jesus. If the passage says
+only that the child suffered, what entitles us to say that the Word
+suffered in the flesh? The identification we could spare at the birth
+connects [both events](#does-the-same-subject-carry-over-to-the-passion)
+to one person.
 
-Nestorius’s reply illustrates the limits of agreement about the
-Word’s divinity. The premises selected from the reply leave Mary’s
-title undecided because they supply neither the child’s human birth
-from Mary nor his identity with the Word.
-
-The local catalog supplies four excerpts with English glosses. For
-the wider arguments we rely on the [case notes](../../sources/04-ephesus/README.md#L3-L10)
-and the [case mapping](../../sources/04-ephesus/case.json) that records
-the premises an editor takes from each passage. The notes distinguish
-Cyril’s second letter, which the council received, from the condemned
-reply in the [Ephesus collection](https://www.papalencyclicals.net/councils/ecum03.htm).
-For the comparison with Athanasius we can read the Greek directly in
-the local XML. External links identify sources. No external edition
-was consulted for this study.
+The [case notes](../../sources/04-ephesus/README.md#L3-L10) distinguish
+the two letters in the [Ephesus collection](https://www.papalencyclicals.net/councils/ecum03.htm).
+The council received Cyril’s letter and condemned Nestorius’s reply.
+We can read four short excerpts with English glosses in the local
+catalog and the Greek of Athanasius in the local XML. For the wider
+arguments we rely on the notes and the [case mapping](../../sources/04-ephesus/case.json),
+which records the premises an editor takes from each passage.
+External links identify editions we have not consulted.
 
 ## 431 · Cyril’s second letter to Nestorius
 
@@ -46,54 +40,50 @@ was consulted for this study.
 
 **Local gloss** · Not as though the nature of the Word, that is, his divinity, took its beginning from the holy Virgin.
 
-If *Theotokos* meant that Mary brought divinity into existence,
-Cyril’s explanation would count against the title. In the clause
-containing τὴν ἀρχὴν τοῦ εἶναι he denies that the Word’s divinity
-took its beginning from Mary. Reading the title as a statement about
-whom she bore avoids that objection, but the clause alone gives us
-no reason to affirm it.
+The words τὴν ἀρχὴν τοῦ εἶναι concern the beginning of the Word’s
+divinity. If *Theotokos* meant that Mary brought divinity into
+existence, Cyril would have just given us a reason to reject the
+title. What the clause leaves unsaid is who was born of Mary.
 
-Casaubon calls a premise that the editor accepts directly from a
-reading a *grant*. A grant can affirm a claim or deny it. The catalog
-reports access only to the indexed passage and links it to one signed
-grant, `!originates(mary,divine)`. The initial `!` marks the denial.
+Casaubon calls a premise an editor accepts directly from a passage a
+*grant*. The catalog reports access only to this indexed passage and
+links it to one signed grant, `!originates(mary,divine)`. The initial
+`!` marks a denial. An affirmation and its denial are the two signs
+of a claim. To see what would warrant the title Cyril defends,
+the [editorial reconstruction](../../sources/README.md#where-the-interpretation-enters)
+leaves the title itself out of the grants.
 
-Although Cyril discusses the title, the
-[editorial reconstruction](../../sources/README.md#where-the-interpretation-enters)
-leaves it out of the grants so that we can see what would warrant it.
 The wider reading of [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15)
-supplies the child’s human birth from Mary, his identity with the Word
-and the Word’s divinity. To follow the argument, distinguish the person
-who was born from the respect in which he was born, here his humanity.
-In `born(Person,Person,Nature)` the three places give the child, the
-mother and that respect, in order. Of the two
-[rules](../../casaubon/corpus.py#L68-L77) we need, the first changes
-the name in the child’s place while leaving the other two places alone.
+gives us three premises for the argument. Mary bore a child in his
+humanity, that child is the Word, and the Word is God. We can follow
+the [two steps](../../casaubon/corpus.py#L68-L77) by watching what
+changes in the account of the birth. In `born(Person,Person,Nature)`
+the three places name the child, the mother and the respect in which
+the child was born.
 
-1. **birth** combines `sameperson(child,word)` with `born(child,mary,human)`
-   to obtain `born(word,mary,human)`. We can now name the Word as the
-   one born of Mary while keeping the birth human.
-2. **title** combines that birth with `god(word)` to obtain
-   `theotokos(mary)`. The divinity of the one born warrants the title
-   even as the separate denial `!born(word,mary,divine)` remains in force.
+1. **birth** combines `born(child,mary,human)` with
+   `sameperson(child,word)` to give `born(word,mary,human)`.
+   Only the name in the child’s place changes.
+2. **title** combines that human birth with `god(word)` to give
+   `theotokos(mary)`. We call Mary Mother of God because the one
+   she bore is God. The separate denial that she bore him in his
+   divinity, `!born(word,mary,divine)`, still stands.
 
-The second use of the identification comes in §2,
-[Cyril II, suffering](../../sources/04-ephesus/case.json#L16-L19).
-Here the editor starts from the child’s human suffering,
-`suffered(child,human)`. As at the birth, we can change the name
-without changing the respect. In
-[`suffered(Person,Nature)`](../../casaubon/corpus.py#L37-L43) the first
-place names the sufferer and the second tells us in what respect he
-suffered. The rule **passion** thus gives us `suffered(word,human)`,
-that the Word suffered in the flesh. The editor separately grants
-`!suffered(word,divine)`, denying that he suffered in his divinity.
-These two rules for birth and suffering exhaust the uses of the
-identification here. Neither lets us reason backwards from the Word
-to the child.
+Now consider §2, [Cyril II, suffering](../../sources/04-ephesus/case.json#L16-L19).
+The account of suffering needs no place for a mother, but we still
+need to know who suffered and in what respect. These are the two places in
+[`suffered(Person,Nature)`](../../casaubon/corpus.py#L37-L43).
+Starting from `suffered(child,human)`, we can again put the Word in
+the child’s place because we have already identified them. By this
+step, **passion**, we can say that the Word suffered in the flesh,
+`suffered(word,human)`. The suffering remains human.
+The editor separately grants `!suffered(word,divine)`, denying that
+the Word suffered in his divinity.
 
-Another way to explain why the Word can be said to suffer starts
-with the body that suffered. How far would that argument take us
-towards Mary’s title?
+Only **birth** and **passion** use the identification here, and
+neither works backwards from the Word to the child. There is another
+way to explain why we can speak of the Word’s suffering. Athanasius
+begins with the body that suffered.
 
 ## Athanasius · Why speak of the Word’s birth if the body was born?
 
@@ -109,26 +99,25 @@ explanation turns on whose body it was.
 **Tentative local gloss** · These things are said of him because the body
 that ate, was born and suffered belonged to no one else but the Lord.
 
-Suffering enters the list just as Athanasius passes from reporting
-what theologians say to giving his own reason for saying it. We might
-take their personal language as shorthand for what happened to the body
-alone. Yet at the close of §18.1 Athanasius explains why it became
-fitting to speak this way once the Word became human. Such speech
-shows that he truly had a body. On this reading we can name the Word
-as sufferer because the body was his, and the body accounts for the
-respect in which he suffered.
+Suffering enters the list when Athanasius turns from reporting what
+theologians say to explaining why they say it. Perhaps naming the
+Word is shorthand for what happened to the body alone. Yet §18.1
+closes by explaining why such speech became fitting once the Word
+became human. To speak of him this way shows that he truly had a
+body. On this reading we can name the Word as sufferer because the
+body was his, and the body tells us in what respect he suffered.
 
-Athanasius tells us whose body suffered, but §18.1 names no mother.
-Nor can we simply carry his argument over to Mary’s title. In the
-reading of Cyril, `sameperson(child,word)` identifies two personal
-names. The body is no second name for Mary’s child in the calculus.
-Even if we grant `suffered(word,human)` directly alongside `god(word)`,
-the mother’s place in `born` remains unfilled.
+How far does that explanation take us towards Mary’s title?
+Athanasius names no mother in §18.1. And where Cyril’s reader has
+two names for one person, `sameperson(child,word)`, the body cannot
+serve as another personal name for Mary’s child in these rules. Even
+if we grant `suffered(word,human)` alongside `god(word)`, the mother’s
+place in `born` remains unfilled.
 
 The [reader guide](../../sources/_texts/first1k/README.md) lists
-`incarnation` only as a reader key, so the passage adds no case grant.
-The following hypothetical trial shows what a reader T would still
-need to infer the title.
+`incarnation` only as a key for looking up the text. It contributes
+no grants to the case. A hypothetical reader T can try supplying
+the missing birth.
 
 **Reproduction** · T begins in a fresh `python3.12 -B dialogue.py`
 session with no documents, commitments or readings.
@@ -143,13 +132,13 @@ T + born(word,mary,human)
 T ? theotokos(mary)
 ```
 
-The first three questions return `OPEN`. Within this fragment neither
-an affirmation nor a denial follows for the identity, the birth from
-Mary or the title. When T supplies the Word’s human birth from Mary
-directly, the answer about the title changes to `SUPPORTED`. T has
-granted what the reading of Cyril derives by **birth**, and **title**
-needs only that birth and the Word’s divinity. The comparison
-establishes no dependence between the authors.
+T’s first three questions return `OPEN`. Neither the identity, the
+birth from Mary nor the title can be affirmed or denied on these
+premises under these rules. Once T grants the Word’s human birth
+from Mary, the title is `SUPPORTED`. T has supplied directly what
+Cyril’s reader inferred by **birth**, so **title** can now use the
+Word’s divinity. The comparison establishes no dependence between
+the authors.
 
 **Edition** · `python3.12 -B -m casaubon.patristics incarnation 18.1`
 opens *De Incarnatione Verbi*. The [XML header](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L6-L51)
@@ -168,74 +157,65 @@ is unchanged from Open Greek and Latin’s [First1KGreek XML](https://github.com
 **Local gloss** · Do not think the divinity of the Son recent or susceptible to bodily suffering.
 
 The warning concerns the susceptibility of the Son’s divinity to
-bodily suffering. The mapping takes it as a denial of suffering in
-the divine respect, `!suffered(word,divine)`. If we extended the denial
-to the human respect, the question whether the Word suffered in the
-flesh would be `OPPOSED`, meaning that only its denial follows.
-On the narrower reading it stays `OPEN`. To establish that the Word
-suffered in the flesh by **passion** we would need the child’s
-suffering and his identity with the Word. The reply as mapped here
-supplies neither. It also leaves us without the premise for a second
-argument, **cross**, which infers suffering from crucifixion.
+bodily suffering. The editor takes it as a
+denial of suffering in the divine respect, `!suffered(word,divine)`.
+Extending the denial to the human respect would make the claim that
+the Word suffered in the flesh `OPPOSED`, meaning that only its
+denial follows. On the narrower reading it stays `OPEN`. We lack
+both the child’s suffering and his identity with the Word for
+**passion**. We also lack the crucifixion from which a second rule,
+**cross**, would allow us to infer suffering.
 
-The same caution applies to Mary’s title. In the wider reading of
-the [Reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L25-L36),
-Nestorius prefers *Christotokos*, Mother of Christ. Alongside the
-denial of suffering in the divine nature, the editor records
-`god(word)`, `!born(word,mary,divine)` and `christotokos(mary)`.
-On these readings both letters affirm that the Word is God and deny
-that he was born of Mary in his divinity. The difference lies in what
-we can say about his human birth.
+In the wider [Reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L25-L36),
+Nestorius prefers *Christotokos*, Mother of Christ. The editor adds
+`christotokos(mary)` and two premises we also found in Cyril,
+`god(word)` and `!born(word,mary,divine)`. How much of that
+agreement can we read back into the warning?
 
-How much of this can the short warning bear? “The divinity of the
-Son” presupposes a divine Son. To use that presupposition in the
-rule about Mary we must identify this Son with the Word. And a
-warning against making divinity recent leaves Mary unnamed. The
-[surrounding reply](https://ldysinger.com/@magist/0431_Ephes_ec3/02_ephes-txts.htm)
-helps on both points when Nestorius approves Cyril’s denial that
-God the Word needed a second generation from a woman. A reader
-restricting the evidence to what the warning expressly forbids has
-a reason to withhold both extra premises.
+“The divinity of the
+Son” presupposes a divine Son. To use that premise in the argument
+for Mary’s title we must identify the Son
+with the Word, and the warning against making divinity recent
+names no woman. According to the wider reading of the
+[surrounding reply](https://ldysinger.com/@magist/0431_Ephes_ec3/02_ephes-txts.htm),
+Nestorius approves Cyril’s denial that God the Word needed a second
+generation from a woman. That helps on both points. A reader relying
+only on what the warning expressly forbids could withhold both
+premises.
 
-For **title** we need just one more premise, `born(word,mary,human)`.
-To reach it by **birth** we would need two, the child’s human birth
-from Mary and his identity with the Word. The selected premises of
-the reply supply neither. Nor does a preference for *Christotokos*
-imply that there are two subjects or that *Theotokos* is false.
-The latter title remains `OPEN` in this fragment, which cannot
-establish that Nestorius rejected it.
+Even on the wider reading, **title** lacks `born(word,mary,human)`.
+To infer it by **birth** we would need the child’s human birth from
+Mary and his identity with the Word. The selected reply supplies
+neither. Preferring *Christotokos* implies neither that there are
+two subjects nor that *Theotokos* is false. The latter title remains
+`OPEN` here, so the comparison cannot establish that Nestorius
+rejected it.
 
-Cyril also denies that Mary gave divinity its beginning. How much of
-his argument for the title would survive without that denial? In the
-[reduced dialogue in case 10](10-premises.md#reduce-the-proof-by-deletion),
-A grants the child’s human birth while B supplies the identification
-and the Word’s divinity. Neither hypothetical reader can prove the
-title alone. Pooling their premises for one question recovers both
-steps of Cyril’s argument while the origin question stays `OPEN`.
-The denial limits what Cyril can mean by the title. The proof turns
-on whom Mary bore.
+We can check how much the argument for the title owes to Cyril’s
+denial about divine origin. In the [reduced dialogue in case 10](10-premises.md#reduce-the-proof-by-deletion),
+A grants the child’s human birth and B supplies his identity with
+the Word and the Word’s divinity. Neither hypothetical reader can
+prove the title alone. Pooling their premises for one question
+recovers both steps of Cyril’s argument even though the origin of
+divinity stays `OPEN`. Cyril’s denial limits what he can mean by
+the title. His reason for using it lies in whom Mary bore.
 
 ## Does the same subject carry over to the passion?
 
 The [earlier deletion test](../research/hidden-bridges.md#three-premises-in-one-fragment)
-kept the name `child` at the birth but withheld the premise identifying
-the child with the Word. An editor might object that this leaves out
-something Cyril has already told us. If the letter speaks throughout
-the birth passage of the Word, we could put `word` in the first place
-of `born` from the outset. Mary would still have her title. The test
-of this abbreviation comes in §2, where we must decide how to name
-the sufferer.
+kept the name `child` at the birth while withholding the identification
+with the Word. An editor could reasonably object that we have lost
+something Cyril already told us. The [case notes](../../sources/04-ephesus/README.md#L3-L10)
+attribute the human birth to the Word. Why not write `word` in the
+first place of `born` from the start?
 
-The [case notes](../../sources/04-ephesus/README.md#L3-L10) attribute
-the human birth to the Word and so give grounds for either way of
-recording it. An editor who names the Word directly at the birth might
-do so again in §2 or retain `child` there until the passage itself
-warrants a transfer. The indexed words cannot decide between these
-policies. In `cyril-birth`, τὴν ἀρχὴν τοῦ εἶναι falls under the denial
-about divinity and gives no positive account of whom Mary bore. Nor
-does the phrase πάθους σωματικοῦ δεκτικήν in `nestorius-passion`, about
-susceptibility to bodily suffering, offer a competing identification
-of the child.
+That choice settles the wording of the birth but leaves us with a
+decision in §2. We might name the Word directly again or keep
+`child` until the passage warrants the change. Neither indexed phrase
+can decide between these readings. In `cyril-birth`, τὴν ἀρχὴν τοῦ εἶναι
+falls under the denial about divinity. In `nestorius-passion`,
+πάθους σωματικοῦ δεκτικήν concerns susceptibility to bodily suffering.
+Neither identifies Mary’s child.
 
 To isolate the effect of naming the subject, the first four readings
 keep six grants from `431` fixed. Alongside the one catalog grant
@@ -260,59 +240,58 @@ corresponding pair is **H** (`suffered(child,human)`) and **P**
 | Unresolved | C H | OPEN | OPEN | OPEN | OPEN |
 | Reply | Nestorius | OPEN | OPEN | OPEN | OPEN |
 
-The first two readings agree about Mary even though they give
-different reasons for naming the Word as her son. In *Explicit
-identity*, which reproduces `431`, the Word’s human birth (W) follows
-from the child’s birth (C) and the identification (I). *Birth alone*
-takes W for granted in place of C and I. The cost of that substitution
-becomes clear when we turn to the child’s suffering. Although both
-readings grant it, only the first retains the premise that lets us
-say of the Word what the passage says of the child.
+Imagine reading only the column for Mary’s title. The first three
+readings look alike. In *Explicit identity*, the registered reading
+`431`, we know the Word was born of Mary (W) because we know the
+child was born of her (C) and who he is (I). The next two readings
+give us W directly. All three can therefore call her Mother of God.
 
-In *Both events* the editor names the Word directly a second time,
-replacing the child’s suffering (H) with the Word’s suffering (P).
-This restores agreement with the first row about who suffered, at
-the cost of a separate decision about §2. What the first reading
-proves, the third grants.
+It takes the last column to see what the abbreviation costs.
+*Birth alone* still tells us that the child suffered (H), but we
+have given up the reason for saying this of the Word. *Both events*
+recovers the answer by naming the Word directly in §2 as well (P).
+Where one identification served twice, the editor now has to justify
+two independent choices of name.
 
-The last two rows give identical answers to all four questions for
-different reasons. The reply supplies neither event under the name
-`child`, whereas *Unresolved* retains both. This fourth reading lets
-us see how far the wider account of Cyril takes us without I. Even
-union and a count of one subject together cannot identify the two
-names. Withholding I asserts neither distinct persons nor a denial
-of the title.
+Even the identical answers in the last two rows conceal a difference.
+The reply supplies neither event under the name `child`. *Unresolved*
+retains both, along with union and a count of one subject. Knowing
+how many subjects there are still gives us no rule for identifying
+these two names. Withholding I asserts neither distinct persons nor
+a denial of the title.
 
 ### Could we cite §2 alone?
 
-A reader who accepts every premise in *Explicit identity* may still
-ask how much of the letter to quote. The [passage on union and
-birth](../../sources/04-ephesus/case.json#L8-L22) suffices for Mary’s
-title. For the passion it supplies only the identification of the child
-with the Word (I). The account of suffering in §2 supplies the child’s
-suffering (H), while the passage on one Son supplies neither premise.
+Suppose we accept *Explicit identity* and want to quote Cyril for
+the claim that the Word suffered in the flesh. A reader of §2 alone
+has the child’s suffering (H). The [passage on union and
+birth](../../sources/04-ephesus/case.json#L8-L22) gives us the missing
+identification (I) and already suffices for Mary’s title. The passage
+on one Son gives us neither I nor H. Only by reading across passages
+can we attribute the child’s suffering to the Word (P).
+
 This is an instance of the [supplier theorem](../research/theory.md#one-theorem-about-all-selections).
-Each premise of **passion** comes from a passage that cannot establish
-the conclusion by itself. Reading the three together adds just one
-conclusion to what they establish separately, the Word’s human suffering (P).
+Both premises of **passion** come from passages that cannot establish
+P alone. Joining the three passages adds just this one conclusion
+to what they establish separately.
 
-That one step brings the letter into agreement on P with four other
-witnesses. Cyril’s Anathema XII and Gregory’s Letter 101 grant P on
-our readings, while Leo’s Letter 28 and [Constantinople II, Anathema
-10](../../sources/06-one-nature/case.json#L31-L34) supply the crucifixion
-from which we infer it. None grants both I and H. Since this pair is
-the only minimal set of premises that requires two passages, joining
-the passages gives the letter **no new proof in common** with another
-witness. All 37 shared [minimal sets of premises](../research/common-ground.md#when-can-an-editor-use-the-old-groups-alone)
-survive, counting each partner and signed conclusion separately.
+Four other witnesses, each a text as the editor reads it, now agree
+with the letter on P. Cyril’s Anathema XII and Gregory’s Letter 101
+grant P directly. Leo’s Letter 28 and [Constantinople II, Anathema
+10](../../sources/06-one-nature/case.json#L31-L34) give us the
+crucifixion from which we infer it. Yet none supplies both I and H.
+To share a proof, two witnesses must each supply the same sufficient
+premises. Since I and H form the only minimal set requiring two
+passages, joining the passages gives the letter **no new proof in
+common**. All 37 shared [minimal sets of premises](../research/common-ground.md#when-can-an-editor-use-the-old-groups-alone)
+survive, counting each partner and each affirmation or denial separately.
+A set is minimal if removing any premise breaks the argument.
 
-Suppose §2 itself identifies the child with the Word, or goes so far
-as to name the Word as the sufferer. To distinguish these readings we
-keep all the letter’s premises and add I or P to §2 alone. In the
-[comparison with all 21 other witnesses](../../tests/test_warrant_scope_431.py),
-an agreement counts as new if no single passage already establishes
-the point. A shared proof requires that both texts independently
-supply the same sufficient premises.
+Perhaps §2 itself identifies the child with the Word, or even names
+the Word as sufferer. The [comparison with all 21 other witnesses](../../tests/test_warrant_scope_431.py)
+keeps all the letter’s premises and tries adding I or P to §2 alone.
+An agreement counts as new if no single passage already establishes
+the point.
 
 | Premises for the passion in §2 | P from §2 alone | Agreements gained by joining passages | Witnesses sharing a proof of P with the letter |
 | --- | --- | --- | --- |
@@ -320,40 +299,39 @@ supply the same sufficient premises.
 | H and I | `SUPPORTED` | 0 | None |
 | H and P | `SUPPORTED` | 0 | Cyril12, Gregory101 |
 
-Both additions shorten the citation without changing anything the
-whole letter establishes. Repeating I moves the argument into §2,
-but a reader of [Anathema XII](#cyril12--cyril-of-alexandria-twelve-anathemas)
-still lacks H. Only in the last row can that reader point to the same
-direct attribution in both texts. Gregory joins Cyril here only if
-we take [Letter 101](../../sources/catalog.json#L175-L189) to affirm
-the event. The adjective alone describes a capacity for suffering.
-Leo and the council still reach P through crucifixion, a premise
+Either addition lets us cite §2 alone without changing what the whole
+letter establishes. Why does only the last row let us cite a common
+proof? Repeating I brings the whole argument into §2, but
+[Anathema XII](#cyril12--cyril-of-alexandria-twelve-anathemas)
+still lacks H. Giving §2 the direct attribution P lets a reader point
+to the same assertion in both texts. Gregory joins Cyril here only
+if we take [Letter 101](../../sources/catalog.json#L175-L189) to
+affirm the event. The adjective alone describes a capacity for
+suffering. Leo and the council still rely on crucifixion, a premise
 absent from all three readings of the letter.
 
-To decide which row fits Cyril we would need to see how §2 names
-the sufferer and whether the identification depends on an earlier
-passage. The catalog excerpt from the closing explanation of Mary’s
-title concerns the origin of divinity and cannot settle that question.
+The choice turns on how §2 names the sufferer and whether that
+identification depends on an earlier passage. Our excerpt from the
+closing explanation of Mary’s title concerns the origin of divinity
+and cannot settle either point.
 
 ### How much of the letter must we cite for the whole comparison?
 
-Even when every common argument can be traced to one passage, the
-passage may change as we move from one claim to another. Consider
+Even if we can cite one passage for each point of agreement, we may
+need a different passage for the next point. Take
 [Nestorius’s reply](../../sources/04-ephesus/case.json#L25-L36).
-To show where the two letters agree that the Word is God and deny
-that he was born in his divinity, we need only Cyril’s discussion of
-union and birth (B). To include their shared denial of suffering in
-his divinity, we also need §2 (S). **The comparison requires BS even
-though each point of agreement can be cited to one passage.**
+Cyril’s discussion of union and birth (B) covers two points the
+letters share. The Word is God, and Mary did not bear him in his
+divinity. To include their shared denial of suffering in his divinity,
+we also need §2 (S). **The shortest citation is BS.**
 
-With [Chalcedon](../../sources/05-chalcedon/case.json#L8-L24) the
-shortest citation grows to **BOS**. B supplies, among other things,
-the premises of the common argument for Mary’s title, and S again
-supplies the denial of divine suffering. Only the passage on one
-Son (O) supplies the count of one subject. Although Chalcedon also
-identifies the child with the Word, borrowing that premise to complete
-Cyril’s argument in §2 would answer a different question about what
-the two texts can establish together.
+With [Chalcedon](../../sources/05-chalcedon/case.json#L8-L24) it grows
+to **BOS**. B gives the common argument for Mary’s title and S the
+denial of divine suffering. Only the passage on one Son (O) gives
+the count of one subject. Chalcedon also identifies the child with
+the Word, but borrowing that premise to complete Cyril’s argument
+in §2 would tell us what the two texts can establish together.
+Here we want to know what each can establish on the same grounds.
 
 What makes O indispensable here is that no inference from the other
 common premises yields the count. The [least basis theorem](../research/alternative-grants.md#when-is-a-shortest-record-unavoidable)
@@ -362,8 +340,8 @@ witnesses grant directly and draw all the conclusions those grants
 license. A claim in this set is a **root** if no rule can derive it
 from premises in the set. A shorter citation must supply each
 root directly, since it can draw on no premises outside the set.
-Conversely, because the rules are acyclic, we can recover every other
-claim from the roots in order of dependence.
+Since no chain of rules leads back to its own starting point, we can
+recover every other claim from the roots in order of dependence.
 
 We can therefore [find the minimal citations](../../casaubon/agreement.py#L503)
 by choosing a passage for each root and discarding any selection that
@@ -378,56 +356,54 @@ alone would leave us with no common ground for P.
 
 ### Which differences can another question reveal?
 
-Neither route to Mary’s title requires us to decide who suffered.
-The theorem [WordBirthObservations.reconstruct](../../agda/Pooling.agda#L215-L275)
-describes exactly when speakers who combine their premises can prove
-the title, provided they may grant only C, I, D and W. Once we set
-aside grants irrelevant to the title, the arguments for it in
-*Explicit identity*, *Birth alone* and *Both events* are instances
-of that result.
+If we ask only about Mary’s title, the child’s suffering never
+enters the argument. The theorem [WordBirthObservations.reconstruct](../../agda/Pooling.agda#L215-L275)
+covers speakers who pool their premises and may grant only the
+child’s human birth (C), his identity with the Word (I), the Word’s
+divinity (D) and his human birth (W). Setting aside grants irrelevant
+to the title brings the first three readings under this theorem.
 
-Without a direct grant of the title, the last step must be **title**,
-which requires the Word’s human birth (W) and divinity (D). If W
-itself needs proof, only **birth** can supply it, from I and C. Thus
-C, I and D are indispensable in *Explicit identity*, W and D in the
-other two readings. Dropping D defeats either route. The direct grant
-of the title in `1994` shows why the restriction matters.
+Since no one can grant the title directly here, the last step must
+be **title**, which requires W and D. Only **birth** can supply a
+missing W, from I and C. Thus *Explicit identity* needs C, I and D,
+while *Birth alone* and *Both events* need W and D. Dropping D
+defeats either route. The direct grant of the title in `1994` shows
+why the restriction matters.
 
-The [equivalence for the title](../research/minimal-pool.md#which-private-states-can-share-a-message)
-invites a stronger comparison. Instead of asking about Mary alone, we
-can inspect the [whole closure](../research/theory.md#the-smallest-report-for-arbitrary-pooling),
-the set of all affirmations and denials that follow. Suppose two
-editors start with any common background of signed grants. One adds C
-and I, the other W. Apart from the positive signs C and I themselves,
-**only P can differ**. It differs exactly when the background contains
-H but none of I, P or `crucified(word,human)`.
+What else could distinguish two accounts that are
+[equivalent for the title](../research/minimal-pool.md#which-private-states-can-share-a-message)?
+Consider the [whole closure](../research/theory.md#the-smallest-report-for-arbitrary-pooling),
+all the affirmations and denials that follow. Two editors begin with
+any common background of signed grants. One adds C and I, the other
+W. Apart from the affirmations C and I themselves, **only the Word’s
+human suffering (P) can differ**.
 
-Both editors have W, so every use of **title** is available to both.
-Among the [rules](../../casaubon/corpus.py#L68-L77), only **birth**
-uses C, and the only other use of I is **passion**. For the first
-editor, who already has I, the child’s suffering H suffices to establish
-P by **passion**. The second editor can make that inference only if the
-common background supplies I. Yet both editors have P regardless of
-I if the background supplies P directly or the crucifixion from which
-**cross** yields P. No rule produces H, I or crucifixion, and none
-uses P as a premise. This exhausts the possibilities even if a shared
-denial changes a verdict to `BOTH`, meaning that the claim and its
-denial both follow. In particular the editors agree on both signs
-of the title under every common addition.
+Both editors have W, so they can use **title** on exactly the same
+terms. Among the [rules](../../casaubon/corpus.py#L68-L77), only
+**birth** uses C. The one remaining use of I is **passion**. If the
+background gives us the child’s suffering (H), the first editor can
+therefore prove P. The second needs I to do the same, unless the
+background already gives P or supplies `crucified(word,human)`,
+from which **cross** yields P.
 
-Agreement on **all** the remaining signs holds now and persists under
-every future common addition exactly when the background already
-supplies I, P or the crucifixion. Any one of the three keeps the two
-routes in agreement as grants accumulate. If none is present, adding
-H alone exposes the difference. The registered reading of §2 supplies
-just that test, for it names the child as the one who suffered.
+This exhausts the possibilities because no rule produces H, I or
+crucifixion, and none uses P as a premise. P differs exactly when
+the background contains H but none of I, P or the crucifixion.
+Even a shared denial leaves this reasoning intact, though it may
+change a verdict to `BOTH`, meaning the claim and its denial both
+follow. Both signs of the title agree under every common addition.
+
+For agreement on **all** the remaining signs to hold now and under
+every future common addition, the background must already supply I,
+P or the crucifixion. Any one suffices as grants accumulate. If none
+is present, adding H alone exposes the difference. The registered
+reading of §2 gives us just that test by naming the child as sufferer.
 
 **Reproduction** · The [offline test](../../tests/test_foundations_birth.py)
-checks the five readings of the birth and passion, deletes each grant
-in turn from the successful rows
-and tests all 16 subsets of the four background signs in the condition
-above. The general claim rests on the rule argument. The alternative
-assignments lie outside the checked-in transcript certificates.
+checks the five readings, deletes each grant in turn from the successful
+rows and tries all 16 subsets of the four background signs above.
+The general claim rests on the rule argument. The checked-in transcript
+certificates do not cover these alternative assignments.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_birth
@@ -453,12 +429,12 @@ grants, `suffered(word,human)` and `crucified(word,human)`. A narrower
 sense of bodily tissue would require a distinction the vocabulary
 lacks. Withholding both grants would leave suffering open.
 
-Here we can attribute human suffering to the Word on two grounds,
-neither of which depends on the identity of Mary’s child. Although
-**cross** could infer suffering from crucifixion,
-[closure keeps the direct proof](../../casaubon/dialogue.py#L110-L132).
-We can see what the inference contributes in a letter for which the
-reading grants only the crucifixion.
+In the second letter we had to ask whether the child’s identity
+carried over from the birth. Here neither ground for attributing
+suffering to the Word requires that identification. We can cite
+παθόντα σαρκὶ directly or infer suffering from crucifixion by
+**cross**. Since [closure keeps the direct proof](../../casaubon/dialogue.py#L110-L132),
+the contribution of **cross** is easier to see in Leo.
 
 ### Leo28 · Leo I, Letter 28 to Flavian
 
@@ -469,14 +445,14 @@ reading grants only the crucifixion.
 
 **Local gloss** · And again the Son of God is said to have been crucified and buried.
 
-In this later comparison with [Letter 28 to Flavian, V, opening paragraph](../../sources/04-ephesus/case.json#L61-L69),
-the Latin names the Son of God without saying in what respect he was
-crucified. For that we depend on the
-[case notes on the English excerpts](../../sources/04-ephesus/README.md#L16-L21),
-which describe the contrast that follows in [Leo’s letter](https://www.newadvent.org/fathers/3604028.htm).
-The mapping takes the human respect from that description, identifies
-the Son with `word` and reads *dicitur* as licensing personal attribution.
-Since burial has no predicate here, it adds nothing to the argument.
+In [Letter 28 to Flavian, V, opening paragraph](../../sources/04-ephesus/case.json#L61-L69),
+the Latin names the Son of God but leaves the respect in which he
+was crucified unstated. For this later comparison we rely on the
+[case notes on the English excerpts](../../sources/04-ephesus/README.md#L16-L21).
+They describe the contrast in [Leo’s letter](https://www.newadvent.org/fathers/3604028.htm)
+that locates the crucifixion in his humanity. The editor identifies
+the Son with `word` and takes *dicitur* to license saying of the Son
+himself that he was crucified. Burial has no predicate here.
 The sole grant is `crucified(word,human)`, so **cross** supplies
 `suffered(word,human)`.
 
@@ -489,43 +465,41 @@ of divine suffering, and both remain separate from `431`.
 
 ### Which clause can a summary leave to inference?
 
-Leo’s example suggests a way to shorten Cyril. Keep the crucifixion
-and let **cross** supply the suffering. The reverse edit would lose
-the crucifixion altogether, since no rule derives it. Only the first
-edit is an abbreviation that preserves Cyril’s whole closure. Even
-then, a reader who could once cite παθόντα σαρκὶ alongside another
-text may have to defend the attribution on different grounds.
+If we summarized Cyril’s confession as we have summarized Leo,
+we could leave suffering to inference from crucifixion. The reverse
+edit would lose the crucifixion altogether, since no rule derives
+it. Only the first abbreviation preserves everything we can conclude
+from Cyril alone. What happens when we want to cite παθόντα σαρκὶ
+alongside another witness?
 
 The [test for a shorter citation](#how-much-of-the-letter-must-we-cite-for-the-whole-comparison)
-applies to a single clause too. If the remaining common premises
-recover the omitted one, we can repeat every argument that used it.
-Otherwise we have lost at least that conclusion on common premises.
-Among [the 21 other witnesses](../../tests/test_warrant_warrant_Cyril12.py),
-only Gregory’s Letter 101 loses a common proof when we abbreviate
-Cyril. On the registered reading Gregory affirms the suffering but
-supplies no crucifixion from which both texts could establish it.
-Each still supports the event independently. If we grant only the
+applies even to a single clause. If the remaining common premises
+recover it, we can repeat every argument that used it. Among
+[the 21 other witnesses](../../tests/test_warrant_warrant_Cyril12.py),
+only Gregory’s Letter 101 loses a common proof when Cyril’s explicit
+affirmation of suffering drops out. Gregory supplies no crucifixion
+to take its place. Each text still supports the event independently,
+provided we read Gregory as affirming it. If we grant only the
 capacity expressed by [παθητὸν σαρκί](../../sources/catalog.json#L175-L189),
 there was no common assertion of the event to lose.
 
-Removing the crucifixion instead costs Cyril agreement on that event
+Omitting the crucifixion instead costs Cyril agreement on that event
 with Leo and [Constantinople II in 553](../../sources/06-one-nature/case.json).
-Both still agree with Cyril about suffering. Yet each had shared
-only the crucifixion with him as a premise, so **both conclusions**
+Each still agrees with Cyril that the Word suffered. Yet crucifixion
+was the only premise each shared with him, so **both conclusions**
 disappear from what each pair can prove on common grounds.
 
-The difference is easiest to miss if we widen the council’s record.
-Suppose we count the sufferings the Word willingly endured in the
-flesh in [Anathema 3](../research/agreement-topology.md#what-did-the-council-itself-say)
-as a direct affirmation alongside the crucifixion in Anathema 10.
-Now either deletion costs two witnesses a common premise. Gregory
-and the council share suffering with Cyril, while Leo and the
-council share crucifixion.
-But the council and Cyril can recover suffering together from the
-crucifixion, whereas they cannot reason backwards. Counting partners
-whose conclusions on common premises change still gives **one for
-suffering and two for crucifixion**. When Cyril retains suffering
-alone, the pair now loses only the crucifixion on common grounds.
+A fuller reading of the council shows why counting shared premises
+can mislead us. Suppose the sufferings the Word willingly endured in
+the flesh in [Anathema 3](../research/agreement-topology.md#what-did-the-council-itself-say)
+count as a direct affirmation alongside the crucifixion in Anathema 10.
+Either deletion now costs two witnesses a common premise. Gregory
+and the council share suffering with Cyril, while Leo and the council
+share crucifixion. But Cyril and the council can recover suffering together
+from crucifixion, and the inference goes only one way. Counting
+partners whose conclusions on common grounds change still gives
+**one for suffering and two for crucifixion**. When Cyril retains
+suffering alone, the pair now loses only the crucifixion.
 
 Neither edit changes who was born of Mary. Even the full confession
 names the Word at the passion without identifying Mary’s child.
@@ -536,22 +510,19 @@ the human birth to him while expressly denying birth in his divinity.
 
 ## Can two readers agree on every premise and still lack a common proof?
 
-So far we have allowed every reader to infer suffering from crucifixion.
-What if the readers dispute that very step? The
-[earlier comparison](../research/theory.md#what-if-the-inference-itself-is-in-dispute)
-shows that a reader who withholds **cross** loses the attribution
-of suffering in the abbreviated confession. Yet a reader of the second
-letter as well as the anathema could recover it by **passion**.
-Even agreement on every consequence can now conceal what the
-abbreviation cost.
+Calling παθόντα σαρκὶ dispensable assumes we may infer suffering
+from crucifixion. In the [earlier comparison](../research/theory.md#what-if-the-inference-itself-is-in-dispute),
+a reader who withholds **cross** loses the attribution of suffering
+in the abbreviated confession. A reader who also knows the second
+letter might recover it by **passion**. Would two such readers have
+any argument they could give together?
 
-Suppose two readers take just I and H from `431`, the identity of the
-child with the Word and the child’s human suffering. Both also take K,
-`crucified(word,human)`, from `Cyril12`. For this trial they leave
-παθόντα σαρκὶ out of the record as redundant. A allows only **passion**,
-B only **cross**. These are hypothetical permissions. Neither the
-selection across texts nor the restriction on inference is attributed
-to Cyril or Leo.
+Suppose both take I and H from `431`, the identity of the child with
+the Word and the child’s human suffering. From `Cyril12` they take
+only K, `crucified(word,human)`. A allows only **passion**, B only
+**cross**. These are hypothetical choices about which texts to
+combine and which rules to accept. We attribute neither choice to
+Cyril or Leo.
 
 For P, the Word’s suffering in his humanity, the
 [rules](../../casaubon/corpus.py#L70-L73) give exactly two minimal
@@ -564,18 +535,14 @@ columns show what each reader would still have to accept.
 | I and H | passion | nothing | passion |
 | K | cross | cross | nothing |
 
-In the first row A has everything needed to attribute the child’s
-suffering to the Word, while B withholds the rule that allows the
-change of name. In the second row it is A who withholds the inference,
-this time from crucifixion. Each reader can therefore reach exactly
-the same four signs, I, H, K and P, yet neither argument is available
-to both.
-
-An editor who permits both rules can prove P on the common grants.
-Pooling the readers’ permissions would likewise authorize both
-arguments. To find a proof that each reader accepts, however, we
-must use only the grants and rules they share. On those terms P
-remains `OPEN` in this fragment.
+The readers reach exactly the same four signs, I, H, K and P.
+Yet where A can change the name of the sufferer, B withholds that
+permission, and where B infers suffering from crucifixion, A declines
+the inference. An editor allowing both rules can prove P on their
+common grants. Pooling the readers’ permissions would likewise
+authorize both arguments. If we ask for a proof each reader accepts,
+we can use only the grants and rules they share. P then remains
+`OPEN` in this fragment.
 
 Restoring παθόντα σαρκὶ as a direct grant of P changes **neither
 reader’s closure**. It gives them a third minimal argument, P alone,
@@ -589,25 +556,27 @@ in §2 concerns the divine respect.
 
 ### When must agreement survive a dispute over rules?
 
+With the grants fixed, which rules must a reader accept?
 The [least support criterion](../research/common-ground.md#why-do-all-the-denials-survive)
-applies once we fix the direct grants and let permissions vary. For
-each minimal argument available on those grants, keep just its required
-rules, then discard duplicates and proper supersets. A reader proves
-the sign exactly when their permissions contain one of the remaining
-sets. Indeed, a proof uses only its grants and the rules applied in
-it, and any sufficient collection of these finite inputs contains a
-minimal one. Conversely those inputs suffice to replay the argument.
+applies if every subset of permissions is allowed. For each minimal
+argument on these grants, keep only the rules it requires. Discard
+duplicates and any set containing a smaller sufficient set. Every
+proof uses finitely many inputs, so we can always narrow them down
+to a minimal argument. Conversely, anyone who permits its rules can
+replay it on the fixed grants.
 
-For a reachable sign, **every pair of successful readers has a common
-proof exactly when one minimal permission set remains**. If unique,
-it lies in both readers’ permissions. If two remain, readers accepting
-just those respective sets succeed separately but their intersection
-is a proper subset of each and so cannot suffice. This assumes every
-subset of permissions is admissible. With I, H and K the two singleton
-sets witness the failure. With P restored, the empty permission set
-alone remains after minimization, even though there are three minimal
-arguments when grants too may vary. This is an instance of the finite
-support argument. The [Agda proof](../../agda/EvidenceLattice.agda#L31-L53)
+For a reachable affirmation or denial, **every pair of successful
+readers has a common proof exactly when one minimal permission set
+remains**. A unique set must lie in both readers’ permissions. If
+at least two remain, give the readers different minimal sets. Each succeeds, but
+the permissions they share form a proper subset of each minimal set
+and so cannot suffice.
+
+On I, H and K we saw the two sets, **passion** alone and **cross**
+alone. Restoring P leaves only the empty permission set after
+minimization, since a direct assertion needs no rule. There are
+still three minimal arguments if grants too may vary. This applies
+the finite support argument to permissions. The [Agda proof](../../agda/EvidenceLattice.agda#L31-L53)
 concerns grant contexts under fixed rules.
 
 ### Reproducing the comparison
@@ -643,9 +612,9 @@ for extra, shared in [(P, "supported"), ("!" + P, "opposed")]:
 
 The [regression test](../../tests/test_grounds_permission.py) compares
 the audit with closure for all pairs of readers drawn from the three
-grants and two permissions. But a reader of the second letter has a
-reason to ask about more than suffering. The identity premise in one
-of those arguments has already done work at the birth.
+grants and two permissions. For a reader of Cyril’s letter, the two
+routes to suffering differ in one further respect. Only one uses a
+premise that can also help establish Mary’s title.
 
 ### What would give the readers common grounds for both claims?
 
@@ -661,23 +630,24 @@ suffering that the registered reading of `Cyril12` supplies.
 Both readers initially permit **birth**, **title**, **passion** and
 **cross**. Each can defend Mary’s title (T) and the Word’s human
 suffering (P), yet both questions remain `OPEN` on their common
-premises. Pooling their records would obscure the choice they face.
-For a common proof of T, either B must accept I or A must accept W.
-For P, either B must accept I or A must accept K. **B can meet both
-requests by accepting I once.** The readers can then name the Word
-as the subject of both events while keeping the human respect fixed.
-If B withholds I, A must accept both W and K. Neither of these two
-alternatives contains the other, even though one asks for fewer grants.
+premises. Pooling their records would conceal what each would have
+to concede. For a common proof of T, either B must accept I or A
+must accept W. For P, either B must accept I or A must accept K.
 
-Now suppose B still accepts **birth** but withholds **passion**.
-Both readers retain both conclusions because B can still argue from
-crucifixion. What changes is the force of the identification in §2.
-If B accepts I, the readers can derive the title together, but to
-attribute the child’s suffering to the Word they also need B’s assent
-to **passion**. A can spare B that step by accepting K. This gives
-three minimal ways forward, since A can still accept W and K together
-without any change on B’s side. Withholding the transfer supplies no
-denial of suffering.
+**B can meet both requests by accepting I once.** The readers could
+then name the Word as the subject of both events while keeping the
+human respect fixed. If B withholds I, A must accept both W and K.
+Both solutions are minimal. Although the second asks for more grants,
+neither of its two grants can be spared.
+
+Suppose B still accepts **birth** but withholds **passion**. B can
+still argue from crucifixion, so each reader keeps both conclusions.
+Now accepting I would give B a proof of the title in common with A
+while leaving them divided over §2. For a common proof of suffering
+B could also accept **passion**, or A could accept K. Together with
+the option of A accepting W and K without any change on B’s side,
+that makes three minimal solutions. Withholding **passion** supplies
+no denial of suffering.
 
 The [residual support argument](../research/theory.md#constructing-the-classes-without-a-table-of-partners)
 explains both results for any finite list of signed conclusions.
@@ -742,20 +712,21 @@ emitted contexts.
 
 ## What does Cyril share with another witness who calls Mary Theotokos?
 
-An editor might reasonably record the title Cyril defends as a premise
-in its own right. What would we lose by leaving it to inference again?
-Adding the title to the nine grants of `431` and then withdrawing it
-leaves all fourteen signed conclusions intact. When we read the letter
-and each of the other 21 witnesses separately, the conclusions on which
-they agree therefore stay the same.
+Cyril defends Mary’s title so explicitly that an editor might
+record it as a premise. Our reading of the letter leaves it to
+inference. Would a historian citing Cyril alongside another witness
+notice the difference?
 
-To ask whether the two witnesses can give a **common argument**, keep
-only the premises both grant before drawing any conclusions. This is
-an instance of the [fixed witness test](../research/theory.md#when-is-a-particular-comparison-safe).
-Removing a premise changes the common conclusions precisely when the
-other witness grants it and the remaining common premises cannot prove
-it. If the witness omits it, the common premises never change. If a
-common proof survives, it can replace the premise wherever it was used.
+Adding the title to the nine grants of `431` and then withdrawing it
+leaves all fourteen affirmations and denials intact. The letter still
+agrees on exactly the same conclusions with each of the other 21
+witnesses read separately. A **common argument**, however, must
+start from premises both witnesses grant. By the [fixed witness test](../research/theory.md#when-is-a-particular-comparison-safe),
+removing a premise changes what the pair can prove together on those
+grounds precisely when the partner grants it and the remaining common
+premises cannot recover it. If the partner omits it, the common
+premises never change. If a common proof survives, it can replace
+the premise wherever it was used.
 
 On this test four witnesses lose just the title. Two show why it
 matters whom we name at the birth. The [declaration of 1994](../../sources/04-ephesus/case.json#L37-L50)
@@ -767,16 +738,17 @@ If we also grant the Word’s human birth directly in `431` and
 leave it in place when we withdraw the title, both comparisons retain
 the argument from birth and divinity.
 
-That change still leaves [Constantinople III in 681](../../sources/07-wills/case.json#L8-L15)
-and [Gregory’s Letter 101](../../sources/12-gregory/case.json#L12-L16)
-without a common proof with Cyril. Neither selection grants the Word’s
-human birth from Mary. [Chalcedon in 451](../../sources/05-chalcedon/case.json#L11-L18)
-keeps a common proof throughout because it shares even the longer route
-through the child’s birth and identity with the Word. Withdrawing that
-identity from the original nine grants has a different effect. Even
-within the letter we can no longer establish the identification or
-any of the three claims that depend on it, the Word’s human birth,
-Mary’s title and the Word’s suffering in the flesh.
+Even that addition cannot help [Constantinople III in 681](../../sources/07-wills/case.json#L8-L15)
+or [Gregory’s Letter 101](../../sources/12-gregory/case.json#L12-L16).
+Neither selection grants the Word’s human birth from Mary.
+[Chalcedon in 451](../../sources/05-chalcedon/case.json#L11-L18)
+keeps a common proof throughout because it shares even the longer
+route through the child’s birth and identity with the Word.
+
+Withdrawing the identity from the original nine grants has a more
+radical effect. Even a reader of Cyril alone loses the identification
+and all three claims that depend on it, the Word’s human birth, Mary’s
+title and the Word’s suffering in the flesh.
 
 The [`trial_grant_losses` comparison](../../casaubon/supports.py) and
 its [test](../../tests/test_warrant_warrant_431.py)
@@ -988,13 +960,13 @@ Both searches use the same grants and rules.
 [Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes).
 The blocked move has no judgment certificate, and the original answers
 do not cover T’s hypothetical trial, the Cyril and 553 comparisons,
-the 1994 omissions, the extended
-Python dialogue with the two excerpt keys or the historical readings.
+the 1994 omissions, the extended Python dialogue with the two excerpt
+keys or the historical readings.
 
-Cyril’s denial tells us what *Theotokos* cannot mean. Mary did not
-give the Word’s divinity its beginning. To see why the title applies,
-we need only know that the one she bore in his humanity is the Word
-and that the Word is God. We could name him directly at the birth and
-leave the argument for the title intact. But if §2 still names only
-the child as sufferer, the identification that seemed dispensable at
-the birth gives us reason to say that the Word suffered in the flesh.
+Cyril’s closing denial sets a limit on what *Theotokos* can mean.
+Mary gave birth to the Word in his humanity without giving his
+divinity a beginning. A summary that names the Word as her son
+preserves the title, but it can hide the reason for using that
+name. If §2 names only the child as sufferer, we need that reason
+again. It is because the child is the Word that we can say the
+Word suffered in the flesh.
