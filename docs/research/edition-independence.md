@@ -1,55 +1,50 @@
 # Does the Latin Nicaea give us a second witness?
 
-The Nicene profession distinguishes begetting from making. In the
-[Greek clause on the Son](https://www.fourthcentury.com/urkunde-24/),
-οὐ ποιηθέντα corresponds to non factum in the
-[Latin rendering](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm).
-If the Greek quotation disappears from an index, a reader can still find
-the denial through the Latin. But suppose the editor withdraws the judgment
-that *making* here means creation. Which quotation would then warrant
-retaining that entry?
+At Nicaea the bishops professed that the Son was begotten, “not made”.
+The [Greek clause on the Son](https://www.fourthcentury.com/urkunde-24/)
+has οὐ ποιηθέντα, the
+[Latin rendering](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm)
+non factum. Suppose we look up the council’s denial that the Son was
+*created*. If the index loses the Greek entry, the Latin still takes
+us to the denial. What if we doubt that *making* here means creation?
 
-The [catalog](../../sources/catalog.json#L33-L78) gives both quotations
-one answer. Under [`325`, Profession §1](../../sources/01-nicaea/case.json),
-`nicaea-son` and `nicaea-latin` link to the signed denial `!created(word)`
-and, for the following words about substance, to
-`sameessence(word,father)`. Withholding the equation of making with
-creation from both would leave the second link in each. Counting the
-Latin as an independent vote for the first would assume a second editorial
-decision where the record supplies only one. I use the local transcriptions
-and mappings throughout. The external editions linked here were unconsulted.
+Both routes depend on that judgment. The [catalog](../../sources/catalog.json#L33-L78)
+files `nicaea-son` and `nicaea-latin` under one document key,
+[`325`, Profession §1](../../sources/01-nicaea/case.json). Each passage
+links to two *grants*, claims the editor takes directly from the text.
+Reading *made* as *created* gives `!created(word)`, the denial that
+the Son, here called the Word, was created. Withdraw that reading and
+both entries lose the denial. Each still carries `sameessence(word,father)`,
+the claim that the Son shares the Father’s essence, drawn from the
+following words about substance.
 
-[Collation](../collation/README.md) already identifies the shared clause,
-and the [coverage audit](../coverage/README.md) counts each document and
-grant together just once. What changes if an index promises that a reader
-can still **find a grant** or **tell two grants apart** after a loss?
-The translation changes the first guarantee after one loss. It takes two
-losses for it to change the second.
+[Collation](../collation/README.md) identifies the shared clause, and the
+[coverage audit](../coverage/README.md) counts each grant once per document.
+The Latin gives us a second citation for a single editorial judgment.
+I use the local transcriptions and mappings throughout and have not
+consulted the linked external editions.
 
 ## What can a damaged index tell us?
 
-Imagine an index card whose heading is missing. Each marked position
-indicates a citation for the signed formula once written at the top.
-A single surviving mark suffices to distinguish the card from a blank.
-To choose between two candidate headings, the reader needs a position
-marked for exactly one of them. A shared citation cannot help, however
-many times it is copied.
+Imagine a card for each grant, with a mark beside every passage cited
+for it. To **find a grant**, we need just one mark left on its card.
+To **tell two grants apart** by their citations, we need a mark on one
+card where the other is blank. The two claims in the profession show
+the difference. Adding the Latin gives each a second citation, yet even
+with the index intact their cards look identical.
 
-The positions come from the 19 of 24 catalog passages with explicit
-links to direct grants. Their 34 links cover 32 distinct document–grant
-combinations across 15 keys and 23 signed formulas. A grant here is a
-premise the editor assigns directly to a document. An unmarked position
-says only that the link is absent. A denial is itself a possible heading.
-We neither pool premises nor ask what follows under the rules. This keeps
-the [editorial assignment and the observation](theory.md) separate from
-deductive closure.
+A denial has a card of its own. A blank position means only that the
+editor made no link there. We compare the [editor’s assignments](theory.md)
+without pooling grants or adding conclusions drawn under the rules.
+Of 24 passages, 19 have explicit links to grants. Their 34 links cover
+32 distinct combinations of document and grant across 15 keys.
 
-A document index marks a key if **any** of its passages carries the link.
-A finer index preserves the individual passage marks. Either index can
-lose a whole document, taking all its positions with it. Alternatively,
-a copyist might lose individual passage entries, with the missing positions
-known. To isolate the translation's contribution I also use the passage
-index with just `nicaea-latin` omitted before any losses.
+Each column counts successes among 23 grants or 253 unordered pairs
+under **every** loss of up to the stated size. We know which positions
+went missing. The first two rows lose whole documents. The first marks
+a document if any passage qualifies, while the second retains passage
+locations. The last two rows lose individual passages. Only the third
+omits `nicaea-latin` before losses begin.
 
 | Index and unit of loss | Grants after one | Pairs after one | Grants after two | Pairs after two |
 | --- | ---: | ---: | ---: | ---: |
@@ -58,68 +53,76 @@ index with just `nicaea-latin` omitted before any losses.
 | Passages without nicaea-latin | 8 | 238 | 1 | 133 |
 | All passages | 10 | 238 | 1 | 159 |
 
-Each column counts successes under **every** loss of up to that size,
-among 23 headings or 253 unordered pairs. The first two rows allow
-exactly the same documents to disappear. The gain from 233 to 235 comes
-from keeping locations within [Gregory's Letter 101](../../sources/catalog.json#L176-L205).
-The maxim about healing carries `requires(intellect)`, while the contrast
-of flesh and divinity carries two signs about suffering. Each sign has
-one other witness, [Cyril or Nestorius](../../sources/catalog.json#L111-L140).
-If that witness disappears, the marks for the sign and the maxim coincide
-at `Gregory101` but still occupy different passages. This result assumes
-the catalog's stronger reading of capacity as an event for human suffering.
+Why do the last two rows agree at 238 pairs after one loss but differ
+after two? Compare the denial of creation with `!priorabsence(word)`.
+In the [closing anathemas §2](../../sources/01-nicaea/README.md) the
+bishops quote the claim that the Son did not exist before he was
+begotten. The excerpt omits the words of condemnation on which
+the catalog bases the denial. Mistaking the quotation for the bishops’
+own profession would reverse the sign.
 
-The last two rows count losses by passage. Their agreement at 238
-might suggest that the translation never helps distinguish headings.
-It conceals a change in how many positions a reader can afford to lose.
-
-Consider the denial of creation and `!priorabsence(word)`. The latter
-belongs to the [closing anathemas §2](../../sources/01-nicaea/README.md),
-where the council condemns the quoted claim of prior absence. Taking the
-quotation alone as assent would reverse its sign. Both denials have the
-same document index, just `325`. With passage locations, the Greek
-profession and `nicaea-before` already separate them twice. The Latin
-makes a third difference. Losing both Greek entries now leaves one mark
-that identifies the denial of creation, whereas withdrawing `325` removes
-all three. By contrast, even the intact passage index cannot distinguish
-the denial of creation from the assertion of shared essence.
+The Greek profession marks only the first card and the Greek condemnation
+(`nicaea-before`) only the second. Either mark alone tells the cards
+apart, so the pair already survives any one passage loss. Lose both
+Greek entries and the Latin mark on the first card becomes decisive.
+Yet a reader who looks up only the document sees just `325` on both
+cards, and losing `325` erases all three marks at once.
 
 ## Why the unit of loss matters
 
-For any two headings, including a blank, count the loss units containing
-at least one differing position. Call this number *d*. The distinction
-survives up to *k* losses exactly when *d > k*. Each loss can remove at
-most one such unit, and losing all of them makes the records identical.
-For one loss this is the two-witness criterion of
-[Separation.agda](../../agda/Separation.agda#L103-L113), with the vector
-of marks in a unit as its answer. The general bound is the erasure case
-of the [distance argument](README.md#how-many-differences-must-survive).
-Neither proof selects the historical unit for us.
+Why keep passage locations if we risk losing whole documents?
+The two extra pairs after one loss (235 against 233) come from
+[Gregory’s Letter 101](../../sources/catalog.json#L176-L205).
+The editor applies the maxim about healing to the human mind.
+For the mind to be healed, Christ must have taken it as his own
+(`requires(intellect)`). In a separate passage Gregory contrasts flesh
+and divinity. The catalog takes him to affirm suffering in the flesh
+and deny it in divinity, although the adjective for the flesh speaks
+only of capacity to suffer.
 
-If a document carries only one heading of a pair, some passage must
-distinguish them. The converse fails when each heading occurs in a
-different passage. Thus collapsing each document to one mark can only
-reduce the distance compared with retaining its passages under joint
-loss. Counting each passage separately can only increase it again.
-A duplicate under the same key adds one to this last distance if it carries just
-one of the two headings, and zero otherwise. It leaves both document
-distances fixed. Consequently only pairs **at the loss budget** before
-duplication can cross the threshold.
+Each claim about suffering has one other citation,
+[Cyril for the affirmation or Nestorius for the denial](../../sources/catalog.json#L111-L140).
+Lose Cyril and only `Gregory101` remains on the card for suffering in
+the flesh, just as on the card for the mind. The passages still tell
+them apart. Losing Nestorius gives the second such pair.
 
-This explains why 238 appears twice. Neither heading in the profession
-has a rival at distance one that the Latin separates, but each has thirteen
-at distance two. Those 26 gains account for the rise from 133 to 159.
-Against a blank each starts at distance one, accounting for the rise
-from eight to ten. Even without the Latin, counting passages separately
-can exaggerate resilience. In [Arius's letter, §§3–4](https://www.fourthcentury.com/urkunde-1/),
+For any two cards, count the units containing at least one difference.
+Call this distance *d*. A blank card lets us use the same test for
+finding a grant. The distinction survives any loss of up to *k* units
+exactly when *d > k*. If more than *k* units differ, at least one
+difference must remain. Otherwise we can erase them all. For one loss
+this is the two-witness criterion (`Deletion.classification` in
+[Separation.agda](../../agda/Separation.agda#L103-L113)), taking all
+the marks in a unit together as its answer. The general bound is the
+erasure case of the [distance argument](README.md#how-many-differences-must-survive).
+
+Whenever a document marks only one card, some passage must distinguish
+the two. Gregory shows why the converse fails. Keeping passage locations
+can therefore only increase the distance or leave it unchanged. The same
+holds when we count differing passages separately instead of losing
+them together.
+
+Duplicating a passage under the same key leaves both document distances
+unchanged. When passages can disappear separately, the copy adds one
+to the distance if it marks exactly one card, zero otherwise. So only
+pairs starting at distance *k* can gain protection against *k* losses.
+
+Against a blank, each Nicene profession card starts at distance one.
+The Latin brings both to two, raising the count of grants a reader can
+find after one loss from eight to ten. Neither card has a rival at
+distance one that the Latin separates, but each has thirteen at distance
+two. Those 26 pairs explain the rise from 133 to 159.
+
+Counting passages separately can overstate what survives even without
+a translation. In [Arius’s letter, §§3–4](https://www.fourthcentury.com/urkunde-1/),
 `arius-ages` and `arius-before` distinguish existence before the ages
-from absence before generation in two places. Both places vanish with
-the one key `Arius`.
+from absence before generation in two places. Both vanish with the
+one key `Arius`. Nor do separate keys establish independent transmission.
 
-A translation can therefore protect access to a reading while leaving
-its warrant as vulnerable as before. The counts measure this particular
-index. They establish neither historical independence among different
-keys nor the correctness of the shared reading of Nicene making.
+At Nicaea, *non factum* can lead us back to the denial if we lose
+the Greek entry. For the Latin to count as independent evidence we
+would need a reason of its own to read *made* as *created*. The index
+records no such argument.
 
 ## Reproduction
 
