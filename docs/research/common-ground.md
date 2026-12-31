@@ -506,97 +506,99 @@ reachable sign has at most three minimal supports there.
 
 ## Which comparisons survive a change of witness?
 
-The Latin [`Quicumque`, Spirit clause following *Filius a Patre solo*](https://sourcebooks.fordham.edu/source/quicumque.asp)
-brings John and Augustine back into the same argument. In the
-[local excerpt](../../sources/catalog.json#L221-L236), does *a Patre et Filio*
-give us two relations separately or identify Father and Son together
-as the origin? On the [registered reading](../../sources/13-procession/case.json)
-the creed grants each relation directly. It shares John’s premise for
-procession from the Father, while its agreement with Augustine on that
-conclusion rests on different grounds. An editor who combines John and
-Augustine in one record can now cite a common premise with the creed
-under **either** name. Which comparison has the editor changed?
+In the trial with two letters per reader, each pair could name the
+letter that gave them a common proof. An editor who combines John
+and Augustine in one record risks obscuring which passage to cite.
 
-To find out we must keep the **original names**. For a fixed sign,
-a group succeeds if its members’ shared grants prove the sign.
-Preservation requires every nonempty group to keep its answer,
-including every failure. A partition divides the records into groups
-called blocks. Each name now receives all the grants of its block,
-so citing Augustine brings John’s premise with it. Asking whether
-*someone* in the block already shared a proof with the creed would
-conceal that change. So would pooling the entire collection, whose
-total stock stays fixed.
+In the Latin [`Quicumque`, Spirit clause following *Filius a Patre solo*](https://sourcebooks.fordham.edu/source/quicumque.asp),
+the words *a Patre et Filio* in the [local excerpt](../../sources/catalog.json#L221-L236)
+could name Father and Son together as the origin of the Spirit.
+On the [registered reading](../../sources/13-procession/case.json)
+the creed grants each relation separately. John shares its premise
+for procession from the Father. Augustine reaches the same conclusion
+from joint origin, a premise the creed does not supply on this reading.
 
-A successful group is maximal when adding any other witness would
-cost it its common proof. For `proceeds(spirit,father)` the maximal
-groups on the registered reading are {381, John1526, Quicumque} by direct grant and
-{1439, Augustine5} by joint origin. Their nonempty subsets give us
-seven groups and three more. After merging John and Augustine, we
-can count each block once. In this new collection, called the quotient,
-the maximal groups still have three and two members. But the merged
-witness alone now counts in both lists, leaving **nine successful
-groups**. Each comparison was already possible with a suitable
-choice of passage. John can stand for the merged record in every
-proof by direct grant and Augustine in every proof by joint origin.
+To see what the merger changes, count every nonempty group whose
+shared grants prove `proceeds(spirit,father)`. A successful group is
+**maximal** if adding any other witness costs it its common proof.
+Before the merger there are two maximal groups. The three witnesses
+{381, John1526, Quicumque} grant procession from the Father directly.
+That gives seven successes, counting the three witnesses singly,
+the three pairs and the trio. The two witnesses {1439, Augustine5}
+share the argument from joint origin, giving three more.
 
-What happens if we cite Augustine where John stood for the record?
-Pulling the comparisons back to the original names puts both names
-in each maximal group. The groups of four and three now overlap in
-two names. We subtract the three groups counted twice (John alone,
-Augustine alone and the two together) to get $15+7-3=19$ distinct
-successes. Among the gains is the pair `Augustine5` and `Quicumque`.
-Their common proof now begins with the premise supplied by John.
+A partition divides the records into blocks. Here John and Augustine
+form one block and every other witness stands alone. Counting each
+block as one witness gives us the *quotient*. The maximal groups
+still have three and two members, but the merged record by itself
+appears on both lists. Counting it once leaves **nine successful
+groups**. In each we can still identify a passage that warrants
+the comparison. John can represent the block in proofs by direct
+grant and Augustine in proofs by joint origin.
+
+To check a particular citation we must keep the **original names**.
+Either name now gives access to both passages. Alongside the creed
+we can cite John, Augustine or both, though only John supplied the
+shared premise. The group sharing the direct grant now has four
+names, giving 15 selections once we exclude the empty one. The group
+sharing joint origin has three names, giving seven. John alone,
+Augustine alone and the two together occur on both lists, leaving
+$15+7-3=19$ distinct successes. Pooling the entire collection would
+hide the change, since the total stock of grants stays fixed.
 
 On the [collective reading](../../sources/13-procession/README.md#three-readings)
 joint origin replaces both direct relations in the creed, retaining
 the denial of creation. Neither reading supplies a count of principles.
 The creed moves to Augustine’s group, where both can use `jointfather`.
-The sizes of the two groups exchange places, and once again the number
-of successes rises from **10 to 19**. This time `John1526` gains a
-common proof with `Quicumque` through Augustine, whose own comparison
-with the creed already succeeded. The figures alone cannot decide even
-which passage supplied the missing premise. Authorship of the creed
-remains open. We use the local mapping
-without independent consultation of the linked edition.
+The groups exchange sizes, so the merger again takes us from
+**10 to 19** successes. Yet now `John1526` gains a common proof with
+`Quicumque` through `Augustine5`. The same totals conceal a reversal
+in who supplies the missing premise. Authorship of the creed remains
+open. We rely on the local mapping without independent consultation
+of the linked edition.
 
 ### A test on maximal groups
 
-The [family result](#when-do-pairwise-proofs-suffice) gives the test
-for any finite partition with grants in Ω and rules held fixed. For
-each minimal support its suppliers are the records that grant all its
-premises directly. The inclusion-maximal nonempty supplier sets are exactly
-the maximal successful groups, since success amounts to sharing some
-support. The same argument applies to the pooled blocks. Expanding a
-group of blocks means taking all the original names in those blocks.
+Each name keeps its grants, so every old success survives a merger.
+To preserve every failure too, we must rule out gains like the new
+pairing of Augustine with the creed on the registered reading.
+
+Take any finite partition with grants in Ω and rules held fixed.
+For each minimal support of a given sign, list the witnesses that
+grant all its premises directly. By the [family result](#when-do-pairwise-proofs-suffice),
+every successful group lies on at least one list. Discarding empty
+lists and those properly contained in another therefore leaves exactly
+the maximal successful groups. Repeat the calculation for the pooled
+blocks, then expand each group of blocks by restoring all its names.
 
 **Every comparison survives exactly when each expanded maximal group
-of blocks is contained in an old maximal group.** Indeed, every old
-success persists because each name retains all its grants. If all
-comparisons survive, the expansion itself must have succeeded before
-pooling, since repeating a block in an intersection changes nothing.
-Conversely, if a group succeeds after pooling, the set of blocks
-it meets succeeds too. That set extends to a maximal one. Under the stated
-condition the original names in the test therefore lie in one old
-successful group and share its proof.
+of blocks is contained in an old maximal group.** Restoring several
+names for one block repeats the same grants in the intersection,
+leaving the common proof intact. So each expansion succeeds after
+pooling. Unless it lies in an old maximal group, it is a new success.
 
-This argument also puts a necessary restriction on each block. If it
-meets an old maximal group, adding the rest of the block to that group
-preserves success after pooling. Preservation on the original names
-and old maximality then force the whole block to lie inside the group.
-Thus two names may be joined only if they belong to exactly the same
-old maximal groups.
+Conversely, take any group of names that succeeds after pooling.
+The blocks it meets share the same proof. Extend that set of blocks
+to a maximal successful group. If its expansion lies in an old
+maximal group, the names we started with already shared that
+group’s proof.
 
-We can now separate two ways a merger changes an answer. **Preservation
-is equivalent to matching those memberships within each block and
-requiring every successful group of blocks to admit a common proof
-with one representative from each block before pooling.** Necessity
-of the second condition follows by taking any such selection from a
-successful expansion. Conversely, the representatives lie together
-in some old maximal group. Matching memberships put their entire
-blocks there, which proves containment. In the procession example
-the representatives exist on either reading, but John and Augustine
-belong to different maximal groups. The danger lies in substituting
-one passage for the other.
+This explains why John and Augustine cannot safely trade places.
+Whenever an old maximal group meets a block, adding the rest of the
+block costs it nothing after pooling. If every comparison survives,
+the enlarged group must already have succeeded. By maximality the
+whole block was there all along. Thus names in one block must belong
+to exactly the same old maximal groups.
+
+With memberships matched, one question remains. For every successful
+group of blocks, could we have made the comparison before pooling
+with **one representative from each block**? If comparisons are
+preserved, any choice works because the entire expansion already
+succeeded. Conversely, one successful choice suffices. The representatives
+lie together in an old maximal group and matching memberships put
+their entire blocks there, proving containment. On either reading
+of the creed we could find representatives. What failed was the
+freedom to substitute one passage for another.
 
 ### When can an editor use the old groups alone?
 
