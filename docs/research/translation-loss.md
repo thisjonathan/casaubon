@@ -2,50 +2,55 @@
 
 [Investigations](README.md) · [Typed readings](../language.md) · [Executable tables](../../tests/test_research_translation_loss.py)
 
-Does the Word suffer in divinity? On the readings adopted here,
-neither Leo nor Gregory affirms it. If we record only whether each
-author affirms the claim, the two entries look alike. Yet Gregory’s
-fragment denies what Leo’s leaves open. Can a single yes or no
-preserve **every difference** of verdict between documents?
+Does Leo say that the Son of God suffered in his divinity? A reader
+of his letter to Flavian writes *no*. Beside Gregory of Nazianzus’s
+letter to Cledonius she writes the same answer. Her notes leave a
+second question unanswered. **Does either passage deny that the Son
+suffered in his divinity?** On the readings we examine, Gregory
+denies it and Leo leaves the matter open.
 
-For the questions studied here, one bit per verdict suffices if
-we put the same question to each document under the same conditions.
-We ask whether exactly one sign follows, either affirmation alone
-or denial alone. Matching bits then mean matching verdicts, whether
-we compare the fragments alone or add the same hypothetical assertion
-or denial to each. The bit cannot tell us which side a document
-takes. We can lose a disagreement altogether if we compare rival
-readings of a phrase or vary the objection from one document to
-the next.
+Even readers who agree about both passages can lose this difference
+when they translate each verdict into a single yes or no, or *bit*.
+Suppose we want to know whether two fragments give different verdicts.
+For the questions studied here, one bit suffices if we ask whether
+**exactly one side has evidence**. We must put the same question to
+both fragments and give both the same hypothetical objection or
+assertion, if any. A yes by itself cannot tell us which side has
+the evidence.
 
 ## What the reader records
 
 In [Leo, Letter 28 to Flavian, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
 the [catalog](../../sources/catalog.json#L146-L155) gives *Filius Dei
-crucifixus dicitur ac sepultus*. Much turns on *dicitur*. If Leo
-merely reports what is said, suffering in humanity and suffering
-in divinity both remain OPEN. On the [local reading](../../sources/04-ephesus/README.md),
-*dicitur* licenses attribution to the Son, whom we identify with
-the Word. Since the following contrast locates the crucifixion in
-humanity, `Leo28` grants just `crucified(word,human)`. From this
-premise the rule `cross` yields suffering in humanity. How far
-does the same contrast commit Leo on the divine side?
+crucifixus dicitur ac sepultus*. The Son of God *is said* to have
+been crucified and buried. If *dicitur* merely reports what others
+say, the passage leaves suffering in both humanity and divinity
+open. On the [local reading](../../sources/04-ephesus/README.md),
+Leo attributes the crucifixion to the Son, whom we identify with
+the Word. The contrast that follows locates the crucifixion in
+his humanity.
+
+Casaubon calls a claim taken directly from a passage a *grant*.
+Leo’s fragment, `Leo28`, has just one, `crucified(word,human)`.
+Since crucifixion entails suffering, the rule `cross` lets us
+conclude that the Word suffered in his humanity. Does Leo’s
+contrast also exclude suffering in his divinity?
 
 For `Gregory101`, [Letter 101, contrast of flesh and divinity](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml),
 the [catalog](../../sources/catalog.json#L175-L190) gives *παθητὸν σαρκί,
-ἀπαθῆ θεότητι*. The gloss speaks of capacity. In affirming the
-human event and denying the divine one, the
-[case](../../sources/12-gregory/case.json) goes further. On these
-terms Gregory and Leo agree that the Word suffered in humanity,
-but only Gregory’s fragment denies suffering in divinity. If we
-read Leo’s contrast as excluding divine suffering, even that
-difference disappears.
+ἀπαθῆ θεότητι*. The gloss reads “Capable of suffering in flesh,
+impassible in divinity.” The [case](../../sources/12-gregory/case.json)
+takes the letter to affirm suffering in humanity and deny it in
+divinity. On this reading the two letters agree about what happened
+in the flesh. If we took Leo’s contrast as a denial, they would
+agree on divine suffering too. That difference would disappear
+before anyone shortened the record.
 
 The distinction between a passage and its explanation matters
 even within a single edition. In [Gregory, Oration 30 §1, pp. 108–109](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L116-L160),
-Gregory distinguishes kinds of predication. The explanation in
-terms of divine person and assumed nature at line 152 belongs to
-the edition’s footnote. The oration is a separate work
+Gregory distinguishes ways of speaking about Christ. The explanation
+in terms of divine person and assumed nature belongs to the edition’s
+footnote beginning at line 152. The oration is a separate work
 (reader key `oration-30`, Mason 1899, [Open Greek and Latin](https://github.com/OpenGreekAndLatin/First1KGreek/blob/07e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg010/tlg2022.tlg010.1st1K-grc1.xml),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 It supplies no grant here. Only local records and XML were consulted.
@@ -54,28 +59,27 @@ It supplies no grant here. Only local records and XML were consulted.
 
 [Witnesses](witnesses.md) asks which texts distinguish readings,
 while [Silent pairs](silent-pairs.md) compares whole answer lists.
-For Leo and Gregory we can locate the loss in a single entry
-in each list. If each cell of a table gives one document’s
-verdict on one unsigned formula, which **unequal answers become
-equal** when we ask the same yes/no question of every cell?
+Here we shorten each entry in a list. Casaubon looks for two
+*signs* of a claim, an affirmation and a denial. It records whether
+each follows, in that order. Writing 1 for yes and 0 for no gives
+four verdicts.
 
-Casaubon records two bits of evidence. The first tells us whether
-the claim follows, the second whether its signed opposite follows.
-That gives OPEN (`.`) 00, OPPOSED (`-`) 01, SUPPORTED (`+`) 10 and
-BOTH (`B`) 11. On divine suffering Leo and Gregory share the first
-zero. Only Gregory has a one in the second place, for a signed
-denial requires a derivation of its own. Even a constructive proof
-that the affirmation has no derivation is distinct from such a
-denial. OPEN means that neither sign follows from the selected
-fragment under the given rules.
+* OPEN (`.`) 00 means neither follows from this fragment under these rules.
+* OPPOSED (`-`) 01 means only the denial follows.
+* SUPPORTED (`+`) 10 means only the affirmation follows.
+* BOTH (`B`) 11 means each has an argument.
 
-The seven phrases admit 16 reading positions, but the two nature
-phrases share three formulas. That leaves 13 distinct questions
-for each of the 22 document keys. Each document stands alone with
-all its grants, no readings and no local commitments. Since the
-formulas are explicit, no reading move is needed. Of the 286 cells
-the table lists all those in which either sign follows. Every key
-omitted from a row is OPEN on that question.
+On divine suffering Leo gives 00 and Gregory 01. Even a constructive
+proof that we cannot derive the affirmation from Leo’s grant settles
+only the first digit. A denial needs an argument of its own.
+
+The seven disputed phrases have 16 readings between them. Since
+“one nature” and “one incarnate nature” share three readings, we
+have 13 distinct questions for each of 22 documents. Each document
+stands alone with all its grants and no commitments by a speaker.
+The formulas specify the readings, so no reading move is needed.
+Of the 286 entries, the table shows every one for which either
+sign follows. A document missing from a row gives OPEN there.
 
 | Question | SUPPORTED | OPPOSED |
 | --- | --- | --- |
@@ -93,54 +97,53 @@ omitted from a row is OPEN on that question.
 | `suffered(word,human)` | 431, Cyril12, Leo28, 553, Gregory101 | — |
 | `suffered(word,divine)` | — | 431, Nestorius, 451, Gregory101 |
 
-In the last row Gregory appears among the opponents and Leo goes
-unlisted. A reader who records only whether the claim follows
-writes no for both. Since this code says yes on `+B` (SUPPORTED
-or BOTH), it loses exactly two kinds of pair, `.` with `-` and
-`+` with `B`. Only the first can occur here, since no document
-yet supplies both signs.
+In the last row Gregory appears under OPPOSED and Leo goes unlisted.
+Keeping only the first digit makes them look alike. In the shorthand
+of the tables below, this report gives yes to `+B`, the two verdicts
+with evidence for the claim. It merges `.` with `-` and `+` with
+`B`. Only the first loss is visible so far because no fragment
+gives both signs.
 
-Even a single document affords an example. In
+The same loss can hide a change of meaning within one document. In
 [case 07](../../sources/07-wills/dialogue.txt) A and B deliberately
-share `681` to hold the evidence fixed while they read “one will”
-differently. Before A chooses a sense, AMBIGUOUS diagnoses the
-missing reading. Once A counts natural wills, the council’s count
-of two excludes one (OPPOSED), whereas B’s question about one
-personal will stays OPEN. These two cells are all it takes to lose
-a distinction. Only when B adds `2014` does the personal answer
-become SUPPORTED. What would the same reader miss if a speaker
-denied a claim the document supports?
+share Constantinople III (`681`) so that only the reading of “one
+will” changes. At first AMBIGUOUS tells A to specify what to count.
+When A counts natural faculties, the council’s two exclude one
+(OPPOSED). When B asks about the will of the acting subject, the
+same clauses leave the count OPEN. Keeping only affirmation gives no for both.
+Only when B adds the Cairo agreement (`2014`) does one personal
+will become SUPPORTED.
 
 ## One hypothetical denial at a time
 
-In each trial A denies the same claim Q in a separate session
-with each document. The 13 choices of Q yield 286 one-move
-interventions, including redundant denials. Among the 3,718
-resulting cells the only change is to set the second bit of Q to
-one wherever it was zero. Even `!fusion`, a premise of `united`,
-yields no new affirmation here.
+To see what the first digit hides when it is one, suppose A denies
+a claim the fragment supports. We try each of the 13 claims Q in
+turn, making the same denial separately with each document. These
+286 moves include redundant denials. Across the 3,718 entries in
+the resulting tables, the sole effect is to set the second digit
+of Q to one. Even denying fusion (`!fusion`) yields no new
+affirmation here, though it can help establish `united`.
 
-Across the trials each original cell is targeted once. We begin
-with 247 open, 21 opposed and 18 supported cells. Under denial
-all 247 open cells become opposed, while the 21 already opposed
-stay so. The change in the supported cells escapes a reader who
-records only affirmation. All **18 become clashes with affirmation
-unchanged**.
+Across the trials A targets each original entry once. The 247 OPEN entries become
+OPPOSED and the 21 OPPOSED stay so. All **18 SUPPORTED entries
+become BOTH**. A reader recording only affirmation misses every
+one of these clashes.
 
-How many differences disappear depends on which cells we compare.
-Within a table, Any includes all 40,755 unordered pairs of cells.
-Restricting the comparison to documents in the same row leaves
-3,003 pairs under Fixed question. Same phrase instead compares
-readings within a document, giving 11 pairs per key (242, counting
-both phrasings). Shipped refers to the original table and Trial
-sums the counts within the 13 denial tables. No premises are pooled.
+The table counts a loss whenever two different verdicts receive
+the same answer. *Any* compares all 40,755 unordered pairs of
+entries in a table. *Fixed question* keeps just the 3,003 pairs
+in the same row, such as Leo and Gregory on divine suffering.
+*Same phrase* compares readings within one document, as A and B
+did with “one will”. There are 11 such pairs per document, 242
+in all, counting both nature phrases. *Shipped* uses the original
+table. *Trial* adds the counts made separately within each of
+the 13 denial tables. We never pool the documents’ premises.
 
-Adding the first two loss columns gives the cost of recording
-affirmation alone. Strict yes counts the losses if only SUPPORTED
-receives a yes. To find the minimum we compare all seven nonconstant
-binary codes up to reversal on the same pairs. Since interchanging
-yes and no preserves every equality, the last column gives the
-winning yes sets with OPEN fixed at no.
+Adding the first two loss columns gives the cost of keeping only
+affirmation (`+B`). *Strict yes* gives yes only to SUPPORTED (`+`).
+To find the minimum we try all seven ways to give yes to at least
+one verdict while keeping OPEN at no. Reversing every yes and no
+would leave the same pairs tied.
 
 | Evidence | Pairs | OPEN vs OPPOSED | SUPPORTED vs BOTH | Strict yes loss | Minimum loss | Best yes sets |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -153,40 +156,38 @@ winning yes sets with OPEN fixed at no.
 
 ## Why one bit sometimes works
 
-Why does the minimum fall to zero twice for Fixed question?
-In the shipped table no question draws an affirmation from one
-document and a denial from another. Wherever verdicts differ in a
-row, OPEN faces either SUPPORTED or OPPOSED. Asking whether *any*
-evidence exists therefore works as well as asking whether **exactly
-one sign** follows.
+Only *Fixed question* reaches zero loss. In the original table
+no question draws an affirmation from one document and a denial
+from another. Wherever two verdicts differ in a row, one is OPEN
+and the other has exactly one sign. Asking whether **any** sign
+follows (`+-B`) works as well as asking whether **exactly one**
+follows (`+-`).
 
-A common denial breaks the tie. When A denies a claim that some
-documents affirm, the formerly open cells in that row become
-OPPOSED and the supported cells become BOTH. Asking whether there
-is any evidence now gives yes throughout the row, losing 332
-OPPOSED versus BOTH differences across the trials. Of those two
-verdicts, only OPPOSED carries exactly one sign.
+A common denial breaks the tie. In a row where some fragments
+affirm the claim and the rest leave it open, all now have evidence
+against it. Only the first group also has evidence for it. Asking
+whether *any* sign follows gives yes throughout, losing 332
+OPPOSED versus BOTH differences across the trials.
 
-These three contrasts leave no further choice. To distinguish OPEN
-from each single sign we must give SUPPORTED and OPPOSED the same
-bit, opposite OPEN. To distinguish OPPOSED from BOTH we must then
-give BOTH the bit we gave OPEN. Up to reversal this determines the
-code. It preserves every difference within a row at the price of
-forgetting polarity.
+With OPEN fixed at no, these three contrasts force our choice. To distinguish OPEN from
+each single sign we must give both single signs a yes. To distinguish
+OPPOSED from BOTH we must then give BOTH a no. Up to reversal
+this leaves just one way to preserve every difference within a row.
 
-The price becomes apparent when we compare the human and divine
-readings of “God suffered”. Leo gives SUPPORTED and OPEN, while
-Nestorius gives OPEN and OPPOSED. Gregory completes the triangle
-with SUPPORTED and OPPOSED. Since each verdict must be distinguished
-from both others, we need three labels. Even if we keep to the
-human question, leaving Leo unchallenged while denying human
-suffering at `Nestorius` puts SUPPORTED opposite OPPOSED. The
-winning code gives yes to both.
+Across readings that same yes can hide outright opposition.
+For “God suffered”, in the order humanity then divinity, Leo gives
+SUPPORTED and OPEN, Nestorius OPEN and OPPOSED, and Gregory
+SUPPORTED and OPPOSED. Each verdict must be distinguished from
+both others, so we need three labels. Even on the human question
+alone, if A denies the event at `Nestorius` but leaves Leo
+unchallenged, the two sessions give OPPOSED and SUPPORTED.
+Both receive a yes.
 
-What does a reader who keeps only the affirmation miss in Leo’s
-own case? In this shortest intervention A denies the human event
-once, asking about suffering in divinity on either side of the
-move as a control.
+Leo also shows why the comparison marked *Any* loses distinctions.
+In the exchange below, `use` selects the fragment, `?` asks a
+question and `-` adds a denial. One denial of the human event is
+the shortest intervention that produces a clash. Asking about
+divinity before and after the move gives us a control.
 
 ```text
 use Leo28
@@ -197,40 +198,36 @@ A ? suffered(word,human)
 A ? suffered(word,divine)
 ```
 
-The commitment line can mislead. OPPOSED is the verdict on A’s
-proposed denial **before** it enters the record. Since Leo’s
-evidence for the human event survives the move, the human verdict
-changes from SUPPORTED to BOTH while the divine answer stays OPEN.
-The clash belongs to the trial. A record of affirmation alone
-still says yes.
+The denial line first reports OPPOSED because it tests A’s proposed
+denial **before** adding it. Leo’s argument from crucifixion survives
+the move, so the human verdict changes from SUPPORTED to BOTH while
+the divine answer stays OPEN. The clash belongs to the trial.
 
-Under the same denial, the count of two natural wills in `681`
-remains SUPPORTED. Paired with the new human verdict in Leo’s
-session, it accounts for one of the 260 SUPPORTED versus BOTH
-differences under Any. Fixed question excludes the pair because
-we have compared suffering with a count of wills. But a count
-poses a difficulty even when we keep the question fixed. Asserting
-one number can settle a question about another.
+Under the same denial, two natural wills remain SUPPORTED at `681`.
+A report of affirmation alone gives yes both there and in Leo’s
+new clash. This is one of the 260 SUPPORTED versus BOTH pairs under
+*Any*. None qualifies under *Fixed question*, since the clash occurs
+on the very claim A denies and no document can then give SUPPORTED
+on that claim. An assertion can reach further. Asserting one
+number can settle a question about another.
 
 ## What changes when A asserts two personal wills?
 
 The [local mapping](../../sources/07-wills/case.json) of the
 [*Exposition* of Constantinople III](https://www.papalencyclicals.net/councils/ecum06.htm)
 (`681`, natural volitions and action) counts two natural wills.
-Does the agreement of those wills settle the personal count?
-The [source note](../../sources/07-wills/README.md) finds the
-explicit count of one personal will in [Cairo §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5)
-(`2014`). Reading that count back into `681` would bring the
-fragments into agreement on both personal questions before A
-spoke. As we read them here, only Cairo gives A a rival count to
-challenge. The comparison rests on local records alone. The linked
-editions were unconsulted.
+The human will follows the divine. Does their agreement imply
+one personal will? The [source note](../../sources/07-wills/README.md)
+finds that count explicit in [Cairo §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5)
+(`2014`). Reading it back into the council would make the two
+fragments agree on both personal counts before A spoke. On the
+local evidence used here, only Cairo supplies a count for A to
+challenge. The linked editions were unconsulted.
 
-Where B added Cairo to the council in the original exchange, A
-now considers the two documents in **separate sessions**. Each
-begins with the named document alone, no readings and no local
-commitments. A asserts two personal wills in both sessions,
-with the explicit formulas keeping the personal reading fixed.
+In case 07 B added Cairo to the council. Here A starts **separate
+sessions**, each with one document alone, no readings and no local
+commitments. The formulas keep the personal sense fixed as A asks
+about one and two before and after asserting two (`+`).
 
 ```text
 use 681
@@ -255,31 +252,31 @@ A ? count(personalwills,two)
 | One | OPEN | SUPPORTED | OPPOSED | BOTH |
 | Two | OPEN | OPPOSED | SUPPORTED | BOTH |
 
-Why does Cairo yield BOTH twice? In `2014` the document supplies one
-personal will and A supplies two. By [exact-count exclusion](../../casaubon/corpus.py#L94-L100)
-each count rules out the other. So when we ask about one, the
-affirmation comes from Cairo and the denial follows from A’s
-assertion. When we ask about two, A affirms the count and Cairo
-supplies the grounds for denying it. Both arguments survive.
-In `681`, by contrast, A alone supplies a personal count, leaving
-one OPPOSED and two SUPPORTED.
+Cairo supplies one personal will and A supplies two. By
+[exact-count exclusion](../../casaubon/corpus.py#L94-L100)
+each count rules out the other. The two entries marked BOTH
+therefore have their grounds reversed. For one, Cairo supplies
+the affirmation and A the grounds for denial. For two, A supplies
+the affirmation and Cairo the grounds for denial. The assertion
+line reports the prior verdict on two, then both new clashes at
+`2014`. The last two queries show the results after the move.
 
-The commitment line first reports the prior verdict on two,
-then in `2014` reports both new clashes. The last two queries
-give the verdicts after A’s move. Across either row we can now
-distinguish the documents simply by asking whether the evidence
-conflicts. Down the council’s column that question gives the
-same answer twice, although the sign reverses.
+At `681` A alone supplies a personal count, supporting two and
+ruling out one. After the move, asking whether the evidence conflicts
+would distinguish the documents on either count. So would asking
+whether exactly one sign follows. The latter gives yes twice for
+`681` and no twice for `2014`. Reading down the council’s column,
+we lose even the fact that its verdicts differ.
 
 ### Does the same bit still work?
 
-A common denial affected only its target. How far does an
-assertion reach? Comparing everything that follows after A’s
-move with the document’s original closure lets us count new signs
-even on questions we never asked. Of the 286 positive moves,
-18 repeat an affirmation already derivable. The remaining 268
-add the asserted sign directly. Each further consequence counts
-once per trial in which it arises.
+The second clash at Cairo gives us a reason to check how far
+each assertion reaches. We compare the document’s *closure*, all
+the signs its grants and the rules yield, before and after A’s
+move. This includes consequences outside the 13 questions. Of
+286 assertions, 18 repeat an affirmation already derivable and
+268 add it directly. We count each further consequence once per
+trial in which it arises.
 
 | Move | New direct signs | Exact-count denials among the 13 questions | Exact-count denials outside them | Other rules |
 | --- | ---: | ---: | ---: | ---: |
@@ -293,51 +290,44 @@ excludes three, a count absent from the question list. Within
 that list the 13 positive tables contain 2,808 OPEN, 408 OPPOSED,
 471 SUPPORTED and 31 BOTH cells.
 
-Could the assertions alone force the same choice of code? We again
-keep A’s hypothetical commitment fixed across documents. Each
-of the 13 assertion tables gives us 231 unordered document pairs
-for each of 13 questions, or 39,039 comparisons in all. The last
-row adds the losses from the denial tables, bringing the number of
-comparisons to 78,078. Each entry counts unequal verdicts that receive
-the same bit under the indicated yes set, with OPEN always coded no.
+The denials already rule out every rival to `+-`, so the combined
+losses in the last row cannot tell us whether assertions alone
+force the same choice. For that we need the first row. Each of
+13 assertion tables compares 231 pairs of documents on each of
+13 questions, giving 39,039 comparisons. Adding the denial tables
+brings the total to 78,078. Each column lists the verdicts that
+receive a yes and counts the differences that disappear.
 
 | Yes set | `+` | `-` | `B` | `+-` | `+B` | `-B` | `+-B` |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Assertions alone | 4692 | 4185 | 8296 | 0 | 4893 | 3984 | 581 |
 | Lost pairs | 9716 | 8169 | 16972 | 0 | 9585 | 8300 | 913 |
 
-The combined totals alone cannot tell us whether the assertions
-rule out every rival, since the denials already do so. What forces
-the choice in the first row is the range of contrasts. OPEN faces
-both OPPOSED (4,502 times) and SUPPORTED (3,794 times). The two
-personal questions show how BOTH can also face either single
-sign. Asking about two contributes one of the 391 SUPPORTED
-versus BOTH pairs,
-while asking about one contributes one of the 190 OPPOSED versus
-BOTH pairs. A record of any evidence loses all 581.
+The personal counts illustrate both kinds of clash that a report
+of *any evidence* misses. Asking about two personal wills gives us
+one of the 391 SUPPORTED versus BOTH pairs. Asking about a single
+personal will gives us one of the 190 OPPOSED versus BOTH pairs.
+These two kinds of pair account for all 581 losses under `+-B`.
+The only other differences pit OPEN against OPPOSED (4,502 times)
+or SUPPORTED (3,794 times).
 
-This is an instance of the [criterion for separating alternatives](../../agda/Manifestation.agda#L137-L156).
-Here the reader knows the intervention and the question. Two
-different verdicts possible with that same information must have
-different labels. Since each single sign faces both OPEN and BOTH,
-the single signs must share one bit value and the other two verdicts
-the opposite value. No further contrasts occur, so **exactly one
-sign** works and is unique up to reversal.
-
-In the personal example the bit says yes twice for `681` and no
-twice for `2014`. Reading across either row, we can tell that the
-documents disagree on that count. Reading down the council’s
-column, we cannot tell which count `681` supports in the trial.
-The two yeses conceal even the fact that its verdicts differ.
+These four contrasts give an instance of the
+[criterion for separating alternatives](../../agda/Manifestation.agda#L137-L156).
+Once the reader knows the question and A’s move, different verdicts
+possible under those conditions must receive different labels.
+With OPEN set to no, its contrasts force a yes for each single
+sign. Their contrasts with BOTH then force a no for BOTH. Since
+no other contrasts occur, **exactly one sign** works for assertions
+alone and is unique up to reversal.
 
 ## Does one objection per document suffice?
 
-When we compared Leo with Nestorius, only one faced an objection.
-Perhaps the code failed because we let Leo go unchallenged.
-Here A makes exactly one hypothetical denial in each fresh session.
-The target varies while the question about human suffering stays
-fixed. Each row gives the three moves alongside the verdict from
-the document alone and the answer to the final query.
+In the comparison with Nestorius we let Leo go unchallenged.
+Would the report work if every document faced one objection?
+In each fresh session A makes one denial and asks about suffering
+in humanity. This time A denies fusion in the first two sessions
+and human suffering in the other two. The baseline gives the verdict
+from the document alone.
 
 | Document | Local denial | Query | Baseline | After denial |
 | --- | --- | --- | --- | --- |
@@ -346,59 +336,56 @@ the document alone and the answer to the final query.
 | `use Nestorius` | `A - suffered(word,human)` | `A ? suffered(word,human)` | OPEN | OPPOSED |
 | `use Gregory101` | `A - suffered(word,human)` | `A ? suffered(word,human)` | SUPPORTED | BOTH |
 
-Denying fusion leaves Leo’s inference by `cross` intact and
-supplies neither sign of human suffering in the
-[Exposition](../../sources/07-wills/case.json). The same two
-starting verdicts recur in reverse order in the last two rows,
-where A denies the event itself. [Nestorius's reply](../../sources/04-ephesus/case.json)
-denies suffering in divinity. A alone supplies the denial of
-human suffering in that session. In Gregory’s case
-the denial meets a direct grant of the human event.
+Both groups start with one SUPPORTED and one OPEN. Denying
+fusion leaves Leo’s inference by `cross` intact and supplies
+neither sign of human suffering in the
+[Exposition](../../sources/07-wills/case.json). Denying the event
+itself changes both answers in the second group.
+[Nestorius's reply](../../sources/04-ephesus/case.json) denies
+suffering in divinity but leaves human suffering open, so A alone
+supplies the denial in humanity. In Gregory’s case the same
+objection meets a direct affirmation.
 
-All six pairs now differ on one question. Dividing the four
-answers two against two loses one pair on each side, while
-dividing them one against three loses all three pairs in the
-larger group. Even the best code therefore loses **two of six**.
-Equal numbers of objections do not suffice.
-
-The four sessions draw on two different trials, so the losses
-within each common-denial trial stand unchanged. What gave us
-the fourth answer, BOTH, was the decision to count Gregory’s
-words as evidence of an event.
+With all four verdicts present, every one of the six pairs differs.
+A report that divides the four two against two loses one pair on
+each side. A division of one against three loses all three pairs
+in the larger group. Even the best report loses **two of six**.
+The two losses under `+-` come from comparing across trials.
+Leo ties with Nestorius and the council with Gregory. Within each
+trial the same report still preserves every difference on this
+question.
 
 ### Does capacity alone give the fourth verdict?
 
+The fourth verdict depends on how we read Gregory’s adjective.
 The [catalog gloss of Letter 101](../../sources/catalog.json#L175-L190)
-describes a capacity to suffer in the flesh. How much of the
-fourfold contrast survives if we hesitate to attribute an
-actual human passion to the Word on that basis alone?
+describes a capacity to suffer in the flesh. Suppose we hesitate
+to infer that the Word *did* suffer on that basis alone.
 
-Only Gregory’s row changes under this hypothetical weakening
-of the editorial mapping. Of the [registered grants](../../sources/12-gregory/case.json)
-a fresh local context retains `mind(word)`, `requires(intellect)`,
-`theotokos(mary)` and `!suffered(word,divine)`, withholding only
-`suffered(word,human)`. Loading `Gregory101` itself would restore
-the event grant. The trial introduces no reading or predicate
-for capacity.
+We change only Gregory’s row. A fresh local context keeps four
+[registered grants](../../sources/12-gregory/case.json),
+`mind(word)`, `requires(intellect)`, `theotokos(mary)` and
+`!suffered(word,divine)`. Loading `Gregory101` itself would restore
+the one grant withheld, `suffered(word,human)`. We introduce no
+new reading or predicate for capacity.
 
 | Gregory's premises | Baseline | After `A - suffered(word,human)` | Distinct final verdicts across four sessions |
 | --- | --- | --- | ---: |
 | Registered grants | SUPPORTED | BOTH | 4 |
 | Human event withheld | OPEN | OPPOSED | 3 |
 
-Neither `cross` nor `passion` can recover the event from the
-retained grants. The human question therefore stays OPEN until A
-denies the event. At that point Gregory’s answer coincides with
-Nestorius’s. Whether the letter warrants the step from capacity
-to event remains a textual question.
+Without a crucifixion premise, `cross` cannot recover the event.
+The other route, `passion`, needs evidence that the child suffered
+and that the child is the Word. Neither premise is among the four.
+The human question stays OPEN until A denies the event, when
+Gregory’s verdict coincides with Nestorius’s.
 
-On divine suffering, a record of affirmation alone made Leo’s
-silence indistinguishable from Gregory’s denial. Recording whether
-exactly one sign follows recovers that difference and every other
-difference on a common question within each trial. Once the
-objections vary, matching bits no longer guarantee matching
-verdicts. On human suffering, what we grant Gregory determines
-whether there is a difference from Nestorius to lose.
+For Leo and Gregory on divine suffering, the difference between
+silence and denial survived until our reader wrote *no* twice.
+She could preserve it by asking whether exactly one sign follows.
+Here even the full verdicts coincide. To recover a difference
+between Gregory and Nestorius on human suffering, she would need
+grounds in the letter for passing from capacity to event.
 
 ## Reproduction and scope
 
