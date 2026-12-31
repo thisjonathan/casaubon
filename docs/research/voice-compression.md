@@ -2,54 +2,49 @@
 
 [Investigations](README.md) · [Executable comparison](../../tests/test_inquiry_voice_compression.py)
 
-When Athanasius says that his opponents wrote of the Son’s absence
-before his generation, does a reader of the letter of Arius need to
-record the claim twice? For a dispute with Nicaea, one affirmation
-seems enough. But suppose the reader sets the letter aside. Whether
-the dispute survives now depends on whose words the reader heard in
-the oration and whether the record kept a place for them.
-
-**One name per sign preserves opposition between speakers through
-every single withdrawal exactly when there is no opposing pair or
-the chosen names exhibit the only unordered opposing pair.** A pool
-can still contain both signs when that opposition disappears.
+Arius writes that the Son did not exist before he was begotten.
+Athanasius says his opponents wrote as much. Why give them a separate
+entry in our notes when the letter of Arius already shows us what
+Nicaea condemned? Set the letter aside and the second entry may be
+all that remains of one side of the dispute.
 
 ## Whose affirmation would remain?
 
 In [*Against the Arians* I §11](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L518-L525)
 the plural *γράφοντες εἰρήκατε* (my tentative gloss, “you said in writing”)
-assigns the claim to the addressees. As the [comparison with §20](../history/countervoice.md)
-shows, Athanasius can also draw consequences that his opponents never
-concede. Here I allow a reader to represent the reported position in
-its own right. A reader recording only Athanasius’s act of reporting
-would contribute no affirmation. Neither decision identifies the
-addressees with Arius or establishes independent transmission.
+assigns the words to the addressees. That attribution matters because,
+as the [comparison with §20](../history/countervoice.md) shows, Athanasius
+also draws consequences his opponents never concede. I give the
+addressees a voice of their own here. Recording only Athanasius’s
+act of reporting would add no affirmation. Neither reading identifies
+the addressees with Arius or establishes independent transmission.
 
-The [catalog](../../sources/catalog.json) gives two different grounds for
-signing the proposition. In his letter to Eusebius of Nicomedia,
+The [catalog](../../sources/catalog.json) helps explain why the same
+claim carries opposite signs. In his letter to Eusebius of Nicomedia,
 [Arius](https://www.fourthcentury.com/urkunde-1/) writes
 *καὶ πρὶν γεννηθῇ ἤτοι κτισθῇ ἢ ὁρισθῇ ἢ θεμελιωθῇ, οὐκ ἦν*
 (§4, opening clause, Urkunde 1, Theodoret column).
-Following the [case notes](../../sources/01-nicaea/README.md), I take
-the writer to be speaking for himself and isolate begetting, the first
-alternative. The absence belongs to the proposition, so the letter
-affirms `priorabsence(word)`. Continuing the earlier report of an
-opponent here would remove the warrant for that attribution.
+Following the [case notes](../../sources/01-nicaea/README.md), I isolate
+the first alternative, begetting, and take Arius to speak for himself.
+If he were still reporting an opponent, we would lose that attribution.
+Since the negative belongs to the claim about the Son, whom Casaubon
+calls the Word, Arius **affirms** prior absence, `priorabsence(word)`.
 
 In [325](https://www.fourthcentury.com/urkunde-24/), Closing anathemas, second reported proposition
-(Urkunde 24, Greek after Dossetti), *πρὶν γεννηθῆναι οὐκ ἦν* gives
-the words under censure. The [mapping of §2](../../sources/01-nicaea/case.json)
-draws `!priorabsence(word)` from the condemnation outside the excerpt.
-Mere quotation would leave the council uncommitted, eliminating the
-only denial in the example. A signed denial is a premise. It supplies
-no constructive proof that an affirmation is impossible.
+(Urkunde 24, Greek after Dossetti), the bishops quote
+*πρὶν γεννηθῆναι οὐκ ἦν*. The [mapping of §2](../../sources/01-nicaea/case.json)
+takes the denial `!priorabsence(word)` from the condemnation surrounding
+those words. Mere quotation would leave us without a denier.
+A signed denial is a premise. It supplies no constructive proof
+that an affirmation is impossible.
 
 ## What can an editor safely discard?
 
 The [original dialogue](../../sources/01-nicaea/dialogue.txt) starts
-without books, local grants or phrase readings. On prior absence the
-letter gives SUPPORTED and the council OPPOSED. Deleting all the
-other questions leaves their pooled BOTH intact.
+without books, local premises or phrase readings. On prior absence
+the letter alone gives SUPPORTED and the council alone OPPOSED.
+Pooling their premises (`&`) gives BOTH even after we cut every
+other question.
 
 ```text
 Reader uses Arius
@@ -57,10 +52,11 @@ Defender uses 325
 Reader&Defender ? priorabsence(word)
 ```
 
-For the next trial A takes only the letter’s affirmation and B only
-the council’s denial. C deliberately shares A’s grant by speaking for
-the reported opponents. These are invented readers in a fresh empty
-session. C adds no document to the corpus.
+In a fresh, empty session, A grants the letter’s affirmation (`+`)
+and B the council’s denial (`-`). A third invented reader, C, speaks
+for the opponents in §11, deliberately sharing A’s affirmation without
+adding a document to the collection. We ask all three together,
+then leave out each in turn.
 
 ```text
 A + priorabsence(word)
@@ -72,66 +68,80 @@ A&C ? priorabsence(word)
 A&B ? priorabsence(word)
 ```
 
-The full answers are BOTH, BOTH, SUPPORTED, BOTH. If an editor keeps
-A for the affirmation and B for the denial, the first answer survives.
-The second falls to OPPOSED. The first three moves and the B&C question
-alone exhibit the loss. Replacing C’s `+` with a report (`~`) gives
-exactly that abbreviated record’s answers. Keeping C instead merely
-moves the failure to the last question.
+The answers are BOTH, BOTH, SUPPORTED, BOTH. Keep A for the affirmation
+and B for the denial by changing C’s `+` to a bare report (`~`).
+Only the second answer changes, from BOTH to OPPOSED. The first three
+moves and the B&C question suffice to show why. Once A leaves, we
+have erased the only affirmation left to set against B’s denial.
+Keeping C instead moves the failure to the last question, when C leaves.
 
-[RepeatedGrant.sameVerdict](../../agda/Attribution.agda#L300-L318)
-explains the initial agreement in the two-voice case. Its reverse
-proof uses the earlier supplier at every appeal to the added grant.
-After A leaves, that substitution has lost its premise. The
-[supplier theorem](theory.md#one-theorem-about-all-selections) explains
-when pooling whole documents amounts to taking the union of their
-conclusions. Here union works directly because no [rule](../../casaubon/corpus.py)
-mentions either sign. The extra question beyond [recovering attributions](attribution.md)
-is whether a choice made **before** the withdrawal still works for
-every surviving group. Selecting a fresh proof from the surviving
-grants would already require access to the discarded information.
+The two-voice proof [RepeatedGrant.sameVerdict](../../agda/Attribution.agda#L300-L318)
+explains why the first answer survives. We can replace every appeal
+to C’s premise with an appeal to A’s so long as A remains.
+The [supplier theorem](theory.md#one-theorem-about-all-selections)
+explains when pooling whole documents simply combines their conclusions.
+Here we can read both signs straight from the grants because no
+[rule](../../casaubon/corpus.py) mentions either.
+
+In [recovering attributions](attribution.md) we ask who took which
+side. Here we know the names and must decide which to keep **before**
+anyone leaves. A and B suffice if we want the fewest speakers who
+disagree. Keeping one name per sign can erase a grant even from
+a speaker we retain. And if A leaves, we cannot substitute C without
+the entry we discarded.
 
 ## Which speakers are indispensable?
 
-Each speaker may hold neither sign, either alone or both. For each
-nonempty supplier set the editor retains exactly one member, possibly
-the same person for both signs. A withdrawal removes all that person’s
-grants from each record. The exact pooled verdict distinguishes the
-four combinations of signs, including OPEN when neither follows in
-this fragment. A coarser test asks only whether the pool gives BOTH.
-To detect opposition between speakers we instead compare individual
-closures, seeking an affirmer and a different denier. Either may also
-hold the other sign.
+A speaker may supply either sign, both or neither. For each sign
+present we keep one supplier, possibly the same person twice. When
+someone leaves, we remove all their grants from both records.
 
-In any finite group, each way of answering yes has a witness, the
-set of speakers it needs. A yes survives while at least one such set
-remains intact. **Two records agree initially and after each single
-withdrawal precisely when both lack witnesses, or both have witnesses
-and the intersections of their witness sets coincide.** Indeed, an
-initial yes becomes no exactly when the departing speaker belongs to
-every witness. An empty intersection therefore means a resilient yes
-if witnesses exist. It must be distinguished from an initial no.
+The exact pooled verdict tells us which signs remain, including OPEN
+when neither follows in this fragment. Asking only whether the pool
+gives BOTH lets us ignore which sign went missing. To detect a dispute
+we compare what each speaker can establish separately. We need an
+affirmer and a **different** denier, even if either also supplies
+the other sign.
 
-For a single sign the witnesses are singleton suppliers. Thus two
-different suppliers already ensure survival, the same reasoning as
-[deletion in Separation](../../agda/Separation.agda#L103-L117).
-Keeping just one preserves the exact verdict if and only if neither
-sign has multiple suppliers. For BOTH the witnesses are all sets formed
-by taking one supplier of each sign. A speaker supplying both can
-witness BOTH alone. When both signs occur, the chosen set must be
-contained in every witness, since it is itself a witness and must
-equal their intersection. That condition also suffices. For opposition
-we discard singleton witnesses. If any pair remains, choosing the same
-person twice fails immediately. Choosing two people works only when
-their pair lies inside every other pair, which forces equality.
+In the dialogue A and B can witness a dispute, as can C and B.
+Only B belongs to both pairs, so only B’s departure ends the dispute.
+Keeping just A and B makes A indispensable too.
+
+In any finite group, call a set of speakers sufficient for a yes
+a *witness*. A withdrawal turns yes into no exactly when the departing
+speaker belongs to every witness. So **two records agree initially
+and after every single withdrawal precisely when both lack witnesses
+or both have witnesses with the same intersection.** If witnesses
+exist but have no one in common, the answer stays yes whoever leaves.
+
+For one sign, each supplier alone suffices. Two suppliers therefore
+protect it against one loss, as in the `Deletion.delete` argument in
+[Separation](../../agda/Separation.agda#L103-L117). Keeping one makes
+that sign vulnerable. The exact verdict survives the edit throughout
+precisely when neither sign has multiple suppliers.
+
+For BOTH, take one supplier of each sign. A single speaker may suffice.
+When both signs occur, the shortened record depends on everyone chosen.
+It therefore works exactly when every witness includes all the chosen
+names. Since those names themselves form a witness, they then give
+the intersection.
+
+For a dispute we count only pairs of distinct speakers. If there
+are none, the edit cannot create one. Otherwise choosing one person
+twice fails immediately, and the chosen pair must lie in every
+opposing pair. A pair can contain another pair only if they coincide.
+So **when speakers disagree, the edit works throughout exactly when
+the chosen names form the only unordered opposing pair.**
 
 ## Why do two different tests pass equally often?
 
-For three named speakers there are 64 assignments. Each sign has
-one empty record and twelve ways to choose a supplier and specify
-which of the other two also supply it. The following counts weight
-each of the resulting 169 choices once. Success includes the initial
-answer. The last column counts errors among the 507 withdrawals alone.
+Three speakers with four possible positions each give 64 assignments.
+For each sign there is one empty record. Otherwise we can keep any
+of three names, with four possibilities for who else supplies the
+sign (neither, either or both). That gives 13 choices per sign and
+169 together. The middle column counts each choice once if it works
+initially and after every single withdrawal. The last counts individual
+errors across the 507 withdrawals alone.
 
 | Observation | Choices preserving it | Wrong answers after a withdrawal |
 | --- | ---: | ---: |
@@ -139,35 +149,44 @@ answer. The last column counts errors among the 507 withdrawals alone.
 | Pooled BOTH | 52 | 171 |
 | Distinct speakers | 52 | 213 |
 
-Only 34 choices pass both of the last two tests. The difference
-appears even on one assignment where A holds both signs, B also
-affirms and C is silent. Keeping A twice preserves
-BOTH whenever it should survive but conceals the dispute with B.
-Keeping B’s affirmation and A’s denial preserves that dispute yet
-loses BOTH when B leaves.
+Of the 52 choices that preserve pooled BOTH, only 34 also preserve
+opposition between speakers. Let A hold both signs, B also affirm
+and C remain silent. Keeping A twice preserves every answer to the
+BOTH question while hiding B’s dispute with A from the outset.
+Keeping B’s affirmation and A’s denial preserves the dispute, yet
+when B leaves, A alone still supplies both signs in the full record.
+The shortened record shows only A’s denial.
 
-The tie depends on the size of the group. If two distinct chosen
-suppliers preserve BOTH, their pair lies in every witness, including
-every opposing pair. So with $m$ speakers, a choice that preserves
-only the BOTH test must select one person twice.
-That person must be the sole supplier of one sign and share the other
-with a nonempty subset of the rest. This gives $2m(2^{m-1}-1)$ choices.
-Conversely, a choice preserving only opposition must select two
-different people. Any third supplier could oppose one of them, so
-all grants lie on the selected pair. At least one must also hold the
-other sign to make BOTH survive the partner’s loss. Either or both
-may do so, giving $3m(m-1)$ choices. The counts are 18 apiece at
-three speakers but **56 and 36** at four.
+The tie in the middle column depends on group size. If two distinct
+chosen suppliers preserve BOTH, their pair lies in every witness,
+including every opposing pair. So to preserve only the BOTH test
+we must choose one person twice. That person must be the sole
+supplier of one sign, or both signs would survive their departure.
+Someone else must share the other sign for there to be a dispute to hide.
+With $m$ speakers, choosing the person, the unshared sign and a
+nonempty group to share the other
+gives $2m(2^{m-1}-1)$ choices.
 
-The [test](../../tests/test_inquiry_voice_compression.py) compares
-recomputed closures with the intersection criterion for every
-three-speaker choice, then checks the two formulas by enumerating
-supplier sets for one through five speakers. It stops there. The
-argument concerns a fixed record of suppliers. It decides neither
-how to count independent historical witnesses nor how to reconstruct
-proofs that need premises from several speakers. The plural in §11
-still assigns the words to the addressees even if an editor declines
-to count their position separately.
+To preserve only opposition we must choose two different people.
+Any third supplier could oppose one of them, so all grants lie on
+the chosen pair. For BOTH to survive a partner’s loss in the full
+record, one or both must also hold the other sign. These three
+possibilities for each ordered choice of affirmer and denier give
+$3m(m-1)$ choices. The counts are 18 apiece at three speakers but
+**56 and 36** at four.
+
+The [test](../../tests/test_inquiry_voice_compression.py) recomputes
+what follows for every three-speaker choice and checks it against
+the intersection criterion. It checks the formulas by enumerating
+supplier sets for one through five speakers. The argument assumes
+fixed suppliers and leaves aside proofs that need several speakers’
+premises together.
+
+Back in §11, the plural still assigns the words to the addressees.
+It cannot tell us how many independent witnesses we have. If we
+give the opponents their own entry, we can set aside the letter
+and still say who, on Athanasius’s testimony, affirms what Nicaea
+condemns.
 
 ```sh
 python3.12 -B -m unittest tests.test_inquiry_voice_compression
