@@ -41,9 +41,9 @@ no rule transfers that number to personal wills. **OPEN** means B has
 asked a precise question and neither the claim nor its denial follows
 from the selected clauses and rules.
 
-Follow B’s row across to [Cairo §8](../../sources/07-wills/case.json#L34-L39).
-B now accepts both documents, yet the table shows that Cairo alone
-supplies one personal will while retaining both natural faculties.
+In the dialogue B now accepts both documents. The last column tests
+Cairo alone, showing that [§8](../../sources/07-wills/case.json#L34-L39)
+supplies one personal will alongside two natural faculties.
 
 This illustrates the [result about pooling whole documents](../research/theory.md).
 Under the registered rules, every conclusion from such a pool already
@@ -609,11 +609,13 @@ registry and batch format unchanged.
 
 #### Does one citation suffice for both arguments?
 
-An editor can cite [Cyril’s Twelfth Anathema](../../sources/04-ephesus/case.json#L51)
-before and after the cut. What else must a reader accept to verify
-the conclusion? With `requirements` we can ask which combinations
-of grants and permissions suffice and lose that power if we remove
-any part. Here the disputed permission is the use of `cross`.
+Two readers cite [Cyril’s Twelfth Anathema](../../sources/04-ephesus/case.json#L51)
+to show that the Word suffered in the flesh. One quotes the clause
+on suffering while the other infers it from crucifixion by `cross`.
+
+`requirements` pairs evidence with permission to use disputed rules,
+here just `cross`. It keeps each combination that suffices and would
+fail if we dropped any part.
 
 ```python
 from casaubon.readings import reading_table
@@ -633,30 +635,30 @@ for edit in ([], [("Cyril12", event)]):
 # 1 ('Cyril12', 'Twelve Anathemas, 12') ('cross',)
 ```
 
-Each pair lists evidence first and permissions second. At **grant**
-scale neither argument includes the other. One needs the statement
-of suffering, the other the statement of crucifixion and permission
-to use `cross`.
+The list of **grants** keeps both arguments because each needs a clause
+the other can do without. Both arguments cite the same
+**passage** (document, case locator). Since the full passage explicitly
+affirms suffering, the citation alone suffices. The passage list drops
+the alternative that also requires `cross`.
 
-At **passage** scale both cite the same (document, case locator).
-The direct argument needs no permission, so it alone survives
-minimization. Cutting the event from this shorter list would lose
-the alternative. The table therefore removes arguments using omitted
+Cut the first clause and the argument missing from that list becomes
+the only one left. Casaubon therefore removes arguments using omitted
 grants or withheld rules **before** replacing claims by locators and
-minimizing again.
+minimizing again. The same citation now requires `cross`.
 
-By [grant replay](../../agda/GrantSupports.agda) with
+Why can we trust the shorter list for choices among whole passages
+and permissions? By [grant replay](../../agda/GrantSupports.agda) with
 [disputed permissions](../research/theory.md#what-if-the-inference-itself-is-in-dispute),
-a withdrawal blocking a minimal route also blocks every route that
-includes it. Mapping grants to locators preserves inclusion, so the
-remaining pairs suffice to decide whether a proof survives further
-selections of whole passages and permissions.
+any withdrawal that blocks a minimal argument also blocks every
+argument that needs all the same grants and permissions plus others.
+Replacing grants by locators preserves that inclusion.
 
-The passage pairs alone cannot recover proof counts, the argument a
-writer intended or the effect of cutting another clause. In the
+The list cannot recover proof counts, a writer’s intention or the
+effect of cutting another clause. In the
 [mapping of Gregory’s Letter 101](../../sources/12-gregory/case.json#L12),
-withdrawing the locator would also remove the Marian title, which a
-more cautious reading of the passion alone need never touch.
+withdrawing the whole passage also removes Mary’s title, Mother of God.
+A reader can accept that title while doubting that the capacity
+to suffer establishes that Christ suffered.
 
 The Python keyword `requirements` lists disputed rule names. An empty
 list fixes all available rules, while omitting the keyword leaves the
@@ -678,10 +680,9 @@ and displayed proofs remain available.
 
 #### Which distinctions survive an edit and a rule withdrawal?
 
-Cyril can distinguish the readings after the cut if we accept `cross`,
-or without `cross` if we keep the full confession. Can we still lose
-either Cyril or Gregory when the editor and reader **both** make
-their changes?
+Cyril and Gregory can each distinguish suffering in the flesh from
+suffering in divinity. If the editor cuts Cyril’s first clause and
+the reader declines `cross`, can we still afford to lose either witness?
 
 ```python
 from casaubon.readings import reading_cost
@@ -701,20 +702,19 @@ print(survives([event]), survives([event, denial]))
 # True False
 ```
 
-Once we cut the clause **and** decline the inference, only Gregory
-can distinguish the readings. Losing him would erase the distinction.
-In the second trial even a shortened Gregory still distinguishes the
-readings by denying suffering in divinity. Removing both grants erases
-that difference.
+Either change alone leaves Cyril one argument. Together they leave
+us dependent on Gregory. In a separate trial we omit Gregory’s
+affirmation of suffering in the flesh. His denial of suffering in
+divinity still distinguishes the readings until we omit it too.
 
 `survive_omissions` treats the tuples as **one simultaneous hypothetical
-edit**. Other grants from the passage remain available and the registry
-stays fixed. Where `without_rules` withdraws rules together, `reading_cost`
-tests each name in `survive_rules` individually, before and after the edit.
+edit**. Other grants remain available and the registry stays fixed.
+Before and after the edit, `reading_cost` tests the full set of rules
+and then withholds each rule in `survive_rules` separately.
+The table option `without_rules` withdraws the named rules together.
 
-One selection must separate every originally distinct pair in all
-these settings and with all rules available before and after the edit.
-With `survive_loss=True` the one-deletion theorem applies in each.
+One selection must preserve every original distinction in every
+setting. With `survive_loss=True` the one-deletion theorem applies in each.
 Paired mode recomputes both answers from each document’s remaining
 grants. Reported vectors and ties describe the original table.
 
