@@ -1,44 +1,40 @@
 # Does “all things” include the Spirit?
 
-Gregory of Nazianzus is willing to concede that if the Spirit came
-into being, it was through Christ. Why offer so much to someone
-who wants to count the Spirit among creatures? The force of the
-concession comes out when we put it beside an argument in which
-Athanasius uses the same Gospel verse to take the Word out of the
-reckoning altogether.
+If the Holy Spirit came into being, Gregory of Nazianzus concedes,
+it was through Christ. Why say *if*? The
+[prologue to John, 1:1–3](../../sources/_texts/john-wh.txt#L1-L3)
+seems to settle the matter with a single word, *παντα*, “all”.
 
-In the [prologue to John, 1:1–3](../../sources/_texts/john-wh.txt#L1-L3)
+In the [local Westcott and Hort text of 1881](../../sources/_texts/README.md),
 the narrator has just introduced the Word when we read
-*παντα δι αυτου εγενετο* (“all things came into being through him”). The pronoun
-points back to the Word. Neither the Word nor the Spirit speaks here.
-The [local Westcott and Hort text of 1881](../../sources/_texts/README.md)
-has no punctuation or accents. The two orators both give “him” a
-name, and neither repeats the clause verbatim.
+*παντα δι αυτου εγενετο* (“all things came into being through him”).
+“Him” points back to the Word. Neither the Word nor the Spirit
+speaks here. Athanasius and Gregory both give “him” a name,
+the Word or the Son, and neither repeats the clause verbatim.
 
 ## Who stands outside “all”?
 
 In [*Against the Arians* III §64](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L2666-L2679)
-Athanasius has put the whole creation among things that came to be
-by an act of will. Into his own argument he now brings
+Athanasius says that the whole creation came into being by an act
+of will. He continues,
 *πάντα δὲ διὰ τοῦ Λόγου γέγονεν* (“but all things have come into being
 through the Word”). Bright’s margin marks “John i. 3.” Where the
-local verse has an aorist, Athanasius uses a perfect. The “but”
-that joins the clause to his argument sets what the Father willed
-beside the one through whom he accomplished it.
+local verse has an aorist (“came into being”), Athanasius uses a perfect
+(“have come into being”). His “but” turns our attention from
+what the Father willed to the one through whom he accomplished it.
 
-The first consequence is that the Word stands outside the class
-of things produced by will. Athanasius then calls him the
-*ζῶσα βουλὴ τοῦ Πατρὸς* (“living counsel of the Father”). Why
-exclude him? After an appeal to David, Athanasius presses his
-opponents to say through whom the Word himself came to be.
-They would have to say *διʼ ἑαυτοῦ γεγονέναι* (“to have come into
-being through himself”) or find someone else for the work.
-The absurdity Athanasius sees in those alternatives explains why
-the word “through” can carry so much of his argument.
+Athanasius at once excludes the Word from the things produced by
+will and calls him the *ζῶσα βουλὴ τοῦ Πατρὸς* (“living counsel of the Father”).
+His reason emerges after an appeal to David. Suppose the Word
+himself were one of the things made. Through whom, then, did he
+come into being? If *all* came through the Word, his opponents
+would have to say *διʼ ἑαυτοῦ γεγονέναι* (“to have come into being
+through himself”) or find someone else through whom the Word came
+to be. Athanasius finds both answers absurd.
 
-That difficulty would scarcely trouble a reader who proposed to
-count the **Spirit** among the things made through the Son. The
-maker and the thing made would already be distinct. In
+Put the **Spirit** among the things made through the Son and the
+difficulty vanishes. The maker and the thing made are already
+distinct. In
 [Oration 31 §12](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1119-L1153)
 Gregory anticipates just this use of the verse. Mason’s footnote
 identifies “John i 3.” Where Athanasius makes an assertion, Gregory
@@ -46,50 +42,63 @@ reports what he has no fear of hearing said. After
 *πάντα διὰ τοῦ υἱοῦ* come two infinitives, *γεγονέναι λέγεσθαι*,
 so that the whole phrase reads
 “that all things are said to have come into being through the Son.”
-Gregory supplies the objection in his own voice. We have no separate
-testimony here to an opponent’s words.
+We have only Gregory’s account of the objection, no independent
+record here of an opponent’s words.
 
-If “all” means everything without exception, the Spirit’s inclusion looks assured.
-Gregory tests that reading with the Father, *οὐδὲ γὰρ ὁ πατήρ*
-(“for neither is the Father [included]”). His alternative,
-*πάντα γὰρ ὅσα γέγονεν* (“for all things that have come into being”),
-restricts the range of “all”. Now the objector must establish the
-very point the verse was meant to prove. Gregory makes the order
-explicit with *δείξας οὖν ὅτι γέγονε* (“having shown, then, that it
-came into being”). Only then may the hearer count the Spirit among
-creatures. Mason’s apparatus records *δεῖξον* (“show”)
-for *δείξας* in df. The imperative would make the challenge more
-direct. Either way the proof must come first.
+If “all” includes everything without exception, the Spirit must
+have come into being through the Son. But so must the Father.
+Gregory counts on his hearer to reject that consequence,
+*οὐδὲ γὰρ ὁ πατήρ* (“for neither is the Father [included]”).
+Once the hearer allows even one exception, the word “all” alone
+can no longer decide the case of the Spirit.
 
-Gregory can thus concede the Son’s agency without conceding the
-Spirit’s createdness. His closing contrast between a fellow servant
-and one who shares equal honour gives good reason to read him as
-rejecting the creaturely status of the Spirit. To attribute that
-rejection to the prologue alone would lose the distinction between
-defeating an objection and making a positive case for
-[the Spirit’s rank](spirit-names.md).
+Gregory finds a limit in the verb, *πάντα γὰρ ὅσα γέγονεν*
+(“for all things that have come into being”). On this reading,
+John tells us **through whom** all creatures came into being.
+Before applying the verse to the Spirit, the objector must show
+**that the Spirit came into being**. That was the very point the
+verse was meant to prove.
+
+Gregory insists on this order with *δείξας οὖν ὅτι γέγονε*
+(“having shown, then, that it came into being”). Only then may
+the hearer count the Spirit among creatures. Mason’s apparatus
+records *δεῖξον* (“show”) for *δείξας* in df. The imperative would
+make the challenge more direct. Either way the proof must come first.
+
+Gregory can therefore concede the Son’s agency without conceding
+that the Spirit is a creature. Nor would the failure of the objection
+prove that the Spirit is uncreated. Gregory’s closing contrast between
+a fellow servant and one who shares equal honour gives us good
+reason to think he excludes the Spirit from the ranks of creatures.
+His positive case for [the Spirit’s rank](spirit-names.md) takes us
+beyond the Gospel quotation.
 
 ## What would an editor have to supply?
 
-The [mapping of Constantinople I, document `381`](../../sources/03-constantinople/case.json#L4-L19)
-lets us test the difference on a separate witness. Its Son clause
-directly denies that the Word was created, so `created(word)` is
-`OPPOSED`. Although its Spirit clause grants procession and common
-worship, `created(spirit)` remains `OPEN` in this fragment. A reader
-who accepts the objection as a premise gets `SUPPORTED` instead.
-That answer belongs to the reader.
+What changes if a reader accepts the objection? Casaubon lets us
+try it against a separate witness. In the
+[mapping of Constantinople I, document `381`](../../sources/03-constantinople/case.json#L4-L19),
+the editor records a direct denial that the Word was created, so
+`created(word)` is `OPPOSED`. The Spirit clause says that the Spirit
+proceeds from the Father and receives worship with Father and Son.
+Whether the Spirit was created, `created(spirit)`, remains `OPEN`.
+Neither the claim nor its denial follows from this fragment under
+the rules in use.
 
-The reason extends to either person. The last step of a
-[derivation](../../agda/Closure.agda#L19-L22) either cites a grant or applies a rule, and no
-[registered rule](../../casaubon/corpus.py#L62-L105) concludes either
-sign of createdness. The vocabulary has no relation for coming into
-being through an agent. The trial below can show the cost of accepting
-the disputed conclusion, but cannot reproduce Gregory’s restriction
-of “all” or Athanasius’s dilemma.
+Every [derivation](../../agda/Closure.agda#L19-L22) ends with a premise
+accepted directly or with a rule, and no
+[registered rule](../../casaubon/corpus.py#L62-L105) affirms or denies
+that anyone was created. When the reader adds `created(spirit)`
+and the answer becomes `SUPPORTED`, its sole source is therefore
+the reader’s commitment. Casaubon cannot express coming into being
+through someone, so it cannot reproduce Athanasius’s dilemma or
+Gregory’s restriction of “all”. What the reader has supplied is
+precisely what Gregory asks the objector to prove.
 
 ## Reading offline
 
-The unchanged Greek excerpts come from Open Greek and Latin’s
+The local Greek text of John has no punctuation or accents. The
+unchanged excerpts from Athanasius and Gregory come from Open Greek and Latin’s
 First1KGreek transcriptions of [William Bright (1884)](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2035/tlg132/tlg2035.tlg132.1st1K-grc1.xml)
 and [Arthur James Mason (1899)](https://github.com/OpenGreekAndLatin/First1KGreek/blob/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg011/tlg2022.tlg011.1st1K-grc1.xml)
 ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
@@ -98,9 +107,10 @@ The English glosses are my tentative renderings. I consulted the local
 files only. Neither the printed pages nor manuscripts were checked,
 and the parallel establishes no borrowing.
 
-The reader omits the notes. Neither key supplies a grant. In the
-separate hypothetical dialogue A starts without commitments, selects
-the creed and then adopts the objection. The `+` line reports the
+The offline reader omits the editors’ notes. Neither key supplies a
+premise. In the separate hypothetical dialogue A starts with no
+documents, commitments or chosen readings. A selects the creed
+and then adopts the objection. The `+` line reports the
 answer before adding the premise.
 
 ```sh
