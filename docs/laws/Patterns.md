@@ -1,27 +1,57 @@
 # Which assignments survive a round trip?
 
-Suppose two copies of a fork each offer a choice of recipient, b or c.
-The product records both choices. Keeping only the first and repeating
-it sends (b,b) and (b,c) to the same point on the diagonal. Compression
-can thus merge distinct product assignments while preserving the answer
-to “Is there a recipient?”
+The creed of 381 speaks of the Son begotten of the Father and the
+Spirit proceeding from the Father. Suppose two readers each mark
+someone whose origin the creed traces to the Father. One marks the
+Son, the other the Spirit. If an editor keeps only the first mark,
+we can still answer “Is there a recipient?” How could we tell
+whether the readers chose the same one?
 
-Recovering the original choices asks more. In a retract of the product,
-a **mediator** is an assignment whose two coordinates, read through the
-inherited projections, recover the two given assignments. Since the
-diagonal repeats one choice, it can recover (b,b) but never (b,c).
-Thus a fixed pair may have no mediator, but any mediator is pointwise unique. The
+Draw a fork from the Father (a) to the Son (b) and the Spirit (c).
+For this question we count generation and procession alike as arrows.
+An **assignment** fills the blank in a → ? with a value that makes
+the arrow true. The **product** of two copies of the fork records
+both readers’ choices in order. An arrow holds there when it holds
+in both places, so (a,a) points to both (b,b) and (b,c).
+
+Keeping the first choice and repeating it sends both targets to (b,b).
+An editor can thus **merge distinct product assignments** while
+preserving an arrow. The pairs with equal entries form the **diagonal**.
+Reading either entry gives the same answer, so no choice we could
+repeat would recover (b,c). The
 [criterion for mediation](#can-the-diagonal-still-pair-the-two-assignments)
-explains why the round trip must fix every paired value.
+shows when a smaller model can recover both choices.
 
-Fix one signature in [Patterns](../../agda/Patterns.agda). A map
-`f : A ⇒ B` sends each element to one of the same sort, fixes the
-interpretation of every name and preserves facts at all typed argument
-positions. Write `f ≈ f′` when the two assignments agree on every element
-of every sort. Their proofs of preservation may differ.
+To see how far this argument goes, fix a **signature** in
+[Patterns](../../agda/Patterns.agda). It specifies the kinds of values
+(sorts), names and relations we use, including the sort required at
+each argument place (port). A map `f : A ⇒ B`, called a homomorphism,
+assigns each value in A a value of the same sort in B. It takes each
+name to what that name denotes in B and carries every fact to a fact,
+keeping the arguments in order. For instance, if a points to b,
+the image of a must point to the image of b.
 
-The [two-recipient example](#do-two-recipient-variables-require-two-recipients)
-asks which existential conjunctions survive when choices merge.
+A **retract** comes with two maps, an inclusion and a projection
+back that recovers every starting value. For example, include one
+fork in the product by repeating each value, then read the first
+entry to get it back. Going the other way, projecting and then
+including, is a **fold**.
+
+In any retract of the product, a **mediator** is an assignment
+whose included values give back both readers’ choices. As (b,c)
+shows, a fixed pair may have no mediator. Yet any mediator is
+pointwise unique. The pair determines each included value, and
+projecting back recovers it.
+
+When the starting model is a pattern Q, its values act as blanks.
+One map fills them consistently wherever they occur. The
+[two-recipient example](#do-two-recipient-variables-require-two-recipients)
+asks whether a list of facts and equalities can still be satisfied
+together after a merger. Such a question of existence is an
+*existential conjunction*.
+
+Write `f ≈ f′` when two maps agree at every value of every sort.
+Their proofs of preservation may differ.
 
 For `f f′ : A ⇒ B` and `g g′ : B ⇒ C`, `∘ᵐ-cong` gives
 
@@ -29,39 +59,52 @@ For `f f′ : A ⇒ B` and `g g′ : B ⇒ C`, `∘ᵐ-cong` gives
 g ≈ g′ → f ≈ f′ → (g ∘ᵐ f) ≈ (g′ ∘ᵐ f′)
 ```
 
-At sort s and element x, apply g at s to the equality between f(x) and
-f′(x). Then use agreement of g and g′ at f′(x). For each name n, the
-existing composition uses both maps’ `fixed` proofs at `kind Σ n`.
-It applies their `keep` proofs in order, using `sortAt Σ r i` at port i.
+Read `g ∘ᵐ f` as applying f first, then g. At sort s and value x,
+f(x) and f′(x) agree, so applying g gives equal results. At f′(x)
+we may then replace g by g′. Composition respects each name n by
+using both `fixed` proofs at `kind Σ n` and carries facts forward
+by the two `keep` proofs in order, using `sortAt Σ r i` at port i.
 
-For a certificate `k : CoreOf C M` and any pattern Q over the same
-signature, `CoreOf.compress-expand k` gives
+In a finite model M a smallest retract is called a **core**. A
+certificate `k : CoreOf C M` lets us expand an assignment in C by
+including its values in M, or compress one in M by projecting them
+to C. For any pattern Q over the same signature,
+`CoreOf.compress-expand k` gives
 
 ```text
 (f : Q ⇒ C) → CoreOf.compress k (CoreOf.expand k f) ≈ f
 ```
 
-Use the retraction law for the outer maps (reduce after embed, and
-identity) and reflexivity for the inner map f. The two ways of grouping
-the compositions compute to the same assignment. This needs neither
-finiteness nor the minimality field of the certificate.
+The trip starts in C. At each value chosen by f, reducing after
+embedding agrees with doing nothing. The composition law applies
+that agreement to the unchanged f (reflexivity), since both ways of
+grouping the maps compute the same assignment. Neither finiteness
+nor the certificate’s minimality field enters the proof. Starting
+in M reverses the order and can change a choice, as it did for the
+second reader.
 
 ## Check the fourth witness
 
-The fork and chain agree that someone points to c. Why can’t we give
-that witness one of the three names? In the [reading of the Spirit
-clause](../patterns/README.md#from-a-clause-to-an-arrow), the fork
-combines generation and procession as immediate arrows from source to
-recipient, a → b and a → c. The hypothetical chain has a → b and b → c.
-Aligning the recipients at c therefore pairs the fork’s answer a with
-the chain’s answer b. The resulting w = (a,b) records two choices of
-source. It adds no person to the [mapping of 381](../../sources/03-constantinople/case.json#L8-L18).
+Now let the readers use different diagrams. Keep the fork a → b and
+a → c from the [reading of the Spirit clause](../patterns/README.md#from-a-clause-to-an-arrow).
+Compare it with a hypothetical chain a → b → c, matching like letters.
+Both diagrams supply an immediate predecessor of c. Can we name one
+that works in both?
 
-In the four-vertex core, [`Named.unnamed`](../../agda/Comparisons.agda)
-excludes each named predecessor of c, and `Named.fixes` fixes every
-vertex under maps of the core to itself that preserve all three names.
-The full product has nine vertices. Could a map there replace w by a
-diagonal pair if we stopped fixing the two sources?
+In the product the names a, b and c stand for (a,a), (b,b) and (c,c).
+Only a points to c in the fork and only b does in the chain. Pooling
+the arrows would give c two named predecessors. Comparing the diagrams
+requires **one pair** w = (a,b) to point to (c,c). That fourth vertex
+records who supplied each answer and adds no person to the
+[mapping of 381](../../sources/03-constantinople/case.json#L8-L18).
+
+The four-vertex core retains the three named pairs as α, β and γ,
+along with w. Its arrows are α → β and w → γ.
+[`Named.unnamed`](../../agda/Comparisons.agda) excludes every named
+predecessor of c. A map from a model to itself is an *endomorphism*.
+With all three names fixed, every endomorphism of this core fixes
+every vertex (`Named.fixes`). Could a map on the full nine vertices
+replace w by a named pair if we released the names a and b?
 
 **Fixing c alone suffices.** In fact, `WitnessImage.forced` needs only
 one immediate edge x → y in the product and the equation snd(y) = c.
@@ -71,33 +114,27 @@ image of w → (c,c), this gives `WitnessImage.stays` for every endomorphism
 of the named product. Since (a,b) cannot equal (i,i) for any i,
 `WitnessImage.noReplacement` rules out every named image.
 
-Conversely, even fixing a and b together cannot protect w if c is free.
-The single-edge retraction of `Plain` sends pairs beginning with a to
-(a,a) and all others to (b,b). It preserves every arrow, taking
-w → (c,c) to (a,a) → (b,b). So `WitnessImage.releaseC` exhibits a map
-that changes the recipient along with the source. Among subsets of the
-three names, exactly those containing c force w to stay. Forgetting c
-changes which question a map must respect. It leaves the Spirit clause
-and its grants untouched.
+If c is free, even fixing a and b together cannot protect w.
+The single-edge retraction of `Plain` sends pairs beginning with a
+to (a,a) and all others to (b,b). It preserves every arrow, taking
+w → (c,c) to (a,a) → (b,b) (`WitnessImage.releaseC`). So exactly
+the subsets of names containing c force w to stay. Releasing c
+changes the comparison while leaving the Spirit clause intact.
 
 ### Does a forced witness determine the assignment?
 
-With all three names fixed, a map from the four vertices into the
-product has only one choice at every vertex. The names determine
-α, β and γ, and the arrow w → γ determines w. To see how much of this
-agreement depends on naming b, suppose we retain only a and c. The
-arrow α → β still starts at (a,a), but now either (b,b) or (c,b) can
-serve as its target. The fork allows both recipients where the chain
-allows only b. The inclusion and a second map taking β to (c,b)
-therefore disagree at β (`ReleaseB.disagree`). Yet every map still
-sends w to (a,b), since γ remains at (c,c) (`ReleaseB.forced`).
+With all three names fixed, inclusion is the only map from the four
+vertices into the product up to pointwise agreement. The names settle
+α, β and γ and the arrow into γ settles w. Release b alone. Now
+α → β starts at (a,a) and can end at (b,b) or (c,b), since the fork
+offers both recipients where the chain offers only b. Inclusion and
+the map choosing (c,b) disagree at β (`ReleaseB.disagree`), yet every
+map sends w to (a,b) because γ stays at (c,c) (`ReleaseB.forced`).
 
-Why does agreement among maps **from four vertices** settle what
-every endomorphism of the nine vertices does to w? The round trip
-above starts in the smaller model. Here we start with a vertex x in
-the larger model M. For any retract C with inclusion i and projection
-p, **every endomorphism of M fixes x exactly when every map h from C
-to M sends p(x) to x**.
+The four vertices suffice to test what every endomorphism of the
+nine does to w. For any retract C of M with inclusion i and projection
+p, start with a value x in M. **Every endomorphism of M fixes x
+exactly when every map h from C to M sends p(x) to x.**
 
 In one direction, h after p is itself an endomorphism
 (`FixedVertex.fixed→maps`). In the other, taking h to be i first gives
@@ -133,24 +170,20 @@ other target. Only (x,x) and (y,y) survive (`ReleaseB.diagonal`).
 Even the identity of the product gives a pair, (x,y), that no such
 map can recover (`ReleaseB.identityFails`).
 
-The fixed-vertex test asks whether **every** map gives the same answer.
-Here the question is whether **a single map** can restore all the
-entries of a specified tuple. That suffices to recover every attainable
-image. Indeed, if h from C to M sends each projected entry p(tᵢ) back
-to tᵢ, then for any endomorphism e of M, e after h sends them all to
-e(tᵢ) (`TupleImage.restore→images`). Conversely, recovering every image
-includes recovering the identity image (`TupleImage.images→restore`).
-The reverse inclusion always holds because h after p is an endomorphism
-(`TupleImage.reverse`). This argument uses only p and allows the entries
-to have different sorts.
+For w we asked whether **every** map restores one value. For x and y
+we need **one** map that restores both. This test works for any tuple
+of values tᵢ, even of different sorts. Suppose h from C to M takes
+each p(tᵢ) back to tᵢ. Following h by any endomorphism e of M then
+produces all the values e(tᵢ) together (`TupleImage.restore→images`).
+Conversely, recovering every attainable tuple includes recovering the
+one given by the identity (`TupleImage.images→restore`). Every result
+obtained through p already occurs in M because h after p is itself
+an endomorphism (`TupleImage.reverse`). Only p is needed for this test.
 
-Applied to each recipient separately, the criterion succeeds with
-different restoring maps (`ReleaseB.individual`). Requiring one map
-for the pair exposes what the separate answers miss. The shared
-existential claim that (a,a) has a recipient survives either way.
-What changes is how we can align the recipients of the hypothetical
-arrows, leaving the distinct grants for generation and procession in
-381 untouched.
+Each recipient passes separately, with a different restoring map
+(`ReleaseB.individual`). What survives their merger is the fact that
+(a,a) has a recipient. The loss concerns how we align the hypothetical
+arrows. The grants for generation and procession in 381 remain distinct.
 
 The [same finite check](../../tests/test_theorem_named_witness.py)
 tries all 9⁴ images of the four unnamed vertices incident to arrows.
@@ -204,9 +237,9 @@ This time Q has three named vertices and two more vertices x,y with
 the single fact E(x,y). Variables may map to named vertices. Each edge
 therefore determines exactly one assignment, since the names are fixed.
 
-Write A,B,C for the diagonal pairs and w for (a,b). Expansion includes
-the two core edges unchanged. Compression sends the four product
-assignments to the following two.
+Write A, B and C for (a,a), (b,b) and (c,c), with w = (a,b) as
+before. Expansion includes the two core edges unchanged. Reading
+across the table shows what compression does to each product assignment.
 
 | Product edge | Core edge |
 | --- | --- |
@@ -215,10 +248,12 @@ assignments to the following two.
 | w → C | w → C |
 | w → (b,c) | w → C |
 
-For example, expanding the last result gives w → C again, losing the
-original target (b,c). The product uniquely pairs factor assignments
-up to pointwise agreement. The core preserves existence of a shared
-assignment while allowing distinct choices to merge.
+The last two rows agree even on the unusual source w. What disappears
+is the fork’s choice of recipient. Expanding w → C gives c on the
+fork side, though the last row chose b. In the first two rows the
+fold favours b instead. Each original pair of choices determines a
+unique product assignment up to pointwise agreement. The core retains
+a solution at each source without retaining both choices.
 
 Run `python3.12 -B -m unittest tests.test_law_patterns` from the root.
 The tests check the declarations and example text and exhaust the edges
@@ -229,19 +264,21 @@ the correctness of the Python search remain informal.
 
 ## Which distinctions keep all nine cells?
 
-The two arrows that survive in the table, A → B and w → C, already
-prevent **any** merger in the full product if a map also respects a
-particular kind of distinction. Even the three names can then be
-released. What matters is that the recipients B = (b,b) and C = (c,c)
-differ on **both** sides of the comparison.
+The two surviving arrows A → B and w → C have targets B = (b,b)
+and C = (c,c) that differ on **both** sides of the comparison.
+Suppose maps must preserve every distinction of this kind. Even if
+we release all three names and test only these two arrows, all nine
+cells must now stay distinct.
 
-On the same nine cells, take one vertex sort, no constants and two
-binary relations. The four immediate arrows in the table form `Edge`.
-The positive relation `Apart` holds between (x,i) and (y,j) when
-x differs from y and i differs from j. Thus A and w are distinct
-but share a fork source, so apartness alone would allow them to merge.
-Requiring preservation of ordinary inequality of cells would settle
-injectivity by definition.
+Arrange the nine pairs on a board with fork positions for rows and
+chain positions for columns. Use one vertex sort, no constants and
+two binary relations. `Edge` consists of the four immediate arrows
+in the table. The positive relation `Apart` holds between (x,i) and
+(y,j) when x differs from y and i differs from j. A and w share a
+row, so this condition alone allows them to merge. Requiring ordinary
+inequality of cells to survive would make the result automatic.
+Here we have to prove injectivity, the claim that distinct inputs
+always have distinct images.
 
 The [product argument](../patterns/README.md#why-nine-becomes-three)
 accounts for the size of the core when maps preserve all four arrows.
@@ -260,13 +297,13 @@ every such map fixes w even without naming c, although exchanging the
 fork leaves moves C to (b,c). The earlier result about releasing c
 depended on allowing maps to forget distinctions.
 
-Why do the two arrows suffice? Each output coordinate colours a board
-whose rows are fork positions and whose columns are chain positions.
-In column b the cells w and B must have different first colours,
-since a fork source cannot be a fork target.
-In row a the cells A and w must have different second colours. If they
-agreed, the chain would give them the same successor, whereas B and C
-must remain apart.
+To see why two arrows suffice, colour each cell by the first
+coordinate of its image, then make a second board for the second
+coordinate. On each board apart cells must have different colours.
+In column b, w and B need different first colours because one is a
+fork source and the other a fork target. In row a, A and w need
+different second colours. Otherwise their images in the chain would
+have the same successor, although B and C must remain apart.
 
 The three-colour argument in `Board` explains why variation on one
 line determines the whole board. If a row used one colour twice and
@@ -303,12 +340,10 @@ the same result. Either map still preserves apartness and forgets
 the entire chain coordinate. Two tests are therefore the minimum
 when the target retains all four arrows.
 
-The freedom to exchange b and c concerns which assignments the
-comparison admits. The [Son and Spirit clauses of
-381](../../sources/03-constantinople/case.json#L8-L18) still supply
-separate grants for generation and procession. Exchanging their
-recipients is possible here because the hypothetical fork uses one
-arrow for both and leaves the recipients unnamed.
+Exchanging b and c is possible because the fork leaves both unnamed
+and uses one kind of arrow where the [Son and Spirit clauses of
+381](../../sources/03-constantinople/case.json#L8-L18) distinguish
+generation from procession.
 
 The [independent check](../../tests/test_theorem_apart_only.py) tries
 all 3⁹ colourings of one coordinate against the 36 ordered apart pairs.
@@ -348,10 +383,9 @@ that particular pair.
 For endpoints alone, **any common positive length suffices**.
 Adding b → c to the fork leaves its shortcut a → c intact, yet now
 the longer route matches the chain. The [study of named endpoints](../research/synchronous-paths.md)
-asks which failures a choice of names can reveal. The distinction
-concerns how we compare the hypothetical arrows. It leaves the
-Spirit clause of `381` and its direct grant of procession from the
-Father unchanged.
+asks which failures a choice of names can reveal. Changing the routes
+in these diagrams leaves the direct grant of procession from the
+Father in the Spirit clause of `381` intact.
 
 The [walk check](../../tests/test_theorem_path_product.py) keeps two
 different detours to the same destination and checks that both
@@ -360,10 +394,11 @@ survive projection. It runs with
 
 ## Can each side be reduced before comparison?
 
-Suppose a pattern Q asks for a predecessor of c. If each side has a
-witness, can reducing the two models separately lose the shared answer?
-For a fixed signature, [`ProductRetract.combine`](../../agda/Patterns.agda)
-gives the following construction.
+A single arrow into c poses no problem of matching lengths. If each
+diagram has such an arrow, can we shorten the diagrams independently
+before pairing their answers? Yes, provided we ask only whether a
+solution exists and each reduction is a retraction. For a fixed
+signature [`ProductRetract.combine`](../../agda/Patterns.agda) gives
 
 ```text
 Retract L A → Retract R B → Retract (L ⊗ R) (A ⊗ B)
@@ -381,18 +416,19 @@ is required. `ProductRetract.from-core` takes just this data from a
 | Inclusion up | (x, y) ↦ (i(x), j(y)) |
 | Projection down | (a, b) ↦ (p(a), q(b)) |
 
-Pairing the composites with the two product projections preserves names
-and facts at every port. The two input equations give
-`down (up (x , y)) ≡ (x , y)` by `pair≡`. In the opposite direction
-the fold up after down is idempotent. A second pass contains down
-after up at the projected pair, so `Retract.idempotent` removes it.
+Each row applies the appropriate map to each product projection
+and pairs the results, preserving names and facts at every port.
+Since each side recovers its own input, `pair≡` gives
+`down (up (x , y)) ≡ (x , y)`. In the other direction, down followed
+by up is called the **fold**. Folding twice has the same effect as
+folding once (`Retract.idempotent`), because the middle two steps
+take a projected pair up and straight back down.
 
-Composing a map from Q with down transports its witnesses to the
-smaller product and may merge distinct choices. Composing with up
-returns a witness in the original product. Thus for finite existential conjunctions we can
-reduce first when asking about existence. The smaller product uniquely
-pairs assignments into L and R. It need not recover a specified pair
-of assignments into A and B.
+An assignment of a pattern Q can travel down or up, so the products
+agree on whether any finite existential conjunction has a solution.
+The smaller product pairs assignments into L and R uniquely. If down
+merged two choices in A or B, that uniqueness cannot tell us which
+one we started with.
 
 ### What happens to the fourth witness when the other factor folds differently?
 
@@ -439,41 +475,44 @@ changed = refl
 
 ## Is the product of two cores a core?
 
-Consider two copies of the [named fork](../patterns/README.md#from-a-clause-to-an-arrow).
-In the local mapping of [381, Exposition of the 150, Son and Spirit](../../sources/03-constantinople/case.json#L8-L18),
-generation and procession are different predicates. The comparison
-reads both as a single immediate arrow from source to recipient.
-This hypothetical choice gives a → b and a → c. Naming all three
-vertices forces every endomorphism of the fork to be the identity.
+Return to the two readers of the [named fork](../patterns/README.md#from-a-clause-to-an-arrow).
+The local mapping of [381, Exposition of the 150, Son and Spirit](../../sources/03-constantinople/case.json#L8-L18)
+distinguishes generation from procession. For the comparison we again
+draw a → b and a → c with one kind of immediate arrow. Naming all
+three vertices forces every endomorphism of the fork to be the
+identity on vertices. Each reader thus starts with a core.
 
-In the square only the diagonal pairs carry names. The map
-(x,y) ↦ (x,x) fixes those names and preserves each edge by repeating
-its first projection. It identifies (a,a) and (a,b). More generally,
-`ProductRetract.square-not-core` rules out a core certificate for the
-square itself whenever one sort contains two provably distinct elements.
-The two factors can each satisfy `CoreOf.minimal` while their product fails it.
+In the product of the fork with itself, its *square*, only diagonal
+pairs carry names. Repeating the first coordinate, (x,y) ↦ (x,x),
+fixes those names and preserves each arrow because its first
+coordinate already supplies one. Yet (a,a) and (a,b) become one.
+The same collision with any two provably distinct elements of one
+sort rules out a core certificate for the square itself
+(`ProductRetract.square-not-core`). Two factors can each satisfy
+`CoreOf.minimal` while their product fails it.
 
 ### Can the diagonal still pair the two assignments?
 
-From (a,a) the square has an edge to (b,c). Its first projection
-chooses the Son as recipient and its second chooses the Spirit. Both
-copies of the fork still answer yes to “Does a point to someone?”
-Can one choice of recipient recover both answers?
+The edge (a,a) → (b,c) records the first reader’s choice of the Son
+and the second’s of the Spirit.
+Both answer yes to “Does a point to someone?” To recover their
+choices we must read b and c from **the same entry** in the
+smaller record.
 
-The diagonal Δ sends x to (x,x). Either projection after Δ
-returns x, so Δ is a section of both projections
-([`Diagonal.section`](../../agda/Patterns.agda)). We can recover b
-from the first coordinate of Δ(b) and c from the second of Δ(c).
-But to recover **(b,c)** we need both equalities for **one** input.
-Equality of pairs amounts to equality in each coordinate. What fails
-here is the attempt to use two different inputs for those equalities.
+The diagonal Δ sends x to (x,x). Either projection after Δ returns x,
+so Δ is a section of both projections
+([`Diagonal.section`](../../agda/Patterns.agda)). We can read b from
+the first coordinate of Δ(b) and c from the second of Δ(c). But
+equality of pairs requires agreement in both coordinates at once.
+For Δ(x) to equal (b,c), x would have to be both b and c.
 
-For [any retract](../../agda/Patterns.agda#L417), a value lies in the image of the inclusion exactly
-when the fold fixes it. An included value returns unchanged by the
-retraction law. Conversely, the projection of a fixed value supplies
-its preimage. For the diagonal the fold sends (x,y) to (x,x), so
-equality in the first coordinate is automatic and the second requires
-x = y. When that holds, x itself witnesses the equality of pairs.
+For [any retract](../../agda/Patterns.agda#L417), `RetractImage`
+shows that a value comes from the smaller model exactly when the
+fold fixes it. An included value returns by the retraction law.
+Conversely, if a value returns, its projection supplies a preimage.
+The diagonal fold sends (x,y) to (x,x). The first entries agree
+automatically, and the second agree exactly when x = y. Then x
+itself supplies the preimage.
 
 Thus [`Diagonal.criterion`](../../agda/Patterns.agda) says that Δ
 reaches every pair **on a chosen sort** exactly when any two elements
@@ -484,48 +523,51 @@ In the fork, even if only the source has a name, (b,c) returns as
 (b,b) and has no diagonal preimage (`DiagonalFork.reverse-fails` and
 `DiagonalFork.missed`).
 
-Keeping generation and procession separate would remove the mixed
-edge because its coordinates would no longer witness the same
-predicate. The pair (b,c) would still belong to the square and still
-lie outside the diagonal. The choice of predicate determines whether
-the lost pair answers this particular question about recipients.
-Neither comparison changes the grants in `381`.
+If we keep the two predicates of `381` separate, (b,c) still lies
+outside the diagonal. What disappears is the edge to it, since
+generation in one coordinate and procession in the other no longer
+satisfy the same predicate. The comparison changes which pairs
+count as answers without altering either grant.
 
 ### When can a retract recover whole assignments?
 
-The same test applies to every value chosen by two assignments.
-For any retract C of A ⊗ B, let i include C in the product and p
-project back to C. The inherited projections read the two coordinates
-of i. A **mediator** for f from Q to A and g from Q to B is a map h
-from Q to C whose inherited projections return f and g pointwise.
-The product law `unique` forces i ∘ h to agree with the pairing (f,g).
-Applying p recovers h, since p ∘ i fixes every element of C. Thus
-**any mediator is unique pointwise**, even when some pairs have none.
+Let a pattern Q have any number of blanks. Suppose f fills them in A
+and g fills them in B. Their pairing fills each x with (f(x),g(x))
+in A ⊗ B. For any retract C of this product, write i for inclusion
+and p for projection back to C. Applying p to the pairing always
+gives a solution in C. In the other direction, including any solution
+and reading its two coordinates gives a solution in each factor.
+That proves agreement about **existence** for shared existential
+conjunctions.
 
-This argument also tells us which pairs work. In
-[`ProductRetract.Inherited`](../../agda/Patterns.agda), `mediator-unique`
-follows because the only candidate is p ∘ (f,g). Including that
-candidate applies the fold i ∘ p to the pair. If h exists, the fold
-must therefore fix (f(x),g(x)) for every sort and every x in Q
-(`mediator-fixes`). Conversely, whenever it fixes those values, reading
-the two coordinates gives the required equations for the candidate
-(`mediate-fixed`). In the earlier fork and chain table, this is why
-w → C survives intact while w → (b,c) loses its chosen target.
+To recover **the given choices**, a map h from Q to C must give back
+f and g pointwise when we include its values and read the two
+coordinates. These ways of reading are the inherited projections.
+Such an h is a **mediator**. The product law `unique` forces i ∘ h
+to agree with the pairing (f,g). Projecting back recovers h because
+p ∘ i fixes every value in C. Hence there is only one candidate,
+p ∘ (f,g), and any two mediators agree pointwise
+(`mediator-unique` in [`ProductRetract.Inherited`](../../agda/Patterns.agda)).
 
-For the **universal mapping property**, Q ranges over all models of
-the signature. Taking Q to be the product itself and f and g to be
-its projections tests every element at once. Their pairing is the
-identity pointwise, so universal mediation forces the fold to agree
-with the identity (`universal→identity`). That agreement suffices for
-every pair (`identity→universal`). Idempotence alone only says that
-the second fold leaves the first result unchanged.
+To test that candidate, include it again. This applies the fold
+i ∘ p to each pair (f(x),g(x)). **A mediator exists exactly when
+the fold fixes every such pair**, for every sort and every x in Q.
+Necessity follows from the forced value of i ∘ h (`mediator-fixes`).
+For sufficiency, read the two coordinates of each unchanged pair
+(`mediate-fixed`). In the fork and chain table, w → C passes at
+both ends. For w → (b,c) the source passes but the target fails.
 
-The named square fails this test at (b,c), where the fold gives (b,b).
-Nevertheless, given any two assignments, p still carries their pairing
-to an assignment in C. In the other direction, i followed by the two
-projections supplies assignments in both factors. This preserves the
-existence of solutions to shared existential conjunctions even when
-the recovered assignments differ from the ones supplied.
+The **universal mapping property** requires a mediator for every
+pair of assignments from every model Q of this signature. One test
+covers them all. Take Q to be the product itself and f and g its
+projections. Pairing them gives the identity pointwise, so the fold
+must fix every product value (`universal→identity`). Conversely,
+a fold that fixes every value passes the test for any pair
+(`identity→universal`).
+
+In the named square the first fold sends (b,c) to (b,b). A second
+fold leaves (b,b) alone. That is idempotence, and it explains why
+repeating the operation can never restore the second reader’s choice.
 
 The following example checks the core claims and the failed mediation as
 `ForkSquare.agda` beside the copied modules with
@@ -577,18 +619,18 @@ It runs with `python3.12 -B -m unittest tests.test_theorem_diagonal`.
 
 ## Does it matter which two witnesses we compare first?
 
-Suppose we compare the named fork, the chain and a second copy of the
-fork. The two copies let us distinguish two choices of recipient for
-the same source. As [in the original comparison](../patterns/README.md#from-a-clause-to-an-arrow),
-the fork treats generation and procession in `381` as instances of one
-arrow E. Keeping the predicates separate would ask a different question.
-The chain and the repetition of the fork are hypothetical.
+Even a reversible map can change which reader gets credit for
+a choice. Put the hypothetical chain between two copies of the
+named fork. As [in the original comparison](../patterns/README.md#from-a-clause-to-an-arrow),
+we use one arrow E for generation and procession in `381`. The two
+copies let the readers choose different recipients for the same
+source. Keeping the predicates separate would change the question.
 
 From the named triple a, one edge ends at ((b,b),c). The first fork
-reports b and the last reports c. Grouping the chain with the last fork
-first gives (b,(b,c)). Could we equally well use (c,(b,b))? Exchanging
-the two forks preserves every name and edge and can be undone. But it
-attributes the last choice to the first fork.
+reports b and the last reports c. Grouping the chain with the last
+fork first gives (b,(b,c)). Why insist on that order? Exchanging
+the forks gives (c,(b,b)), preserves every name and edge and can
+be undone. Yet it credits the first reader with the last one’s choice.
 
 [`AssociateProduct`](../../agda/Patterns.agda) keeps the observations
 in order. For any three models A, B, C of one signature, write
@@ -599,20 +641,18 @@ L = (A ⊗ B) ⊗ C and R = A ⊗ (B ⊗ C).
 | `forward` from L to R | ((x,y),z) ↦ (x,(y,z)) | `back-forward` returns every input in L |
 | `backward` from R to L | (x,(y,z)) ↦ ((x,y),z) | `forward-back` returns every input in R |
 
-A name has three interpretations paired in the indicated order. A fact
-has three pieces of evidence, one for each model on its own projection
-of the tuple. Pairing the projections regroups both the names and the
-evidence, leaving each argument at its original port and sort. The laws
-`observe-A`, `observe-B` and `observe-C` give agreement in both directions.
-For example, the middle observation reads y by taking the second
-coordinate of the first pair in L or the first coordinate of the
-second pair in R.
+Follow the middle answer y across the table. It occupies the second
+place in the first pair in L and the first place in the second
+pair in R. Either way the chain supplied it. The laws
+`observe-A`, `observe-B` and `observe-C` establish that agreement
+for all three positions in both directions. Pairing the projections
+regroups each name’s three interpretations and each fact’s three
+pieces of evidence, leaving every argument at its original port
+and sort.
 
-Thus an assignment from any pattern Q can change brackets and recover
-each of its three component assignments pointwise. This is stronger
-than retaining the existence of a shared witness after compression.
-It requires neither finite carriers nor a core certificate. The inverse
-laws use `≈` and make no claim that proof records are equal.
+Thus changing brackets recovers all three assignments from any
+pattern Q pointwise, without finiteness or a core certificate.
+The inverse laws use `≈` and make no claim that proof records are equal.
 
 The [finite check](../../tests/test_theorem_associate_product.py) covers
 one vertex sort, the names a,b,c and the two ordered ports of E. It
@@ -645,12 +685,11 @@ second       π₂ ∘ᵐ swap A B ≈ π₁
 involutive   swap B A ∘ᵐ swap A B ≈ idᵐ
 ```
 
-The laws `first` and `second` determine the map by the existing
-`unique` theorem. In particular, for any pattern Q the exchanged
-assignment into B ⊗ A is the unique pairing of the original assignments
-in reverse order, up to `≈`. Mere existence of a shared solution would
-leave its coordinates unspecified. Applying `involutive` in both orders
-gives the two inverse laws without finiteness or equality of proof terms.
+By `unique`, the laws `first` and `second` determine the entire map.
+For any pattern Q they specify exactly which solution in B ⊗ A we
+get, the unique pairing in reverse order up to `≈`. Applying
+`involutive` in both orders gives both inverse laws without
+finiteness or equality of proof terms.
 
 What if each witness undergoes a different reduction? For arbitrary
 homomorphisms f from A to X and g from B to Y, `mapFactors` applies
@@ -678,38 +717,45 @@ out of the signature.
 ## Do two recipient variables require two recipients?
 
 In the [381 column, Spirit clause](../../sources/catalog.json#L79-L94),
-the catalog gloss names the Father as the source of procession. It
-mentions the Son in the clause about worship. Reading “from the Father”
-as exclusive would add `soleorigin(spirit,father)`, which remains
-`OPEN` in the selected fragment of `381`. The [Exposition of the
-150, Son and Spirit clauses](../../sources/03-constantinople/case.json#L8-L18)
-gives two separate direct grants, `begotten(word,father)` and
-`proceeds(spirit,father)`. The [catalog edition](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/)
+the catalog gloss names the Father as the source of procession.
+The Son appears alongside him in worship. Reading “from the Father”
+as exclusive would add `soleorigin(spirit,father)`. Neither that
+claim nor its denial follows in the selected fragment of `381`,
+so the question remains `OPEN`.
+
+The [Exposition of the 150, Son and Spirit clauses](../../sources/03-constantinople/case.json#L8-L18)
+supplies two direct grants, `begotten(word,father)` and
+`proceeds(spirit,father)`. We use the local gloss and mapping.
+The [catalog edition](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/)
 and [case reference](https://www.papalencyclicals.net/councils/ecum02.htm)
-identify the sources. This argument uses the local mapping alone.
+identify the sources and were not consulted.
 
-As in [the fork](../patterns/README.md#from-a-clause-to-an-arrow), the
-experiment reverses the arguments and combines generation and procession
-in one binary relation E from source to recipient. Here only the source
-a carries a constant. The letters b and c label the two other vertices.
-Keeping both recipient names would fix them under every endomorphism.
-Keeping the two predicates separate would likewise prevent folding the
-procession edge onto the generation edge. The passage stays fixed. The
-choice of what to forget determines which assignments remain admissible.
+As in [the fork](../patterns/README.md#from-a-clause-to-an-arrow),
+reverse the arguments and draw one kind of arrow E from source to
+recipient. This time fix only the source a. The letters b and c
+label vertices that a map may move. Keeping both as names would
+fix them under every endomorphism. Keeping the predicates separate
+would also prevent a map from sending the procession arrow to the
+generation arrow.
 
-The [map argument above](#which-assignments-survive-a-round-trip)
-starts with an entire pattern model Q. How does the same reasoning
-apply to individual atoms that share a variable? In
-[`SourceFork.fork`](../../agda/Patterns.agda) the question is
+In the [map argument above](#which-assignments-survive-a-round-trip)
+one assignment fills every blank of a pattern Q. Now put the two
+readers’ choices into a single question. Can we fill both recipient
+places while using the same source? [`SourceFork.fork`](../../agda/Patterns.agda)
+writes this as
 
 ```text
 ∃ x y z. x = source ∧ E(x,y) ∧ E(x,z)
 ```
 
-The same x fills both source ports. Nothing requires y and z to differ.
-The fork has edges (a,b) and (a,c). The smaller graph has one edge
-from root to leaf. Inclusion sends root to a and leaf to b. Projection
-sends a to root and both b and c to leaf.
+The symbol ∃ asks for values that meet all the conditions joined
+by ∧. The repeated x requires one source for both arrows. Giving
+their targets different letters still lets us choose the same
+value twice.
+
+The fork has edges (a,b) and (a,c). Project it onto a single edge
+by sending a to root and both b and c to leaf. Inclusion takes root
+back to a and leaf to b. Each entry below lists x, y and z in order.
 
 | Additional condition | Assignments on the fork | Assignments on the edge |
 | --- | --- | --- |
@@ -717,33 +763,32 @@ sends a to root and both b and c to leaf.
 | y = z | (a,b,b), (a,c,c) | (root,leaf,leaf) |
 | y ≠ z | (a,b,c), (a,c,b) | none |
 
-`original` chooses (a,b,c). Projection gives `compressed`, whose
-assignment even satisfies the extra equality in `merged`. Inclusion
-then gives (a,b,b), losing the original z as proved by `lost`.
-In the last row `distinct` separates the original recipients, while
-`no-distinct` refutes every proposed distinct pair on the edge because
-each target equals leaf. This constructive refutation supplies no signed
-denial in a dialogue.
+The first two rows give the same answer on the edge. Even without
+asking for equality we get it, since both arrows must end at leaf.
+For instance, `original` chooses (a,b,c). Its projection `compressed`
+satisfies the extra equality in `merged`. Including it gives (a,b,b),
+so the original z is lost (`lost`).
+
+Only the last row insists on two different recipients. The proof
+`distinct` shows that the original choices qualify. On the edge
+every proposed pair would have to differ even though both entries
+equal leaf (`no-distinct`). This constructive refutation supplies
+no signed denial in a dialogue.
 
 ### Can the answers restore the order of the recipients?
 
-If the editor tells us that the recipients differ, the last row
-leaves two assignments, (a,b,c) and (a,c,b). Asking whether y and z
-coincide now tells us nothing about their order. Learning the value of
-y settles it, provided the editor recorded that value **before**
-projection. After projection the answer is leaf in either case. Even
-an editor who knows that the recipients once differed cannot reconstruct
-their order from that answer.
+If the editor tells us the recipients differed, the last row leaves
+(a,b,c) and (a,c,b). Asking whether y and z coincide cannot tell us
+their order. Asking for y settles it, provided the editor recorded
+the answer **before** projection. Afterwards we hear leaf either way.
 
-These are the two cases `ordered` and `merged` in
-[`Recovery.MixedRecipients`](../../agda/Recovery.agda). An origin here
-is the ordered pair of choices for y and z, with x already fixed at a.
-The question reads the first coordinate, either directly or through
-`SourceFork.down`. The letters in the answer are labels in an editor’s
-record. Adding b and c as constants to the signature would invalidate
-the very fold under examination. The loss arises from the editor’s
-decision to treat generation and procession alike in the comparison.
-The two grants in `381` still distinguish them.
+In [`Recovery.MixedRecipients`](../../agda/Recovery.agda) each possible
+original choice of y and z is called an *origin*, with x fixed at a.
+The cases `ordered` and `merged` read y directly and through
+`SourceFork.down` respectively. An editor can record the labels b
+and c without requiring maps to fix them. Adding them as constants
+would invalidate the fold, as would retaining the distinction
+between generation and procession made in the two grants of `381`.
 
 How much must an editor record when all four assignments are possible?
 An editor might record y, record z, or say whether they coincide.
@@ -801,27 +846,23 @@ no answers.
 2. Are y = b and z = b?
 3. Are y = c and z = b?
 
-Writing bc for (a,b,c), questions 1 and 2 leave cb and cc together.
-Questions 1 and 3 instead leave bb and bc together. Even asking both
-conjunctions misses a distinction, since bc and cc answer no to both.
-Thus each fixed pair yields exactly three records. The reason for the
-first two failures also suggests a remedy. Once we know y, we know
-which conjunction can tell us anything about z.
+Write bc for (a,b,c). Questions 1 and 2 leave cb and cc together,
+while 1 and 3 leave bb and bc together. Asking both conjunctions
+leaves bc and cc together because both answer no twice. Each fixed
+pair thus yields exactly three records.
 
-After a yes to question 1 the editor asks question 2, and after a no
-the editor asks question 3. In order bb, bc, cb, cc we get four
-distinct paths, yes–yes, yes–no, no–yes and no–no. A single Boolean
-answer cannot distinguish four assignments, so two questions along
-each path suffice at the least possible worst-case depth. The earlier
-bound of three allows this result but cannot decide it. The saving
-depends on the menu. If the editor can report z on its own, the first
-two coordinates already give a fixed solution.
+Question 1 tells us which conjunction can reveal z. After a yes,
+ask question 2. After a no, ask question 3. In order bb, bc, cb, cc
+the four distinct paths are yes–yes, yes–no, no–yes and no–no.
+One yes or no cannot distinguish four assignments, so the least
+possible worst-case depth is two. The earlier bound of three
+could not settle this. If the editor could report z alone, asking
+for y and z in a fixed order would suffice.
 
-An editor interested only in distinguishing cb from each of bb and
-bc can stop after question 1. Requiring these two distinctions does
-not require the third, between bb and bc. Closing the requirements
-under transitivity would wrongly exclude this solution. A successful
-leaf can therefore leave the origin uncertain.
+To distinguish cb from each of bb and bc, the editor can stop
+after question 1. The end of a branch (a *leaf*) may leave the
+origin uncertain. Closing these requirements under transitivity would
+wrongly demand that the editor also distinguish bb from bc.
 
 If instead the editor needs to distinguish bb from both bc and cb,
 only question 2 succeeds in one step. Replacing it with “Is z = b?”
@@ -830,10 +871,9 @@ cost this editor a second question. The replacement groups bb with cb,
 while questions 1 and 3 both leave bb with bc. Only the conjunction
 of y = b and z = b singles out bb with one answer.
 
-After projection even bc and cb coincide, so any question about the
-projected coordinates alone must fail to distinguish that pair. All
-these choices concern records of hypothetical assignments. They change
-neither the separate grants of `381` nor their consequences.
+After projection bc and cb coincide. No question about the projected
+coordinates alone can separate them. Only the editor’s record is at
+stake here. The two grants of `381` and their consequences stand.
 
 [`Recovery.AdaptiveQuestions`](../../agda/Recovery.agda) decides this
 more general problem for a finite list of permitted questions, a
@@ -863,14 +903,16 @@ It runs with `python3.12 -B -m unittest tests.test_theorem_separating_questions`
 
 ### Can we recover the omission without knowing how the editor read Cyril?
 
-In the closing explanation of *Theotokos* in his second letter to
-Nestorius, Cyril denies that the Word’s divinity took its beginning
-from the Virgin. The [indexed Greek and local gloss](../../sources/catalog.json#L95-L109)
-at `cyril-birth` locate the denial in the phrase τὴν ἀρχὴν τοῦ εἶναι.
-The editor of `431` takes this clause to deny that Mary gave divinity
-its origin. Why leave the very title Cyril is explaining to be proved?
-An editor who also records the title directly would give exactly the
-same answers while the argument is intact.
+Near the end of his second letter to Nestorius, Cyril explains why
+Mary is called *Theotokos*, Mother of God. In doing so he denies
+that the Word’s divinity took its beginning from the Virgin.
+The [indexed Greek and local gloss](../../sources/catalog.json#L95-L109)
+at `cyril-birth` locate the denial in τὴν ἀρχὴν τοῦ εἶναι.
+The editor of `431` records the denial that Mary gave divinity its
+origin, yet leaves the title itself to inference.
+An editor who also granted the title directly would give the same
+answers while the argument was intact. Could a missing premise
+reveal which practice the editor followed?
 
 The [wider mapping](../../sources/04-ephesus/case.json#L4-L23) makes
 the grounds of the title visible. Identity (I) lets us attribute the
@@ -884,13 +926,13 @@ identify the editions. Neither external text was consulted.
 
 The [study of missing premises](../research/grant-bundles.md) tells
 the reader which convention applies and limits what answers survive.
-Here we withhold the convention but give the reader **every signed
-conclusion** after exactly one of the nine premises disappears. Each
-omission admits two assignments. One leaves the title to inference,
-while the other adds it as a direct premise that survives every trial.
-We compare these assignments separately, without pooling them. A
-record contains every derivable sign but no proof histories. A question
-is OPEN within this fragment when neither sign occurs.
+Here we withhold the convention but show **every signed conclusion**
+after exactly one of the nine premises disappears. For each omission
+we try two assignments separately, without pooling their grants.
+One leaves the title to inference. The other adds it as a direct
+premise protected throughout the trial. The reader sees the closure,
+all derivable affirmations and denials, without their proof histories.
+A question is OPEN in this fragment when neither sign occurs.
 
 Among the 18 assignments the computation finds **12 records**.
 None of the nine original premises can be rederived here, so its
@@ -946,20 +988,18 @@ and each of the nine interventions.
 
 ### How much must the editor withhold to expose the grounds of the title?
 
-Withdrawing identity worked because it interrupted the attribution of
-the child’s birth to the Word. Yet an editor might take Cyril to affirm
-the Word’s human birth directly. On that reading, even a reader who
-cannot establish the identity still has the premise needed alongside
-divinity. What would now distinguish an editor who infers the title
-from one who also grants it outright?
+Withdrawing identity interrupted the attribution of the child’s
+birth to the Word. But suppose an editor reads Cyril as affirming
+the Word’s human birth directly. Divinity and that birth would
+still establish the title. How could we tell whether the editor
+also granted it outright?
 
-We start afresh with two hypothetical accounts, each granting I, G, B
-and **H**, the Word’s human birth, `born(word,mary,human)`. Only the
-second also grants the title directly, and that grant is protected.
-Both H as a premise and the direct title are editorial additions.
-In the registered `431` both remain conclusions. The trial uses just
-these local grants, without a book or a prior omission. It leaves the
-reading of the indexed denial of divine origin unchanged.
+Start afresh with two hypothetical accounts granting I, G, B and
+**H**, the Word’s human birth, `born(word,mary,human)`. Only the
+second adds the title as a protected grant. In the registered `431`
+both H and the title are conclusions. We use just the local grants,
+without a book or prior omission, and keep the same reading of the
+denial of divine origin.
 
 The [classification of book-free proofs](../../agda/GrantSupports.agda)
 in `MarianTitle` explains why the two accounts initially agree.
@@ -1027,9 +1067,10 @@ python3.12 -B -m unittest tests.test_theorem_separating_questions
 
 ### Which sentences does the proof cover?
 
-In the fork, losing the order of the recipients still leaves a witness
-to the original existential question. To see how far that preservation
-extends, we need to specify what a question may ask of a witness.
+Cyril’s title can survive the loss of one proof because another
+route remains. In the fork, a question can survive the loss of
+one assignment because another works. Which questions about the
+fork have that guarantee whenever we fold it?
 
 For a fixed signature S, `Conjunctive` takes a set V of variables for
 each sort. A `Witness` assigns **every** variable, even an unused one,
@@ -1038,24 +1079,29 @@ conjunction V contains the quantified variables by sort and the relations
 used have finite arity. Agda also permits infinite variable or port sets.
 The syntax tree is finite.
 
-* `truth` imposes no condition. An `atom` fills each port with a variable
-  of the required sort. Several ports may share a variable.
-* `equal` compares variables of one sort. `named` equates a variable to a
-  constant of that sort. A fresh variable with a name equation can thus
-  stand for a constant in a tuple.
-* Conjunction uses one environment for both branches. `preserve` maps
-  facts by `keep`, equalities by congruence and name equations by
-  congruence followed by `fixed`. Both recursive calls use the same
-  image environment.
+The simplest query, `truth`, imposes no condition. An `atom` fills
+each port with a variable of the required sort, possibly using one
+variable several times. The test `equal` compares variables of one
+sort, while `named` equates a variable to a constant of that sort.
+A fresh variable with a name equation can therefore stand for a
+constant in a tuple.
 
-Thus `transport` works along any homomorphism. Maps both ways suffice
-for the two implications about existence in `equivalent`. The retraction
-equation additionally gives `returns`, pointwise recovery of variables
-starting on the smaller side. This argument also applies to the
-[fourth witness](#check-the-fourth-witness) via `ProductRetract.from-core`.
-Existence of shared patterns neither pools grants nor recovers the
-product’s universal mapping property. The inequality example rules out
-an unrestricted extension. Some individual inequalities may still survive.
+Why can the same x still serve as source for both arrows? The proof
+`preserve` uses one assignment for both halves of a conjunction and
+the same mapped assignment in both recursive calls. The map carries
+facts forward by `keep`. Equal values have equal images by congruence,
+and `fixed` then gives the required equality for a name. Different
+values, however, may have equal images. Some inequalities survive,
+but the last row of the recipient table shows why we cannot promise
+that for all of them.
+
+This proves `transport` along any homomorphism. Maps both ways suffice
+for agreement about existence in `equivalent`. The retraction equation
+adds `returns`, pointwise recovery of variables starting on the
+smaller side. The [fourth witness](#check-the-fourth-witness) is an
+instance via `ProductRetract.from-core`. We can compare solutions
+without pooling grants, even when the smaller model lacks the
+product’s universal mapping property.
 
 ### Does a maker need the powers he employs?
 
@@ -1087,17 +1133,18 @@ out address, audience, execution, product and responsibility. In
 particular, it cannot turn the [execution of punishment at Babel](../history/babel.md#who-takes-responsibility)
 into the making of a component.
 
-What ensures that the second step respects the first? In
-[`Partial.Map`](../../agda/Patterns.agda) a graph assigns at most one
-image to each value of each sort. A composite links x to z exactly
-when some y links them through both graphs. For a tuple to cross,
-every port must have such a path. Take the middle value at each port
-to form a single intermediate tuple. If both maps preserve a predicate,
-the first supplies its fact on this tuple and the second carries that
-fact to the destination (`Partial.preserve`). Thus any predicates
-selected on both legs survive. A missing path leaves the translation
-undefined. If both legs reflect a predicate, the same intermediate
-tuple carries its fact back in reverse order (`Partial.reflect`).
+A partial map may leave a value like the rational part without an
+image. In [`Partial.Map`](../../agda/Patterns.agda) its graph gives
+each value of each sort at most one image. Two maps in succession
+link x to z exactly when some y joins them. If any argument lacks
+such a path, the translation of the tuple is undefined.
+
+Otherwise the middle values at all the ports form one intermediate
+tuple. For a predicate both maps **preserve**, the first carries
+a fact to this tuple and the second carries it on to the destination
+(`Partial.preserve`). To **reflect** a predicate is to carry a fact
+on the image back to the original tuple. If both maps do so, the
+same middle tuple lets us retrace the steps (`Partial.reflect`).
 
 In `Delegation` only one triple in each scene can bear a fact. Its
 three images are distinct and exhaust the target, so even the inverse
@@ -1177,16 +1224,18 @@ equality in C. Conversely, the two equalities reduce the composite
 to z. This test applies separately to every value of an assignment.
 
 In `square-to-edge`, q takes the first coordinate and j repeats it,
-while p and i are the fork projection and inclusion above. The target
-(b,c) passes the test in the fork because b survives, but repeating b
-loses c. The target (c,c) passes only the test in the square because
-the fork sends c back to b. Both yield (b,b) for different reasons.
-The diagonal can still move the vertex (b,c) when generation and
-procession have separate predicates, although that pair then ceases
-to be an edge target. The second loss requires a further freedom.
-Sending c to b in the fork would destroy the procession fact under
-the separate predicates of `381`, or move a named recipient if both
-names were retained.
+while p and i project the fork onto the edge and include it again.
+Compare the readers who chose (b,c) with those who chose (c,c).
+For (b,c) the loss comes immediately. Taking b forgets the second
+choice, though b itself survives the trip to the edge. For (c,c)
+repeating the first choice would recover both. Only the trip to
+the edge changes c to b. Both pairs return as (b,b).
+
+The two losses depend on different editorial decisions. Even with
+separate predicates the diagonal moves the vertex (b,c), though it
+then ceases to be an arrow target. Folding c onto b in the fork
+would destroy the procession fact under the separate predicates
+of `381`, or move a named recipient if both names were retained.
 
 The intermediate fork itself shows why a retraction need carry no
 minimality certificate. It retracts from its square even though sending
@@ -1254,15 +1303,17 @@ Conversely, `minimal→no-fold` needs no finiteness. Injectivity cancels
 the outer e in e(e(x)) = e(x). Given a retraction onto the finite
 model, `certify` supplies the missing minimality field.
 
-A successful fold and an exhausted search answer different questions.
-With vertices in the order a, b, c, d and only a named, `search_core`
+With vertices ordered a, b, c, d and only a named, `search_core`
 has made one reduction after nine visits but reports truncation.
-The tenth visit completes the check on the remaining edge a → b.
-Stopping early leaves open whether some unvisited branch contains
-another fold. Agda proves the criterion conditional on exclusion of
-all such maps. It does not verify Python’s enumeration, pruning or
-budget accounting. Nor does minimality restore the assignments lost
-on the way to the edge, or give it the product’s universal property.
+An unvisited branch might still contain a fold. The tenth visit
+completes the check on the remaining edge a → b. Agda proves the
+criterion assuming all proper folds have been excluded. Python’s
+enumeration, pruning and budget accounting remain outside that proof.
+
+Back in the readers’ fork, one edge suffices to show that someone
+receives an arrow from the Father. Proving that the record cannot
+shrink further restores neither the second reader’s choice of the
+Spirit nor the product’s universal mapping property.
 
 ### Reproducing the query check
 
