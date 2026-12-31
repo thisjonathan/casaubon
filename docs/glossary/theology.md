@@ -1,9 +1,7 @@
 # A reader’s glossary of theology
 
-What does it mean to call Mary the *Mother of God*? In the dispute at
-Ephesus, a title for Mary carried a claim about Jesus. The question
-was who had been born. Many of the disputes in Casaubon turn on a
-similar shift between an everyday question and a technical word.
+How could Mary be the *Mother of God* if God had no beginning?
+At Ephesus, the answer turned on who the child was.
 
 | Question | Terms |
 | --- | --- |
@@ -16,41 +14,45 @@ similar shift between an everyday question and a technical word.
 
 ### The Word
 
-The **Word** (Greek *Logos*) is a name for the Son of God. When a
-passage says that the Word became human, it is speaking about Jesus.
-The **Incarnation** is the teaching that the Son took on human life,
-including a human body and mind. [Gregory of Nazianzus](../studies/12-gregory.md)
-asks why it matters that Christ could think with a human mind.
+The **Word** (Greek *Logos*) is a name for the Son of God.
+The teaching that the Son became human in Jesus, taking on a
+human body and mind, is called the **Incarnation**. For
+[Gregory of Nazianzus](../studies/12-gregory.md), the mind matters
+because Christ could heal the human mind only if he took one on.
 
 ### Theotokos
 
-*Theotokos* (Θεοτόκος) means “God-bearer”. This title for Mary is often
-translated **Mother of God**. How can God have a mother? For Cyril of
-Alexandria, the child Mary bore was the eternal Son himself. His
-human life began with her, while his divinity had no beginning.
-That distinction in [Cyril’s letter](https://www.newadvent.org/fathers/3810.htm)
-is the heart of the [study of Ephesus](../studies/04-ephesus.md).
+The Greek title *Theotokos* (Θεοτόκος) means “God-bearer” and is
+often translated **Mother of God**. For Cyril of Alexandria,
+the title identifies the child Mary bore as the eternal Son himself.
+As [Cyril’s letter](https://www.newadvent.org/fathers/3810.htm) to Nestorius
+explains, his human life began with her, while his divinity had no
+beginning. That distinction lies at the heart of the
+[dispute at Ephesus](../studies/04-ephesus.md).
 
 ### The Passion
 
-The **Passion** means the suffering and death of Jesus. The phrase
-*in the flesh* tells us in what respect he suffered. Cyril can say
-that the Word suffered because the suffering was his own, and that
-he suffered in his humanity. **Impassibility** is the inability to
-suffer. A writer can affirm divine impassibility while attributing
-real human suffering to Christ.
+The **Passion** is the suffering and death of Jesus. For Cyril,
+the child Mary bore and the man who suffered on the cross are
+the same person, the Word. Yet Cyril also holds that God in his
+divinity cannot suffer. He reconciles this teaching of divine
+**impassibility** with the reality of Christ’s suffering by saying
+that the Word suffered *in the flesh*, as a human being.
 
-Being *capable* of suffering and *having suffered* are different
-claims. Whether Gregory’s words warrant the second makes a difference
-to the [triangle of agreements](../research/agreement-topology.md).
+Gregory calls Christ *capable* of suffering in the flesh. That
+alone leaves open whether he *did suffer*. One side of the
+[triangle of agreements](../research/agreement-topology.md)
+depends on whether Gregory’s wider argument lets us cite him
+alongside Cyril for the event itself.
 
 ## What do “one” and “three” count?
 
 ### The Trinity
 
-The Christian doctrine of the **Trinity** holds that the Father,
-the Son and the Holy Spirit are three distinct persons who share
-one divine being. **Essence** (Greek *ousia*) names what they share.
+The Father, the Son and the Holy Spirit are three distinct persons
+who share one divine being. This is the Christian doctrine of the
+**Trinity**. **Essence** (Greek *ousia*) names what they share.
+
 When the [creed of Nicaea](https://www.papalencyclicals.net/councils/ecum01.htm)
 calls the Son **consubstantial** (*homoousios*) with the Father, it
 means that they have the same divine essence.
@@ -62,70 +64,78 @@ person, such as the Father or the Son. This is the sense behind
 the expression **personal subsistence**. The same Greek word can
 also refer to the divine being the persons share.
 
-That explains a surprising exchange [at Alexandria in 362](../studies/02-hypostasis.md).
-Those who said “three hypostases” counted Father, Son and Spirit.
-Those who said “one hypostasis” counted their common essence.
-[The account of the meeting, §§5–6](https://www.newadvent.org/fathers/2818.htm),
-preserves the questions that brought the difference to light.
+[At Alexandria in 362](../studies/02-hypostasis.md) the bishops
+asked each party what it counted. In [the account of the meeting, §§5–6](https://www.newadvent.org/fathers/2818.htm),
+those who said “three hypostases” counted Father, Son and Spirit
+and denied that they meant three gods. Those who said “one hypostasis”
+counted the one divine essence. Each party accepted the other’s
+explanation. Whether each also adopted the other’s count is harder
+to tell.
 
 ### Begetting and procession
 
-**Begetting** names the Son’s relation of origin to the Father.
-At [Nicaea](../studies/01-nicaea.md) the bishops drew a distinction
-between a father begetting a son and a maker creating something.
+At [Nicaea](../studies/01-nicaea.md) the bishops distinguished a
+father’s relation to his son from a maker’s relation to what he
+makes. They called the Son’s origin from the Father **begetting**
+and expressly denied that the Father created him.
+
 **Procession** names the Holy Spirit’s eternal origin. A **principle**
-here means a source. If a text names both Father and Son, has it
-named two sources? [The debate over procession](../studies/13-procession.md)
-shows why the number of names alone cannot settle the question.
+here means a source. The creed known as the *Quicumque* says
+the Spirit proceeds from Father and Son. Could the two together
+be one source? [The debate over procession](../studies/13-procession.md)
+shows why counting the persons alone cannot settle the question.
 
 ## How can one Christ have two natures?
 
 ### Person and nature
 
-A useful first question about a **person** is *who?* About a
-**nature** (Greek *physis*), it is *what?* In the
-[account given at Chalcedon](../studies/05-chalcedon.md), the one
-who was born of Mary is both divine and human. The **hypostatic
-union** means that divinity and humanity belong to one and the
-same person, Jesus Christ.
+*Who was born of Mary?* The [account given at Chalcedon](../studies/05-chalcedon.md)
+names one **person**, Jesus Christ. *What is he?* Both divine and
+human. These are his two **natures** (Greek *physis* in the singular).
+Their union in one and the same person is called the **hypostatic
+union**.
 
 ### Fusion
 
-**Fusion** is Casaubon’s term for a blending of divinity and humanity
-that erases the distinction between them. When Chalcedon speaks of
-union **without confusion**, the concern is mixture. When it says
-**without division**, the concern is splitting Christ into two
-separate subjects, as though one did the divine things and someone
-else did the human things.
+Chalcedon says that Christ’s two natures are united **without confusion**.
+Each retains its own features. Casaubon calls a blending that
+erases the distinction **fusion**. The council’s words **without
+division** guard against splitting Christ into two persons, as
+though one did the divine things and someone else did the human things.
 
-Does “one incarnate nature” imply fusion? A writer might be
-emphasizing that Christ is one. Another reader might hear a claim
-about how many natures he has. The [study of “one nature”](../studies/06-one-nature.md)
-compares both readings with the idea of a mixture. The distinction
-matters when reading [Constantinople II, anathemas 7–8](https://www.papalencyclicals.net/councils/ecum05.htm).
+A writer who says “one incarnate nature” might be stressing
+that Christ is one or counting exactly one nature. Neither reading
+by itself says that humanity and divinity have blended. The
+[study of “one nature”](../studies/06-one-nature.md) compares all
+three readings. In [Constantinople II, anathemas 7–8](https://www.papalencyclicals.net/councils/ecum05.htm),
+the council warns both against using the distinction to divide
+Christ and against using his unity to justify a mixture.
 
 ### Will and operation
 
-A **natural will** is the capacity to will that belongs to a nature.
-An **operation** is an activity, an exercise of a power to act.
-To ask whether Christ has a human will as well as a divine will is
-one question. To ask whether the two ever conflict is another.
-[Constantinople III and Cairo](../studies/07-wills.md) give us a way
-to ask how two wills can agree in one person.
+Our capacity to intend something is part of being human. A
+capacity of this kind, belonging to a nature, is called a
+**natural will**. An **operation** is an activity, the exercise
+of a power to act.
+
+At Constantinople III the bishops say that Christ’s human will
+follows his divine will. The word *follows* distinguishes two
+wills even as it describes their agreement. Of the passages
+compared in [Constantinople III and Cairo](../studies/07-wills.md),
+only the Cairo agreement also counts one **personal will**, the
+will of the person who acts.
 
 ## Councils and creeds
 
 A **council** is an assembly of bishops. A **creed** is a statement
 of what a community believes. An **anathema** is a formal condemnation.
-This matters when reading a quotation. The words “he was not” appear
-in both [Arius’s letter and the text of Nicaea](../studies/01-nicaea.md).
-Arius uses them to make a claim about the Son. The council repeats
-the claim in order to reject it.
+The words “he was not” appear in both [Arius’s letter and the text of Nicaea](../studies/01-nicaea.md).
+Arius says that before the Father begot the Son, the Son did
+not exist. The bishops repeat the claim in an anathema to reject it.
 
 In Casaubon a **witness** is a selected text or passage. The name
 “Cyril” in a diagram may stand for just one of his twelve anathemas.
-A silence in that passage can coexist with an explicit statement
-elsewhere in the same work.
+What he leaves unsaid there he may say explicitly in another.
 
 [Studies by question](../studies/README.md) · [Historical sequence](../history.md) ·
 [How Casaubon represents these terms](README.md)
