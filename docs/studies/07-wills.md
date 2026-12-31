@@ -445,107 +445,105 @@ such points is a different matter.
 
 ### How much of the *Exposition* must we cite?
 
-Cairo §8 gives us one acting subject and two natural wills in
-one passage. To cite the *Exposition* for both counts we must
-first go back to the confession following the five synods for
-the subject, then forward to the clauses on natural volitions
-for the wills.
+Cairo §8 gives us one acting subject and two natural wills in a
+single passage. Where in the *Exposition* can we point to both?
+On the editor’s reading we need two citations. The confession
+following the five synods names the subject and the later clauses
+on natural volitions count the wills. The local mapping preserves
+no wording of the transition to tell us how much of the earlier
+confession the later clauses take for granted.
 
-This change of citation occurs **between answers**. Under the
-[registered rules](../../casaubon/corpus.py) the earlier passage
-yields ten affirmations and denials, the later eight, with none
-in common. Together they yield precisely those eighteen. Even
-a second route to an old conclusion could have required both
-passages, but each conclusion has just one minimal set of premises,
-a single grant. One citation always suffices for any one answer.
+Under the [registered rules](../../casaubon/corpus.py) we change
+citations **between answers**. The earlier passage yields ten
+affirmations and denials, the later eight, with none in common.
+Together they yield exactly those eighteen. Even a familiar answer
+might gain a second proof requiring both passages, but here each
+answer has just one minimal set of premises, a single grant.
 
-To see what depends on counting the two passages as one witness,
-trace a [three-way comparison with Chalcedon](../research/agreement-topology.md#what-survives-every-exact-presentation).
-Begin with [Chalcedon’s final confession](../../sources/catalog.json#L156-L173)
-and keep Cairo intact. Chalcedon and Cairo §§4–5 reject division.
-Cairo §8 and the later passage of the *Exposition* count two
-natural wills. To get back to Chalcedon we need the earlier passage
-of the *Exposition*. Like Chalcedon it counts two natures and so
+What difference can it make, then, to count the whole council as
+one witness? Trace a [three-way comparison with Chalcedon](../research/agreement-topology.md#what-survives-every-exact-presentation).
+[Chalcedon’s final confession](../../sources/catalog.json#L156-L173)
+and Cairo §§4–5 both reject division. Staying with Cairo, we can
+turn to §8 for the two natural wills it shares with the later
+passage of the *Exposition*. To return to Chalcedon we need the
+earlier passage. Like Chalcedon it counts two natures and so
 rules out exactly one.
 
-These three agreements form the sides of a triangle. The
-[calculation](../../tests/test_warrant_scope_681.py) draws a side
-only when its two witnesses share the premises of a proof. A
-missing side makes the circuit **absent**. A proof common to three
-witnesses fills their triangle. A complete circuit is a **boundary**
-if such triangles can fill it, and **nonzero** if no collection of
-them can. The last two columns count independent unfilled loops
-across the whole collection, first with the council split into two
-passages (23 witnesses), then with it reunited (22).
+The [calculation](../../tests/test_warrant_scope_681.py) draws a side
+of a triangle whenever two witnesses share the premises of a proof.
+A missing side makes the circuit **absent**. A proof common to all
+three fills the triangle. A complete circuit is a **boundary** if
+one or more such triangles can fill it, and **nonzero** if no
+collection of them can. With Cairo whole, the last two columns
+count independent unfilled loops across the collection before and
+after we reunite the council passages (23 witnesses, then 22).
 
 | Questions | Earlier passage | Later passage | Whole council | Loops before | Loops after |
 | --- | --- | --- | --- | --- | --- |
 | Three questions | absent | absent | nonzero | 0 | 1 |
 | Add one subject | boundary | absent | boundary | 0 | 0 |
 
-The two absences in the first row have opposite causes. The
-earlier passage lacks the side to Cairo and the later lacks the
-side to Chalcedon. To see how the [merger theorem](../research/agreement-topology.md#which-loops-survive-a-merger)
-applies, draw the same agreements a second way. Make the proofs
-the points and join two when a witness supplies both. Chalcedon
-connects the argument from two natures to the denial of division,
-and Cairo connects that denial to the count of wills. Only when
-we reunite the council passages does one witness connect the ends
-of this path, creating one loop.
+The two absences in the first row have opposite causes. The earlier
+passage lacks a side to Cairo, the later one a side to Chalcedon.
+The [merger theorem](../research/agreement-topology.md#which-loops-survive-a-merger)
+explains why reuniting them creates one loop. Draw a point for each
+proof and join two points when one witness supplies both proofs.
+Chalcedon connects the argument from two natures to the denial of
+division, and Cairo connects that denial to the count of wills.
+Only the reunited council connects the ends of this path.
 
-Now keep the council whole and separate the Cairo passages. On the
-editor’s reading, §8 alone supplies both will counts, two natural and
-one personal. Indeed, for every conclusion from Cairo, each minimal
-set of premises fits within a single passage. The difficulty comes
-when we ask for one citation to sustain two agreements. With
-Chalcedon’s [full confession](../../sources/05-chalcedon/case.json#L11-L25),
-§§4–5 reject division and §8 counts one subject. Neither passage
-supplies both agreements with Chalcedon.
+In “Add one subject” we ask one more question of the same passages.
+The earlier passage, Cairo §8 and Chalcedon’s
+[full confession](../../sources/05-chalcedon/case.json#L11-L25)
+all identify one acting subject. That shared grant fills the
+triangle even before the merger. The two zeros tell us that no
+unfilled loop remains. To see which citation completes the circuit
+we need the first two results in the row. The later passage still
+lacks a side to Chalcedon.
 
-The [same test](../../tests/test_warrant_scope_2014.py) explains why,
-on the original three questions, the loop survives only when both
-documents are whole. At Cairo we must move from the denial of division
-in §§4–5 to the two natural wills in §8 to reach the council. At the
-council we must move from those wills back to the two natures to
-return to Chalcedon. Allowing each witness its own proof of an answer
-leaves both breaks in the route exactly where they were.
+Now keep the council whole and separate the Cairo passages.
+On the editor’s reading §8 alone supplies both will counts, two
+natural and one personal. But to reject division we need §§4–5
+and to count one subject we need §8. Neither passage supplies
+both agreements with Chalcedon, though every minimal set of
+premises for any one Cairo conclusion fits within a single passage.
 
-A reader might object that an editor’s division of the *Exposition*
-has no force within a continuous profession of faith. If the earlier
-confession governs the later clauses, which part of it does the work?
-In two hypothetical readings we let the later passage draw on one
-earlier count at a time, leaving the earlier passage intact. We compare
-the later passage with §8 alone for one subject and two natural wills,
-then with Cairo as a whole and Chalcedon for the original circuit.
+On the original three questions the [same test](../../tests/test_warrant_scope_2014.py)
+shows that the loop survives only when both documents are whole.
+Cairo connects the denial of division to the two natural wills
+and the council connects those wills to the two natures. Each
+connection takes two passages, even when we let each witness
+prove its answer in its own way.
+
+A reader might object that the editor’s division has no force
+within a continuous profession of faith. In two hypothetical
+readings of the *Exposition* we let the later clauses draw on
+one earlier count at a time, leaving the earlier passage intact.
+This time we change the premises available for an answer. We ask
+whether the later passage alone can match §8 on one subject and
+two natural wills, then whether it can complete the original
+circuit with Cairo as a whole and Chalcedon.
 
 | Earlier count available in the later passage | Both counts with §8? | Circuit through the later passage | Loops among 23 witnesses |
 | --- | --- | --- | --- |
 | `count(subjects,one)` | yes | absent | 0 |
 | `count(natures,two)` | no | nonzero | 1 |
 
-The later passage already counts two natural wills. Give it the
-single subject and we can cite it for both counts alongside §8.
-Give it the two natures instead and we can rule out a single nature
-alongside Chalcedon, completing the circuit. To decide which count
-carries forward we would need the transition into the clauses on
-willing. Does it refer back to the person confessed, to the
-distinction of natures, or to both? The local mapping records
-the counts separately and preserves no wording of that transition.
-
-The row headed “Add one subject” leaves the passages as mapped
-and adds a question about one subject. The earlier passage shares
-that answer with §8 and the [wider Chalcedonian confession](../../sources/05-chalcedon/case.json#L11-L25).
-That single grant fills the triangle even before the merger. The
-later passage still lacks a side to Chalcedon, so the two zeros
-conceal a difference between citations. All three witnesses agree
-on **who acts**, even though only two of them count wills.
+Since the later passage already counts two natural wills, carrying
+forward the single subject gives us both agreements with §8.
+Carrying forward the two natures instead lets us rule out a single
+nature alongside Chalcedon and close the circuit. To choose between
+these readings we would need to see how the *Exposition* introduces
+the clauses on willing. Does it refer back to the person confessed,
+to the distinction of natures, or to both?
 
 ## Must the unit change between witnesses?
 
-Suppose we put the council’s two natural wills beside Cairo’s one
-personal will. The qualifiers give us good reason to choose those
-passages, but did the witnesses give different answers to the same
-question?
+The [wider Chalcedonian confession](../../sources/05-chalcedon/case.json#L11-L25),
+Constantinople III and Cairo agree on **who acts**. Only the last
+two count wills. The council’s emphasis on nature and Cairo’s
+reference to the person invite us to set two natural wills beside
+one personal will. Have we asked both witnesses the same question?
 
 Here each document stands alone, with all its own grants and no
 reader commitments. In [`Separation.agda`](../../agda/Separation.agda#L81-L115),
