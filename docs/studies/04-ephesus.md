@@ -262,36 +262,43 @@ a denial of the title.
 
 ### Could we cite §2 alone?
 
-Suppose we accept *Explicit identity* and want to quote Cyril for
-the claim that the Word suffered in the flesh. A reader of §2 alone
-has the child’s suffering (H). The [passage on union and
-birth](../../sources/04-ephesus/case.json#L8-L22) gives us the missing
-identification (I) and already suffices for Mary’s title. The passage
-on one Son gives us neither I nor H. Only by reading across passages
-can we attribute the child’s suffering to the Word (P).
+On the *Explicit identity* reading, we can cite the [passage on union
+and birth](../../sources/04-ephesus/case.json#L8-L22) alone for Mary’s
+title. We need it again at the passion. While §2 tells us that the
+child suffered (H), only the birth passage identifies him with the
+Word (I). The passage on one Son supplies neither premise. This is
+an instance of the [supplier theorem](../research/theory.md#one-theorem-about-all-selections).
+Joining the passages lets us infer by **passion** that the Word
+suffered in the flesh (P). No other conclusion requires that
+we read across passages.
 
-This is an instance of the [supplier theorem](../research/theory.md#one-theorem-about-all-selections).
-Both premises of **passion** come from passages that cannot establish
-P alone. Joining the three passages adds just this one conclusion
-to what they establish separately.
+We can now cite two works by Cyril for the same conclusion. In
+[Anathema XII](#cyril12--cyril-of-alexandria-twelve-anathemas) he
+names the Word as sufferer outright, whereas in the letter he starts
+from the suffering of the child. To share a proof, both texts would
+have to supply the same starting premises.
 
-Four other witnesses, each a text as the editor reads it, now agree
-with the letter on P. Cyril’s Anathema XII and Gregory’s Letter 101
-grant P directly. Leo’s Letter 28 and [Constantinople II, Anathema
-10](../../sources/06-one-nature/case.json#L31-L34) give us the
-crucifixion from which we infer it. Yet none supplies both I and H.
-To share a proof, two witnesses must each supply the same sufficient
-premises. Since I and H form the only minimal set requiring two
-passages, joining the passages gives the letter **no new proof in
-common**. All 37 shared [minimal sets of premises](../research/common-ground.md#when-can-an-editor-use-the-old-groups-alone)
+Three other texts, as the editor reads them, also bear witness to
+the Word’s suffering. In [Gregory’s Letter 101](../../sources/catalog.json#L175-L189)
+the editor takes the wider argument to affirm the event directly,
+though the adjective alone describes only a capacity for suffering.
+Leo’s Letter 28 and
+[Constantinople II, Anathema 10](../../sources/06-one-nature/case.json#L31-L34)
+allow us to infer suffering from crucifixion, a premise absent from
+Cyril’s letter.
+
+None of the four supplies both the child’s identity (I) and his
+suffering (H). Together these form the
+only [minimal set of premises](../research/common-ground.md#when-can-an-editor-use-the-old-groups-alone)
+requiring two passages of Cyril’s letter. Removing either premise
+breaks the argument. Joining the passages thus adds four agreements
+but **no new proof in common**. All 37 previously shared minimal sets
 survive, counting each partner and each affirmation or denial separately.
-A set is minimal if removing any premise breaks the argument.
 
-Perhaps §2 itself identifies the child with the Word, or even names
-the Word as sufferer. The [comparison with all 21 other witnesses](../../tests/test_warrant_scope_431.py)
-keeps all the letter’s premises and tries adding I or P to §2 alone.
-An agreement counts as new if no single passage already establishes
-the point.
+Perhaps §2 itself identifies the child with the Word (I) or names
+the Word as sufferer (P). The
+[comparison with all 21 other witnesses](../../tests/test_warrant_scope_431.py)
+keeps every premise of the letter and adds I or P to §2 alone.
 
 | Premises for the passion in §2 | P from §2 alone | Agreements gained by joining passages | Witnesses sharing a proof of P with the letter |
 | --- | --- | --- | --- |
@@ -299,28 +306,23 @@ the point.
 | H and I | `SUPPORTED` | 0 | None |
 | H and P | `SUPPORTED` | 0 | Cyril12, Gregory101 |
 
-Either addition lets us cite §2 alone without changing what the whole
-letter establishes. Why does only the last row let us cite a common
-proof? Repeating I brings the whole argument into §2, but
-[Anathema XII](#cyril12--cyril-of-alexandria-twelve-anathemas)
-still lacks H. Giving §2 the direct attribution P lets a reader point
-to the same assertion in both texts. Gregory joins Cyril here only
-if we take [Letter 101](../../sources/catalog.json#L175-L189) to
-affirm the event. The adjective alone describes a capacity for
-suffering. Leo and the council still rely on crucifixion, a premise
-absent from all three readings of the letter.
+Both zeros mean that §2 alone now accounts for all four agreements.
+Repeating the identification brings the whole argument into §2, but
+the anathema still lacks H. Only a direct attribution gives us the
+same assertion to cite in both works by Cyril and, on the stronger
+reading, in Gregory. Leo and the council still rely on crucifixion.
 
-The choice turns on how §2 names the sufferer and whether that
-identification depends on an earlier passage. Our excerpt from the
-closing explanation of Mary’s title concerns the origin of divinity
-and cannot settle either point.
+All three readings leave the conclusions of the whole letter intact.
+To choose among them we would need to see how §2 names the sufferer
+and whether it relies on the earlier identification. Cyril’s closing
+denial about the origin of divinity cannot tell us that.
 
 ### How much of the letter must we cite for the whole comparison?
 
-Even if we can cite one passage for each point of agreement, we may
-need a different passage for the next point. Take
-[Nestorius’s reply](../../sources/04-ephesus/case.json#L25-L36).
-Cyril’s discussion of union and birth (B) covers two points the
+One passage may suffice for a single claim. To preserve everything
+we can prove from premises Cyril shares with
+[Nestorius’s reply](../../sources/04-ephesus/case.json#L25-L36),
+we need two. Cyril’s discussion of union and birth (B) covers two points the
 letters share. The Word is God, and Mary did not bear him in his
 divinity. To include their shared denial of suffering in his divinity,
 we also need §2 (S). **The shortest citation is BS.**
