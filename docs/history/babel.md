@@ -12,10 +12,12 @@ says that *he* created one. Here we cannot tell whether it matters
 that the singular comes **after** the invitation or simply that it
 comes **near** it. Babel lets us tell the two readings apart.
 
-Neither reading tells us what those who hear the invitation actually
-do. That is the point of the third proposal. All three are ways we
-can compare the replies without assuming that one interpreter
-learned the argument from another.
+Even a reader satisfied that one God created humanity might still
+wonder what part, if any, those he addressed took in the making.
+If an invitation gives its hearers a share in the work, we should
+be able to say what God’s hearers do at Babel too. We can compare
+all three proposals without assuming that one interpreter learned
+the argument from another.
 
 | Proposed reading of Genesis 1 | Prediction for a second divine plural |
 | --- | --- |
@@ -34,12 +36,11 @@ can set two forms of *descend* side by side.
 
 The first two rows give the citations in the Babylonian Talmud,
 [*Sanhedrin* 38b](https://sugya.org/sanhedrin/38b). In the third
-we substitute the scattering. The [local record](../../casaubon/plurals.py)
-limits the comparison to the singular actions in the table. We compare
-each with the **first** verb of the invitation in the English renderings
-here and in the [creation note](divine-plurals.md). We chose a limit
-of two verses in either direction for “nearby” to include both
-recorded replies.
+we substitute the scattering. Following the [local record](../../casaubon/plurals.py),
+we compare only the singular actions in the table with the **first**
+verb of each invitation, using the English renderings here and in the
+[creation note](divine-plurals.md). We chose a limit of two verses
+in either direction for “nearby” to include both recorded replies.
 
 | Reply to the plural | Singular selected | Later | Nearby | Same verb |
 | --- | --- | --- | --- | --- |
@@ -62,14 +63,21 @@ singular possessive, the word that tells us whose image the human
 bears. Only the verb enters our comparison. The note records no
 choice by Samlai at Babel.
 
-Suppose all we knew of the reply in *Sanhedrin* was that it cited
-a nearby verse. Could we still tell which way the rabbis looked?
-This is a simple instance of the
+Our measure of nearness would soon fail if we applied it to every
+plural in *Sanhedrin*. The next example after Babel reaches
+back four verses from Genesis 35:7 to 35:3, pairing revelation with
+an answer to distress. There the narrator reports what happened.
+Extending a rule for divine invitations to the narrator’s own words
+would need an argument.
+
+Even at Babel, a report that the rabbis cited a nearby verse would
+leave us unable to tell which way they looked. The descent and the
+scattering would give us the same report, though one looks back
+and repeats *descend* while the other looks ahead and changes the
+verb. This is a simple instance of the
 [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions).
-Both Babel choices would give us the same report, though one looks
-back and repeats *descend* while the other looks ahead and changes
-the verb. Direction alone would identify the citation here because
-we have just one candidate on each side. With two on the same side
+Direction alone would identify the citation here because the table
+has just one candidate on each side. With two on the same side
 we would need more.
 
 The [offline comparison](../../tests/test_warrant_verse_order.py)
@@ -79,8 +87,9 @@ looked back, though we could no longer compare the verbs. If instead
 we lost the citation, neither rendering could tell us which verse
 the rabbis chose.
 
-But the invitation continues. [Verse 7](https://mechon-mamre.org/p/pt/pt0111.htm)
-also says וְנָבְלָה (“let us confound”), proposing to confuse the
+If we read to the end of [verse 7](https://mechon-mamre.org/p/pt/pt0111.htm),
+we find a reason to look beyond the scattering. God goes on to
+say וְנָבְלָה (“let us confound”), proposing to confuse the
 builders’ speech. Two verses **later** the narrator says בָּלַל
 (“he confounded”, v. 9). Once we include this pair, left out of the
 table, each plural has a matching singular exactly two verses away.
@@ -89,30 +98,28 @@ and answers with the earlier descent. The choice alone cannot tell
 us whether the rabbis preferred the opening verb of the invitation
 or the earlier of the two matches.
 
-The next example in the same discussion reaches back four verses
-from Genesis 35:7 to 35:3, pairing revelation with an answer to
-distress. That reply falls outside our definition of nearby. But
-here the plural occurs in a report of what happened. Extending a
-rule for divine invitations to the narrator’s own words would need
-an argument.
+Whichever reason we favour, the earlier descent comes too soon
+to tell us who took up the invitation. The change from *descend*
+to *confound* gives us a further difficulty. Even if those whom God
+addressed went down with him, they might have taken no part in
+confusing the builders’ speech.
 
 ## Who takes responsibility?
 
-What if someone accepted the invitation to descend but took no
-part in confusing the builders’ speech? In [*Jubilees* 10:22–25](https://summascriptura.thebookofenoch.info/html/Jubilees_RHC.html)
-those whom God addresses go down with the Lord. When the story turns
-to the confusion of languages, the subject is singular again. We can
-follow the companions all the way down and still be unsure whether
-they take any part in the punishment.
+In [*Jubilees* 10:22–25](https://summascriptura.thebookofenoch.info/html/Jubilees_RHC.html)
+those whom God addresses do go down with the Lord. Yet when the story
+turns to the confusion of languages, the subject is singular again.
+We lose sight of the companions just when we want to know whether
+they helped inflict the punishment.
 
 [Philo, *On the Confusion of Tongues* §§168–171, 175–182](https://www.earlychristianwritings.com/yonge/book15.html)
 brings the speeches at creation and Babel together with Genesis 3:22.
 For Philo the one ruler entrusts different tasks to different powers.
-At §§180–182 he assigns the execution of punishment to others so that
-God remains the source of good. It might seem to follow that punishment
-must always be evil. Yet §171 allows that correcting wrongdoing can
-itself do good. Philo’s reason for choosing who should inflict the
-penalty leaves open what good it might do the builders.
+In §§180–182 Philo assigns the execution of punishment to others
+so that God remains the source of good. It might seem to follow
+that punishment must always be evil. Yet §171 allows that correcting
+wrongdoing can itself do good. Philo’s reason for choosing who should
+inflict the penalty leaves open what good it might do the builders.
 
 [Julian, *Against the Galilaeans* I, Wright pp. 353–359](https://www.tertullian.org/fathers/julian_apostate_galileans_1_text.htm)
 questions the tower story before arguing on its own terms. Although
@@ -147,9 +154,9 @@ would require collation with the printed text (PG 76, col. 724 onward).
 
 Philo and Cyril both invite us to read Babel alongside creation,
 though we cannot recover what either would have predicted from
-creation alone. In *Sanhedrin* the comparison brings out a limit
-of the rabbinic reply. Whatever led the rabbis to choose “he
-descended”, it gives them the very verb of “let us descend” in the
-singular. It also comes too early to show who took up the invitation.
-To say who went on to confuse the builders’ speech takes a further
-argument of the kind Philo gives.
+creation alone. The rabbis in *Sanhedrin* can answer the objection
+about several gods with “he descended”, the very verb of “let us descend”
+in the singular. Even *Jubilees*, which takes the companions all
+the way down, leaves room for doubt about who confused the builders’
+speech. To assign that task to others Philo needs a further reason,
+his concern to keep God the source of good.

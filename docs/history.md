@@ -9,8 +9,9 @@ same thing, one of them would have had to give way.
 
 Could a distinction of senses also reconcile one will in Christ
 with two? The Cairo agreement of 2014 shows how both counts can stand.
-Whether Constantinople III had already given that answer depends
-on what we can attribute to the bishops themselves.
+Whether the bishops at Constantinople III had already given that
+answer depends on what we can attribute to them. Even the presence
+of a few familiar words in a creed can mislead us.
 
 The dates follow the [local source notes](../sources/README.md#reading-order).
 Case numbers identify studies we can replay in Casaubon. Neither
@@ -83,13 +84,15 @@ to supply the noun *persons*?
 | Three essences | `count(essences,three)` | OPPOSED | OPPOSED |
 | Three personal subsistences | `count(hypostases,three)` | OPEN | SUPPORTED |
 
-Both passages as read here give one essence, which rules out
-three essences because Casaubon treats these counts as exact. Only at
-Alexandria do we have the speakers’ explanation for the second
-row. Reading that technical sense into *tres* would turn OPEN
-into SUPPORTED. Throughout these comparisons OPEN means that the
-selected passages and rules warrant neither the claim nor its denial.
-Tertullian’s views beyond the excerpt remain a separate question.
+Both passages as read here give one essence. Since Casaubon treats
+these counts as exact, one essence rules out three essences
+without telling us how many persons share it. At Alexandria the
+speakers supply that second count. For Tertullian the count of
+three persons remains OPEN. Here and throughout,
+OPEN means that the selected passages and rules warrant neither
+the claim nor its denial. Taking *tres* itself to count personal
+subsistences would turn OPEN into SUPPORTED. Tertullian’s views
+beyond the excerpt remain a separate question.
 
 ```sh
 python3 -m casaubon.readings 'three hypostases' Tert25 362
@@ -166,11 +169,12 @@ files were consulted.
 
 ## 431–553 · Who was born, and in what respect?
 
-At Alexandria three persons shared one essence. For Cyril of
-Alexandria at [Ephesus](studies/04-ephesus.md), what matters is that
-two names belong to one person. Mary’s child is the Word, the
-divine Son. If Cyril calls Mary *Theotokos*, Mother of God, must
-he concede that she gave divinity its beginning?
+At Alexandria in 362 the speakers distinguished the three persons
+from the one essence they share. For Cyril of Alexandria at
+[Ephesus](studies/04-ephesus.md) the difficulty lies in recognising
+one person under two names. Mary’s child is the Word, the divine
+Son. If Cyril calls Mary *Theotokos*, Mother of God, must he
+concede that she gave divinity its beginning?
 
 On our reading of Cyril, changing the name of the person Mary
 bore leaves the manner of his birth untouched. She bore the child
@@ -216,27 +220,36 @@ her? For Cyril the touch shows how Christ’s flesh gives life.
 If even contact with his hand could do so much, what might someone
 expect from receiving his body in the Eucharist?
 
-Here we can follow a later reader taking up Cyril’s very words.
-In the seventh century Maximus the Confessor has to explain how
-Cyril could speak of one activity through command and touch. Does
-*one* name the divine power that restores life by either means, or
-does it include the human act of reaching for the girl?
-[Command and touch](history/command-and-touch.md) follows that
-question through four works attributed to Maximus. The
-[reception of the Fathers](history/reception.md) also asks when
-Leo’s words could authorize a formula of faith.
+For a later reader, much turns on Cyril’s choice of words.
+Where the study of the [reception of the Fathers](history/reception.md)
+asks when Leo’s words could authorize a formula of faith,
+[Command and touch](history/command-and-touch.md) follows the
+use of Cyril’s own words in four works attributed to Maximus
+the Confessor.
+
+What Maximus has to explain in the seventh century is how Cyril
+could speak of one activity through command and touch. Does *one*
+name the divine power that restores life by either means, or does
+it include the human act of reaching for the girl?
 
 ## 680–787 · Whose act is it?
 
-One person speaks and reaches out. Does it follow that he has one
-will? In the [Exposition of Constantinople III](../sources/07-wills/README.md)
-the bishops count two natural activities and two natural wills.
-The human will follows the divine, so their agreement presupposes
-their distinction. Under the rules used here, inferring one personal
+On either reading the same person commands the girl to rise and
+reaches for her hand. Does it follow that he has one will? At
+Alexandria knowing that the essence was one could not tell us
+how many persons shared it. Here we start with one person and
+two natures, but we still have a choice. We can ask about the
+will of the person who acts or count the capacities for willing
+that belong to his natures.
+
+In the [Exposition of Constantinople III](../sources/07-wills/README.md)
+the bishops count two natural activities and two natural wills,
+one human and one divine. The human will follows the divine, so
+their agreement presupposes the distinction between the two
+capacities. Under the rules used here, inferring one personal
 will from one acting subject would take a further premise.
 
-Counting speakers also leaves the question open. In
-[Gregory’s reading of the prayer about the cup](history/speech-and-will.md)
+In [Gregory’s reading of the prayer about the cup](history/speech-and-will.md)
 the Son asks to be spared, yet asks that the Father’s will prevail.
 The prayer distinguishes the speaker from the Father he addresses
 without settling how many capacities for willing the Son himself has.
@@ -280,32 +293,34 @@ turned on whom Mary bore. The selected reply attributed
 to Nestorius accepts *Christotokos* but leaves *Theotokos* open.
 It lacks the premise that Mary bore the Word in his humanity.
 
-The [Cairo statement of 2014](studies/07-wills.md) lets us return
-to the puzzle at Alexandria. How far does distinguishing two senses
-of “one will” take us before we need a second witness? Each column
-gives the answers from one document read on its own.
+When the bishops at Constantinople III say that Christ’s human
+will follows his divine will, can we take that agreement to mean
+“one will”? To see what the [Cairo statement of 2014](studies/07-wills.md)
+adds, we can try both senses of the phrase against each document
+on its own.
 
 | Reading of “one will” | Claim | Constantinople III (`681`) | Cairo (`2014`) |
 | --- | --- | --- | --- |
 | Natural faculty | `count(naturalwills,one)` | OPPOSED | OPPOSED |
 | Will of the acting subject | `count(personalwills,one)` | OPEN | SUPPORTED |
 
-Both witnesses exclude one natural will because each counts two.
-In the council’s column, changing the question to the will of the
-acting subject removes the objection. It still gives us no reason
-to affirm a single personal will. For that we have to move across
-the row to Cairo, where §8 supplies the count directly.
+Both witnesses exclude one natural will because each counts two,
+one for each nature. In the council’s column that objection falls
+away as soon as we ask about the will of the acting subject.
+The selected clauses tell us that one person acts, yet leave
+the number of personal wills open. Cairo §8 supplies that count
+directly, attributing one personal will to the person who acts.
 
 ```sh
 python3 -m casaubon.readings 'one will' 681 2014
 ```
 
 In both tables only the later witness supplies the count in the
-second row. At Alexandria, though, the
-parties themselves explain how one and three can stand together.
-Cairo reconciles one and two within its own account of Christ’s
-will. Reading that reconciliation back into Constantinople III
-would give the council a premise we owe to Cairo.
+second row. At Alexandria the parties themselves explain how one
+and three can stand together. Cairo reconciles one and two within
+its own account of Christ’s will. Reading that reconciliation back
+into Constantinople III would give the council a premise we owe
+to Cairo.
 
 ## Two experiments outside the chronology
 

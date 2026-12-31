@@ -28,46 +28,53 @@ separates the two explanations. Like us, it dies, yet it can bear no blame.
 
 [Rabbi Samlai’s visitors](divine-plurals.md#what-did-the-visitors-hear)
 ask whether “let us make” implies several gods. Samlai points to
-“he created”. That singular answers their objection, yet it would
-fit “I will make” just as well.
+“he created” in the next verse. Does it matter that the singular
+comes *after* the invitation? At [Babel](babel.md) God says
+“let us descend.” Again the next verse offers a singular verb, yet
+the reader in *Sanhedrin* reaches *back* to “he descended”.
 
-After the visitors leave, Samlai’s students ask what he would tell
-*them*. He distinguishes the creation of Adam and Eve from later
+The singular Samlai chose answers the visitors’ objection, yet
+it would fit “I will make” just as well. After the visitors leave,
+Samlai’s students ask what he would tell *them*. He distinguishes
+the creation of Adam and Eve from later
 births, in which a man, a woman and the divine presence take part.
 This explains “let us make” only if the invitation looks ahead to
 the couple’s descendants.
 
-Which plural does the reply explain? In
+There is more than one plural in the invitation. In
 [*Genesis Rabbah* 8.9](https://he.wikisource.org/wiki/בראשית_רבה_ח_ט)
 Samlai repeats *בצלמנו כדמותנו*, “in our image,
 after our likeness”. The same words recur in [22.2](https://he.wikisource.org/wiki/בראשית_רבה_כב_ב)
 when the question concerns Eve and Cain. The formula can explain who
 participates in a birth without identifying whom God addressed.
+
 A [commentary on the parallel discussion](https://www.sefaria.org/Genesis.1.27?with=Quoting+Commentary)
 goes further. On the reading in *Ohr LaYesharim*, the couple of verse
 27 already exists when God speaks the invitation of verse 26. Reversing
 the narrative order lets Adam and Eve answer “let us make”.
 
-At [Babel](babel.md) God says “let us descend.” Again the next
-verse offers a singular verb, yet the reader in *Sanhedrin* reaches
-*back* to “he descended”. Why choose the earlier verb?
-
 ## What counts as a witness?
 
-Combining Samlai’s replies gives us an argument neither audience
-heard in full. Dividing a passage can hide an argument.
+How much of Samlai’s exchange can we cite as one answer? If the
+invitation includes later births, we can put the reply to the
+visitors alongside the explanation of the plural he gives his
+students. We have then assembled an argument neither audience
+heard in full.
 
+Sometimes the words themselves invite us to read across a break.
 “That is the reason why” opens the paragraph on Mary’s titles in the
 [Catholic–Assyrian declaration of 1994](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html).
-What does “that” point to? The [local record](../../sources/04-ephesus/case.json#L37-L50)
+How far back does “that” point? The [local record](../../sources/04-ephesus/case.json#L37-L50)
 keeps the titles with two claims from the preceding paragraph.
 The Word is God and Mary bore him as a human being. Under the
 [editor’s rule](../../casaubon/corpus.py#L76-L77) these claims suffice
-to infer *Theotokos* (“Mother of God”). With the titles alone we
-need the word *Theotokos* itself to reach that conclusion.
+to infer *Theotokos* (“Mother of God”). If we quote the titles alone,
+we need the word *Theotokos* itself to reach that conclusion.
 
-In a [triangle of agreements](../research/agreement-topology.md#what-counts-as-one-witness)
-each pair shares a different claim. The declaration and Nestorius
+Where we begin matters when we ask which earlier writers give us
+the same grounds for a conclusion. At the level of whole documents
+we can trace a [triangle of agreements](../research/agreement-topology.md#what-counts-as-one-witness)
+in which each pair shares a different claim. The declaration and Nestorius
 both accept *Christotokos* (“Mother of Christ”). Nestorius and Cyril
 agree that Mary did not give birth to the Word in his divinity.
 Cyril and the declaration both affirm the union of divinity and
@@ -79,15 +86,20 @@ accepts falls short of union. If the terms are equivalent, all
 three witnesses affirm union.
 
 Keeping Cyril’s distinction, the [comparison](../../tests/test_passage_scale.py)
-asks which agreements survive the move from the premises each passage
-needs to the conclusions of whole documents. With the titles alone,
-Gregory of Nazianzus takes Cyril’s place. He shares *Theotokos* with
-the declaration and the denial of divine suffering with Nestorius.
+asks how much of that agreement we can trace to premises the
+passages need and share. If we begin with the titles alone, the
+declaration still shares *Christotokos* with Nestorius, but the
+union it shares with Cyril lies outside the quotation. Gregory
+of Nazianzus takes Cyril’s place. He shares *Theotokos* with the
+declaration and the denial of divine suffering with Nestorius.
 
-[Where should a quotation begin?](where-to-begin.md) Adding the
-paragraph about Mary’s child makes the explicit title dispensable,
-so the shared proof with Gregory disappears. Only a second step back
-brings union into the passage and restores the loop through Cyril.
+[Where should a quotation begin?](where-to-begin.md) One paragraph
+further back, the account of Mary’s child makes the explicit title
+dispensable. Gregory and the declaration still agree on what to call
+Mary, but Gregory’s passage lacks the grounds for inferring the title
+from the birth. Their shared proof disappears. Only a second step
+back brings union into the quotation and restores the loop through
+Cyril.
 
 In [Why read the next chapter of Vincent?](gregory-and-vincent.md)
 a calculation suggests where to read further. Vincent’s analogy
