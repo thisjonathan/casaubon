@@ -1,8 +1,22 @@
 # Which proofs survive a conversation?
 
-For any two worlds Γ and Δ, a [Script Γ Δ](../../agda/Conversation.agda)
-retains every starting grant at its original voice. For either voice and
-any fixed signed claim, this preserves a derivation through the script.
+A reader of Cyril’s second letter to Nestorius can defend Mary’s
+title *Theotokos*, Mother of God, and then raise an objection to
+it. Suppose the reader goes so far as to deny the title. What
+becomes of the argument for it?
+
+Mary bore a child in his humanity. If that child is the Word,
+the divine Son, then the person she bore is God. As long as the
+reader keeps those premises, every step still works. What changes
+is the verdict, since the reader can now defend both sides.
+
+Call an adopted document or a speaker’s own commitment a **grant**.
+A **world** records which grants each of two speakers, A and B, may
+use. A **signed claim** is an affirmation or a denial. For any
+[Script Γ Δ](../../agda/Conversation.agda) from world Γ to world Δ,
+**every grant in Γ remains available in Δ to the same speaker**.
+Hence for either speaker and any fixed signed claim, every derivation
+at the start can be carried to the end.
 
 ```agda
 scriptInclusion : ∀ {Γ Δ} → Script Γ Δ → (s : Voice) → Inclusion (Γ s) (Δ s)
@@ -12,40 +26,60 @@ preservePool : ∀ {Γ Δ} → Script Γ Δ → Transport (Pool Γ) (Pool Δ)
 sharedToPool : ∀ {Γ p} → Shared Γ p → Derive (Pool Γ) p
 ```
 
-By induction on the script, `commit` and `adopt` retain grants via `old`.
-Reports, answers, joint queries and a whole `within` block preserve the
-input world. Sequencing composes the inclusions. [KnowledgeOrder.transport](KnowledgeOrder.md)
-rebuilds each derivation using the retained grants and the same rules.
+To see why Agda can check the first guarantee, follow one grant
+through a conversation. A new commitment (`commit`) or book
+(`adopt`) keeps the grant as `old`.
+Reports, answers and joint queries leave the world unchanged.
+So does a whole supposition (`within`), since closing it restores
+the world at entry. Joining two stretches of conversation preserves
+the grant through both. This induction gives `scriptInclusion`.
 
-* `Shared Γ p` means each voice derives p independently. Apply
-  `preserveSpeaker` to each proof. The two proofs can use different grants.
-* In `Pool Γ`, each grant has a supplying voice. Keep that voice while
-  transporting the grant. Different leaves of one proof can use different
-  voices. To move a shared conclusion into the pool, either proof suffices.
-  `sharedToPool` chooses A.
+Now follow an argument back to its starting premises, the leaves
+of its proof tree. Since each is still available, we can repeat
+the same inferences. This is how [KnowledgeOrder.transport](KnowledgeOrder.md)
+gives `preserveSpeaker`. If A and B can each prove p independently
+(`Shared Γ p`), repeating the argument for each speaker gives
+`preserveShared`, even when their grounds differ.
+
+Pooling lets us use grants from either speaker in a single proof.
+Either independent proof will do (`sharedToPool` chooses A’s), but
+we can also assemble an argument that neither speaker can make
+alone. In `Pool Γ` each grant names its supplier, so `preservePool`
+can keep the right speaker at every leaf.
+
+A verdict asks two questions. Can we prove the claim, and can we
+prove its opposite? A certificate answers each with a proof or
+with a demonstration that any proposed proof leads to contradiction.
+That demonstration is **constructive negation**. A speaker’s denial
+can coexist with an affirmation, as in the objection to Mary’s title.
+To preserve a verdict we must also account for any missing proofs.
+When proofs travel both ways, we can rule out a new proof by carrying
+it back to where it was impossible. Even this argument assumes we
+know which claim the speaker means.
 
 ## Does the same question survive a change of reading?
 
 In the [local account of Constantinople III](../../sources/07-wills/README.md),
-the human will follows the divine. Their agreement presupposes a
-distinction. Yet if one subject acts, why should a reader hesitate
-to attribute “one will” to him? The [mapping of the Exposition](../../sources/07-wills/case.json)
+Christ’s human will follows the divine. Their agreement presupposes
+a distinction. Yet if one subject acts, why hesitate to attribute
+“one will” to him? The [mapping of the Exposition](../../sources/07-wills/case.json)
 under `681` counts one subject after the summary of the five synods
 and two natural wills in the passage on natural volitions and action.
-To infer one personal will from the first count would already answer
-the question that the [dialogue](../../sources/07-wills/dialogue.txt)
-leaves for Cairo.
+The [dialogue](../../sources/07-wills/dialogue.txt) lets two readers
+ask what each count settles.
 
-A and B deliberately share the council’s clauses. Before A chooses
-a reading, AMBIGUOUS signals that the words still admit two questions.
-A counts natural faculties, so the exact count of two yields a denial
-of `count(naturalwills,one)`. B counts the will of the acting subject.
-Neither sign of `count(personalwills,one)` follows in this fragment.
+A and B deliberately share the council’s clauses so that both can
+draw exactly the same conclusions. That full set of signed conclusions
+is their **closure**. Before A chooses a reading, AMBIGUOUS warns
+that the words still admit two questions. A counts natural faculties,
+so the exact count of two yields a denial of `count(naturalwills,one)`.
+B counts the will of the acting subject. Neither sign of
+`count(personalwills,one)` follows in this fragment.
 [Answers 61 and 66](../../agda/Sessions.agda#L806-L885) therefore give
-OPPOSED and OPEN in a single context. `MeaningResolution.councilSplit`
-in [Interpretations](../../agda/Interpretations.agda) pairs these
-certificates with a proof that the verdicts differ. What changed was
-the claim observed in the same closure.
+OPPOSED and OPEN. `MeaningResolution.councilSplit` in
+[Interpretations](../../agda/Interpretations.agda) pairs the certificates
+with a proof that the verdicts differ. The readers asked different
+questions of the same evidence.
 
 How much of that distinction depends on reading the council alone?
 [OneWill.certified](../../agda/Separation.agda) treats the council and
@@ -66,23 +100,23 @@ neither is present, the premises for excluding one natural will are
 unavailable and the sole documentary affirmation of one personal
 will disappears.
 
-On B’s reading, adding the [Cairo statement](../../sources/07-wills/README.md)
-(`2014`, §8, p. 5) supplies that affirmation directly. Reading the
-council’s one subject as sufficient would make B’s answer SUPPORTED
-before Cairo entered the conversation. The local notes and mappings
-are the basis for this comparison. The linked editions were not consulted.
+B keeps the personal reading and adds the [Cairo statement](../../sources/07-wills/README.md)
+(`2014`, §8, p. 5). B now gets SUPPORTED because the statement
+grants one personal will directly. Inferring that count from the
+council’s one subject would have given B the same answer before
+Cairo entered the conversation. This comparison uses the local
+notes and mappings. The linked editions were not consulted.
 
-The restriction on commitments matters. Suppose a reader of `681`
-also grants two personal wills. The same exclusion rule on that
-axis now makes both answers OPPOSED. This hypothetical agreement
-illustrates a more general test. For any two certified questions in
-one scope, `MeaningResolution.invariant` gives equal verdicts if proofs
-of affirmation can be carried in both directions and proofs of denial
-can be carried in both directions. A proof travels forward, while
-a proof of impossibility uses the reverse map to rule out a proposed
-witness. A signed denial alone gives no such impossibility.
-The [earlier transport law](../../agda/StatusLaws.agda) holds the
-question fixed across scopes. Here the questions themselves can differ.
+A reader of `681` who also grants two personal wills would get OPPOSED
+twice. The rule excluding other counts now applies on both axes.
+This is why the documentary result excludes local commitments.
+
+The [earlier transport law](../../agda/StatusLaws.agda) follows one
+question across different bodies of evidence. For two certified
+questions on the same evidence, `MeaningResolution.invariant` gives
+equal verdicts whenever we can translate proofs of affirmation both
+ways and proofs of denial both ways. The reverse translations let us
+rule out proofs wherever the original certificate rules them out.
 
 The [Python check](../../tests/test_theorem_meaning_resolution.py)
 varies the two documents against an empty background and against all
@@ -155,29 +189,30 @@ to have argued in the same way twice.
 
 ### What may travel between the proofs?
 
-[`Permissions.Program.equivalent`](../../agda/Agreement.agda) already
-allows a static permission to be carried on a rule or supplied as
-a separate premise in one context. Applying it to each work translates
-the proofs individually. To identify exactly what a single policy
-must cover, `Permissions.Readings.pointwise` tracks rule occurrences
-throughout the chosen trees. The sets of texts, atoms and rules are
-arbitrary. Each rule has a finite premise list and a head. Grants
-depend on the text, while a single acceptance predicate on rules
-is fixed independently of derivation. An atom has a finite restricted
-proof in every text exactly when one can choose a local proof tree
-per text whose combined rule occurrences the policy covers.
+A permission lets a reader make an inference wherever its premises
+are available. What must one policy permit if each work is to support
+the same conclusion on its own? Imagine laying out one finite proof tree
+for each work and marking every rule used anywhere in the trees.
+**Each work has a proof under the policy exactly when we can choose
+the trees so that the policy permits every marked rule.**
 
-Forgetting permissions leaves each citation at its original text.
-Following a path to any rule in the tree recovers its acceptance
-from the corresponding step of the restricted proof. Conversely,
-coverage supplies permission at the root and, by extending paths
-through each premise, throughout every subtree. The text index
-stays fixed on descent. This explains why a rule can be licensed
-everywhere even when only one work supplies its premises. The
-[pooling law](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
-allows each work’s full closure to replace its grants when computing
-the pooled answer under fixed rules. It gives no way to send that
-answer back to each contributing work.
+In `Permissions.Readings.pointwise` the texts, claims (atoms) and rules
+can form arbitrary sets. Each rule has a finite list of premises and
+one conclusion. Grants vary by text, while the policy fixes which
+rules are acceptable independently of what can be derived.
+[`Permissions.Program.equivalent`](../../agda/Agreement.agda) lets us
+attach a static permission to a rule or supply it as a separate
+premise in each work.
+
+To recover the marks from finite proofs made under the policy, leave
+each citation in its own text and follow the path to each inference.
+The permission recorded there covers that occurrence. Conversely,
+coverage licenses the final inference and, by extending the path
+through each premise, every inference below it. We never change texts
+on the way. This is where the [pooling law](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+would fall short. Under fixed rules we may replace each work’s grants
+by its closure when computing a pooled answer, but that answer need
+have no proof in a particular work.
 
 In `Permissions.Touch.Trial.criterion` the only routes to efficacy
 are the two-clause argument and the always licensed inference from
@@ -243,30 +278,29 @@ needs positive grounds of its own.
 
 ### Which permissions must be tested together?
 
-`pointwise` tells us whether a given policy covers the proofs. To
-find an unopposed policy we must also ask what else those proofs
-commit the editor to. Let L contain the required rules and U all
-permitted rules, including the undisputed rules in both bounds.
-In the pilot, for example, accepting `power-as-referent` licenses
-the rule `power`, and accepting `broad-exclusion` licenses `scope`.
-For each choice of one positive tree per work, add every rule used
-in those trees to L and close the result under the editorial
-dependencies. Call the resulting policy S. This closure acts on
-permissions. Each work still has its own derivations of signed claims.
+A policy that passes `pointwise` may also license an objection.
+In the pilot, `power-as-referent` licenses `power` and `broad-exclusion`
+licenses `scope`. Under the proposed convention choosing an argument
+that needs `power` also licenses `scope`. We need to check what that
+extra permission lets each work prove.
+
+Let L contain the required rules and U all permitted rules, with the
+undisputed rules in both. Choose one positive proof tree per work.
+Add every rule used to L, then include everything the editorial
+dependencies require. Call the result S. Each work retains its own evidence.
+The closure on permissions must keep the starting rules (extensivity), preserve inclusion when we start
+with more rules (monotonicity) and add nothing on a second application
+(idempotence).
 
 [`Permissions.Policies.Closed.criterion`](../../agda/Agreement.agda)
 proves that **an unopposed closed policy between the bounds exists
 exactly when some such S lies inside U and no work can derive the
-opposite sign under S**. The permission closure must be extensive,
-monotone and idempotent. Extensivity licenses every step of the
-chosen trees, and idempotence makes S closed. Conversely, the local
-proofs under any successful policy give a family of trees. Since
-that policy already contains L and every rule used, monotonicity
-and closedness put S inside it.
-Any proof of the opposite sign under S could therefore be replayed
-at the same text under the successful policy. Its exclusion there
-rules it out here. A signed denial is a proof one could replay.
-Constructive exclusion is a function taking any such proof to absurdity.
+opposite sign under S**. Extensivity licenses the chosen proofs and
+idempotence makes S closed. Conversely, take the trees from any
+successful policy. That policy contains L and every rule used, so
+monotonicity and closedness put S inside it. A denial proved under S
+could then be replayed in the same work under the successful policy,
+contradicting its exclusion there.
 
 In the early works every route to divine reference uses `power`.
 Closing even the smallest such choice therefore licenses `scope`
@@ -286,16 +320,16 @@ reading of the iron and testing each work on its own clauses.
 python3.12 -B -m unittest tests.test_reception_locality tests.test_reception
 ```
 
-Pooling would bypass the early arguments by citing just one later work.
-The Marian title illustrates a different use of a pool, in which each speaker
-supplies something the other lacks.
+Pooling would let just one later work answer for the rest. What
+if no witness can supply the whole argument?
 
 ## Can two open answers predict a joint verdict?
 
-Imagine a reader who sees only A's and B's answers on the Marian title.
-With no grants, both answers are open. The joint answer is open too.
-After A supplies the birth and B supplies the identity and divinity,
-the reader still sees two open answers. Now the pool proves the title.
+Return to Mary’s title. With no grants, neither A nor B can defend
+or deny it. The pool also answers OPEN. Now let A say that
+Mary bore the child in his humanity and B that the child is the
+Word and the Word is divine. Each speaker still answers OPEN.
+Together they can make Cyril’s argument.
 
 [Pooling.noVerdictCombiner](../../agda/Pooling.agda) rules out **every**
 function of those two verdicts. On the same input it would have to return
@@ -306,10 +340,14 @@ grants has more information and can recompute the joint closure.
 
 ## Try the strict inclusion
 
-Start `python3.12 -B dialogue.py` at the repository root in a fresh session.
+Even a list of everything either speaker can prove alone can leave
+out a pooled conclusion. To see what survives a challenge, start
+`python3.12 -B dialogue.py` at the repository root in a fresh session.
 This hypothetical variation of [case 10](../../sources/10-premises/dialogue.txt)
-uses no books or readings. It keeps the identity premise in scope and adds
-a second denial.
+uses no books or readings. It keeps the identity premise in scope
+and adds a second denial. Here `+` and `-` commit the speaker to
+an affirmation and a denial respectively. A question (`?`) draws
+on the speaker named at the left, or on both for `A&B`.
 
 ```text
 use none
@@ -331,12 +369,14 @@ A&B ? theotokos(mary)
 | Γ₃ | OPEN | OPEN | SUPPORTED | none |
 | Γ₅ | OPPOSED | OPPOSED | BOTH | denial only |
 
-In Γ₃, `birth` uses B's identity and A's birth premise. Then `title`
-uses B's divinity premise. The proofs `pooled` and `neither` show that even
-the union of individual conclusions misses a pooled consequence.
-In Γ₅, `jointConflict` transports that proof through both commitments
-and imports the shared denial. A signed denial can coexist with the
-affirmation. A function from a derivation to ⊥ would rule it out.
+After three commitments (Γ₃), B’s identification lets the pool
+attribute the birth A describes to the Word (`birth`). B’s account
+of the Word’s divinity completes the argument (`title`). The proofs `pooled` and `neither`
+establish the strict inclusion. In Γ₅ the speakers agree in denying
+the title. Yet neither has withdrawn a premise, so `jointConflict`
+keeps the pooled argument and adds the shared denial. BOTH records
+that coexistence. A function from a derivation to ⊥, the empty type,
+would have ruled the derivation out.
 
 The [local mapping](../../sources/04-ephesus/case.json) for
 [431, Cyril II, union and birth](https://www.papalencyclicals.net/councils/ecum03.htm)
@@ -346,18 +386,18 @@ a participant in the exchange of letters would require a further reading.
 
 ## Does a preference for Christotokos count as a denial?
 
-The [reply under `Nestorius`](../../sources/04-ephesus/case.json#L25-L35)
-grants `christotokos(mary)` and denies that Mary bore the Word in his
-divinity. Neither settles whether she bore him in his humanity. On the
-[local reading of the reply](../../sources/04-ephesus/README.md), the
-preference for *Christotokos* leaves *Theotokos* OPEN in this fragment.
-When A adopts `431` and B adopts `Nestorius`, Cyril’s argument supplies
-the affirmation and the pool answers SUPPORTED. Reading the preference
-as an explicit rejection would give B an additional commitment,
-`B - theotokos(mary)`.
-B would then be OPPOSED and the pool would answer BOTH. Only the local
-notes and mappings were consulted, including “Reply on impassibility
-and the Marian title”. The [letters](https://www.papalencyclicals.net/councils/ecum03.htm)
+In the [reply under `Nestorius`](../../sources/04-ephesus/case.json#L25-L35),
+Mary is Mother of Christ (`christotokos(mary)`), and Nestorius denies
+that she bore the Word in his divinity. Neither claim settles whether
+she bore him in his humanity. On the [local reading of the reply](../../sources/04-ephesus/README.md),
+the preference for *Christotokos* leaves *Theotokos* OPEN in this
+fragment. When A adopts `431` and B adopts `Nestorius`, Cyril’s
+argument therefore gives the pool SUPPORTED. Reading the preference
+as an explicit rejection would add `B - theotokos(mary)`, giving
+B OPPOSED and the pool BOTH. This comparison uses the local notes
+and mappings, including “Reply on impassibility
+and the Marian title”.
+The [letters](https://www.papalencyclicals.net/councils/ecum03.htm)
 were not consulted directly.
 
 Could the two letters together yield that denial even if neither voice
@@ -420,16 +460,15 @@ of private title verdicts.
 
 ## Which questions recover the pooled proof?
 
-Returning to Γ₃, the reader can already exclude a pooled denial from
-the two OPEN answers. What further questions would establish whether
-Cyril’s argument goes through? Asking B who the child is makes the
-difference. Without that identification, the pool has evidence of a
-human birth and of the Word’s divinity, but nothing connects the child
-to the Word.
+The two OPEN answers in Γ₃ exclude a pooled denial of the title.
+To decide whether the pool can affirm it, we need to find out who
+can supply each premise. Without B’s identification, for instance,
+we know of a human birth and of the Word’s divinity but have no
+reason to connect the child with the Word.
 
-Suppose the **only** grants at either voice are local affirmations
-drawn from these three rows. Each may occur at neither voice, at one
-or at both. The answers shown here are for Γ₃.
+Begin with the narrowest version of the argument. The **only**
+grants allowed are the three local affirmations below, each at
+neither voice, one voice or both. The table shows Γ₃.
 
 | Signed question | A | B |
 | --- | --- | --- |
@@ -437,33 +476,30 @@ or at both. The answers shown here are for Γ₃.
 | `sameperson(child,word)` | OPEN | SUPPORTED |
 | `god(word)` | OPEN | SUPPORTED |
 
-[TitleObservations.reconstruct](../../agda/Pooling.agda) proves that
-under this restriction (`Only Γ`), the pool supports `theotokos(mary)`
-if and only if **each row has a proof in at least one column**.
-The supplier may change between rows. Requiring a complete column
-would miss Γ₃. Intersecting the two sets of conclusions would lose
-all three premises here. The earlier `noVerdictCombiner` concerns
-observers who see only the two personal verdicts on the title itself.
+Under this restriction (`Only Γ`), [TitleObservations.reconstruct](../../agda/Pooling.agda)
+says the pool supports `theotokos(mary)` exactly when **every row
+has a proof in at least one column**. Γ₃ has no complete column
+and no premise common to both speakers. What makes the proof possible
+is that the supplier can change from row to row. The two answers
+about the title alone hide that information (`noVerdictCombiner`).
 
-How can a reader recover the suppliers? In the forward direction,
-`combine` brings the proofs into the pool and applies `birth` and
-`title`. In reverse, `recover` inspects the final rule of a title
-proof. With books and other local grants excluded, the rule requires
-the Word’s human birth and divinity. That birth in turn requires the
-identity and the child’s human birth. Each leaf must be a local grant
-with a supplying voice. The witness `example` recovers these three
-suppliers from `pooled`.
+Given the suppliers, `combine` applies `birth` and then `title` in the
+pool. Working backwards, `recover` finds those same steps forced by
+the restriction. No one can grant the title, so its proof must end
+with the Word’s human birth and divinity as premises. The birth in
+turn requires the identity and the child’s human birth. Each leaf
+names a supplier, as `example` shows for `pooled`.
 
-[TitleObservations.predict](../../agda/Pooling.agda) takes decisions
-on the six individual affirmations. A certified verdict supplies such
-a decision via `fromStatus`. If both voices provably lack a derivation
-in one row, the pooled proof is impossible. The restriction also rules
-out a signed denial of the title, so the answer is OPEN in this fragment.
-The theorem assumes no general way to decide arbitrary grant predicates.
+For [TitleObservations.predict](../../agda/Pooling.agda) we need only
+six decisions, one per cell, about whether the affirmation follows.
+A certified verdict supplies each decision via `fromStatus`. If
+both speakers provably lack a proof in one row, `recover` rules out
+a pooled affirmation. Since the restriction also excludes a denial,
+the verdict is OPEN in this fragment. No general procedure for
+deciding which grants a speaker holds is assumed.
 
-This shorter hypothetical trial starts in a fresh session without
-books, commitments or readings. The individual questions declare both
-voices even when a commitment is omitted.
+In this fresh trial without books, commitments or readings, the
+individual questions declare both voices even if we omit a commitment.
 
 ```text
 use none
@@ -537,71 +573,56 @@ B ? theotokos(mary)
 A&B ? theotokos(mary)
 ```
 
-A alone supports the Word’s birth. Both personal titles are OPEN and
-the pooled title is SUPPORTED. Deleting A’s commitment leaves the six
-earlier answers unchanged. Only B’s divinity answer is positive among
-them. Both personal titles stay OPEN, but the pool now has no birth
-proof and leaves the title OPEN in this fragment.
+Only A supports the Word’s birth. Both speakers leave the title
+OPEN, yet the pool answers SUPPORTED. Delete A’s commitment and
+the pool loses its only proof of the birth, leaving the title OPEN.
 
-Could the two personal title verdicts replace the questions about the
-Word’s birth? [WordBirthObservations.noOriginalPredictor](../../agda/Pooling.agda)
-rules this out. In `Trial.deityOnly` B grants divinity. In `Trial.withBirth`
-A also grants the Word’s human birth. Both worlds satisfy
-`WordBirthObservations.Only`. The proof `Trial.sameAnswers` certifies
-the same table in both worlds.
+Could we detect the loss by asking the six questions from the
+earlier three rows and adding both personal verdicts on the title?
+[WordBirthObservations.noOriginalPredictor](../../agda/Pooling.agda)
+compares B’s divinity grant alone (`Trial.deityOnly`) with the same
+grant plus A’s account of the Word’s birth (`Trial.withBirth`).
+Both satisfy `WordBirthObservations.Only`. Here is the complete
+record of those eight answers in **either** trial (`Trial.sameAnswers`).
 
 | Voice | Child’s human birth | Child is the Word | Word is divine | *Theotokos* |
 | --- | --- | --- | --- | --- |
 | A | OPEN | OPEN | OPEN | OPEN |
 | B | OPEN | OPEN | SUPPORTED | OPEN |
 
-Any function of this table must return the same verdict twice. Yet
-`Trial.baseline` certifies OPEN and `Trial.extended` certifies SUPPORTED
-for the pool. A’s answer about the Word’s birth distinguishes the trials.
-Would B’s answer do as well?
+Only B’s answer about divinity is positive. Any function of this
+table must return the same verdict twice, yet `Trial.baseline`
+certifies OPEN and `Trial.extended` certifies SUPPORTED for the pool.
+Even a ninth answer from B about the Word’s birth would be OPEN
+both times. [WordBirthObservations.noPredictorWithoutA](../../agda/Pooling.agda)
+therefore rules out predicting the pooled title from those nine
+verdicts under `WordBirthObservations.Only`.
 
-Even with divinity granted, B has no way to establish the Word’s
-human birth. Adding B’s OPEN answer to the eight entries above thus
-leaves the trials indistinguishable.
-[WordBirthObservations.noPredictorWithoutA](../../agda/Pooling.agda)
-rules out any function of those nine verdicts that always gives the
-pooled title under `WordBirthObservations.Only`. The earlier result
-alone left room for that ninth answer to settle the question.
-
-Exchanging A and B in the trial exchanges the rows of the table.
-Now A grants divinity and leaves the Word’s birth OPEN whether or
-not B grants that birth. With A supplying the ninth answer, all nine
-verdicts agree within this new pair. The pool still changes from OPEN
-to SUPPORTED because renaming the suppliers carries proofs of either
-sign across the exchange in both directions.
+Exchange A and B. The rows trade places, and now A supplies divinity
+and answers OPEN about the Word’s birth whether or not B grants it.
+The pool still changes from OPEN to SUPPORTED, since exchanging
+suppliers carries proofs of either sign both ways.
 [WordBirthObservations.noPredictorWithoutB](../../agda/Pooling.agda)
-therefore rules out dropping B’s answer too. Each speaker’s answer
-matters in this fixed scheme. Other questions or encodings might
-distinguish the trials too.
+thus rules out dropping B’s answer too. Both answers matter in this
+scheme. Other questions or encodings might separate the trials.
 
-What do we learn if we replace the title column with **both** answers
-about the Word’s human birth? Even these eight premise answers can
-leave the grounds of an affirmation obscure.
-Suppose instead that A grants the child’s human birth and identity
-with the Word, while B grants divinity. A can now infer the Word’s
-birth. Adding `A + born(word,mary,human)` changes none of the eight
-answers or the three title verdicts. The answers alone cannot reveal
-that additional commitment.
+Replace the title column with **both** answers about the Word’s
+human birth. These eight premise answers can tell us whether the
+argument succeeds even when they conceal how it starts. Suppose
+A grants the child’s human birth and identity with the Word, while
+B grants divinity. A can already infer the Word’s birth, so adding
+`A + born(word,mary,human)` changes none of the eight answers or
+the three title verdicts.
 
-[WordBirthObservations.predict](../../agda/Pooling.agda) shows why
-the eight premise answers suffice for the pooled verdict. It takes a
-decision on each individual affirmation, as supplied by `fromStatus`.
-Given a positive answer about the Word’s birth, `Invert.fromAnswer`
-transports its proof into the pool. Either route suffices. If both
-voices lack a proof, neither could have granted that birth directly.
-The pool can still derive it when A supplies the child’s birth and B
-supplies the identity, as in Γ₃.
-
-With divinity and a birth route, the result certifies SUPPORTED.
-If either is missing, any title proof would recover the missing
-evidence. The restriction separately excludes a signed denial, so
-the result certifies OPEN in this fragment. The decisions are inputs
-to the theorem. It assumes no procedure for inspecting arbitrary worlds.
+[WordBirthObservations.predict](../../agda/Pooling.agda) again takes
+a decision on each affirmation, available from `fromStatus`. If
+either speaker proves the Word’s birth, `Invert.fromAnswer` brings
+that proof into the pool regardless of its source. If neither can,
+a direct grant is impossible, but the speakers may still divide the
+child’s birth and identity between them as in Γ₃. With either route
+and divinity the verdict is SUPPORTED. If a necessary part is missing,
+any title proof would recover it, and the restriction still excludes
+denial. That gives OPEN without having to inspect arbitrary worlds.
 
 The [test](../../tests/test_theorem_title_observations.py) compares the
 eight individual answers with the grants and the three title verdicts
@@ -623,36 +644,33 @@ leaves that inference unopposed. Taking the preference as a rejection
 of *Theotokos* would add a denial and turn the resulting support into
 conflict.
 
-The [whole-document result](../research/theory.md) cannot settle this
-exchange because one speaker brings a premise of their own. And the
-preceding proof excludes the very letter that supplies divinity.
-[PooledTitle.affirmation](../../agda/Pooling.agda) covers arbitrary
-grants at both voices. The pool affirms the title exactly when
-**a speaker already affirms it** or the speakers supply both the
-Word’s divinity and his human birth. Divinity must come from one
-voice. For the birth, either a speaker already affirms the Word’s
-human birth or the speakers supply the child’s human birth and the
-child’s identity with the Word. The supplier can change at each
-premise, and an affirmation counts even in BOTH.
+Allowing both a letter and a personal commitment takes us beyond
+the [whole-document result](../research/theory.md) and the preceding
+trials with local grants alone. For **arbitrary grants at both voices**,
+[PooledTitle.affirmation](../../agda/Pooling.agda) gives one test that
+also explains the restricted trials. The pool affirms the title
+exactly when someone already affirms it or the speakers supply
+the Word’s divinity and human birth.
+For the birth we can use either speaker’s proof or put together the
+child’s human birth and identity with the Word. A speaker who answers
+BOTH still supplies an affirmation.
 
-Why can we stop asking questions there? A local grant or a clause of
-a book always belongs to a speaker who can use it alone. If the pool
-infers the title, the rule `title` requires divinity and the Word’s
-human birth. Only `birth` can infer the latter. No rule concludes
-divinity, the child’s birth or the identity. Bringing the individual
-proofs into the pool lets us apply those same rules, even when the
-speakers share no premises. [PooledTitle.denial](../../agda/Pooling.agda)
-uses the [earlier inversion](#does-a-preference-for-christotokos-count-as-a-denial)
-to show that the pool derives a denial exactly when a speaker does.
-A proof that neither speaker can derive the affirmation supplies no
-such denial.
+To see that these routes exhaust the possibilities, trace a pooled
+proof back until one speaker can take over each branch. A grant or
+book clause always belongs to such a speaker. Only `title` can infer
+the title and only `birth` can infer the Word’s human birth. No rule
+concludes divinity, the child’s birth or the identity. Conversely
+we can bring each speaker’s proofs into the pool and join them by
+those rules.
 
-[PooledTitle.predict](../../agda/Pooling.agda) combines these two
-tests into a certificate for any of the four verdicts. Each speaker
-provides decisions on the four premise affirmations and a certified
-title verdict. The decisions concern what follows, so the observer
-need never decide which grants belong to a speaker. These answers
-recover the verdict without identifying every source of its proof.
+For a denial, [PooledTitle.denial](../../agda/Pooling.agda) uses the
+[earlier inversion](#does-a-preference-for-christotokos-count-as-a-denial)
+to trace the objection to one speaker. Even if neither can affirm
+the title, we still need evidence of an objection.
+[PooledTitle.predict](../../agda/Pooling.agda) therefore asks each
+speaker for a certified title verdict and decisions on the four
+premise affirmations. Those answers settle which of the four pooled
+verdicts holds without revealing every grant behind it.
 
 In this hypothetical trial in a fresh `python3.12 -B dialogue.py`
 session, neither voice starts with commitments or selected readings.
@@ -699,16 +717,20 @@ the human birth to him. Gregory’s entry grants the title directly.
 Could a judicious choice of interlocutor bring out this difference
 if we heard only the joint verdict on Mary’s title?
 
-Three hypothetical partners exhaust what **any** partner could reveal
-through that verdict. Each supplies two affirmations and nothing else.
-Let C mean that Mary bore the child in his humanity, I that the child
-is the Word, and D that the Word is divine. Each speaker in turn pools
-with CI, CD and ID, always starting from the same personal grants.
-The [earlier study](../research/minimal-pool.md) distinguishes reports
-over a restricted vocabulary. Here even a book or a direct affirmation
-of the title is admissible. The [preceding proof](#what-can-the-reader-of-nestorius-contribute-to-the-title)
-explains which premises suffice, but a verdict in one of these trials
-need not tell us which premise the speaker supplied.
+Instead of asking each speaker about individual premises, give
+each a partner who can supply all but one. Let C mean that Mary bore
+the child in his humanity, I that the child is the Word and D that
+the Word is divine. The three hypothetical partners CI, CD and ID
+each grant just the indicated pair. Give each partner a column
+and each speaker a row. Each cell records their pooled verdict.
+The speaker’s own grants stay fixed across the three trials.
+
+**These three partners reveal as much through the pooled title
+verdict as any partner could.** We go beyond the restricted vocabulary
+of the [earlier study](../research/minimal-pool.md) by allowing books
+and even a direct grant of the title. The [preceding proof](#what-can-the-reader-of-nestorius-contribute-to-the-title)
+lists all the ways a trial can succeed even when the verdict alone
+cannot tell us which one the speaker used.
 
 [PooledTitle.ThreePartners.covered](../../agda/Pooling.agda) proves
 that the two original speakers together affirm the title exactly when
@@ -736,10 +758,10 @@ partner. Conversely, a difference in a column already names a partner
 who can distinguish the speakers.
 
 In a fresh `python3.12 -B dialogue.py` session with no commitments or
-selected readings, A’s first question introduces an empty partner.
-The first joint answer gives the baseline. Each `pop` withdraws just
-the preceding experiment. Replacing `Nestorius` on the second line
-with each of the other keys in turn gives the remaining rows.
+selected readings, A’s first question introduces an empty partner
+for the baseline. Each `push` opens a temporary trial and `pop`
+restores the starting grants. Replacing `Nestorius` on the second
+line with each other key in turn gives the remaining rows.
 
 ```text
 use none
@@ -832,18 +854,16 @@ matters even if all three others succeed. Partners who all deny the
 title can reveal a new affirmation through a change from OPPOSED to
 BOTH while concealing every objection the speaker makes.
 
-[PooledTitle.FinitePartners.Family.necessary](../../agda/Pooling.agda)
-searches the certified answers for the empty speaker and the four
-singletons. If a contrast went undetected, the two speakers would
-agree throughout the selection although one of CI, CD, ID or the
-empty partner distinguishes them.
-[PooledTitle.FinitePartners.Family.sufficient](../../agda/Pooling.agda)
-proves that when all four contrasts are detected, agreement throughout
-the selection entails agreement against every partner.
+For a finite selection, [PooledTitle.FinitePartners.Family.necessary](../../agda/Pooling.agda)
+searches the certified answers for these four contrasts. A missed
+contrast would leave two speakers indistinguishable in the selection
+although CI, CD, ID or the empty partner tells them apart. When all
+four are detected, [PooledTitle.FinitePartners.Family.sufficient](../../agda/Pooling.agda)
+gives agreement against every partner from agreement on the selection.
 [PooledTitle.FinitePartners.Family.recoverPool](../../agda/Pooling.agda)
-then reconstructs the three trials for each speaker from certified
-answers and applies the earlier decoder. The two signs can come from
-different trials, so neither is lost in a conflict.
+reconstructs the three trials per speaker and applies the earlier
+decoder. It can take the two signs from different trials, preserving
+both in a conflict.
 
 The [finite calculation](../../tests/test_theorem_title_observations.py)
 brings out what the selection costs us. On the six signs above, all
@@ -902,14 +922,12 @@ the loss of its independent proof. These objections concern the
 editor’s choices. The registered readings stand, and we attribute
 no veto to a witness.
 
-How many joint verdicts suffice if the reader may withhold either
-rule or both? A trial fixes a partner and the rules available to the
-pool. Either voice may supply a premise. The permission applies to
-the whole argument, and each trial begins again from the same direct
-grants. These are hypothetical conditions outside the dialogue
-language. The earlier three trials keep both rules in force, so
-they cannot see the difference between CI and W. Two further trials
-complete the inquiry.
+For this hypothetical test outside the dialogue language, keep
+each speaker’s direct grants fixed and vary the partner and the
+rules available to the whole pool. Either voice can supply a premise.
+The original three partners cannot distinguish CI from W while both
+rules are available. Two more trials let us predict the joint verdict
+even if the reader withholds either rule or both.
 
 | Partner | Available rules | What the speaker must bring for affirmation |
 | --- | --- | --- |
@@ -1045,23 +1063,19 @@ infer from Mary’s title how a reader identified her child.
 
 ## When does the title require the child’s identity?
 
-In the [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109)
-in Cyril’s second letter to Nestorius, the Word’s divinity receives
-no beginning from Mary. That denial alone gives us no reason to call
-her Mother of God. The [mapping of `431`, “Cyril II, union and birth”](../../sources/04-ephesus/case.json#L4-L16)
-takes Mary’s child to be the Word. If we consider the mapped claims
-as separately granted premises and withhold that identification, the
-title becomes OPEN in this fragment. A reader who takes Cyril to
-attribute human birth to the Word directly can dispense with the
-identification. How much of the argument survives then?
+Cyril’s [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109)
+denies that the Word’s divinity began with Mary. What, then, gives
+a reader of his second letter to Nestorius grounds for calling her
+Mother of God? Take the claims in the [mapping of `431`, “Cyril II, union and birth”](../../sources/04-ephesus/case.json#L4-L16)
+one at a time. Withholding the child’s identity leaves the title OPEN
+in this fragment, unless we follow the rival reading and grant the
+Word’s human birth directly.
 
-[MarianTitle.criterion](../../agda/GrantSupports.agda) answers for
-any context without book grants, whether one reader’s commitments or
-a pool. The earlier prediction used answers to selected questions.
-Here we ask which **grants** suffice, even when the title itself,
-unrelated claims or signed denials are available. A proof of the
-affirmation exists exactly when the context contains one or more of
-these sets.
+The earlier prediction used speakers’ answers. To ask which premises
+they actually need, [MarianTitle.criterion](../../agda/GrantSupports.agda)
+allows any local grants, including denials and unrelated claims, but
+excludes books. For one reader or a pool, the title follows exactly
+when the grants contain at least one complete row.
 
 | What the reader grants directly | What remains to infer |
 | --- | --- |
@@ -1145,47 +1159,40 @@ denies that Mary gave divinity its beginning, the title depends on
 whom she bore in the flesh. In either assignment only the other
 speaker denies the title.
 
-In [Pooling.agda](../../agda/Pooling.agda), `VoiceExchange` assigns
-each name the other’s entire stock of books and local grants. For
-any two-voice world and any fixed signed question, `pooledSign`
-carries a derivation in either direction by changing the supplier
-at every leaf. This works even when the premises come from different
-voices. By contrast, `shared` exchanges two independent proofs.
-Both arguments apply equally to the question and its opposite.
-To preserve a verdict such as SUPPORTED, `pooledStatus` also has to
-exclude a denial. Any proposed denial would travel back to the
-original pool, where the certificate rules it out.
+For any two-voice world, `VoiceExchange` in [Pooling.agda](../../agda/Pooling.agda)
+exchanges the speakers’ entire stocks of books and local grants.
+For a fixed signed question, `pooledSign` changes the supplier at
+every leaf in either direction, even in a proof that draws on both
+voices. For `shared` we simply exchange the two independent proofs.
+Since this works for both signs, `pooledStatus` also preserves exclusions.
+A denial after the exchange would give a denial before it, impossible
+if the original verdict was SUPPORTED.
 
-The verdict follows the speaker to the new name (`named`). Given
-both original verdicts, `fixed` shows that keeping the old name
-preserves its answer exactly when the two verdicts agree. That
-explains why A’s verdict conceals the exchange in Δ₂ and exposes
-it in Δ₃ (`fixedA`).
-The [Python check](../../tests/test_theorem_swap_voices.py) compares
-the full sets of signed consequences. The argument leaves open
-which proof the interpreter displays. Exchanging the order of the
-moves while keeping their authors fixed poses a different question.
+A private verdict follows its speaker to the new name (`named`).
+Given both original verdicts, `fixed` shows that the answer at the
+old name stays the same exactly when those verdicts agree. That is
+why A’s answer conceals the exchange in Δ₂ and exposes it in Δ₃
+(`fixedA`). The [Python check](../../tests/test_theorem_swap_voices.py)
+compares the full sets of signed consequences, leaving open which
+proof the interpreter displays. Could the full set of **shared**
+conclusions do better than the verdict on the title?
 
 ### Who objects to the title?
 
+If *Theotokos* meant that divinity took its beginning from Mary,
 Cyril’s [closing explanation of *Theotokos*](../../sources/catalog.json#L95-L109)
-denies that divinity took its beginning from Mary. If that were what
-the title meant, the qualification would count against it. Under
+would count against the title. On the reading in
 [`431`, “Cyril II, union and birth”](../../sources/04-ephesus/case.json#L8-L15),
 the title identifies the person Mary bore. Two readers can therefore
-accept both the qualification and the title without either reader
-objecting to the title. Can we tell from their common conclusions
-whether one of them also has grounds to object?
+accept both the title and Cyril’s qualification.
 
-The two rows above leave room for doubt. Perhaps some other shared
-conclusion would reveal B’s additional commitment. To test that possibility,
-suppose **each reader adopts the same letter**. This gives both the
-argument from birth and identity, removing the difference in their
-grounds. In this fresh session there are no initial books, commitments
-or readings. Both objections are hypothetical additions to the
-readers’ commitments. Neither occurs in the mapping. We consulted
-the local excerpt, gloss and mapping. The [indexed edition](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
-was not consulted.
+Give **both readers the same letter** so that each can make the
+argument from birth and identity. Now any difference in what they
+can defend must come from the objections we add. Both are hypothetical.
+Neither occurs in the local excerpt, gloss and mapping used here.
+The [indexed edition](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
+was not consulted. This session starts without books, commitments
+or readings.
 
 ```text
 A uses 431
@@ -1217,27 +1224,28 @@ add nothing to the comparison. The pool can detect that someone
 objects here, though the middle rows show why it cannot name the
 objector from the title verdict.
 
-For any fixed signed claim *p* that both derive,
-[`SharedDisagreement.classify`](../../agda/Agreement.agda) gives the
-four possibilities above, provided we can decide at each voice
-whether the opposite follows. A decision against derivability is a
-proof that any proposed derivation leads to contradiction. By contrast,
-deriving a signed denial leaves the affirmation available, as the last
-row shows. The theorem assumes no decision procedure for arbitrary grants.
+Fix any signed claim *p* that both speakers derive. Suppose we
+can decide at each voice whether the opposite follows, with a
+refutation of every proposed proof if it does not. These two decisions
+give the four rows of [`SharedDisagreement.classify`](../../agda/Agreement.agda).
+No general decision procedure for arbitrary grants is assumed.
 
-The [meet of the private verdicts](KnowledgeOrder.md) already tells
-us when the opposite survives. The new question concerns **any
-function of the four possibilities**. Suppose some context supports
-*p* and excludes a derivation of its opposite. Then the function
-has the same value whenever two worlds share exactly the same signed
-conclusions **if and only if it takes one value on the first three
-rows**. The proof of `SharedDisagreement.necessary` uses two copies
-of that context as above. With A’s proof in Δ₂ as the starting point,
-`SharedDisagreement.cyril` supplies all four examples. The converse,
-`SharedDisagreement.sufficient`, uses `VerdictMeet.shared-opposite`
-without requiring a starting context.
-The fourth row alone shares the opposite, so that single observation
-settles every such function.
+The [meet of the private verdicts](KnowledgeOrder.md) tells us
+whether the opposite is shared. How much else can we recover?
+Consider **any function of the four possibilities**, and suppose
+some context supports *p* and excludes its opposite. The function
+gives the same result whenever two worlds share exactly the same
+signed conclusions **if and only if it takes one value on the first
+three rows**.
+
+For necessity, `SharedDisagreement.necessary` duplicates the starting
+context as we duplicated the letter. The first three rows then have
+identical common conclusions. Starting with A’s proof in Δ₂,
+`SharedDisagreement.cyril` supplies all four examples. Conversely,
+only the fourth row shares the opposite, so that observation alone
+settles any function constant on the first three.
+`SharedDisagreement.sufficient` uses `VerdictMeet.shared-opposite`
+for this direction without requiring a starting context.
 
 Thus even the complete comparison cannot in general recover the
 private pair (`SharedDisagreement.noRecovery`). This concerns which
@@ -1276,8 +1284,10 @@ corresponding certificate from `ExtensionExchange` (`afterBook` or
 `afterCommit`). The difference survives even if we keep the final grants
 of **each** speaker and every signed answer they support.
 
-Why do the final answers agree? For **any** starting world Γ and two
-fixed speaker–grant pairs (s, g) and (t, h), the endpoints are
+The agreement at the end holds for **any** starting world Γ and
+two fixed speaker–grant pairs (s, g) and (t, h). Either grant can
+be a book or a local commitment. Speakers or grants may coincide,
+and either grant may already be present. The two orders give
 
 ```agda
 first  = Extend (Extend Γ s g) t h
@@ -1285,24 +1295,19 @@ second = Extend (Extend Γ t h) s g
 ```
 
 At each voice u, [ExtensionExchange.For.forward](../../agda/Conversation.agda)
-and [ExtensionExchange.For.backward](../../agda/Conversation.agda) give
-grant inclusions in both directions. A starting grant stays under two
-`old` constructors. The two new positions, `old (new e)` and `new e`,
-exchange places with the same evidence e identifying the speaker.
-The speakers may coincide, the grants may coincide, and either grant
-may already be present. Both books and local grants qualify.
+and [ExtensionExchange.For.backward](../../agda/Conversation.agda)
+keep every starting grant under two `old` constructors. Only the
+new positions `old (new e)` and `new e` trade places, keeping the
+evidence e that identifies the speaker. Thus each endpoint includes
+all the grants of the other.
 
-For a fixed signed question p and verdict v,
-[ExtensionExchange.For.statusForward](../../agda/Conversation.agda) takes
-`Status (first u) p v` to `Status (second u) p v`.
-[ExtensionExchange.For.statusBackward](../../agda/Conversation.agda)
-returns a certificate in the other direction. Each derivation travels
-with the inclusion. To rule out a derivation at the destination, the
-proof sends any proposed derivation **back** to the original impossibility
-proof. A signed denial travels as a derivation. The same argument works
-in the pool (`pooledForward`, `pooledBackward`) because each leaf keeps
-its supplier. This requires a starting certificate and asserts no
-equality of proof terms or transcript histories.
+For a fixed signed question p and verdict v this gives a passage from
+`Status (first u) p v` to `Status (second u) p v`
+([ExtensionExchange.For.statusForward](../../agda/Conversation.agda))
+and back ([ExtensionExchange.For.statusBackward](../../agda/Conversation.agda)).
+The same holds in the pool (`pooledForward`, `pooledBackward`) because
+each leaf keeps its supplier. We need a certificate at one end.
+The verdict survives even when the proof terms or the histories differ.
 
 Even B alone can produce different intermediate answers. With only
 `B + theotokos(mary)` and `B - theotokos(mary)`, the first answer is
@@ -1346,28 +1351,27 @@ instead give OPEN twice. The report adds nothing and the reply never
 supplies the missing birth. The [independent check](../../tests/test_theorem_same_grants_different_history.py)
 compares both speakers’ final grants and signed consequences in each pair.
 
-This control illustrates a general limit on what a lost transcript can
-hide. Fix an initial world, a reachable final world, one speaker and one
-signed question with certified answers at both ends. Allow any script
-from that start whose final grants include and are included in the
-specified ones at each voice. Then **all certified intermediate answers
-agree exactly when the two endpoint verdicts agree**.
+Imagine losing everything between the start of the exchange and
+its end. Fix the initial world, a reachable final world, one speaker
+and one signed question with certified answers at both ends. Allow
+any script from that start with the same final grants at each voice
+(inclusion both ways). The question must fall between two complete
+stretches of script. This excludes a question inside a supposition
+whose premises are later discharged.
 
-For [AnswerHistory.criterion](../../agda/Conversation.agda), the question
-falls between two complete stretches of dialogue. Each sign proved at
-the start survives to the question, and each sign proved there survives
-to the end. Transport across the final grant inclusions lets us compare
-that end with the specified one. If the endpoints agree on both signs,
-there is no room for a different verdict between them. Conversely, any
-script reaching the chosen end can run entirely before or entirely after
-the question, with a report on the other side. These two histories
-realize the endpoint verdicts even with identical final worlds.
+Under these conditions [AnswerHistory.criterion](../../agda/Conversation.agda)
+says **all certified intermediate answers agree exactly when the
+endpoint verdicts agree**. Each sign available at the start survives
+to the question, and each available there survives to the end.
+The final grant inclusions let us compare that end with the specified
+one. If both endpoints agree on both signs, nothing in between can
+change this answer, though other answers may change.
 
-The result concerns a single question. Other answers can change along
-the way. It excludes questions inside a supposition whose premises are
-later discharged, since the proof needs both stretches to preserve grants.
-In a historical text the reader must first justify the very distinction
-that the symbol `~` settles here by stipulation.
+Conversely, put the entire script before the question or after it,
+with a report on the other side. We recover both endpoint verdicts
+in histories with identical final worlds. In a historical text the
+reader must first justify the distinction between reporting and
+endorsing that `~` settles here by stipulation.
 
 ## Does the speaker endorse the quotation?
 
@@ -1472,21 +1476,20 @@ letter already gives the pool a proof of precisely what A now affirms.
 
 ### When can every pooled proof go back?
 
-[PriorDerivation.equivalence](../../agda/Attribution.agda) gives an exact
-condition for a single cumulative commitment of a signed claim p at either
-voice. **Every pooled derivation goes back exactly when the earlier pool
-already derives p.** The new grant gives the later pool a one-step proof
-of p. [PriorDerivation.necessary](../../agda/Attribution.agda) applies
-the proposed backward map to this proof to recover an earlier proof of p.
+Suppose either speaker makes one lasting commitment to a signed
+claim p, keeping all earlier grants. [PriorDerivation.equivalence](../../agda/Attribution.agda)
+gives the precise test. **Every later pooled proof can be carried
+back exactly when the earlier pool already proves p.**
 
-An earlier proof of p suffices even when p serves as a premise in an
-argument for another claim. [PriorDerivation.backward](../../agda/Attribution.agda)
-uses `substitute` to insert that proof
-at every local leaf that uses the new grant. Each old local grant keeps
-its voice and each documentary clause keeps its book. Since the premises
-still establish the same claims, the function can rebuild each inference
-with the same rule. An earlier local grant as in `RepeatedGrant` is one
-way to supply the required proof.
+The new commitment itself gives a one-step proof of p. Any map
+carrying all proofs back must handle that one, which gives
+[PriorDerivation.necessary](../../agda/Attribution.agda). Conversely,
+[PriorDerivation.backward](../../agda/Attribution.agda) uses `substitute`
+to insert the earlier proof at every local leaf that uses the new grant,
+even deep inside an argument for something else. Old local grants
+keep their speakers and clauses keep their books, so every inference
+can use the same rule. The earlier local grant in `RepeatedGrant`
+is one possible substitute.
 
 In the letter trial [Documentary.backward](../../agda/Attribution.agda)
 takes A’s one-step proof to B’s letter proof lifted into the pool.
@@ -1515,21 +1518,15 @@ has granted it locally. A now answers SUPPORTED after either move.
 The pool answers BOTH throughout these variations. Its verdict alone
 cannot tell us whether A took the quoted words as a personal commitment.
 
-[PriorDerivation.forwardStatus](../../agda/Attribution.agda) and
-[PriorDerivation.backwardStatus](../../agda/Attribution.agda) carry a
-certificate of SUPPORTED, OPPOSED, OPEN or BOTH for any fixed signed
-question in either direction. A derivation of the opposite sign travels
-like any other proof. Evidence of absence runs the other way. To exclude
-a later proof, for example, the earlier refutation consumes its backward
-image. OPEN excludes both signs in this fragment.
-
-Could an independently constructed certificate give a different verdict?
-[PriorDerivation.sameVerdict](../../agda/Attribution.agda) takes an earlier
-pooled proof of p and two certificates for a question q, one at each
-endpoint. It carries the later certificate back and applies
-[status-unique](../../agda/StatusLaws.agda) in the earlier pool. The
-verdicts must agree even when q differs from p. This establishes equality
-of verdicts only. The proof terms and their suppliers can differ.
+Given the earlier pooled proof of p, [PriorDerivation.forwardStatus](../../agda/Attribution.agda)
+and [PriorDerivation.backwardStatus](../../agda/Attribution.agda)
+carry a certificate for any fixed signed question q either way.
+This covers SUPPORTED, OPPOSED, OPEN and BOTH, even when q differs
+from p. If the two endpoints have independently constructed
+certificates, [PriorDerivation.sameVerdict](../../agda/Attribution.agda)
+brings the later one back and applies [status-unique](../../agda/StatusLaws.agda)
+in the earlier pool. Their verdicts agree even if their proofs
+cite different speakers.
 
 For example, [Documentary.letterVerdict](../../agda/Attribution.agda)
 uses the letter to fix the pooled verdict on prior absence at BOTH.
@@ -1550,16 +1547,14 @@ the affirmation. The [interpreter](../../casaubon/dialogue.py#L116-L135)
 considers books before local grants and keeps the first proof it finds.
 Here even the citation conceals the change in what the readers share.
 
-With `B ~ priorabsence(word)` in place of `B uses Arius`, B remains a
-participant but the letter drops out. Now A’s report leaves the pool
-OPPOSED and A’s commitment makes it BOTH.
-
-The same answers follow with `B uses none` as the first line of each
-fresh session. B now makes no report either. With only `325` in the pool,
-[WithoutLetter.noBackward](../../agda/Attribution.agda) rules out any
-backward transport. Where could it send A’s new proof? Neither a local
-affirmation nor the letter is available. The Nicene denial survives
-both moves and supplies the other half of BOTH after A commits.
+Replace `B uses Arius` with `B ~ priorabsence(word)` to keep B
+in the conversation without the letter. A’s report now leaves
+the pool OPPOSED and A’s commitment makes it BOTH. We get the
+same answers with `B uses none`, where B makes no report either.
+With only `325` in the pool, [WithoutLetter.noBackward](../../agda/Attribution.agda)
+rules out a map carrying all proofs back. There is nowhere to send
+A’s new proof, since neither a local affirmation nor the letter was
+available. The Nicene denial survives both moves.
 
 ### What if neither reader can supply the proof alone?
 
@@ -1670,31 +1665,34 @@ followed by `A uses none` declares A for the pooled question without
 adding a private book. B now answers SUPPORTED after the outer discharge
 because both readers can use Cyril’s premises.
 
-What makes B a bystander here? For any `Script Γ Δ` and voice t,
-`PrivatePath.Avoids` requires every permanent `commit` and `adopt` to
-belong to a voice distinct from t. Reports, answers and joint queries
-are unrestricted. Both parts of a sequence must qualify. A whole
-`within` qualifies regardless of its contents, as in
-[PrivatePath.trial](../../agda/Conversation.agda).
+B can try both sides because the only lasting change before the
+second `pop` belongs to A. This is the simplest case of a general
+question. When can a speaker take **every** final proof back to the
+start? We can begin with speakers who make no lasting change of
+their own, then consider commitments and finally whole books.
 
-For any fixed signed p and verdict v, [PrivatePath.forward](../../agda/Conversation.agda)
-takes a certificate of `Status (Γ t) p v` to one of `Status (Δ t) p v`.
-[PrivatePath.backward](../../agda/Conversation.agda) takes it back.
-The script retains each starting grant. In reverse, `privateToSpeaker`
-removes each other speaker’s extension, starting with the last one.
-Thus either endpoint can supply a derivation to the other. To exclude
-a derivation, a refutation consumes a proof carried in the reverse
-direction. This accounts for both absences in OPEN within the fragment.
+For any `Script Γ Δ` and voice t, `PrivatePath.Avoids` requires
+every permanent `commit` and `adopt` in both parts of any sequence
+to belong to someone else. Reports, answers and joint queries are
+unrestricted. So is the interior of a completed `within` block,
+as in [PrivatePath.trial](../../agda/Conversation.agda).
 
-The condition suffices even when intermediate answers differ. It can
-exclude harmless repetitions of an existing grant. But dropping it
-altogether fails. In `PrivatePath.boundary` the final `B +` reaches Δ₂.
-[PrivatePath.noReturn](../../agda/Conversation.agda) rules out transporting
-all B’s derivations back to Δ₁, where B lacked a title proof.
-The [Python test](../../tests/test_theorem_private_path.py) checks the
-seven query contexts and repeats the change with just B’s question,
-affirmation and question in an empty session. It runs with
-`python3.12 -B -m unittest tests.test_theorem_private_path`.
+The script keeps t’s original grants, and `privateToSpeaker` can
+strip away other speakers’ additions in reverse order. Hence for
+any fixed signed p and verdict v, [PrivatePath.forward](../../agda/Conversation.agda)
+carries `Status (Γ t) p v` to `Status (Δ t) p v` and
+[PrivatePath.backward](../../agda/Conversation.agda) carries it back.
+This includes the two exclusions needed for OPEN.
+
+Avoidance is sufficient even when intermediate answers differ,
+but it also excludes harmless repetitions. The last `B +` shows
+why we still need some restriction. It reaches Δ₂ in
+`PrivatePath.boundary`, and [PrivatePath.noReturn](../../agda/Conversation.agda)
+rules out taking all B’s proofs back to Δ₁, where B lacked a title
+proof. The [Python test](../../tests/test_theorem_private_path.py)
+checks the seven query contexts and repeats the change with just
+B’s question, affirmation and question in an empty session. It runs
+with `python3.12 -B -m unittest tests.test_theorem_private_path`.
 
 ### What does B add by affirming Cyril’s conclusion?
 
@@ -1723,29 +1721,25 @@ B + theotokos(mary)
 B ? theotokos(mary)
 ```
 
-At the first question B can already follow the argument from the
-child’s identity and birth to the Word’s human birth, then from that
-birth and the Word’s divinity to the title. This is
-[PriorPath.inferred](../../agda/Conversation.agda). Although
-[PriorPath.noLocal](../../agda/Conversation.agda) rules out a local
-title grant at this point, the first affirmation leaves all fourteen
-signed consequences intact. The interpreter now cites B’s turn 3
-where it had cited the rule `title`. By turn 13 B can appeal directly
-to the earlier grant, as [PriorPath.repeated](../../agda/Conversation.agda)
-shows. Repetition moves the citation to turn 13 while preserving the
-same fourteen signs. The temporary denial gives BOTH. Closing the inner
-block restores B’s letter with that denial still in force. Only the
-outer discharge restores the unopposed assent.
+At the first question B infers the Word’s human birth from the
+child’s identity and birth, then the title from that birth and
+divinity ([PriorPath.inferred](../../agda/Conversation.agda)).
+There is as yet no local title grant ([PriorPath.noLocal](../../agda/Conversation.agda)).
+At turn 3 the interpreter replaces the citation of `title` with B’s
+own affirmation, leaving all fourteen signed consequences intact.
 
-The two affirmations therefore agree in verdict but differ in what
-can be recovered from the earlier record. At turn 3 the reader can
-replace a use of B’s new premise by Cyril’s argument, as
-[TitlePath.firstBack](../../agda/Conversation.agda) shows. A map taking
-every grant back would have to find an earlier local affirmation.
-[TitlePath.noInclusion](../../agda/Conversation.agda) rules that out.
-At turn 13 [TitlePath.repeatInclusion](../../agda/Conversation.agda)
-can send the second occurrence to the first. This explains why the
-proof can survive even when its citation changes.
+The temporary denial gives BOTH. Closing the inner block restores
+B’s letter with the denial still in force. Only the outer discharge
+restores unopposed assent. At turn 13 B can cite the earlier grant
+([PriorPath.repeated](../../agda/Conversation.agda)). Repetition moves
+the citation to turn 13 without changing the fourteen signs.
+
+Why distinguish the two affirmations? At turn 3 we can replace a
+use of B’s new premise by Cyril’s argument ([TitlePath.firstBack](../../agda/Conversation.agda)),
+but a map taking every grant back would need an earlier local
+affirmation ([TitlePath.noInclusion](../../agda/Conversation.agda)).
+Only at turn 13 can [TitlePath.repeatInclusion](../../agda/Conversation.agda)
+send one occurrence of the grant back to another.
 
 What if the move to be undone is B’s original choice of the letter?
 With the same empty start the difference appears in three turns.
@@ -1774,41 +1768,37 @@ of this reading. Counting a preference for *Christotokos* as a denial
 would instead give OPPOSED followed by BOTH. Both trials keep the
 [local readings of the letters](../../sources/04-ephesus/README.md) fixed.
 
-The [pooled theorem](#when-can-every-pooled-proof-go-back) explains how
-to replace one new premise by a proof. Its premise is too weak here.
-In the earlier trial A could supply the pool with precisely the argument
-B lacked. For a private proof the decisive question is what B could
-derive **immediately before each permanent commitment**.
+The [pooled theorem](#when-can-every-pooled-proof-go-back) allows A
+to supply an argument B lacks. For B to recover a private proof,
+the earlier argument must be B’s own. Suppose only other speakers
+adopt books permanently ([PriorPath.OtherBooks](../../agda/Conversation.agda)).
+Then every final private proof goes back to the start exactly when
+**B could already prove each lasting commitment immediately before
+making it** ([PriorPath.Ready](../../agda/Conversation.agda)).
 
-For a fixed voice, [PriorPath.OtherBooks](../../agda/Conversation.agda)
-reserves permanent book adoptions to other speakers. Under that restriction,
-every final private derivation can go back to the start exactly when
-[PriorPath.Ready](../../agda/Conversation.agda) holds. Each commitment by
-the observed voice needs a prior private derivation of the same signed
-claim. Other voices can commit freely. Both parts of a sequence must
-qualify, each in its own starting world. Reports and questions leave
-that world intact, as does a discharged block whatever happens inside.
-In [PriorPath.example](../../agda/Conversation.agda) even B’s adoption of
-`681` lies inside such a block. Agda accumulates books while Python
-replaces the supplementary selection. Both restore the earlier context
-on discharge. A permanent Python replacement falls outside this law.
+This works for any fixed speaker. Other voices can commit freely.
+Each part of a sequence starts from the world reached so far.
+Reports, questions and completed suppositions leave that world
+intact. Even B’s adoption of `681` in [PriorPath.example](../../agda/Conversation.agda)
+falls inside a supposition. Agda accumulates books while Python
+replaces the supplementary selection, but both restore the earlier
+context on discharge. A permanent Python replacement falls outside
+this law.
 
-Why must each step qualify if only the endpoints are known?
-[PriorPath.necessary](../../agda/Conversation.agda) starts with the
-one-step proof from a new commitment. The remaining script carries
-that proof to the end. The assumed reverse map takes it to the start,
-and the preceding script carries it forward to just before the commitment.
-Agreement on a few selected questions alone cannot guarantee such a map.
+Why does a condition on the endpoints constrain every lasting
+commitment? Take the direct proof available just after the commitment.
+[PriorPath.necessary](../../agda/Conversation.agda) carries it to the
+end, uses the assumed reverse map to reach the start, then follows
+the script up to the moment before the commitment. Agreement on a
+few selected questions would give no such map.
 
-Conversely, [PriorPath.back](../../agda/Conversation.agda) works through
-the script in reverse order. At a commitment it replaces every use of
-the new local grant by the earlier derivation, keeping the old grants
-and books. Thus the last affirmation can use the first, which in turn
-can use Cyril’s argument. [PriorPath.forwardStatus](../../agda/Conversation.agda)
-and [PriorPath.backwardStatus](../../agda/Conversation.agda) carry any
-whole verdict certificate between the endpoints. For example, to exclude
-a denial at the end, the initial refutation consumes a purported final
-denial carried back along the script.
+Conversely, [PriorPath.back](../../agda/Conversation.agda) undoes
+the commitments in reverse order, substituting the earlier proof
+for each new grant and keeping old grants and books. The last
+affirmation can thus use the first, which can use Cyril’s argument.
+[PriorPath.forwardStatus](../../agda/Conversation.agda) and
+[PriorPath.backwardStatus](../../agda/Conversation.agda) carry whole
+verdict certificates between the endpoints.
 
 Because `Attribution` already imports `Conversation`, the proof takes
 [Attribution.substitute](../../agda/Attribution.agda) as an argument.
@@ -1866,25 +1856,22 @@ while keeping the [local reading](../../sources/04-ephesus/README.md) fixed.
 The [edition](https://www.papalencyclicals.net/councils/ecum03.htm) was
 not consulted.
 
-For A’s repetition, the private result already follows from `PriorPath`.
-There is a stronger reason why all the answers survive together.
-In any world Γ, suppose the speaker s already holds the very grant g
-being added. Every old occurrence remains available, and a use of the
-new one can refer back to that earlier grant **at the same voice**.
-This works for a book or a local commitment of either sign. A pooled
-supplier alone would suffice for [Attribution.RepeatedGrant](../../agda/Attribution.agda),
-but might change the voice at a leaf, as B’s new argument illustrates.
+A’s private answer is already covered by `PriorPath`. For every
+speaker **and** the pool we can say more. In any world Γ, let s
+repeat a grant g already held by s, whether a book or a commitment
+of either sign. Every old occurrence survives, and the new one can
+be replaced by an earlier occurrence **at the same voice**.
+[Attribution.RepeatedGrant](../../agda/Attribution.agda) needs only
+a supplier somewhere in the pool. B’s new argument shows why that
+weaker condition cannot protect private answers.
 
-For every signed question and verdict,
-[GrantContraction.For.speakerForward](../../agda/Conversation.agda) and
-[GrantContraction.For.speakerBackward](../../agda/Conversation.agda)
-carry a certificate in either direction for any chosen speaker.
-Keeping the supplier at each leaf gives the same result for the pool
-in [GrantContraction.For.poolForward](../../agda/Conversation.agda) and
-[GrantContraction.For.poolBackward](../../agda/Conversation.agda).
-To carry OPEN forward, for example, one sends any proposed proof of
-either sign back to the context where it was excluded. No decision
-procedure for arbitrary worlds is assumed.
+Keeping the supplier at each leaf carries any given verdict
+certificate for a fixed signed question both ways, for any speaker
+([GrantContraction.For.speakerForward](../../agda/Conversation.agda),
+[GrantContraction.For.speakerBackward](../../agda/Conversation.agda))
+and for the pool ([GrantContraction.For.poolForward](../../agda/Conversation.agda),
+[GrantContraction.For.poolBackward](../../agda/Conversation.agda)).
+This assumes no decision procedure for arbitrary worlds.
 
 For two successive commitments by s to the same signed claim,
 [GrantContraction.Commit.distinct](../../agda/Conversation.agda)
@@ -1936,53 +1923,48 @@ Writing just `B uses Cyril12` would give the same second answer while
 removing Leo. Python replaces the supplementary selection on each
 `uses` turn. Agda’s `adopt` retains every earlier grant.
 
-[Letters.replace-book](../../agda/KnowledgeOrder.agda) already supplies
-the two proofs from Leo that Cyril’s clauses require. What makes this
-example exceed the scope of grant repetition is that B has no earlier
-grant of Cyril’s book, as [FactPath.noCyril](../../agda/Conversation.agda)
-shows. [FactPath.afterLeo](../../agda/Conversation.agda) uses those proofs
-instead, and [FactPath.letterStatus](../../agda/Conversation.agda) carries
-every private verdict certificate both ways.
+[Letters.replace-book](../../agda/KnowledgeOrder.agda) supplies a
+proof from Leo for each of Cyril’s clauses. Although B has never
+adopted Cyril’s book before ([FactPath.noCyril](../../agda/Conversation.agda)),
+[FactPath.afterLeo](../../agda/Conversation.agda) can use these proofs
+to replace every appeal to it. Consequently
+[FactPath.letterStatus](../../agda/Conversation.agda) carries every
+private verdict certificate both ways.
 
-For an arbitrary script and a fixed speaker, **every final private
-derivation can go back exactly when the speaker could already derive
-each sign supplied by each permanent move of their own**, immediately
-before making it. [FactPath.Ready](../../agda/Conversation.agda) uses
-[Semantics.Fact](../../agda/KnowledgeOrder.agda) to count a commitment
-as one signed premise and a book as all its mapped clauses, including
-denials. Reports, answers and joint demonstrations add no grants.
-A discharged block exports nothing, so even a genuinely new assumption
-inside it needs no prior proof.
+This gives one test for **any script and any fixed speaker**.
+Every final private derivation goes back to the start exactly when
+the speaker could already derive **each sign supplied by each
+lasting move of their own**, immediately before making it.
+[FactPath.Ready](../../agda/Conversation.agda) uses
+[Semantics.Fact](../../agda/KnowledgeOrder.agda) to count one sign
+for a commitment and every mapped clause for a book, including
+denials. Reports, answers, joint demonstrations and completed
+suppositions supply nothing at their endpoints.
 
-The same test can be applied without enumerating a book’s clauses
-again. For a commitment, [FactPath.commitment](../../agda/Conversation.agda)
-reduces the test to the speaker’s prior proof of the sign whenever
-the speaker is the observer. For a book, [FactPath.adoption](../../agda/Conversation.agda)
-allows a reverse map on private derivations across that single step
-in place of the clause proofs. Such a map recovers each clause by
-taking its direct proof back. Conversely the clause proofs suffice
-to replace every appeal to the book. Thus B can use Leo’s argument
-to undo the addition of Cyril’s confession, whereas no such map
-can undo the first acquisition of `431` in the empty dialogue.
-In a sequence each test uses the world reached by the preceding moves.
-When only other speakers adopt books,
-[FactPath.fromPrior](../../agda/Conversation.agda) and
-[FactPath.toPrior](../../agda/Conversation.agda) identify this condition
-with the earlier `PriorPath.Ready`.
+For a commitment this is the prior proof test
+([FactPath.commitment](../../agda/Conversation.agda)). When only
+other speakers adopt books, [FactPath.fromPrior](../../agda/Conversation.agda)
+and [FactPath.toPrior](../../agda/Conversation.agda) give the equivalence
+with `PriorPath.Ready` for the whole script. For the speaker’s own
+book, [FactPath.adoption](../../agda/Conversation.agda) lets us use
+a reverse map on private proofs across that step instead of listing
+the clauses again. Such a map recovers each clause from its direct
+proof. Conversely, the earlier clause proofs can replace every appeal
+to the book. Leo lets B do this for Cyril’s confession. No such map
+could undo the first acquisition of `431` in an empty dialogue.
 
-For necessity, each new clause has a direct proof just after the move.
-[FactPath.necessary](../../agda/Conversation.agda) carries it through
-the remaining script, back to the beginning by hypothesis and forward
-through the prefix. Conversely, every model of the earlier grants
-already validates the new clauses by their prior derivations. Since
-the rules stay fixed, that same assignment satisfies the extended
-context. Applying this observation to the earlier derivations themselves
-as the least model gives the reverse map for one move.
-[FactPath.back](../../agda/Conversation.agda) composes these maps in
-reverse order. [FactPath.forwardStatus](../../agda/Conversation.agda)
-and [FactPath.backwardStatus](../../agda/Conversation.agda) use both
-directions because excluding a proof requires carrying a proposed
-counterexample the other way.
+The necessity argument for commitments now applies to each clause.
+[FactPath.necessary](../../agda/Conversation.agda) carries its direct
+proof to the end, back to the start and forward to just before the
+move. For the converse, consider any assignment that accepts the
+earlier grants and respects the rules. It must accept every sign
+already derivable, so it also accepts the new clauses. The rules
+stay fixed. In particular, the earlier derivations themselves form
+such an assignment, the least model. Every later proof across this
+step therefore has an earlier proof. [FactPath.back](../../agda/Conversation.agda)
+composes these maps in reverse order, giving the two directions
+needed for [FactPath.forwardStatus](../../agda/Conversation.agda)
+and [FactPath.backwardStatus](../../agda/Conversation.agda).
 
 The second participle makes the limit concrete. If B begins with only
 `B + suffered(word,human)`, adopting `Cyril12` leaves suffering SUPPORTED
@@ -2056,11 +2038,9 @@ uses the equalities for all its premises.
 Thus [Renumber.invariant](../../agda/Conversation.agda) identifies the
 projection after renumbering with the original projection.
 [Renumber.example](../../agda/Conversation.agda) checks the two explicit
-trees above. [Renumber.sameVerdict](../../agda/Conversation.agda)
-also compares independently certified answers. It carries evidence in
-both directions and uses verdict uniqueness. This last result allows
-different proofs. A signed denial travels like any other derivation.
-Constructive absence consumes a derivation carried back.
+trees above. For independently certified answers, [Renumber.sameVerdict](../../agda/Conversation.agda)
+uses transport both ways and verdict uniqueness. Here only the verdicts
+must agree. The proofs may differ.
 
 ### What if A can use the letter?
 
@@ -2099,31 +2079,33 @@ document replacement, changing readings or scope restoration in this model.
 
 ## When does a forward round justify a backward proof?
 
-Does Cyril’s denial that Mary gave divinity its beginning settle the
-title? The [catalog entry for `431`, Cyril’s second letter, closing
-explanation of Theotokos](../../sources/catalog.json#L95-L109) links
-τὴν ἀρχὴν τοῦ εἶναι to just one grant, `!originates(mary,divine)`.
-That would count against a reading of the title as a claim about the
-origin of divinity. On the [personal reading](../studies/04-ephesus.md),
-the question is whom Mary bore. The affirmative argument needs the
-wider mapping of [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
-The round calculation leaves this editorial choice open. Only the local
-excerpt, gloss and mapping were consulted. The [indexed edition](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
+In the [catalog entry for `431`, Cyril’s second letter, closing
+explanation of Theotokos](../../sources/catalog.json#L95-L109),
+τὴν ἀρχὴν τοῦ εἶναι grounds just one denial, `!originates(mary,divine)`.
+It counts against taking Mary’s title to mean that she gave divinity
+its beginning. On the [personal reading](../studies/04-ephesus.md),
+what matters is whom she bore. How many steps separate that reading
+of [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15)
+from the title? The calculation presupposes the editorial choice.
+It uses the local excerpt, gloss and mapping. The [indexed edition](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
 was not consulted.
 
 In the [original exchange](../../sources/04-ephesus/dialogue.txt#L2-L10),
-C first tries `birth`. Does the next query need that earlier move?
-Lines 2 and 10 alone give the same SUPPORTED answer in a fresh session
-without initial books, commitments or readings.
+C first tries `birth`. Dropping that move and keeping only lines
+2 and 10 still gives SUPPORTED in a fresh session without books,
+commitments or readings. The speaker can skip asking about the birth.
+Can the proof skip it too?
 
 ```text
 C uses 431
 C by title
 ```
 
-[Recovery.Marian](../../agda/Recovery.agda) selects the first five
+The session uses the whole book. To isolate the argument,
+[Recovery.Marian](../../agda/Recovery.agda) takes the first five
 `431` clauses and the [birth and title rules](../../casaubon/corpus.py#L68-L77).
-The session uses the whole book. The smaller proof uses these stages.
+In each round a rule may use only what was available at the end
+of the previous round.
 
 | Round | Newly available signs |
 | --- | --- |
@@ -2131,13 +2113,14 @@ The session uses the whole book. The smaller proof uses these stages.
 | 1 | `born(word,mary,human)` |
 | 2 | `theotokos(mary)` |
 
-The divinity premise waits one round. Using the result of `birth` in
-the same round would put the title one round too early. `tooEarly`
-excludes round one in this fragment. `agrees` checks by reduction that
-the tree recovered at round two, mapped into [Councils](../../agda/Councils.agda),
-is the positive proof of [answer 29](../../agda/Sessions.agda#L394-L405).
-The generated answer separately excludes a derivation of the opposite.
-Neither signed denial in round zero does that work.
+Divinity is available from the start, but `title` must wait for
+`birth`. Using its result in the same round would put the title one
+round too early. `tooEarly` excludes round one in this fragment.
+At round two we can trace the title back through the rules to the
+clauses. Mapped into [Councils](../../agda/Councils.agda), this tree
+reduces to the positive proof of [answer 29](../../agda/Sessions.agda#L394-L405)
+(`agrees`). The generated answer separately excludes a derivation
+of the opposite. Neither signed denial in round zero does that work.
 
 If the editor withholds the identity, the two remaining affirmative
 premises alone leave the question OPEN. The same deletion explains
@@ -2148,30 +2131,34 @@ it in round zero. These are different grounds for the same answer.
 
 ### Why does the bound work for every finite body?
 
-[Closure.Horn](../../agda/Closure.agda) already gives finite trees and
-a criterion for distributing closure over document unions.
-[KnowledgeOrder.Semantics](../../agda/KnowledgeOrder.agda) characterizes
-derivability by truth in all models. Neither result bounds when a sign
-appears. [Rounds](../../agda/Recovery.agda) uses the very same Horn
-trees and proves a stronger statement than eventual agreement.
+The title takes two rounds because the longest branch of its proof
+contains two inferences. That number is the **depth** of the proof.
+[Closure.Horn](../../agda/Closure.agda)
+gives finite proof trees and a criterion for distributing closure
+over document unions. [KnowledgeOrder.Semantics](../../agda/KnowledgeOrder.agda)
+characterizes derivability by truth in all models. To tell **when**
+a claim becomes available, [Rounds](../../agda/Recovery.agda) relates
+those same Horn trees to simultaneous rounds.
 
-For fixed grants, selection and positive ground rules on atoms (including
-independent signed literals), membership at round *n* is equivalent to
-a tree of depth at most *n*. Round zero contains the selected facts.
-Each successor keeps previous signs and fires rules using only the
-previous stage. Every body is a finite list. There is no requirement
-that all atoms or rules can be enumerated.
+Fix the grants, their selection and the rules. Each rule goes from
+a finite list of specific claims (its body) to a specific conclusion
+(its head). In these positive ground rules, affirmations and denials
+count as independent atoms. Neither the atoms nor the rules need be
+enumerable. Round zero contains the selected facts. Each new round
+retains earlier signs and applies the rules to the previous round.
 
-* `forward` uses the depth bound at each premise. A leaf can wait
-  through any number of rounds. `schedule` takes any finite tree to
-  its own depth.
-* `backward` drops waiting steps and builds a rule node from all its
-  children. The depth is one plus their maximum, with empty maximum
-  zero. `branch` and `bound` split and recombine this inequality.
-* `stable` says that if every sign at the next stage already belongs
-  to this one, every finite tree lands here. Induction uses that
-  inclusion once at each rule node. Without it, round one above
-  shows why failure to find a sign yet cannot certify absence.
+**A sign belongs to round *n* exactly when it has a proof of depth
+at most *n*.** Going from tree to rounds, `forward` uses the depth bound
+at each premise, letting a leaf wait for the other branches.
+Thus `schedule` puts any finite tree in the round given by its depth. Going back, `backward`
+drops waiting steps and builds each rule node from the proofs of
+its premises. Its depth is one plus their maximum depth, taking the
+empty maximum as zero. The lemmas `branch` and `bound` pass between
+the bound on the whole tree and the bounds on its branches.
+
+Round one shows why a missing sign may yet appear. Once every sign
+in the next round already belongs to this one, `stable` puts every
+finite tree here. Induction applies that inclusion at each rule node.
 
 In the hypothetical `Cycle`, only a denial is granted and the sole
 rule requires the very affirmation it concludes. Round zero already
@@ -2228,23 +2215,25 @@ altogether also gives an unchanged scan, this time with only six signs.
 The difference explains why a stopping test needs a guarantee about
 which rules the interpreter has visited.
 
-The depth theorem alone cannot account for the first pass, since a
-scan can cross several depths. [Recovery.Rounds](../../agda/Recovery.agda)
-now takes a finite ordered list of rules. A visit retains every sign
-already present and admits the rule’s head when all its premises hold
-at that point. Two inclusions explain what order can change.
+A scan can cross several depths because each visit to a rule uses
+all the signs available **at that moment**. It keeps those signs
+and adds the conclusion if all the premises hold. For any finite
+ordered list of rules, [Recovery.Rounds](../../agda/Recovery.agda)
+separates two guarantees.
 
-* A **complete** list contains every rule at least once. Any premise
-  present at the start survives until its rule is visited, and the
-  resulting head survives to the end. Thus `completeScan` includes
-  the simultaneous successor and `byScan` puts every sign from round
-  *n* within reach by scan *n*.
-* In the other direction, `visitProof` builds a finite tree from the
-  proofs already available for the premises. This works after any
-  prefix, even with incomplete coverage. Hence `fromScan` recovers a
-  proof for every sign found. In the Marian example `scanAgrees` and
-  `reverseAgrees` recover the very proof emitted for answer 29, while
-  `reverseTooEarly` excludes the title after one reverse pass.
+Whatever the list omits, every discovery has a proof. At each visit
+`visitProof` builds a tree from the available proofs of the premises,
+so `fromScan` works even after a partial scan. In the Marian example
+`scanAgrees` and `reverseAgrees` recover the very proof emitted for
+answer 29, while `reverseTooEarly` excludes the title after one
+reverse pass.
+
+A **complete** list visits every rule at least once. This guarantees
+that a scan finds at least what a simultaneous round would find.
+Each starting premise survives until its rule is visited and each
+new conclusion survives to the end (`completeScan`). Repeating
+this argument puts every sign from round *n* within reach by scan
+*n* (`byScan`).
 
 There is a common deadline even when the grants cannot be enumerated.
 For a covering list of length *m*, `finiteRound` places every provable
@@ -2323,18 +2312,20 @@ Forgetting this restriction gives an ordinary scan. Conversely,
 `firstComplete` recovers membership whenever we can decide at each
 visit whether its head is present. If present, its earlier proof suffices.
 
-For a fixed traversal, `deterministic` shows that agreement on the initial
-proofs suffices for agreement at every step. Changing the traversal asks
-more. Suppose each initial sign has a unique selected grant, so any ties
-among documentary sources have already been settled. Suppose also that
-for each **ungranted** sign at most one rule concluding it has all its
-premises provable from the selection. This test includes rules that
-become available on later passes. Then `orderIndependent` identifies
-the rule and every ordered branch down to the grant at each leaf for
-any sign reached in both traversals. Indeed the two last rules must
-coincide, and the argument repeats at each premise. Agreement ignores
-the evidence used to check absence. The condition suffices even for
-incomplete lists, though these may reach different signs.
+For a fixed traversal, `deterministic` gives agreement at every step
+from agreement on the initial proofs. To vary the order, settle any
+ties among sources first, so each initial sign has a unique selected
+grant. Suppose also that each **ungranted** sign has at most one
+enabled rule, meaning a rule that concludes it and whose premises
+are all provable from the selection. This includes rules that first
+become available on later passes.
+
+Now two proofs of the same sign must end with the same grant or
+the same rule. Repeating the argument at each premise gives
+`orderIndependent`. The ordered branches agree down to the grants,
+ignoring the evidence used to check absence. Even incomplete lists
+give this agreement on every sign they both reach, though they may
+reach different signs.
 
 The Marian fragment satisfies both hypotheses, which explains why the
 delay in finding the title leaves its proof intact. In `Recovery.Suffering`
@@ -2406,10 +2397,12 @@ python3.12 -B -m unittest tests.test_foundations_certificates
 
 ## Limits and checks
 
-A proof of absence can cease to hold as grants grow. The theorem concerns
-script endpoints. It cannot carry a temporary assumption out of `within`.
-Python document replacement can remove grants, and changing readings can
-change the signed question. Neither is generally covered.
+The opening guarantee concerns the endpoints of a script. A reader
+can keep the argument for Mary’s title through an objection, yet
+lose the proof that no objection was available. A premise tried
+inside `within` need not survive its discharge. Python document
+replacement can remove grants, and a new reading can change the
+signed question. Neither change is covered in general.
 
 Run `python3.12 -B -m unittest tests.test_law_conversation` at the root and
 `agda --no-libraries All.agda` in `agda/`. The tests compare signed closures
