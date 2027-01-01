@@ -5,6 +5,11 @@ existence, Cyril’s denial would count against the title. On the reading
 of his second letter tested here, the title tells us **whom Mary bore**.
 The child she bore in the flesh was the Word, the Son of God.
 
+From the [repository root](../../README.md), enter
+**`python3 -B -m casaubon run 04`** in a terminal with Python 3.10
+or later. This replays the dialogue offline. Compare the reasons
+given for the title on line 10 and for the denial on line 11.
+
 | Where to look | What to look for |
 | --- | --- |
 | Source · [Cyril’s Greek](../../sources/catalog.json#L95-L109) | The indexed excerpt and its English gloss, under `cyril-birth` |
@@ -12,22 +17,22 @@ The child she bore in the flesh was the Word, the Son of God.
 | Replay · [The two letters](../../sources/04-ephesus/dialogue.txt#L2-L11) | Why `N by title` stops and `C by title` succeeds |
 
 The [closing explanation of the title](https://earlychurchtexts.com/main/cyrilofalex/second_letter_to_nestorius.shtml)
-is available here only as an indexed excerpt. Search for “τὴν ἀρχὴν”
-to find the clause where, in the local gloss, Cyril denies that divinity
+is available here only as an indexed excerpt. Searching for “τὴν ἀρχὴν”
+with `catalog` finds the clause where, in the local gloss, Cyril denies that divinity
 “took its beginning from the holy Virgin.” The editor takes one premise
 (a *grant*) from this excerpt. The `!` in `!originates(mary,divine)`
-marks the denial. To see what warrants the title, we need the
-[wider reading of the letter](../studies/04-ephesus.md).
+marks the denial. The clause names the Word but does not identify
+him as Mary’s child. Look under **Union and birth** for the premises
+the editor draws from the wider letter. The [Ephesus study](../studies/04-ephesus.md)
+explains why the child’s identity matters for both birth and suffering.
 
 ## Where the answers diverge
 
-From the [repository root](../../README.md), enter
-**`python3 -B -m casaubon run 04`** in a terminal with Python 3.10
-or later. This replays the dialogue offline. Look for lines 9–11.
-
-Use `catalog` to check the wording and `source` to ask what follows
-from each letter separately. Adding `--json` to the replay gives a
-record of judgments.
+On line 8, N cannot establish Mary’s title from the reply to Cyril.
+Does the reply go so far as to deny it?
+While `run 04` replays the whole exchange, `source` lets us ask
+about `theotokos(mary)` in each letter separately. Use `431` for
+Cyril’s letter and `Nestorius` for the reply.
 
 ```sh
 python3 -B -m casaubon catalog 'τὴν ἀρχὴν' --json
@@ -55,8 +60,9 @@ neither the title nor its denial follows in this fragment. The
 `blocked` field names the premise that `title` lacks, the Word’s
 human birth.
 
-On line 8, N tries that rule and gets **BLOCKED**. A failed attempt
-produces no judgment, so line 8 is absent from [`run --json`](#run).
+To see N’s **BLOCKED** attempt on line 8, use the text replay.
+[`run --json`](#run) records judgments, and a failed attempt to
+apply a rule produces none.
 
 ## Who was crucified in Leo’s letter?
 
