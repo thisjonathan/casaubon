@@ -360,10 +360,17 @@ changes from `1994 Cyril12 Nestorius` to `431` and B from `325` to
 `sameessence(word,father)`, A changes from `325` to `381` and B
 from `362` to `382`.
 
-Worship leaves only the Word’s human suffering. Each of the three
-Passion questions on its own eliminates that sign from the bound
-and leaves the other three. The last two rows confirm that pairing
-worship with any of those questions leaves nothing.
+The two pairs of records showed why a single question chosen in
+advance must fail. Only shared worship distinguishes Procession I
+from II, and it leaves Passion I and II indistinguishable. The
+second row now tells us how much that question accomplishes across
+the whole collection. If the answers to the phrases and to worship
+stay the same, the only agreement whose witnesses could all have
+changed unseen is that the Word suffered in his humanity.
+
+Each of the three Passion questions on its own rules out that
+agreement and leaves the other three signs in the bound. In the
+last two rows we ask about worship as well, and no sign remains.
 **Two extra questions are necessary and sufficient in advance**, and
 these three pairs exhaust the minimum lists.
 
@@ -378,6 +385,12 @@ first comparison about Mary’s child shows why we cannot stop at
 the phrases.
 
 ### When does the second question matter?
+
+The case for including a Passion question in advance depends on
+two readings. In Passion I, A infers the Word’s suffering from
+Cyril’s Second Letter and B finds it explicit in his Twelfth
+Anathema. In Passion II, A turns to Gregory and B to Leo. What
+licenses us to cite each of these passages for the same event?
 
 To call someone capable of suffering in the flesh is to leave open
 whether he suffered. In Gregory’s Letter 101 to Cledonius,
@@ -397,12 +410,39 @@ inference by `cross`. The linked editions,
 and [Latin Wikisource, Letter 28](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
 were unconsulted.
 
-We vary these two grants independently, applying each reading to
-both records. All 22 documents remain available even when Leo has
-no premise left, and all 61 rules still meet the union criterion.
-With exclusive selections and complete replacement of the same
-nonempty agreement, what can still escape the 13 phrase questions
-and the question about worship for A, B and the pool?
+If we withhold either grant, Passion II loses one of its two
+witnesses to suffering. Could another document take its place?
+We still require A and B to read separate documents in each record
+and to replace every supplier of every point on which they agree.
+Their **whole agreement** must stay the same, including points we
+never ask them about.
+
+Suppose we take Leo’s words as a report alone and still credit
+Gregory with the event. In Passion II, B could turn from Leo to
+anathema 10 of Constantinople II (`553`) and still infer suffering
+from crucifixion. But B takes the whole fragment. Anathema 6 also
+allows B to call Mary Mother of God, as A can already do on Gregory’s
+authority. In Passion I, B’s only text, `Cyril12`, supplies no such
+title. The readers still agree on suffering, but their agreement
+now extends to Mary’s title.
+
+Could we give B grounds for the title in Passion I as well? A keeps
+Chalcedon (`451`) in both records. On our reading, Chalcedon affirms
+the human birth of Mary’s child and identifies him with the Word.
+We can therefore attribute that human birth to the Word.
+Since Chalcedon also calls the Word God, we can infer that Mary is
+Mother of God. Once the title belongs to the agreement, **Chalcedon
+itself is a witness we have to replace**, even if A cites Gregory
+for the title in Passion II.
+
+Could we change the background texts too? We repeat the calculation
+with all 22 documents available, even when `Leo28` has no premise
+left. We vary the two grants independently, applying each reading
+to both records. All 61 rules still meet the union criterion. The
+last column shows which signs remain candidates for agreement if
+every supplier of the agreement changes while A, B, and the pool
+each keep their answers to the 13 phrase questions and the question
+about worship.
 
 | Gregory grants the event | Leo endorses the attribution | Signs remaining by round | Final bound |
 | --- | --- | --- | --- |
@@ -411,31 +451,38 @@ and the question about worship for A, B and the pool?
 | Yes | No | 65 → 12 → 10 → 6 → 4 → 1 → 0 | Empty |
 | No | No | 65 → 11 → 9 → 5 → 4 → 1 → 0 | Empty |
 
-In the first row, Passion I and II still give identical answers about
-worship while differing on the three Passion questions. With just one
-grant withdrawn, four suppliers of human suffering remain. That looks
-like enough for two readers in each of two records. The difficulty
-lies in what else the four witnesses supply.
+With both grants in place, Passion I and II realize the first row.
+They give identical answers about worship while differing on the
+three Passion questions. With either grant withdrawn, exactly four
+documents still supply suffering. We need all four, one for each
+reader in each record. Could we pair them differently?
 
-At most three supply crucifixion, `553`, `Cyril12` and, on the stronger
-reading, `Leo28`. Since a common sign needs four suppliers, the readers
-cannot agree on crucifixion. To agree on suffering, at least one
-reader in **each** record must establish it without crucifixion.
-Only `431` and `Gregory101` can do that. Withholding Gregory’s event leaves just one such witness.
+If both readers could establish crucifixion in either record,
+we would have to preserve that agreement in the other. That would
+take four suppliers of crucifixion. Only `553`, `Cyril12`, and, on
+the stronger reading, `Leo28` supply it. So in **each** record at
+least one reader must establish suffering without establishing
+crucifixion. If we withhold the event from Gregory, only Cyril’s
+Second Letter (`431`) can do that, and we cannot use it twice.
 
-Withholding Leo’s grant leaves both, but all four remaining suppliers
-must be used. Whichever of `431` or `Gregory101` faces `553`, the
-readers also agree that Mary is Mother of God, `theotokos(mary)`.
-The phrases never ask about this title, yet it belongs to the
-intersection we promised to preserve. The empty bound in the third
-row rules out preserving even that larger agreement with extra
-documents. With both grants withdrawn we lack even four suppliers
-of suffering.
+If we withhold Leo’s grant instead, `553` must face either `Gregory101`
+or `431`, since pairing it with `Cyril12` would give both readers
+crucifixion. Gregory supplies Mary’s title directly. Cyril’s letter
+supports it by the same argument from birth and divinity we used
+for Chalcedon. Either way the readers agree on `theotokos(mary)`.
+The pairing argument alone leaves open whether we could preserve
+that larger agreement by adding other documents. The third row
+rules this out. No sign survives the requirement that the readers
+also keep their answers to the phrases and the worship question.
+With both grants withdrawn we lack even four suppliers of suffering.
 
-Procession I and II use neither letter, so worship alone still
-distinguishes them in all four trials. **The fixed minimum is two only
-when both attributions stand.** Otherwise worship alone is necessary
-and sufficient, and waiting for the phrase answers saves no question.
+Procession I and II use neither letter, so worship remains the only
+question that distinguishes them in all four trials. **The fixed
+minimum is two only when both attributions stand.** In each of the
+other three trials the empty bound tells us that adding worship to
+the phrases suffices to detect every complete replacement under
+these conditions. Waiting for the phrase answers then saves no
+question.
 
 ### Can the answers tell us whether B kept Cyril?
 
