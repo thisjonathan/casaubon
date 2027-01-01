@@ -6,49 +6,35 @@ In the opening paragraph of section V of Leo’s Letter 28 to Flavian,
 the Son of God *is said* to have been crucified and buried. Can we
 cite both passages for suffering on the same grounds?
 
-Use the **two-document comparison** (`atlas.html`, generated below)
-to follow the proof for Leo back to the Latin. Does the phrase
-*in the flesh* come from the quoted words or from the editor’s
-reading of their context?
-
-To see what we lose by omitting Cyril’s first clause, open
-**Passage** in the larger **interactive atlas** (`docs/atlas.html`,
-guided by `docs/visualize.md`). We can still infer suffering from
-crucifixion, but we lose the ground Cyril shares with Gregory of
-Nazianzus. On the editor’s reading, Gregory’s letter affirms that
-Christ suffered in the flesh, while the selected passage says
-nothing about crucifixion.
-
-Choose `Cyril12` and `Leo28` in the two-document comparison.
-Asked separately about “God suffered · flesh”, both passages yield
-**SUPPORTED**.
+In the **two-document comparison** (`atlas.html`, generated below),
+both `Cyril12` and `Leo28` yield **SUPPORTED** when asked separately
+about “God suffered · flesh”.
 In `suffered(word,human)`, `word` names the Son of God and `human`
-says he suffered in his humanity. Each proof leads back to a *grant*,
-a premise the editor takes directly from the passage.
+says he suffered in his humanity. The table traces each proof back
+to a *grant*, a premise the editor takes directly from the passage.
+Why does crucifixion appear only on Leo’s side?
 
 | Document | Grant in the displayed proof | How it establishes suffering | Transcription |
 | --- | --- | --- | --- |
 | `Cyril12` | `suffered(word,human)` | Direct grant | [cyril-cross](../../sources/catalog.json#L125-L140) |
 | `Leo28` | `crucified(word,human)` | Derived by `cross` | [leo-cross](../../sources/catalog.json#L141-L155) |
 
-Only Leo’s proof mentions crucifixion, yet Cyril’s second clause
-supplies the very premise Leo needs. Cyril’s Greek repeats σαρκὶ
-after each event. Reading both occurrences as references to Christ’s
-humanity gives us **two** grants. The comparison records grants before
-applying rules and keeps the first proof of each affirmation or denial,
-so Cyril’s proof ends at his first clause. Ask about crucifixion
-instead. Both passages grant it directly, and both can use the
-[same rule](../../casaubon/corpus.py#L72-L73) to infer suffering.
+The comparison records grants before applying rules and keeps the
+first proof of each affirmation or denial. Cyril’s proof therefore
+stops at his first clause. Yet his Greek repeats σαρκὶ after each
+event. Reading both occurrences as references to Christ’s humanity
+gives us **two** grants. Ask about crucifixion and the second comes
+into view. Both passages grant it directly, so both can support the
+[inference from crucifixion to suffering](../../casaubon/corpus.py#L72-L73).
 
-That shared proof depends on how we read Leo’s *dicitur*. The catalog
-transcribes
-“Et rursum Filius Dei crucifixus dicitur ac sepultus” from
-[Latin Wikisource](https://la.wikisource.org/wiki/Epistola_ad_Flavianum).
+Where does *in the flesh* enter Leo’s proof? The catalog’s excerpt from
+[Latin Wikisource](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
+reads “Et rursum Filius Dei crucifixus dicitur ac sepultus”.
+The editor draws the human qualification from the contrast that
+follows these words.
 The [case notes](../../sources/04-ephesus/README.md#god-suffered)
-take *is said* to license the attribution of crucifixion to the Son
-and identify the Son with the Word. The editor draws the human
-qualification from the contrast that follows, since the quoted words
-alone leave it unspecified.
+identify the Son with the Word and take *dicitur* (*is said*)
+to license the attribution of crucifixion to him.
 
 If Leo merely reports what others say, his sole grant falls away.
 Suffering then stays **OPEN** because this fragment establishes
@@ -56,10 +42,20 @@ neither the claim nor its denial. Counting Leo’s subsequent language
 of suffering as a separate assertion would give him a direct proof
 as well and leave the answer **SUPPORTED**.
 
+On the editor’s reading, Cyril’s second clause alone suffices for
+Leo’s argument. The larger **interactive atlas** (`docs/atlas.html`,
+guided by `docs/visualize.md`) shows why the first still matters.
+In **Passage** we compare Cyril with Gregory of Nazianzus. Gregory’s
+excerpt speaks of the capacity to suffer. The editor reads the wider
+letter as affirming actual suffering in the flesh. Only Cyril’s first
+clause gives them that premise in common, since Gregory’s excerpt
+says nothing about crucifixion.
+
 ## What counts as evidence
 
-Replace the anathema with Cyril’s second letter (`431`). Both letters
-still yield **SUPPORTED**, but now they share no premise for suffering.
+What if we keep Leo’s letter and replace the anathema with Cyril’s
+second letter (`431`)? Both letters still yield **SUPPORTED**, but
+now they share no premise for suffering.
 The [case mapping](../../sources/04-ephesus/case.json) takes §2 to say
 that Mary’s child suffered in the flesh. The passage on union and
 birth identifies that child with the Word, so the [rule `passion`](../../casaubon/corpus.py#L70-L71)
@@ -79,10 +75,9 @@ took the child and the Word to be two persons.
 
 The [Ephesus study](../studies/04-ephesus.md) asks how identifying
 Mary’s child with the Word also helps Cyril defend her title, Mother
-of God. To see why the choice of Cyril’s text matters when we cite
-him alongside Leo, turn to the [study of common ground](../research/common-ground.md#can-the-last-step-predict-survival).
-The displayed proofs differ in both comparisons, yet only the anathema
-gives Cyril a way to repeat Leo’s argument.
+of God. The [study of common ground](../research/common-ground.md#can-the-last-step-predict-survival)
+asks why the displayed proofs alone cannot tell us which of Cyril’s
+two texts lets him make the same argument as Leo.
 
 ## Using the atlas offline
 
@@ -96,8 +91,8 @@ python3 -B -m unittest tests.test_atlas tests.test_atlas_passages tests.test_rea
 ```
 
 Open the HTML file directly with JavaScript enabled. It includes all
-data, styles and code. Edition addresses appear as plain text. Regenerate
-after changing a transcription, mapping or rule. The external editions
+data, styles, and code. Edition addresses appear as plain text. Regenerate
+after changing a transcription, mapping, or rule. The external editions
 linked in this guide were not consulted.
 
 <details>
@@ -127,9 +122,8 @@ after power loss.
 
 ### Follow a grant to the catalog
 
-How much of Leo’s proof can you find in the Latin? Keep
-**Reading or formula** on “God suffered · flesh” and choose `Cyril12`
-and `Leo28` as **First document** and **Second document**. In Leo’s
+Keep **Reading or formula** on “God suffered · flesh” and choose
+`Cyril12` and `Leo28` as **First document** and **Second document**. In Leo’s
 **Affirmation**, follow `cross` to `crucified(word,human)`. This
 direct grant ends the branch, hence the name *leaf*.
 
@@ -148,7 +142,7 @@ both sides. Ask about `crucified(word,human)` and reopen both
 affirmations. The same two excerpts now illustrate the same grant.
 
 Each transcription identifies the language, catalog ID, work, locator,
-text and edition. The [catalog](../../sources/catalog.json) matches
+text, and edition. The [catalog](../../sources/catalog.json) matches
 the document key and the exact grant, including its sign (affirmation
 or denial). Similar wording or a shared locator cannot establish a
 link. Catalog-only entries stay out of the comparison. A missing link
@@ -195,7 +189,7 @@ locator with `!fusion`, yet **Ask union** opens an affirmation with
 2. Focus **Reading or formula**. If ArrowDown leaves the selection
    unchanged, try pressing `g` repeatedly. In the offline browser check,
    starting at flesh, successive presses selected divinity, no reading,
-   `god(word)` and flesh again. Native selector behavior can vary.
+   `god(word)`, and flesh again. Native selector behavior can vary.
    At divinity expand **Denial** on each side. Both should be OPPOSED
    by a direct grant. Select no reading for AMBIGUOUS.
    Try `suffered(child,human)` for a direct grant on the left, then
@@ -208,7 +202,7 @@ locator with `!fusion`, yet **Ask union** opens an affirmation with
    the Definition on honour with one icon of Christ. Honour reaches
    its prototype, but the image cannot fill a person’s place.
 4. Narrow the window to 320 CSS pixels. Check that the panels stack,
-   long locators wrap and focus stays visible as you tab through controls.
+   long locators wrap, and focus stays visible as you tab through controls.
 
 ### Try hypothetical grants
 
@@ -311,7 +305,7 @@ Shift+Tab back to the checkbox and press Space. Only the path from
 `united` to `union` remains. Although `union` shares the same locator,
 it has no excerpt link. The answer stays SUPPORTED because filtering
 hides branches without withdrawing premises. Press Space again to
-restore both disclosures. Control names include the side, document
+restore both disclosures. Control names include the side, document,
 and signed target. Each transcription control also identifies its
 place in the argument.
 
@@ -335,7 +329,7 @@ The [interpreter](../../casaubon/dialogue.py) translates readings into
 formulas and computes each document’s closure (its grants and their
 consequences) without pooling documents or adding personal commitments.
 The shared question can be any unsigned claim in the grants or rules,
-any person and nature combination for suffering or one of the selected
+any person and nature combination for suffering, or one of the selected
 case 08 probes.
 
 For each valid question the page checks affirmation and denial separately.
