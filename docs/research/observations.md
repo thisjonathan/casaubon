@@ -10,9 +10,13 @@ clauses. By giving different answers to the two readings of
 “God suffered,” the council serves as a *witness* to the distinction.
 
 Suppose we want to distinguish the readings of all seven disputed
-phrases in Casaubon. We can do it with just two of the 22 documents.
-But both pairs that work depend on an editor recording the Word’s
-crucifixion in the flesh as a starting premise, or *grant*.
+phrases in Casaubon. For each pair of meanings of the same phrase,
+we need at least one document that gives them different answers.
+We can turn to a different document for the next comparison, but
+we keep each document’s evidence separate. In the reference edition
+just two of the 22 documents suffice. Both pairs that work depend
+on an editor recording the Word’s crucifixion in the flesh as a
+starting premise, or *grant*.
 
 What if we have to choose our witnesses **before** the editor decides
 which grants to keep? Allow the editor to withhold any one grant
@@ -30,33 +34,51 @@ infers suffering in the flesh. That reading is SUPPORTED. Suffering
 in divinity is OPEN because neither the claim nor its denial follows
 from the selected clauses under these rules.
 
-Withhold just the crucifixion premise. The affirmation of divinity
-stands, but nothing else in the fragment establishes suffering in
-the flesh. Both readings now receive OPEN. Withdrawing a grant
-tests our dependence on a reading while leaving the text untouched.
-Some omissions are much harder to defend historically than others.
+Withhold just the crucifixion premise. The Word’s divinity still
+stands, and anathemas 2–3 give us another possible route to his
+suffering. Since the mapping identifies Mary’s child with the
+Word, we could attribute the child’s suffering in the flesh to
+the Word. But we would first need evidence that the child suffered.
+The other grant from those anathemas concerns the Word’s birth.
+With neither route to suffering available, both readings now
+receive OPEN. Withdrawing a grant tests our dependence on a reading
+while leaving the text untouched. Some omissions are much harder
+to defend historically than others.
 
-Why does this cost us both [original pairs](witnesses.md#why-two-become-five)?
+Could we replace `553` in either of the [original pairs](witnesses.md#why-two-become-five)?
 One place must go to Constantinople III (`681`) or the Cairo agreement
 of 2014 (`2014`). Only they distinguish the capacities for willing
 that belong to Christ’s natures from the will of the person who acts.
-Neither helps with suffering or with the two senses of *hypostasis*.
-Is a speaker counting the divine essence shared by Father, Son and
-Spirit, or the persons who share it? Only `553` could distinguish
-those senses and also settle the comparison about suffering.
+Neither helps with suffering or distinguishes the two senses of
+*hypostasis*, the divine essence shared by Father, Son and Spirit
+and the persons who share it. With one place left, we need
+a single document that distinguishes those senses **and** the two
+readings of suffering. Only `553` appeared on both lists of witnesses.
+Once it drops off the second list, no pair can work.
 
 A reader who chose `553` and `681` can keep them and add Chalcedon
-(`451`) for suffering. With that job taken care of, Alexandria
-(`362`) can also take the place of `553` for hypostasis. Of the
-28 triples that work throughout, seven retain `553` and the
-other 21 do without it.
+(`451`) for suffering. Why is it safe to rely on `553` for
+*hypostasis* before we know which grant the editor will withhold?
+Anathema 1 supplies two counts, one essence and three persons.
+If we lose the count of persons, “one hypostasis” remains SUPPORTED
+on the essence reading and becomes OPEN on the personal reading.
+If we lose the count of essences instead, the three persons still
+rule out one person while the number of essences is OPEN. Either
+surviving count distinguishes the readings of “three hypostases”
+as well.
 
-In either example Chalcedon and Constantinople III together separate
-three senses of *one nature*. Chalcedon supports a union that keeps
-humanity and divinity distinct without dividing Christ. It opposes
-both a fusion that blends them and an exact count of one nature.
+Chalcedon and Constantinople III together separate the three senses
+of *one nature* even if we lose a premise about union at `553`.
+Chalcedon supports a union that keeps humanity and divinity
+distinct without dividing Christ. It opposes both a fusion that
+blends them and an exact count of one nature.
 Constantinople III breaks that tie by ruling out one nature while
-leaving fusion open.
+leaving fusion open in the reference mapping.
+
+That leaves only the two questions about *hypostasis* to `553`.
+Alexandria (`362`) supplies the same two counts, so we can even
+replace `553` altogether. Of the 28 triples that work throughout,
+seven retain `553` and the other 21 do without it.
 
 If we can wait for the editor’s decision, a pair suffices in 15
 of the 16 cases. Among the original mapping and the 15 single
@@ -351,18 +373,25 @@ incompatible decisions about the same premise.
 ### When do local ties combine?
 
 At the council we tried to combine two ties in one fragment.
-Now fix **one pair of claims** and ask whether they can tie at
-every selected witness. The verdicts may differ between witnesses,
-but the editor must be able to obtain all the ties in a single
-permitted reading of the collection. Otherwise every permitted
-reading leaves at least one witness that distinguishes the claims.
+Return now to the reader who must choose witnesses in advance.
+For **one pair of claims**, what would defeat the reader’s choice?
+An editor would have to find a single permitted reading of the
+collection on which the claims tie at every selected witness.
+The verdicts can differ from one witness to the next. What matters
+is whether the decisions that produce the ties can coexist.
 
 Consider the claims that there is one principle of the Holy Spirit
-and that Father and Son together are the Spirit’s origin. In
-Augustine the contextual reading supports both. The Latin creed
-known as the Quicumque names Father and Son but gives no count of
-principles. Read it as saying that the Spirit proceeds from each,
-leaving their joint mode undecided, and both claims are OPEN.
+and that Father and Son together are the Spirit’s origin. Augustine
+gives us the count on either reading. To get a tie we must take
+the names from the surrounding argument and grant joint origin,
+so that both claims are SUPPORTED.
+
+The Latin creed known as the Quicumque names Father and Son but
+gives no count of principles. Here the tie requires the opposite
+decision. We can read the creed as saying that the Spirit proceeds
+from each while leaving their joint mode of origin undecided. Both
+claims are then OPEN. Reading the two names collectively would
+support joint origin while still leaving the count OPEN.
 
 If the choices are **independent**, every combination is allowed.
 We can take the contextual reading in Augustine and the narrower
@@ -371,12 +400,12 @@ reading in the creed. The proof in
 local ties this way for any fixed pair of claims.
 
 Suppose instead that the editor must grant joint origin in both
-passages or in neither. Granting it in both leaves the creed
-without a count. Withholding it in both leaves Augustine with the
-count alone. Either way one witness distinguishes the claims.
-Agda checks this pattern of **correlated** choices in `Correlated`.
-Whether a common standard really calls for identical decisions
-depends on which words each editor has included.
+passages or in neither. Grant it twice and the creed distinguishes
+the claims. Withhold it twice and Augustine does. **The two witnesses
+together guarantee a distinction even though neither can guarantee
+it alone.** Agda checks this pattern of **correlated** choices in
+`Correlated`. Whether a common standard really calls for identical
+decisions depends on which words each editor has included.
 
 ### Does a rational soul warrant a human mind?
 
@@ -493,19 +522,28 @@ an editor links decisions across texts, we need to know which
 local choices can be part of a complete reading.
 
 In the [procession example](theory.md#an-obstruction-that-every-pair-misses)
-the Quicumque names two contributors, Father and Son, while Augustine
-counts one principle. These claims can stand together if two
+we keep just one count from each passage. The Quicumque names two
+contributors, Father and Son, while Augustine’s *unum principium*
+gives us one principle. These claims can stand together if two
 contributors can constitute one principle. Suppose instead that
 an editor equates the counts, allowing one or two of each in the
 same respect. The editor’s table now has two rows, one of each
 or two of each.
 
 Picture three tables in a line, with Augustine at one end, the
-creed at the other and the editor’s table between them. Augustine
-needs the first row of the middle table and the creed the second.
-Every pair of tables admits a match, yet neither row works all
-the way along the line. If the line branches into a tree, how
-can we tell which rows will work throughout?
+creed at the other and the editor’s table between them. To match
+Augustine’s count the editor can choose the row with one contributor.
+The row with two principles fits the creed’s two contributors.
+The passages themselves constrain different counts,
+so they too are compatible. Every pair of tables admits a match.
+
+The difficulty is that we used a different row of the middle
+table each time. Augustine rules out the row with two principles
+and the creed rules out the row with one contributor. Once we
+strike out both rows, even the count we started with at each end
+has lost its last possible match. If the line branches into a
+tree, when can we trust that every row left after such deletions
+belongs to a complete reading?
 
 ### A criterion for every row
 
@@ -514,6 +552,11 @@ give the desired observation at each passage, such as a tie between
 two verdicts. Then we add tables for the editor’s conditions on
 which choices may coexist. We compare choices across tables while
 keeping the evidence for each verdict in its own passage.
+
+The key assumption is that whenever two tables mention the same
+variable, every table on the path between them mentions it too.
+Otherwise we could change a count along the way without any two
+neighbouring tables disagreeing.
 
 Think of a tree as a network with exactly one path between any
 two points. Each point, or vertex $i$, of our finite nonempty
