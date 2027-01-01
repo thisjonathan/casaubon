@@ -5,11 +5,17 @@ the Spirit proceeds from the Father. The Son appears beside the Father
 in the next phrase, where the subject is worship. The Son’s own
 origin from the Father belongs to a separate clause.
 
-Suppose we keep only the Spirit’s place fixed when comparing two
-accounts of origins. In our example that suffices to preserve both
-answers to “Who points to the Spirit?” Yet one arrow can then stand
-for both generation and procession. To keep two arrows we must also
-fix the place of **either Father or Son**.
+Suppose we compare these two claims of origin with a hypothetical
+chain. We match the Father with its source, the Son with its
+intermediary, and the Spirit with its final recipient. How much
+of the comparison can we recover if we insist on keeping only
+the Spirit’s match?
+
+We can still tell who immediately precedes the Spirit in one account
+and who immediately precedes the final recipient in the other.
+Yet if we draw the same kind of arrow for generation and procession,
+one arrow in the shorter record can serve for both. To require two
+arrows we must also keep the match for **either Father or Son**.
 
 ## What does it mean to keep a name?
 
@@ -28,62 +34,89 @@ remain unconsulted.
 
 The [fourth witness study](../patterns/README.md#from-a-clause-to-an-arrow)
 reads both grants from source to recipient, reversing their written
-order. Treating generation and procession alike as immediate arrows
-gives a fork from Father (a) to Son (b) and Spirit (c). A hypothetical
-chain runs from source (a) through articulation (b) to enactment (c).
-Initially we match like letters. If we keep the Son’s name, every
-shorter record must still pair him with articulation. Releasing the
-name leaves the generation arrow intact in the fork.
+order. We follow it in drawing the same kind of immediate arrow for
+generation and procession. This gives a fork from Father (a) to Son
+(b) and Spirit (c). The chain we supply for comparison runs from
+source (a) through articulation (b) to enactment (c).
 
-Pooling the arrows would give c two named sources, a and b. To track
-which account supplies each answer, the **product** pairs each fork
-position with each chain position. An arrow requires an immediate
-step in both. Only a points to c in the fork and only b in the chain,
-so the sole arrow into C = (c,c) comes from w = (a,b).
+Initially we match like letters. Keeping the Son’s name means that
+every shorter record must keep the Son paired with articulation.
+If we release his name, we lift that requirement. The Father still
+points to the Son in the fork, and we can still compare that arrow
+with either step of the chain.
 
-The nine pairs form one sort of vertex. The selected names are
-constants and the arrows form a binary relation E. The table shows
-every arrow, leaving three pairs isolated.
+Consider the question “Who points to the Spirit?” The fork gives
+the Father (a). For the corresponding place in the chain, enactment
+(c), the answer is articulation (b). Pooling the arrows would give c
+two named sources, a and b. To remember which account supplied which
+answer, we write them together, fork first, as w = (a,b).
+
+The **product** makes all nine such pairs available. They form one
+sort of vertex, and the selected names are constants. An arrow in
+the binary relation E requires an immediate step in both accounts.
+Since only a points to c in the fork and only b in the chain, w is
+the only source of an arrow into C = (c,c). The table shows every
+arrow, leaving three pairs isolated.
 
 | Source | Recipients |
 | --- | --- |
 | A = (a,a) | B = (b,b) and (c,b) |
 | w = (a,b) | (b,c) and C = (c,c) |
 
-Where does A point? Suppose the fork chooses c and the chain b.
-Only (c,b) records those choices together. In general the
-[product law](../../agda/Patterns.agda#L80-L93) pairs any two prescribed
-assignments uniquely. Folding (c,b) onto B leaves A with a recipient,
-but reading back the first coordinate now gives b. **A solution
-survives even though the fork’s choice of c is lost.**
+The Spirit also appears in the first row. Suppose we compare the
+Spirit’s procession from the Father with the first step of the chain. From
+A = (a,a) we reach the Spirit in the fork and articulation in the
+chain. Only (c,b) records those choices together. Keeping the
+Spirit’s name fixes **(c,c)**. Even if we keep all three names,
+we can merge (c,b) with B = (b,b). The only arrow involving (c,b)
+starts at A, and A already points to B.
 
-We seek a **retract** with as few vertices as possible. We keep all
+After the merger we can still answer “Where does A point?” But
+reading the two positions of B gives us the Son and articulation.
+We would now match generation to the first step of the chain even
+if we originally chose procession. **A solution survives even though
+the fork’s choice of c is lost.** In the full product the
+[product law](../../agda/Patterns.agda#L80-L93) pairs any two assignments
+for the same pattern uniquely. To recover both assignments from a
+shorter record by reading off the coordinates, we must keep every
+pair they use.
+
+How small can the record be if we need only know whether a solution
+exists? We seek a **retract** with as few vertices as possible. We keep all
 arrows between retained vertices and fold the whole product onto
 that smaller record. The fold must fix every retained vertex, respect
-the chosen names and send arrows to arrows. Thus any assignment
-satisfying a list of facts and equalities still satisfies them after
-folding, and any solution in the smaller record already works in the
-product. For these existential conjunctions the two records agree
-on whether a solution exists.
+the chosen names, and send arrows to arrows. If an assignment
+satisfies a list of facts and equalities, applying the fold to every
+value gives another solution. Equal values stay equal because the
+fold sends each vertex to just one place. Conversely, any solution
+in the smaller record already works in the product. Thus the two
+records agree on existence for these existential conjunctions.
 
 ## A fixed answer can survive in a smaller comparison
 
+Why does the answer about the Spirit survive when the choice of
+recipient can disappear? If we fix C, the fold must send w → C to
+an arrow ending at C. The second row gives only one possibility,
+w → C itself. With C alone fixed by name, we can send both sources
+to w and every other vertex to C. All four arrows then become w → C.
+A single vertex would need an arrow back to itself, and there is no
+such loop. So two vertices suffice and both are indispensable.
+
+If we release C, both rows can instead fold onto A → B, moving w
+even while A and B stay fixed. Again two vertices suffice.
 [WitnessImage.forced and releaseC](../../agda/Comparisons.agda#L165-L189)
 settle [which names fix w](../laws/Patterns.md#check-the-fourth-witness).
-Keeping C forces w because the arrow into C has nowhere else to start.
-Yet with C alone both sources can fold onto w and every other vertex
-onto C. If we release C, both rows can instead fold onto A → B,
-moving w even while A and B stay fixed. Either way two vertices
-suffice. A single vertex would need an arrow back to itself, and
-there is no such loop.
 
-Keeping the Father alongside the Spirit fixes A. Neither of A’s
-possible recipients belongs to w → C, so we need a fourth vertex
-even though we can choose which recipient to keep. Keeping the Son
-alongside the Spirit forces B and hence A, the only source of an
-arrow into B. In either case four suffice. We keep A → B and w → C,
-fold each row’s other recipient onto B and C respectively and send
-the three isolated vertices to A.
+If we keep the Father’s match as well as the Spirit’s, we need
+A in addition to w and C. The fold must send
+each arrow out of A to an arrow still starting at A. Neither w nor
+C occurs among its recipients in the first row. We therefore need
+a fourth vertex, but we can choose between B and (c,b).
+
+Keeping the Son’s match instead of the Father’s takes away that
+choice. We must keep B, and only A points to B. In either case
+four vertices suffice. We keep A → B and w → C, fold (c,b) onto B
+and (b,c) onto C, and send the three isolated vertices to A.
 
 ## Why four can have two explanations
 
@@ -140,7 +173,7 @@ procession nor a signed denial of one.
 
 The [companion test](../../tests/test_inquiry_preserving_forks.py)
 runs the core search to exhaustion of proper folds for six alignments,
-eight subsets and both signatures. For E alone it also checks all
+eight subsets, and both signatures. For E alone it also checks all
 512 subsets of cells as possible fixed sets against all 512 candidate
 images, testing whether each root can carry its leaves into the image.
 For apartness it filters all 3⁹ coordinate colourings, then checks
