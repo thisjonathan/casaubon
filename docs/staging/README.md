@@ -1,19 +1,24 @@
 # Preview catalog additions offline
 
-Leo writes that the Son of God “is said to have been crucified and buried”.
-If crucifixion implies suffering, why would the catalog reject an entry
-that credits Leo with saying the Son suffered?
+In Letter 28 to Flavian, Leo writes that the Son of God
+“is said to have been crucified and buried”. If crucifixion implies
+suffering, why would the catalog reject an entry that credits Leo
+with saying the Son suffered?
 
-The registry calls the claims an editor takes directly from a document
-**grants**. Staging checks proposed catalog entries against those grants
-without changing the draft, catalog, registry or dialogue grants.
+A historian tracing the argument needs to know where Leo’s testimony
+ends and the reader’s inference begins. In Casaubon the editors record
+the claims they take directly from a document as **grants** in the
+registry. Staging checks a proposed catalog entry against those grants.
+The preview shows which claim the catalog accepts as a premise from
+Leo. The proof shows how a reader gets from that premise to suffering.
 
 ## Try a mixed batch
 
-Copying `leo-cross` from [the local catalog](../../sources/catalog.json)
-twice adds no historical witnesses. In this temporary draft, `trial-text`
-leaves the Latin unlinked while `trial-inference` attributes the Son’s
-human suffering directly to `Leo28`.
+We use two copies of `leo-cross` from [the local catalog](../../sources/catalog.json)
+to try two ways of recording the same Latin passage. The first copy,
+`trial-text`, leaves the excerpt unlinked and cites no grants. The
+second, `trial-inference`, keeps the link to Leo’s letter (`Leo28`)
+but replaces crucifixion with the Son’s human suffering as a direct grant.
 
 Run from the repository root with Python 3.10 or later and the standard library.
 
@@ -40,20 +45,30 @@ with TemporaryDirectory() as folder:
 PY
 ```
 
-The command prints the same report that `preview(path)` returns as a
-dictionary. Only `trial-text` appears in `additions`, so `current`
-is 24 and `projected` is 25. Record 2 fails at `grants[0]`, its first
-grant, because suffering follows by a rule from the registered
-premise of crucifixion.
+The staging command prints the same report that `preview(path)` returns
+as a dictionary. The script expects the command to exit 1 because the
+second record, `trial-inference`, fails. At `grants[0]`, its first grant,
+the report says `suffered(word,human) is not a direct grant of Leo28`.
+The editors grant crucifixion here and rely on the rule `cross` to infer
+suffering.
 
-Replace `suffered(word,human)` with `crucified(word,human)` in the draft.
-For this rerun change both assertions to expect
+Even with that error, `projected` is 25. The preview counts the 24
+entries in the catalog (`current`) plus the one proposed entry that
+passed (`trial-text` in `additions`). Staging leaves the draft, the
+catalog, the registry, and the grants available in dialogues unchanged.
+
+To see what the grant alone changes, replace `suffered(word,human)` with
+`crucified(word,human)` in the script’s `draft` assignment. Before
+rerunning the script, change the two assertions to expect
 `["trial-text", "trial-inference"]` and exit 0. The projection rises to 26.
+Both copies now pass, but we still have only one historical witness.
 
 ## What does the edition link establish?
 
-To test the link with Leo’s registered grant, replace only the two-line
-`draft` assignment in the original example.
+Even an entry that cites the right grant can send a reader to a faulty
+address. To try the edition URL check, return to the original example,
+including its assertions, and replace only the two-line `draft` assignment.
+The first copy now keeps Leo’s registered grant and changes the address.
 
 ```python
 draft = [dict(leo, id="trial-link", url="https://a_b:0"),
@@ -70,14 +85,14 @@ Staging and the [catalog loader](../../casaubon/catalog.py) apply the same
 [HTTPS checks](../../casaubon/registry.py). Even `https://a` passes. For that run
 expect `["trial-link", "trial-text"]` and exit 0 in the assertions,
 with 26 entries projected. The check cannot establish whether the host
-resolves, the page opens or the cited edition appears there.
+resolves, the page opens, or the cited edition appears there.
 
 <details>
 <summary>How to read host and port errors</summary>
 
 As in Leo’s link, an underscore in the path is fine. `https://a/a_b`
 passes and `https://a:0/a_b` has only a port error. Hosts exclude
-`_`, `|`, `<`, `>` and `^`. Links exclude user information and backslashes.
+`_`, `|`, `<`, `>`, and `^`. Links exclude user information and backslashes.
 
 A colon after the host announces a port. Both `https://a:` and
 `https://a:000001` report `port must contain 1 to 5 ASCII digits`.
@@ -88,7 +103,7 @@ as in `https://a:1` and `https://[::1]:443`.
 In an IPv6 link only a colon immediately after the closing bracket
 introduces a port. Thus `https://[::1]` passes and `https://[::1]:`
 has only an empty port error. Even if parsing fails, the preview can
-check the port’s spelling up to the path, query or fragment.
+check the port’s spelling up to the path, query, or fragment.
 `https://[::gg]` reports only the address error. At `https://[::gg]:`
 and `https://[::gg]:000001` the port spelling error follows it.
 Checking the numeric range requires a successful parse.
@@ -105,14 +120,14 @@ omitted entry look like a removal.
 
 Use a nonempty array of objects with exactly the [catalog fields](../../casaubon/catalog.py).
 Drop `case` from search results. Start each fresh ID with a lowercase
-ASCII letter and use lowercase ASCII letters, digits and single hyphens
+ASCII letter and use lowercase ASCII letters, digits, and single hyphens
 between groups. Give the language (`grc` or `la`), work, edition, HTTPS
-URL and locator. Keep the NFC excerpt, English gloss and editorial
+URL, and locator. Keep the NFC excerpt, English gloss, and editorial
 reading separate.
 
 Use `"document": null, "grants": []` for unlinked text. A registered
 document permits any subset of its direct grants, including none.
-Preserve argument sorts, canonical spelling and sign. A leading `!`
+Preserve argument sorts, canonical spelling, and sign. A leading `!`
 records a denial. Proving that the opposite cannot be derived takes
 a separate argument.
 
@@ -121,14 +136,14 @@ a separate argument.
 
 Exit 0 means every row passed. On exit 1, inspect `records` in input
 order. Each has a one-based `record`, an `id` (null if missing, repeated
-as a key or non-string) and an `errors` list. Each error gives a field
-and message. Array indexes start at zero, dots indicate nesting and
+as a key, or non-string), and an `errors` list. Each error gives a field
+and message. Array indexes start at zero, dots indicate nesting, and
 `$` marks a whole row.
 
 * **Duplicates.** Every occurrence of a duplicate key is inspected.
   An existing ID blocks even an identical copy. All rows sharing a
   proposed ID fail, regardless of other errors. Distinct IDs may share
-  a document, excerpt or grant.
+  a document, excerpt, or grant.
 * **Multiple errors.** A decomposed `nicaea-son` excerpt with a trailing
   newline yields both `invalid excerpt` and `expected NFC excerpt`.
   The text stays unchanged. For a well-typed formula with noncanonical
@@ -139,9 +154,9 @@ and message. Array indexes start at zero, dots indicate nesting and
   Python’s integer conversion limit or preventing review of later rows.
 
 Exit 2 with an `error` signals a read or decoding failure, including
-an empty array, malformed JSON or bare `NaN` or infinity tokens.
+an empty array, malformed JSON, or bare `NaN` or infinity tokens.
 The API raises `OSError` or `ValueError`. Staging assumes a valid local
-catalog and registry, reads the file into memory and cannot recover
+catalog and registry, reads the file into memory, and cannot recover
 later rows after a syntax error.
 
 </details>
@@ -151,21 +166,31 @@ later rows after a syntax error.
 [The local transcription](../../sources/catalog.json) for `Leo28`,
 [Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
 reads “Et rursum Filius Dei crucifixus dicitur ac sepultus”.
-Leo pairs crucifixion with burial. The editors identify the Son with
-the Word and read Leo’s subsequent contrast with divinity as placing
-the crucifixion in his human nature. The [local mapping](../../sources/04-ephesus/case.json)
+Leo pairs crucifixion with burial. Where does the qualification
+`human` come from? The editors identify the Son with the Word and
+draw on a contrast with divinity that they describe in their note
+on the passage. That contrast comes after the words transcribed here.
+They take it to place the crucifixion in the Son’s human nature.
+The [local mapping](../../sources/04-ephesus/case.json)
 grants only `crucified(word,human)`.
 
-Run `python3.12 -B -m casaubon source Leo28 'suffered(word,human)'`.
-The answer is SUPPORTED because the rule `cross` takes us from
-crucifixion to suffering. As the [case guide](../../sources/04-ephesus/README.md)
-explains, reading the reference to suffering in the surrounding passage
-as a separate assertion would keep that answer but give it a direct
-proof. Reading *dicitur* (“is said”) as mere report would withhold
-the crucifixion grant and leave suffering OPEN in this fragment.
+We can now ask what follows from that grant. Run
+`python3.12 -B -m casaubon source Leo28 'suffered(word,human)'`.
+The answer is SUPPORTED. The line for suffering cites `cross`, and
+the line for crucifixion cites `Leo28` and the opening paragraph of V.
+That second line gives us the premise we can cite in the catalog.
+
+The [case guide](../../sources/04-ephesus/README.md) considers two other
+readings. An editor who takes the reference to suffering in the surrounding
+passage as a separate assertion could grant suffering directly. The answer
+would still be SUPPORTED, but the proof could cite Leo for suffering itself.
+An editor who takes *dicitur* (“is said”) as mere report would withhold
+the crucifixion grant. Suffering would then be OPEN because neither it
+nor its denial follows in this fragment. Either change would require
+revisiting the registered reading. A catalog draft cannot make that choice.
 
 No external edition was consulted. Staging checks that a locator is
 present and the link well formed. It generates no proofs.
 [Agda checks emitted contexts](../../agda/README.md). Deciding whether
-the locator, wording and translation are accurate, and whether Leo
+the locator, wording, and translation are accurate, and whether Leo
 endorses what he reports, still requires a reader.
