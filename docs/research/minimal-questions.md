@@ -5,15 +5,18 @@
 At Alexandria in 362, how could those who said “one hypostasis”
 agree with those who said “three hypostases”? In the local reading
 of [`362`, *Tomus ad Antiochenos* §§5–6](../../sources/02-hypostasis/README.md),
-one party counted the divine essence that Father, Son and Spirit
+one party counted the divine essence that Father, Son, and Spirit
 share. The other counted the persons themselves, or personal
 subsistences. Each accepted the other’s explanation.
 
 Imagine a slip recording a question put to this passage. Only
-*hypostasis* and the verdict SUPPORTED survive. If the numeral
-was one, the speaker meant essence, since Alexandria rules out
-one person. If it was three, the speaker meant persons, since
-Alexandria rules out three essences. **The answer leaves us with
+*hypostasis* and the verdict SUPPORTED survive. Suppose the missing
+numeral was either one or three and the speaker was counting
+either essences or persons. We take the agreement at Alexandria
+to give us two exact counts. A count of three persons rules out
+one person, just as a count of one essence rules out three essences.
+So if the numeral was one, the speaker meant essence. If it was
+three, the speaker meant persons. **The answer leaves us with
 the very two readings that made agreement possible.**
 
 We need a witness who treats those two claims differently.
@@ -30,16 +33,21 @@ English gloss supplies “person” for *unus*. So at `Tert25` one essence
 receives SUPPORTED and three personal subsistences OPEN.
 
 Did the Alexandrian answer help us **choose** Tertullian? Had
-Alexandria returned OPPOSED, we would still have turned to him.
-His count of one essence rules out three essences while leaving
-one person OPEN. The word *hypostasis* alone was enough to plan
-both consultations.
+Alexandria returned OPPOSED, we would have had to distinguish
+three essences from one person. On the editor’s reading, the
+count of one essence at `Tert25` rules out three essences while
+leaving one person OPEN. Alexandria has halved the number of
+possibilities, but either pair calls for the same second witness.
 
-With accurate answers, a single witness suffices if we know the
-phrase. If we know only its family, such as hypostasis or will,
-adapting to the replies can sometimes save us a question. **Only
-when the family too is lost does adapting improve the worst case**,
-cutting five consultations to three.
+If we consult Tertullian first, we can sometimes stop after one
+answer. To see when we can save a question **even in the worst
+case**, we will vary how much of the slip survives. With accurate
+answers and the reference edition’s readings, a single witness
+suffices for each known phrase. Only when we lose even the family
+name, such as *hypostasis* or *will*, does adapting cut the worst
+case from five consultations to three. We then ask how much we
+can still recover if a verdict was copied wrongly or if we lack
+a record of the editor’s choices.
 
 ## What does the examiner know?
 
@@ -96,11 +104,12 @@ of “one hypostasis”.
 
 In the [fixed selection study](witnesses.md) only the reader who
 interprets the answers knows which row to use. The examiner must
-choose one list for all seven. Either `681` or `2014` is needed for
-will, leaving only `553` to cover both hypostasis and suffering
-if we want to manage with two. These two pairs work because `553`
-also separates union from its rivals and either companion separates
-fusion from number.
+choose one list for all seven. Only `553` can cover both hypostasis
+and suffering alongside either of the two witnesses for will.
+Both pairs work for nature too, since `553` distinguishes union
+from its rivals and either companion separates fusion from number.
+What if the examiner and the reader both know the family but
+neither knows the phrase?
 
 ## When only the family is known
 
@@ -117,12 +126,14 @@ will | 4 | 2 | 2 | 681, 2014 | 681 + 2014
 nature | 3 | 1 | 1 | 2014 | 2014
 suffering | 2 | 1 | 1 | 431, Nestorius, Cyril12, Leo28, 451, 553, Gregory101 | 431 / Nestorius / Cyril12 / Leo28 / 451 / 553 / Gregory101
 
-In each of the first two rows, the order of the questions can
-decide whether we need to ask both. For **hypostasis**, Alexandria
-divides the four claims into the two pairs we met on the slip.
-Either way we need `Tert25`. If we begin with him instead,
-SUPPORTED identifies one essence and OPPOSED three. Only OPEN leaves a choice between one and three personal
-subsistences, which any of `362`, `382` and `553` can settle.
+In the first two rows both examiners need two questions in the
+worst case. The order still matters. For **hypostasis**, Alexandria
+leaves us needing `Tert25` whichever answer we hear. If we begin
+with Tertullian, SUPPORTED identifies one essence and OPPOSED
+three. OPEN tells us that the speaker counted persons, since
+either count of essences would have earned a definite answer.
+Only then do we need a second witness. Any of `362`, `382`, and
+`553` can tell us whether the speaker counted one person or three.
 
 For **will**, the corresponding first choice is
 [Constantinople III, `681`, Exposition](../../sources/07-wills/case.json).
@@ -183,8 +194,8 @@ that answer.
 
 ## A tree for the lost question
 
-Suppose the record reads SUPPORTED at `553` and OPEN at its three
-companions. With *hypostasis* on the slip, the reader can identify
+Suppose the record reads SUPPORTED at `553` and OPEN at `Tert25`,
+`681`, and `2014`. With *hypostasis* on the slip, the reader can identify
 three personal subsistences. With *suffering*, the same record
 means suffering in humanity. Lose the family name and we have to
 distinguish those claims from each other too.
@@ -193,14 +204,30 @@ Even all 22 witnesses cannot recover the 16 combinations of phrase
 and sense. The two nature expressions give the same claim whenever
 the sense is the same. That leaves **13 distinct claims** to identify.
 
-Start with `553`. Its answer needn’t tell us the family to tell us
-where to look next. OPEN leaves all four claims about will and
-just one other possibility, suffering in divinity. Alexandria
-leaves all five open, whereas Constantinople III can pick out
-either natural count. A verdict of SUPPORTED or OPPOSED at `553`
-rules out every will claim. Now Alexandria can tell us whether
-we have a pair of counts to take to Tertullian or a different
-pair to take to Cairo.
+What can we learn from that first SUPPORTED at Constantinople II
+(`553`) alone? Suffering in humanity shares this verdict
+with the two claims on the Alexandrian slip. The editor takes
+anathema 10 to affirm that the Word was crucified in the flesh.
+Under our rules, crucifixion in the flesh entails suffering in
+the flesh. The council also supports union without fusion or
+division, so four claims remain.
+
+Alexandria can now tell us **which witness to consult last**.
+It supports both counts on the slip and leaves both the weak
+union reading and suffering in humanity open. Since the respondent
+is answering about the same claim each time, OPEN at Alexandria
+eliminates both counts. We can pass over Tertullian and turn to
+Cairo, which supports the weak union reading and leaves suffering
+in humanity open. If instead Alexandria gives us a second SUPPORTED,
+only the counts remain, and we can pass over Cairo.
+
+Had we heard OPEN at `553`, consulting Alexandria would have
+wasted a question. That first answer leaves all four claims about
+will and just one other possibility, suffering in divinity.
+Alexandria leaves all five open. Constantinople III (`681`) can identify
+either natural count at once. A first answer of OPPOSED, like
+SUPPORTED, rules out every will claim and makes Alexandria useful
+again.
 
 Here is the whole tree, starting each branch with the answer at
 `553`.
@@ -232,17 +259,18 @@ that gives different verdicts.
 - One and two personal wills require `2014`.
 
 To separate one from three personal subsistences we still need
-`362`, `382` or `553`. To separate one personal will from `united`
+`362`, `382`, or `553`. To separate one personal will from `united`
 we need `451` or `553`. If we had room for just one more witness,
-only `553` could do both jobs. But those four keys give us exactly
-the record we could read two ways at the start of this section.
-A fifth key is unavoidable.
+only `553` could do both jobs. But `553` supports both three
+personal subsistences and suffering in humanity, and the three
+indispensable witnesses leave both open. We have arrived at the
+record we could read two ways at the start of this section.
+A fixed list needs a fifth witness, such as Alexandria.
 
-On the tree, OPEN at `553` lets us consult `681` knowing we will
-never need Tertullian. After SUPPORTED we go straight to Alexandria.
-If Alexandria agrees, Tertullian settles the puzzle on the slip
-and we can leave Cairo unread. No path needs more than three of
-the five witnesses.
+The fixed list has to allow for this tie and for a dispute about
+wills. On our tree we never need both Alexandria and `681`.
+The first reply tells us which of the two to consult, and the
+second can tell us whether to finish with Cairo or Tertullian.
 
 ## What if unity carries no exact count?
 
