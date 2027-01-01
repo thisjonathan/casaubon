@@ -2,24 +2,27 @@
 
 At Alexandria in 362, one party spoke of one
 [*hypostasis*](../glossary/theology.md#hypostasis) and the other
-of “three hypostases”. If the Greek word meant the same thing to
-both parties, each answer would rule out the other. Yet the account
-of the meeting says that each party accepted the other’s explanation.
+of “three hypostases”. How could either accept the other’s answer?
+In the account of the meeting, the bishops asked each party what
+it counted.
 
-The bishops asked each party what it counted. Those who said three
-counted the Father, the Son and the Holy Spirit themselves. They
-distinguished three persons, or **personal subsistences**, and
-denied that they meant three separate gods. Those who said one
-counted what all three share, the divine being or **essence**.
-Once the speakers explained their use of *hypostasis*, one and
-three could stand together.
+Those who said three counted the Father, the Son and the Holy
+Spirit. They distinguished three persons, or **personal subsistences**,
+and denied that they meant three separate gods. In their sense of
+the Greek word, “one hypostasis” would mean only one person. But
+those who said one were counting what Father, Son and Spirit share,
+the divine being or **essence**. They could affirm its unity without
+denying the distinction between the three.
 
-How far did that agreement go? Accepting someone’s explanation of
-a word may fall short of making their count one’s own. And knowing
-that there is one essence still leaves us to establish how many
-persons share it. Tertullian’s earlier reading of John 10:30 brings
-the difficulty into focus. His Latin gives us the number three.
-What entitles us to supply the noun *persons*?
+Although the account says that each party accepted the other’s
+explanation, accepting a way of counting may fall short of making
+the count one’s own. Can we cite both parties for the claim that
+there are three persons, or only those who said “three hypostases”?
+
+Even when both numbers occur in a single sentence, the personal
+count can be hard to establish. In his earlier reading of John
+10:30, Tertullian says that the three are one. What entitles us
+to supply the noun *persons* after *three*?
 
 ## Read the two witnesses
 
@@ -32,14 +35,22 @@ for the passage transcribed under `tertullian-unity`.
 
 > qui tres unum sunt, non unus, quomodo dictum est, Ego et pater unum sumus, ad substantiae unitatem non ad numeri singularitatem
 
+In the [25.1 excerpt](../../sources/catalog.json#L271-L283) Tertullian
+quotes Jesus’ words *Ego et pater unum sumus*. The
+[Clementine text of John 10:30](../../sources/_texts/john-clementine.txt#L468)
+also has *unum sumus*. The number *tres* and the contrast
+*unum … non unus* belong to Tertullian’s explanation. We use this
+[edition of John](../../sources/_texts/README.md) only for comparison,
+leaving the catalog wording intact and adding no premise.
+
 The catalog gloss begins “The three are one thing, not one person.”
-Where did “person” come from? The translator supplies it for the
-masculine *unus*, set against the neuter *unum*. Reading the same
-noun back into *tres* would give us three persons. Yet even if
-*non unus* rules out one person, that denial alone leaves us a
-choice between two and three under the [count rules](../../casaubon/corpus.py#L94).
-To settle the choice we would have to take *tres* itself to count
-personal subsistences, a description absent from the excerpt.
+The translator supplies “person” for the masculine *unus*, set
+against the neuter *unum*. Should we carry that noun back to *tres*?
+If we do, we have a count of three persons. If we take only
+*non unus* to refer to persons, we can rule out one while leaving
+both two and three open under the [count rules](../../casaubon/corpus.py#L94).
+Neither the verse nor Tertullian’s explanation in this excerpt
+names personal subsistences as the things counted.
 
 Tertullian does speak of unity of substance (*ad substantiae unitatem*).
 The [case mapping](../../sources/02-hypostasis/case.json) takes this
@@ -61,27 +72,27 @@ of the [*Tomus ad Antiochenos* §§5–6](https://www.newadvent.org/fathers/2818
 There is no local Greek transcription of these sections. Neither
 external edition was consulted.
 
-In §5 the speakers insist that the three are real while rejecting
-the division into three gods. Their hearers can accept *three*
-without surrendering divine unity. In §6 the difficulty runs the
-other way. Taking *one* to mean one person would undo the distinction
-just defended. Taking it to mean one essence preserves it.
+The speakers in §5 insist that the three are real. By rejecting
+three separate gods they give the speakers in §6 a reason to
+accept their language without surrendering divine unity. If each
+party went only so far as to recognise the other’s use of the word,
+the two counts would still be compatible, but we could cite
+neither as a joint affirmation.
 
-Under “Tomus ad Antiochenos §§5–6, senses agreed” the editor treats
-both answers as affirmations of the whole synod. Of the
+Under “Tomus ad Antiochenos §§5–6, senses agreed” the editor
+credits the whole synod with both counts. The first of the
 [three direct grants](../../sources/02-hypostasis/case.json#L7)
-for `362`, the first records the total in §6, `count(essences,one)`,
-and the second the total in §5, `count(hypostases,three)`. In a
-formula `hypostases` always counts persons, even though the Greek
-word could also mean essence. The third grant,
-`sameessence(word,father)`, names two who share that essence,
-the Word (the Son) and the Father.
+for `362` records what the speakers in §6 count as one,
+`count(essences,one)`. The second records what the speakers in §5
+count as three, `count(hypostases,three)`. In a formula
+`hypostases` always counts persons. Reading the Greek word that
+way in §6 as well would put the parties back in conflict.
 
-A reader might accept the report of mutual understanding and still
-hesitate over what to attribute to the synod as a whole. Could the
-way the parties count tell us anything about shared essence even
-without their explanations? Gregory of Nazianzus puts just such an
-argument to the test.
+The third grant, `sameessence(word,father)`, says that the Word
+(the Son) shares the Father’s essence. Neither of the two count
+formulas names the Word or the Father. Could the very act of
+counting them together tell us that they share an essence?
+Gregory of Nazianzus puts that argument to the test.
 
 ## Does counting things together tell us their nature?
 
@@ -495,20 +506,12 @@ summary alone does not establish R. Although the [local XML inventory](../../sou
 includes other works under Athanasius, it supplies no Greek text of
 the *Tomus* against which to test either asymmetry.
 
-In `Tert25` the question of whose words we are reading arises within
-a single sentence. Tertullian quotes *Ego et pater unum sumus* in
-the [25.1 excerpt](../../sources/catalog.json#L271-L283). The
-[Clementine text of John 10:30](../../sources/_texts/john-clementine.txt#L468)
-also has *unum sumus*, but the surrounding contrast *unum … non unus*
-belongs to Tertullian’s explanation. The verse supplies no technical
-noun for *tres*. This [edition of John](../../sources/_texts/README.md)
-serves only for comparison, leaving the catalog wording intact and
-adding no grant.
-
-How much weight should we give *non ad numeri singularitatem*?
-Where **Substance** retains the registered E, **Sharing** withholds
-even that count. The empty list of grants for Sharing reflects the
-limits of the available predicates.
+For `Tert25` the editor must decide how far Tertullian’s
+explanation of *unum* warrants an exact count. **Substance**
+retains the registered E. **Sharing** gives more weight to
+*non ad numeri singularitatem* and withholds even that count.
+Its empty list of grants reflects the limits of the available
+predicates.
 
 Either reading can accommodate **D** (`!count(hypostases,one)`) if
 we take the “person” supplied by the gloss in the technical sense
