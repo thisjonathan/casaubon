@@ -5,11 +5,18 @@ whatever the Word, God’s Son, did not assume remains unhealed. If the
 Word took no human mind when he became human, what becomes of the
 reader’s hope that the human intellect is healed?
 
-Suppose we hear only that the reader has grounds both to affirm
-and to deny healing. Someone might have raised that very objection
-about the mind. Or someone might have challenged the hope directly.
-**The clash tells us where the affirmation came from, but leaves
-two possible explanations for the denial.**
+Suppose an account of a debate tells us only that the reader had
+grounds both to affirm and to deny the healing of the intellect.
+Could we conclude that someone had raised the objection about
+the mind? A direct challenge to the reader’s hope would explain
+the clash just as well.
+
+In Casaubon’s dialogue we can trace the affirmation back to the
+reader’s own premise. To trace the denial we need to distinguish
+what the reader granted from what followed by Gregory’s maxim.
+We can sometimes make that distinction even when two speakers
+divide the argument between them. We then ask how much further
+the reader’s hope takes us if denying a claim means refuting it.
 
 ## Two ways to get the same clash
 
@@ -39,15 +46,20 @@ Reader ? mind(word)
 | `!mind(word)` | BOTH | OPPOSED | `healing` applied to the maxim and objection |
 | `!healed(intellect)` | BOTH | OPEN | Local grant |
 
-The two **BOTH** rows part company over the mind. The first denial
-of healing depends on the objection. The second leaves the mind
-question **OPEN** because neither sign follows here. Since the reader
+In the first **BOTH** row the reader denies that the Word took a
+human mind. Applying the maxim to the very faculty the Word is
+supposed to have left out gives the reader a reason to deny its
+healing. In the second **BOTH** row the reader grants that conclusion
+directly. The mind question stays **OPEN** because the reader’s
+premises and the rules now warrant neither answer.
+
+The timing matters when we read the exchange. Since the reader
 already affirms healing, Casaubon marks the direct denial **OPPOSED**
 before admitting it. **BOTH** records the evidence afterwards.
 
 To replay these hypothetical trials, start `python3.12 -B dialogue.py`
-from the repository root with no books, commitments or readings.
-The first trial keeps lines 3, 4, 7, 8, 10 and 12 of the
+from the repository root with no books, commitments, or readings.
+The first trial keeps lines 3, 4, 7, 8, 10, and 12 of the
 [original dialogue](../../sources/12-gregory/dialogue.txt) and adds
 the mind question before `pop`.
 
@@ -55,9 +67,10 @@ the mind question before `pop`.
 
 Even pooling all 22 books without local grants leaves healing
 **OPEN** in the [Python check](../../tests/test_theorem_positive_healing.py).
-The letter supplies both the maxim and the affirmation that the Word
-assumed a human mind. Inferring healing from those grants would
-treat a necessary condition as sufficient.
+The editor credits the wider letter with the affirmation that the
+Word assumed a human mind and applies the maxim to the intellect.
+Inferring healing from those grants would treat a necessary
+condition as sufficient.
 
 The [general account of a single sufficient grant](../../agda/GrantSupports.agda#L642-L655)
 asks when one grant suffices on its own and occurs in every successful
@@ -84,42 +97,59 @@ clash, `Reports.conflict`.
 
 ## The exact extra premise
 
-Work backwards from the surviving denial. If the last step was
-the [healing rule](../../agda/Councils.agda#L317-L319), the proof
-already contains the objection about the mind. For the inference to work even when
-the reader grants the denial directly, we must be able to find the
-objection elsewhere in the same context.
+Suppose we still have the reader’s premises but have lost the
+argument for denying healing. Can we at least establish that the
+objection about the mind was available to the reader? If the reader
+used the [healing rule](../../agda/Councils.agda#L317-L319), the
+objection was one of its two premises. If the reader simply granted
+the denial of healing, we need independent grounds for the objection
+in the same context.
 
 Fix any grant predicate Γ in [Healing.Inversion](../../agda/Healing.agda).
-Write N for the signed denial of healing and M for the signed denial
-of assumption. D(s) means we can derive s (`Derive Γ s`), while G(s)
-means someone grants it locally (`Γ (local s)`).
+It specifies which books and local premises we admit. Write N for
+the signed denial of healing and M for the signed denial that the
+Word assumed a human mind. D(s) means we can derive s (`Derive Γ s`),
+while G(s) means someone grants it locally (`Γ (local s)`).
 
 * `Reverse Γ` means D(N) → D(M).
 * `LocalCase Γ` means G(N) → D(M).
 
-Each arrow asks us to turn the evidence on the left into the evidence
-on the right. For the current rules, `invert` proves `Reverse Γ` from
-`LocalCase Γ` by the two cases above. Conversely, `necessary` applies
-`Reverse Γ` to the proof `given` builds from a local grant of N.
-Thus every sufficient condition implies `LocalCase Γ`. Neither positive
-healing nor the maxim is a separate premise.
+The first arrow asks us to produce a proof of M from *any* proof
+of N in the same context. The second asks us to do so only when
+someone grants N directly. Why does it suffice to settle this one
+case? Under the current rules every proof of N ends in one of two
+ways. If it ends in the healing rule, `invert` returns the proof
+of M used in that step. If it ends in `given`, `invert` applies
+the function supplied by our hypothesis `LocalCase Γ` to the
+local grant of N.
 
-In `trialDenial` no one grants N directly, so the rule is the only
-possible explanation. Forbidding direct grants goes further than
-necessary, though. If the reader grants both denials, we can always
-cite M even when the displayed proof of N cites only N itself.
+Conversely, any solution to the first problem must solve the
+second. From a local grant of N, `given` builds a proof of N, to
+which `necessary` applies the function supplied by `Reverse Γ`.
+Thus every sufficient condition for `Reverse Γ` implies
+`LocalCase Γ`. Neither an affirmation of healing nor the maxim
+is a separate premise of this equivalence.
+
+In the first trial no one grants N directly, so `trialDenial` can
+recover M from the only possible argument for N. In the second
+trial, `Direct`, the reader grants N but has no grounds for M.
+Although `directConflict` supplies both signs of healing, `noDenial`
+rules out D(M), so `noReverse` refutes `Reverse Γ` there.
+
+Now suppose the reader grants both denials. We can cite the grant
+of M even if the proof of N cites only the grant of N itself.
+This is why forbidding direct denials of healing would ask too much.
 **Recovering an available objection need not tell us which argument
-the reader used.** In the second trial, `Direct`, even that recovery
-fails. Although `directConflict` supplies both signs of healing,
-`noDenial` rules out D(M), so `noReverse` refutes `Reverse Γ` there.
+the reader used.**
 
 ## Who supplies the objection when neither speaker denies healing?
 
-Sometimes we can exclude a direct denial just by asking each speaker
-separately. In a fresh session without books, grants or readings,
-A takes the reader’s premises from lines 3–4 of case 12 and B raises
-the hypothetical objection from line 8.
+When two speakers pool their premises, their separate answers can
+sometimes rule out a direct denial of healing. Anyone who granted
+that denial could already establish it alone. In a fresh session
+without books, grants, or readings, A takes the reader’s premises
+from lines 3–4 of case 12, and B raises the hypothetical objection
+from line 8.
 
 ```text
 A + requires(intellect)
@@ -169,14 +199,15 @@ following the objection about a mindless human”, transcribes
 unassumed is unhealed.” The catalog specializes this to `requires(intellect)`.
 The [wider mapping](../../sources/12-gregory/case.json#L8-L11), “Ep. CI,
 against a Christ without a human mind”, also grants `mind(word)` directly.
-Neither denial comes from that passage. The linked
+The quoted words do not mention the mind. Neither denial figures
+among the grants for the passage. The linked
 [edition](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml)
 and [letter](https://www.newadvent.org/fathers/3103a.htm) were unconsulted.
 
 Unlike the objection, the maxim need not be local. Replacing A’s lone
 maxim in the reduced trial with `A uses Gregory101` still gives **OPPOSED**
-in the pool. The letter’s affirmation of assumption survives alongside
-B’s denial, which remains available to the rule. A reading that applies
+in the pool. A now affirms that the Word took a human mind, but
+B’s denial remains available to the rule. A reading that applies
 the maxim only to humanity as a whole would withhold the premise about
 the intellect and leave this inference without its warrant.
 
@@ -252,13 +283,13 @@ Return to the reader before either objection. Here A is
 denial would require separate evidence.
 
 Any `SignedRecovery` that promised the affirmation in every context
-given stability, the signed maxim and healing would now contradict
+given stability, the signed maxim, and healing would now contradict
 `noAffirmation`. This is `noSignedRecovery`.
 
 An independent [Python check](../../tests/test_theorem_stable_assumption.py)
 illustrates what can go wrong even *with* a constructive maxim
 when stability fails. Consider two stages of knowledge. A proposition
-holds nowhere (0), only later (1) or everywhere (2).
+holds nowhere (0), only later (1), or everywhere (2).
 At A = 1 and H = 2 the maxim and healing hold everywhere,
 yet assumption holds only later. Change H to 1 and healing becomes
 available only where A already holds.
@@ -282,7 +313,12 @@ python3.12 -B -m unittest tests.test_theorem_stable_assumption
 Run `python3.12 -B -m unittest tests.test_law_healing` for the transcript
 and all 16 subsets of the two starting grants and two denials, without
 documents. Run `agda --no-libraries All.agda` in a clean Agda copy for
-the proof. Forward closure and backward certificates share inputs. Agda
-checks verdicts against emitted contexts and checks the hand-written
-examples. The correspondence to Python, transcript elaboration and
-historical mapping remains informal.
+the proof.
+
+Forward closure in Python and backward search for certificates use
+the same premises and rules. Agda checks each registered verdict
+against the context emitted for it and checks the hand-written
+proofs in `Healing`. We still have to check informally that the
+context faithfully records the dialogue and that the proofs describe
+what Python does. To judge whether Gregory’s words warrant applying
+the maxim to the intellect, we have to return to the letter.
