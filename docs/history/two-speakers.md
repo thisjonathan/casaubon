@@ -1,11 +1,11 @@
 # What does Eusebius leave to his readers?
 
-Marcellus asks his readers to add more proofs. What are they to
-prove? A few words earlier in *Against Marcellus* (1.4.29) we read
-that he meant to overturn the claim that the Son came to be before
-the ages. But by the time we hear Marcellus ask for proofs, we
-have missed his argument. His critic, Eusebius of Caesarea, has
-skipped over it and told us what he thinks it proves.
+When Marcellus asks his readers to add more proofs, what are they
+to prove? In *Against Marcellus* (1.4.29) the answer seems to come
+just before the request. Marcellus meant to overturn the claim
+that the Son came to be before the ages. Yet the writer who tells
+us this is his critic, Eusebius of Caesarea. He has passed over
+the very argument Marcellus wanted his readers to extend.
 
 The salutation of the [Letter to Flacillus, 1](../../sources/_texts/first1k/tlg2018.tlg008.1st1K-grc1.xml#L130-L134)
 names Eusebius and Flacillus as fellow ministers. Eusebius explains
@@ -23,45 +23,53 @@ has Eusebius already made for him?
 
 Eusebius names his opponent, *ὁ Μάρκελλος*, in his comment at
 [1.4.23](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L477-L478).
-When he quotes Marcellus at [1.4.28](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L492-L493),
-Marcellus in turn reports what a third writer taught. The extract
+His quotation of Marcellus at [1.4.28](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L492-L493)
 opens with *Ἀστερίου γὰρ εἰρηκότος* (“for since Asterius said”).
-So it is Asterius, as Marcellus reports him, who says
+Marcellus gives us Asterius’s claim in indirect speech,
 *πρὸ τῶν αἰώνων γεγενῆσθαι τὸν λόγον* (“that the Word came to be
 before the ages”).
 
-Marcellus asks how Asterius gets from being *founded before the
-age*, as the biblical book of Proverbs has it, to *coming to be
-before the ages*. If all he disputes is the use of this verse,
-he could still accept the conclusion on other grounds. Yet
-Marcellus says of Asterius
+What we can attribute to Marcellus himself is the distinction
+he draws at the close of the extract. He quotes the biblical book
+of Proverbs and asks how Asterius gets from being *founded before
+the age* to *coming to be before the ages*. If Marcellus disputes
+only what Asterius can infer from this verse, he could still
+accept the conclusion on other grounds.
+
+There is a reason to think his objection goes further. Marcellus
+says of Asterius
 *μὴ μόνον αὐτὸν τοῦ πράγματος, ἀλλὰ καὶ τοῦ γράμματος διαμαρτεῖν*
 (“that he errs not only in the substance of the matter but also
-in the wording”). The change of verb accounts for the fault in
-wording. What about the substance? Marcellus might mean the
-sense of the verse itself. If he means the doctrine Asterius draws from it,
-we should expect an argument against that doctrine.
+in the wording”). The change of verb alone would account for the
+fault in wording. By the substance of the matter Marcellus might
+mean the sense of the verse itself. If he means the doctrine
+Asterius draws from it, we should expect an argument against
+that doctrine.
 
 At [1.4.29](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L495-L496)
 Eusebius says that Marcellus made just such an argument. He
 passes over it with *προσθεὶς ἕτερα* (“having added other
-things”) but gives its purpose, *εἰς ἀνατροπὴν* (“to overturn”)
-the claim
+things”). The purpose of those additions, he says, was
+*εἰς ἀνατροπὴν* (“to overturn”) the claim
 *πρὸ τῶν αἰώνων γεγενῆσθαι τὸν υἱόν* (“that the Son came to be
 before the ages”). The verb and the phrase for time recur exactly.
 Where Marcellus reported a claim about the **Word**, Eusebius
 now describes an attack on a claim about the **Son**.
 
-Only now does Eusebius promise *ἐπιλέγει αὐτοῖς ῥήμασιν* (“he adds
-in these very words”). With *ἀξιῶ* (“I ask”) we hear Marcellus again.
-Much as Eusebius invites Flacillus to correct his work, Marcellus
-calls on his own readers
+By the time Eusebius writes *ἐπιλέγει αὐτοῖς ῥήμασιν* (“he adds
+in these very words”), he has already named the Son. His promise
+of exact quotation applies to the request that follows. With
+*ἀξιῶ* (“I ask”) we hear Marcellus again, calling on his readers
 *πλείονας ἀποδείξεις προσθεῖναι* (“to add more proofs”).
-They could look back to the argument they were to extend. The
-request itself leaves the proposition to be overturned unnamed.
+Much as Eusebius invites Flacillus to correct his work, Marcellus
+asks his readers to add to what he has already said. They could
+look back to the argument they were to extend. The request itself
+leaves the proposition to be overturned unnamed.
 
-The double charge lends weight to Eusebius’s summary, but without
-the intervening argument we cannot tell whether Marcellus himself
+To say that Marcellus asked his readers to refute a claim
+about the Son is already to accept Eusebius’s account.
+The double charge lends weight to the view that Marcellus
+opposed the doctrine. It gives us no way to tell whether he himself
 made the switch from Word to Son. Even if “without any rejoinder”
 means that Eusebius forgoes a point-by-point reply, his introduction
 has already shaped our reading of the request.
@@ -81,12 +89,14 @@ Marcellus of disowning the Son of God.
 In [the dispute over the Son’s subsistence](../studies/11-counterpositions.md#does-marcellus-supply-collapses-premise),
 the question is whether the Son has an existence of his own.
 Marcellus says in 2.2.40 that before the world existed the Word
-was in the Father. Eusebius presses the analogy in 2.2.42. If
-God and the Word in him were one and the same, how could God
-be his own father? The objection helps explain the accusation.
-It still leaves us to ask whether Marcellus accepted that *if*,
-or in what sense he would have called the Word the Son before
-creation.
+was **in** the Father. Eusebius presses the analogy in 2.2.42.
+If God and the Word in him were **one and the same**, how could
+God be his own father? Marcellus does say that God alone existed.
+But even a reader who takes the sculptor’s self-address to explain
+the plural in Genesis need not conclude that the Word and the
+Father are one person. We still have to ask whether Marcellus
+accepted that *if*, and in what sense he would have called the
+Word the Son before creation.
 
 The [case 01 mapping](../../sources/01-nicaea/README.md) shows how
 easily we might settle that question in the act of recording a
