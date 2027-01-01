@@ -5,12 +5,20 @@ of the Father and the Spirit proceeding from the Father. If we draw
 both links of origin as arrows from the Father, can one arrow stand
 for both?
 
-In the fork `p`, call the Father 0, the Son 1 and the Spirit 2.
-The map `fold` keeps 0 and 1 and sends 2 to 1. **Replace both ends of
-each arrow and look up the result.** Both `0 → 1` and `0 → 2` become
-`0 → 1`, an arrow in `k`. The only name, `root`, still picks out 0.
-We can still tell that an arrow leaves the Father, though we can
-no longer tell which recipient it led to.
+In Casaubon’s reading of the Exposition of the 150 (`381`), the
+editors grant `begotten(word,father)` for the Son and
+`proceeds(spirit,father)` for the Spirit. We choose to treat
+generation and procession as a single relation `E`, drawing each arrow from
+source to recipient. In the resulting fork `p`, 0 stands for the
+Father, 1 for the Son, and 2 for the Spirit. Only the Father has
+a name in the model, `root`.
+
+The smaller diagram `k` keeps just `0 → 1`. The proposed map `fold`
+keeps 0 and 1 and sends 2 to 1. **Replace both ends of each arrow
+and look up the result.** Both `0 → 1` and `0 → 2` become `0 → 1`,
+an arrow in `k`. The name `root` still picks out 0. We can still
+tell that an arrow leaves the Father, but a reader following it
+back to the creed can no longer tell which clause to cite.
 
 ```python
 from casaubon.explore import Model
@@ -23,25 +31,48 @@ verify_homomorphism(p, k, fold)
 verify_retraction(p, k, fold)
 ```
 
-The first check asks whether the map preserves names and facts
-(a **homomorphism**). Here the retained arrow already belongs to
-`p` and both endpoints stay fixed, so the fold also passes the
-second check (**retraction**). Neither function searches. Each returns
-`None` on success or raises `WitnessError`, a subclass of `ValueError`, at the
-first failure.
+The first check verifies that `fold` preserves names and facts from
+`p` to `k`. Such a map is a **homomorphism**. To establish that it
+is also a **retraction**, the second function checks the return trip.
+Including 0 and 1 in `p` under their own numbers preserves `root`
+and the arrow `0 → 1`. Folding them back into `k` leaves both fixed.
+
+Neither function searches for a map. Both calls here return `None`,
+which means the proposed map passed. At the first failure either
+function raises `WitnessError`, a subclass of `ValueError`.
 
 ## Check a JSON file
 
-Run `python3 -B -m casaubon.witness` from the repository root.
-[The search](../../casaubon/explore.py) proposes a fold and the
-[verifier](../../casaubon/witness.py) checks it independently.
-Each block lists the fixed vertices, any names and all nine
-assignments from the original product.
+Run `python3 -B -m casaubon.witness` from the repository root with
+Python 3.10 or newer. For each of the 17 bundled titles,
+[the search](../../casaubon/explore.py) chooses which vertices to
+keep and proposes a fold. The [verifier](../../casaubon/witness.py)
+checks the fold independently. The map from the full diagram to
+the retained part is the **projection**. Each block lists the fixed
+vertices, any names, and all nine assignments from the original product.
 
-In `Immediate, named` the [fork and chain](../patterns/README.md#reproduce-the-fourth-witness)
-use a, b, c for 0, 1, 2. Pair each fork arrow (a → b or a → c)
-with each chain arrow (a → b or b → c). Each product arrow must work in both positions.
-For instance, pairing a → c with a → b gives (a,a) → (c,b).
+Where do the nine vertices come from? In `Immediate, named` we compare
+the [fork and chain](../patterns/README.md#reproduce-the-fourth-witness).
+The letters a, b, and c take the place of 0, 1, and 2 in the fork.
+We pair each fork vertex with each position in an imagined chain
+a → b → c. These nine pairs are the vertices of the **product**.
+Here all three positions have names. The name a picks out (a,a),
+b picks out (b,b), and c picks out (c,c).
+
+Each fork arrow (a → b or a → c) combines with each chain arrow
+(a → b or b → c), giving four product arrows in all. For instance,
+pairing a → c with a → b gives (a,a) → (c,b).
+
+The report’s `(c,b) -> (b,b)` tells us where the fold sends (c,b).
+To see what happens to the arrow **into** (c,b), we also need the
+assignment for (a,a). It stays fixed, so the arrow becomes
+(a,a) → (b,b). This arrow belongs to the retained diagram because
+a → b occurs in both inputs and the fold keeps both pairs.
+
+Can we change an assignment and still pass? With `--check`, the
+search still determines which vertices to keep, but the file supplies
+the map. For another retained set or signature, use the Python
+functions above.
 
 Copy a title exactly as printed before the first ` |` in the default report.
 For `Immediate, named`, save this alternative projection as `fold.json`.
@@ -59,13 +90,10 @@ python3.12 -B -m casaubon.witness --check 'Immediate, named' fold.json
 ```
 
 Expect `Immediate, named | retraction verified (minimality unchecked)`.
-No arrow touches the unnamed cell (a,c), so sending it to (c,c)
-instead of the default (a,a) preserves all four product arrows.
-Both maps fix all four retained cells.
-
-The file supplies only the map. Search determines which vertices
-to keep for each of the 17 bundled titles. For another retained set
-or signature use the Python functions above.
+Row 3 sends (a,c) to (c,c) in place of the default (a,a). No arrow
+touches (a,c), and no name picks it out. The change therefore leaves
+the images of all four arrows and all three names intact. Both maps
+fix all four retained cells, including the unnamed (a,b).
 
 Supply a JSON array of `[source, image]` rows. Each vertex is a pair
 of strings, fork first, partner second. Include all nine sources
@@ -91,8 +119,11 @@ in file order. Only after all rows pass does it call `verify_retraction`.
 
 ## Did the second row change the assignment?
 
-Change only row 8 of `fold.json` to send (c,b) to (a,a). Appending
-the original row to correct it leaves two images for one source.
+Unlike (a,c), the pair (c,b) receives an arrow. Suppose we change
+only row 8 of `fold.json` to send (c,b) to (a,a), then try to undo
+the change by appending the original row. Does the later assignment
+replace the earlier one?
+
 The checker rejects the first duplicate even if the images agree.
 It leaves the file unchanged and stdout empty. For the competing
 rows the diagnostic on stderr ends with
@@ -152,20 +183,22 @@ except WitnessError as error:
     assert error.image not in kept.relations[error.symbol]
 ```
 
-The first failed tuple (row of vertices) identifies the assignments
-involved. Several repairs may be possible.
+Here `row` is a tuple of vertices in the relation `E`. Its two
+endpoints lead us back to assignments 1 and 8 in the file. Since
+(a,a) must stay fixed, we need to change assignment 8. In general,
+several repairs may be possible.
 
 A single map has phase `homomorphism`. A retraction checks `projection`,
 then `inclusion` (each retained vertex goes back to itself in the
 original), then `fixed_point` in retained vertex order (code `not_fixed`).
 Both maps follow this order.
 
-1. Check the mapping type, signatures, known arities by relation name and
+1. Check the mapping type, signatures, known arities by relation name, and
    optional sort declarations (`mapping`, `signature`, `arity`, `sort_signature`).
 2. Read keys in mapping iteration order (`extra`, `invalid_key`). Use an
    ordered mapping for reproducible selection among malformed keys.
 3. Visit source vertices in model order. At each vertex check for a
-   `missing` assignment, an image `outside` the target or a wrong `sort`.
+   `missing` assignment, an image `outside` the target, or a wrong `sort`.
    An unhashable image such as `memoryview(bytearray())` gives `outside`
    even if a later vertex lacks an assignment.
 4. Check names in lexical order (`moved_name`), then facts by relation
@@ -271,17 +304,19 @@ ensures that the projection reaches them all, giving the exact image.
 
 Name and fixed-point checks recognize object identity before equality.
 If the model admits `x = float("nan")`, use that same object in the
-singleton universe, unary row `(x,)`, name and map `{x: x}`. A fresh NaN
+singleton universe, unary row `(x,)`, name, and map `{x: x}`. A fresh NaN
 lies outside this singleton. This example concerns direct verification only.
 
 ## Read the certificates
 
-The five [examples](../patterns/README.md) retain 2, 4, 9, 3 and 9 vertices
+The five [examples](../patterns/README.md) retain 2, 4, 9, 3, and 9 vertices
 in order. Each product pairs a fork with a chain except for the inward
 fork control. Binary `E` records immediate arrows or positive-length paths
 in each factor. Where present, positive `Apart` requires differences in
 both coordinates. An alignment word lists the chain positions paired
-with fork names a, b, c.
+with fork names a, b, and c. The table gives the number of vertices
+retained under each alignment. Reading down a column keeps the names
+fixed while allowing paths to count as arrows.
 
 | Alignment | abc | acb | bac | bca | cab | cba |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -296,10 +331,19 @@ serve as predecessor too. Three vertices now suffice.
 
 Projection and inclusion carry solutions to lists of positive facts
 and equalities both ways. The retained diagram thus tells us whether
-both inputs have a solution. Yet (c,b) and (b,b) both fold to (b,b)
-in the immediate example. We lose the reader’s choice of recipient
-in the fork and with it the product’s ability to represent each
-prescribed pair of answers uniquely. See [Patterns.agda](../../agda/Patterns.agda).
+both inputs have a solution. For example, in `Immediate, named`
+we still know that a points somewhere. Suppose we also want
+to recover a reader’s choice of a → c in the fork and a → b in
+the chain. The two possible recipients of arrows from (a,a),
+(c,b) and (b,b), both fold to (b,b). Reading back the first coordinate
+now gives the Son where the reader chose the Spirit.
+
+In the full product each prescribed pair of solutions determines
+exactly one joint solution. With the same coordinate projections,
+the retained diagram has **no** solution for that particular pair,
+since it lacks (c,b). For any pair that survives, the two coordinates
+still determine the joint solution uniquely.
+See [Patterns.agda](../../agda/Patterns.agda).
 
 ## Minimality is a separate test
 
