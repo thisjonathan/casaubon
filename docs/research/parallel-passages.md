@@ -22,17 +22,16 @@ gives Chalcedon’s Definition (`451`, E01) as *ἐν δύο φύσεσιν
 following the five synods (`681`, E02) the clause ends with
 *ἀχωρίστως, ἀδιαιρέτως*. The [context note](../../sources/_editions/README.md)
 distinguishes this confession from the later discussion of willing
-and acting. To follow “without division” from one confession to
-the other, look for *ἀδιαιρέτως*. It comes third at Chalcedon
-and last at Constantinople III, trading places with *ἀχωρίστως*,
-“without separation”.
+and acting. The word for “without division”, *ἀδιαιρέτως*,
+comes third at Chalcedon and last at Constantinople III, trading
+places with *ἀχωρίστως*, “without separation”.
 
 The [registered mapping of 451](../../sources/05-chalcedon/case.json)
 takes the four adverbs in order as denials of fusion, change,
-division and separation. Consider the opening pair, *ἀσυγχύτως*,
-“without confusion”, and *ἀτρέπτως*, “without change”. To cite
-the first against fusion we have to take confusion here to mean
-fusion and to read the adverb as a claim about the union itself.
+division, and separation. The first two are *ἀσυγχύτως*,
+“without confusion”, and *ἀτρέπτως*, “without change”. In citing
+the first against fusion, we interpret confusion here as fusion
+and take the adverb to make a claim about the union itself.
 A reader might instead keep all four adverbs attached to the manner of
 acknowledging two natures and hesitate to assert each denial
 independently. The [mapping of 681](../../sources/07-wills/case.json)
@@ -73,7 +72,7 @@ adverbs without suggesting that a shorter text circulated.
 The ordinary and loss columns give **minimum size / number of selections**
 for distinguishing rival readings, choosing the witnesses before
 any loss. The remaining columns ask what the witnesses can prove
-on common grounds, what they gain by pooling their evidence and
+on common grounds, what they gain by pooling their evidence, and
 which hypothetical inferences a check of single texts would miss.
 
 | Added at 681 | Added at 1994 | Ordinary | After one loss | Loops | Pairs gaining a sign | Winning patterns |
@@ -84,21 +83,20 @@ which hypothetical inferences a check of single texts would miss.
 | four | — | 2 / 1 | 6 / 18 | 0 | 0 | 1 |
 | four | four | 2 / 1 | 6 / 36 | 0 | 0 | 2 |
 
-Compare the two rows that add just one denial. Only “without
-division” fills the triangle of agreement. Yet it is “without
-confusion” that makes us seek a sixth witness if we want every
-distinction to survive one loss. How can a more explicit answer
-make it harder to tell two readings apart?
+Of the two single additions, “without division” gives the three
+witnesses a common objection. It is “without confusion” that makes
+us seek a sixth witness to guard against a loss.
 
 ## Why Vincent becomes indispensable
 
-Suppose a reader reports that Constantinople III opposes “one
-nature” or [“one incarnate nature”](witnesses.md). Did the reader
-take “one” to mean fusion or an exact count of one nature? In the
-reference fragment we can tell. The council’s two natures exclude
-one, while fusion is OPEN because neither fusion nor its denial
-follows from those premises under our rules. Read “without confusion”
-as a denial of fusion and both verdicts become OPPOSED.
+How can a more explicit answer tell us less? Suppose a reader
+cites Constantinople III against “one nature” or
+[“one incarnate nature”](witnesses.md). In the reference fragment
+we can tell which sense of “one” drew the objection. The council’s two
+natures exclude an exact count of one, while fusion is OPEN because
+neither fusion nor its denial follows from those premises under
+our rules. Read “without confusion” as a denial of fusion and
+both verdicts become OPPOSED.
 
 Cairo (`2014`) and [Vincent, *Commonitorium* XIV](../../sources/05-chalcedon/README.md#compare-vincent-on-union)
 can still distinguish the readings for the opposite reason. Each
@@ -108,22 +106,20 @@ denial even if we hesitate over whose change *sui* excludes. These
 are the only two witnesses left to the distinction unless we also
 extend `1994`, which then gives the same answers.
 
-Whether we need Vincent depends on how much we ask of Cairo. The
-[one-loss argument](witnesses.md#why-two-become-five) covers eleven
-comparisons of readings within seven phrases. For each comparison
-we need one witness that gives different verdicts, or two distinct
-witnesses if the distinction must survive a loss. Only `681` and
-Cairo distinguish the readings of “one will”. In a selection of
-two, the other place must go to Constantinople II (`553`), the only
-witness that covers both hypostasis and suffering. Since `553`
-opposes fusion and a count of one alike, its partner must also
-distinguish those readings. Cairo always can, whereas `681` can do so
-only while it leaves fusion open.
+The [argument for choosing witnesses](witnesses.md#why-two-become-five)
+covers eleven comparisons within seven phrases. Each comparison
+needs one witness whose answers differ, or two such witnesses
+if the distinction must survive a loss. Only `681` and Cairo
+distinguish the readings of “one will”. To cover all eleven comparisons
+with two documents, we must pair one of them with Constantinople II
+(`553`), the only witness that covers both hypostasis and suffering.
+But `553` opposes fusion and a count of one alike. Once `681` does
+the same, only the pair of `553` and Cairo works.
 
 To survive a loss we need both witnesses for wills. Even with
 `553` doing double duty we need one further witness for hypostasis
-(`362`, `382` or `Tert25`) and one for suffering (`431`, `Nestorius`,
-`Cyril12`, `Leo28`, `451` or `Gregory101`). That gives 18 ways to
+(`362`, `382`, or `Tert25`) and one for suffering (`431`, `Nestorius`,
+`Cyril12`, `Leo28`, `451`, or `Gregory101`). That gives 18 ways to
 choose five. Both `553` and Cairo distinguish union without fusion
 or division from either rival. But if `681` denies fusion, losing
 Cairo would leave us unable to tell the rivals apart. In the
@@ -133,21 +129,21 @@ the choices to 36 without bringing the minimum back down.
 
 ## Sharing an argument and completing one
 
-Why can Cairo stand in for Constantinople III on the wills?
-In the [exchange about one will](../../sources/07-wills/dialogue.txt)
-the question is AMBIGUOUS until the speakers say what they count.
-The later passage of `681` rules out A’s one natural will (OPPOSED)
-but leaves B’s one personal will OPEN. Only when B adds Cairo §8
-does the personal count become SUPPORTED. Since Cairo itself counts
-two natural wills, it too distinguishes the readings. None of the
-changes to the earlier confession affects the exchange.
+If we lose Cairo, Vincent can still distinguish fusion from number.
+On the wills we must rely on Constantinople III. In the [exchange about one will](../../sources/07-wills/dialogue.txt)
+A and B share `681`. The question is AMBIGUOUS until they say
+what they count. The later passage rules out A’s one natural
+will (OPPOSED) but leaves B’s one personal will OPEN. B alone
+adds Cairo §8, which supplies the personal count (SUPPORTED)
+while agreeing with the council on two natural wills.
 
-The earlier confession matters when we ask what grounds the council
-shares with each of its neighbours. In the [Case 07 comparison](agreement-topology.md#what-survives-every-exact-presentation)
-we keep only the premises common to the whole fragments under
-comparison. Draw a line when those premises establish one of three
-claims. Chalcedon and `681` exclude one nature, `681` and Cairo count
-two natural wills, and Cairo and Chalcedon deny division.
+The shared count of two natural wills forms one side of the
+[triangle in Case 07](agreement-topology.md#what-survives-every-exact-presentation).
+We join two witnesses when the premises common to their whole
+fragments establish any of three claims. Chalcedon and `681`
+exclude one nature, and Cairo and Chalcedon deny division.
+Reading the earlier confession differently at `681` can change
+what all three share without affecting a word of the exchange.
 
 In the first two rows no single argument serves all three. Indeed,
 no third witness can fill a triangle on the side joining `681` to
@@ -166,16 +162,14 @@ If we kept only their common premises we would lose both denials.
 When we **pool** their premises, we can use both.
 
 That gives us exactly what the [rule for qualified union](../../casaubon/corpus.py)
-requires to conclude `united` from `union`, `!fusion` and `!divided`.
+requires to conclude `united` from `union`, `!fusion`, and `!divided`.
 Each fragment alone leaves `united` OPEN. Of 231 pairs, only this
 one gains a sign (an affirmation or denial) beyond the separate
 conclusions.
 
-The third and fourth rows agree on the loop because denying division
-suffices to fill the triangle. What changes is who can complete
-the argument for `united`. With all four denials the council can
-exclude fusion on its own. The pair still proves `united`, but
-we no longer need Vincent’s testimony to reach that conclusion.
+With all four denials the council can exclude fusion on its own.
+The triangle stays filled, and the pair still proves `united`.
+What disappears in the fourth row is the need for Vincent’s testimony.
 
 The [supplier theorem](theory.md#one-theorem-about-all-selections)
 extends the comparison to groups of any size. Every pooled conclusion
@@ -186,7 +180,7 @@ Outside the third row, every witness denying division already
 proves `united`, and every other rule also passes the test.
 
 In the third row only the rule for `united` fails the test. Set aside
-`451`, `553` and `2014`, since any pool containing one of them
+`451`, `553`, and `2014`, since any pool containing one of them
 already has an individual witness to the conclusion. Among the
 remaining fragments only Vincent denies fusion and only `681`
 denies division. No further rule uses `united`. Hence a pool gains
@@ -195,37 +189,36 @@ three we set aside.
 
 ## Which further inference would escape a check of individual texts?
 
-In the other four rows we know that every pooled conclusion
-has an individual witness. If a pair now gains a conclusion that
-neither member can reach alone, we can credit the gain to the
-inference we are trying out. The [probe comparison](../../casaubon/reading_probes.py)
-requires this starting point, hence the dash in the third row.
+Since Vincent and the council already gain `united` by pooling,
+the [comparison of hypothetical rules](../../casaubon/reading_probes.py)
+omits the third row, hence the dash. In the other four rows
+we can attribute any gain to the proposed inference. We try
+only acyclic rules over signs already reachable, with two
+distinct premises for each conclusion. None enters the calculus.
 
-Each proposal takes two distinct premises and a conclusion from
-the signs already reachable and must leave the rules acyclic.
-It must preserve every individual answer yet change at least one
-pair. We favour proposals with the most witnesses supplying both
-premises, breaking ties in favour of the fewest affected pairs.
-Two proposals share a pattern when the same sets of witnesses
-supply their premises in either order and the same set supplies
-their conclusion. None enters the calculus.
+Suppose Mary’s title *Theotokos* and union together warranted
+counting one personal subject in Christ. In every eligible row
+the five witnesses supplying both premises (`431`, `451`, `553`,
+`681`, and `1994`) already give that count. No individual answer
+would change. Just one pair would gain the count, Gregory
+(`Gregory101`) supplying the title and Vincent the union.
 
-In every eligible row five witnesses supply both Mary’s title
-*Theotokos* and union. They are `431`, `451`, `553`, `681` and
-`1994`, and all five already count one personal subject in Christ.
-If the title and union warranted that count, only Gregory
-(`Gregory101`) with Vincent would gain it. Gregory supplies the
-title and Vincent the union. Five examples and one affected pair
-give the winning score. Excluding two or three subjects instead
-gives the same pattern because all three conclusions have identical
-suppliers. The pattern conceals a difference in force, since
-denying two alone cannot establish one.
+That is the winning score. A proposal must preserve every
+individual answer yet change at least one pair. We rank it by
+the number of witnesses supplying both premises, breaking ties
+in favour of the fewest affected pairs.
+
+Excluding two or three subjects instead gives the same *pattern*.
+The suppliers of each premise stay the same (order is immaterial),
+and all three conclusions have identical suppliers. The pattern
+conceals a difference in force, since denying two alone cannot
+establish one.
 
 The declaration of 1994 already counts one subject. Once we also
-credit it with the four denials, it joins `451`, `553`, `681` and
-`2014` as a fifth example for a second pattern. Combine any of those
-three judgments about subjects with `!fusion` to infer any of
-`!divided`, `!separated` or `united`. Only in this last row do the
+credit it with the four denials, it joins `451`, `553`, `681`, and
+`2014` as a fifth example for a second pattern. Here we try inferring
+`!divided`, `!separated`, or `united` from `!fusion` and any of
+the three judgments about subjects. Only in this last row do the
 nine proposals tie for first place.
 
 All nine affect just Vincent with [Cyril’s Second Letter](../../sources/04-ephesus/README.md)
@@ -237,4 +230,4 @@ has thus given us a reason to look at that particular passage.
 The tie alone gives us no reason to attribute either line of
 argument to Cyril.
 
-[Recalculate the comparison](../../tests/test_v1_sensitivity.py)
+[How the five rows are calculated and checked](../../tests/test_v1_sensitivity.py)
