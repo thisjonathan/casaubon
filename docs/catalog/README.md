@@ -5,14 +5,34 @@ The bishops at Nicaea give the same words a place in their creed.
 Whose claim would we be citing if we quoted the creed here?
 
 A **phrase window** shows the words you searched for in their immediate
-surroundings. Compare the two [local transcriptions](../../sources/catalog.json).
-The brackets give the positions of the match within each excerpt.
-Look for `arius-before[51:57]` in [Arius, Letter to Eusebius
-§4](https://www.fourthcentury.com/urkunde-1/) and `nicaea-before[16:22]`
-in [Nicaea I, closing anathemas, second reported
-proposition](https://www.fourthcentury.com/urkunde-24/). The links identify
-the editions. Run these commands offline from the repository root to
-search the checked-in excerpts and ask each document about the Son.
+surroundings. In the [local transcriptions](../../sources/catalog.json),
+the window for [Nicaea I, closing anathemas, second reported
+proposition](https://www.fourthcentury.com/urkunde-24/) shows the
+whole Greek excerpt. Its English gloss reads “Before he was begotten he was not.”
+Even the full excerpt leaves out what the bishops do with that claim.
+The entry’s locator places the quotation in the closing anathemas,
+the creed’s formal condemnations. The bishops quote a claim they reject.
+
+In [Arius, Letter to Eusebius §4](https://www.fourthcentury.com/urkunde-1/),
+the editor reads “he was not” as Arius’s own view. The default window
+shows only the end of a list. The gloss for the full entry reads
+“And before he was begotten or created or appointed or established, he was not.”
+We compare the first alternative, “begotten”, because the Nicene
+quotation goes straight from begetting to “he was not”.
+
+The [case mapping](../../sources/01-nicaea/case.json) records the two
+readings as **direct grants**, claims the editor assigns as starting
+points. In `priorabsence(word)`, the Word is the Son, and the claim
+already says that he did **not** exist before he was begotten.
+So Arius’s “he was not” affirms the claim. The leading `!` in
+`!priorabsence(word)` records the bishops’ denial of the whole claim.
+
+The two passage links identify the editions. To find the two passages
+offline, run the first command from the repository root. It returns
+`arius-before[51:57]` and `nicaea-before[16:22]`. The brackets give
+the positions of the match within each excerpt. The second command
+shows how a Latin entry appears in JSON. The last two ask each
+document separately about the Son’s prior absence.
 
 ```sh
 python3.12 -B -m casaubon catalog --phrase 'ουκ ην' --with-mapping
@@ -21,24 +41,15 @@ python3.12 -B -m casaubon source Arius 'priorabsence(word)'
 python3.12 -B -m casaubon source 325 'priorabsence(word)'
 ```
 
-Read the full Nicene entry with `python3.12 -B -m casaubon catalog nicaea-before`.
-Its English gloss reads “Before he was begotten he was not.” Even the
-whole Greek excerpt leaves out what the bishops do with that proposition.
-They quote it in the closing anathemas, the creed’s formal condemnations.
-Taking the quotation as assent would make the bishops agree with Arius.
-
-The [case mapping](../../sources/01-nicaea/case.json) singles out the first
-of Arius’s alternatives, “begotten”, for comparison. In Casaubon,
-`priorabsence(word)` means that the Son, also called the Word, did not
-exist before he was begotten. Arius affirms this claim. The council
-denies it, hence the leading `!` in `!priorabsence(word)`. These are
-**direct grants**, claims the editor assigns as starting points.
-They explain why the two `source` commands return `SUPPORTED` for
-`Arius` and `OPPOSED` for `325`.
+The two `source` commands return `SUPPORTED` for `Arius` and `OPPOSED`
+for `325`. Each answer follows directly from the grant shown beside
+the Greek match. To read the full Nicene entry, run
+`python3.12 -B -m casaubon catalog nicaea-before`.
 
 Use `--with-mapping` only with `--phrase`. It displays the editor’s
 reading without drawing inferences. The grants belong to the whole
-excerpt, even when `--context 0` hides the words that justify them.
+excerpt. Even with `--context 0`, the same two Greek words appear
+beside opposite grants.
 
 In the JSON `mapping` for each hit, `locator` and `url` identify the
 passage and edition. Alongside the `reading` and `document` key,
@@ -50,19 +61,22 @@ final clause) with `"document": null` and
 
 ## Ask a signed question about each hit
 
-Arius lists “created” among the alternatives. Does either entry settle
-whether the Son was created? Add `--question` to a `--phrase` search
-to ask about every match without filtering any out. Use a canonical
-signed formula as for `--grant`. The first search asks about creation,
-the second about suffering in the flesh and the third about the denial
-of creation.
+Arius’s list also includes “created”. If we keep the same two Greek
+matches and ask whether the Son was created, can we still cite the
+grant beside either match?
 
-**Direct** checks both signs against the whole excerpt’s grants
-without applying rules. **Document closure**
-starts with all the grants recorded under that document key, even those
-outside the search results, and adds everything the rules yield. Each
-key represents a selected fragment of a work. The search never pools
-documents.
+Add `--question` to a `--phrase` search to ask about every match
+without filtering any out. Use a canonical signed formula as for
+`--grant`. The first search asks about creation, the second about
+suffering in the flesh, and the third about the denial of creation.
+
+For each hit, the **Direct excerpt grants** line reports which signs
+of the claim the editor assigned to the whole excerpt. No rules
+apply here. The **Document** answer uses the **document closure**.
+It starts with all the grants under that key, including those from
+passages the search missed, and adds everything the rules yield.
+Each key represents a selected fragment of a work. The search never
+pools documents.
 
 ```sh
 python3.12 -B -m casaubon catalog --phrase 'ουκ ην' --question 'created(word)'
@@ -77,15 +91,35 @@ python3.12 -B -m casaubon catalog --phrase 'Deus erat' --question '!created(word
 | `leo-cross` | OPEN | Leo28 SUPPORTED | [Letter 28, V](../../sources/04-ephesus/case.json) grants `crucified(word,human)`. The [cross rule](../../casaubon/corpus.py) infers suffering from it. |
 | `john-word-la` | OPEN | Unavailable | The excerpt has no grants and no document key. |
 
-The four OPEN answers tell us only that the excerpt grants supply
-neither sign. For Arius, the editor’s choice of “begotten” leaves creation
-undecided even in the wider selection. John’s blank document answer
-has a different explanation. There is no linked document to ask.
+All four entries give OPEN in the first answer column. Their direct
+grants supply neither sign of the claim asked about. For Arius, the
+editor’s choice of “begotten” leaves creation undecided even in the
+wider selection. John’s missing document answer means something
+different. There is no linked document to ask.
 
-To settle the question at Nicaea we need another clause,
-the profession’s “not made”, read as a denial of creation. With Leo
-we can stay with the same excerpt. The missing step is the inference
-from crucifixion to suffering.
+For Nicaea and Leo the document does answer. To see whether we need
+another passage or can reason from the excerpt’s grants alone, add
+`--excerpt-closure` to the first two commands. The extra line,
+**Excerpt closure**, shows what follows when we apply the same rules
+to just the grants of the matching excerpt.
+
+At `nicaea-before` this still gives OPEN. The line **Document [325]**
+gives OPPOSED, and **Document grant** points to Profession §1.
+That is where we find “not made”, which the editor reads as a denial
+of creation. To cite the council on creation we need the profession,
+even though our search led us to the anathemas.
+
+At `leo-cross`, **Excerpt closure** already gives SUPPORTED. Leo’s excerpt
+speaks of the crucifixion of the Son of God. The editor identifies
+the Son with the Word and draws on the contrast that follows the
+excerpt to specify the human nature in which he was crucified.
+The **Inference** and **Premise**
+lines under the document answer show how the cross rule takes us
+from that grant to suffering in the flesh.
+
+The Python example below returns to the question of creation. It
+prints the two answers in the table for each Greek match, with the
+document key just before the document answer.
 
 ```python
 from casaubon import catalog
@@ -99,7 +133,7 @@ for hit in result["hits"]:
 In Python and JSON each hit’s `question` echoes the `claim`. The
 `direct` and `document` answers report which signs the selected evidence
 and rules supply. SUPPORTED means the requested sign alone, OPPOSED
-its opposite alone, BOTH the two together and OPEN neither. A denial
+its opposite alone, BOTH the two together, and OPEN neither. A denial
 can therefore coexist with evidence for the claim. Unlinked entries
 have null `key` and `document` in JSON (`None` in Python).
 
