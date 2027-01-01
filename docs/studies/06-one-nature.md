@@ -1,22 +1,26 @@
 # Constantinople II · What does “one” rule out?
 
-A speaker who confesses “one incarnate nature” may want to rule out
-a division of Christ into two individuals, one who acts as God and
-another who acts as man. Must the speaker also give up the distinction
-between Christ’s divinity and his humanity?
+In the local account of Anathema 8, a speaker starts from
+“one incarnate nature” and concludes that Christ’s divinity and
+humanity form a compound substance. Does the Second Council of
+Constantinople (553) condemn the formula itself? A speaker might
+use those words simply to rule out a division of Christ into two
+individuals, one who acts as God and another who acts as man,
+while still distinguishing Christ’s divinity from his humanity.
 
 In [two successive exchanges](../../sources/06-one-nature/dialogue.txt#L4-L7)
-A and B put the same words to the Second Council of Constantinople
-(553). A hears in “one” a union without division or loss of
-distinction. B hears [fusion](../glossary/theology.md#fusion),
-a blending that effaces the distinction. On the editors’ reading,
-the council’s rejection of fusion helps A and defeats B’s reading.
+A and B put the same words to the council. A hears in “one” a
+union without division or loss of distinction. B hears
+[fusion](../glossary/theology.md#fusion), a blending that effaces
+the distinction. On the editors’ reading, the council’s rejection
+of fusion answers B’s question outright. It gives A only part of
+an argument.
 
-A third reader, C, could accept A’s whole account of the union
-and still object to the wording. If *one* tells us how many
-natures we can distinguish in Christ, **one nature excludes two**.
-A and C can agree about what the union preserves and disagree
-about whether the formula gives a count.
+Even if A can establish that union, a third reader, C, could
+accept the whole argument and still object to the wording.
+If *one* tells us how many natures we can distinguish in Christ,
+**one nature excludes two**. To answer C we need to know what
+the council counts.
 
 <a id="start-with-the-evidence"></a>
 
@@ -24,15 +28,19 @@ about whether the formula gives a count.
 
 The [local account of Constantinople II, 553](../../sources/06-one-nature/README.md#L3-L11)
 pairs two condemnations, [anathemas 7 and 8](https://www.papalencyclicals.net/councils/ecum05.htm).
-In **7** a speaker distinguishes the natures and goes on to divide
-Christ into separate subsistences. In **8** a speaker infers from
-“one incarnate nature” a substance compounded from divinity and
-humanity. If the council objects in each case to the step the
-speaker takes, we can stop short of both steps. We can distinguish
-the natures without dividing Christ and affirm their union without
+Where the speaker in **8** appeals to “one incarnate nature” to
+justify compounding divinity and humanity, the speaker in **7**
+uses the distinction of natures to divide Christ into separate
+subsistences. If the council objects in each case to the inference,
+we can stop short of both conclusions. We can distinguish the
+natures without dividing Christ and affirm their union without
 compounding them.
 
-For 7–8 we depend on that summary. The [catalog](../../sources/catalog.json)
+That leaves a question of attribution. The council could report
+a speaker’s formula in order to condemn the use made of it.
+To cite 8 as the council’s own affirmation of union we would
+need to see how it introduces and qualifies the formula. For 7–8
+we have only the summary. The [catalog](../../sources/catalog.json)
 gives neither transcription nor gloss for Constantinople II, called
 `553` in the dialogue. The English questions belong to the dialogue.
 The external links identify editions cited in the local records,
@@ -51,12 +59,13 @@ Local gloss
 > Recognized in two natures without confusion, change, division or separation.
 
 In the [Chalcedon reading](05-chalcedon.md), *ἐν δύο φύσεσιν* gives
-`count(natures,two)`. Two of the adverbs specify what such recognition
-excludes. The editors render *ἀσυγχύτως* as `!fusion` and
-*ἀδιαιρέτως* as `!divided`, using the exclamation mark for denial.
-A speaker can thus count two natures without either blending
-them or dividing Christ. Since the dialogue leaves `451` out,
-we must look within `553` for both exclusions and the count.
+`count(natures,two)`. The four adverbs qualify how Christ is
+recognized in those two natures. Two bear directly on the dangers
+described in the anathemas. The editors render *ἀσυγχύτως* as
+`!fusion` and *ἀδιαιρέτως* as `!divided`, using the exclamation
+mark for denial. A speaker can thus count two natures without
+either blending them or dividing Christ. Since the dialogue leaves
+`451` out, we must look within `553` for both exclusions and the count.
 
 <a id="locate-the-disputed-step"></a>
 
@@ -81,12 +90,15 @@ the kind of thing counted, here called its *axis*. By that rule,
 one subject in 4–5 excludes a second subject, while two natures
 in 7–8 exclude C’s single nature.
 
-A needs neither count to describe the union. Although division
-is at issue in 7, A must look to 4–5 for the affirmation of union
-and for `!divided`, which the editors grant independently of the
-count of subjects. The denial of fusion comes from 7–8. We cannot
-narrow that attribution further from the mapping, which groups
-7 and 8 together even though [case 11](../../sources/11-counterpositions/README.md#L13-L14)
+A needs neither count. The distinction that matters for A is
+between affirming a union (`union`) and saying that it preserves
+the natures without dividing Christ (`united`). For the latter
+claim A needs both exclusions. Although 7 describes a speaker
+dividing Christ, the editors grant `!divided` in 4–5 alongside
+`union`, independently of the count of subjects. For the denial
+of fusion A must turn to 7–8. The mapping groups these anathemas
+together, so it cannot tell us whether 8 alone warrants the denial,
+even though [case 11](../../sources/11-counterpositions/README.md#L13-L14)
 associates fusion with 8.
 
 All three readers have both rows before them. What each chooses
@@ -241,14 +253,17 @@ stronger readings of 7–8 while leaving 4–5 intact.
 | `!divided` | OPEN | None |
 | `!divided`, `union` | SUPPORTED | 2014, 451 |
 
-The first two rows look alike because even a reader who can
-exclude both division and fusion still needs a positive affirmation
-of union. Does the council itself affirm union in 7–8, or does it
-merely report the formula from which a speaker infers composition?
-On the former reading, with both exclusions, A could cite 7–8 alone
-in both comparisons. The missing wording matters for **where the
-argument can begin and end**. It makes no difference to the answer
-from the whole fragment, since 4–5 already supply both additions.
+Suppose we take the warning in 7 as sufficient grounds to deny
+division. We can now cite 7–8 for both exclusions, yet A’s question
+remains OPEN. If 8 merely reports what the speaker says, we still
+lack the council’s own affirmation of union. If the council itself
+affirms union there, the same two anathemas would give A the
+entire argument shared with Chalcedon and Cairo.
+
+The summary cannot decide between those readings. What turns on
+the missing wording is **where the argument can begin and end**.
+Even on the more cautious reading, 4–5 supply both disputed
+premises, so the answer from the whole fragment stays the same.
 
 ### Who can still give the argument for Mary’s title?
 
@@ -372,12 +387,13 @@ even the narrower claim that the Word suffered in his humanity.
 
 A fuller reading appears in *The geometry of agreement*, under
 “What did the council itself say?” The clause quoted there from
-3 describes the sufferings the Word willingly endured in the flesh.
-In rejecting a division between the worker of miracles and the
-sufferer, the council presupposes that the Word suffered. Counting
-that presupposition as an affirmation would give us independent
-grounds for suffering. The registered mapping leaves it out so
-we can see what depends on 10 alone.
+3 describes sufferings willingly endured in the flesh. The author
+takes the subject of the verb to be the Word. On that reading,
+the council presupposes that the Word suffered when it rejects
+a division between the worker of miracles and the sufferer.
+Counting that presupposition as an affirmation would give us
+independent grounds for suffering. The registered mapping leaves
+it out so we can see what depends on 10 alone.
 
 The quotation from 3 cannot settle the wording of 10. None of the
 24 [catalog records](../../sources/catalog.json) belongs to `553`,
@@ -508,10 +524,10 @@ certify the registered inference from crucifixion through `cross`,
 while the alternatives and counts are Python checks.
 
 The minimum comes back to two whether we begin with the Word’s
-suffering or with the child’s. To tell whom Anathema 10 actually
-names as the sufferer we would need its wording. Neither the
-certificate nor the recovery of the minimum can establish a
-translation.
+suffering or with the child’s. To tell whom Anathema 10 names
+as the sufferer we must turn from the joint summary to the
+wording of 10 itself. Neither the certificate nor the recovery
+of the minimum can establish a translation.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_cross
@@ -528,28 +544,28 @@ explicit count of one nature. Whose nature is it?
 In [`arians-3` §3](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L211-L214)
 the Son speaks in a quotation marked John 10:30 in the margin.
 In “ἐγὼ καὶ ὁ Πατὴρ ἕν ἐσμεν” (“I and the Father are one”)
-the verb remains plural. To explain in what sense the two are one,
-Athanasius reads the saying alongside the language of each being
-in the other (John 14:10). Together the sayings show, on his
-reading, identity of divinity and “ἑνότητα τῆς οὐσίας”
+the verb *ἐσμεν* is plural. To explain in what sense the two are
+one, Athanasius reads the saying alongside the language of each
+being in the other (John 14:10). Together the sayings show, on
+his reading, identity of divinity and “ἑνότητα τῆς οὐσίας”
 (“unity of essence”).
 
-If the same things can be said of Father and Son, could one
-individual simply bear two names? In
+Could one individual simply bear two names? In
 [`arians-3` §4](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L218-L243)
 Athanasius rejects that inference, pairing “δύο μέν εἰσιν” (“they are two”)
-with “Μία δὲ ἡ φύσις” (“yet the nature is one”). What the two
-share has a telling exception. The Son cannot be called Father,
-for the Father begets and the Son is begotten. Yet Athanasius
+with “Μία δὲ ἡ φύσις” (“yet the nature is one”). Here, in
+Athanasius’s own explanation, the feminine *Μία* agrees with
+*φύσις*. C has good reason to insist that the numeral really
+does qualify *nature*.
+
+The difficulty for C lies in what Athanasius counts as two.
+The Father begets and the Son is begotten. For all that can be
+said of both, the Son cannot be called Father. Yet Athanasius
 denies that the Son is another God. He compares the sun and its
 radiance. We can count them as two even though the light from
-the sun shining in the radiance is one.
-
-Of our three readers C has the strongest claim on the wording
-of §4. The numeral really does qualify *nature*. But just as
-the one light belongs to the sun and its radiance, the one
-divine nature is what Father and Son share. C counts the
-distinguishable natures of the incarnate Christ.
+the sun shining in the radiance is one. The one nature, then, is
+the divine nature Father and Son share. C would need a count of
+the distinguishable natures of the incarnate Christ.
 
 Nor can A or B infer from the relation of begetter to begotten
 how divinity and humanity are related, whether united without loss
