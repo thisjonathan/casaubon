@@ -3,71 +3,92 @@
 Cyril of Alexandria asks his readers to confess that the Word of God
 suffered in the flesh **and** was crucified in the flesh. In the
 [Early Church Texts extract of Anathema XII](../../sources/catalog.json#L126-L139)
-(`Cyril12`), both participles carry the same qualification. A reader
-who takes crucifixion to entail suffering can omit the first clause
-from her notes and still say what happened to the Word. Suppose she
-later finds a witness to the suffering who says nothing about the
-cross. Can she tell from her notes whether the two writers give her
-a common ground for affirming that the Word suffered?
+(`Cyril12`), both participles carry the same qualification. Suppose
+a reader records only the crucifixion. If she takes crucifixion
+to entail suffering, she can still say what happened to the Word.
+But can she cite Cyril alongside Gregory of Nazianzus for the
+suffering on grounds they both supply?
 
-A list of every conclusion she could draw from Cyril would still
-leave her in doubt about which clauses she recorded. The
-[recovery criterion](../../agda/Observations.agda#L93-L125) explains
-why that doubt matters for some questions and disappears for others.
-Fix the admissible cases and suppose each yields one summary, with
-no further clue to the editor’s choice.
+Take “in the flesh” to mean “in his humanity.” The premises an
+editor takes directly from a passage are its *grants*. On the
+[registered reading of Letter 101](../../sources/12-gregory/case.json)
+(`Gregory101`), the editor grants that the Word suffered in his
+humanity but stops short of granting that he was crucified in
+his humanity.
+
+Keep both clauses and the two records share the suffering itself
+as a grant. Shorten Cyril and we have to argue from the crucifixion.
+To make that argument on behalf of both writers, we would have
+to find the crucifixion among Gregory’s grants too. **Each record
+still supports the event, but the two no longer share a premise
+from which to establish it.**
+
+Suppose all that survives of the notes is a list of everything
+the reader could conclude, with no indication of which claims
+she took directly from Cyril. Either version of her notes would
+have left us the same list. The
+[recovery criterion](../../agda/Observations.agda#L93-L125)
+explains why that list suffices for some questions and fails us
+here. Fix the admissible cases and suppose each yields one summary,
+with no further clue to the editor’s choice.
 **An answer can be recovered exactly when every two cases with the
-same summary give the same answer.** A reader can then use any case
+same summary give the same answer.** We can then use any case
 that produced the summary. If two disagree, even a complete inventory
-of the summaries that occur cannot tell her which answer to give.
+of the summaries that occur cannot tell us which answer to give.
 
 ## What the second clause saves
 
-Take “in the flesh” to mean “in his humanity.” Write $K$ for the
-Word’s crucifixion in that respect and $P$ for his suffering in the
-same respect. The premises an editor takes directly from a passage
-are its *grants*. Cyril gives us both clauses, so the full record
-is $B=\{K,P\}$ and the shortened one is $A=\{K\}$. The *closure*
-$C$ keeps the grants and adds every affirmation and denial derivable
-under the fixed rules. The editor’s [rule `cross`](../../casaubon/corpus.py#L70-L75)
-lets us infer $P$ from $K$, so $C(A)=C(B)$.
+If we **pool** the evidence, we may use a premise supplied by
+either writer. Gregory’s record now gives us the suffering directly
+even when we shorten Cyril. Why would the cut be just as safe
+if we pooled Cyril’s testimony with that of a witness silent
+about suffering? Wherever a proof would have used
+Cyril’s first clause, we can start from his second and infer the
+suffering by the editor’s [rule `cross`](../../casaubon/corpus.py#L70-L75).
 
-Now bring in Gregory of Nazianzus. On the
-[registered reading of Letter 101](../../sources/12-gregory/case.json)
-(`Gregory101`), his grants $X$ include $P$ but lack $K$. If we
-**pool** the two authors’ evidence, Gregory himself supplies the
-clause we cut from Cyril. Even a witness who said nothing about
-suffering could never expose the cut by pooling, since the pool
-still contains $K$.
+Write $K$ for the Word’s crucifixion in his humanity and $P$ for
+his suffering in the same respect. Cyril’s full record is
+$B=\{K,P\}$ and the shortened one is $A=\{K\}$. The *closure*
+$C$ keeps the grants and adds every affirmation and denial derivable
+under the fixed rules. Since $K$ gives us $P$, we have $C(A)=C(B)$.
 
 For any further grants $X$,
 [the pooling law](../../agda/Presentations.agda#L28-L38) gives
-$C(A\cup X)=C(C(A)\cup X)$. Closure keeps the original grants
-(extensivity), and adding evidence preserves earlier proofs
-(monotonicity). The grants $C(A)\cup X$ thus include the original
-pool and lie within its closure. Closing that closure adds nothing
-(idempotence). Since $C(A)=C(B)$, we
-can substitute either record for the other in any pool.
+$C(A\cup X)=C(C(A)\cup X)$. To see why, start with the pool
+$A\cup X$. Replacing $A$ by its closure keeps every original
+grant (extensivity). Everything we add this way already follows
+in the pool, since adding evidence preserves earlier proofs
+(monotonicity). So $C(A)\cup X$ lies between the original pool
+and its closure. Closing all three gives the same result because
+closing twice adds nothing (idempotence). Since $C(A)=C(B)$,
+we can substitute either record for the other in any pool and
+draw conclusions afresh from the combined evidence.
 
-To cite a common argument we have to set aside whatever only one
-writer supplies. With Gregory’s grants as $X$, that costs us $K$.
-The full record still gives $P\in C(B\cap X)$, but the shortened
-one leaves us with no premise at all, so $P\notin C(A\cap X)$.
-Had we closed each record **before** comparing them, we would
-have found $P$ on both sides either way.
+Return now to **common grounds**. Here we take the intersection
+of the grants *before* drawing conclusions. With Gregory’s grants
+as $X$, the full record leaves us $P$ alone, so $P\in C(B\cap X)$.
+The shortened record leaves us no premise at all, so
+$P\notin C(A\cap X)$. Closing each record **before** comparing
+them answers a different question. Do both support $P$, even if
+each reaches it by a different route? With either version of Cyril
+the answer is yes.
 
 The [Horn comparison test](../../agda/Presentations.agda#L40-L80)
-tells us exactly when a fixed witness makes such a loss possible.
-Allow any affirmation or denial to be granted. For each rule whose
-conclusion the witness grants, keep only the premises of that rule
-which the witness also grants. Comparison preserves all closure
-equalities exactly when those premises always suffice to prove the
-conclusion. Gregory grants the conclusion of `cross` and keeps none
-of its premises. Even if the only editorial choice we allow is
-whether to retain Cyril’s first clause, the
+generalizes the step that cost us the argument from the cross.
+Fix a witness and allow an editor to grant any affirmation or
+denial. For each rule whose conclusion the witness grants, keep
+only those premises of the rule that the witness also grants.
+Comparison preserves all closure equalities exactly when those
+premises always suffice to prove the conclusion, possibly by
+another rule.
+
+Gregory’s record grants the conclusion of `cross`, $P$, but
+lacks its sole premise, $K$. In general a failed test might
+distinguish records an editor would never use. Here the
 [two records](theory.md#when-is-a-particular-comparison-safe)
-already exhibit the failure. But on what grounds did we credit
-Gregory with the event?
+already show the loss even if the only choice we allow is whether
+to retain Cyril’s first clause. How much turns on our willingness
+to credit Gregory with the event?
 
 ## Would Gregory distinguish the readings?
 

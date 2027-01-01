@@ -7,33 +7,41 @@ Nicomedia. The same words end a clause in the creed of Nicaea. Did
 the bishops agree with Arius that the Son did not exist before he
 was begotten?
 
-Open `desk.html#arius-before,nicaea-before` on the [reading desk](#the-offline-desk).
-Each card gives a Greek **transcription** followed by the editor’s
-English rendering, the **Editorial gloss**. Neither tells us who
-stands behind “he was not”. For that, look at **Local reading**.
-Arius speaks for himself. The bishops quote a teaching they condemn.
+To compare the wording, open `desk.html#arius-before,nicaea-before`
+on the [reading desk](#the-offline-desk). On the Nicene card the Greek
+**transcription** ends with οὐκ ἦν. The **Editorial gloss** renders
+the whole excerpt in English as “Before he was begotten he was not.”
+The condemnation itself falls outside the excerpt. The editor explains
+under **Local reading** that the bishops reject what they quote.
 
-**Linked direct grants** lists the claims the editor takes as starting
-points. In `priorabsence(word)`, `word` names the Son. Since the claim
-already includes his absence, Arius **affirms** it by saying “he was not”.
-The `!` on the council’s card denies the whole claim.
+Arius too reports an opponent’s teaching earlier in his letter.
+The [Nicaea study](../studies/01-nicaea.md) examines the grounds for
+reading “he was not” in §4 as Arius’s own view.
+
+**Linked direct grants** shows which claims the editor takes as
+starting points. In `priorabsence(word)`, `word` names the Son.
+Since the claim already includes his absence before he was begotten,
+Arius **affirms** it by saying “he was not”. The `!` on the council’s
+card records the bishops’ rejection of the whole claim.
 
 | Passage and catalog locator | Direct grant | Answer to `priorabsence(word)` |
 | --- | --- | --- |
 | [arius-before](../../sources/catalog.json#L18) · §4, opening clause | `priorabsence(word)` | `SUPPORTED` |
 | [nicaea-before](../../sources/catalog.json#L65) · Closing anathemas, second reported proposition | `!priorabsence(word)` | `OPPOSED` |
 
-The [Nicaea study](../studies/01-nicaea.md) sets the passages side by
-side. To check whether the wider documents change either answer,
-run this search offline from the repository root.
+The table gives each answer on the strength of one grant. To see
+whether either answer changes when we apply the rules to the wider
+selection from each document, run this search offline from the
+repository root.
 
 ```sh
 python3.12 -B -m casaubon catalog --case 01 --phrase 'οὐκ ἦν' --with-mapping --question 'priorabsence(word)'
 ```
 
 The two adjacent words yield two hits within the default limit of 100.
-Each excerpt’s answer holds after applying the rules to its document
-alone. Why do the same words carry opposite signs?
+For each hit, **Direct excerpt grants** and **Document** give the
+same answer. No rule infers either sign of `priorabsence(word)`,
+so the disagreement turns on how we read the two passages.
 
 <a id="read-the-links-critically"></a>
 
@@ -63,10 +71,12 @@ supplies the denial directly.
 The cards keep the two voices separate. In the [dialogue](../../sources/01-nicaea/dialogue.txt),
 Reader accepts `Arius` and Defender accepts `325`. Pooling their premises
 gives `BOTH` because each supplies one sign. Even an explicit denial can
-therefore coexist with a proof of the affirmation. The [atlas](../atlas/README.md)
-traces deductions. The [Agda guide](../../agda/README.md#what-the-check-establishes)
-explains the separate constructive proof needed to rule out a derivation
-in a particular context supplied to the proof checker.
+therefore coexist with a proof of the affirmation.
+
+To rule out a derivation of the affirmation from `325` alone takes
+a separate constructive proof. The [Agda guide](../../agda/README.md#what-the-check-establishes)
+explains how the proof checker verifies each verdict in the particular
+context supplied to it.
 
 ## The offline desk
 
@@ -138,7 +148,8 @@ Use **Back to search** and select `suffered(word,human)`, the claim that
 the Word suffered in the flesh. Why do we find `cyril-cross` and
 `gregory-passion` but miss Leo’s `leo-cross`? Cyril names both suffering
 and crucifixion. Leo’s card links only crucifixion, from which a rule
-**infers** suffering.
+**infers** suffering. The [atlas](../atlas/README.md) shows how the same
+conclusion follows from different premises in Cyril and Leo.
 
 Gregory’s [catalog note](../../sources/catalog.json) shows how much
 interpretation a direct grant can involve. His adjective describes a
@@ -152,8 +163,8 @@ just that filter.
 
 ### Compare direct grants
 
-Open both cards to see **Compare direct grants** below B. Each address
-selects a pair in the same file. With only one card the comparison clears.
+Each address selects a pair in the same file. **Compare direct grants**
+appears below B and clears when only one card is open.
 
 | Address | Expected comparison |
 | --- | --- |

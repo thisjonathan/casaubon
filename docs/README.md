@@ -1,18 +1,25 @@
 # A guide to Casaubon
 
-Cyril names both suffering and crucifixion. If we infer the first
-from the second, can we still tell whom to cite alongside him?
-Begin with the [five investigations](research/first-reading.md),
-then follow [the mathematical argument](research/what-survives.md)
-to see when a summary preserves the answer. The [passage guide](../sources/_editions/evidence.md)
-separates the excerpts from the context an editor supplies.
+Cyril of Alexandria says that the Word of God suffered in the flesh
+and was crucified in the flesh. If we take crucifixion to imply
+suffering, a summary can omit the first clause. What grounds would
+Cyril and Gregory of Nazianzus then share for saying that Christ
+suffered in the flesh?
 
-For the history of a disputed reading, start with the
-[historical essays](history/README.md). To see what changes when a
-speaker accepts it, try the dialogues in the [case studies](studies/README.md).
-The [proof guides](laws/README.md) show which assumptions a conclusion
-needs. You can follow [Augustine’s account of the Spirit](README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
-from the Latin to a checked proof below.
+The [five investigations](research/first-reading.md) begin with what
+we lose by shortening Cyril. For a test of when a summary preserves
+the answer to your question, follow [the mathematical argument](research/what-survives.md).
+The [passage guide](../sources/_editions/evidence.md) shows where the
+quoted words end and the editor’s account of their context begins.
+
+The [historical essays](history/README.md) ask how earlier readers
+understood a passage. If you want to try out a reading, the dialogues
+in the [case studies](studies/README.md) show what changes when a
+speaker accepts it. To find out which assumptions a particular
+conclusion needs, work back through the argument with the
+[proof guides](laws/README.md). Below, you can follow
+[Augustine’s account of the Spirit](README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
+from the Latin to a checked proof.
 
 | Question | First example | Further reading |
 | --- | --- | --- |
@@ -26,12 +33,14 @@ from the Latin to a checked proof below.
 | What follows from an interpretation? | [Two speakers supply one proof](studies/10-premises.md) | [Dialogue language](dialogues/README.md) · [Comparing documents](compare/README.md) |
 | How can I check an answer? | [From a passage to a certificate](crosswalk/README.md) | [Python modules](../casaubon/README.md) · [Verification](verification.md) · [Agda](../agda/README.md) |
 
-In the [reference triangle](research/agreement-topology.md), shortening
-Cyril in the [interactive atlas](atlas.html) ([guide](visualize.md)) removes his direct ground
-for agreement with Gregory even though both still support suffering.
-The [parallel edition](research/editorial-invariance.md#two-ways-to-lose-the-same-agreement)
-leaves Cyril intact and reads Gregory more cautiously. Now even the
-conclusion is open in Gregory’s fragment. The [edition comparison](research/editorial-invariance.md#what-survives-the-four-replacements)
+In the [reference triangle](research/agreement-topology.md), the editor
+takes Gregory’s wider letter to affirm that Christ suffered in the flesh.
+Shorten Cyril in the [interactive atlas](atlas.html) ([guide](visualize.md))
+and both writers still support that conclusion, though they lose their
+shared premise. The [parallel edition](research/editorial-invariance.md#two-ways-to-lose-the-same-agreement)
+keeps Cyril intact but takes Gregory’s adjective to express only a
+capacity to suffer. Whether Christ suffered in the flesh now remains
+open in Gregory’s fragment. The [edition comparison](research/editorial-invariance.md#what-survives-the-four-replacements)
 shows the effect of each replacement alone and of all four together.
 
 ## Tools by task
@@ -59,8 +68,7 @@ give runnable examples and describe which files they affect.
 
 In [case 13](studies/13-procession.md), *procession* means the Holy
 Spirit’s eternal origin. Augustine counts one source, *unum principium*.
-Whether we can say that the Spirit proceeds from the Son depends on
-how far back we read.
+Does that count tell us whether the Spirit proceeds from the Son?
 
 ### What belongs to the excerpt?
 
@@ -89,8 +97,11 @@ relative to the Spirit”.
 
 ### Who supplies each step?
 
-A search for *unum principium* finds the record without adding a
-premise. The [registry](../casaubon/registry.py) reads document keys,
+The two grants answer different questions. The count rules out a
+second principle, while the grant of joint origin identifies Father
+and Son together as the source. Searching for *unum principium* finds
+the record without committing a speaker to either claim.
+The [registry](../casaubon/registry.py) reads document keys,
 locators and signed grants from each case’s `case.json`, and the
 [catalog loader](../casaubon/catalog.py) checks the excerpt’s links
 against those grants.
@@ -126,10 +137,11 @@ context remain open to review.
 
 ### What changes if only the count is admitted?
 
-Suppose we stop at the quoted words. We can still rule out two
-principles (`OPPOSED`), since *unum* gives an exact count. Withholding
-joint origin leaves the question about the Son `OPEN`, since neither
-affirmation nor denial follows from the count alone under these rules.
+Suppose we accept the editor’s reading of *unum* as an exact count
+but withhold the identification of Father and Son as the one source.
+We can still rule out two principles (`OPPOSED`). The question about
+the Son is now `OPEN` because under these rules the count alone
+supports neither the affirmation nor the denial.
 
 #### Offline reproduction
 

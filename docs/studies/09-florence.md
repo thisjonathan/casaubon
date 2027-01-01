@@ -7,11 +7,11 @@ writers meant to include the Son in both places, why name him
 only in the second?
 
 I read “from the Father” as leaving the Son’s part undecided.
-To exclude him by supplying “alone”, I would have to believe
-that the creed names **everyone** from whom the Spirit proceeds.
-Even then, why should one name give us one principle, or source
-of procession? At Florence the decree names two persons and
-counts one principle.
+To supply “alone” is to assume that the creed names **everyone**
+from whom the Spirit proceeds. Even if we accept that assumption,
+why should counting persons tell us how many principles, or sources
+of procession, there are? The decree of Florence speaks of two
+persons as one principle.
 
 I use the local catalog’s transcriptions and glosses. The external
 links identify editions and council pages recorded in the catalog
@@ -30,10 +30,13 @@ Constantinople I · [Fourth Century Christianity · parallel creeds](https://www
 
 The case for “alone” is strongest when we hear the clauses together.
 The writers who so readily name a pair after *σὺν* (“with”) may
-deliberately have named just the Father after *ἐκ* (“from”). What
-gives me pause is the change of relation at the comma. A list of
-those with whom the Spirit is worshipped tells us little about
-whether the creed names everyone from whom he proceeds.
+have meant to exclude the Son by naming only the Father after
+*ἐκ* (“from”). Yet the two Greek participles, each introduced by
+*τὸ*, describe the Spirit in different respects. At the second “who” in
+the catalog gloss, the creed turns from procession to worship.
+The writers could deliberately have named the Father alone in the
+first clause without claiming that the Spirit proceeds from the
+Father alone.
 
 The inclusive reading in
 [Exposition of the 150, Spirit](../../sources/03-constantinople/case.json#L15-L18)
@@ -41,9 +44,11 @@ The inclusive reading in
 keeps the two relations separate. Casaubon records what the editor
 takes each clause to affirm as a premise, or *grant*. The first
 gives `proceeds(spirit,father)`, the second `coworship(spirit)`.
-In Casaubon `word` names the Son. Does the Spirit proceed from him
-too? The answer to `proceeds(spirit,word)` is `OPEN`. The selected
-premises and rules yield neither the claim nor its denial.
+In Casaubon `word` names the Son. On this reading,
+`proceeds(spirit,word)` is `OPEN`. The selected premises and rules
+yield neither the claim nor its denial. If we supply “alone”, the
+rules let us deny procession from the Son. Where, then, would we
+find grounds for counting principles?
 
 ## 1439 · What does “one” count?
 
@@ -59,35 +64,44 @@ premises and rules yield neither the claim nor its denial.
 
 The [case notes](../../sources/09-florence/README.md#L5-L14) locate the
 definition in [session 6, 6 July 1439](https://www.papalencyclicals.net/councils/ecum17.htm).
-To identify “both” as Father and Son I rely on the catalog note
-about the preceding clause. In the excerpt itself, *utroque*
-refers back to the pair while *uno* modifies *principio*.
-The reading recorded for
+The excerpt says “both” without naming either person. To identify
+them as Father and Son I rely on the catalog note about the
+preceding clause. What the decree counts is visible in the excerpt
+itself. While *utroque* refers back to the pair, *uno* modifies
+*principio* and *unica* modifies *spiratione*.
+
+Does “from both” say more than that the Spirit proceeds from each?
+I read it collectively because the decree goes on in the same
+sentence to speak of one principle and a single spiration.
+An editor who reserves judgment about how the two act together
+can still accept the count on the strength of *uno*. The reading
+recorded for
 [Laetentur caeli, procession](../../sources/09-florence/case.json#L8-L11)
-therefore gives each phrase its own grant.
+gives joint origin and the count separate grants.
 
 | Phrase | Typed grant | What to count |
 | --- | --- | --- |
 | *ex utroque* | `jointorigin(spirit,father,word)` | The Spirit is the recipient. Two contributor terms follow, Father and Son. |
 | *tamquam ab uno principio* | `count(principles,one)` | One principle of procession. This count has its own premise. |
 
-Suppose we had only *ex utroque*. Under the inclusive
-[rules](../../casaubon/corpus.py#L78-L101), the joint origin
-recorded in the first row tells us that the Spirit proceeds from
-the Father (`jointfather`) and from the Son (`jointson`). That same
-joint origin excludes “from the Father alone” (`jointnotsole`).
-We still have no grounds for choosing between one principle and two.
+Although the language of unity helps me interpret *ex utroque*,
+we can test what follows from each grant on its own. Keep only
+joint origin. Under the inclusive
+[rules](../../casaubon/corpus.py#L78-L101), the Spirit proceeds from
+the Father (`jointfather`) and from the Son (`jointson`). Joint origin
+also excludes “from the Father alone” (`jointnotsole`), yet leaves
+us without grounds for choosing between one principle and two.
 
-Now suppose we had only *ab uno principio*. One principle rules
-out two (`principlesOneExcludesTwo`), but the numeral gives us no
-names. It takes both phrases to say that Father and Son together
-constitute one principle of the Spirit’s procession. This comparison
-leaves aside the manner of spiration and the meaning of “through
-the Son”.
+Keep only the count warranted by *ab uno principio* and we can
+rule out two principles (`principlesOneExcludesTwo`), though the
+numeral gives us no names. It takes both grants to express the
+reading that Father and Son together constitute one principle of
+the Spirit’s procession. This comparison leaves aside the manner
+of spiration and the meaning of “through the Son”.
 
-The danger of taking Florence’s question back to an earlier text
-comes into focus in Oration 31. Gregory of Nazianzus singles out
-the Father to explain a difference between the Son and the Spirit.
+In Oration 31 Gregory of Nazianzus has a different reason to
+single out the Father. He needs to explain how the Son and the
+Spirit can both come from the Father and yet differ.
 
 ## Oration 31 · If the Spirit comes from the Father, why isn't he a second Son?
 

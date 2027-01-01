@@ -28,42 +28,50 @@ title *Theotokos*, Mother of God, for Mary. Draw a line for each of
 these agreements and the three lines enclose an empty triangle.
 No one argument for suffering or for Mary’s title serves all three.
 
-Shorten Cyril and the line to Gregory disappears. **Comparing** their
-grounds now leaves us without even the crucifixion, since only Cyril
-supplies it. **Pooling** keeps what either writer supplies. Whatever
-other evidence we put beside the shortened record, the cross still
-gives us back the missing clause. What could we establish by pooling
-two premises that the writers supply separately?
+Shorten Cyril and the line to Gregory disappears. When we **compare**
+their grounds, we cannot argue from the cross because only Cyril’s
+record supplies it. When we **pool** their evidence, we keep what
+either writer supplies. Whatever we put beside the shortened record,
+we can still infer suffering from the cross.
+
+Cyril gives us that conclusion on his own. In fact, under Casaubon’s
+rules, every conclusion we can draw by pooling whole records in the
+reference edition already follows from one of them. What step could
+we add that would let two writers establish something together that
+neither could establish alone?
 
 ## 2. [Gregory and Vincent](../history/gregory-and-vincent.md)
 
-Consider what Gregory contributes to an argument about whom Mary
-bore. The [Apôtre extract from Letter 101](../../sources/_editions/passages.json#L29-L37)
-opens with a hypothetical dissenter who refuses her the title.
-We know where Gregory stands from the context note, which reports
-that he excludes the dissenter from divine fellowship. Alongside
-Gregory’s insistence that Mary bore God, put the union of the Word
-with humanity in [Vincent of Lérins, Commonitorium XIV, The Latin Library](../../sources/catalog.json#L285-L301).
-Could we say that the divine and human acts belong to one personal
-subject in Christ?
+Consider the title Gregory shares with the council. The
+[Apôtre extract from Letter 101](../../sources/_editions/passages.json#L29-L37)
+opens with a hypothetical dissenter who refuses Mary the title
+Mother of God. We credit Gregory with requiring it because the
+context note reports that he excludes the dissenter from divine
+fellowship. Put that title beside the account of union in
+[Vincent of Lérins, Commonitorium XIV, The Latin Library](../../sources/catalog.json#L285-L301).
+In the local gloss the Word becomes human by “uniting himself to
+humanity”.
 
-Casaubon’s rules leave the count open for these two excerpts even
-when we read them together. Try inferring one subject from the title
-and the union as a **hypothetical rule**. Of the 231 pairs of excerpts,
-only Gregory and Vincent gain the count. Neither supplies it alone,
-yet between them they supply both premises.
+Do the divine and human acts belong to one personal subject in
+Christ? Casaubon’s rules leave the count open even when we read
+these excerpts together. Try a **hypothetical rule** that lets us
+infer one subject from Mary’s title and the union. Of the 231 pairs
+of excerpts, only Gregory and Vincent gain the count. Neither
+supplies it alone, yet between them they supply both premises.
 
-For XIV we have the local extract. For XV we have only the essay’s
-account, in which Vincent argues the other way round. He can call
-Mary Mother of God because Christ was one person **at conception**.
-Consider the mother of a bishop. She may acquire that title years
-after giving birth, when her son takes office. Our proposed inference
-gives us a count without a date, leaving open just the possibility
-Vincent means to exclude.
+In chapter XV, known here only through the essay’s account, Vincent
+argues the other way round. He can call Mary Mother of God because
+Christ was one person **at conception**. The mother of a bishop
+may acquire that title years after giving birth, when her son takes
+office. Our proposed inference gives us a count without a date,
+so it cannot rule out just such a delay in Mary’s case.
 
 ## 3. [The divine plurals](../history/divine-plurals.md)
 
-Could later births explain a word God spoke at creation?
+For Vincent the difficulty was to show that a title used later
+already applied at birth. Could the words God spoke at creation
+look ahead to later births?
+
 In the [local paraphrase of Genesis Rabbah 8.9](../history/divine-plurals.md#L1126-L1150),
 Rabbi Samlai answers visitors who hear several gods in “let us make”
 by pointing to “he created” in Genesis 1:27. The singular rebuts
@@ -72,11 +80,13 @@ Only after the visitors leave do we hear what might explain it.
 Samlai tells his students that a man, a woman and the divine presence
 take part in later births.
 
-Even with one speaker we have to supply a connection between his
-replies. They answer both questions together only if “let us make”
-already takes in the generations to come. If God speaks only of
-making the first human being, the students could accept every word
-about later births and still wonder why he says “us”.
+The paraphrase leaves the students’ precise question open. Suppose
+they want to know why God said “us”. Even with one speaker we have
+to supply a connection between his replies. They answer both questions
+together only if “let us make” takes in the generations to come.
+If God speaks only of making the first human being, the students
+could accept every word about later births and still wonder why
+he says “us”.
 
 A [quotation preserved by Eusebius, Against Marcellus 2.2.38,
 Klostermann’s Greek text](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788)

@@ -5,21 +5,25 @@
 to *assume* something is to take it on in becoming human. If Christ
 left out the human mind, could he have healed it?
 
-The word *what* matters here. In the
+The clause never mentions the mind. Why take *what* to include
+the intellect, our power of thought? According to the local
 [account of the surrounding argument](../studies/12-gregory.md#read-the-maxim),
-Gregory distinguishes the intellect, our power of thought, from the
-soul. The editor therefore applies the clause to the intellect in
-its own right. Casaubon records this reading as `requires(intellect)`.
+Gregory distinguishes the intellect from the soul. On the strength
+of that distinction the editor applies the clause to the intellect
+in its own right. Casaubon records this reading as `requires(intellect)`.
+
 The [mapping of the wider letter](../../sources/12-gregory/case.json#L8-L11)
-also credits Gregory with saying that Christ took a human mind.
-Can we reach that conclusion without borrowing it from the rest
-of the letter?
+puts a second premise under the same reference. It credits Gregory
+with affirming that Christ took a human mind. Anyone who accepts
+the whole entry has Gregory’s answer from the start. To see how
+far the maxim takes us, we have to set that answer aside.
 
 In the [trial dialogue](../../sources/12-gregory/dialogue.txt#L2-L13),
-a fictional speaker called Reader accepts the editor’s reading
-and adds a second premise, the hope that the intellect is
-healed. The question about Christ’s mind remains **OPEN** because
-these premises and rules give Reader grounds for neither answer.
+a fictional speaker called Reader accepts the editor’s application
+of the maxim and adds a second premise, the hope that the intellect
+is healed. Does it follow that Christ took a human mind? The question
+remains **OPEN** because these premises and rules give Reader
+grounds for neither answer.
 The [healing rule](../../agda/Councils.agda#L316-L319) gives us
 no way to infer from healing that Christ took a human mind.
 
@@ -31,8 +35,9 @@ unhealed. Reader still affirms healing, so the answer is **BOTH**.
 A denial here does not prove that an affirmation is impossible.
 
 Reader could also keep that hope and [deny healing directly](Healing.md).
-We would see **BOTH** again. To tell whether Gregory’s clause did
-any work, we need the proof.
+We would see **BOTH** again, although the question about Christ’s
+mind would remain **OPEN**. To tell whether Gregory’s clause did
+any work, we need to see how the denial was reached.
 
 Agda is a program that checks each step of a proof against its
 premises and rules. In [Reports.conflict](../../agda/Healing.agda#L9-L39),
@@ -41,18 +46,29 @@ On the left, `given (keep hope)` preserves Reader’s affirmation.
 On the right, `rule-healing` derives the denial from the editor’s
 reading (`keep premise`) and the objection (`denyMind`).
 
-The proof shows where the editor’s reading matters. It leaves
-open whether Gregory meant *what* to cover each part of humanity.
-If he meant humanity only as a whole, we can withhold
-`requires(intellect)`. Even with the objection in place, the trial
-now supports only Reader’s affirmation of healing.
+When Casaubon produces a proof for the dialogue, Agda takes the
+premises Casaubon supplies as its starting point. We can check
+whether Casaubon recorded Reader’s commitments faithfully by
+comparing that list with the dialogue. Whether the editor has
+read Gregory faithfully is harder to settle. The Greek clause
+quoted in the catalog leaves open whether *what* covers each
+part of humanity separately.
+
+The distinction between soul and intellect could explain why a
+body with a soul but no mind would fall short of a whole human
+being. On that reading we could agree that Christ took a human
+mind while reserving judgment about whether Gregory speaks of
+the intellect’s healing separately. Withhold `requires(intellect)`
+in Reader’s trial and the objection about the mind no longer
+yields a denial of healing. Reader’s affirmation still stands.
 
 ## Which assumptions matter?
 
-Suppose Reader keeps the first two premises and a second speaker
-supplies only the objection. Pooling their evidence lets us deny
-that the intellect is healed. Neither speaker can make that
-argument alone.
+Suppose Reader keeps both starting premises and a second speaker
+supplies only the objection. Reader’s grounds for affirming
+healing survive intact. What changes is who can argue against it.
+Pooling the speakers’ premises lets us derive the denial, though
+neither speaker can reach it alone.
 
 | Question | What the proof keeps track of |
 | --- | --- |

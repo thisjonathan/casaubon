@@ -1,22 +1,23 @@
 # Nicaea I and Arius · Before what?
 
-Before the Son of God was begotten, says Arius, **οὐκ ἦν**,
-“he was not”. The bishops at Nicaea end a clause of their creed
-with the same two words. A search for them brings up what looks
-like an agreement on the very point at issue between the bishops
-and Arius.
+“Before he was begotten he was not.” A reader looking for Arius’s
+account of the Son of God will find this sentence in the creed of
+Nicaea. In his letter to Eusebius of Nicomedia, Arius adds three
+alternatives after “begotten”. A search for **οὐκ ἦν**, “he was not”,
+finds the same two words at the end of both clauses. On the very
+point at issue, the bishops appear to agree with Arius.
 
-Earlier in his letter to Eusebius of Nicomedia, Arius reports an
-opponent’s teaching. By the time he writes οὐκ ἦν near the close,
-he is giving his own account. The bishops use the same words in the
-closing anathemas, the formal condemnations at the end of the creed.
-There they repeat a teaching in order to reject it. On this reading
-the two sides agree that the Father begot the Son, but disagree over
-whether the Son lacked existence before then.
+The sentence comes from the closing anathemas, the formal
+condemnations at the end of the creed. The bishops repeat a claim
+they reject. Arius too reports an opponent’s teaching, but on the
+editor’s reading he has finished that report by the time he writes
+οὐκ ἦν near the close of the letter. What the two sides agree on
+is that the Father begot the Son. They disagree over whether the
+Son lacked existence before he was begotten.
 
-Hearing “he was not” in Arius’s own voice leaves us with a puzzle.
-He has just placed the Son **before times and ages**. How can
-someone who precedes time itself have a beginning?
+Yet just before Arius says “he was not”, he places the Son
+**before times and ages**. If the Son precedes time itself, does
+“before he was begotten” imply that there was a time without him?
 
 The [local catalog](../../sources/catalog.json) supplies the excerpts
 and the editor’s English glosses and readings. The edition links
@@ -42,11 +43,14 @@ passages quoted below. The catalog follows
 >
 > He came to be before times and before ages.
 
-The subject, the Son, comes earlier in §3 of the
+The editor takes “He” in the gloss to mean the Son. To check
+that identification we would need the earlier part of §3 in the
 [continuous text of §§3–4](https://www.fourthcentury.com/urkunde-1/).
-If we attend to “before times” we might conclude that he had no
-beginning. Yet *ὑπέστη*, glossed “came to be”, suggests another
-possibility. His beginning could itself precede the ages.
+Within the excerpt we can see that both phrases
+beginning with πρὸ qualify *ὑπέστη*, glossed “came to be”.
+If we attend to “before times” we might conclude that the Son
+had no beginning. Yet “came to be” suggests another possibility.
+His beginning could itself precede the ages.
 
 Casaubon records what both readings allow. It calls the Son the
 Word and writes `beforeages(word)` for the claim that he precedes
@@ -59,16 +63,25 @@ we need the next clause.
 >
 > And before he was begotten or created or appointed or established, he was not.
 
-The point of reference changes with the first alternative, “begotten.”
-Where §3 places the Son’s existence before the ages, §4 places
-his **nonexistence** before his generation, the act of begetting
-him. A beginning before the ages would fit both clauses, whereas
-reading §3 as excluding any beginning would put it in tension with §4.
+Here πρὶν introduces the whole list, from “begotten” to “established”.
+Only when the list is complete do we hear οὐκ ἦν. Where “before”
+in §3 qualifies “came to be”, in §4 it qualifies “he was not”.
+To compare the letter with the creed, the editor singles out
+“begotten”. On that reading §3 places the Son’s coming to be
+before the ages and §4 places his **nonexistence** before his
+generation, the act of begetting him.
 
-The editor takes each claim directly from the letter. Casaubon calls
-such a premise a *grant*. In the second grant, `priorabsence(word)`,
-the word *absence* already carries the force of οὐκ. Arius **affirms**
-that the Son was absent before his generation.
+A beginning before the ages would fit both clauses, whereas
+reading §3 as excluding any beginning would put it in tension with
+§4. But if the four terms describe a single beginning and qualify
+one another, can we still attribute to Arius a claim about
+begetting taken separately?
+
+The editor judges that we can and takes a second premise directly
+from the letter. Casaubon calls each such premise a *grant*.
+In the second grant, `priorabsence(word)`, the word *absence*
+already carries the force of οὐκ. Arius **affirms** that the Son
+was absent before his generation.
 
 Who begot him? The passive γεννηθῇ leaves the begetter unnamed,
 and the catalog links `arius-before` only to `priorabsence(word)`.
@@ -96,10 +109,11 @@ letter, begetting gives us the closest comparison with Nicaea.
 > Before he was begotten he was not.
 
 Where Arius writes πρὶν γεννηθῇ and continues with a list, the
-creed goes straight from πρὶν γεννηθῆναι to οὐκ ἦν. Here in a
-single clause is the claim we drew from the first alternative
-in the letter. The shared ending cannot tell us that the bishops
-quoted the letter verbatim.
+creed goes straight from πρὶν γεννηθῆναι to οὐκ ἦν. The English
+glosses render both constructions alike. Begetting alone sets
+the limit on “he was not” in the creed. To hear the same claim
+in the letter we had to single out one alternative. The shared
+ending cannot tell us that the bishops quoted the letter verbatim.
 
 In the letter we had to establish where Arius stopped reporting
 someone else’s teaching. In the creed we risk taking
@@ -108,13 +122,14 @@ That would give us a second witness affirming the Son’s prior
 absence. Even recognizing a quotation leaves the bishops’ position
 uncertain, since they could be quoting with approval.
 
-What warrants a denial is the [catalog note](../../sources/catalog.json#L73).
-It identifies this proposition as the object of a condemnation,
-whose wording the excerpt omits. Hence the two negatives in the
-editor’s account of [`325`, Closing anathemas §2](../../sources/01-nicaea/case.json#L14-L16)
-belong to different speakers. In **`!priorabsence(word)`**, the
-absence expresses the quoted speaker’s οὐκ. The `!` records the
-bishops’ rejection of that whole claim.
+The [catalog note](../../sources/catalog.json#L73) identifies the
+proposition as the object of a condemnation whose wording the
+excerpt omits. The editor understands the act of exclusion as a
+doctrinal denial and records it under
+[`325`, Closing anathemas §2](../../sources/01-nicaea/case.json#L14-L16).
+The two negatives in **`!priorabsence(word)`** thus belong to
+different speakers. The absence expresses the quoted speaker’s
+οὐκ. The `!` records the bishops’ rejection of that whole claim.
 
 ## How much does each frame supply?
 
@@ -225,19 +240,20 @@ The plural “you” addresses his opponents. Athanasius tells us what
 they wrote without endorsing their words or identifying the sentence
 as a quotation from Arius’s letter.
 
-The printed page ends just after the report, but the sentence
-continues. Across the break Athanasius adds **ταὐτόν ἐστι λέγειν ὑμᾶς**
-(“it amounts to your saying the same thing”). He is still addressing
-his opponents, but the comparison is his own. He equates what they
-wrote with a second formula, **ἦν ποτε ὅτε οὐκ ἦν** (“there once was when he was not”).
-What Athanasius endorses here is the inference that both formulas
+The printed page ends just after the report. Stop there and we
+miss what Athanasius thinks his opponents have conceded. Across
+the break he continues **ταὐτόν ἐστι λέγειν ὑμᾶς** (“it amounts to your saying the same thing”).
+He equates what they wrote with **ἦν ποτε ὅτε οὐκ ἦν** (“there once was when he was not”).
+Although the “you” still refers to his opponents, the reason for
+treating the formulas as equivalent is his own. Both, he argues,
 imply a time before the Word.
 
-A reader of Arius might accept the report and challenge precisely
-that inference. If the Son came to be before times and ages (§3),
-then “before” in §4 could mark an order of origin without any time
-elapsing. On that reading one can affirm `priorabsence(word)` and
-still resist the claim that there was ever a time without the Son.
+A reader of Arius might accept the report and still question the
+move from “before” to “there once was when”. If the Son came to
+be before times and ages (§3), then “before” in §4 could mark an
+order of origin without any time elapsing. On that reading one
+can affirm `priorabsence(word)` and still resist the claim that
+there was ever a time without the Son.
 Whether “before” commits Arius to such a time is just what the two
 grants leave undecided.
 

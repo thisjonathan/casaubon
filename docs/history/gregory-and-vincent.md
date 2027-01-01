@@ -1,16 +1,16 @@
 # Why read the next chapter of Vincent?
 
-When Gregory of Nazianzus insists that Mary is *Theotokos*, Mother
-of God, how much does the title tell us about the child she bore?
-Vincent of Lérins describes how the Word could unite himself to a
-human being without changing into something else. If we take
-Gregory’s title together with Vincent’s account of union, can we
-infer that the divine and human acts belong to one personal subject?
+A woman can become a bishop’s mother years after she gives birth.
+Could Mary be called *Theotokos*, Mother of God, in the same way?
+On that reading we could give her the title today and still leave
+open whether it was God the Word whom she bore.
 
-Of 231 pairs of records, only Gregory and Vincent gain that conclusion
-when we try the inference. Yet in Vincent’s next chapter the very
-title we took as a premise needs explaining. His explanation turns
-on how early we can speak of one person.
+We came to Vincent of Lérins by asking how much we could infer
+from the title Gregory of Nazianzus requires for Mary. If we add
+Vincent’s account of the union of the Word with humanity, can we
+attribute the divine and human acts to one personal subject?
+Vincent’s example suggests a difficulty even if we can. To explain
+the title we need to know **when** Christ was one person.
 
 ## Why this pair?
 
@@ -31,44 +31,47 @@ but gives us no evidence that the writers *drew* the inference.
 
 Among the records that leave the count open, only
 [Vincent XIV](../../sources/05-chalcedon/case.json) supplies union.
-The Latin Library excerpt has *uniendo se homini*, “uniting himself
-to humanity”. Only [Gregory’s Letter 101](../../sources/12-gregory/case.json)
-supplies the title among those same records. The Apôtre excerpt
-begins with someone who refuses Mary the title. We credit Gregory
-with requiring it because the context note reports that he excludes
-the dissenter from divine fellowship.
+In the excerpt credited to The Latin Library, *uniendo se homini*
+means “uniting himself to humanity” in the catalog’s gloss. The
+*se* refers back to the Word. A separate phrase, *absque ulla sui
+conversione*, excludes any change in the Word himself.
+
+Only [Gregory’s Letter 101](../../sources/12-gregory/case.json)
+supplies the title among those same records. The local gloss of the
+Apôtre excerpt begins “If anyone does not regard holy Mary as Mother
+of God …” The refusal belongs to a hypothetical dissenter. We credit
+Gregory with requiring the title because the context note reports
+that he excludes the dissenter from divine fellowship. Withhold
+that judgment and the pair lacks one of the two premises.
 
 ## What the excerpts leave out
 
-Even together these records leave the count open under the existing
-rules. How much of that silence can we attribute to the writers?
+Under the existing rules even the combined records leave the count
+open. Only this pair out of 231 gains it under the trial rule.
+How much of that silence can we attribute to the writers?
 
 The catalog quotes [Gregory’s Greek in Early Church Texts](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml)
 on Christ’s capacity to suffer in flesh and his impassibility in
 divinity. The local account of the wider letter places *ἕνα καὶ τὸν αὐτόν*,
-“one and the same”, in that very sentence. Gregory follows one
-subject from before the incarnation into human life. But identifying
-the same subject on either side of the incarnation still leaves room
-to ask whether there was a second subject in Christ.
+“one and the same”, in that very sentence. We can follow one subject
+from before the incarnation into human life and still ask whether
+there was a second subject in Christ. If a second personal subject
+would have to be a second Son, Gregory’s subsequent rejection of two
+Sons would settle the count even before he comes to Mary’s title.
 
-Gregory’s subsequent rejection of two Sons gives us a reason to
-exclude a second subject even before we reach the passage about
-Mary. Whether that settles the count depends on what we take a
-personal subject to be. In Vincent the difficulty runs the other
-way. Even if we agree on the count, can we explain the title?
+The local Latin excerpt from [Vincent, *Commonitorium* XIV–XV](https://thelatinlibrary.com/vicentius.html)
+stops in XIV. For XV we have only the account summarized here.
+On that account Vincent starts from the unity of Christ’s person
+**already in the womb**, from conception. The birth itself therefore
+belongs to God the Word, and Mary deserves the title because it was
+he whom she bore.
 
-The local excerpt from [Vincent, *Commonitorium* XIV–XV](https://thelatinlibrary.com/vicentius.html)
-stops in XIV. Our account of XV turns on the example of a bishop’s
-mother. We can call her that although her son held no such office
-when she gave birth. By the same reasoning we could call Mary Mother
-of God today and leave open whether she bore God the Word.
-
-Vincent rules out that retrospective use of the title by insisting
-that Christ was one person **already in the womb**, from conception.
-The birth itself therefore belongs to God the Word, and Mary deserves
-the title because it was he whom she bore. Our trial rule starts
-with the title and ends with a count. Since “one” carries no date,
-it leaves the bishop analogy unanswered.
+The bishop’s mother shows why the timing matters. She gave birth
+to the very man who now holds office, yet he was no bishop then.
+In her case we can agree about the identity of the child and still
+use the title retrospectively. Our trial rule starts with Mary’s
+title and ends with a count. Since “one” carries no date, it leaves
+open the very possibility Vincent means to exclude.
 
 ## How selective was the search?
 
@@ -95,10 +98,13 @@ one affected pair. Three rules tie because the same records affirm
 one subject, deny two and deny three. Only the first conclusion
 gives the positive count.
 
-In the parallel edition a second pattern ties for first, affecting
-Vincent and Cyril’s Second Letter. What remains unique in both
-editions is the pair that gains one subject from union and Mary’s
-title. Of 231 pairs, only Gregory and Vincent do.
+In the parallel edition a second pattern ties for first. Its rules
+pair Vincent’s denial of fusion with what Cyril’s Second Letter
+establishes about the number of subjects. The ranking now gives us
+as much reason to turn to Cyril as to Gregory. Keep the inference
+from union and Mary’s title to one subject fixed, however, and the
+answer stays the same in both editions. Of 231 pairs, only Gregory
+and Vincent gain the count.
 
 The [tests](../../tests/test_reading_probes.py) check all 231 pairs
 in the reference edition and establish a stronger result for the

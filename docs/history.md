@@ -204,50 +204,65 @@ open whether the natures blend beyond distinction or Christ divides
 into two subjects. The council expressly excludes both fusion and
 division.
 
-Those exclusions help us decide whether “one incarnate nature”
-can stand alongside two natures in the
-[anathemas of 553](studies/06-one-nature.md). Of the
-[three readings](language.md), only one makes the numeral decisive.
-An exact count of one conflicts with two. If the phrase describes
-how the natures are united, the denial of fusion helps establish
-union without fusion or division. On the third reading the phrase
-means fusion itself, so the same denial defeats it.
+In the [anathemas of 553](studies/06-one-nature.md) those same
+exclusions help us decide whether “one incarnate nature” can
+stand alongside two natures. Of the [three readings](language.md),
+only one makes the numeral decisive. An exact count of one nature
+conflicts with two. If *one* describes how the natures are united,
+the council’s rejection of fusion helps us make the case for union
+without fusion or division. If the phrase means fusion itself,
+the very same rejection defeats it.
+
+It is one thing to distinguish the two natures in a confession
+of faith. How would we recognise both in a single gesture?
 
 ## What happened to Cyril’s argument about the Eucharist?
 
-Why did Christ take a dead girl’s hand if his command could raise
-her? For Cyril the touch shows how Christ’s flesh gives life.
-If even contact with his hand could do so much, what might someone
-expect from receiving his body in the Eucharist?
+Christ takes a dead girl by the hand and commands her to rise.
+“He shews that there was one kindred operation through both.”
+So reads the English translation of Cyril’s *Commentary on John*
+excerpted in the local collection (book IV, on John 6:53,
+pp. 418–419).
+For his argument about the Eucharist, much depends on *both*.
+If the command alone raised the girl, what could her recovery
+tell us about the flesh the communicant receives? If even a touch
+of Christ’s hand gives life, what might one expect from receiving
+his body?
 
-For a later reader, much turns on Cyril’s choice of words.
-Where the study of the [reception of the Fathers](history/reception.md)
-asks when Leo’s words could authorize a formula of faith,
-[Command and touch](history/command-and-touch.md) follows the
-use of Cyril’s own words in four works attributed to Maximus
-the Confessor.
+Seventh-century readers had a different reason to scrutinise
+the wording. Could Leo’s words
+[authorize a formula of faith](history/reception.md) that counted
+two activities when the passage itself never said “two”? Cyril
+does give a number. While *both* refers to command and touch,
+*one* qualifies the operation, or activity, at work through them.
 
-What Maximus has to explain in the seventh century is how Cyril
-could speak of one activity through command and touch. Does *one*
-name the divine power that restores life by either means, or does
-it include the human act of reaching for the girl?
+[Command and touch](history/command-and-touch.md) traces the use
+of Cyril’s words in four works attributed to Maximus the Confessor.
+On Hans van Loon’s account, Maximus at first took Cyril to
+include the human act of reaching for the girl along with
+the divine activity of giving life. Later he understood Cyril to
+mean the divine power alone, exercised through both command and
+touch. On the rival reading Maximus understood him that way all
+along. Both accounts allow that Maximus recognised a human act
+in the movement of the hand. To establish a change of mind we
+would need to show that in his early works he understood Cyril’s
+*one* to include that act.
 
 ## 680–787 · Whose act is it?
 
 On either reading the same person commands the girl to rise and
-reaches for her hand. Does it follow that he has one will? At
-Alexandria knowing that the essence was one could not tell us
-how many persons shared it. Here we start with one person and
-two natures, but we still have a choice. We can ask about the
-will of the person who acts or count the capacities for willing
-that belong to his natures.
+reaches for her hand. Does it follow that he has one will?
+At Alexandria we began with one essence and had to ask how many
+persons share it. Here we begin with one person and ask how many
+capacities for willing he has by virtue of his two natures.
 
 In the [Exposition of Constantinople III](../sources/07-wills/README.md)
-the bishops count two natural activities and two natural wills,
-one human and one divine. The human will follows the divine, so
-their agreement presupposes the distinction between the two
-capacities. Under the rules used here, inferring one personal
-will from one acting subject would take a further premise.
+the bishops count two natural activities. They also give a separate
+count of two natural wills, one human and one divine. In saying
+that the human will follows the divine they distinguish the very
+wills whose agreement they affirm. To infer that the one person
+who acts has one *personal* will would take a further premise
+under the rules used here.
 
 In [Gregory’s reading of the prayer about the cup](history/speech-and-will.md)
 the Son asks to be spared, yet asks that the Father’s will prevail.

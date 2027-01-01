@@ -1,27 +1,26 @@
 # Chalcedon · How far does “without confusion” take us?
 
+In a sentence of Gregory of Nazianzus, Christ is nailed to a tree,
+yet by the tree of life he restores. Suppose we call the suffering
+human and the act of restoration divine. We could keep that distinction
+even if we gave the suffering to one subject and the restoring to
+another. We would have avoided **fusion**, the blending of humanity
+and divinity that erases the distinction, yet **divided** Christ
+where Gregory keeps one subject for both verbs.
+
 For Cyril of Alexandria the child born of Mary is the Word, the
 divine Son. If the child suffered in the flesh, then the Word
 suffered in the flesh. Cyril can name the sufferer as God and still
-deny that he suffered in his divinity. How can we distinguish the
-Son’s humanity from his divinity without losing sight of the one
-who suffered?
+deny that he suffered in his divinity.
 
-Consider the turn in a sentence of Gregory of Nazianzus. Christ is
-nailed to a tree, yet by the tree of life he restores. Suppose we
-call the suffering human and the act of restoration divine. We have
-avoided **fusion**, the blending of humanity and divinity that would
-erase the distinction. But we could preserve that distinction just
-as well by giving the suffering to one subject and the restoring to
-another. We would then have **divided** Christ where Gregory keeps
-one subject for both verbs.
-
-Vincent of Lérins says that the Word united himself to humanity
-“without confusion”. The Definition of Chalcedon also rejects
-confusion and adds *ἀδιαιρέτως*, without division. A reader might
-hear indivisibility in the very idea of *union*. On a more modest
+What keeps the distinction between humanity and divinity from
+becoming a division between two subjects? Vincent of Lérins says
+that the Word united himself to humanity “without confusion”.
+The Definition of Chalcedon also rejects confusion and adds
+*ἀδιαιρέτως*, without division. A reader might already hear
+indivisibility in Vincent’s verb for uniting. On a more modest
 reading, even lending Vincent the council’s count of two natures
-leaves us looking for the assurance that extra adverb gives.
+leaves the question of division open.
 
 ## Vincent14 · Who remains unchanged?
 
@@ -35,22 +34,31 @@ Local English gloss
 
 > God the Word became human without any change of himself, uniting himself to humanity, without confusion or imitation, by subsisting.
 
-How can the Word become human (*factus est homo*) and remain
-unchanged? The one who becomes human also unites himself to
-humanity (*uniendo se homini*). In *absque ulla sui conversione*
-the reflexive *sui* (“of himself”)
-limits the denial of change to the Word. The phrase *non confundendo*
-qualifies the union and by itself settles no question of change.
-Neither *non imitando* nor the analogy named in the locator supplies
-a count of natures.
+Twice the English gloss says *himself*. In *uniendo se homini*,
+*se* points back to the Word. The very one who became human
+(*factus est homo*) united himself to humanity. If that union
+makes the sufferings of the flesh the Word’s own, we cannot give
+the nailing in Gregory’s sentence to someone else.
+
+On this stronger reading the argument against division turns on
+*uniendo se homini*. The qualification *non confundendo* rules out
+a blending of humanity and divinity, but it leaves us to argue
+from the nature of the union to the identity of the sufferer.
+Neither *non imitando* nor the analogy named in the locator
+supplies a count of natures.
 
 Casaubon calls the premises an editor draws from a passage *grants*.
 In Vincent’s [three direct grants](../../sources/05-chalcedon/case.json#L28-L37),
 *uniendo se homini* supplies `union` and *non confundendo* supplies
-`!fusion`, where `!` marks an explicit denial.
+`!fusion`, where `!` marks an explicit denial. On this more modest
+reading the editor leaves division undecided.
 
-The third grant, `!changed`, can stand for *absque ulla sui conversione*
-as long as we keep the Word himself in view. Since the
+The other *himself* tells us who remains unchanged. In
+*absque ulla sui conversione* the reflexive *sui* (“of himself”)
+limits the denial of change to the Word. We need this phrase
+because *non confundendo* by itself settles no question of change.
+The third grant, `!changed`, can stand for Vincent’s denial as long
+as we keep the Word himself in view. Since the
 [predicate](../../casaubon/corpus.py#L45) has no place to say who
 changes, a [narrower reading](../../sources/05-chalcedon/README.md#L21-L30)
 keeps the qualification in the gloss and withholds the grant. The
@@ -81,11 +89,19 @@ Local English gloss
 | ἀχωρίστως | `!separated` | No corresponding grant |
 
 The numeral goes with *φύσεσιν*. All four adverbs qualify
-*γνωριζόμενον* (“Recognized”). Even a reader who knows how many
-natures to distinguish still needs to know how to recognize the
-one Son in both. Where *ἀσυγχύτως* guards the distinction between
-the natures, as Vincent’s *non confundendo* does on this reading,
-*ἀδιαιρέτως* guards against dividing the Son in making that distinction.
+*γνωριζόμενον* (“Recognized”). To see whom the bishops ask us to
+recognize in two natures we need the fuller confession of the one
+Son. The [wider mapping](../../sources/05-chalcedon/case.json#L4-L25)
+draws `union` and `count(subjects,one)` from that account and records
+them alongside the five grants in the table under **Definition, final confession**.
+
+Why does the table give the first and third adverbs separate
+entries? On this reading *ἀσυγχύτως*, like Vincent’s
+*non confundendo*, guards the distinction between the natures.
+Someone who assigned Gregory’s two verbs to different subjects
+could still insist that humanity and divinity remain distinct.
+It is *ἀδιαιρέτως* that forbids dividing the Son in the very act
+of distinguishing the natures.
 
 The apparent agreement about change is less secure. Both records say
 `!changed`, but the [case notes](../../sources/05-chalcedon/README.md#L3-L12)
@@ -95,14 +111,11 @@ of properties by either nature in the union would itself constitute
 a change in the Word. Neither the count nor the refusal of confusion
 supplies that premise.
 
-The [wider mapping](../../sources/05-chalcedon/case.json#L4-L25)
-records all five grants under **Definition, final confession** and
-draws `union` and `count(subjects,one)` from the fuller account of the
-union and the one Son. A further denial, `!suffered(word,divine)`,
-comes separately from **Definition, exclusions**.
-
-The [Ephesus study](04-ephesus.md) shows why the last word of that
-denial matters. From Cyril’s letter under `431` we derive
+For suffering we can say exactly what the denial concerns.
+Chalcedon’s `!suffered(word,divine)` comes separately from
+**Definition, exclusions**. The [Ephesus study](04-ephesus.md)
+shows why the last word of that denial matters. From Cyril’s
+letter under `431` we derive
 `suffered(word,human)` alongside the direct denial `!suffered(word,divine)`.
 The Word suffered in his humanity, and the denial concerns his
 divinity. With `changed` we have to recover both who and in what
@@ -551,7 +564,13 @@ by lending V one premise at a time. **With two natures** V still
 cannot establish `united`. **With the denial of division alone**
 added to the original grants, V can establish `united` while the
 count stays open. Neither `!changed` nor `!separated` is required.
-Nothing here warrants attributing division to Vincent.
+
+The second trial shows what a reader gains by taking
+*uniendo se homini* to exclude division. Since we supplied the
+denial ourselves, the result cannot tell us whether Vincent meant
+so much by the phrase. Once we withdraw the denial, the excerpt
+as read here gives us grounds neither to attribute division to
+Vincent nor to credit him with denying it.
 
 The count does decide one of C’s other two readings of “one nature”.
 Given two natures, the [exact count rule](../../casaubon/corpus.py#L94-L101)

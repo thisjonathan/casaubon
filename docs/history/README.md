@@ -26,22 +26,25 @@ to account for our capacity to choose wrongly. Would mortality alone
 give a creator reason to employ help? [An irrational animal](divine-plurals.md#who-made-the-animals)
 separates the two explanations. Like us, it dies, yet it can bear no blame.
 
+In the local paraphrase of *Genesis Rabbah* 8.9,
 [Rabbi Samlai’s visitors](divine-plurals.md#what-did-the-visitors-hear)
 ask whether “let us make” implies several gods. Samlai points to
-“he created” in the next verse. Does it matter that the singular
-comes *after* the invitation? At [Babel](babel.md) God says
-“let us descend.” Again the next verse offers a singular verb, yet
-the reader in *Sanhedrin* reaches *back* to “he descended”.
+“he created” in the next verse. The singular answers their objection,
+but it would fit “I will make” just as well.
 
-The singular Samlai chose answers the visitors’ objection, yet
-it would fit “I will make” just as well. After the visitors leave,
-Samlai’s students ask what he would tell *them*. He distinguishes
-the creation of Adam and Eve from later
-births, in which a man, a woman and the divine presence take part.
-This explains “let us make” only if the invitation looks ahead to
+After the visitors leave, Samlai’s students ask what he would tell
+*them*. Perhaps they want to know why God chose the plural. Samlai
+distinguishes the creation of Adam and Eve from later births, in
+which a man, a woman and the divine presence take part. Those three
+can explain “let us make” only if the invitation looks ahead to
 the couple’s descendants.
 
-There is more than one plural in the invitation. In
+Does Samlai’s reply to the visitors depend on the singular coming
+*after* the invitation? At [Babel](babel.md) God says “let us descend.” Again
+the next verse offers a singular verb, yet the reader in *Sanhedrin*
+reaches *back* to “he descended”.
+
+In Genesis 1:26 the invitation contains more than one plural. In
 [*Genesis Rabbah* 8.9](https://he.wikisource.org/wiki/בראשית_רבה_ח_ט)
 Samlai repeats *בצלמנו כדמותנו*, “in our image,
 after our likeness”. The same words recur in [22.2](https://he.wikisource.org/wiki/בראשית_רבה_כב_ב)
@@ -131,18 +134,22 @@ have a request that leaves the claim unnamed.
 
 ## Does a change of question change the reading?
 
-When Samlai’s audience changes, so does his reply. The
-[reception of the Fathers](reception.md) shows how the words of
-an answer can stay the same while the question changes.
+Samlai changes his reply when his audience changes. In the
+[reception of the Fathers](reception.md), two readers put different
+questions to the same words. Cyrus finds grounds in Leo’s letter
+for counting two activities in Christ. Sergius asks him to name
+an authority who actually said **two**.
 
-Why did Christ take a dead girl’s hand if his command could restore
-her to life? Cyril of Alexandria draws a lesson for those who
+Cyril of Alexandria does give a number when he describes Christ
+raising a dead girl. He speaks of **one** activity through **both**
+command and touch. Why take her hand if a command could restore
+her to life? For Cyril the touch holds a lesson for those who
 receive Christ’s body in the Eucharist. If even a touch gave life,
 how much more might they expect from receiving his flesh?
 
-For Maximus the Confessor the puzzle lies in Cyril’s description of
-**one** activity through command and touch. Does “one” name the divine
-power alone or include the human act of reaching for her?
+For Maximus the Confessor, reading Cyril centuries later, the
+difficulty lies in “one”. Does it name the divine power alone or
+include the human act of reaching for her?
 [Command and touch](command-and-touch.md) asks how we could tell
 whether Maximus changed his reading if he always credited the same
 power with restoring life.

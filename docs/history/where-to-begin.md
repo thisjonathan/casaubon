@@ -2,47 +2,55 @@
 
 “That is the reason why” opens the paragraph on Mary’s titles in the
 [Catholic–Assyrian declaration of 1994](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html).
-A collector of titles could begin there. A reader asking why each
-church accepts the other’s language has to follow “that” back to
-its source. The preceding paragraph says that Mary bore the Word
-as a human being and that the Word is God. Does the reason extend
-further back, to the union of divinity and humanity in one person?
+A collector of titles could begin there. But a reader who wants
+to quote the reason as well has to follow “that” back across the
+paragraph break. How far back?
 
-As we read back through these paragraphs, a loop of agreement
-with earlier writers disappears and then returns by another route.
+The preceding paragraph says that Mary bore the Word as a human
+being and that the Word is God. That much gives us a reason to
+call Mary *Theotokos*, “Mother of God”. If the reason must also
+explain how divinity and humanity belong to the same child, we
+have to begin earlier still, where the declaration speaks of
+their union in one person.
+
+The choice matters if we want to cite the churches alongside
+earlier writers. As we extend the quotation, a loop of agreement
+disappears and then returns by another route.
 
 ## Two ways back to Nestorius
 
-The declaration accepts the title Nestorius prefers, *Christotokos*,
-“Mother of Christ”. With that link in place, the
+Casaubon’s editors credit the declaration with both *Theotokos*
+and the title Nestorius prefers, *Christotokos*, “Mother of Christ”.
+Starting from this agreement on *Christotokos*, we can follow the
 [selected passages](../../sources/04-ephesus/README.md) and
-[Gregory’s Letter 101](../studies/12-gregory.md) give us two routes
-back from Nestorius to the declaration.
+[Gregory’s Letter 101](../studies/12-gregory.md) along two routes
+from Nestorius back to the declaration.
 
 | By way of | What this writer shares with Nestorius | What this writer shares with the declaration |
 | --- | --- | --- |
 | Gregory of Nazianzus | The Word did not suffer in his divinity. | Mary may be called *Theotokos*, “Mother of God”. |
 | Cyril of Alexandria | Mary did not give birth to the Word in his divinity. | Divinity and humanity are united in Christ. |
 
-Each row closes a triangle with *Christotokos*. We fill its interior
-only when all three witnesses share an answer to one of these five
-questions. If the conjunction Nestorius accepts amounts to union,
+Each row closes a triangle with *Christotokos*. To fill its interior
+we need one answer shared by all three witnesses. We ask only about
+the two titles, divine suffering, birth in divinity and union.
+If the conjunction Nestorius accepts amounts to union,
 all three in the second row affirm union. We keep [Cyril’s distinction](README.md#what-counts-as-a-witness)
 between the two, so each triangle records three pairwise agreements.
 
 ## What the longer quotation costs
 
-Which routes can we trace on shared grounds? In each division we
-keep all six [recorded premises](../../sources/04-ephesus/case.json#L37-L50)
+Which routes can we trace on shared grounds? Wherever we begin
+the quotation, we keep all six [recorded premises](../../sources/04-ephesus/case.json#L37-L50)
 of the declaration. Whatever precedes the quotation forms a separate
 passage. We place the Word’s divinity with the account of his birth,
 though a reader might hear it again in “Mother of Christ our God
 and Saviour”.
 
-Whenever the boundary moves, we set aside in each passage whatever
-we can infer from its other premises under Casaubon’s rules. To
-link two passages we must then be able to prove an answer from
-premises both still retain.
+For each division we try to make the argument of each passage
+as economical as possible. We set aside any premise that follows
+from the others under Casaubon’s rules. Two passages remain linked
+if we can prove an answer from the premises they still have in common.
 
 **The titles alone.** Neither title follows from the other, so we
 need both. *Christotokos* links the quotation to Nestorius and
@@ -50,16 +58,21 @@ need both. *Christotokos* links the quotation to Nestorius and
 
 **One paragraph further back.** Since Mary bore the Word in his
 humanity and the Word is God, the [rule for Mary’s title](../../casaubon/corpus.py#L76-L77)
-lets us recover *Theotokos* without citing it. Gregory’s passage
-gives us the title but lacks the premises of that inference.
-Although the passages still agree on what to call Mary, they have
-lost their common proof. On these five questions the quotation
-now connects only to Nestorius. No loop can pass through it.
+lets us recover *Theotokos* without citing it. We can therefore
+set the title aside in the declaration. Gregory’s passage supplies
+neither premise of that inference, so there we must keep it. The
+two passages still agree on what to call Mary, but the only premise
+they shared was the very title we could spare. On these five
+questions the quotation now connects only to Nestorius. No loop
+can pass through it.
 
-**Back to the union.** The quotation now puts union alongside
-*Christotokos*. Since Cyril affirms union in the very passage
-where he denies that Mary bore the Word in his divinity, we can
-return through Cyril without recovering the lost link to Gregory.
+**Back to the union.** Until now the declaration’s account of
+union has been in a separate passage. Bringing it into the
+quotation puts union alongside *Christotokos*. Cyril affirms union
+in the very passage where he denies that Mary bore the Word in his
+divinity. We can now get back from Nestorius through Cyril, even
+though Gregory and the declaration still lack a common proof of
+*Theotokos* on these grounds.
 
 ## How can we tell that the same loop returns?
 
@@ -78,9 +91,8 @@ Over the field of two elements a side traced twice cancels.
 The triangles share the Cyril–Gregory side, so their outer boundary
 is exactly the difference between the routes. No filled triangle
 contains the Nestorius–1994 side, so no sum of triangle boundaries
-can erase it. Both circuits
-represent the same nonzero class in first homology, the only
-independent loop for these five questions.
+can erase it. Both circuits represent the same nonzero class in
+first homology, the only independent loop for these five questions.
 
 | Context kept with the titles | From indispensable premises | From all recorded premises |
 | --- | ---: | ---: |
@@ -90,9 +102,13 @@ independent loop for these five questions.
 
 Each entry counts how many independent document loops we can trace
 from passage agreements (the rank of the map on first homology).
-Keeping every recorded premise lets us go through Gregory in all
-three rows. Even with only indispensable premises, the middle row
-still has a passage loop. We get zero because that loop vanishes
+With only indispensable premises, the first and last rows give
+the same result by different routes, through Gregory and Cyril
+respectively. Keeping every recorded premise lets us go through
+Gregory in all three rows.
+
+Even when we keep only indispensable premises, the middle row
+still has a loop among the passages. We get zero because that loop vanishes
 when we group the passages into documents. The [offline test](../../tests/test_passage_scale.py)
 checks the routes and computes the ranks in two ways.
 
@@ -105,10 +121,19 @@ the [same search](../../tests/test_occurrences.py) needs only the
 birth. The council then supplies the title in the very passage
 that affirms the birth.
 
-Yet the shortest quotation leaves “That is the reason why”
-unexplained. Whether the churches are explaining their own use of
-a title or their acceptance of each other’s usage, the account of
-the birth supplies a reason. The opening words leave us to decide
-whether to include the union too. Stopping at the birth gives us
-enough to infer the title while leaving the agreement with Cyril
-just outside the quotation.
+If all we wanted were a link to Gregory, we could simply quote
+the titles alone. Yet the shortest quotation leaves “That is the reason why”
+unexplained. The birth supplies a reason on either of two readings.
+The churches might be explaining why both call Mary *Theotokos*,
+or why each can accept the other’s usage.
+On the latter reading we could reconstruct an argument for the
+title without attributing its use to both churches. To decide
+between these readings we would need the wording that identifies
+who uses each title and what the churches jointly affirm about that use.
+The local account preserves the connective but lacks that detail.
+
+For a reader citing the argument for *Theotokos*, the account of
+the birth and the Word’s divinity suffices under the editor’s rule.
+To cite the agreement with Cyril on union in the same quotation,
+begin further back. The connective invites us to cross the paragraph
+break without telling us where to stop.

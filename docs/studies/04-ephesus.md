@@ -1,18 +1,19 @@
 # Ephesus · Whom did Mary bear, and who suffered?
 
 At the close of his second letter to Nestorius, Cyril of Alexandria
-calls Mary [*Theotokos*](../glossary/theology.md#theotokos), Mother of
-God, and denies that the Son of God owes his divinity to her. What
-could it mean to call Mary his mother if he did not begin to be God
-when she bore him?
+explains why Mary is [*Theotokos*](../glossary/theology.md#theotokos),
+Mother of God. One clause of his explanation sounds almost like an
+objection to the title. If the Son’s divinity took no beginning
+from Mary, in what sense is she the mother of God?
 
-Cyril’s answer, on the reading examined here, turns on the identity of
-the child. The Word is Cyril’s name for the Son of God. Suppose we
-agree that the Word is God and that a child was born of Mary. The
-two claims tell us nothing about each other until Cyril identifies
-the child with the Word. If the child was born as a human being,
-then **the Word was born of Mary as a human being**. The title tells
-us who her son is without making her the source of his divinity.
+On the reading examined here, the answer lies in Cyril’s account
+of whom Mary bore. Cyril calls the Son of God the Word. Suppose
+we agree that the Word is God and that Mary bore a child. Neither
+claim tells us who the child is. Once we identify him with the
+Word, we can name the Word as the one born. If the child was born
+as a human being, **the Word was born of Mary as a human being**.
+The title tells us who her son is without making her the source
+of his divinity.
 
 We might shorten the argument by naming the Word as Mary’s son from
 the outset. The difficulty with that shortcut appears in the account
@@ -40,24 +41,28 @@ External links identify editions we have not consulted.
 
 **Local gloss** · Not as though the nature of the Word, that is, his divinity, took its beginning from the holy Virgin.
 
-The words τὴν ἀρχὴν τοῦ εἶναι concern the beginning of the Word’s
-divinity. If *Theotokos* meant that Mary brought divinity into
-existence, Cyril would have just given us a reason to reject the
-title. What the clause leaves unsaid is who was born of Mary.
+The Word figures in this clause as the one whose nature is in
+question. Cyril immediately specifies what he means by that nature
+with ἤτοι τῆς θεότητος αὐτοῦ, “that is, his divinity”. If the
+title implied that this divinity took its beginning
+(τὴν ἀρχὴν τοῦ εἶναι) from Mary, Cyril would have given us a reason
+to reject it. The clause names the Word without identifying him as
+the child Mary bore.
 
-Casaubon calls a premise an editor accepts directly from a passage a
-*grant*. The catalog reports access only to this indexed passage and
+In Casaubon a *grant* is a premise an editor accepts directly from
+a passage. The catalog reports access only to this indexed excerpt and
 links it to one signed grant, `!originates(mary,divine)`. The initial
 `!` marks a denial. An affirmation and its denial are the two signs
 of a claim. To see what would warrant the title Cyril defends,
 the [editorial reconstruction](../../sources/README.md#where-the-interpretation-enters)
 leaves the title itself out of the grants.
 
-The wider reading of [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15)
-gives us three premises for the argument. Mary bore a child in his
-humanity, that child is the Word, and the Word is God. We can follow
-the [two steps](../../casaubon/corpus.py#L68-L77) by watching what
-changes in the account of the birth. In `born(Person,Person,Nature)`
+For the positive argument we need three premises from the wider
+reading of [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+Mary bore a child in his humanity, that child is the Word, and the
+Word is God. We can follow the [two steps](../../casaubon/corpus.py#L68-L77)
+by watching what changes in the account of the birth.
+In `born(Person,Person,Nature)`
 the three places name the child, the mother and the respect in which
 the child was born.
 
@@ -66,19 +71,28 @@ the child was born.
    Only the name in the child’s place changes.
 2. **title** combines that human birth with `god(word)` to give
    `theotokos(mary)`. We call Mary Mother of God because the one
-   she bore is God. The separate denial that she bore him in his
-   divinity, `!born(word,mary,divine)`, still stands.
+   she bore is God.
 
-Now consider §2, [Cyril II, suffering](../../sources/04-ephesus/case.json#L16-L19).
-The account of suffering needs no place for a mother, but we still
-need to know who suffered and in what respect. These are the two places in
-[`suffered(Person,Nature)`](../../casaubon/corpus.py#L37-L43).
-Starting from `suffered(child,human)`, we can again put the Word in
-the child’s place because we have already identified them. By this
-step, **passion**, we can say that the Word suffered in the flesh,
-`suffered(word,human)`. The suffering remains human.
-The editor separately grants `!suffered(word,divine)`, denying that
-the Word suffered in his divinity.
+Neither step uses a denial. Cyril’s closing clause rules out Mary
+as the source of divinity. The further denial that she bore the
+Word in his divinity, `!born(word,mary,divine)`, concerns the birth
+itself. The editor takes it separately from the wider reading.
+
+Does Cyril name the Word as sufferer outright in §2? The local
+excerpt does not include that passage. We can follow the editor’s
+reading of [Cyril II, suffering](../../sources/04-ephesus/case.json#L16-L19)
+by asking who suffered and in what respect. These are the two
+places in [`suffered(Person,Nature)`](../../casaubon/corpus.py#L37-L43).
+The mother’s name drops out, but in `suffered(child,human)` the
+editor still names the sufferer as the child Mary bore.
+
+To identify that child with the Word we must now go back to the
+account of the birth. Just as **birth** allowed us to change
+the name of the one born, **passion** allows us to change the name
+of the sufferer. The suffering remains human. We can therefore say
+that the Word suffered in the flesh, `suffered(word,human)`, while
+retaining the editor’s separate denial that he suffered in his
+divinity, `!suffered(word,divine)`.
 
 Only **birth** and **passion** use the identification here, and
 neither works backwards from the Word to the child. There is another
@@ -156,8 +170,10 @@ is unchanged from Open Greek and Latin’s [First1KGreek XML](https://github.com
 
 **Local gloss** · Do not think the divinity of the Son recent or susceptible to bodily suffering.
 
-The warning concerns the susceptibility of the Son’s divinity to
-bodily suffering. The editor takes it as a
+Both πρόσφατον and δεκτικήν qualify θεότητα, the Son’s divinity.
+Nestorius warns against thinking that this divinity began recently
+or that it could undergo bodily suffering. The second warning
+concerns a capacity. The editor takes it as a
 denial of suffering in the divine respect, `!suffered(word,divine)`.
 Extending the denial to the human respect would make the claim that
 the Word suffered in the flesh `OPPOSED`, meaning that only its
@@ -172,16 +188,16 @@ Nestorius prefers *Christotokos*, Mother of Christ. The editor adds
 `god(word)` and `!born(word,mary,divine)`. How much of that
 agreement can we read back into the warning?
 
-“The divinity of the
-Son” presupposes a divine Son. To use that premise in the argument
-for Mary’s title we must identify the Son
-with the Word, and the warning against making divinity recent
-names no woman. According to the wider reading of the
+“The divinity of the Son” presupposes a divine Son. To use that
+premise in the argument for Mary’s title we must identify the Son
+with the Word. And although the warning rules out a recent beginning
+for his divinity, it names no woman. On the wider reading of the
 [surrounding reply](https://ldysinger.com/@magist/0431_Ephes_ec3/02_ephes-txts.htm),
 Nestorius approves Cyril’s denial that God the Word needed a second
-generation from a woman. That helps on both points. A reader relying
-only on what the warning expressly forbids could withhold both
-premises.
+generation from a woman. That account connects the Word both with
+divinity and with the question of birth from a woman. A reader
+relying only on what the quoted warning expressly forbids could
+withhold both premises.
 
 Even on the wider reading, **title** lacks `born(word,mary,human)`.
 To infer it by **birth** we would need the child’s human birth from
@@ -264,19 +280,19 @@ a denial of the title.
 
 On the *Explicit identity* reading, we can cite the [passage on union
 and birth](../../sources/04-ephesus/case.json#L8-L22) alone for Mary’s
-title. We need it again at the passion. While §2 tells us that the
-child suffered (H), only the birth passage identifies him with the
-Word (I). The passage on one Son supplies neither premise. This is
-an instance of the [supplier theorem](../research/theory.md#one-theorem-about-all-selections).
+title. We need it again at the passion. The editor assigns the
+child’s suffering (H) to §2 and his identity with the Word (I) to
+the birth passage alone. The passage on one Son supplies neither
+premise. This is an instance of the [supplier theorem](../research/theory.md#one-theorem-about-all-selections).
 Joining the passages lets us infer by **passion** that the Word
 suffered in the flesh (P). No other conclusion requires that
 we read across passages.
 
 We can now cite two works by Cyril for the same conclusion. In
 [Anathema XII](#cyril12--cyril-of-alexandria-twelve-anathemas) he
-names the Word as sufferer outright, whereas in the letter he starts
-from the suffering of the child. To share a proof, both texts would
-have to supply the same starting premises.
+names the Word as sufferer outright, whereas our reading of the
+letter starts from the suffering of the child. To share a proof,
+both texts would have to supply the same starting premises.
 
 Three other texts, as the editor reads them, also bear witness to
 the Word’s suffering. In [Gregory’s Letter 101](../../sources/catalog.json#L175-L189)
@@ -285,7 +301,7 @@ though the adjective alone describes only a capacity for suffering.
 Leo’s Letter 28 and
 [Constantinople II, Anathema 10](../../sources/06-one-nature/case.json#L31-L34)
 allow us to infer suffering from crucifixion, a premise absent from
-Cyril’s letter.
+the registered reading of Cyril’s letter.
 
 None of the four supplies both the child’s identity (I) and his
 suffering (H). Together these form the

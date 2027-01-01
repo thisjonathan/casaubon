@@ -3,25 +3,33 @@
 A portrait on wood has all but disappeared under the dirt. Who
 must come back? The sitter, says Athanasius of Alexandria. Yet
 when he explains why the Son of God had to come in person, he
-calls the Son the image. Following the word “image” from one scene
-to the next seems to give the Son the part of the damaged painting.
+calls the Son the image. If we follow the word “image” from one
+scene to the next, the Son seems to be the very one in need of
+repair.
 
 In [*On the Incarnation* §14.1](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L269-L271)
 the sitter returns so that the likeness can be renewed
-*ἐν τῇ αὐτῇ ὕλῃ* (“in the same material”). The wood is worth
-keeping because of whose portrait it bears. The local text breaks
-off at *ἀνατυ*, but we can follow the comparison without completing
-the word. In [§14.2](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L272-L273)
-the Son comes *εἰκὼν ὦν τοῦ Πατρός* (“being the image of the Father”) to renew
-*τὸν κατ’ αὐτὸν πεποιημένον ἄνθρωπον* (“the human being made after him”).
-These are Athanasius’s own words, before the sayings he attributes
-to Christ.
+*ἐν τῇ αὐτῇ ὕλῃ* (“in the same material”). For the sake of his
+portrait the wood is kept. The local text breaks off at *ἀνατυ*,
+but one distinction is already clear. Athanasius has told us
+whose presence the work requires without saying who will do it.
 
-Whose face should we recognise in the restored portrait? The
-sitter’s. Since human beings were made after the Son, it is his
-likeness we should recognise in them. The Son bears the Father’s
-likeness, but in relation to us he takes the sitter’s place.
-We need his presence to recover the likeness. The damage is ours.
+In [§14.2](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L272-L273)
+*εἰκὼν ὦν τοῦ Πατρός* (“being the image of the Father”) describes
+the subject of the verb, the Son who came. The purpose clause
+that follows tells us what he came to renew,
+*τὸν κατ’ αὐτὸν πεποιημένον ἄνθρωπον* (“the human being made after him”).
+Here Athanasius is still speaking in his own voice. The two
+sayings he attributes to Christ follow later in the paragraph.
+
+The Son bears the Father’s likeness. Whose likeness, then, should
+we recognise in the restored human being? I take “him” in “made
+after him” to refer to the Son. In relation to us he takes the
+sitter’s place, since it is his likeness that has grown
+indistinct in us. That explains why he must come. To learn that
+he himself does the work of renewal we need the purpose clause
+in §14.2. Nothing in the local text of §14.1 requires the sitter
+to wield the brush.
 
 The separate question of [where honour paid to a portrait goes](../studies/08-images.md)
 requires a further argument about how people treat an image.
@@ -33,11 +41,16 @@ Gregory of Nazianzus judges it best to take leave of images and
 shadows. If that farewell rules out every analogy, what becomes
 of his earlier argument about the Holy Spirit?
 
-Just before the farewell comes an [exception](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L3170-L3172).
-In the XML a long stretch of notes separates *πλὴν* (“except”) from
-the condition that follows. Someone *ἕν τι λαβὼν τῆς εἰκόνος*
-(“taking one thing from the image”) might discard the rest.
-We can see what Gregory keeps in [§11](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1000-L1012).
+The [exception](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L3170-L3172)
+belongs to the sentence before the farewell. Gregory can find
+nothing in the comparisons to satisfy him, *πλὴν* (“except”)
+if someone, *ἕν τι λαβὼν τῆς εἰκόνος* (“taking one thing from the image”),
+should discard the rest. In the XML a long stretch of notes
+separates the Greek particle from that condition. Gregory can
+still prefer to leave images behind while allowing that a reader
+might learn one thing from them. His own argument in
+[§11](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1000-L1012)
+shows how little he needs to keep.
 
 Gregory brings Adam, Eve and Seth before us *ὡς ἐπὶ σκηνῆς*
 (“as on a stage”). In the story Eve comes from a part of Adam’s

@@ -2,33 +2,33 @@
 
 When [Rabbi Samlai’s visitors](#what-did-the-visitors-hear) leave,
 his students press him for an answer. What would he tell *them*?
-The visitors had asked about a turn of phrase in
+The visitors had asked about God’s words in
 [Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm).
-God says נַעֲשֶׂה אָדָם (“let **us** make a human being”).
-Does that mean there are several gods? Samlai points to the next
-verse, where the narrator says וַיִּבְרָא (“and **he** created”).
+Does נַעֲשֶׂה אָדָם (“let **us** make a human being”) imply several
+gods? Samlai points to the next verse, where the narrator says
+וַיִּבְרָא (“and **he** created”).
 
 The students could grant that one God made humanity and still
 wonder why he said “us”. “He created” would follow “I will make”
 just as naturally. This time Samlai distinguishes the making of
 Adam and Eve from the birth of their descendants, in which a man,
-a woman and the divine presence take part. Those three give us
-a reason for the plural only if God’s proposal to make a human
-being already looks ahead to later births.
+a woman and the divine presence take part. His replies together
+can answer the objection and explain the plural only if God’s
+proposal to make a human being already looks ahead to those births.
 
-Our local paraphrase of [*Genesis Rabbah*](#what-does-consultation-settle),
-a collection of interpretations of Genesis by Jewish teachers,
-leaves the students’ precise question open. We can follow how
-readers used the two forms without deciding how they came together
-as Genesis took shape. Consider [Babel in Genesis 11](babel.md#which-verb-does-the-reader-choose).
-The rabbis answer the same objection about several gods with “he
-descended”. Since that verb comes *before* “let us descend”, it
-cannot tell us who took up the invitation.
+We know the exchange here only through a paraphrase of
+[*Genesis Rabbah* 8.9](#what-does-consultation-settle), part of a
+collection of interpretations of Genesis by Jewish teachers.
+It leaves the students’ precise question open. What we can trace
+is how readers used the two forms, whatever brought them together
+as Genesis took shape. At [Babel in Genesis 11](babel.md#which-verb-does-the-reader-choose)
+the rabbis in *Sanhedrin* answer the same objection with “he
+descended”. Coming *before* “let us descend”, that singular cannot
+tell us who took up the invitation.
 
-Suppose “let us make” concerns only the first human being.
-[Philo](#why-would-a-creator-employ-help) can still account for “us” by naming
-a task for those God addresses. Yet [a sculptor](#the-sculptors-self-address)
-can say the same words alone in his workshop.
+If “let us make” concerns only the first human being, who else need be there?
+[Philo](#why-would-a-creator-employ-help) can name a task for those God addresses.
+Yet [a sculptor](#the-sculptors-self-address) can say the same words alone in his workshop.
 
 ## The sculptor’s self-address
 
@@ -946,11 +946,11 @@ What if all we knew was that God had asked someone for advice?
 
 ## What does consultation settle?
 
-The teachers in [Genesis Rabbah 8](https://sugya.org/book/bereshit-rabbah/8)
-give us several ways to imagine a single God seeking advice.
-Their proposals are alternatives. Some turn on whom God might
-consult, others on why the reader should hear of it. Samlai’s
-students will hear about a different occasion altogether.
+In [Genesis Rabbah 8](https://sugya.org/book/bereshit-rabbah/8)
+the teachers propose several different advisers. By 8.8 the
+question has changed. Even if we knew whose advice God sought,
+why should Scripture record the consultation at the risk of
+making readers think there were several gods?
 
 | Passage | What the speaker contributes |
 | --- | --- |
@@ -1093,16 +1093,16 @@ promise of a share in making the human. Grant that the inferior
 whose advice God seeks is the one he addresses in Genesis 1:26.
 This identification takes a step beyond the lesson. Moses hears the
 explanation, and rulers stand to learn from it, but neither fact
-identifies the hearer of “let us make”. Even with the addressee
-agreed, only the reader who takes the invitation as a promise can
-predict a part for the adviser on these grounds.
+identifies the hearer of “let us make”. Even once we grant that
+God addresses the adviser, we have to decide what he offers.
 
-A reader who expects “us” to predict work for the adviser will
-find the lesson wanting. That expectation, like the promise,
-is ours to defend. Our paraphrase of 8.8 neither assigns the
-inferior a task nor reserves all the work to God. Wording that
-made sharing the work part of the example would favour the
-stronger reading. We have not consulted the linked edition.
+A ruler could follow the example by asking a subordinate for
+advice and then doing the work himself. To expect a share of the
+work for the adviser on the strength of “us”, we have to hear
+the promise in the invitation. Our paraphrase of 8.8 neither
+assigns the inferior a task nor reserves all the work to God.
+Wording that made sharing the work part of the example would
+favour the stronger reading. We have not consulted the linked edition.
 
 Even if we knew that the adviser made a part, we could still ask
 whether the lesson gave us grounds to expect it. The
@@ -1125,56 +1125,55 @@ means to teach rulers how to govern.
 
 ### What did the visitors hear?
 
-What Moses fears a reader might infer in 8.8, Samlai’s visitors
-put to him directly in *Genesis Rabbah* 8.9. Does “let us make”
-imply several gods? Samlai points to two singulars in Genesis 1:27,
-the verb “he created” and the possessive in “his image”. Both
-weigh against that inference. Whether the visitors find them
-persuasive we cannot tell.
+The danger Moses foresees in 8.8 takes the form of a question in
+*Genesis Rabbah* 8.9. Does “let us make” imply several gods?
+Samlai directs his visitors to the narrator’s account in Genesis
+1:27. The verb in “he created” is singular, and so is the possessive
+in “his image”. Both weigh against the visitors’ inference. We
+cannot tell whether the visitors went away persuaded.
 
-Once they leave, the students press Samlai for an answer. Our
-paraphrase gives us a better clue to their difficulty in what he
-tells them than in what they ask. He distinguishes the formation
+When the students ask what Samlai would tell them, his answer
+takes them beyond the two verses. He distinguishes the formation
 of Adam and Eve from later births, in which a man, a woman and
-the divine presence take part. Suppose the students want to know
-why God chose the plural. If “let us make a human being” includes
-the generations to come, those three participants give God reason
-to say “us” already in 1:26. This reading by **anticipation** leaves
-open whom God addressed and how to read the phrases about image
-and likeness.
+the divine presence take part. Why draw that distinction here?
+Suppose the students want to know why God chose the plural. If
+God already has the generations to come in view, the three
+participants in each birth give him reason to say “us”. Even on
+this reading by **anticipation**, we have yet to identify anyone
+God addressed or to explain the phrases about image and likeness.
 
-The very distinction that makes this reading possible also puts
-it in doubt. If God is speaking only of the first pair, Samlai
+The strongest objection comes from Samlai’s own distinction.
+If “let us make a human being” concerns only the first pair, he
 has located the three participants precisely where they cannot
-account for “us”. An explicit gloss extending the proposal to the
-descendants would favour anticipation. A restriction to the first
-pair would count against it.
+account for “us”. A gloss extending the proposal to the descendants
+would favour anticipation. A restriction to the first pair would
+count against it. Our paraphrase supplies neither.
 
-What we can only conjecture about the students’ question is explicit
-in the [Babylonian Talmud, *Sanhedrin* 38b](https://sugya.org/sanhedrin/38b).
+In the [Babylonian Talmud, *Sanhedrin* 38b](https://sugya.org/sanhedrin/38b)
+the question we have to conjecture for the students is explicit.
 After answering 1:26 with 1:27, the discussion associated with
 Rabbi Yoḥanan asks why Scripture uses plurals at all. The appeal
-to Daniel’s watchers puts the interlocutors on the scene at once.
-God consults the heavenly household, a reason to say “us” even if
-the advisers do none of the making. Our local paraphrase records
+to Daniel’s watchers puts the heavenly household on the scene when
+God speaks. He has reason to say “us” because he consults them,
+even if they do none of the making. Our local paraphrase records
 neither the possessive nor a change of audience. We have not
 consulted the linked editions of either discussion.
 
-In [comparing the replies](../../tests/test_warrant_adequacy.py) we
-count “he created” as sufficient against the visitors’ objection,
-leaving aside whether “his image” alone would do. On that basis
-*Sanhedrin* alone meets both demands if the proposal concerns only
-the first pair. Allow anticipation and both discussions succeed.
-**No individual reply does both.**
+In [comparing the replies](../../tests/test_warrant_adequacy.py)
+we count “he created” as sufficient against the objection. Whether
+“his image” could do as much alone remains open. On these terms
+both discussions rebut the inference to several gods. If God speaks
+only of the first pair, *Sanhedrin* alone also explains the plural.
+Allow anticipation and Samlai too can explain the plural.
 
-On the reading by anticipation, **pooling** Samlai’s replies adds
-just one conclusion. The exchange as a whole meets both demands.
+**No individual reply does both.** On this reading Samlai gives
+his students the explanation and his visitors the rebuttal.
+Only by **pooling** the two replies can we say that the exchange
+meets both demands. That is the one conclusion the pool adds.
 The [theorem on pooling](../research/theory.md#one-theorem-about-all-selections)
-shows why the division between audiences matters. The students
-hear the contrast between generations, while only the visitors’
-reply cites the singular. Had Samlai also given the visitors that
-contrast, one reply would have sufficed without adding a reason
-to the discussion.
+shows how much depends on who heard what. Had Samlai also told
+the visitors what he told the students, one reply would have
+sufficed without adding a reason to the discussion.
 
 Even an index with a separate entry for each audience could mislead
 us if it filed the visitors under Adam and the students under later
@@ -1210,44 +1209,43 @@ As with the angels’ assent, the [conditional response bound](../research/theor
 shows why one extra yes or no suffices here. Does the explanation
 survive when the three take part only in later births?
 
-Could consultation supply the missing reason? When we compare
-what Samlai and *Sanhedrin* offer independently, both appeal to
-“he created” and **their common argument ends there**. Even with
-anticipation, Samlai needs the contrast between generations and
-the account of the three participants where *Sanhedrin* needs
-only consultation. Withhold anticipation and Samlai loses his
-explanation here, though nothing in his answer rules out consultation.
+Even if we accept anticipation, could we cite Samlai and
+*Sanhedrin* together for an explanation of “us”? Both appeal to
+“he created” and **their common argument ends there**. Samlai needs
+the contrast between the first pair and their descendants as well
+as the account of the three participants. *Sanhedrin* needs only
+consultation, a possibility Samlai’s reply leaves open.
 
-A reader could hear an allusion to later births in God’s words to the
-heavenly household. Suppose instead that an editor allows at most one
-reason for the plural. To retain an explanation from each discussion
-the editor must then find one reason common to both. By the
-[fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
+Indeed, a reader could hear an allusion to later births in God’s
+words to the heavenly household. Suppose instead that an editor
+allows at most one reason for the plural. To retain an explanation
+from each discussion the editor must then find one reason common
+to both. By the [fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
 that choice is impossible here. Neither paraphrase imposes the restriction.
 
-The cost of borrowing a reason becomes clearer if we first change
-who hears Samlai’s own. In an [editorial trial](../../tests/test_warrant_plural_8.py)
-we move the distinction concerning the first pair into his reply
-to the visitors, leaving the students the account of the three.
-The discussion retains every premise, yet now **both replies**
-are needed just to explain the plural by generation.
+What would we lose if we lent Samlai the appeal to consultation?
+First vary who hears his own explanation. In an
+[editorial trial](../../tests/test_warrant_plural_8.py) we move the
+distinction concerning the first pair into the reply to the visitors,
+leaving the students the account of the three. Every premise survives,
+but now **both replies** are needed just to explain the plural by
+generation. Give the students the appeal to consultation as well
+and their reply alone explains “us”.
 
-Let the students in this revised exchange hear about consultation
-as well, borrowed from *Sanhedrin*. They can now account for “us”
-without the visitors’ reply. To see what we lose by dropping it,
-follow the [supplier argument](../research/theory.md#a-rule-invisible-on-every-individual-document)
-for each explanation in turn. Keep each group of replies from
-which we cannot drop a single reply without losing that reason.
-The students’ reply alone supplies consultation, while the pair
-supplies generation. Only the latter explanation disappears when
-we withhold anticipation.
+A reader content with that one explanation could easily miss why
+the reply to the visitors still matters. Following the
+[supplier argument](../research/theory.md#a-rule-invisible-on-every-individual-document),
+we ask which replies we can spare for each reason. Drop the visitors’
+reply and we lose the explanation by generation, just as we would
+if we withheld anticipation. Consultation survives either change.
+Drop the students’ reply and we lose both reasons.
 
-Replacing Samlai’s entire answer to the students with consultation
-would make the two discussions agree even on the explanation, with
-no need for anticipation. Each would still meet both tests. But the
-lesson for rulers in 8.8 belongs to a different exchange. To credit
-Samlai with that argument we would need evidence that he invoked
-consultation in 8.9 itself.
+We could even replace Samlai’s entire answer to the students with
+consultation. Both discussions would still rebut the objection and
+explain the plural, this time by the same arguments and without
+anticipation. The lesson for rulers might make that substitution
+tempting, but it belongs to 8.8. To credit Samlai with the argument
+we would need evidence that he invoked consultation in 8.9 itself.
 
 ### Why answer with the descent?
 

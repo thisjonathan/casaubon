@@ -29,22 +29,27 @@ access only to the indexed passage. The edition and the
 [Ephesus collection](https://www.papalencyclicals.net/councils/ecum03.htm)
 are reference links. Neither external site was consulted here.
 
-The phrase τὴν ἀρχὴν τοῦ εἶναι puts a beginning at issue. If
-*Theotokos* meant that Mary gave divinity its beginning, the clause
-would count against the title. The catalog records just one commitment,
-or *grant*, here. Following the gloss, `!originates(mary,divine)`
-denies that the Word’s divinity began with Mary. The exclamation mark
-signals denial, so the affirmative question `originates(mary,divine)`
+In the catalog gloss, “that is, his divinity” tells us what
+Cyril means here by “the nature of the Word”. The opening
+“Not as though” rules out the suggestion that this divinity
+took its beginning (τὴν ἀρχὴν τοῦ εἶναι) from Mary. If *Theotokos*
+meant that Mary gave divinity its beginning, Cyril’s own
+explanation would count against the title.
+
+The catalog assigns this excerpt a single premise, or *grant*,
+`!originates(mary,divine)`. The exclamation mark signals denial.
+That is why the affirmative question `originates(mary,divine)`
 gets the answer `OPPOSED` in the selection labelled `431`.
 
 On the [editorial reading](../../sources/README.md#where-the-interpretation-enters),
-the title identifies the person Mary bore. Although the letter
-discusses the title, the editor leaves it out of the grants to
-see whether it follows. The answer to `theotokos(mary)` in `431`
-is `SUPPORTED` by inference. All three premises come from the wider
-mapping [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
-The quoted denial supplies none of them. It tells us what did
-not begin with Mary while leaving us to establish whom she bore.
+the title identifies the person Mary bore. Naming the Word as
+the one whose divinity is in question still leaves us to establish
+that he was Mary’s child. Although the letter discusses the title,
+the editor leaves it out of the grants to see whether it follows.
+The answer to `theotokos(mary)` in `431` is `SUPPORTED` by inference.
+All three premises of the proof come from the wider mapping
+[Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+The quoted denial supplies none of them.
 
 ## Where the speakers need each other
 
@@ -71,25 +76,31 @@ is still human. Now B’s earlier claim that the Word is God tells
 us why we can call Mary Mother of God. The rule `title` combines
 that claim with the Word’s human birth to give `theotokos(mary)`.
 
-The speakers already need each other at the first step. B has
-identified the child without saying anything about a birth, while
-A has given an account of the birth without making the identification.
-Each speaker’s commitments remain private.
+The speakers already need each other at the first step. A can
+say that Mary bore the child but cannot identify him as the Word.
+B can make the identification but has said nothing about a birth.
+To whom, then, can we attribute the conclusion that Mary bore
+the Word?
 
-Imagine giving each speaker a page at this point in the exchange,
-just before A objects to the title. On it we write the speaker’s
-grants and everything that follows from them, keeping affirmations
-and denials distinct.
-For grants G this list is called the [signed closure](../../casaubon/dialogue.py#L111-L140),
-written C(G). Here A and B stand for the grants on the two pages.
+Imagine giving each speaker a page just before A objects to the
+title. On it we write the speaker’s private commitments and
+everything that follows from them, keeping affirmations and denials
+distinct. For grants G this list is called the
+[signed closure](../../casaubon/dialogue.py#L111-L140), written C(G).
+Here A and B stand for the grants on the two pages.
 
-No entry appears on both pages, so the intersection C(A) ∩ C(B)
-is empty. Copying everything from the two pages onto one sheet
-gives us their union, C(A) ∪ C(B). We still have just the three
-premises. A [pooled question](../dialogues/README.md#commands)
-lets us **reason from the combined list** for one turn. The five
-claims in C(A ∪ B) include two we could find on neither page,
-the Word’s human birth and Mary’s title.
+If we want a conclusion we can attribute to **each speaker
+independently**, we must find it on both pages. Their intersection
+C(A) ∩ C(B) is empty. Even copying every entry from either page
+onto a single sheet gives us just the three premises, the union
+C(A) ∪ C(B).
+
+A [pooled question](../dialogues/README.md#commands) lets us reason
+from those premises together for one turn. We can now put B’s
+identification to work on A’s account of the birth. The resulting
+list C(A ∪ B) has five entries. The two new ones, the Word’s human
+birth and Mary’s title, belong to the joint argument. Neither
+speaker’s private page changes.
 
 ## Replay the original
 
@@ -220,53 +231,62 @@ A&B ? theotokos(mary)          # SUPPORTED
 | Split | Empty | Both inputs and `theotokos(mary)` |
 | Shared | Both inputs and `theotokos(mary)` | Both inputs and `theotokos(mary)` |
 
-The right column gives the complete signed closure in each trial.
-If we knew only what the pool could establish, we could never
-tell whether the speakers needed each other. The intersection
-reveals the difference by keeping only what appears on both
-speakers’ pages.
+Suppose we had only the page from the pool. Its three entries,
+the Word’s human birth, his divinity and Mary’s title, make up the
+complete signed closure in **either** trial. To decide whether we
+can cite both speakers independently for the title, look at the
+intersection in the middle column. Only in the shared trial does
+the title appear on both private pages.
 
-Even finding the title on both pages would leave us wondering
-how it got there. In the
-[conversation proof note](../laws/Conversation.md#two-routes-to-the-title),
+Even then, agreement on the title tells us little about its grounds.
+In the [conversation proof note](../laws/Conversation.md#two-routes-to-the-title),
 A adopts `431` and infers the title, while B grants it outright.
-They share a conclusion without a single common grant. And before
-we credit two speakers with a common grant, we need to know whether
-they mean the same thing by the words they use.
+They share a conclusion without a single common grant. Even when
+two speakers use the same words for a premise, we still have to
+ask whether they mean the same thing by them.
 
 ## Who concedes that the Son is God?
 
 At the close of [Oration 29, §13](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L1451-L1459),
-Gregory of Nazianzus seems to give his opponents the very premise
-B supplies. He writes *θεὸν μὲν εἶναι τὸν υἱὸν ὁμολογοῦσιν* (“they
-admit that the Son is God”). But the concession comes under pressure,
-and the answering *ὁμώνυμον δὲ* (“but a namesake”) restricts what
-Gregory says they allow the Son to share with the Father. They concede
-the name. Gregory has just argued in his own voice that what properly
-bears the name is God by nature.
+Gregory of Nazianzus writes *θεὸν μὲν εἶναι τὸν υἱὸν ὁμολογοῦσιν*
+(“they admit that the Son is God”). If we stopped here, we might
+credit his opponents with the very premise B supplies in the
+argument about Mary. Gregory has just argued in his own voice
+that what properly bears the name is God by nature.
+
+The sentence continues, however, and the *μὲν* in the admission
+has its answer in *ὁμώνυμον δὲ* (“but a namesake”). Both parts
+belong to Gregory’s account of what his opponents concede under
+pressure. As he tells it, they allow the Son to share only the
+name with the Father.
 
 The objection in [§14](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L1461-L1468)
-makes a stronger reading tempting. After Gregory’s side asks whether
-the Son is God only as a painted animal is an animal, the voice turns
-at *τί γὰρ κωλύει, φασί* (“for what prevents it, they say”). The
-objectors ask whether two things can be homonyms *καὶ κυρίως ἀμφότερα λέγεσθαι*
-(“and both be properly so called”). On their analogy a land animal and
-a fish can each quite properly be called a dog. Taking “properly” as
-assent to Gregory’s criterion would give both sides the same premise.
-Yet the example works precisely because the name can fit both creatures
-for different reasons. [Gregory’s reply](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L1526-L1544)
-presses the inequality he attributes to his opponents. Neither creature
-is less a dog, whereas they give the Son second place in honour.
+gives us a reason to consider a stronger reading. Gregory’s side
+asks whether the Son is God only as a painted animal is an animal.
+At *τί γὰρ κωλύει, φασί* (“for what prevents it, they say”) the
+objectors answer with a question of their own. Can two things be
+homonyms *καὶ κυρίως ἀμφότερα λέγεσθαι* (“and both be properly so called”)?
+A land animal and a fish, they argue, can each quite properly be
+called a dog.
 
-We have the exchange as Gregory stages it, without an independent
-account from his opponents. In a hypothetical replay B takes Gregory’s
-side and grants `god(word)`, with `word` naming the Son and `god`
-understood in Gregory’s stronger sense. A stands for the objectors.
-Using `~` lets A mention the stronger claim without granting or denying
-it, though it leaves their positive account of naming unrepresented.
-A’s premise about the Word’s human birth comes entirely from the
-divided control above. Neither voice in these chapters is arguing
-for Mary’s title.
+If “properly” carries the force Gregory gives it in §13, the
+objectors have conceded his premise. Yet their example allows
+the name to fit both creatures for different reasons.
+[Gregory’s reply](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L1526-L1544)
+turns on a further difficulty for the analogy. Neither creature
+is less a dog, whereas the objectors, as he represents them,
+give the Son second place in honour. We have the exchange as
+Gregory stages it, without an independent account from his opponents.
+
+To see what depends on the concession, return to the divided
+trial. A still grants the Word’s human birth. That premise comes
+entirely from our example, since neither voice in these chapters
+is arguing for Mary’s title. In this hypothetical replay B takes
+Gregory’s side and grants `god(word)`, with `word` naming the Son
+and `god` understood in Gregory’s stronger sense. A stands for the
+objectors. With `~` we let A mention the stronger claim without
+granting or denying it. This leaves the objectors’ positive account
+of naming unrepresented.
 
 ```sh
 python3.12 -B -m casaubon.patristics oration-29 13
@@ -292,21 +312,24 @@ Each speaker either reports (`~`) or grants (`+`) the claim.
 | `+` | `~` | SUPPORTED | OPEN | SUPPORTED | SUPPORTED |
 | `~` | `~` | OPEN | OPEN | OPEN | OPEN |
 
-In the first row A can repeat the claim about the Son and still
-need B to prove the title. If we take the objectors to concede
-divinity in Gregory’s sense, as in the second row, A can complete
-the proof alone. Even then the only conclusion both can reach is
-`god(word)`, since B still lacks the birth. In the third row A’s proof
-survives even when B merely reports the claim and the two have
-no conclusion in common.
+To decide whether A needs B, compare the first two rows. In both,
+B supplies the divinity premise and the pool proves Mary’s title.
+If A merely reports the claim, the proof depends on B. If we read
+the objectors’ “properly” as assent to Gregory’s criterion, A can
+finish the proof alone. Even on that reading, the only conclusion
+common to both speakers is `god(word)`. B still lacks the birth.
 
-The pool gives the same answer in all three rows because either
-speaker can supply divinity once we have the Word’s human birth.
-Only when both merely report the claim does the proof fail. This
-is the direct birth case of
+The third row shows how little A’s success tells us about agreement.
+When B merely reports the claim, A’s proof survives although the
+speakers have no conclusion in common. Only in the last row, where
+neither grants divinity, does the pooled proof fail.
+
+This is the direct birth case of
 [WordBirthObservations.reconstruct](../../agda/Pooling.agda#L272-L279).
-Any redistribution preserving the union of grants leaves its closure
-fixed. To judge who made the concession we must return to the exchange.
+Given the Word’s human birth, a grant of divinity from either speaker
+suffices. Any redistribution preserving the union of grants leaves
+its closure fixed. The pooled verdict therefore cannot tell us how
+far the objectors’ concession extends.
 
 The Greek excerpts follow the local *De Filio (Orat. 29)*, §§13–14,
 without changes. The English glosses are

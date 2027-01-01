@@ -34,13 +34,16 @@ give us the same sequence as at creation, a plural followed by a
 singular with a different verb. By reaching back to v. 5 the rabbis
 can set two forms of *descend* side by side.
 
-The first two rows give the citations in the Babylonian Talmud,
-[*Sanhedrin* 38b](https://sugya.org/sanhedrin/38b). In the third
-we substitute the scattering. Following the [local record](../../casaubon/plurals.py),
-we compare only the singular actions in the table with the **first**
-verb of each invitation, using the English renderings here and in the
-[creation note](divine-plurals.md). We chose a limit of two verses
-in either direction for “nearby” to include both recorded replies.
+The first two rows give the replies recorded in the local paraphrase
+of the Babylonian Talmud, [*Sanhedrin* 38b](https://sugya.org/sanhedrin/38b).
+In the third we substitute the scattering. God proposes two actions
+at Babel, descending and confusing the builders’ speech. For now we
+follow the [local record](../../casaubon/plurals.py) and compare the
+singular actions listed below with just the **first** verb of each
+invitation. We judge whether the verbs match by the English renderings
+here and in the [creation note](divine-plurals.md). We chose a limit
+of two verses in either direction for “nearby” to include both
+recorded replies.
 
 | Reply to the plural | Singular selected | Later | Nearby | Same verb |
 | --- | --- | --- | --- | --- |
@@ -48,12 +51,13 @@ in either direction for “nearby” to include both recorded replies.
 | *Sanhedrin* 38b on 11:7, descend | 11:5, descend | No | Yes | Yes |
 | Editorial alternative on 11:7, descend | 11:8, scatter | Yes | Yes | No |
 
-The scattering looks just like the creation reply in all three
-columns. A rule requiring a later singular would therefore find a
-verse in each story, yet miss the citation at Babel. Requiring the
-same verb would explain the attraction of the descent at the cost
-of excluding the move from *make* to *create* in
-[Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm).
+The first and last rows agree on all three questions. Any rule
+that judged each verse by those answers alone would have to accept
+the scattering if it accepted the creation reply. A reader looking
+for a later singular could thus find one in each story while passing
+over the very verse the rabbis cite at Babel. Requiring the same
+verb would pick out the descent at the cost of excluding the move
+from *make* to *create* in [Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm).
 
 That change of verb recurs in a separate discussion. When visitors
 ask Rabbi Samlai about several gods in
@@ -70,39 +74,46 @@ an answer to distress. There the narrator reports what happened.
 Extending a rule for divine invitations to the narrator’s own words
 would need an argument.
 
-Even at Babel, a report that the rabbis cited a nearby verse would
-leave us unable to tell which way they looked. The descent and the
-scattering would give us the same report, though one looks back
-and repeats *descend* while the other looks ahead and changes the
-verb. This is a simple instance of the
-[test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions).
-Direction alone would identify the citation here because the table
-has just one candidate on each side. With two on the same side
-we would need more.
+Suppose all we knew of the reply at Babel was that the rabbis
+cited a nearby singular. We could substitute the scattering for
+the descent without changing a word of that report. This is a
+simple instance of the [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions).
+Of the two Babel verses in the table, only the descent precedes
+the invitation. Knowing that the rabbis looked back would therefore
+identify the verse. With two candidates on the same side we would
+need more.
 
 The [offline comparison](../../tests/test_warrant_verse_order.py)
-shows what we can still learn from a bare verse number. Even if the
-English rendering of 11:5 were lost, we could tell that the rabbis
-looked back, though we could no longer compare the verbs. If instead
-we lost the citation, neither rendering could tell us which verse
-the rabbis chose.
+shows why it matters whether we lose the citation or the translation.
+Given the reference to 11:5 we could still tell that the rabbis
+looked back even if we lost the English rendering of the verb and
+could no longer check the match. Given both renderings but no
+reference, we could spot the echo of *descend*. We would still
+need evidence that the rabbis chose it.
 
-If we read to the end of [verse 7](https://mechon-mamre.org/p/pt/pt0111.htm),
-we find a reason to look beyond the scattering. God goes on to
-say וְנָבְלָה (“let us confound”), proposing to confuse the
-builders’ speech. Two verses **later** the narrator says בָּלַל
-(“he confounded”, v. 9). Once we include this pair, left out of the
-table, each plural has a matching singular exactly two verses away.
-[*Sanhedrin* 38b](https://sugya.org/sanhedrin/38b) quotes both verbs
-and answers with the earlier descent. The choice alone cannot tell
-us whether the rabbis preferred the opening verb of the invitation
-or the earlier of the two matches.
+There is a second echo. In [verse 7](https://mechon-mamre.org/p/pt/pt0111.htm)
+God continues וְנָבְלָה (“let us confound”). Two verses **later**
+the narrator says בָּלַל (“he confounded”, v. 9). Add verse 9 to
+the candidates in the table and *descend* still picks out verse 5
+alone. Allow a match with either verb of the invitation and each
+has a singular exactly two verses away, one before the speech and
+one after it.
 
-Whichever reason we favour, the earlier descent comes too soon
-to tell us who took up the invitation. The change from *descend*
-to *confound* gives us a further difficulty. Even if those whom God
-addressed went down with him, they might have taken no part in
-confusing the builders’ speech.
+According to the local paraphrase, [*Sanhedrin* 38b](https://sugya.org/sanhedrin/38b)
+quotes both verbs of the invitation and answers with the earlier
+descent. A reader who gave priority to the opening verb would
+choose verse 5 even without knowing which singular came first.
+A reader willing to accept either verb could reach the same
+decision by taking the earlier match. The paraphrase gives us
+no reason to prefer one account of the choice to the other.
+We have not consulted the linked editions.
+
+Would the later match tell us who took up the invitation? The
+descent in verse 5 comes too early in the story to describe a
+response. Verse 9 comes after the invitation, but to say that God
+confused the builders’ speech still leaves open whether anyone
+helped. Even if the hearers went down with him, their part in
+the story might have ended there.
 
 ## Who takes responsibility?
 

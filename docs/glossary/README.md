@@ -1,37 +1,44 @@
 # From a passage to a typed question
 
-At Alexandria in 362, how could those who spoke of **three hypostases**
-accept “one hypostasis”? In the [local account of the *Tomus ad Antiochenos*](../../sources/02-hypostasis/README.md),
-the speakers in §5 count the Father, Son and Holy Spirit as three
-distinct persons, or personal subsistences. Those in §6 count the
-one divine essence they share.
+At Alexandria in 362, one party spoke of **three hypostases** and
+the other of “one hypostasis”. How could each accept the other’s
+explanation? In the [local account of the *Tomus ad Antiochenos*](../../sources/02-hypostasis/README.md),
+the bishops ask what each party counts. The speakers in §5 count
+the Father, Son and Holy Spirit as three distinct persons, or
+personal subsistences. Those in §6 count the one divine essence
+they share.
 
-The [reader’s glossary of theology](theology.md) explains both senses
-of *hypostasis* alongside terms such as *Theotokos* and *fusion*.
-In a Casaubon formula, however, **`hypostases` always counts persons**.
-That is why “one hypostasis” in §6 becomes `count(essences,one)`,
-meaning *there is exactly one essence*.
+For the two senses of the Greek word *hypostasis*, see the
+[reader’s glossary of theology](theology.md), which also explains
+*Theotokos* and *fusion*. In a Casaubon formula the label
+**`hypostases` always counts persons**. So `count(hypostases,one)`
+would say *there is exactly one person*. The speakers in §6 use
+“one hypostasis” to say *there is exactly one essence*, which
+we write `count(essences,one)`.
 
 The [Alexandrian mapping](../../sources/02-hypostasis/case.json#L7-L11)
 records this claim and `count(hypostases,three)` as separate **grants**,
-claims the editor attributes directly to the passage. For `362` we
-have a local summary and mapping but no Greek transcription in the
-catalog.
+claims the editor attributes directly to the passage. Whether each
+party also adopted the other’s count is less clear. For `362` we have
+a local summary and mapping but no Greek transcription in the catalog.
 
 ## Follow the evidence
 
-In `count(Axis,Number)`, the first place tells us what we count
-(the **axis**) and the second gives the total. The [offline glossary](#offline-reference)
-calls these kinds of entry **sorts**. Under **Sorts → Number**,
+The [guide to the type system](../language.md) explains what can
+fill each place in a formula. In `count(Axis,Number)`, the first
+place tells us what we count (the **axis**) and the second gives
+the total. The [offline glossary](#offline-reference) lists the
+possible entries under their types, or **sorts**. Under **Sorts → Number**,
 the link **count · 2** shows where `one`, `two` and `three` fit
 in the predicate `count`. Follow **1 · Axis** to see the choices
 for the first place.
 
-What if both parties meant persons? Replacing `essences` with
-`hypostases` keeps the number one but changes the question. Both
-choices pass the [type check](../language.md). The [dialogue readings](../../casaubon/dialogue.py#L33-L38)
-let us try each interpretation against Alexandria (`362`) and
-Tertullian (`Tert25`) separately.
+What if both parties meant persons? Since `essences` and
+`hypostases` both pass the type check for the first place, we can
+try that reading simply by replacing `essences` with `hypostases`
+and keeping `one`. The [dialogue readings](../../casaubon/dialogue.py#L33-L38)
+let us test both senses of each phrase against Alexandria (`362`)
+and Tertullian (`Tert25`) separately.
 
 | Phrase | Reading | Typed question | `362` | `Tert25` |
 | --- | --- | --- | --- | --- |
@@ -41,9 +48,10 @@ Tertullian (`Tert25`) separately.
 | `three hypostases` | `person` | `count(hypostases,three)` | SUPPORTED | OPEN |
 
 Follow **count · 1** back to the examples to see why the first two
-answers differ at Alexandria. Under **Direct · 362**, both counts
-cite “Tomus ad Antiochenos §§5–6, senses agreed”. One essence is
-given directly, while the denial of one person follows from three.
+answers differ at Alexandria. Under **Direct · 362**, the grants
+for one essence and three persons both cite
+“Tomus ad Antiochenos §§5–6, senses agreed”. One essence is given
+directly, while the denial of one person follows from three.
 
 Under **Derived · 362**, the `!` marks that denial in
 `!count(hypostases,one)`. The entry links to

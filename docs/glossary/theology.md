@@ -59,18 +59,24 @@ means that they have the same divine essence.
 
 ### Hypostasis
 
-*Hypostasis* (ὑπόστασις, plural *hypostases*) can mean a distinct
-person, such as the Father or the Son. This is the sense behind
-the expression **personal subsistence**. The same Greek word can
-also refer to the divine being the persons share.
+*Hypostasis* (ὑπόστασις, plural *hypostases*) can name a distinct
+person, such as the Father or the Son. The technical term for this
+sense is **personal subsistence**. The same Greek word can also
+name the divine being the persons share.
 
-[At Alexandria in 362](../studies/02-hypostasis.md) the bishops
-asked each party what it counted. In [the account of the meeting, §§5–6](https://www.newadvent.org/fathers/2818.htm),
-those who said “three hypostases” counted Father, Son and Spirit
-and denied that they meant three gods. Those who said “one hypostasis”
-counted the one divine essence. Each party accepted the other’s
-explanation. Whether each also adopted the other’s count is harder
-to tell.
+At Alexandria in 362 the bishops asked each party what it counted.
+According to the local summary of [Athanasius’s account, §§5–6](https://www.newadvent.org/fathers/2818.htm),
+those who said “three hypostases” counted the Father, Son and Holy
+Spirit and denied that they meant three gods. Those who said
+“one hypostasis” meant the one divine essence. Translating the
+word as *person* both times would put the two parties in conflict.
+
+Each party accepted the other’s explanation. Did each also adopt
+the other’s count? The [study of Alexandria](../studies/02-hypostasis.md)
+weighs the evidence for attributing both counts to the whole
+assembly, as Casaubon’s editors do. The [technical glossary](README.md)
+shows why a count of three persons rules out one person but
+cannot by itself tell us how many essences there are.
 
 ### Begetting and procession
 
@@ -137,5 +143,4 @@ In Casaubon a **witness** is a selected text or passage. The name
 “Cyril” in a diagram may stand for just one of his twelve anathemas.
 What he leaves unsaid there he may say explicitly in another.
 
-[Studies by question](../studies/README.md) · [Historical sequence](../history.md) ·
-[How Casaubon represents these terms](README.md)
+[Studies by question](../studies/README.md) · [Historical sequence](../history.md)

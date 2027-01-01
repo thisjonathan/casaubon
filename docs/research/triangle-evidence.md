@@ -6,8 +6,7 @@ reader following the links in the Greek and Latin catalog can
 trace only one side of the [triangle of agreements](agreement-topology.md#three-witnesses-three-grounds)
 between the council of 553, Cyril of Alexandria and Gregory of
 Nazianzus. The catalog links both writers to the claim that the
-Word suffered in the flesh, yet supplies no links at all for the
-council.
+Word suffered in the flesh.
 
 Even that one side takes some reading. In the
 [catalog entry for Cyril’s Twelfth Anathema](../../sources/catalog.json#L125-L141),
@@ -20,16 +19,23 @@ Gregory alongside Cyril for the event itself we must accept the
 stronger [reading of the letter](../../sources/12-gregory/case.json#L8-L16)
 to which the catalog links his adjective.
 
-The council presents the opposite difficulty. We have the words
-for the event in the flesh, but no catalog entry telling us whom
-the bishops mean by “he”. Five links restored from the reference
-edition let us trace the whole perimeter before we decide whether
-all three witnesses can be cited together for the event itself.
+The council presents the opposite difficulty. We have words for
+the event, but whom do the bishops mean by “he”? The catalog
+supplies no links at all for the council. In the reference edition
+we can infer the suffering from the crucifixion, though the
+suffering itself is missing from the council’s premises. Neither
+omission means that the bishops denied the suffering.
+
+Five links from the reference edition let us recover the two
+sides that involve the council. **The third side still depends
+on how we read Gregory.** None of the five supplies evidence that
+he meant to affirm the event.
 
 ## A parallel edition with five links restored
 
-For now, let Gregory stand as a witness to the Passion. To find
-what else he shares with the council, we can follow the
+For now, keep the catalog’s wider reading of Gregory as a witness
+to the Passion. To find what else he shares with the council,
+we can follow the
 [local excerpts and their editorial context notes](../../sources/_editions/README.md)
 back to the reference edition. Each link we restore assigns a
 premise, or **grant**, directly to a document. We can withdraw
@@ -67,23 +73,35 @@ Neither point of agreement brings Cyril’s XII into the comparison.
 For that we need the fifth link. In the New Advent translation of
 Anathema 10, “our Lord Jesus Christ who was crucified in the flesh
 is true God” ([E11](../../sources/_editions/passages.json#L92-L100)).
-Following the council mapping, we identify the Lord named here with
-the incarnate Word and take flesh as the human respect. We enter
-`crucified(word,human)` at `553`. The [rule `cross`](../../casaubon/corpus.py#L72-L73)
-then gives us the Passion (`suffered(word,human)`, **P**).
-Cyril’s second participle thus gives him a common argument with
-the council, just as his first gives him one with Gregory. We have
-traced the perimeter without once needing the sufferings of Anathema 3.
+Where Cyril names the Word, the council names the Lord Jesus
+Christ. Following the council mapping, we identify this Lord with
+the incarnate Word and take flesh in both passages as the human
+respect. On that reading the same inference is available to
+both witnesses. Since the Word was crucified in his humanity,
+he suffered in his humanity.
+
+The fifth link records where that argument begins. We enter
+`crucified(word,human)` at `553` and let the [rule `cross`](../../casaubon/corpus.py#L72-L73)
+give us the Passion (`suffered(word,human)`, **P**). We can
+therefore cite Cyril’s second participle alongside the council’s
+confession of crucifixion without deciding whom the pronoun in
+Anathema 3 refers to.
 
 ## Which pairs could we have tested?
 
-All three witnesses can now establish P. To see why that leaves
-a gap inside the perimeter, [compare grounds](theory.md#which-distinctions-between-presentations-matter-under-which-operations)
-by keeping only the grants the witnesses share before drawing
-conclusions. Gregory and the council lose both routes to P. Gregory
-lacks the crucifixion premise and the council’s record leaves the
-suffering to be inferred. Pooling would keep both routes and conceal
-the difference.
+On the wider reading, Cyril’s first participle gives him common
+ground with Gregory as well. Both supply the suffering itself.
+All three witnesses can thus establish P, but can Gregory and the
+council make either of Cyril’s arguments together?
+
+To [compare grounds](theory.md#which-distinctions-between-presentations-matter-under-which-operations),
+keep only the grants the two witnesses share **before** drawing
+conclusions. That excludes crucifixion in the flesh because
+Gregory’s record lacks that premise. It also excludes the suffering
+itself because it enters the council’s record only as a conclusion.
+The two grants left in common, Mary’s title and a human mind in
+the Word, cannot establish the Passion even together. Pooling
+would keep both routes to P and conceal the difference.
 
 Take P and T as our pair of claims. Draw an edge wherever two
 witnesses can establish either claim from their common grants.
@@ -116,7 +134,9 @@ form. Restoring M and T adds sixty comparisons with the earlier
 signs and one with each other. Only their respective pairings with
 P leave a loop. Even with all the reference grants the calculation
 finds no further independent loop in either pair and no other pair
-of positive rank.
+of positive rank. The last two rows agree in part because both
+inherit the same reading of Gregory. They give us no independent
+confirmation of it.
 
 The [marked-edge argument](agreement-topology.md#why-the-other-nineteen-witnesses-cannot-fill-the-triangle)
 explains why the perimeter survives the extra evidence. Mark the

@@ -1,10 +1,16 @@
 # Case 13 · Does naming Father and Son give us two principles?
 
-The Latin creed known as the *Quicumque* says that the Holy Spirit
-proceeds from “Father and Son”. Augustine, in *De Trinitate*, says
-*unum principium*, one principle. If *procession* names the Spirit’s
-eternal origin and a *principle* is a source of that origin, why
-does the second name in the creed seem to give us a second principle?
+“So in relation to the Holy Spirit, one principle.” Who counts
+as one? Neither this English gloss nor the Latin excerpt from
+Augustine’s *De Trinitate* V.14.15 names anyone besides the
+Spirit. It is the editor’s note that identifies Father and Son
+as the pair of whom Augustine speaks.
+
+The Latin creed known as the *Quicumque* gives us both names.
+It says that the Holy Spirit proceeds from “Father and Son”.
+If *procession* names the Spirit’s eternal origin and a *principle*
+is a source of that origin, why does the second name in the creed
+seem to give us a second principle?
 
 We get two if we count a distinct source for each distinct person.
 Suppose instead that Father and Son share a single act and we count
@@ -13,13 +19,11 @@ a **criterion of identity**, a way of deciding when two participants
 count as the same source. The creed gives us the names but leaves
 that choice open.
 
-Without the editor’s note on Augustine we would have trouble
-finding the Son at all. The only person named in the excerpt is
-the Spirit. The note identifies Father and Son as the pair of whom
-Augustine speaks, leaving us to decide whether we can say of each
-what he says of both. Even a reader who hesitates here can still
-take Augustine’s “one” as an exact count of principles of procession
-and so exclude two.
+To cite Augustine for “from the Son” we need to explain how a
+statement about the pair warrants a claim about the Son individually.
+We can reserve judgment on that inference and still exclude two
+principles if we read *unum principium* as an exact count of
+sources of procession.
 
 ## Three Latin excerpts
 
@@ -183,39 +187,51 @@ itself.
 
 Gloss · So in relation to the Holy Spirit, one principle.
 
-The words *relative ad Spiritum Sanctum* tell us in what respect
-the principle is one. As the case notes explain, one can also
-speak of a principle in relation to creation. In
+Since *unum* qualifies *principium*, we need to know in what
+respect Augustine speaks of a principle. The words
+*relative ad Spiritum Sanctum* specify the relation to the Spirit.
+As the case notes explain, one can also speak of a principle in
+relation to creation. In
 [V.14.15, Father and Son relative to the Spirit](../../sources/13-procession/case.json#L24-L33)
-we take the reference to the Spirit to pick out principles of
-procession. That choice already involves interpretation, since
-the excerpt contains no verb of procession. Once we make it,
-*unum principium* gives us `count(principles,one)`. By the
-[exact count rule](../../casaubon/corpus.py#L94-L101)
+we take the relation to the Spirit to be one of procession,
+although the excerpt contains no verb of procession. Reading
+“one” as an exact count then gives us `count(principles,one)`.
+By the [exact count rule](../../casaubon/corpus.py#L94-L101)
 `principlesOneExcludesTwo`, one excludes two of the same kind,
 `!count(principles,two)`.
 
-The clue to the Son’s participation is the opening *sic* (“So”).
-It points back to the preceding argument, on which the catalog
-relies to identify Father and Son as the subject of *unum principium*.
-We take the pair together as the Spirit’s origin and record a
-second premise, `jointorigin(spirit,father,word)`. The rules
+Where does the Son enter the argument? The opening *sic* (“So”)
+points back to the preceding argument. According to the catalog
+editor, that argument identifies Father and Son together. The
+preceding Latin is missing from the local record, so we cannot
+check the antecedent of *sic* or the force of the comparison
+for ourselves.
+
+On the editor’s account we take the pair together as the Spirit’s
+origin and grant `jointorigin(spirit,father,word)`. The rules
 [`jointfather` and `jointson`](../../casaubon/corpus.py#L78-L83)
 let us say of each person that the Spirit proceeds from him.
-The creed gives us those two statements directly. Neither rule
-runs backwards, so a reader of the creed can accept both statements
-and still reserve judgment on joint origin.
+Here “from” means that he participates in the Spirit’s origin,
+without implying that he acts separately. A reader who finds
+grounds only for speaking of the pair can withhold both inferences
+without disturbing the argument from *unum*.
 
-In the [Florence study](09-florence.md) we can see the difference
-within a single sentence. In our reading of
+The creed on its distributive reading gives us those two statements
+directly. Neither rule runs backwards, so a reader of the creed can
+accept both statements and still reserve judgment on joint origin.
+
+The [Florence study](09-florence.md) shows what an explicit
+reference to the pair adds. In
 [`1439`, *Laetentur caeli*, §1300](../../sources/catalog.json#L254-L269),
-*ex utroque* (from both) supplies joint origin and so warrants the
-Son’s participation. If we stopped there, both counts would remain
-open. The count comes from *tamquam ab uno principio* (as from one
+*ex utroque* (from both) tells us that two contribute. Here too
+we rely on the editor’s account of the preceding clause to identify
+them as Father and Son. On our collective reading, “from both”
+supplies joint origin and so warrants the Son’s participation.
+If we stopped there, both counts of principles would remain open.
+The count comes from *tamquam ab uno principio* (as from one
 principle). Florence and Augustine thus yield the same two premises
 on different textual grounds. That formal agreement tells us little
-about dependence or reception. In Augustine’s case, even the
-identification of the pair depends on the editor’s account.
+about dependence or reception.
 
 ## Can both persons participate without a grant of joint origin?
 
@@ -224,9 +240,7 @@ give us the extremes. With the count alone we cannot name either
 participant. With the full reading we can name both and rule out
 the Father alone. Between them lie two ways of accepting the
 [editor’s note](../../sources/catalog.json#L245-L247) about the pair
-while hesitating over what “together” implies. The preceding Latin
-is missing from the local record, so we cannot check the antecedent
-of *sic* or the force of the comparison for ourselves.
+while hesitating over what “together” implies.
 
 All four readings hold one judgment fixed. They take *unum principium*
 to mean **exactly one principle** of the Spirit’s procession. We
