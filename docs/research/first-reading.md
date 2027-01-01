@@ -7,13 +7,15 @@ and still convey what happened. But what if the editor wants to cite
 Cyril alongside a writer who speaks of suffering without mentioning
 the cross? Which words can she underline in both accounts?
 
-To follow the editor’s difficulty, we need to keep track of two things.
-One is what each text gives us directly. The other is what we can
-infer from it. We begin by asking how much two authors can establish
-on grounds they share. Then we turn to the temptation to make a single
-argument out of statements that originally served different purposes.
-By the time we return to Cyril, we will have reason to look more
-closely at the witness we wanted to cite alongside him.
+The editor’s difficulty turns on the difference between what a
+text gives us directly and what we can infer from it. We begin by
+asking what Cyril and two other witnesses can establish on grounds
+they share. Then we try combining what different writers say and
+ask whose argument we have made. Two replies by a single teacher
+pose the same difficulty, and a dispute over a healing shows how
+much can turn on a later reader’s explanation of one word. By the
+time we return to Cyril, we will have reason to look more closely
+at the witness we wanted to cite alongside him.
 
 ## 1. [The geometry of agreement](agreement-topology.md)
 
@@ -34,8 +36,8 @@ If we join each pair of witnesses who share an argument for either
 claim, the three lines form a triangle. Its interior remains empty
 because none of those arguments is available to all three. We can
 now see why shortening Cyril’s confession matters. The side that
-joined him to Gregory disappears. Only Cyril’s record supplies the
-crucifixion, so the two writers can no longer establish suffering
+joined him to Gregory disappears. Of the two, only Cyril supplies
+the crucifixion, so the writers can no longer establish suffering
 on grounds they share.
 
 What if we **pool** the evidence instead? This time we can use any
@@ -62,78 +64,97 @@ fellowship. The other premise we need comes from the account of union in
 In the local gloss the Word becomes human by “uniting himself to
 humanity”.
 
-Do the divine and human acts belong to one personal subject in
-Christ? Casaubon’s rules leave the count open even when we read
-these excerpts together. We can find out what it would take to settle
-the question by trying a **hypothetical rule**. If Mary’s title and
-the union together imply a single subject, which pairs of documents
-would let us draw that conclusion for the first time? Of the 231
-pairs, only Gregory and Vincent do. Each supplies the premise the
-other lacks.
+Can we infer that the divine and human acts of Christ belong to
+one personal subject? Even together, the excerpts leave the count
+open under Casaubon’s rules. We can see what each writer contributes
+if we try a **hypothetical rule** under which Mary’s title and the
+union together imply a single subject. Among the records that leave
+the count open, only Gregory’s supplies the title and only Vincent’s
+supplies the union. That is why, of the 231 pairs in the reference
+edition, only Gregory and Vincent gain the conclusion.
 
-In chapter XV, known here only through the essay’s account, Vincent
-argues the other way round. He can call Mary Mother of God because
-Christ was one person **at conception**. The mother of a bishop
-may acquire that title years after giving birth, when her son takes
-office. Our proposed inference gives us a count without a date,
-so it cannot rule out just such a delay in Mary’s case.
+The inference is ours. In chapter XV, known here only through the
+essay’s account, Vincent argues the other way round. Mary deserves
+the title Mother of God because Christ was one person **at conception**.
+It was God the Word whom she bore.
+
+Vincent’s example of a bishop’s mother shows why the date matters.
+She gave birth to the very man who now holds office, yet he was
+no bishop then. Our proposed inference gives us a count without a
+date. It leaves open whether Mary, too, acquired her title only
+because of something that happened years after the birth.
 
 ## 3. [The divine plurals](../history/divine-plurals.md)
 
-For Vincent the difficulty was to show that a title used later
-already applied at birth. Could the words God spoke at creation
-look ahead to later births?
+By putting Gregory and Vincent together we made an argument
+that missed the very point of Vincent’s example. Even when we
+draw both premises from a single speaker, we can still mistake
+our argument for his. In the [local paraphrase of Genesis Rabbah 8.9](../history/divine-plurals.md#L1126-L1150),
+Rabbi Samlai gives two replies. We can read them together, but his
+visitors heard only the first.
 
-In the [local paraphrase of Genesis Rabbah 8.9](../history/divine-plurals.md#L1126-L1150),
-Rabbi Samlai answers visitors who hear several gods in “let us make”
-by pointing to “he created” in Genesis 1:27. The singular rebuts
-their objection but leaves the choice of a plural unexplained.
-Only after the visitors leave do we hear what might explain it.
-Samlai tells his students that a man, a woman, and the divine presence
-take part in later births.
+In Genesis 1:26 the visitors hear several gods in “let us make”.
+Samlai points to the narrator’s “he created” in Genesis 1:27.
+The singular gives them reason to doubt that several gods made
+the first human being. It still leaves us wondering why God spoke
+in the plural. Only after the visitors leave does Samlai tell his
+students that a man, a woman, and the divine presence take part
+in later births.
 
-The paraphrase leaves the students’ precise question open. Suppose
-they want to know why God said “us”. Even with one speaker we have
-to supply a connection between his replies. They answer both questions
-together only if “let us make” takes in the generations to come.
-If God speaks only of making the first human being, the students
-could accept every word about later births and still wonder why
-he says “us”.
+The paraphrase leaves the students’ precise question open. If they
+were asking why God said “us”, the three participants in each birth
+suggest an answer, provided that “let us make” already takes in
+the generations to come. If God speaks only of making the first
+human being, the students could accept every word about later
+births and still wonder why he says “us”. Even if the invitation
+does look ahead to those births, only the students heard the
+part of the argument that could explain the plural.
 
 A [quotation preserved by Eusebius, Against Marcellus 2.2.38,
 Klostermann’s Greek text](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788)
 offers a reason to use the plural on the occasion itself. A sculptor
 has worked out the proportions of a statue and prepared the bronze
 when he says “let us make” to his own reason. The same verb recurs
-in the quotation from Genesis. As the sculptor addresses his reason,
-so God addresses his Word. We need no second sculptor to explain the
-plural. Even when we know who acts, though, we may have trouble
-counting the activities.
+in the quotation from Genesis. The Greek *logos* can mean both
+reason and word. As the sculptor addresses his reason, so God
+addresses his Word. If we counted craftsmen by the plural verb,
+we would put a second sculptor in the workshop.
 
 ## 4. [Command and touch](../history/command-and-touch.md)
 
-Christ commands a dead girl to rise and takes her hand. If the word
-sufficed, why touch her? Cyril wants to explain why receiving Christ’s
-flesh at the Eucharist gives life. For the miracle to explain what
-happens at the table, the touch itself must give life. In the [English
+The sculptor’s plural tells us little about how many people act.
+In Cyril of Alexandria’s account of a healing we know who acts.
+Christ commands a dead girl to rise and takes her hand. The
+difficulty is deciding what Cyril counts as one. In the [English
 translation at CCEL of his Commentary on John, book IV, on 6:53,
-pp. 418–419](../../sources/_reception/command-and-touch.json) he speaks
+pp. 418–419](../../sources/_reception/command-and-touch.json) Cyril speaks
 of “one kindred operation through both.”
 
-For Maximus the Confessor the difficulty lies in *one*. Christ
-reaches for the girl with a human hand, yet the same divine power
-can give life through touch and command. Does Cyril call that power
+For Cyril, much depends on *both*. He wants to explain why receiving
+Christ’s flesh at the Eucharist gives life. If the command alone
+raised the girl, her story would tell us little about what happens
+at the table. The touch itself must have a share in giving life.
+
+For Maximus the Confessor, reading Cyril two centuries later, the
+difficulty lies in *one*. The same divine power can give life
+through command and touch. Yet in reaching for the girl Christ
+also acts as a human being. Does Cyril call the divine activity
 alone the one operation, or does he mean the divine and human
 activities exercised together?
 
-All four summaries of Maximus’s works in the local dossier allow
-both a human gesture and a life-giving touch. That leaves room for
-Hans van Loon’s account of a shift from the joint reading to the
-divine one and for a divine reading from the start. To distinguish
-them we need to know when Maximus himself explains what Cyril’s
-singular names. In debate he might grant an opponent’s wording for
-the sake of argument. Even a reader sure of what raised the girl
-could hesitate to cite Maximus for a particular reading of *one*.
+All four summaries of Maximus’s works in the local dossier credit
+him with affirming both the human gesture and the life-giving
+touch. Hans van Loon sees a change in what Maximus takes Cyril’s
+*one* to mean. On his account Maximus first includes both activities
+and later understands Cyril to name the divine activity alone.
+A rival reading finds the divine interpretation from the start.
+
+Since both readings allow the same account of what happened to
+the girl, we need to know when Maximus himself explains what
+Cyril’s singular names. In debate he might grant an opponent’s
+wording for the sake of argument. Even a reader sure of what raised
+the girl could hesitate to cite Maximus for a particular reading
+of *one*.
 
 ## 5. [Can we still cite Gregory alongside Cyril?](editorial-invariance.md)
 
