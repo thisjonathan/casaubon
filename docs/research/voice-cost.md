@@ -8,11 +8,22 @@ the claim to condemn it. Suppose two readers pool their notes and
 we find both the claim and its denial. Did they take opposite sides,
 or did one reader try out both premises?
 
-For five premises, **three questions about which pairs went together
-suffice to reconstruct the two sets of notes** if each premise has
-one owner. Allow one shared premise and the minimum rises to four.
-Unrestricted sharing takes nine unless the editor sees what is shared
-before choosing the questions. Then three still suffice.
+For this dispute alone we could ask whether either reader granted
+both the claim and its denial. But suppose the same notes also say
+that the human intellect was healed. Elsewhere in the notes a reader
+tries the objection that Christ took no human mind. How, then, could
+he have healed the intellect? Even if we can sort out each dispute
+separately, we still have to discover whether anyone tried that
+objection alongside the claim from Arius.
+
+Across the two disputes we have five premises. Knowing whether either
+reader could deny healing unaided tells us whether two of those
+premises went together. If each premise has one owner, **three more
+questions about pairs suffice to reconstruct the two sets of notes**,
+up to exchanging the readers’ names. If the editor must choose the
+questions in advance, allowing even one shared premise raises the
+minimum to four. Unrestricted sharing takes nine. We will see why
+three still suffice if the editor first learns what is shared.
 
 ## Whose words are at issue?
 
@@ -34,8 +45,9 @@ variant Arius column remain unconsulted.
   `!priorabsence(word)`. Reading the quoted words as assent would
   erase this clash. The resemblance to Arius cannot establish borrowing.
 
-Both sides here come directly from a text. To see how a clash can
-also depend on who puts two premises together, consider a second letter.
+On these readings we take both sides of the first dispute directly
+from the texts. In the second dispute we have to ask who could
+draw an inference from a letter and an objection.
 
 * [Gregory101](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml),
   Letter 101, Maxim following the objection about a mindless human,
@@ -60,37 +72,44 @@ affirmation into a contradiction.
 
 ## What does the record preserve?
 
-The neighbouring study of compression asks whose names an editor can
-discard while preserving disagreement after a speaker withdraws.
-Here both readers stay. Which premises did each contribute across
-the two disputes?
+In the neighbouring study of compression we know who granted each
+premise and ask which names we can discard while preserving disagreement
+after a speaker withdraws. Here both readers stay. We have lost the
+names attached to their premises and want to recover the two sets of
+notes.
 
-We assign each of P, N, R, M and H independently to A, B or both.
+We assign each of P, N, R, M, and H independently to A, B, or both.
 Sharing means both readers deliberately grant the same premise.
 Within the stated limit on sharing, either reader may grant nothing
 or take P and N together. These invented readers have no other grants,
-books or phrase readings.
+books, or phrase readings.
 
 A reader’s **closure** includes the premises and everything that
-follows from them. Comparing the two closures gives the conclusions
-both readers reach independently. Among the five premises this
-identifies exactly the shared ones, since none can be inferred.
-Pooling the premises before drawing conclusions always gives both
-clashes.
+follows from them. Comparing the two closures tells us which conclusions
+both readers reach independently. Among the five premises this identifies
+exactly the shared ones, since none can be inferred. Pooling the notes
+always gives us all five premises and hence both clashes. With no
+sharing, all 32 assignments look alike on these two observations.
 
-With no sharing, all 32 assignments therefore look alike. Yet if A
-alone grants R and B alone grants M, only the pool can deny H.
-The **base** record keeps the common and pooled conclusions without
-proof labels and adds whether either reader alone can deny H. This
-answers one pair question for free, since denial requires just R and M.
+Suppose A alone grants Gregory’s requirement R and B alone tries the
+objection M. Only the pool can then yield the denial of healing.
+If we move R to B, the pool stays the same, but B can now deny healing
+unaided.
+
+The **base** record keeps the common and pooled conclusions
+without proof labels and adds whether *at least one* reader can deny
+healing unaided. It leaves out which reader. Since neither reader can
+grant the denial directly and the only rule for it requires R and M,
+that extra answer tells us for free whether anyone granted both.
 
 [The closure theorem](theory.md#one-theorem-about-all-selections)
-asks when pooling whole documents adds a conclusion. Splitting R from
-M shows why distributing individual premises matters here.
-[Attribution](attribution.md) recovers an unordered pair of positions
-from common and pooled signs when each reader takes at most one sign
-on a claim. Even knowing the sides in each dispute separately would
-leave us to match them across disputes.
+concerns selections of whole documents. Here we distribute individual
+premises, so we can separate R from M. We also allow a reader to grant
+both P and N. In [Attribution](attribution.md) we could recover the
+two positions on prior absence from the common and pooled signs, up to
+exchanging names, because each reader took at most one sign on that
+claim. Here we need a way to tell whether P and N went together
+and to match the positions across disputes.
 
 Before seeing the base, the editor chooses extra questions. Each costs
 one yes/no answer. We count the two kinds separately.
@@ -105,20 +124,35 @@ one yes/no answer. We count the two kinds separately.
 
 ## Why does sharing cost more?
 
-Suppose we compare everything with P. If only A grants P, the answers
-identify all of A’s premises. If both grant P, every answer is yes.
-Consider **PN / PRMH** and **PNH / PRM**, with A’s grants first.
-In both, P is shared and B can deny H. Only in the first can B
-also affirm healing.
-In the second, A affirms it and B denies it. No swap can remove
-that difference. The pair MH would reveal it.
+Suppose we pair P with each of the other four premises in turn.
+If only A grants P, a yes tells us that A also grants the other
+premise. But if both readers grant P, every answer is yes. Whoever
+grants the other premise already has P.
 
-Draw a point for each premise and join each queried pair by a line,
-including RM here. Erase shared points and their lines, since every
-answer touching them is yes. Between private points a yes means the
-same owner and a no means opposite owners. Starting with one owner,
-we can therefore follow the lines to determine every owner we can
-reach. Answers from an actual assignment agree along every route.
+Consider **PN / PRMH** and **PNH / PRM**, with A’s grants first.
+Only P is shared in each case. B has both Gregory’s requirement R
+and the objection M, so B can deny healing in either case. The base
+record and all four answers about P are therefore identical.
+
+What changes hands is H, the affirmation of healing. In the first
+case B can both affirm and deny healing. In the second A affirms it
+and B denies it. Exchanging the names cannot turn a clash in one
+reader’s notes into a disagreement between readers. The pair MH
+distinguishes the two cases because B alone grants M. Asking whether
+anyone grants M and H together gives us a yes in the first case
+and a no in the second.
+
+We can see which questions still help by drawing a point for each
+premise and joining each queried pair by a line. We include RM because
+the base already answers that question. We can erase shared points
+and their lines, since every answer touching them is yes. With the
+original four questions about P, erasing P leaves just the line RM.
+Asking about MH connects H to that line.
+
+Between private points a yes means the same owner and a no means
+opposite owners. With just two readers, once we choose an owner for
+one point, each answer along a path determines the owner of the next
+point. Answers from an actual assignment agree along every route.
 
 **Criterion.** For any finite set of independently assigned premises
 and two readers, suppose the base identifies the shared set and
@@ -138,10 +172,17 @@ there is just one assignment.
 A fixed list must keep the private points connected whenever at least
 two survive. With no sharing, joining five separate points takes four
 lines. With RM already in the base, three paid questions complete
-this tree. To survive one deletion each point needs at least two
-neighbours, or losing its only neighbour could isolate it.
-Five lines suffice in a cycle, with PN, NR, MH and HP completing the
-circuit through RM.
+a tree. For example, PN, NR, and MH let us follow the path from
+P through N, R, and M to H. If only R is shared, we lose both NR and RM
+and can no longer tell how the owners of P and N line up with those
+of M and H.
+
+To survive any one deletion each point needs at least two neighbours,
+or losing its only neighbour could isolate it. That takes at least
+five lines, since each line supplies two of the ten required ends.
+Adding HP to PN, NR, RM, and MH closes the path into a cycle. Erasing
+any one point leaves a path through all four others. Since the base
+supplies RM, we pay for four questions.
 
 For two deletions each point needs three neighbours. Counting both
 ends of each line gives at least fifteen ends, hence at least eight
@@ -154,7 +195,7 @@ four components. Erasing points from this single-line diagram cannot
 increase that number. Each new line can join two components, so three
 questions suffice and the case with no sharing needs all three.
 
-With named questions alone, P, N and H each stand apart and need
+With named questions alone, P, N, and H each stand apart and need
 their own labels when private. When R and M are private, naming one
 settles the other. Allow either to be shared and a fixed list must
 name both, since either could be left alone.
@@ -177,7 +218,8 @@ parentheses, the number of optimal lists ignoring order.
 
 Allowing three shared premises already forces the full list in each
 column. The last two rows add only cases with at most one private
-premise, which the base already identifies.
+premise. The base identifies that premise when it exists, leaving
+only the name of its owner to recover.
 
 The test checks forward closure against the single conditional for
 all 3⁵ assignments. For each of 32 exact shared sets it compares
@@ -190,7 +232,7 @@ restricting which signs may coexist could also break the argument.
 ## From the dialogues to the two clashes
 
 The originals for [01](../../sources/01-nicaea/dialogue.txt) and
-[12](../../sources/12-gregory/dialogue.txt) start without books, grants
+[12](../../sources/12-gregory/dialogue.txt) start without books, grants,
 or readings. In 01 the letter alone affirms P (SUPPORTED) and the
 council alone denies it (OPPOSED). Keeping only the two document
 choices and the pooled question preserves BOTH.
