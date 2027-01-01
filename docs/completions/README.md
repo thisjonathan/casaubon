@@ -4,16 +4,24 @@ Nestorius prefers to call Mary *Christotokos*, Mother of Christ.
 What would it take to argue from his reply to Cyril that she could
 also be called *Theotokos*, Mother of God?
 
-The [Nestorius mapping](../../sources/04-ephesus/case.json) credits
-him with one premise, that the Word is God (`god(word)`). The rule
-`title` asks who was born of Mary. If she bore the Word in his humanity,
-the title names the person she bore. Without that premise the question
-is **OPEN**. Neither the title nor its denial follows from the selected
-passage and rules.
+The argument turns on who was born of Mary. If Mary bore the Word
+in his humanity and the Word is God, we can call her Mother of God.
+The rule `title` captures this inference.
 
-A *grant* is a claim we accept as a starting point. Keep the reply’s
-grants fixed and offer three more as **hypotheses**. Run from the
-repository root with Python 3.10 or newer.
+The [Nestorius mapping](../../sources/04-ephesus/case.json) gives us
+four *grants*, claims we take as starting points on this reading of
+the reply. Among them we find one of the two premises, that the Word
+is God (`god(word)`). We also find a denial about the Word’s birth,
+but it concerns his divinity and leaves his human birth unsettled.
+With these grants and rules the question of *Theotokos* is **OPEN**.
+Neither `theotokos(mary)` nor its denial follows.
+
+What would count as evidence for the missing premise? A writer might
+attribute the human birth directly to the Word. Or he might describe
+the birth of a child and elsewhere identify that child with the Word.
+
+The command keeps the reply’s grants fixed and offers three more as
+**hypotheses**. Run it from the repository root with Python 3.10 or newer.
 
 ```sh
 python3 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
@@ -21,20 +29,29 @@ python3 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
   --candidate 'sameperson(child,word)'
 ```
 
-Two sets of additions are **inclusion-minimal**. Remove any one
-addition from either set and the title no longer follows.
+The report shows `Baseline OPEN` and gives two answers marked
+`Result SUPPORTED`. In both proofs, the line for `god(word)` cites
+Nestorius’s reply. The proofs differ at the line for the Word’s human
+birth.
 
-* Grant `born(word,mary,human)` and `title` applies immediately.
-* Grant the child’s human birth, `born(child,mary,human)`, and identify
-  the child with the Word, `sameperson(child,word)`. The rule `birth`
-  now attributes the same human birth to the Word, so `title` applies.
-  Removing either grant leaves the question OPEN.
+* In the first proof, `born(word,mary,human)` is a `hypothetical local grant`.
+  The rule `title` applies immediately.
+* In the second, the rule `birth` attributes the child’s human birth
+  to the Word. Here we supply two hypotheses, that Mary bore the child
+  (`born(child,mary,human)`) and that the child and the Word are the
+  same person (`sameperson(child,word)`).
 
-The shorter answer gives us no reason to discard the pair, since
-neither set contains the other. The pair suggests what to look for.
-Does the writer identify Mary’s child with the Word? A successful
-trial shows why the answer matters without attributing that identity
-to Nestorius. No grant is written back to a document or session.
+Each `Without` line shows what happens when we withdraw one addition
+from that answer. In every case the question returns to OPEN. Both
+sets are therefore **inclusion-minimal**. The pair qualifies even
+though a single grant suffices in the first proof. Neither set
+contains the other.
+
+If we have evidence for the child’s birth alone, the second proof
+gives us a precise question to put to the reply. Where, if anywhere,
+does Nestorius identify Mary’s child with the Word? We supplied that
+identity in the trial, so we cannot cite the proof as evidence that
+Nestorius affirmed it. No grant is written back to a document or session.
 
 ## Inputs and results
 
@@ -156,21 +173,32 @@ Removing the local grant leaves the identity OPEN and the text fits ASCII.
 
 ## Why can’t these grants complete the proof?
 
-Try the blocked `title` step in [case 04](../../sources/04-ephesus/dialogue.txt)
-with the child's human birth as the only hypothetical addition.
+In [case 04](../../sources/04-ephesus/dialogue.txt), the speaker who
+uses Nestorius’s reply cannot apply `title`. Suppose we offer only
+the child’s human birth. To ask which premise is still missing, add
+`--explain-blocks` to the search.
 
 ```sh
 python3.12 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
   --candidate 'born(child,mary,human)' --explain-blocks
 ```
 
-The OPEN baseline tells us neither sign follows. To find out why,
-work back from `title`. The reply supplies `god(word)`, but to infer
-`born(word,mary,human)` from the child’s birth, `birth` needs
-`sameperson(child,word)`. No rule supplies that identity, so it
-appears as a *leaf*. Adding `--candidate 'sameperson(child,word)'`
-completes this route. The denial `!theotokos(mary)` remains an
-unreachable leaf because no rule concludes it.
+The baseline is OPEN, and the one trial fails. Under
+`Hypothetical pool for theotokos(mary)`, the report names two missing
+premises. Why does it list only one under `Unreachable leaves`?
+
+Working back from `title`, we have `god(word)` from the reply and
+still need `born(word,mary,human)`. We can go back one step further.
+The rule `birth` would give us that premise if we could identify
+Mary’s child with the Word. No rule supplies `sameperson(child,word)`,
+so the search stops there. This is what makes the identity a *leaf*.
+Adding `--candidate 'sameperson(child,word)'` completes the pair
+from the opening example. The report treats the denial
+`!theotokos(mary)` separately. It too is an unreachable leaf because
+no rule concludes it.
+
+In Python we can ask for the same explanation even if we set the
+budget for trying subsets to zero.
 
 ```python
 from casaubon.completions import analyze
