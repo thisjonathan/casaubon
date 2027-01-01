@@ -6,11 +6,12 @@ what the bishops opposed. How do we know who said it?
 
 In [case 11](../../sources/11-counterpositions/README.md) an invented
 speaker called Prior says that the Son did not exist before the
-Father begot him. If we replace Prior with a letter from Arius,
-the clash survives. Another speaker, Split, counts two subjects in
-Christ where Cyril of Alexandria confesses one Son. When we replace
-Split with the reply of Nestorius to Cyril, the clash disappears.
-On the reading examined here, the reply leaves the count open.
+Father begot him. Another speaker, Split, counts two subjects in
+Christ where Cyril of Alexandria confesses one Son. Both objections
+produce a clash. Only one clash survives when we replace the invented
+speakers with letters. On the readings examined here, Arius’s letter
+supplies Prior’s claim, while the reply of Nestorius to Cyril leaves
+Split’s count open.
 
 ## Read the quotation in its frame
 
@@ -154,18 +155,20 @@ Recorded source pages for the index · [325](https://www.papalencyclicals.net/co
 For Collapse we need a speaker who says that the Word and the Father
 are the same person. The [382 letter](../../sources/03-constantinople/README.md#L3-L13)
 shows how much turns on the sense of “same”. It affirms that they
-share one divine essence while denying personal identity. What if
-a critic hears personal identity in his opponent’s profession of
-one God?
+share one divine essence while denying personal identity. In the
+passages that follow, Eusebius of Caesarea comes close to stating
+Collapse’s claim in the course of attacking Marcellus. How far can
+we trace it back to the man he quotes?
 
 ## Does Marcellus supply Collapse’s premise?
 
-Eusebius of Caesarea says that in the first two books he let his
-opponent’s words refute themselves. The salutation of the
+In the salutation of the
 [Letter to Flacillus, 1](../../sources/_texts/first1k/tlg2018.tlg008.1st1K-grc1.xml#L129-L134)
-(`flacillus`) identifies Eusebius as writer and Flacillus as recipient.
-Within a single sentence we can hear Eusebius pass from quotation
-to comment.
+(`flacillus`), Eusebius names himself as writer and Flacillus as
+recipient. He tells Flacillus that in the first two books he let
+his opponent’s words refute themselves. Yet in the letter itself
+we can hear him pass from quotation to comment within a single
+sentence.
 
 Eusebius quotes Marcellus’s reason for writing one work (Nr. 115),
 **διὰ τὸ ἕνα γνωρίζειν θεόν,** “because he acknowledges
@@ -198,14 +201,20 @@ of **θέσει**). It looks ahead to renewed union with God “as Word” at
 the end of the work. **After** the quotation closes, Eusebius accuses
 Marcellus of denying the Son of God.
 
-The missing step comes in Eusebius’s own voice. Neither of the last
-two sections contains a marked quotation. At 2.2.42 Eusebius begins
+Where Nr. 54 places the Word **in** the Father, Eusebius asks what
+follows if God and the Word in him are **the same**. He begins 2.2.42
 **εἰ γὰρ ἓν καὶ ταὐτὸν ἦν ὁ θεὸς καὶ ὁ ἐν αὐτῷ λόγος,**
-“For **if** God and the Word in him were one and the same,” and argues
-that no one can be his own father. If the Word in the Father were
-the Father himself, how could he already be the Father’s Son?
-The argument explains the accusation. We still need grounds for
-thinking Marcellus accepted the premise introduced by “if”.
+“For **if** God and the Word in him were one and the same,” and
+argues that no one can be his own father. If the Word in the Father
+were the Father himself, how could he already be the Father’s Son?
+
+A reader who stops at “if” might take this for a mere supposition.
+Further on in the same sentence Eusebius describes God as alone
+and identical with his own Word. The first part has a clear basis
+in Nr. 54, where Marcellus says that nothing else existed besides
+God. Whether that rules out a distinction of persons within the
+one God is precisely what a reader of Marcellus has to decide.
+Neither 2.2.42 nor 2.2.43 contains a marked quotation.
 
 At 2.2.43 Eusebius sums up what he takes his opponent to have said.
 It is the Son whose prior subsistence is at issue in the charge
@@ -216,12 +225,14 @@ now at rest, now active in God. Yet if Nr. 34 asks when sonship
 belongs to the human being, a reader can still leave undecided
 whether the Word already subsisted as Son in some other sense.
 
-To give Marcellus the premise `sameperson(word,father)` we would
-have to read God in Eusebius’s conditional as the Father and
-sameness as personal identity. A reader could instead take unity
-to concern shared essence, leaving the personal relation undecided.
-The word “in” in Nr. 54 settles neither reading. Even on the first,
-Collapse’s formula drops the qualification “before the world existed.”
+To attribute `sameperson(word,father)` to Marcellus we would need
+grounds for saying that he too understood God here as the Father
+and sameness as personal identity. If unity concerns shared essence,
+the personal relation remains undecided and the objection about
+being one’s own father loses its force. The word “in” in Nr. 54
+settles neither reading. Even on the first, Collapse’s formula
+drops the qualification “before the world existed.”
+
 The keys `flacillus` and `marcellus` locate texts for reading.
 Neither supplies a document or a grant in the dialogue.
 
@@ -363,15 +374,15 @@ the original Agda transcript.
 
 ## Can a reader supply the missing objection?
 
-For Split we can go beyond a critic’s account and consult a rival
-letter, just as we did for Prior. In the
-[Reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L25-L35)
+For Split, as for Prior, we have a local mapping of a rival letter.
+According to the [local reading](../../sources/04-ephesus/README.md#L3-L10),
 Nestorius prefers to call Mary *Christotokos*, Mother of Christ.
 A reader might take that preference to distinguish two subjects,
 one born of Mary and another divine. On that reading the reply
-itself would clash with Cyril’s one Son. The [local reading](../../sources/04-ephesus/README.md#L3-L10)
-records the title under `Nestorius` as `christotokos(mary)` and
-leaves the count undecided.
+itself would clash with Cyril’s one Son. In the mapping of the
+[Reply on impassibility and the Marian title](../../sources/04-ephesus/case.json#L25-L35),
+the editor records the title under `Nestorius` as `christotokos(mary)`
+and leaves the count undecided.
 
 To see who supplies the count, keep the reply in place throughout.
 While Reader merely reports two subjects (`~`), the count stays
