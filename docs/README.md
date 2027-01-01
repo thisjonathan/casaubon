@@ -1,32 +1,42 @@
 # A guide to Casaubon
 
-A historian reading two accounts of the same dispute may find that
-the authors agree on a conclusion for quite different reasons.
-How could we tell whether the difference mattered to them? One
-place to look is the use a later reader makes of their words.
+Cyril of Alexandria says that the Word of God suffered in the flesh
+and was crucified in the flesh. If crucifixion entails suffering,
+why would a historian need to quote both clauses?
 
-The [five introductory studies](research/first-reading.md) begin with
-a sentence we might be tempted to shorten. Cyril of Alexandria says
-that the Word of God suffered in the flesh and was crucified in the
-flesh. Anyone who infers suffering from crucifixion can recover the
-first claim from the second. A reader looking for a clause that Cyril
-and Gregory of Nazianzus have in common may need the very words we
-left out. The [mathematical argument](research/what-survives.md)
-explains how a summary that serves one purpose can fail us in another.
+Suppose we want to cite Cyril alongside Gregory of Nazianzus.
+Gregory calls Christ *capable of suffering* in the flesh. If we
+take his wider letter to affirm that Christ did suffer, we can
+cite both writers for the event itself. Only Cyril’s passage
+mentions the cross. So if we keep just the clause about crucifixion,
+we can still infer that Christ suffered, but we have lost the one
+premise on which both writers could base that conclusion.
 
-The choice of where to begin depends on which part of an argument
-is in doubt. If the difficulty lies in the text, the [passage guide](../sources/_editions/evidence.md)
-distinguishes the wording of an excerpt from the context an editor
-supplies. The [historical essays](history/README.md) ask how earlier
-readers understood such passages. Where several readings remain
-plausible, the [case studies](studies/README.md) let us follow each
-one through a dialogue and the [proof guides](laws/README.md) explain
-which assumptions account for the differences we find.
+The [five introductory studies](research/first-reading.md) begin
+with that loss of common ground. They ask how much of an argument we can
+recover when we shorten a quotation and what we risk attributing
+to a speaker when we put two of his replies together. The
+[mathematical argument](research/what-survives.md) explains why a
+summary that serves one purpose can fail us in another.
 
-[Augustine’s account of the Spirit](README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
-brings these approaches together in a single example below. The
-question there is how much of an argument we can recover from two
-Latin words, *unum principium*, “one principle.”
+For Gregory, much turns on how far we read beyond a single adjective.
+The [passage guide](../sources/_editions/evidence.md) distinguishes
+the words of an excerpt from the context an editor supplies. The
+[historical essays](history/README.md) ask how earlier readers
+understood such passages. Where several readings remain plausible,
+the [case studies](studies/README.md) let us follow each through a
+dialogue, and the [proof guides](laws/README.md) show which assumptions
+account for different answers.
+
+The row about a change of reading leads to a disagreement among
+historians. Maximus the Confessor held that Christ gave life to a
+girl by his touch. Did he always understand Cyril’s account of
+that touch in the same way?
+
+The last row offers a way to check an argument even when the
+reading remains in dispute. We follow that route below through
+[Augustine’s account of the Spirit](README.md#how-does-evidence-travel-from-a-passage-to-a-proof).
+How much can we learn about the Son from *unum principium*, “one principle”?
 
 | Question | First example | Further reading |
 | --- | --- | --- |
@@ -40,25 +50,34 @@ Latin words, *unum principium*, “one principle.”
 | What follows from an interpretation? | [Two speakers supply one proof](studies/10-premises.md) | [Dialogue language](dialogues/README.md) · [Comparing documents](compare/README.md) |
 | How can I check an answer? | [From a passage to a certificate](crosswalk/README.md) | [Python modules](../casaubon/README.md) · [Verification](verification.md) · [Agda](../agda/README.md) |
 
-The [triangle of agreements](research/agreement-topology.md) shows
-why it matters *which* passage we shorten. The reference edition
-takes Gregory’s wider letter to affirm that Christ suffered in the
-flesh. When we abbreviate Cyril in the [interactive atlas](atlas.html)
-([guide](visualize.md)), both writers still support that conclusion,
-although they lose their shared premise. The [parallel edition](research/editorial-invariance.md#two-ways-to-lose-the-same-agreement)
+One way to check an argument is to ask whether a different reading
+of a witness would change the conclusion. We can lose the common
+ground between Cyril and Gregory even if we quote Cyril in full. The
+[triangle of agreements](research/agreement-topology.md) shows how
+this happens when we keep the inference from crucifixion to suffering
+fixed and change the evidence for each writer in turn.
+
+The reference edition takes Gregory’s wider letter to affirm that
+Christ suffered in the flesh. When we abbreviate Cyril in the
+[interactive atlas](atlas.html) ([guide](visualize.md)), both writers
+still support that conclusion, although they lose their shared premise.
+The [parallel edition](research/editorial-invariance.md#two-ways-to-lose-the-same-agreement)
 leaves Cyril intact and reads Gregory’s adjective as expressing only
-a capacity to suffer. On that reading, the event itself remains open
-in Gregory’s fragment. The [edition comparison](research/editorial-invariance.md#what-survives-the-four-replacements)
+a capacity to suffer. We lose the same agreement, but this time
+Gregory’s fragment leaves the event itself open. The
+[edition comparison](research/editorial-invariance.md#what-survives-the-four-replacements)
 traces the effects of four such decisions, separately and together.
 
 ## Tools by task
 
-The same distinction helps us choose where to look for evidence.
-The **Texts** entries below lead to the words of a passage and the
-claims an editor takes from it. The **Arguments** entries are useful
-when we accept those claims but doubt a later inference.
-The [command reference](cli/README.md) and `python3 -m casaubon describe --json`
-give runnable examples and describe which files they affect.
+Where would we look to decide whether Gregory gives us grounds for
+affirming the event? The first two **Texts** rows below distinguish
+the words we can find in a passage from the claims an editor takes
+it to affirm. The **Arguments** row on changing one assumption
+helps us ask how much depends on the editor’s judgment. If we
+withdraw the claim that Christ suffered, can we recover it from
+something else the writer says? For Cyril we found such a premise
+in the clause about the cross.
 
 | Research task | Guides |
 | --- | --- |
@@ -75,9 +94,18 @@ give runnable examples and describe which files they affect.
 
 ## How does evidence travel from a passage to a proof?
 
-In [case 13](studies/13-procession.md), *procession* means the Holy
-Spirit’s eternal origin. Augustine counts one source, *unum principium*.
-Does that count tell us whether the Spirit proceeds from the Son?
+Could we cite Augustine for the claim that the Holy Spirit proceeds
+from the Son? In [case 13](studies/13-procession.md), *procession*
+means the Spirit’s eternal origin, and a *principle* is a source of
+that origin. Augustine speaks of one principle. The difficulty is
+to tell who counts as one.
+
+We first ask which names we can read in the Latin and which we
+owe to the editor’s account of the preceding argument. Even if we
+accept that Father and Son together are one principle, what entitles
+us to speak of procession from the Son individually? A proof
+certificate lets us locate the inference from the pair to the Son. We can then see how far
+the numeral alone takes us by withholding the premise about the pair.
 
 ### What belongs to the excerpt?
 
@@ -90,14 +118,24 @@ transcription and notes were consulted here.
 > sic relative ad Spiritum Sanctum unum principium
 
 The local English gloss reads “So in relation to the Holy Spirit, one
-principle.” The [source notes](../sources/13-procession/README.md#three-readings)
-distinguish the Spirit’s origin from the origin of creation. The excerpt
-names only the Spirit. To identify Father and Son together as the
-one principle, the editor relies on the preceding argument.
+principle.” The word *unum* tells us how many principles Augustine
+counts. The words *relative ad Spiritum Sanctum* tell us in what
+respect. As the [source notes](../sources/13-procession/README.md#three-readings)
+explain, a principle in relation to creation would answer a different
+question. We take the relation to the Spirit here to concern his
+eternal origin, although the excerpt contains no verb of procession.
+
+The Spirit is the only person named. The opening *sic*, “So”,
+points back to the argument that would tell us whom Augustine
+counts as one. According to the catalog editor, Augustine has been
+speaking of Father and Son together. The preceding Latin is missing
+from the local record, so we cannot check that identification here.
 
 The [mapping for `Augustine5`](../sources/13-procession/case.json#L24-L33)
-records two starting claims, called *direct grants*, under “V.14.15, Father and Son
-relative to the Spirit”.
+records two premises, called *direct grants*, under “V.14.15, Father and Son
+relative to the Spirit”. The first row shows what follows if we read
+*unum* as an exact count. The second shows where the editor’s account
+of the pair enters the argument for “from the Son”.
 
 | Direct grant | Consequence under the [ground rules](../casaubon/corpus.py#L78-L101) |
 | --- | --- |
@@ -106,56 +144,74 @@ relative to the Spirit”.
 
 ### Who supplies each step?
 
-The two grants answer different questions. The count rules out a
-second principle, while the grant of joint origin identifies Father
-and Son together as the source. Searching for *unum principium* finds
-the record without committing a speaker to either claim.
-The [registry](../casaubon/registry.py) reads document keys,
-locators, and signed grants from each case’s `case.json`, and the
-[catalog loader](../casaubon/catalog.py) checks the excerpt’s links
-against those grants.
+The difficulty with the second row lies in the meaning of “from”.
+If Augustine speaks of Father and Son together, does “from the Son”
+imply that the Son acts separately? In applying the rule in that
+row, we take “from the Son” to mean only that he participates
+in the Spirit’s origin. His part in the joint origin then suffices.
+A reader who finds warrant only for speaking of the pair could
+question this step while accepting both premises in the table.
 
-In the [original transcript](../sources/13-procession/dialogue.txt),
-`A uses Augustine5` gives A both grants. With no personal commitments,
-A asks at [line 16](../sources/13-procession/dialogue.txt#L16) whether
-the Spirit proceeds from the Son, `proceeds(spirit,word)`. The
-[interpreter](../casaubon/dialogue.py#L112-L141) works forward from the
-grants until the rules yield nothing further. It reports `SUPPORTED`
-because the affirmation follows and the denial does not.
+Where does that step enter the dialogue? In the [original transcript](../sources/13-procession/dialogue.txt),
+`A uses Augustine5` gives the speaker A both premises. A makes no
+personal commitments. At [line 16](../sources/13-procession/dialogue.txt#L16)
+A asks whether the Spirit proceeds from the Son, `proceeds(spirit,word)`.
+The [interpreter](../casaubon/dialogue.py#L112-L141) works forward
+from the premises until the rules yield nothing further. It reports
+`SUPPORTED` because the affirmation follows and the denial does not.
 
-Which of the two premises does A need? We can trace the argument in
-the [crosswalk](crosswalk/README.md) from A’s question to its proof certificate,
-[Scope-48.answer-145](../agda/Sessions.agda#L2016).
-[Backward search](../casaubon/certify.py) starts from the claim and
-looks for its grounds using the same grants and acyclic rules.
-In [A’s context](../agda/Sessions.agda#L1998-L2017), `proof-1` cites
-[from-Augustine5-2](../agda/Councils.agda#L314), the grant of joint
-origin. From that alone `proof-2` obtains the Son’s participation by
-[rule-jointson](../agda/Councils.agda#L351).
+To find the grounds for that answer, we can read the argument
+backwards. The [crosswalk](crosswalk/README.md) connects A’s question
+to its proof certificate, [Scope-48.answer-145](../agda/Sessions.agda#L2016).
+[Backward search](../casaubon/certify.py) starts with the claim and
+its denial and looks for ways to establish each from the same grants
+and acyclic rules. In [A’s context](../agda/Sessions.agda#L1998-L2017),
+`proof-1` cites [from-Augustine5-2](../agda/Councils.agda#L314),
+the grant of joint origin. Then `proof-2` applies
+[rule-jointson](../agda/Councils.agda#L351) to that premise alone.
+The proof never appeals to the count.
 
-Why check the denial too? A speaker can have grounds for both answers.
-A signed denial would say the Spirit does not proceed from the Son.
-Here `absent-4` shows why A cannot derive that denial. Any such proof
-would yield a value of the empty type, which has no possible values.
-This is constructive negation of derivability.
+Why look for a denial once we have a proof? A speaker can have
+grounds for both answers. Here a *signed denial* would say that
+the Spirit does not proceed from the Son. A has no such premise.
+The only rule that could supply the denial requires that the Father
+alone be the source. A has no premise or rule establishing that
+exclusive claim either.
+
+The certificate first rules out a proof that the Father alone is
+the source. Then `absent-4` uses that result to rule out every
+derivation of the denial. In formal terms, any such derivation would yield a value of the empty
+type, which has no possible values. This is constructive negation
+of derivability. It tells us what A cannot prove from these premises.
 
 [Agda checks](../agda/README.md#what-the-check-establishes) both parts
 of the answer in the context the generator supplies. The transcription,
 the editor’s reading, and the translation of dialogue moves into that
-context remain open to review.
+context remain open to review. To judge the reading, we would want to
+know whether the argument to which *sic* points speaks of each person
+as well as of the pair.
 
 ### What changes if only the count is admitted?
 
-Suppose we accept the editor’s reading of *unum* as an exact count
+Suppose we keep the rules fixed and accept *unum* as an exact count
 but withhold the identification of Father and Son as the one source.
-We can still rule out two principles (`OPPOSED`). The question about
-the Son is now `OPEN` because under these rules the count alone
-supports neither the affirmation nor the denial.
+We can still rule out two principles (`OPPOSED`). Now the rule about the Son
+lacks its premise, and the count gives us no other way to establish
+the Son’s participation. Nor does it tell us that the Father alone
+is the source. The question about the Son is therefore `OPEN`.
+Neither answer follows from this fragment on the narrower reading.
 
 #### Offline reproduction
 
+Searching for *unum principium* finds the record without committing
+a speaker to either claim. The [registry](../casaubon/registry.py)
+reads document keys, locators, and signed grants from each case’s
+`case.json`, and the [catalog loader](../casaubon/catalog.py) checks
+the excerpt’s links against those grants.
+
 From the [project root](../README.md) with Python 3.10+ and the standard
-library, replay the original before starting a fresh prompt.
+library, find the passage, replay the original dialogue, and locate
+the certificate before starting a fresh prompt.
 
 ```sh
 python3.12 -B -m casaubon catalog 'unum principium'
@@ -164,7 +220,7 @@ python3.12 -B -m casaubon.crosswalk --case 13
 python3.12 -B dialogue.py
 ```
 
-Enter these lines with no documents, readings or commitments. The first
+Enter these lines with no documents, readings, or commitments. The first
 reply describes the position **before** the commitment.
 
 ```text
@@ -182,6 +238,9 @@ For another passage, start with [Studies and tools](studies/README.md)
 if you know the dispute or the [source index](../sources/README.md)
 if you know the document.
 
+The [command reference](cli/README.md) and `python3 -m casaubon describe --json`
+give runnable examples and describe which files they affect.
+
 In the [dialogue language](dialogues/README.md), pooling combines
 premises before inference. To find conclusions the documents support
 independently, `--common` intersects their separate sets of conclusions.
@@ -190,7 +249,7 @@ In the [patterns study](patterns/README.md), different witnesses can
 satisfy the same conditions in two models. A core of their product
 preserves the existence of witnesses to such conjunctions. The product
 also uniquely pairs any two maps from a common source, one to each
-model, where maps preserve sorts, names and relations. A core can
+model, where maps preserve sorts, names, and relations. A core can
 lose this pairing property.
 
 * `python3.12 -B -m casaubon check` compares both generated modules with
@@ -200,6 +259,6 @@ lose this pairing property.
   `agda/`. [All.agda](../agda/All.agda) also imports handwritten studies.
 * The optional [Makefile](../Makefile) target `make dist` builds
   `dist/Casaubon.zip`. The [archive manifest](../scripts/package.py)
-  includes this map, sources, Python code, tests and Agda modules.
+  includes this map, sources, Python code, tests, and Agda modules.
   `research_manager/` (including its specification) and `rmgr` belong
   to the repository only. The offline examples require none of them.
