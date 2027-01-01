@@ -1,38 +1,37 @@
 # Phrase windows in the historical catalog
 
-Arius ends a clause about the Son with **οὐκ ἦν**, “he was not”.
-The bishops at Nicaea give the same words a place in their creed.
-Whose claim would we be citing if we quoted the creed here?
+Arius and the bishops at Nicaea both end a clause about the Son
+with **οὐκ ἦν**, “he was not”. Would seeing more of each
+passage tell us whether they agree?
 
-A **phrase window** shows the words you searched for in their immediate
-surroundings. In the [local transcriptions](../../sources/catalog.json),
-the window for [Nicaea I, closing anathemas, second reported
-proposition](https://www.fourthcentury.com/urkunde-24/) shows the
-whole Greek excerpt. Its English gloss reads “Before he was begotten he was not.”
-Even the full excerpt leaves out what the bishops do with that claim.
-The entry’s locator places the quotation in the closing anathemas,
-the creed’s formal condemnations. The bishops quote a claim they reject.
-
-In [Arius, Letter to Eusebius §4](https://www.fourthcentury.com/urkunde-1/),
-the editor reads “he was not” as Arius’s own view. The default window
-shows only the end of a list. The gloss for the full entry reads
+A **phrase window** shows a match in its immediate surroundings.
+In the [local transcriptions](../../sources/catalog.json), the default
+window for [Arius, Letter to Eusebius §4](https://www.fourthcentury.com/urkunde-1/)
+shows only the end of a list. Widening it reveals the alternatives
+that precede “he was not”. The full entry’s gloss reads
 “And before he was begotten or created or appointed or established, he was not.”
-We compare the first alternative, “begotten”, because the Nicene
-quotation goes straight from begetting to “he was not”.
 
-The [case mapping](../../sources/01-nicaea/case.json) records the two
-readings as **direct grants**, claims the editor assigns as starting
-points. In `priorabsence(word)`, the Word is the Son, and the claim
-already says that he did **not** exist before he was begotten.
-So Arius’s “he was not” affirms the claim. The leading `!` in
-`!priorabsence(word)` records the bishops’ denial of the whole claim.
+For [Nicaea I, closing anathemas, second reported proposition](https://www.fourthcentury.com/urkunde-24/),
+the default window already shows the whole excerpt, glossed
+“Before he was begotten he was not.” Even here we cannot tell
+from the excerpt alone why the bishops quote “he was not”. The
+locator places the quotation among the creed’s formal condemnations,
+and the editor’s note explains that the bishops reject the claim.
 
-The two passage links identify the editions. To find the two passages
+The [case mapping for Arius and Nicaea](../../sources/01-nicaea/case.json)
+records the editor’s starting premises, or **direct grants**.
+The editor reads “he was not” as Arius’s own view and selects
+the first alternative, “begotten”, to match the Nicene quotation.
+On this reading Arius affirms `priorabsence(word)`, the claim that the Word, or
+Son, did **not** exist before he was begotten. The `!` in
+`!priorabsence(word)` marks the bishops’ denial of that whole claim.
+
+The passage links identify the editions. To find both passages
 offline, run the first command from the repository root. It returns
 `arius-before[51:57]` and `nicaea-before[16:22]`. The brackets give
 the positions of the match within each excerpt. The second command
-shows how a Latin entry appears in JSON. The last two ask each
-document separately about the Son’s prior absence.
+shows a Latin entry in JSON. The last two ask each document
+separately about the Son’s prior absence.
 
 ```sh
 python3.12 -B -m casaubon catalog --phrase 'ουκ ην' --with-mapping
@@ -41,15 +40,16 @@ python3.12 -B -m casaubon source Arius 'priorabsence(word)'
 python3.12 -B -m casaubon source 325 'priorabsence(word)'
 ```
 
-The two `source` commands return `SUPPORTED` for `Arius` and `OPPOSED`
-for `325`. Each answer follows directly from the grant shown beside
-the Greek match. To read the full Nicene entry, run
-`python3.12 -B -m casaubon catalog nicaea-before`.
+Use `--with-mapping` only with `--phrase`. It shows the editor’s
+reading and grants for the whole excerpt without drawing inferences.
+Even with `--context 0`, the same two Greek words appear beside
+opposite grants. These directly account for the `source` answers,
+`SUPPORTED` for `Arius` and `OPPOSED` for `325`.
 
-Use `--with-mapping` only with `--phrase`. It displays the editor’s
-reading without drawing inferences. The grants belong to the whole
-excerpt. Even with `--context 0`, the same two Greek words appear
-beside opposite grants.
+To read both entries in full, run
+`python3.12 -B -m casaubon catalog nicaea-before`. This search finds
+Arius too because the editor’s note mentions `nicaea-before`.
+Use `--id nicaea-before` for the Nicene entry alone.
 
 In the JSON `mapping` for each hit, `locator` and `url` identify the
 passage and edition. Alongside the `reading` and `document` key,
@@ -91,17 +91,15 @@ python3.12 -B -m casaubon catalog --phrase 'Deus erat' --question '!created(word
 | `leo-cross` | OPEN | Leo28 SUPPORTED | [Letter 28, V](../../sources/04-ephesus/case.json) grants `crucified(word,human)`. The [cross rule](../../casaubon/corpus.py) infers suffering from it. |
 | `john-word-la` | OPEN | Unavailable | The excerpt has no grants and no document key. |
 
-All four entries give OPEN in the first answer column. Their direct
-grants supply neither sign of the claim asked about. For Arius, the
-editor’s choice of “begotten” leaves creation undecided even in the
-wider selection. John’s missing document answer means something
-different. There is no linked document to ask.
+The difference between OPEN and Unavailable matters here. With
+“begotten” as the editor’s choice, neither sign of creation follows
+even from the wider selection of Arius’s letter. For John there is
+no linked document to ask.
 
-For Nicaea and Leo the document does answer. To see whether we need
-another passage or can reason from the excerpt’s grants alone, add
-`--excerpt-closure` to the first two commands. The extra line,
-**Excerpt closure**, shows what follows when we apply the same rules
-to just the grants of the matching excerpt.
+For Nicaea and Leo, the document answers a question the direct
+grants leave open. Do we need to cite another passage? Add
+`--excerpt-closure` to the first two commands. **Excerpt closure**
+applies the same rules to the matching excerpt’s grants alone.
 
 At `nicaea-before` this still gives OPEN. The line **Document [325]**
 gives OPPOSED, and **Document grant** points to Profession §1.
@@ -113,13 +111,12 @@ At `leo-cross`, **Excerpt closure** already gives SUPPORTED. Leo’s excerpt
 speaks of the crucifixion of the Son of God. The editor identifies
 the Son with the Word and draws on the contrast that follows the
 excerpt to specify the human nature in which he was crucified.
-The **Inference** and **Premise**
-lines under the document answer show how the cross rule takes us
-from that grant to suffering in the flesh.
+The **Inference** and **Premise** lines under the document answer
+show how the cross rule takes us from that grant to suffering in
+the flesh.
 
-The Python example below returns to the question of creation. It
-prints the two answers in the table for each Greek match, with the
-document key just before the document answer.
+For the two Greek matches, this Python example prints the direct
+answer about creation, the document key, and the document answer.
 
 ```python
 from casaubon import catalog
@@ -150,8 +147,9 @@ Run `python3.12 -B -m casaubon check` to validate every passage.
 and reports the file and one-based entry number for an invalid link.
 The registry reference covers host and port restrictions, including
 the range 1–65535 for ports of one to five ASCII digits. Accepted links
-retain their spelling, including host case, explicit ports and Unicode paths. The check neither consults DNS nor fetches the edition,
-so it cannot verify that a path, query or fragment leads to the quoted words.
+retain their spelling, including host case, explicit ports, and Unicode
+paths. The check neither consults DNS nor fetches the edition,
+so it cannot verify that a path, query, or fragment leads to the quoted words.
 
 ## Find a Greek iota subscript written out
 
@@ -274,7 +272,7 @@ python3.12 -B -m casaubon catalog --frequencies --l la
 
 In `arius-ages` (Arius §3), the two occurrences of `πρὸ` in
 `πρὸ χρόνων καὶ πρὸ` have two words between them. The first command
-allows exactly two skips. With `--gap 1` there is no hit. A phrase
+allows up to two skips. With `--gap 1` there is no hit. A phrase
 requires 1–8 whole words in order within one excerpt. Repeated terms
 need distinct positions. The default requires adjacent words and
 `--gap` allows 0–8 skipped words **in total**.
