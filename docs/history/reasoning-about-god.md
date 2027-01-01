@@ -4,13 +4,16 @@
 restriction at the opening of [Oration 27 §3](../../sources/_texts/first1k/tlg2022.tlg007.1st1K-grc1.xml#L333-L340).
 Between the two negatives he names what he reserves for some,
 *τὸ περὶ θεοῦ φιλοσοφεῖν* (“reasoning about God”). Why should it
-matter who does the reasoning?
+matter who does the reasoning if the argument is sound?
 
 For Gregory, approaching what is pure while still impure can be
-as dangerous as looking into sunlight with weak eyes. That helps
-explain why he expects even those tested and advanced in contemplation
-to have undergone purification in soul and body. Yet *καθαιρομένων*
-(“being purified”) allows the work to be still under way.
+as dangerous as looking into sunlight with weak eyes. The very
+light that makes sight possible can injure the eye. That helps
+explain why Gregory expects even those tested and advanced in
+contemplation to have undergone purification in soul and body.
+He does make one concession. The participle *καθαιρομένων*
+(“being purified”) allows purification to be still under way
+without relaxing the demand for experience in contemplation.
 
 A speaker so prepared might still choose the wrong moment. Gregory
 adds *οὐδὲ πάντοτε* (“nor always”). As [his questions in §3](../../sources/_texts/first1k/tlg2022.tlg007.1st1K-grc1.xml#L385-L398)
@@ -20,25 +23,35 @@ to the company. Gregory wants hearers who take the matter seriously,
 though for some a clever exchange is one more pleasure after the
 races and the theatre.
 
-Even serious hearers can be overwhelmed. When Gregory asks what
-to discuss and how far to go, his first measure is *ὅσα ἡμῖν ἐφικτά*
-(“as much as lies within our reach”). A strong reading takes “our”
-to set a limit on what human beings can know. Yet Gregory goes on
-to measure the capacity *τοῦ ἀκούοντος* (“of the hearer”).
-[His comparison with sound in §3](../../sources/_texts/first1k/tlg2022.tlg007.1st1K-grc1.xml#L457-L463)
-recalls the danger he saw in sunlight. This time a voice can damage
-the very hearing on which it depends. An argument within the
-speaker’s grasp could still be too much for this listener. The
-passage leaves room for limits on human knowledge without naming
-a single claim that no one can know.
+Even serious hearers can be overwhelmed. Gregory asks both what
+to discuss and how far to go. His first answer, *ὅσα ἡμῖν ἐφικτά*
+(“as much as lies within our reach”), could set a limit on what
+human beings can know. If “our” includes everyone, some questions
+may elude even the best prepared among us. Gregory names no
+particular claim here that no one can know.
+
+His second answer turns on the capacity *τοῦ ἀκούοντος* (“of the hearer”).
+An argument within the speaker’s grasp could still be too much
+for this listener. [Gregory’s comparison with sound in §3](../../sources/_texts/first1k/tlg2022.tlg007.1st1K-grc1.xml#L457-L463)
+recalls the danger he saw in sunlight. This time the speaker can
+do the damage. Just as a loud voice can impair the very hearing
+on which it depends, a difficult argument can leave a listener
+less able to follow even what was once within reach.
 
 ## What may continue all the time?
 
 If the time is wrong for discussion, must we put God out of mind?
 Gregory anticipates that objection in [§4](../../sources/_texts/first1k/tlg2022.tlg007.1st1K-grc1.xml#L466-L470).
 He insists *μνημονευτέον γὰρ θεοῦ* (“for one must remember God”),
-more often even than one breathes. When [Gregory returns to theology in §4](../../sources/_texts/first1k/tlg2022.tlg007.1st1K-grc1.xml#L532-L536),
-he objects to *τὴν ἀκαιρίαν* (“bad timing”) in theological discussion
+more often even than one breathes.
+
+When [Gregory returns to theology in §4](../../sources/_texts/first1k/tlg2022.tlg007.1st1K-grc1.xml#L532-L536),
+he says he does not forbid remembering God continually. The next
+clause turns from remembering God to discussing theology. Unless
+we carry *continually* over into that clause, Gregory seems to
+ban the very activity for which he has just told speakers how to
+prepare. His next words explain why the adverb matters. He objects
+to *τὴν ἀκαιρίαν* (“bad timing”) in theological discussion
 and *τὴν ἀμετρίαν* (“excess”) in teaching. A teacher can break off
 an argument and go on remembering God.
 
