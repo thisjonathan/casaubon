@@ -6,13 +6,17 @@ Chalcedon says that Christ is recognized in two natures *ἀσυγχύτως*,
 “without confusion” in the [local catalog’s gloss](../../sources/catalog.json#L156-L174).
 Why add the adverb? Counting two natures leaves open how Christ’s
 humanity and divinity are united. In the [mapping of the Definition’s final confession](../../sources/05-chalcedon/case.json#L11-L25),
-the adverb itself rules out fusion. Casaubon records this denial as
-`!fusion` under the council’s document key `451`.
+we take the adverb to rule out a blending of the two natures.
+Casaubon records this denial of fusion as `!fusion` under the
+council’s document key `451`.
 
-If a reader repeats the objection, whose denial have we heard?
-**A reader can adopt the council’s denial and give it up again
-without changing the answer about fusion.** What changes is who
-supplies the grounds for that answer.
+When a reader repeats the council’s objection to fusion, what
+warrants attributing the objection to the reader as well? In the
+Chalcedon dialogue a reader first reports and then, for the sake
+of argument, affirms what the council denies. The resulting clash
+makes the new commitment easy to spot. We’ll use that exchange to
+understand a harder case. **A reader can adopt the council’s denial
+and give it up again without changing the answer about fusion.**
 
 The catalog credits [Early Church Texts](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml)
 for the Greek of the four adverbs. Only the local excerpt and mapping
@@ -21,17 +25,19 @@ were consulted for this passage.
 ## Reading the trace
 
 In the [Chalcedon dialogue](../../sources/05-chalcedon/dialogue.txt#L12-L21),
-A and B share the Definition. On line 13 B reports the rival thesis
+A and B share the Definition from line 2. On line 13 B reports the rival thesis
 (`B ~ fusion`). When B asks about fusion on the next line, the answer
 is `OPPOSED`. Merely mentioning the thesis gives B no grounds to
 affirm what the council denies.
 
-Now `push` opens a supposition and B tries accepting the thesis.
-Line 16, `B + fusion`, produces two judgments. The **reply** says
-`OPPOSED` because Casaubon checks the claim against the evidence B
-already has. The timeline’s **watch** follows one fixed question
-before and after each move. For B it goes from `OPPOSED` to `BOTH`.
-B’s affirmation now stands alongside the council’s denial.
+On line 15 `push` opens a supposition in which B can try accepting
+the thesis. The next line, `B + fusion`, shows why the timing matters.
+The **reply** begins `BEFORE COMMITMENT  OPPOSED  fusion`. It tells
+us how the claim fares on the evidence B already has. B can still
+adopt it. The timeline’s **watch** follows the same question about
+fusion for B before and after each move. At line 16 it reads
+`OPPOSED → BOTH` because B’s affirmation now stands alongside the
+council’s denial.
 
 Pooling A’s and B’s premises gives the same clash, although A alone
 still has only the denial. At line 20, `pop` closes the supposition.
@@ -58,8 +64,11 @@ pop
 B ? one incarnate nature
 ```
 
-The `!` on turn 4 puts the denial inside B’s report. The minus sign
-on turn 5 commits B to that same denial, `!fusion`.
+On turn 4 the `!` puts the denial inside B’s report. We learn
+which objection B is reporting, but only Chalcedon supplies it as
+a premise. On turn 5 the minus sign commits B to that same denial,
+`!fusion`. Only the middle column of the table shows how briefly
+B supplies a second ground for the objection.
 
 | Turn | Who supplies `!fusion` after this move? | B’s answer about `fusion` |
 | --- | --- | --- |
@@ -67,25 +76,32 @@ on turn 5 commits B to that same denial, `!fusion`.
 | 5 · Denial | Chalcedon and B | OPPOSED |
 | 6 · Discharge | Chalcedon | OPPOSED |
 
-Why does the reply at turn 5 say `SUPPORTED`? It judges B’s denial,
-which Chalcedon already supports. The table follows the claim B denies.
-Even the displayed proof against fusion stays the same because Casaubon
-selects the council’s grant first. The evidence history shows B’s second
-ground appear on turn 5 and disappear on turn 6.
-B’s earlier reading survives `pop`, so the final question still asks
-about fusion.
+The reply at turn 5 reads `BEFORE COMMITMENT  SUPPORTED  !fusion`.
+Chalcedon already supports **the denial**. The watch follows
+**the claim B denies**, `fusion`, so it still reads `OPPOSED`.
+Even the displayed proof against fusion stays the same because
+Casaubon selects the council’s grant first. To reconstruct the middle
+column we need the evidence history, which records each direct
+ground for the denial.
 
-On the [union reading](../language.md#what-does-one-nature-mean),
-B would instead deny `united`. Here the very words “without confusion”
-help establish what B denies. The conclusion [follows](../../casaubon/corpus.py#L74-L75)
+On turn 6 `pop` withdraws B’s own denial. Both the shared Definition
+and B’s reading of “one incarnate nature” predate the supposition,
+so both survive. That is why B’s question on turn 7 still concerns
+fusion and why Chalcedon alone supplies the objection.
+
+If we change only B’s reading on turn 2 to the
+[union reading](../language.md#what-does-one-nature-mean), the same
+minus sign on turn 5 commits B to denying `united`. Here the very
+words “without confusion” help establish what B denies. The conclusion [follows](../../casaubon/corpus.py#L74-L75)
 from the council’s affirmation of union together with its denials of
-fusion and division. B would get `BOTH` for `united` while fusion
-remained `OPPOSED`. After discharge the final question would receive
-`SUPPORTED`.
+fusion and division. After B’s commitment the verdict for `united`
+would be `BOTH`, while the watch on `fusion` would still read
+`OPPOSED`. After discharge B’s final question would ask about
+`united` and receive `SUPPORTED`.
 
 Both trials illustrate the [law for a conversation](../laws/Conversation.md).
 In the two-voice calculus, reports leave premises untouched, commitments
-add premises for one speaker and completed suppositions restore the
+add premises for one speaker, and completed suppositions restore the
 starting premises. Hence the council’s proof survives both trials.
 This [preservation for each speaker](../../agda/Conversation.agda#L29-L52)
 concerns proofs at the endpoints for a fixed claim. We still have to
@@ -225,9 +241,11 @@ python3.12 -B -m casaubon.timeline 07 'A&B' 'count(personalwills,one)' --evidenc
 python3.12 -B -m casaubon.timeline 10 'A&B' '!theotokos(mary)' --evidence --speaker 'A&B' --json
 ```
 
-For B’s hypothetical denial, `--first` would show only Chalcedon’s
-grant. With `fusion` as the question, `side="opposite"` follows
-`!fusion`. Keeping the full history reveals B’s contribution.
+To recover the middle column of the table about B’s denial, we
+need the full history. With `fusion` as the question, `side="opposite"`
+follows `!fusion`, and `kind="direct"` picks out the premises supplied
+by the document and by B. Restricting the history to the first
+occurrence with `--first` would show only Chalcedon’s grant.
 
 ```python
 from casaubon.timeline import evidence_history, trace
@@ -239,6 +257,10 @@ events = evidence_history(record, kind="direct", side="opposite")
 assert [(e["line"], e["change"]) for e in events] == [
     (1, "gained"), (5, "gained"), (6, "retracted")]
 ```
+
+The two `gained` entries record Chalcedon’s grant on turn 1 and B’s
+commitment on turn 5. The `proof` on the `retracted` entry names
+`B, turn 5` again. That is how we know which ground turn 6 removes.
 
 In [case 04](../../sources/04-ephesus/dialogue.txt), two grounds arrive
 on a single turn. C can already deduce Mary’s title at line 2 because
