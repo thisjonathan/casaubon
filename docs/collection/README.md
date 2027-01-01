@@ -1,62 +1,92 @@
 # Browse the historical collection offline
 
 How could Arius place the Son before the ages and still say “he was not”?
-A search for *οὐκ ἦν* finds the words in both [Arius’s letter and the Nicene anathema](../studies/01-nicaea.md).
+A search for *οὐκ ἦν* in **Transcriptions** finds the words in both
+[Arius’s letter and the Nicene anathema](../studies/01-nicaea.md).
 It misses the earlier passage in the letter that makes the claim puzzling.
 
-Open **Documents** in `collection.html` and choose **Arius to Eusebius,
-preserved by Theodoret** (`#document-Arius`). Its **Transcriptions**
-bring together §3 (`arius-ages`), which places the Son before times and
-ages, and §4 (`arius-before`), which speaks of his beginning. The two
-claims can stand together if that beginning itself preceded the ages.
+Starting with the letter brings that passage into view. Under **Documents**
+in `collection.html`, the card for **Arius to Eusebius, preserved by
+Theodoret** (`#document-Arius`) lists both excerpts under **Transcriptions**.
+In §3 (`arius-ages`), the editor’s gloss reads “He came to be before
+times and before ages.” If the Son’s beginning itself preceded the ages,
+Arius could still say in §4 (`arius-before`) that the Son did not exist
+before that beginning.
+
+When the bishops at Nicaea repeat “he was not”, do they speak of
+the ages or of the Son’s own beginning?
 
 ## Follow a phrase to a question
 
+The Nicene quotation goes straight from begetting to “he was not”.
 In [arius-before](../../sources/catalog.json#L18), §4, opening clause,
-the editor singles out begetting, the first of several alternatives.
-Under **Mapped direct grants**, follow `priorabsence(word)` to
-`Reader ? priorabsence(word)`. Was the Son absent before he was begotten?
-The [local mapping](../../sources/01-nicaea/case.json)
-records that absence as a starting point, or *grant*, for `Arius`.
+begetting comes first in a list of alternatives. The editor singles
+it out for comparison and takes Arius to be speaking for himself here.
+On that reading, Arius affirms that the Son did not exist before he
+was begotten.
 
-**Other sign** leads to the denial, `!priorabsence(word)`, and through
-**Explicit transcription mappings** to [nicaea-before](../../sources/catalog.json#L65).
-Read alone, this second reported proposition sounds like agreement.
-The [case notes](../../sources/01-nicaea/README.md) restore the frame
-omitted from the excerpt. In *Closing anathemas §2* the bishops quote
-the teaching to condemn it. That is why `325` carries the denial.
+The [local mapping](../../sources/01-nicaea/case.json) records this
+claim as a starting point, or *grant*, for `Arius`. It appears under
+**Mapped direct grants** as `priorabsence(word)`. Here `word` names
+the Son, and the claim of absence already includes the force of “not”.
 
-For the Greek side by side, open the **reader** at
-`desk.html#arius-before,nicaea-before`. It compares only the grants
-linked to those excerpts. The catalog cites [Urkunde 1](https://www.fourthcentury.com/urkunde-1/)
+The grant opens a claim card with the question
+`Reader ? priorabsence(word)`. Under **Dialogue judgments**, the reader
+who accepts the letter gets `SUPPORTED` on line 8 of case 01. On line 9
+the defender of the creed gets `OPPOSED` for the very same question.
+
+On the same card, **Other sign** leads to the denial, `!priorabsence(word)`.
+The denial’s card lists [nicaea-before](../../sources/catalog.json#L65)
+under **Explicit transcription mappings**. Read alone, this second
+reported proposition sounds like agreement. The [case notes](../../sources/01-nicaea/README.md)
+restore the frame omitted from the excerpt. In *Closing anathemas §2*
+the bishops quote the claim about absence before begetting to condemn
+it. That is why `325` carries the denial.
+
+The separate **reader** at `desk.html#arius-before,nicaea-before`
+puts the Greek side by side and shows the two grants under
+**Opposite signs**. It compares only the grants linked to those excerpts.
+
+What if we want to know whether the two witnesses agree on who begot
+the Son? Neither excerpt names the begetter. Back on the letter’s
+document card, `begotten(word,father)` under **Direct signed grants**
+leads to a claim card that lists both `Arius` and `325`. The editor
+takes both works to say that the Father begot the Son. To check that
+reading we would need more of each work than the two excerpts give us.
+
+The catalog cites [Urkunde 1](https://www.fourthcentury.com/urkunde-1/)
 and [Urkunde 24](https://www.fourthcentury.com/urkunde-24/).
 No external edition was consulted.
 
 ## When does “one will” gain support?
 
-Back in the collection, **Selected in** on a document card leads to
-each case that uses the work. In the [wills dialogue](../studies/07-wills.md),
+On a document card, **Selected in** leads to each case that uses the
+work. To understand a particular reply we also need to know which
+documents the speaker had accepted by then. In the [wills dialogue](../studies/07-wills.md),
 **Selected during replay** lists Constantinople III (`681`) and the
-Cairo agreement (`2014`). Yet A and B initially share only `681` to try
-different meanings of “one will” against the same evidence.
+Cairo agreement (`2014`). Yet A and B initially share only `681` so
+they can try different meanings of “one will” against the same evidence.
 
 Until A chooses a meaning, the question is `AMBIGUOUS`. A counts natural
 wills and gets `OPPOSED` because the [Exposition](../../sources/07-wills/case.json#L16-L21)
 counts two. That count leaves B’s question about the will of the acting
 subject `OPEN`. Only when B adds `2014` does the answer become `SUPPORTED`.
 The [Cairo agreement, §8](../../sources/07-wills/case.json#L34-L38)
-grants `count(personalwills,one)` directly. Follow B’s [two turns](#bookmark-a-judgment)
-for the replies in context. For `681` the collection has no transcription,
-so the [source notes](../../sources/07-wills/README.md) and mapping
-supply the evidence for the council’s count.
+grants `count(personalwills,one)` directly. For `681` the collection
+has no transcription, so the [source notes](../../sources/07-wills/README.md)
+and mapping supply the evidence for the council’s count.
 
-For all four occurrences together, find **one will** under **Questions**
-in the offline source index (`reference.md`). Both of B’s rows link to
-the same reading. **Active documents** shows when Cairo enters the argument.
+The collection shows B’s [two turns](#bookmark-a-judgment) in context.
+To compare all four occurrences of **one will** together, we can turn
+to **Questions** in the offline source index (`reference.md`). Both of
+B’s rows link to the same reading on line 10. What changes is the
+evidence listed under **Active documents**, from `681` alone on line 11
+to both `681` and `2014` on line 14.
 
-The collection lists each document once, when a shared `use` or a
-speaker’s `uses` first selects it. Replacement or `pop` can withdraw it
-without erasing that history. Each line links to its own judgments.
+By contrast, **Selected during replay** in the collection records each
+document once, when a shared `use` or a speaker’s `uses` first selects
+it. Replacement or `pop` can withdraw it without erasing that history.
+Each line links to its own judgments.
 A commitment can thus show both the prior verdict and a clash that
 arose only afterwards. The builder reads judgments as they arrive
 without copying every speaker after each line. The interpreter saves
