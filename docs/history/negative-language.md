@@ -1,22 +1,23 @@
 # What lies beyond our grasp?
 
-Gregory of Nazianzus fears that his hearer will accuse him of denying
-God’s existence. In [Oration 28 §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L593-L599)
-he has just called the nature from which all things come
-*ἄληπτός τε καὶ ἀπερίληπτος* (“beyond grasp and comprehension”).
-The charge seems plausible if we stop at the comma in his next words,
 *οὐχ ὅτι ἔστιν, ἀλλ’ ἥτις ἐστίν* (“not that it is, but what
-it is”). Which earlier words should we hear again after “not”?
+it is”). In [Oration 28 §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L593-L599)
+Gregory of Nazianzus has just called the nature from which all things
+come *ἄληπτός τε καὶ ἀπερίληπτος* (“beyond grasp and comprehension”).
+If we stop at the comma in the opening quotation, we can see why
+Gregory fears a charge of denying God’s existence. Which earlier
+words should we hear again after “not”?
 
 The [editorial note on §5, line 11](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L631-L638)
 offers two ways to complete the thought. If we supply the nearby
-adjectives, Gregory calls the divine nature “beyond grasp” in one
-respect. We can grasp **that** it exists, though **what** it is
-eludes us. Arthur James Mason, the editor,
+adjectives, we can grasp **that** the divine nature exists, though
+**what** it is remains “beyond grasp”. Arthur James Mason, the editor,
 tentatively prefers to reach back to [the verb in §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L585-L590),
-*ὑπερέχει πάντα νοῦν* (“surpasses every mind”). On this reading the
-divine nature “surpasses” our understanding, yet the fact of its
-existence lies within our reach.
+*ὑπερέχει πάντα νοῦν* (“surpasses every mind”). On this reading
+Gregory denies that the fact of God’s existence “surpasses” our
+understanding. We need not choose between the two to see his point.
+Gregory closes §5 by distinguishing the conviction that something
+exists from the knowledge of what it is.
 
 If, as [Mason’s summary of §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L576-L579)
 suggests, all we can affirm with certainty is that God exists, how
@@ -30,17 +31,24 @@ moves and sustains things, even if that source eludes our grasp
 ([§6, continuation](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L737-L743),
 *διανοίᾳ περιλαμβάνηται*, “be encompassed by thought”).
 
-Mason’s [summary of §6](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L675-L680)
-makes clear how much that certainty includes. The order of nature
-assures us that a Creator exists. Who then denies that what we have
-imagined is God? On the usual reading, Mason reports, a person who
-refuses to follow the inference raises this objection. In his
-[note on §6, line 4](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L754-L793),
-Mason objects that this reading requires us to supply a verb of
-speaking. He assigns the denial to Gregory himself, who thus sets
-a limit to his own argument. We can be certain of God’s creative
-power without having grounds to identify God with the picture we
-form from his works.
+In Mason’s [summary of §6](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L675-L680)
+the order of nature assures us that a Creator exists. Gregory calls
+it unreasonable to refuse to follow the argument that far. Who
+then denies that what we have imagined is God? On the usual
+reading, as Mason reports it, the sentence continues to describe
+the person who refuses. Supply a verb of speaking and the denial
+becomes that person’s objection to Gregory’s argument.
+
+In his [note on §6, line 4](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L754-L793),
+Mason finds it awkward to supply that verb. He takes Gregory
+himself to be qualifying the inference he has just urged his
+hearer to make. We can be certain of God’s creative power without
+having grounds to identify God with the picture we form from his
+works. In favour of this reading Mason points to Gregory’s later
+reminder that the human mind cannot picture the divine in its
+entirety. That reminder helps explain why Gregory might draw the
+distinction here, though it cannot by itself settle who speaks
+in §6.
 
 In [Oration 27](reasoning-about-god.md) Gregory weighs how much a particular
 hearer can bear. Here he turns at the [opening of §5](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L525-L526)
@@ -57,10 +65,11 @@ he was begotten, the [mapping of the profession §1](../../sources/01-nicaea/cas
 directly records the council’s affirmation that the Son, called the Word,
 shares the Father’s essence, `sameessence(word,father)`.
 
-The council can affirm that the Father and Son share the same
-divine nature without explaining what that nature is. Even a reader
-who thought the comparison itself beyond us would still need grounds
-for saying that the two **differ** in essence.
+The bishops can say who shares the divine nature without explaining
+what that nature is. Suppose we go further and doubt whether we
+can even tell if the Father and Son share it. To say that the two
+**differ** in essence would require us to make the very comparison
+we thought beyond our reach.
 
 In this hypothetical exchange A has no documents and B adopts only
 Nicaea (`325`). Neither begins with personal grants or special readings.
