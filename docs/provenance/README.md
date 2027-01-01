@@ -9,10 +9,16 @@ clause of his twelfth anathema. But suppose we want to know what
 grounds he shares with Leo, who says that the Son of God was crucified
 and buried.
 
-Now it is the second clause we need. If crucifixion entails suffering,
-we can make the same argument from either passage. **Stopping at the
-first proof would hide a ground Cyril and Leo share.** Whether we can
-appeal to Leo in this way turns in part on a single Latin verb.
+If crucifixion entails suffering, Cyril’s second clause gives us
+another proof. Can we make that argument on Leo’s authority too?
+The answer turns in part on a single Latin verb.
+
+Once we know what each passage contributes, we can see why a list
+of the minimal requirements for establishing suffering might leave
+out the very argument the two writers share. With Mary’s title we
+turn to Cyril’s second letter and a declaration from 1994. Drawing
+one premise from each, we can construct a proof that neither
+document supplies alone.
 
 ## Two verbs in Cyril, one inference in Leo
 
@@ -72,12 +78,18 @@ lets us change the name of the sufferer while keeping the respect
 human. The letter’s denial `!suffered(word,divine)` concerns suffering
 in the divine nature, a different question.
 
-Each fragment therefore supports `suffered(word,human)` on its own.
-To see all the arguments together, we pool the grants of `Cyril12 Leo28 431`
-in that order. The [proof explorer](../../casaubon/provenance.py#L17-L91)
-records every available last step for a claim. Following one such step
-back through each of its premises until we reach grants gives a complete
-proof tree.
+The anathema, Leo’s letter, and Cyril’s second letter each support
+`suffered(word,human)` on the readings above. To see where their
+arguments coincide, we pool their grants in that order, using the
+keys `Cyril12 Leo28 431`. The [proof explorer](../../casaubon/provenance.py#L17-L91)
+records every available last step. Here we can cite suffering
+directly, identify the sufferer by `passion`, or infer suffering
+from crucifixion by `cross`.
+
+For a complete proof we must also say who supplies each premise.
+Following the argument back to the grants gives us a *proof tree*.
+The last two rows of the table show why the choice of a rule can
+still leave us with a choice of witness.
 
 | Proof | Last step | Grounds in the [local mapping](../../sources/04-ephesus/case.json) |
 | --- | --- | --- |
@@ -86,13 +98,16 @@ proof tree.
 | 2 | `cross` | Cyril12, Twelve Anathemas, 12, grants human crucifixion. |
 | 3 | `cross` | [Leo28](https://www.newadvent.org/fathers/3604028.htm), Letter 28 to Flavian, V, opening paragraph, also grants human crucifixion. |
 
-Proofs 0 and 2 cite the same passage but use different clauses.
-Proofs 2 and 3 make the same inference but cite different witnesses.
-The explorer records the premise of `cross`, `crucified(word,human)`,
-once in a graph with two possible sources. That choice one step back
-explains how **three last steps give four complete proofs**. All four
-affirm human suffering and the pool yields no denial
-`!suffered(word,human)`, so the verdict is **SUPPORTED**.
+Proof 0 lets us cite Cyril for suffering. To cite him alongside Leo
+for the argument from the cross, we need proof 2. It draws on the
+second clause of the very passage cited in proof 0. We can substitute
+Leo for Cyril in proof 2 without changing either the premise,
+`crucified(word,human)`, or the inference. The result is proof 3.
+
+The explorer’s graph records the crucifixion claim once and lists
+both sources under it. That is how **three last steps give four
+complete proofs**. All four affirm human suffering. Since the pool
+yields no denial `!suffered(word,human)`, the verdict is **SUPPORTED**.
 
 How much of this agreement survives if *dicitur* merely reports what
 others say? Withholding Leo’s only grant removes proof 3. The pool
@@ -105,34 +120,45 @@ would conceal both changes to the pooled argument.
 
 ## Which of the four proofs can decide the verdict?
 
-Suppose we can set aside whole passages or decline to use a rule.
-If we keep the two clauses of the anathema together, proof 2 can
-never stand alone. The very passage we need for the crucifixion
-also gives us proof 0, which survives even if we decline `cross`.
+On the registered reading, proof 2 lets us compare Cyril with Leo.
+Could we ever need it to establish that the Word suffered? Suppose we can set
+aside whole passages and decide independently whether to allow
+`cross` and `passion`. As long as we keep the anathema, we have
+Cyril’s direct affirmation in proof 0. If we set it aside, we lose
+both clauses together. So proof 2 can never be the only proof left.
 
-Leo’s use of the same rule can decide the verdict. Without the
-anathema and with the argument from Cyril’s second letter incomplete,
-a reader who accepts `cross` must decide how to read *dicitur*.
-That choice separates **SUPPORTED** from **OPEN**.
+Proof 3 can. Suppose we set aside the anathema and lack one of
+the two passages needed for `passion` in Cyril’s second letter.
+If we allow `cross`, the verdict now turns on *dicitur*. Taking
+Leo to endorse the attribution gives **SUPPORTED**. Taking him
+merely to report it leaves the question **OPEN** in this selection.
 
 A set of passages and rule permissions is *minimal* if it establishes
-the claim and removing any one item would cost us that claim. Our
-four proofs give **three minimal sets** for human suffering. The
-anathema suffices alone. Leo’s opening paragraph in section V needs
-`cross`, while `passion` needs both the identification and the
-suffering passage in Cyril’s second letter. Only the suffering passage
-denies divine suffering. Withdrawing the identification therefore
-breaks the letter’s argument for human suffering but leaves that denial
+the claim and removing any one item would cost us that claim. Proof 2
+requires the anathema and permission to use `cross`. Since proof 0
+needs only the anathema, the requirements of proof 2 drop out of
+the list. Leo’s paragraph alone gives us no such shortcut.
+
+That leaves **three minimal sets** for the four proofs of human
+suffering. The anathema suffices alone. Leo’s opening paragraph in
+section V needs `cross`, and the identification and suffering passages
+in Cyril’s second letter together need `passion`.
+
+The distinction between the two passages in the letter matters
+when we turn to divine suffering. Only the suffering passage
+denies it. Withdrawing the identification therefore breaks the
+letter’s argument for human suffering but leaves that denial
 intact. No selection in this pool establishes the opposite of either
 signed conclusion.
 
-What would we lose by keeping only those three sets? Imagine an editor
-who omits Cyril’s grant of crucifixion but keeps his direct affirmation
-of suffering. Every selection of passages and rules still gives the
-same verdict on human suffering. Yet we have lost proof 2, the very
-argument that connects Cyril to Leo.
+We can see what the three sets leave out by allowing an editor to
+keep just one of Cyril’s two grants from the anathema. If the editor
+keeps only the direct affirmation, every selection of passages and
+rules still gives the same verdict on human suffering. Yet the
+abridged account gives us no way to tell that **Cyril and Leo
+both supply the premise of `cross`**.
 
-Omit the direct affirmation instead and the choice of rule begins to
+If the editor keeps only crucifixion, the choice of rule begins to
 matter even for Cyril. In a pool limited to the anathema and Leo’s
 letter, both witnesses now depend on `cross`. If we also read *dicitur*
 as mere report, Cyril’s second clause carries the whole argument.
@@ -240,19 +266,22 @@ python3.12 -B -m casaubon.provenance Cyril12 'suffered(word,human)' --limit 1
 python3.12 -B -m casaubon.provenance Cyril12 'suffered(word,human)' --limit 2 --compare 0 1
 ```
 
-At limit 1 the list shows only the direct proof and reads `TRUNCATED`.
-Look above it for `cross` in the graph. Limit 2 shows both proofs in
-full. They split at the conclusion and only the second needs a premise,
-yet both end at “Twelve Anathemas, 12”. Neither search finds a proof
-of `!suffered(word,human)`.
+The interpreter cites the anathema. At limit 1 the explorer
+shows the same direct proof, but `TRUNCATED` warns that the list is
+incomplete. The graph above it already shows `cross`. At limit 2 the
+comparison puts the direct grant and `cross` side by side at the
+conclusion. Only the second proof has a premise. Its source is again
+“Twelve Anathemas, 12”. Neither search finds a proof of
+`!suffered(word,human)`.
 
 ### Separate witnesses and hypothetical readings
 
-The first four queries give four proofs in the pool, two for Cyril’s
-anathema and one for each letter. The last two model *dicitur* as
-mere report by omitting `Leo28`, which has only one grant. For Leo
-alone this leaves `none`, the empty selection. The key `seven`
-selects the council set.
+The first query pools all three documents. The next three let us
+check which of the four proofs each document supplies on its own.
+The anathema supplies two and each letter supplies one. The last two
+queries model *dicitur* as mere report by omitting `Leo28`, which
+has only one grant. For Leo alone this leaves `none`, the empty
+selection. The key `seven` selects the council set.
 
 ```sh
 python3 -B -m casaubon.provenance Cyril12 Leo28 431 'suffered(word,human)'
@@ -275,9 +304,9 @@ python3.12 -B -m casaubon.provenance Cyril12 Leo28 431 'suffered(word,human)' --
 ### Dialogue and certificate
 
 The [original exchange](../../sources/04-ephesus/dialogue.txt) runs with
-`python3.12 -B -m casaubon run 04`. Lines 2, 15 and 16 suffice for C’s
+`python3.12 -B -m casaubon run 04`. Lines 2, 15, and 16 suffice for C’s
 judgment in a fresh [dialogue](../dialogues/README.md) with no initial
-documents, commitments or readings.
+documents, commitments, or readings.
 
 ```text
 C uses 431
@@ -353,8 +382,13 @@ python3.12 -B -m casaubon.provenance 431 1994 'theotokos(mary)' --compare 3 4
 python3.12 -B -m casaubon.provenance 431 Nestorius '!suffered(word,divine)' --compare 0 1 --json
 ```
 
-Look for the change of witness at path `0` for crucifixion and at
-path `1` for `god(word)` in the title comparison. The last command
+In the first comparison the `root` row reads `same rule`. Both
+proofs end in `cross`. The row marked `first difference` tells us
+what changed. At path `0`, the sole premise `crucified(word,human)`
+has `[0] Cyril12` on the left and `[1] Leo28` on the right.
+
+In the third comparison the witness changes at path `1`, the second
+premise of `title`, `god(word)`. The last command
 compares two direct denials in the [case mapping](../../sources/04-ephesus/case.json),
 from 431 at “Cyril II, suffering” and Nestorius at “Reply on
 impassibility and the Marian title”.
@@ -374,10 +408,9 @@ step on each side. The graph above the table gives each rule’s reason.
 | left only / right only | Below a split, this subproof occurs on just one side. |
 | shared elsewhere | Below a split, the same complete subproof also occurs in the other tree. Each occurrence keeps its own path. |
 
-In the first comparison the two uses of `cross` share a row. In the
-second, `passion` and `cross` split at the conclusion. Their first
-premises occupy the same path but ask for different things, identity
-and crucifixion. After a split the table therefore gives descendants
+In the second comparison `passion` and `cross` split at the conclusion.
+At path `0`, `passion` requires personal identity and `cross` requires
+crucifixion. After a split the table therefore gives descendants
 separate rows. A dash marks an unpaired cell and says nothing about
 derivability.
 
@@ -393,8 +426,8 @@ print(format_text({**report, "comparison": pair}))
 `compare_proofs(report, sign, left, right)` accepts either signed key in
 `report["signs"]` and leaves the report unchanged. Its result is the
 `comparison` object added by `--compare … --json`. It records the sign,
-two tree indices, that sign's `truncated` flag and ordered `rows`.
-Each row gives a path list (empty at the root), claim, relation and
+two tree indices, that sign's `truncated` flag, and ordered `rows`.
+Each row gives a path list (empty at the root), claim, relation, and
 `left` and `right` choice indices into `report["graph"][claim]`, or
 `null` for an unpaired cell.
 
@@ -417,7 +450,7 @@ print(format_text(report))
 
 Both displays show `[1] local · reader\ntrial`. A carriage return appears
 as `\r`, so CRLF gives `\r\n`. Other line boundaries recognized by Python’s
-`str.splitlines()` appear as hexadecimal escapes, including `\x85`, `\u2028`
+`str.splitlines()` appear as hexadecimal escapes, including `\x85`, `\u2028`,
 and `\u2029`. Literal backslashes stay visible unchanged, so a typed `\n`
 looks like an escaped newline. The graph and decoded JSON preserve the
 original string when that distinction matters.
@@ -456,7 +489,7 @@ At cap 4 the output reads `theotokos(mary) · 4 · TRUNCATED` and
 `!theotokos(mary) · 0`. At cap 5 both counts fit. JSON and
 `capped_proof_counts` map each sign to its `count` and `truncated`
 flag. The function takes the inputs of `explore` (signed query,
-documents and local origins) plus a positive integer `cap`. Since
+documents, and local origins) plus a positive integer `cap`. Since
 `--count-cap` displays no trees, it excludes `--limit` and `--compare`.
 
 ```python
@@ -536,7 +569,7 @@ assert surviving_proof_counts(union, grants={("Vincent14", "!fusion")}) == {
 `grants` selects exact (document key, signed claim) tuples and `rules`
 selects rule labels. Both are collections. Unmatched entries have no
 effect. Local assumptions remain available even if their origin text
-matches a document key. The trial leaves the registry, report and its
+matches a document key. The trial leaves the registry, report, and its
 original verdict unchanged.
 
 Withdrawal can only discard trees, so the complete acyclic graph for
@@ -551,6 +584,13 @@ can grow regardless of the display limit. These hypothetical counts
 have no Agda certificate.
 
 ### Find minimal passage and rule requirements
+
+To find out when the Word’s human suffering still follows, we let
+the reader choose whole passages and decide whether to use `cross`
+and `passion`. Even with just one tree on display, `proof_counts`
+counts all four proofs. The loop prints the three minimal selections.
+The empty permissions tuple `()` beside the anathema tells us that
+the passage suffices even if we decline both rules.
 
 ```python
 from casaubon.provenance import explore, minimal_requirements, proof_counts
@@ -580,7 +620,10 @@ An empty family `()` means the sign is unreachable. The family
 `(((), ()),)` contains one empty requirement, so the sign survives
 withdrawal of every optional input.
 
-Omit the second letter to compare just the two crucifixion witnesses.
+Omit Cyril’s second letter to compare just the two crucifixion
+witnesses. Keep `cross` optional in both trials. Change only whether
+the editor can withdraw one of the anathema’s grants while keeping
+the other.
 
 ```python
 from casaubon.provenance import explore, minimal_requirements
@@ -646,7 +689,7 @@ print(format_text(result))
 The document keys form an ordered sequence, and queries use explicit
 formulas after readings have been resolved. As in `Session.context`,
 `local` maps canonical signed literals to origin strings, one per literal.
-Omitting `local`, passing `None` or supplying an empty mapping adds no
+Omitting `local`, passing `None`, or supplying an empty mapping adds no
 assumptions. Any other non-mapping value, even an empty list, raises
 `ValueError`.
 
@@ -662,8 +705,8 @@ assert trial["!fusion"] == {"count": 0, "truncated": False}
 ```
 
 `build_graph` returns every reachable signed literal in dependency order.
-Each value lists alternative steps with `document`, `locator` and `url`,
-or `local`, or `rule`, `reason` and an ordered list of `premises` keys.
+Each value lists alternative steps with `document`, `locator`, and `url`,
+or `local`, or `rule`, `reason`, and an ordered list of `premises` keys.
 A rule is available exactly when every premise is reachable, including
 when its conclusion already has a grant. Cyclic dependencies raise
 `ValueError`.
