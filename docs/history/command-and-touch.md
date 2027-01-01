@@ -9,11 +9,9 @@ where Christians receive his flesh and blood. If the command
 alone restored the girl to life, what could her story tell them
 about the flesh they receive?
 
-For Maximus the Confessor, a later reader of Cyril, the difficulty
-lies in **one**. An *operation* here is an activity. Suppose the same
-divine power gives life through command and touch. In reaching for
-the girl Christ also acts as a human being. Does Cyril include that
-human act in the operation he calls one?
+Cyril needs the touch for his comparison. His later reader Maximus
+the Confessor has to explain how the two acts show **one** operation,
+or activity. Does it include the human act of reaching for the girl?
 
 On [Hans van Loon’s reading](https://doi.org/10.31802/BCA.2021.10.2.004),
 Maximus first takes Cyril to name the human and divine activities
@@ -24,16 +22,18 @@ credits Maximus in all four works with affirming both the life-giving
 touch and the human action of the hand. Even complete agreement
 about what caused the girl to rise would leave both histories possible.
 
-Maximus’s example of [iron burning in a fire](#iron-and-fire-about-640)
-helps explain how the hand could convey divine power. How far does
-that explanation help us read his list of [acts proper to “his essential
-activity”](#the-hardest-passage-642)? Even the clearest [later answer](#the-later-distinction-645-and-646648)
-about Cyril’s singular comes in a debate where Maximus [may be granting
-his opponent’s wording for argument’s sake](#how-much-does-the-reply-concede).
+The girl’s story and a second miracle at Nain help us see how
+Cyril might argue from a touch to a meal. Maximus’s example of
+[iron burning in a fire](#iron-and-fire-about-640) explains how the flesh
+can give life. His list of [acts proper to “his essential
+activity”](#the-hardest-passage-642) lets us ask where the human gesture
+belongs. To judge whether his [later account of the singular](#the-later-distinction-645-and-646648)
+marks a change, we need to ask [whether he accepts his opponent’s
+wording only for argument’s sake](#how-much-does-the-reply-concede).
 The [comparison of all four works](#which-inference-changes-the-comparison)
-asks where we can hear him explain that singular in his own words.
+shows which steps in the argument we supply ourselves.
 
-[Reception of the Fathers](reception.md) · [Reproduce the comparison](#reproducing-the-comparison)
+[How later readers appealed to the Fathers](reception.md) · [Reproduce the comparison](#reproducing-the-comparison)
 
 ## From the table to the miracle
 
@@ -87,22 +87,20 @@ he turns from Nain back to the table. The local summary gives the
 sequence of examples but leaves us unable to tell whether Cyril
 appeals to closer contact or to what the flesh already is.
 
-The sentence we do have in translation compares two ways of
-reaching the girl. For the miracle to illuminate the meal, the
-touch must have a share in giving life. Cyril could make that point
-without deciding how to describe the human movement of the hand.
-For Maximus that very movement needs an account.
+For the girl’s story to illuminate the meal, the touch must have
+a share in giving life. Cyril could make that point without
+explaining the human movement of the hand. For Maximus that very
+movement needs an account.
 
 ## What did Maximus take Cyril to mean?
 
-Maximus distinguishes what Christ does by virtue of being human
-from what he does by virtue of being divine. These are his **two
-natural activities**. The movement of the hand can reveal the
-human activity even if we attribute the girl’s recovery to divine
-power. That the hand itself gives life can in turn show us how
-closely the two activities are united. How much of what the gesture
-reveals does Maximus take Cyril to have named? I use *gloss* for
-an account of what Cyril’s singular expression names.
+Maximus distinguishes what Christ does as a human being from what
+he does as God. These are his **two natural activities**. Divine
+power may restore the girl to life while the movement of the hand
+reveals human activity. That the hand itself gives life can in turn
+show how closely the two activities are united. How much of what
+the gesture reveals does Maximus take Cyril to have named? I use
+*gloss* for an account of what Cyril’s singular expression names.
 
 The [local dossier](../../sources/_reception/command-and-touch.json)
 supplies the English sentence quoted above, editorial summaries of
@@ -219,22 +217,20 @@ humanity.
 
 In [*Opusculum* 8, PG 91, 109](https://migne.app/pg/91/opuscula/),
 Maximus again asks how the flesh can give life as a co-worker.
-This time the dossier’s summary supplies a third example. Maximus
-lists **walking** alongside touching and speaking among the flesh’s
-natural movements, then assigns the movement of hands and feet
-and the production of sound to its essential activity. Here the
-feminine *αὐτῆς* points directly to the flesh. Walking belongs
-readily beside the voice **as uttered** and the hand as it moves.
-It is hard to see how a step would belong in a list of ways to
-raise the girl.
+The dossier’s summary adds **walking** to touching and speaking
+among the flesh’s natural movements. On that account the feminine
+*αὐτῆς* refers to the flesh, and Maximus assigns the movement of
+hands and feet and the production of sound to the flesh’s own
+essential activity. Walking belongs readily beside the voice **as
+uttered** and the hand as it moves. It is hard to see how a step
+would belong in a list of ways to raise the girl.
 
-What persuades me in 8 also marks the limit of the parallel. Only
-in 8 do we have both walking and a possessive pointing directly to
-the flesh. I lean toward the bodily reading, but if the continuous
-argument in 7 grouped voice with touch specifically for its efficacy,
-I would reconsider. As it stands, I would cite the list for the
-human act of uttering the command and look elsewhere for an account
-of what made the command effective.
+Only in 8 do we have this combination of walking and a possessive
+referring to the flesh. On the strength of the parallel I would
+cite the list in 7 for the human act of uttering the command and
+look elsewhere for an account of what made it effective. I would
+reconsider if the continuous argument in 7 grouped voice with
+touch specifically for its efficacy.
 
 Even readers who accept the parallel may give different weight
 to *κυρίως*, “properly,” and to the subsequent statement that
@@ -308,20 +304,20 @@ premises recur. We begin without any such additions.
 | The singular denotes the activities in union | Open | Open | Open | Open |
 | The singular denotes the divine activity alone | Open | Open | Yes | Yes |
 
-The first two rows might seem to ask twice whether the touch
-worked. In 7 the co-worker clause answers the first question even
-before we decide what voice and touch have in common. The second
+In 7 the co-worker clause credits the touch with giving life.
+Whether the same divine power works through touch and command
 remains **open** because the selected clauses and rules give grounds
-neither to affirm nor to deny identity of power. The iron supplies
-that argument in 8. Yet the two early columns end alike.
+neither to affirm nor to deny it. The iron supplies that argument
+in 8. Yet even there the last two rows leave us without a gloss.
 
-To get van Loon’s early gloss in both columns we need only take
-the lesson about union to fix the referent (`lesson-as-referent`).
-The later gloss already stands. Continuity asks more of the reader.
-Hearing the miraculous command in the list of proper acts
-(`essential-is-divine`) fills the gap in the second row. To reach
-the sixth in either early work we must also let the cause of the
-miracle determine what Cyril names (`power-as-referent`).
+For van Loon’s early gloss we can start from what the two works
+share in the fourth row. We need only take the lesson about union
+to fix the referent (`lesson-as-referent`). The later gloss already
+stands. For continuity we must first close the gap in the second
+row by reading the voice in 7 as the efficacious command
+(`essential-is-divine`). To reach the sixth row in both early works
+we must also let the cause of the miracle determine what Cyril
+names (`power-as-referent`).
 
 A reader could take both routes. The comparison records the grounds
 for each gloss separately, so support for one supplies no denial of
@@ -332,12 +328,11 @@ The clash belongs to the editor’s combined assumptions.
 
 ### Did Maximus return to an earlier position?
 
-On the dossier’s dates, grounds for one divine power appear in 8,
-disappear in 7 and return in the reply to Pyrrhus. Put 7 first and
-the grounds appear in 8 and persist through both later works. Either
-way the work immediately following 7 supplies what 7 lacks. Only
-the first sequence suggests a return, and neither gives Maximus
-a denial to retract.
+On the dossier’s dates the gap in 7 looks like an interruption.
+We have grounds for one divine power in 8 and again in the reply
+to Pyrrhus. Put 7 first and those grounds appear in 8 and persist
+through both later works. Only the first sequence suggests a return,
+and neither gives Maximus a denial to retract.
 
 This reversal tests the contribution of the dates without proposing
 new ones. Both early works still precede the *Disputation*, which
@@ -350,23 +345,18 @@ under every permutation of a group precisely when all its members
 give the same answer. Exchanging any two unequal answers proves
 necessity, and exchanging equal answers leaves every position intact.
 
-Five of the six rows pass this test. Only the evidence for one
-divine power changes places. In particular, both early works teach
-union and both leave the joint gloss open. Taking the lesson to
-fix the referent therefore supplies that gloss in either order.
-To establish a change of mind we would still need evidence that
-Maximus abandoned it. An explicit reconsideration in the reply at
-344A–345C would carry that weight. His objection to one activity
-natural to both natures leaves room for two distinct activities
-exercised together.
+Five of the six rows pass this test. In particular, taking the
+lesson about union to fix the referent gives us the joint gloss
+in either order. To establish a change of mind we would still need
+evidence that Maximus abandoned it. An explicit reconsideration in
+the reply at 344A–345C would carry that weight.
 
-What gives the appearance of an interruption, then, is our willingness
-to identify the power in the iron analogy at 101A–D while reserving
-judgment about the voice at 85D–88A. Read the voice as the efficacious
-command and the gap closes. Leave the gap and let power determine
-reference, and it spreads to the last row. Even the broad exclusion
-preserves a difference, with grounds on both sides in 8 and only an
-objection in 7. Why give the iron more weight than the voice?
+The one interruption depends on giving the iron at 101A–D more
+weight than the voice at 85D–88A. Reading the voice as the
+efficacious command closes the gap. If we leave it open and let
+power determine reference, the gap spreads to the last row. Even
+the broad exclusion preserves a difference, with grounds on both
+sides in 8 and only an objection in 7.
 
 ## What survives if the iron proves less?
 
@@ -569,42 +559,37 @@ reading of both early prohibitions.
 
 ### What would count as a change of gloss?
 
-“He shews that there was one kindred operation through both.”
-In Cyril’s commentary on John 6:53 (book IV, pp. 418–419 in the
-English translation), the word to watch for a change in Maximus’s
-reading is **both**. In *Opusculum* 7 (PG 91, 85C–88A) the two signs
-display different activities. In the reply to Pyrrhus they are two
-ways of giving life. If the list in 7 already pairs voice and touch
-for their efficacy, the later emphasis has an early precedent.
-Even on the bodily reading, cooperation could explain the miracle
-as consistently as the two comparisons with fire (101A–D and 124C–125C).
+We can now hold the explanation of the miracle fixed and ask what
+Maximus hears in the last word of Cyril’s sentence. In the English
+translation of the commentary on John 6:53 (book IV, pp. 418–419)
+Cyril writes “He shews that there was one kindred operation through both.”
+In *Opusculum* 7 (PG 91, 85C–88A) **both** signs matter because
+they display different activities. In the reply to Pyrrhus
+they are two ways of giving life. Reading the list in 7 for the
+efficacy of voice and touch would give that later emphasis an
+early precedent.
 
-To see whether a change of gloss survives that agreement, keep the
-bodily reading and grant both cooperation in 7 and the inference
-from the iron in 8. All four works now agree about the miracle and
-the human action of the hand. With the dossier’s later identifications
-accepted, just one further step gives van Loon’s early gloss. In each
-early work take the lesson about union to explain why Cyril **groups
+Suppose we keep the bodily reading. Cooperation in 7 can explain
+the miracle as well as the two comparisons with fire (101A–D and
+124C–125C). With the inference from the iron in 8 and the dossier’s
+later identifications in place, all four works agree about divine
+power and human action. One further step gives us van Loon’s early
+gloss. We take the lesson about union to explain why Cyril **groups
 the two activities under one expression**.
 
-That much evidence still leaves room for continuity. By the
+Does that leave room for the divine gloss too? By the
 [shared permissions argument](../research/theory.md#when-do-shared-permissions-force-a-clash),
-an inference allowed in one passage is available wherever its premises
-recur. Let the cause of the miracle determine the meaning of “one”
-and we can defend **both glosses in each early work**. Asking only
-whether the joint gloss has support would miss this overlap.
-Nor can we settle the matter by asking only whether divine reference
-remains open. A reader who suspends judgment on both early glosses
-can agree that it does.
+an inference is available wherever its premises recur. A reader
+who also lets the cause of the miracle determine the meaning of
+“one” can defend **both glosses in each early work**.
 
-Since both early works now attest the same power and teach union,
-the two inferences are available in either. We need **both questions
-in just one early work** to distinguish the proposed change from
-these two rivals. Support for the joint gloss rules out suspension,
-while the absence of support for the divine gloss rules out overlap.
-The proposed history makes a claim about all four works. It calls
-for support for the joint gloss alone in each early work and for
-the divine gloss alone in each later one.
+Since both early works teach union and attest the same power, we
+can distinguish the proposed change from its rivals by asking about
+**both glosses in just one early work**. Support for the joint gloss
+rules out suspension of judgment. Lack of support for the divine
+gloss rules out overlap. The full historical claim requires the
+joint gloss alone in each early work and the divine gloss alone
+in each later one.
 
 Even that pattern falls short of repudiation. Reading the early
 prohibitions broadly could yield a denial of divine reference.
