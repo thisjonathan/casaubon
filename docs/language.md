@@ -3,10 +3,11 @@
 [Research guides](README.md) · [Theological glossary](glossary/theology.md) · [Historical sequence](history.md) · [Python](../casaubon/README.md)
 
 Can someone who speaks of Christ’s “one nature” also affirm that
-he has two natures, human and divine? If “one” gives an exact count,
-the two claims contradict each other. But if “one” describes the
-union of Christ’s humanity and divinity, we still need to ask
-whether the speaker thinks we can distinguish the two.
+he has two natures, human and divine? If both phrases give exact
+counts of the same thing, the claims contradict each other. But
+if “one” describes the union of Christ’s humanity and divinity,
+we still need to ask whether the speaker thinks we can distinguish
+the two.
 
 To test either **reading** against a passage, we need to say what
 we think the speaker is claiming. Even when we are sure the speaker
@@ -22,9 +23,9 @@ each source.
 | [Nature at Constantinople II](studies/06-one-nature.md) | `one nature`, `one incarnate nature` | Does “one” describe a union, imply fusion or give a number? |
 | [Will at Constantinople III and Cairo](studies/07-wills.md) | `one will`, `two wills` | Are we counting natural faculties or the will of the acting subject? |
 
-At Alexandria the speakers themselves explained how they could
-accept each other’s answers. Those who spoke of one *hypostasis*
-meant the divine essence, while those who spoke of three counted
+In the account of the meeting at Alexandria, each party accepted
+the other’s explanation of *hypostasis*. Those who said “one”
+meant the divine essence, while those who said “three” counted
 the persons who share it. Whether “one will” excludes “two wills”
 likewise depends on what each speaker counts. With “one nature”
 we first have to decide whether the speaker is counting at all.
@@ -32,9 +33,11 @@ we first have to decide whether the speaker is counting at all.
 ## What does “one nature” mean?
 
 In the [dialogue on Constantinople II](../sources/06-one-nature/dialogue.txt),
-three readers share the same evidence. When A first asks about
-“one nature”, Casaubon answers `AMBIGUOUS`. Even the fuller phrase
-“one incarnate nature” leaves A with three readings to choose from.
+three readers put different questions to the same evidence.
+When A first asks about “one nature”, Casaubon answers
+`AMBIGUOUS`. Even the fuller phrase “one incarnate nature”
+allows three readings. Each reader can choose which claim to
+test without committing to it.
 
 A takes the phrase to affirm the union of humanity and divinity
 without blending the two or dividing Christ into two subjects,
@@ -43,16 +46,26 @@ same words a claim that humanity and divinity have blended beyond
 distinction. Casaubon calls this *fusion*. C takes the shorter
 phrase, “one nature”, as an exact count.
 
-Since A and B ask their questions in exactly the same words,
-we need a way to tell them apart. Casaubon writes down the claim
-each reader wants to test, `united` for A and `fusion` for B.
-Only C’s claim needs a place for a number. In `count(natures,one)`
-we can see at once what C counts and what total C gives.
+Could A and B both settle their questions by citing anathemas
+7–8? The editors take these passages to rule out fusion, which
+answers B directly. For A, it matters whether the council itself
+affirms the union or merely reports the formula
+“one incarnate nature” to reject an inference drawn from it.
+The editors look to anathemas 4–5 for both the affirmation of
+union and the denial of division. On this reading A needs both
+groups of anathemas.
 
-Chalcedon’s final confession offers a useful comparison because it
-gives the number of natures alongside the qualifications on their
-union. Each council’s column tests the three claims against the
-selected passages of that council alone.
+The difference between `union` and `united` records that step.
+The editors take `union` and `!divided` from 4–5, using `!` to
+mark a denial. Adding `!fusion` from 7–8 gives Casaubon all
+three premises for A’s conclusion, `united`. The same denial
+that completes A’s argument directly opposes B’s claim, `fusion`.
+Neither argument needs a count.
+
+At Chalcedon the editors find all three premises in the final
+confession, alongside the count of two natures. Each column
+below tests the same three readings against the selected passages
+of one council alone.
 
 | Reading | Claim | Chalcedon (`451`) | Constantinople II (`553`) |
 | --- | --- | --- | --- |
@@ -60,21 +73,15 @@ selected passages of that council alone.
 | Fusion | `fusion` | OPPOSED | OPPOSED |
 | Exactly one nature | `count(natures,one)` | OPPOSED | OPPOSED |
 
-The denial of fusion helps A and defeats B. In Casaubon the mark
-`!` records a denial, so `!fusion` directly opposes B’s claim.
-A needs that same denial along with an affirmation of union
-(`union`) and a denial of division (`!divided`). Together these
-three premises establish `united` without specifying a number.
-
-C could accept all three premises and still face an objection.
-On the editors’ reading, each council counts two natures
-(`count(natures,two)`). A can accept that count because A uses
-*one* to describe how the two are united. For C, accepting it
-would mean giving two different totals for the same thing. So
-although the last two rows both read OPPOSED, only the last turns
-on the numeral. The agreement between
-the columns leaves open which sense of the phrase a historical
-speaker intended.
+B and C both get OPPOSED, but only C’s answer turns on the
+numeral. The editors take anathemas 7–8, like Chalcedon’s final
+confession, to count two distinguishable natures
+(`count(natures,two)`). C could accept all three premises of A’s
+argument and still have to explain how the same natures could
+number exactly one (`count(natures,one)`). A can accept the count
+of two because A uses *one* to describe how the two are united.
+Which sense a historical speaker intended remains a question
+for the texts.
 
 **Reproduction**
 
