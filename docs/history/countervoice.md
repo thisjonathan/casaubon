@@ -1,36 +1,39 @@
 # Did the opponents also say that God once lacked truth?
 
-Twice in *Against the Arians* I, Athanasius quotes the same words
-about the Son of God, *οὐκ ἦν ὁ Υἱὸς πρὶν γεννηθῇ* (“the Son was not
-before he was begotten”). The second time, another negative follows,
+In *Against the Arians* [I §20](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L931-L936)
+Athanasius uses *οὐκ ἦν* twice in a single sentence. He begins with
+a claim about the Son of God, *οὐκ ἦν ὁ Υἱὸς πρὶν γεννηθῇ* (“the Son was not
+before he was begotten”). When the verb recurs, its subject is truth,
 *οὐκ ἦν ἀεὶ ἐν τῷ Θεῷ ἡ ἀλήθεια* (“truth was not always in God”).
 How far does the opponent’s voice carry?
 
-In [I §20](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L931-L936)
-*Εἰ γὰρ* (“for if”) stands outside the opening quotation mark.
-The edition closes the quotation just before the words about truth.
-Even without the marks we can see how the clauses fit together.
-Athanasius identifies the truth always present in the Father with
-the Son. If the Son was ever absent, then for that interval God
-lacked truth.
+Bright’s edition puts *Εἰ γὰρ* (“for if”) just outside the opening
+quotation mark and closes the quotation after “begotten”. Even
+without the marks, the “if” makes the Son’s absence the condition
+and the absence of truth the consequence. The grammar alone cannot
+tell us whether the opponents conceded both points.
 
-Does Athanasius draw that consequence himself, or did his opponents
-concede both points? The earlier passage gives us a way to tell.
+Athanasius quotes the same words about the Son earlier in the
+oration. There we can hear the difference between an answer he
+presses his opponents to give and one he says they gave in writing.
 
 ## What does he say they wrote?
 
 In [I §11](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L518-L525)
-the edition puts quotation marks even around an answer Athanasius
-presses his opponents to give. They must admit, he argues, a time
-before the Word, his name for the Son. Here *ἀνάγκη* (“it is necessary”)
-governs *λέγειν* (“to say”). A few lines later he introduces the
-clause about the Son’s absence with *γράφοντες εἰρήκατε* (“you said in writing”).
+Bright puts quotation marks around both answers. To tell them
+apart we need the words that introduce each one. Where *ἀνάγκη*
+(“it is necessary”) governs *λέγειν* (“to say”), Athanasius argues
+that his opponents must admit a time before the Word, his name for
+the Son. A few lines later he introduces the clause about the Son’s
+absence before begetting with *γράφοντες εἰρήκατε* (“you said in writing”).
 Here Athanasius claims to report their own words.
 
 Across the page break Athanasius adds *ταὐτόν ἐστι λέγειν ὑμᾶς*
 (“it amounts to your saying the same thing”). He takes their words
-to mean “there once was when he was not.” We can accept his report
-of what they wrote and still dispute his inference about time.
+to mean “there once was when he was not.” What he supplies here
+is the equivalence. We can accept his report of what they wrote
+and still dispute whether “before” commits them to a time without
+the Son.
 
 The plural “you” takes us only so far. The XML preserves a marginal
 note beside the report (“De Syn. 17.”) that the reading text omits.
@@ -38,13 +41,18 @@ Neither verb nor note identifies a verbatim extract from Arius’s letter.
 
 ## Who refuses the consequence?
 
-In §20 no such report introduces the words about truth. Instead
-they complete the thought begun with “if” and draw an immediate reply,
-*Ἀλλὰ τοῦτο λέγειν οὐ θέμις* (“but it is wrong to say this”).
-I take *τοῦτο* (“this”) to refer to the consequence Athanasius has
-just drawn. He might be objecting only to the propriety of **saying**
-it. What warrants a denial is the reason he gives,
-*ἦν ἀεὶ ἐν αὐτῷ ἡ ἀλήθεια* (“truth was always in him”).
+In §20 no such report introduces the words about truth. As soon
+as the sentence ends, Athanasius objects, *Ἀλλὰ τοῦτο λέγειν οὐ θέμις*
+(“but it is wrong to say this”). I take *τοῦτο* (“this”) to refer
+to the consequence. Even so, he might be objecting only to the
+propriety of **saying** it.
+
+What warrants a denial is the reason he gives. To “truth was not always
+in God” he answers *ἦν ἀεὶ ἐν αὐτῷ ἡ ἀλήθεια* (“truth was always in him”).
+“Him” refers to the Father. The relative clause that follows explains
+the change of subject in the conditional, for Athanasius identifies
+the truth always present in the Father with the Son. If the Son was
+ever absent, then for that interval God lacked truth.
 
 An index of speakers would quite properly list “truth was not always
 in God” under Athanasius. Treat that entry as assent and we have
@@ -59,15 +67,21 @@ with affirming P. In §20 he quotes P as a condition [1105:1140]
 and presses Q upon them [1143:1173]. Neither act adds a commitment.
 Even if we give the quoted words to the opponents, without §11
 we lose the evidence here that they affirmed P. Likewise, without
-the reply [1175:1249] we lose Athanasius’s denial of Q. I record
-no separate denial of P by reasoning backwards.
+the reply [1175:1249] we lose Athanasius’s denial of Q. That
+excerpt ends at “truth was always in him”, just short of the
+identification that explains why Q follows for Athanasius.
+I record no separate denial of P by reasoning backwards.
 
-A report that the opponents **wrote** Q, like the one we have for P,
-would favour the rival reading. We would then have their affirmation
-of Q alongside Athanasius’s denial. Giving them just the reply would
-instead leave them denying Q and Athanasius without a recorded answer.
-Nothing marks a change of speaker there. The switch tests what
-even a full citation can lose.
+If the opponents conceded both points, Athanasius could still
+reply exactly as he does. On that reading we would record their
+affirmation of Q alongside his denial. A report that they **wrote**
+Q, like the one we have for P, would favour this reading. His
+refusal tells us where he stands, but leaves us without their answer.
+
+Suppose instead we give the opponents just the reply. They would
+then deny Q and Athanasius would have no recorded answer. Nothing
+marks a change of speaker there. The switch tests what even a full
+citation can lose.
 
 With the names erased, both versions of the reply give one denial
 at precisely the same place. No reader of that record alone can
@@ -89,7 +103,9 @@ In [arius-before](../../sources/catalog.json#L18-L31), Arius to Eusebius
 of Nicomedia §4, opening clause
 ([Urkunde 1, Theodoret column](https://www.fourthcentury.com/urkunde-1/)),
 *πρὶν γεννηθῇ* leads into a list of alternatives before the final
-*οὐκ ἦν*. Here [Arius speaks for himself](../../sources/01-nicaea/README.md).
+*οὐκ ἦν*. The [case notes](../../sources/01-nicaea/README.md) place
+the end of Arius’s report of his opponent’s teaching earlier in
+the letter. On that reading Arius now speaks for himself.
 Taking the first alternative, begetting, gives `Arius` the direct
 affirmation `priorabsence(word)`. The claim already includes the absence.
 
