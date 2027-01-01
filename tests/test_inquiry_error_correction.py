@@ -173,11 +173,6 @@ class ErrorCorrectionTests(unittest.TestCase):
             self.assertIn("**one answer**", section)
             self.assertIn("**zero blocks**", section)
             self.assertIn("All 22 single-block erasures", section)
-        with self.subTest(guide="README.md"):
-            summary = " ".join(index.split())
-            self.assertIn(witness, summary)
-            self.assertIn("44 answers have distance 4 and correction radius 1", summary)
-            self.assertIn("22 document pairs have distance 2 and correction radius 0", summary)
 
     def test_withholding_vincents_denial(self):
         grants = set(DOCS["Vincent14"].claims)

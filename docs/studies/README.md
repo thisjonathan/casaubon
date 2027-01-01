@@ -2,60 +2,11 @@
 
 [Theological glossary](../glossary/theology.md) · [Historical sequence](../history.md) · [The type system](../language.md) · [Tools by task](../README.md#tools-by-task)
 
-The studies begin with a difficulty familiar to anyone who has
-tried to quote an ancient author fairly. Before we can say what a
-sentence commits its author to, we need to know who is speaking,
-what the words mean in that exchange, and how much of the exchange
-belongs in the quotation.
-
-The distinction between speakers matters even in a two-verse story.
-In [Genesis 1:26–27](../history/README.md#why-would-one-maker-say-let-us)
-God says “let us make a human being,” yet the narrator says “and he
-created.” At [Babel](../history/babel.md#which-verb-does-the-reader-choose)
-the narrator has already said “he descended” when God says “let us
-descend” (Genesis 11:5–7). In either order, the plural belongs to
-an invitation and the singular to an account of what happened.
-Can we count those who acted by counting those invited?
-
-**Whose claim is it?** In Genesis we can tell when the narrator
-speaks and when God does. In [the dispute at Nicaea](01-nicaea.md#the-voice-in-the-anathema),
-Arius and the bishops use the very same words, *οὐκ ἦν* (“he was not”).
-A reader who quotes just those words could easily mistake a
-condemnation for an agreement. The [worked proof](#route-1-from-greek-to-a-certificate)
-turns from the words the bishops condemn to a phrase they use on
-their own account. What do they deny by saying “not made”?
-
-**What does the plural count?** A shared phrase can hide a
-disagreement. At [Alexandria](02-hypostasis.md#362--athanasius-and-the-alexandrian-synod)
-in 362 the bishops faced the opposite difficulty. Two groups
-appeared to contradict each other over the number of *hypostases*.
-The bishops could ask the speakers what they were counting.
-According to Athanasius, those
-who spoke of “one” *hypostasis* meant the divine essence shared by
-Father, Son, and Spirit. Those who spoke of “three” counted the persons
-themselves. Had both counted essences, their answers would have
-conflicted. On this reading we need the second group’s explanation
-to learn how many persons there are.
-
-**What did the visitors hear?** At Alexandria the parties heard
-each other’s explanations. In the account of [*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear)
-used here, the audience changes in the course of the exchange.
-Rabbi Samlai answers the suggestion of several gods by pointing to
-the singular verb and possessive in Genesis 1:27. Why, then, “let us
-make”? Only after the visitors leave does he tell his students that
-a man, a woman, and the divine presence share in the generation of
-Adam and Eve’s descendants. Unless the invitation looks ahead to
-those births, the plural at the creation of the first pair still
-needs explaining.
-
-Even if the invitation does look ahead, we would misrepresent
-the answer the visitors heard if we included the explanation
-Samlai gave his students. The same danger arises when we piece
-together an argument from the words of two speakers. In
-[Case 10](10-premises.md#where-the-speakers-need-each-other) each
-supplies part of an argument for calling Mary Mother of God.
-If we can prove the title from their combined testimony, could
-either speaker have proved it alone?
+The [introduction](../research/first-reading.md) follows three
+disputes from the speakers’ words to the claims we can reasonably
+attribute to them. Here each question leads to a particular exchange.
+The [first reading route](#route-1-from-greek-to-a-certificate)
+traces a claim from the Greek to a formal proof.
 
 ## Studies by question
 
@@ -98,6 +49,23 @@ may well have answered the question elsewhere.
 
 * [10 Distributed premises](10-premises.md) · Working without documents, two invented speakers can prove Mary’s title *Theotokos* (Mother of God) only together. At which step do they first need each other?
 * [11 Counterpositions](11-counterpositions.md) · Ten trial objections produce clashes with earlier witnesses. Only Prior’s objection draws on a mapped rival letter. A clash alone cannot establish attribution.
+
+## Where does the argument begin and end?
+
+The same problem arises in quite different sources. To distinguish
+[the voice in an anathema](01-nicaea.md#the-voice-in-the-anathema)
+from a speaker’s own profession, we need to read past the disputed
+words. At [Alexandria](02-hypostasis.md#362--athanasius-and-the-alexandrian-synod)
+we need the speakers’ replies. Yet reading on can also give us
+evidence that the original audience lacked.
+
+The [history of the divine plural](../history/README.md#why-would-one-maker-say-let-us)
+offers two ways to explore that risk. Which part of the argument
+[did the visitors hear](../history/divine-plurals.md#what-did-the-visitors-hear)?
+At Babel, [which verb did the commentator choose](../history/babel.md#which-verb-does-the-reader-choose)?
+The [dialogue with divided premises](10-premises.md#where-the-speakers-need-each-other)
+shows how to locate the first step that draws on two different
+sources of evidence.
 
 ## Three reading routes
 

@@ -23,9 +23,9 @@ class ProductRetractTests(unittest.TestCase):
         self.assertIn("\n### Can the diagonal still pair the two assignments?\n", article)
 
     def test_overview_links_existence_to_the_inherited_projections(self):
-        overview = Path(__file__).resolve().parents[1] / "README.md"
+        overview = Path(__file__).resolve().parents[1] / "docs/README.md"
         text = " ".join(overview.read_text(encoding="utf-8").split())
-        self.assertIn("(docs/laws/Patterns.md#can-the-diagonal-still-pair-the-two-assignments)", text)
+        self.assertIn("(laws/Patterns.md#can-the-diagonal-still-pair-the-two-assignments)", text)
         self.assertNotIn("can lose uniqueness of the maps", text)
 
     def test_two_leaf_folds(self):

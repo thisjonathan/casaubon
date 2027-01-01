@@ -1,4 +1,4 @@
-"""Follow the opening comparison in the research guide."""
+"""Follow the comparisons in the research guide."""
 import unittest
 
 from casaubon import dialogue, standpoints, theory
@@ -10,8 +10,7 @@ class GroundsDistinctions(unittest.TestCase):
     def test_reading_route(self):
         guide = ROOT / "docs/research/README.md"
         self.assertTrue(guide.is_file())
-        opening = guide.read_text(encoding="utf-8").split(
-            "## What can a reader recover from a damaged record?", 1)[0]
+        links = guide.read_text(encoding="utf-8")
         for target in (
             "../atlas.html",
             "../visualize.md#from-the-passage-to-a-comparison",
@@ -21,8 +20,9 @@ class GroundsDistinctions(unittest.TestCase):
             "theory.md#what-if-the-inference-itself-is-in-dispute",
             "reading-test.md",
         ):
-            self.assertIn(f"]({target})", opening)
-        self.assertIn("Record only crucifixion", opening)
+            self.assertIn(f"]({target})", links)
+        atlas = ROOT / "docs/atlas.html"
+        self.assertIn("Record only crucifixion", atlas.read_text(encoding="utf-8"))
 
     def test_what_survives_abbreviation(self):
         p = "suffered(word,human)"

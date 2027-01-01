@@ -60,9 +60,13 @@ class PassionSources(unittest.TestCase):
                               certificate)
 
     def test_guide_inventory(self):
-        guide = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn(f"{len(CASES)} cases and {len(DOCS)} document keys", guide)
         index = (ROOT / "sources/README.md").read_text(encoding="utf-8")
+        self.assertEqual((len(CASES), len(DOCS)), (13, 22))
+        for case in CASES.values():
+            entry, = [r for r in index.splitlines()
+                      if r.startswith("| [") and f"({case.name}/README.md)" in r.split("|")[1]]
+            for key in case.books:
+                self.assertIn(f"`{key}`", entry)
         row = next(line for line in index.splitlines() if "(04-ephesus/README.md)" in line)
         case = (CASES["04"].folder / "README.md").read_text(encoding="utf-8")
         for key in CASES["04"].books:

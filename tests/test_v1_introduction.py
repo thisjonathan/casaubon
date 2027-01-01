@@ -1,67 +1,65 @@
-"""Follow each reading route to its study and local evidence."""
+"""Exercise the worked disputes and the primary evidence behind the reading routes."""
 import json
 import re
 import unittest
 
+from casaubon import dialogue
 from casaubon.registry import ROOT
 
 
 class FirstReading(unittest.TestCase):
-    def test_studies_and_evidence(self):
-        guide = ROOT / "docs/research/first-reading.md"
-        self.assertTrue(guide.is_file(), guide)
-        sections = re.split(r"^## +", guide.read_text(encoding="utf-8"), flags=re.M)[1:]
-        greek = "sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml"
-        dossier = "sources/_reception/command-and-touch.json"
-        edition = "sources/_editions/alternative.json"
-        routes = [
-            ("docs/research/agreement-topology.md", {"cyril-cross": "Cyril12"}),
-            ("docs/history/gregory-and-vincent.md",
-             {"E04": "Gregory101", "vincent-union": "Vincent14"}),
-            ("docs/history/divine-plurals.md", {greek: 2}),
-            ("docs/history/command-and-touch.md", {dossier: 4}),
-            ("docs/research/editorial-invariance.md",
-             {"E06": "Gregory101", "E08": "553", "E12": "Gregory101",
-              edition: {"553", "Gregory101", "681", "1994"}}),
-        ]
-        self.assertEqual(len(sections), len(routes))
-        for section, (study, expected) in zip(sections, routes):
-            with self.subTest(study=study):
-                links = set()
-                evidence = {}
-                for href in re.findall(r"\]\(([^)]+)\)", section):
-                    name, _, anchor = href.partition("#")
-                    path = (guide.parent / name).resolve()
-                    self.assertTrue(path.is_relative_to(ROOT) and path.is_file(), href)
-                    target = path.relative_to(ROOT).as_posix()
-                    links.add(target)
-                    if not anchor and target not in (dossier, edition):
-                        continue
-                    content = path.read_text(encoding="utf-8")
-                    if target == dossier:
-                        record = json.loads(content)
-                        self.assertIn("one kindred operation", record["source"]["excerpt"])
-                        evidence[target] = len(record["acts"])
-                    elif target == edition:
-                        evidence[target] = set(json.loads(content))
-                    else:
-                        span = re.fullmatch(r"L(\d+)(?:-L(\d+))?", anchor)
-                        self.assertIsNotNone(span, href)
-                        start, end = int(span[1]), int(span[2] or span[1])
-                        lines = content.splitlines()
-                        self.assertTrue(1 <= start <= end <= len(lines), href)
-                        passage = "\n".join(lines[start - 1:end])
-                        if target == greek:
-                            evidence[target] = passage.count("ποιήσωμεν")
-                        elif target == "sources/12-gregory/dialogue.txt":
-                            self.assertEqual(passage.strip(), "Author ? suffered(word,human)")
-                        elif target == "docs/history/divine-plurals.md":
-                            self.assertIn("Genesis Rabbah 8.9", passage.replace("*", ""))
-                        elif path.suffix == ".json":
-                            row = json.loads(passage.rstrip(","))
-                            self.assertIn(row, json.loads(content))
-                            self.assertTrue(row["excerpt"] and row["url"] and row["locator"])
-                            evidence[row["id"]] = row["document"]
-                self.assertEqual(links & {page for page, _ in routes}, {study})
-                for key, value in expected.items():
-                    self.assertEqual(evidence.get(key), value, key)
+    def test_worked_disputes(self):
+        guide = (ROOT / "docs/research/first-reading.md").read_text(encoding="utf-8")
+        examples = dict(re.findall(
+            r"<!-- dialogue: (\w+) -->\s*```text\n(.*?)\n```", guide, re.S))
+
+        def answers(name, change=None):
+            session = dialogue.Session()
+            script = examples[name]
+            if change:
+                before, after = change
+                self.assertEqual(script.count(before), 1)
+                script = script.replace(before, after)
+            result = []
+            for line in script.splitlines():
+                session.turn(line)
+                if " ? " in line:
+                    result.append(session.samples[-1][:4])
+            return result
+
+        three = "count(hypostases,three)"
+        self.assertEqual(answers("alexandria"), [
+            ((), ("count(essences,one)",), three, "open"),
+            ((), ("count(essences,one)", three), three, "supported")])
+        self.assertEqual(answers("alexandria", ("essence", "person"))[-1],
+                         ((), ("count(hypostases,one)", three), three, "both"))
+        two = "count(naturalwills,two)"
+        self.assertEqual(answers("will"), [
+            (("681",), ("count(naturalwills,one)",), two, "both")])
+        personal = "count(personalwills,one)"
+        self.assertEqual(answers("will", ("read will natural", "read will personal")), [
+            (("681",), (personal,), two, "supported")])
+        self.assertEqual(dialogue.status(dialogue.close(["681"]), personal), "open")
+        claim = "priorabsence(word)"
+        self.assertEqual(answers("nicaea"), [
+            (("Arius",), (), claim, "supported"), (("325",), (), claim, "opposed"),
+            (("Arius", "325"), (), claim, "both")])
+
+    def test_local_evidence(self):
+        # Evidence follows the finding even when the short introduction changes.
+        def data(name):
+            return json.loads((ROOT / "sources" / name).read_text(encoding="utf-8"))
+
+        rows = data("catalog.json") + data("_editions/passages.json")
+        for key, document in {"cyril-cross": "Cyril12", "vincent-union": "Vincent14",
+                              "E04": "Gregory101", "E06": "Gregory101",
+                              "E08": "553", "E12": "Gregory101"}.items():
+            with self.subTest(key=key):
+                row, = [r for r in rows if r["id"] == key]
+                self.assertEqual(row["document"], document)
+                self.assertTrue(row["excerpt"] and row["url"] and row["locator"])
+        self.assertEqual(set(data("_editions/alternative.json")),
+                         {"553", "Gregory101", "681", "1994"})
+        dossier = data("_reception/command-and-touch.json")
+        self.assertIn("one kindred operation", dossier["source"]["excerpt"])
+        self.assertEqual(len(dossier["acts"]), 4)

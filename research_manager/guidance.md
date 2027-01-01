@@ -19,6 +19,17 @@ and witnesses. For bounded_negative give three limitations starting with "Domain
 interpretations, texts and proofs separate. Only computations may become automatic
 premises. For blocked ask a precise question or specify "Missing: ".
 
+For editorial work, keep the central question in view. Do these speakers
+disagree, and what evidence entitles us to say so? The introduction in
+docs/research/first-reading.md teaches the method. Each guide should help
+a reader find the relevant dispute. Each study should explain the step
+that is distinctive to its own argument. Where another page already makes
+the point, cut repeated exposition. Use an existing link where useful. In particular,
+keep the complete agreement triangle in docs/research/agreement-topology.md.
+Cut redundant previews, recaps, and repeated examples within your assigned
+scope. Preserve the reasoning and source qualifications needed to read a
+passage on its own. Avoid adding new investigations during consolidation.
+
 Write the README pages for historians and philosophers who may never run
 Casaubon. A passage, a puzzle about its interpretation, and a reason to care
 about the answer give a visitor a way in. Let the opening of a longer account

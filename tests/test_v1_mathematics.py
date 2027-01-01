@@ -3,12 +3,26 @@ from pathlib import Path
 import re
 import unittest
 
+from casaubon import registry, theory
+
 
 ROOT = Path(__file__).resolve().parents[1]
 ESSAY = ROOT / "docs/research/what-survives.md"
 
 
 class SummaryEvidence(unittest.TestCase):
+    def test_birth_on_common_premises(self):
+        birth = "born(word,mary,human)"
+        grants = {k: set(registry.DOCS[k].claims) for k in ("431", "451", "1994")}
+        original = grants["431"]
+        self.assertNotIn(birth, original)
+        explicit = original | {birth}
+        self.assertEqual(theory.closure(original), theory.closure(explicit))
+        for key, expected in (("451", (True, True)), ("1994", (False, True))):
+            with self.subTest(partner=key):
+                self.assertEqual(tuple(birth in theory.closure(record & grants[key])
+                                       for record in (original, explicit)), expected)
+
     def test_recovery_and_comparison_routes(self):
         self.assertTrue(ESSAY.is_file(), ESSAY)
         links = {}

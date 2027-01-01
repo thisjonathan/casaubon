@@ -1,4 +1,4 @@
-"""Check the paths offered before the numbered inventory."""
+"""Check paths between the numbered studies, essays, and proofs."""
 import re
 import unittest
 
@@ -18,10 +18,7 @@ class StudiesRoutesTests(unittest.TestCase):
     def test_from_genesis_to_first_cases_and_worked_proof(self):
         guide = ROOT / "docs/studies/README.md"
         text = guide.read_text(encoding="utf-8")
-        headings = sections(text)
-        self.assertIn("studies-by-question", headings)
-        opening = text[:headings["studies-by-question"]]
-        links = set(re.findall(r"\]\(([^)]+)\)", opening))
+        links = set(re.findall(r"\]\(([^)]+)\)", text))
         for target in (
             "../history/README.md#why-would-one-maker-say-let-us",
             "../history/babel.md#which-verb-does-the-reader-choose",

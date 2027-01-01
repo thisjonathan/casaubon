@@ -55,14 +55,13 @@ class MinimalPoolTests(unittest.TestCase):
             self.assertTrue(path.is_file(), path)
         section = paper.read_text(encoding="utf-8").partition(
             "## Which birth proof survives in the report?")[2].partition("\n## ")[0]
-        table = index.read_text(encoding="utf-8").partition(
-            "## Investigations")[2].strip().partition("\n\n")[0]
+        index_text = index.read_text(encoding="utf-8")
         with self.subTest(document="study"):
             self.assertIn("| Verdict | 8 |", section)
             self.assertIn("| Displayed birth route | 10 |", section)
             self.assertIn("| All available birth routes | 16 |", section)
         with self.subTest(document="investigations"):
-            self.assertRegex(table, r"\]\(minimal-pool\.md\).*8.*verdict.*10.*displayed"
+            self.assertRegex(index_text, r"\]\(minimal-pool\.md\).*8.*verdict.*10.*displayed"
                                     r".*16.*available.*test_inquiry_minimal_pool\.py")
 
     def test_positive_birth_routes(self):
@@ -167,9 +166,8 @@ class MinimalPoolTests(unittest.TestCase):
         paper = RESEARCH / "minimal-pool.md"
         self.assertTrue(paper.is_file(), "Missing case 10 message study")
         self.assertIn("\n".join(rows), paper.read_text(encoding="utf-8"))
-        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
-        table = index.partition("## Investigations")[2].strip().partition("\n\n")[0]
-        self.assertRegex(table, r"\]\(minimal-pool\.md\).*8.*16.*"
+        index_text = (RESEARCH / "README.md").read_text(encoding="utf-8")
+        self.assertRegex(index_text, r"\]\(minimal-pool\.md\).*8.*16.*"
                                 r"\(\.\./\.\./tests/test_inquiry_minimal_pool\.py\)")
 
     def test_two_open_answers_and_public_counts(self):
@@ -217,13 +215,12 @@ class MinimalPoolTests(unittest.TestCase):
             self.assertTrue(path.is_file(), path)
         section = paper.read_text(encoding="utf-8").partition(
             "## What if neither speaker can prove the title?")[2].partition("\n## ")[0]
-        table = index.read_text(encoding="utf-8").partition(
-            "## Investigations")[2].strip().partition("\n\n")[0]
+        index_text = index.read_text(encoding="utf-8")
         with self.subTest(document="study"):
             self.assertIn("| CID | 49 | 37 | 12 | 7 | 3 |", section)
             self.assertIn("| CIDW | 121 | 85 | 36 | 7 | 4 |", section)
         with self.subTest(document="investigations"):
-            self.assertRegex(table, r"\]\(minimal-pool\.md\).*both.*OPEN.*7.*public.*3.*CID.*4.*CIDW")
+            self.assertRegex(index_text, r"\]\(minimal-pool\.md\).*both.*OPEN.*7.*public.*3.*CID.*4.*CIDW")
 
     def test_equal_solo_verdicts_and_grant_counts_can_mislead(self):
         # C and I each contribute one grant, but only C completes ID.

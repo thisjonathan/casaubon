@@ -40,6 +40,7 @@ class StudyLinksTests(unittest.TestCase):
     def test_routes_distinguish_grants_from_inferences(self):
         guide = self.directory()
         front = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("](docs/studies/README.md)", front)
         routes = re.findall(r"^### (Route [^\n]+)\n(.*?)(?=^##|\Z)", guide, re.M | re.S)
         expected = [
             ("nicaea-son", "325", "!created(word)", True,
@@ -52,8 +53,6 @@ class StudyLinksTests(unittest.TestCase):
         self.assertEqual(len(routes), len(expected))
         for (heading, body), (pid, key, claim, direct, verdicts) in zip(routes, expected):
             with self.subTest(route=heading):
-                anchor = heading.lower().replace(" ", "-")
-                self.assertIn(f"](docs/studies/README.md#{anchor})", front)
                 query = re.search(r"^python3\.12 -B -m casaubon catalog '([^']+)'$", body, re.M)
                 self.assertIsNotNone(query)
                 phrase = query.group(1)
