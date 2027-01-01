@@ -8,23 +8,30 @@ report that he cannot decide?
 
 Much depends on what his colleague can add. Suppose she identifies
 the child with the Word, God’s Son, and affirms that the Word is
-divine. She needs just what he was about to leave out. If Mary bore
-that child, she bore the Word in his humanity. On the reading of
-Cyril’s Second letter to Nestorius explored in [case 10](../studies/10-premises.md),
+divine. She needs just what he was about to leave out. Once she
+knows that Mary bore the child, she can put the name *Word* where
+he said *child*. The mother is still Mary and the birth is still
+human. On the reading of Cyril’s Second letter to Nestorius
+explored in [case 10](../studies/10-premises.md),
 the title identifies whom Mary bore. Together the readers can justify it.
 
 Call the first reader A and his colleague B. If B could ask A,
 “Did Mary bear the child in his humanity?” a yes would settle the
 matter. Instead, each must send a listener one message before hearing
-the other. The listener **pools** their evidence, drawing conclusions
-from the two accounts together. How short can A make his report
+the other. Each follows a fixed code based on that reader’s evidence
+alone. The listener **pools** their evidence, drawing conclusions
+from the two accounts together. How much must A report
 when he has no idea which part of the argument B can supply?
 
-With three premises to choose from, each reader needs eight possible
-messages. Allowing a fourth, that Mary bore the Word in his humanity,
-doubles the number of possible positions but leaves the minimum at
-eight. The saving depends on whether the listener needs to know
-how the readers established the birth.
+Any one of the three premises might be the only one B lacks.
+To get the verdict right every time, the listener must therefore
+be able to tell exactly which of the three A accepts. That takes
+eight possible messages per speaker. Allowing a fourth premise,
+that Mary bore the Word in his humanity, doubles the number of
+possible positions. Eight messages still suffice if the listener
+needs to know only whether the title follows. Once the Word’s human
+birth is established, all that matters for that verdict is whether
+either reader affirms his divinity.
 
 ## Whom did Mary bear?
 
@@ -42,8 +49,12 @@ were not consulted externally.
 
 To reconstruct the affirmative argument, the editor draws on the
 wider account of the letter in [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
-We call a premise accepted directly a **grant**. A’s grant C says
-that Mary bore the child in his humanity, `born(child,mary,human)`.
+The editor attributes all three premises to Cyril’s letter. We
+divide them between two invented readers. A premise accepted
+directly is a **grant**.
+
+A’s grant C says that Mary bore the child in his humanity,
+`born(child,mary,human)`.
 B’s grants I and D identify the child with the Word,
 `sameperson(child,word)`, and affirm the Word’s divinity, `god(word)`.
 
@@ -99,20 +110,26 @@ pooled title OPEN again.
 
 ## Which private states can share a message?
 
-A partner can make **any one** of the three premises decisive.
-B did this for C by supplying I and D, which we write together as
-ID. A partner who grants CD leaves only the child’s identity in
-doubt, so the title turns on I. With CI in hand the partner needs
-only D, the Word’s divinity.
+Return to the two exchanges in which A grants either C or I.
+B has exactly the same evidence in both, so her code gives her
+the same message to send in either case.
+If A could use one message for C and I, the listener would receive
+identical messages in the two exchanges and would have to give the
+wrong verdict in one of them.
 
 Each speaker chooses a **private state**, the set of premises they
-grant, independently of the other. Either can grant nothing or repeat
-the other’s grants. So A might hold any of eight sets, ∅, C, I, D,
-CI, CD, ID or CID. Pick any two. They differ on at least one letter,
-and B can supply the other two while withholding that one. If A sent
-the same message for both sets, the listener would hear the same two
-messages whether the missing premise arrived or not. One answer
-would have to be wrong.
+grant, independently of the other. Either can grant nothing or
+repeat any of the other’s grants. A’s eight choices are ∅, C, I, D,
+CI, CD, ID and CID, where ID means I and D together.
+
+The freedom to repeat a grant lets B make **any one** of the three
+premises decisive. Take any two sets that differ over C and give
+B just ID. Even if the sets differ over I or D as well, B supplies
+both, so those differences cease to matter. The pool supports the
+title exactly when A supplies C. In the same way a partner with CD
+makes the answer turn on I, and one with CI makes it turn on D.
+Every pair of distinct sets differs on at least one of these
+three questions.
 
 With only seven messages, at least two of A’s eight sets would
 have to share one. Either speaker can play B’s part, so each needs
@@ -132,7 +149,9 @@ constraint even for speakers using different codes.
 Now allow a speaker to grant W directly. The local mapping of the
 Catholic–Assyrian declaration (`1994`) under
 [Union and Marian titles](../../sources/04-ephesus/case.json#L37-L48)
-includes both W and the title. Our hypothetical trial adds only W.
+includes both W and the title. Our hypothetical trial adds only W
+to the list of possible grants. Importing the whole declaration
+would settle the very question the listener is trying to answer.
 
 Whether A grants W or CI, B faces the same question, “Is the Word
 divine?” With D the title follows in either case, and without D
@@ -153,11 +172,13 @@ settled. It licenses no inference from W back to C or I. With two
 possibilities for D we still have eight messages, all necessary
 because the partners who forced the original eight can withhold W.
 
-Denial behaves differently. A partner granting CID without N can
-tell whether A grants N whatever else A says. The pool answers
-SUPPORTED without the denial and BOTH with it. Since the earlier
-partners can still detect every difference in support even when N
-is present, denial doubles the minimum. Each speaker needs four
+A denial of the title, N, cannot be absorbed into any of those
+reports. Give B the whole argument CID without N. Whatever else A
+grants, the pool answers SUPPORTED if A withholds N and BOTH if A
+grants it. Conversely, even when A denies the title, the earlier
+partners can still tell whether the proof succeeds. They now get
+BOTH where they got SUPPORTED and OPPOSED where they got OPEN.
+Denial therefore doubles the minimum. Each speaker needs four
 fixed yes-or-no answers, or bits, one for N and three for C, I and D
 after replacing W with CI.
 
@@ -176,19 +197,20 @@ premise decisive for the pool. So the minimum falls only to seven.
 | CID | 49 | 37 | 12 | 7 | 3 |
 | CIDW | 121 | 85 | 36 | 7 | 4 |
 
-Why does W raise the minimum only in the last column? Eleven private
-sets now leave the title open, but W, CW, IW and CIW all share a
-report with CI. What sets W apart is that it can do the work of CI
-**as a single grant**. Against D, W proves the title where C fails,
-even though both speakers in each exchange grant one premise and
-answer OPEN alone.
+Knowing the counts saves messages in both rows. Why does it save
+one fewer in the second? Of the eleven private sets that leave the
+title open there, W, CW, IW and CIW can all share a report with CI.
+What sets W apart is that it does the work of CI **as a single grant**.
+Against D, W proves the title where C fails, even though both
+speakers in each exchange grant one premise and answer OPEN alone.
 
 In the last column everyone knows both grant counts before the
 messages go out. We count distinct direct grants at each voice
 before drawing inferences. W counts once, CI twice, and a premise
-both speakers grant counts at each. A speaker can now send a
-position in a list specific to that count. The listener looks up
-both reports and checks for CID as before.
+both speakers grant counts at each. A speaker can now reuse the
+same message for a different purpose at each count. The listener
+knows which list of possibilities to consult and checks the two
+reports together for CID as before.
 
 With CID there are three possible reports apiece for one and two
 grants, and just one for none. With CIDW a single grant can mean
@@ -208,9 +230,11 @@ can take us outside the promise.
 
 One grant against two forces the full list. Among CI, CD and ID,
 only ID completes C, only CD completes I and only CI completes D.
-W succeeds with **both** CD and ID. That fourth possibility forces
-a fourth message for CIDW where three suffice for CID. The three
-columns remain distinct, with CW and IW repeating the CI column.
+W succeeds with **both** CD and ID because each supplies D. No
+other single grant succeeds with both. So even when A knows that B
+has exactly two grants, A still needs a fourth message for CIDW
+where three suffice for CID. The three columns remain distinct,
+with CW and IW repeating the CI column.
 Reversing the voices forces the same minimum for B.
 
 A listener who knows that A granted two premises might thus hear
