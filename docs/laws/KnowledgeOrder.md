@@ -1,31 +1,43 @@
 # Adding grants preserves signed evidence
 
-Why does Cyril of Alexandria call Mary *Theotokos*, Mother of God,
-if the birth he attributes to her was human? For Cyril the title
-depends on whom she bore. He identifies her child with the Word,
-the Son of God, and affirms that the Word is God. Suppose a reader
-keeps all three premises but objects to the title. What becomes of
-Cyril’s argument?
+At the close of his second letter to Nestorius, Cyril of Alexandria
+denies that the Word’s divinity took its beginning from Mary. How,
+then, can he call her *Theotokos*, Mother of God? On the reading we
+follow here, the title depends on whom she bore. Cyril attributes
+a human birth to Mary’s child, identifies the child with the Word,
+the Son of God, and affirms that the Word is God. He can therefore
+call Mary the mother of God without making her the source of divinity.
 
-The argument still works. What changes is whether the evidence speaks
-**only for** the title. Casaubon records affirmation and denial as
-separate *signs*. Each can be a premise or a conclusion. The objection
-changes **SUPPORTED** to **BOTH** by supplying the missing sign.
+Suppose a reader accepts all three premises and, for the sake of
+argument, denies the title. Has the reader found a flaw in Cyril’s
+argument? We can still take every step that led to the title. What
+we can no longer say is that the evidence speaks **only for** it.
+The reader has supplied the denial that was missing from our account
+of the letter.
 
-The **knowledge order** compares answers by asking which signs they
-contain. Write `v ⊑ w` if w retains every sign in v. **OPEN** comes
-first because neither sign follows from the selected premises and rules.
-For a question about the title, **SUPPORTED** has the affirmation alone
-and **OPPOSED** the denial alone. Neither includes the other, but each
-can gain the missing sign and become **BOTH**.
+Casaubon records affirmation and denial as separate *signs*. Either
+can be a premise or a conclusion. Asking which signs we can derive
+gives us a way to compare answers, the **knowledge order**. We write
+`v ⊑ w` if w retains every sign in v. The change from **SUPPORTED**
+to **BOTH** goes up in this order because we gain a denial and keep
+the affirmation. A change to **OPPOSED** would cost us the affirmation.
+Neither one-sided verdict includes the other. Both stand above **OPEN**,
+where neither sign follows from the selected premises and rules.
 
-Why must adding premises respect that order? Call each document or
-local assumption available to a reader a *grant*. In
+To see why adding premises under fixed rules preserves each sign,
+we first trace a single argument. The dispute over Christ’s will then
+shows how easily we can change the question while keeping its wording.
+When we come to compare letters, we will need to distinguish agreement
+on a conclusion from agreement on the premises that establish it.
+
+Call each document or local assumption available to a reader a *grant*.
+One document can supply several premises. In
 [KnowledgeOrder.agda](../../agda/KnowledgeOrder.agda), Γ and Δ are
 predicates describing access to grants before and after a change.
-For any grant g, `Inclusion Γ Δ` supplies a way to turn evidence of
-access in Γ into evidence of access in Δ, written `∀ {g} → Γ g → Δ g`.
-Different proofs of access may map to the same proof.
+For each grant g, `Inclusion Γ Δ` lets us turn evidence of access in Γ
+into evidence of access to **that same grant** in Δ. We write this
+as `∀ {g} → Γ g → Δ g`. Different proofs of access may map to the
+same proof.
 
 ```agda
 transport : ∀ {Γ Δ} → Inclusion Γ Δ → Transport Γ Δ
@@ -34,23 +46,28 @@ status-monotone-inclusion : ∀ {Γ Δ} (s : Signed) (v w : Verdict) →
                             Inclusion Γ Δ → Status Γ s v → Status Δ s w → v ⊑ w
 ```
 
-To replay a proof from Γ in Δ, `transport` uses inclusion at every
-starting assumption or book. Once the premises of a rule are available
-again, the rule gives the same conclusion. Repeating this up the proof
-tree covers every way of building a proof in [Councils](../../agda/Councils.agda).
-A new constructor there needs a corresponding case here.
+The first declaration tells us how to carry any derivation from Γ
+to Δ. At each leaf of the proof tree, inclusion gives us access to
+the book or local assumption used there. Once we have recovered the
+proofs of a rule’s premises, we can apply the same rule again. The
+induction behind `transport` covers every way of building a proof in
+[Councils](../../agda/Councils.agda). A new constructor there needs
+a corresponding case in the induction.
 
-The second declaration uses `status-monotone` to compare two supplied
-verdict certificates (`Status`) for **the same signed question under
-the same rules**. We can replay proofs of the question and its opposite.
-We cannot predict the later verdict from the earlier one alone. A
-certificate ruling out a denial on the old premises may fail as soon
-as the reader adds that denial.
+Why do we need a second declaration? A certificate of **SUPPORTED**
+does two jobs. It gives a proof of the claim and rules out every
+proof of its denial from the available grants. Only the first part
+is a derivation we can carry forward. To compare verdicts we supply
+two certificates (`Status`), one for each context, for **the same
+signed question under the same rules**. For each sign present in the
+first verdict, `status-monotone` carries its proof forward and uses
+the second certificate to show that the later verdict includes it.
+The earlier verdict alone cannot tell us which new signs will appear.
 
-In `KnowledgeOrder.Example` a reader grants directly that the Word
-suffered in his humanity. The inclusion `keep` retains that local grant
-when the reader adds its denial. The certificates `before` and `after`
-give the two ends of the comparison.
+In `KnowledgeOrder.Example` the reader grants directly that the Word
+suffered in his humanity. The certificate `before` rules out a denial
+on that grant alone. When the reader adds the denial, `keep` retains
+the original grant, so `after` can exhibit proofs of both signs.
 
 ```agda
 supported-to-both : supported ⊑ both
@@ -59,11 +76,20 @@ supported-to-both = status-monotone-inclusion question supported both keep befor
 
 ## Try a derived claim
 
-For Mary’s title the reader must recover an inference as well as its
-premises. In this hypothetical exchange, `use` makes Cyril’s letter
-available, `?` asks about the title and `-` commits A to its denial.
-The session starts empty in `python3.12 -B dialogue.py` at the repository
-root. The formulas are explicit, so no phrase readings are needed.
+For Mary’s title we have to recover two inferences. The
+[local mapping](../../sources/04-ephesus/case.json) for `431`,
+“Cyril II, union and birth”, gives us the three premises of the
+opening argument. From the child’s identity and his human birth,
+`birth` attributes that birth to the Word. The rule `title` combines
+this conclusion with the Word’s divinity to yield *Theotokos*.
+In `Example.transport-title` Agda checks by reduction that carrying
+this proof forward gives exactly the proof we would build by using
+the retained book grant at all three leaves.
+
+In this hypothetical exchange, `use` makes Cyril’s letter available,
+`?` asks about the title, and `-` commits A to its denial. The session
+starts empty in `python3.12 -B dialogue.py` at the repository root.
+The formulas are explicit, so no phrase readings are needed.
 
 ```text
 use 431
@@ -72,33 +98,33 @@ A - theotokos(mary)
 A ? theotokos(mary)
 ```
 
-The [local mapping](../../sources/04-ephesus/case.json) for `431`,
-“Cyril II, union and birth”, supplies all three premises. Because the
-child is the Word, `birth` attributes the child’s human birth to the
-Word. With the Word’s divinity, `title` then gives the affirmation.
-A’s first answer is **SUPPORTED** because neither the mapped letter
-nor any rule supplies the denial. In `Example.transport-title` Agda
-checks by reduction that all three leaves reuse the same book grant.
+We can now compare A’s two questions about the title. The first
+answer is **SUPPORTED** because neither the mapped letter nor any
+rule supplies a denial. The intervening **OPPOSED** answers a
+different question. The dialogue evaluates A’s proposed *denial*
+**before** adding it, when Cyril’s argument already counts against
+it. Once A commits,
+both the clash and the repeated question give **BOTH**.
 
-The dialogue evaluates A’s proposed denial **before** adding it. At
-that moment Cyril’s argument counts against the denial, hence **OPPOSED**.
-Once A commits, both the clash and the repeated question give **BOTH**.
-A alone supplies the denial. Cyril’s argument shows why that denial
-cannot establish that the title is impossible to derive.
+Could we cite Nestorius for A’s objection? In the
+[reply](../../sources/04-ephesus/README.md) as mapped under `Nestorius`,
+his preference for Mother of Christ gives us `christotokos(mary)`.
+It supplies no denial of *Theotokos*. If we replace `431` with the
+reply, we also lose the human birth premise needed for the title.
+The initial question is then **OPEN** in this fragment. We have
+withdrawn a grant, so inclusion no longer guarantees the old proof.
 
-Replacing `431` with the [reply](../../sources/04-ephesus/README.md)
-under `Nestorius` leaves the initial question **OPEN** in this fragment.
-The reply grants `christotokos(mary)` but lacks the required birth premise.
-Here a preference for another title supplies no denial. Replacement can
-lose grants, while a change of reading can change the question itself.
-Neither operation generally meets the theorem’s hypotheses.
+To judge whether Nestorius’s preference warrants a stronger inference,
+we must return to the letter. The forward calculation of closure and
+the backward construction of certificates share the same mapped inputs.
+Agda checks the general laws and the proofs in the contexts as
+emitted. It cannot tell us whether we transcribed
+the passage faithfully or chose the right premises. Nor do these proofs
+verify the translation of dialogue moves into contexts or establish
+that Python closure agrees with Agda derivability in general.
 
 Run `python3.12 -B -m unittest tests.test_law_knowledgeorder` for the trial
 and `agda --no-libraries All.agda` from the Agda directory for the proofs.
-Forward closure and backward certificates share the mapped inputs. Agda
-checks the emitted contexts and these general laws. The passage mapping,
-transcript elaboration and correspondence of Python closure to Agda
-derivability remain outside the proof.
 
 ## Can a new count change an old answer?
 
@@ -120,32 +146,29 @@ B uses 2014
 B ? one will
 ```
 
-Both transcripts give **AMBIGUOUS**, **OPPOSED**, **OPEN** and
-**SUPPORTED**. The first response asks for a reading. The
-[certificates](../../agda/Sessions.agda#L819-L908) cover the three
-questions whose meanings the speakers have settled.
+In both transcripts **AMBIGUOUS** asks A to specify what to count.
+The [certificates](../../agda/Sessions.agda#L819-L908) for the full
+dialogue cover the three later uses of the phrase. According to the
+[local notes](../../sources/07-wills/README.md) and
+[mapping](../../sources/07-wills/case.json), the
+[Exposition on natural volitions and action](https://www.papalencyclicals.net/councils/ecum06.htm)
+(`681`) counts two natural wills. That rules out one for A
+(**OPPOSED**) but leaves B’s personal count **OPEN** in this fragment.
+No evidence has gone missing. The speakers are counting different things.
 
-The [local notes](../../sources/07-wills/README.md) and
-[mapping](../../sources/07-wills/case.json) explain the difference
-between A and B. The [Exposition on natural volitions and action](https://www.papalencyclicals.net/councils/ecum06.htm)
-(`681`) counts two natural wills, ruling out one on A’s reading.
-Within that fragment neither sign follows for B’s personal count.
-Only B adds [Cairo §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5)
+B alone adds [Cairo §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5)
 (`2014`), which repeats the natural count and gives the acting subject
 one personal will. The linked editions were not consulted.
-
-Only B’s last two answers illustrate the knowledge order for a fixed
-question. The move from **OPEN** to **SUPPORTED** also shows why adding
-Cairo is not *conservative* over the whole registered language. A
-conservative addition would leave every old question unchanged, and
-B could already ask about a personal will before accepting Cairo.
+Only B’s two questions hold the reading fixed as the evidence grows.
+The change from **OPEN** to **SUPPORTED** respects the knowledge order,
+yet adding Cairo is not *conservative* over the whole registered
+language. A conservative addition would leave every old answer intact,
+and B could already ask about the personal count.
 
 ### Could an objection reverse B’s answer?
 
-Suppose B now grants two personal wills for argument’s sake. Two
-natural wills gave A **OPPOSED** on the question about one. B still
-has Cairo’s affirmation of one personal will. To see what difference
-that makes, continue the eight moves above.
+In this continuation B grants two personal wills for argument’s
+sake, first keeping Cairo and then withdrawing it.
 
 ```text
 B + count(personalwills,two)
@@ -155,12 +178,13 @@ B uses none
 B ? one will
 ```
 
-The [exact-count rule](../../casaubon/corpus.py) excludes one only
-when the two counts concern the same thing. B’s new grant therefore
-supplies the denial that the council’s natural count could never supply.
-Both the question about one personal will and its opposite receive
-**BOTH**. Only when B withdraws Cairo does the first answer become
-**OPPOSED**. The shared council clauses remain available throughout.
+Under the [exact-count rule](../../casaubon/corpus.py), a count of
+two excludes one only when the counts concern the same thing. B’s
+objection therefore supplies a denial of one personal will while
+Cairo still supplies the affirmation. The question and its opposite
+each receive **BOTH**. Withdrawing Cairo leaves the objection and
+the shared council clauses in place.
+Only then does the answer about one personal will become **OPPOSED**.
 
 **Every pair in the knowledge order occurs for this single question.**
 The [proof in `GrantTransitions`](../../agda/SignSymmetry.agda) keeps
