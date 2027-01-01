@@ -654,26 +654,44 @@ neither historical grants nor dialogue certificates.
 
 ## One theorem about all selections
 
-Fix the rules again and suppose we have saved the conclusions of
-each document. We can pool those lists and draw further inferences.
-When can we dispense with that last step? As in the study of
-[minimal supports](hidden-bridges.md), take each document as a whole
-fragment with all the grants the editor assigns it. A document
-*supplies* a sign if it grants it directly or can prove it alone.
+Suppose we have saved a complete list of conclusions for each
+document under the same rules. To find out whether a selection
+of documents warrants calling Mary *Theotokos*, Mother of God,
+the opening pooling law lets us combine their lists and apply the
+rules again. Could we simply check whether the title appears on
+at least one of the selected lists?
 
-Consider the last step to *Theotokos*. Suppose every supplier of
-the Word’s human birth already establishes the title. Whenever we
-find that birth in an individual list, we can find the title in
-the same list, even if we first noticed the evidence for divinity
-elsewhere. But what if we had to combine two lists to establish
-the birth itself? Then the supposition about suppliers of birth
-would tell us nothing about this pool.
+Imagine finding the child’s human birth in Cyril’s second letter
+and the Word’s divinity in another document. Do we need both
+documents? On the editor’s reading of the wider letter (`431`),
+Cyril identifies the child with the Word. We can therefore say
+that Mary bore the Word in his humanity. Since the letter also
+affirms the Word’s divinity on this reading, we can infer the title
+from the letter alone. The indexed excerpt by itself gives us only
+the denial that the Word’s divinity began with Mary.
 
-The **supplier hypothesis** closes that gap by making the same
-demand of **every rule**, including `birth`. For each rule we must
-find one premise such that every document supplying it also
-establishes the conclusion, by any route. The choice of premise
-can vary from rule to rule.
+The unit of selection matters. As in the study of
+[minimal supports](hidden-bridges.md), choosing a document commits
+us to taking the whole fragment with all the grants the editor
+assigns it. A document *supplies* a sign if it grants it directly
+or can prove it alone under the fixed rules.
+
+Suppose every document supplying the Word’s human birth also
+establishes the title, by whatever route. Then as soon as we find
+that birth on an individual list we know where to find the title.
+But the rule `title` could still give us a new conclusion if we
+had to combine two documents to establish the birth itself, one
+to tell us of the child’s birth and the other to identify the child.
+
+The **supplier hypothesis** asks us to check **every rule**,
+including `birth`. For each rule find one premise such that every
+document supplying it also establishes the conclusion. The premise
+can vary from rule to rule. It need not imply the conclusion on
+its own. If the hypothesis holds, a reader interested only in
+the affirmation of the title need save just one answer per
+document. The pool supports that affirmation exactly when at
+least one selected document does. The same shortcut works for
+each denial and each other affirmation.
 
 Write $D_d$ for document $d$’s grants and $W(p)$ for the documents
 $d$ with $p\in C(D_d)$. Here $C$ is the least closure under positive
@@ -736,14 +754,13 @@ premises travel together.
 | Marian title | The Word’s human birth | 431, 451, 553, 1994 |
 | Honour | Representation of the Word | 787 |
 
-The first row settles the difficulty left by the fourth. Only 431
-and 451 supply the child’s human birth, and both identify the child
-with the Word. Thus if a pool uses `birth`, one member can already
-attribute the birth to the Word. Each of these two also affirms
-his divinity and can infer the title. The fourth row includes two
-more suppliers, 553 and 1994, who grant both the Word’s human birth
-and the title directly. Their direct testimony counts just as much
-as a proof by `title` for the inclusion the theorem requires.
+Read the fourth row back to the first. Of the four documents
+supplying the Word’s human birth, 553 and 1994 grant both that
+birth and the title directly. The other two, 431 and 451, can
+infer the title by the argument we traced in Cyril. The first row
+shows why the proof cannot depend on a second document even at
+the earlier step. Only 431 and 451 supply the child’s human birth,
+and both identify the child with the Word.
 
 All 61 rules therefore pass. For each sign a successful selection
 contains a successful singleton, so the [177 supports](hidden-bridges.md)
@@ -754,12 +771,19 @@ reach the same conclusion could do so on common grounds.
 
 ### When can a single grant predict every pooled and shared answer?
 
-The [common ground study](common-ground.md) shows how witnesses who
-all prove the Marian title can lose it on their shared grants.
-Suppose a reader wants to alternate pooling and keeping common
-grants, drawing conclusions only at the end. Could she predict
-success from the individual answers alone, requiring either input
-to succeed for a pool (OR) and both for a comparison (AND)?
+Suppose a reader wants to use the same lists to find out what
+the witnesses can prove on [common ground](common-ground.md).
+The mapping of Gregory’s Letter 101 grants the Marian title without
+supplying the Word’s human birth. Cyril’s second letter supplies
+that birth but leaves the title to inference. Both lists include
+the title, yet keeping only the grants the two witnesses share
+removes both ways of establishing it.
+
+For which claims can the reader safely alternate pooling and
+keeping common grants, drawing conclusions only at the end?
+She would like to predict success from the individual answers
+alone, requiring either input to succeed for a pool (OR) and
+both for a comparison (AND).
 
 For a finite collection it suffices to try the weakest common
 ground among supporters and the strongest pool among everyone
@@ -814,12 +838,12 @@ predicts the answer.
 
 The five exceptions concern the Word’s human birth, the Marian
 title, the Word’s human suffering and procession from the Father
-and from the Son. Consider the direction of the inclusion for
-`title`. Every supplier of the Word’s human birth proves the title,
-but Gregory grants the title without supplying that birth. When
-we intersect **all suppliers’ grants** we lose the birth through
-Gregory and the title itself through Cyril’s second letter. Neither
-route survives.
+and from the Son. For `title` the inclusion that sufficed for
+pooling runs only one way. Every supplier of the Word’s human birth
+proves the title, but Gregory shows that the converse fails.
+Since the grants he shares with Cyril already fail to prove the
+title, restricting them further to what **all suppliers** grant
+cannot restore the proof.
 
 In [Augustine and Florence](../studies/13-procession.md) two grants
 predict the denial of two principles equally well. Counting one
