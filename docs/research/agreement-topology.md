@@ -1,59 +1,57 @@
 # The geometry of agreement
 
 In his Twelfth Anathema, one of his formal condemnations, Cyril of
-Alexandria asks readers to affirm that the [Word of God](../glossary/theology.md#the-word),
+Alexandria asks readers to confess that the [Word of God](../glossary/theology.md#the-word),
 the Son, suffered in the flesh **and** was crucified in the flesh.
-Why keep both clauses in a summary? If crucifixion entails suffering,
-the second alone tells us that Christ suffered. Yet the first may be
-the only one we can cite alongside Gregory of Nazianzus.
+If we can infer suffering from crucifixion, a summary could begin
+at the cross. But the clause we drop may be the only ground Cyril
+shares with Gregory of Nazianzus for saying that Christ suffered.
 
-Set Cyril and Gregory alongside the Second Council of Constantinople.
-These [three witnesses](#three-witnesses-three-grounds) are passages
-or groups of passages as an editor reads them. If Gregory’s letter
-affirms that Christ suffered, each pair shares grounds for a claim.
-Draw a line for each pair and we have a triangle. Its middle
-stays empty because no single argument serves all three.
+Bring in the Second Council of Constantinople and we can see what
+turns on that omission. On one reading of these [three witnesses](#three-witnesses-three-grounds),
+each pair shares an argument, yet no argument serves all three.
+Draw a line for each agreement. If we [shorten Cyril](#what-the-editor-can-change),
+we lose a side of the triangle. If we [include the council’s own
+words about suffering](#what-did-the-council-itself-say), all three
+agree on the same grounds and the triangle fills. Every witness
+still reaches the same conclusions under either edit.
 
-If we [shorten Cyril](#what-the-editor-can-change), we erase a side.
-If we
-[include what the council says about suffering](#what-did-the-council-itself-say),
-we fill the triangle. Either way, every witness still reaches the
-same conclusions as before. In a later comparison the number of
-loops even stays the same. Only by [following the witnesses](#when-one-triangle-replaces-another)
-do we see one loop disappear just as another forms.
-
-The proofs trace [why the other witnesses cannot fill the gap](#why-the-other-nineteen-witnesses-cannot-fill-the-triangle),
-[how a fourth witness could](#a-fourth-witness),
-[what happens when we merge records](#when-the-rank-hides-a-change-of-argument) and
-[how to check the count](#how-the-calculation-works).
+Even the number of gaps can mislead us. When we accept [agreement
+on conclusions alone](#when-one-triangle-replaces-another), one
+circuit can take another’s place. To follow a circuit through such
+a change, we first need to see why [the other nineteen witnesses](#why-the-other-nineteen-witnesses-cannot-fill-the-triangle)
+leave a gap that [one further witness](#a-fourth-witness) could fill.
+We can then tell when [merging records](#when-the-rank-hides-a-change-of-argument)
+changes which circuit survives without changing [the count](#how-the-calculation-works).
 
 ## Three witnesses, three grounds
 
-The [Greek catalog](../../sources/catalog.json) records the object of
-the confession in [Cyril’s Anathema XII](../../sources/04-ephesus/case.json)
-under `cyril-cross`.
+The [Greek catalog](../../sources/catalog.json) gives the object of
+the required confession in [Cyril’s Anathema XII](../../sources/04-ephesus/case.json)
+(`Cyril12`) under `cyril-cross`, from Early Church Texts.
 
 > τὸν τοῦ Θεοῦ Λόγον παθόντα σαρκὶ, καὶ ἐσταυρωμένον σαρκὶ
 
 Both participles describe the Word of God. Reading σαρκί, “in flesh”,
 as “in his humanity” both times, we enter two premises in Cyril’s
-record. We call a premise taken directly from a passage a **grant**.
+record. In Casaubon a premise taken directly from a passage is a **grant**.
 The step from crucifixion to suffering belongs to our [rules of
 inference](../../casaubon/corpus.py). The wording alone cannot tell
 us why Cyril included both clauses.
 
-Gregory of Nazianzus describes Christ as *capable* of suffering.
-Suppose for now that the wider argument of
-[Gregory’s Letter 101](../studies/12-gregory.md) warrants saying
-that Christ *did* suffer. For the [anathemas of Constantinople II](../../sources/06-one-nature/case.json)
-in 553 we begin by inferring Christ’s suffering, traditionally called
-the *Passion*, from the crucifixion alone.
+A **witness** here is a passage or group of passages as the editor
+reads them. Gregory calls Christ *capable* of suffering. Suppose for
+now that the wider argument of [Letter 101](../studies/12-gregory.md)
+warrants saying that Christ *did* suffer. For the [anathemas of
+Constantinople II](../../sources/06-one-nature/case.json) in 553 we
+begin by inferring Christ’s suffering, traditionally called the
+*Passion*, from the crucifixion alone.
 
-All three witnesses now agree on the Passion. To find out which
-pairs can argue for it together, keep only the premises both grant
-and see what follows. A direct affirmation counts as a proof in
-its own right. Draw a side if the pair can establish either the
-Passion or the claim that Mary is Mother of God in this way.
+All three witnesses now affirm the Passion. To see how far their
+agreement extends, take each pair in turn and set aside every
+premise that only one grants. Draw a side if what remains proves
+the Passion or establishes that Mary is Mother of God. A direct
+affirmation counts as a proof in its own right.
 
 | Witnesses | What survives when each gives up premises the other lacks? |
 | --- | --- |
@@ -71,21 +69,20 @@ graph TD
     G ---|"Mary is Theotokos"| K
 ```
 
-Trace the path from Gregory through Cyril to the council. We can
-stay with the Passion all the way, but at Cyril we have to change
-arguments. Gregory lacks the crucifixion premise and the council’s
-record leaves suffering to be inferred. To get back to Gregory we
-have to change questions. Calling Mary *Theotokos* tells us whom
-she bore.
+On the way from Gregory through Cyril to the council we can keep
+asking about the Passion. At Cyril’s **and** we change arguments,
+since Gregory lacks the crucifixion premise and the council leaves
+suffering to be inferred. To get back to Gregory we must change
+questions as well. Calling Mary *Theotokos* tells us whom she bore.
 
 **Fill the triangle only if all three can use one argument for
-one of the selected claims.** Neither argument for the Passion
-works for all three, and XII supplies no title. That leaves a
-closed circuit with an empty interior. Substituting Christ’s human
-mind for the title gives the same picture, since Gregory and the
-council affirm it and XII is silent. Both versions depend on whether
-we [shorten Cyril’s record](#what-the-editor-can-change) or
-[read the council more fully](#what-did-the-council-itself-say).
+one of the selected claims.** Neither proof of the Passion serves
+all three, and XII supplies no title. Substituting Christ’s human
+mind for the title leaves the same empty triangle, since Gregory
+and the council affirm it and XII is silent. Before we [shorten
+Cyril’s record](#what-the-editor-can-change) or [read the council
+more fully](#what-did-the-council-itself-say), we need to know
+whether the gap survives outside these three passages.
 
 ## Why the other nineteen witnesses cannot fill the triangle
 
@@ -127,22 +124,21 @@ Marian title and $M$ for the human mind.
 | $T$ or $M$ | 0 | Missing two sides |
 | $P$, $T$ or $M$ | 1 | Generates first homology |
 
-The first two rows give us two ways to close the circuit. Do they
-give us two independent loops? In the larger complex of the last
-row both generators trace exactly the same three edges. The mark
-proves that their common image survives. The separate calculation
-of rank shows that it accounts for all of first homology there.
+The title and the mind give two reasons to draw the same side
+between Gregory and 553. Once we allow both, the generators in the
+first two rows trace exactly the same three edges. The mark proves
+that their common image survives. Only the separate rank calculation
+in the last row shows that it accounts for all of first homology.
 
 ## What the editor can change
 
-Cut the first clause of [the Twelfth Anathema](../../sources/04-ephesus/README.md#god-suffered).
-The rule `cross` recovers suffering from crucifixion for Cyril, but
-Gregory cannot follow him by that route. Their side disappears in
-both versions of the loop, although every affirmation and denial
-still follows where it did before. We can also [fill the triangle
-from the council’s own words](#what-did-the-council-itself-say)
-without changing a conclusion. Other edits change what a witness
-can establish on its own.
+Omit the first clause of [the Twelfth Anathema](../../sources/04-ephesus/README.md#god-suffered)
+from the summary. The rule `cross` recovers suffering for Cyril,
+but Gregory cannot follow him by that route. Their side disappears
+in both versions of the loop. Like [a fuller reading of the
+council](#what-did-the-council-itself-say), this cut preserves every
+individual affirmation and denial. Other changes to the excerpt
+affect what a witness can establish alone.
 
 Suppose we include just the affirmation of *Theotokos* from
 [Cyril’s First Anathema](https://www.newadvent.org/fathers/3810.htm)
@@ -152,8 +148,9 @@ triangle whenever the title counts, leaving the loop on suffering
 and mind untouched. The new agreement belongs to the enlarged
 excerpt. We still cannot cite XII alone for the title.
 
-We could lose the Gregory–Cyril side even with XII intact. The
-catalog’s `gregory-passion` reads
+Even with XII intact we could lose the Gregory–Cyril side.
+In the catalog’s `gregory-passion`, from the Early Church Texts
+extract of PG 37, cols. 177–189, Gregory writes
 παθητὸν σαρκί, ἀπαθῆ θεότητι. The adjectives contrast capacity for
 suffering as a human being with inability to suffer as God. The
 [registered reading](../../sources/12-gregory/case.json) goes further
@@ -193,16 +190,17 @@ field of two elements.
 | Withhold suffering from Cyril XII | 0 | 0 | The Gregory–Cyril side disappears |
 | Add suffering from Anathema 3 at 553 | 0 | 0 | The three share the affirmation itself |
 
-Look for the Gregory–Cyril side to tell the two zeros apart.
-Shortening Cyril erases it, while Anathema 3 extends the agreement
-on that side to all three witnesses. Every individual conclusion
-survives both edits.
+The two rows of zeros have opposite implications for citation.
+The cut leaves Gregory and Cyril without common grounds for the
+Passion. The addition lets us cite the council alongside them.
+Accepting conclusions alone would admit the council on the strength
+of crucifixion, a choice that also closes [a new circuit through
+Cyril’s Second Letter](#when-one-triangle-replaces-another).
 
-If we accept a shared conclusion however reached, the council can
-already join them by way of crucifixion. In [the comparison with
-Cyril’s Second Letter](#when-one-triangle-replaces-another) this
-change also closes a new circuit. First consider how a fourth
-witness could fill the gap while we still insist on shared grounds.
+Even if we insist on common grounds, we can leave all three
+records untouched and still fill the gap. One way is to find a
+witness who can follow the change of argument at Cyril and the
+change of question on the way back to Gregory.
 
 ## A fourth witness
 
@@ -234,33 +232,54 @@ five attributions across the two chapters.
 | IV.7 and III.6 separately | 0 | 1 |
 | The two chapters as one witness | 0 | 0 |
 
-In the last two rows we can cite John for exactly the same claims.
-But if the citation must come from one chapter, neither chapter can
-do all three jobs. Both supply suffering, while the mind comes from
-III.6 and crucifixion from IV.7. Only by treating John as one witness
-can we use the two passages together to fill the second loop.
+The last two rows attribute the same claims to John.
+Reading the chapters together lets us repeat the construction
+for the title, this time taking the mind from III.6 and crucifixion
+from IV.7. With the chapters separate we have two possible centres
+for a filling. To see why even their combined triangles fall short,
+start with IV.7 alone.
 
 ### When the marked edge belongs to a triangle
 
-Even on the question of the mind, IV.7 defeats our first proof.
-The triangle on Gregory, Cyril and John now contains the marked
-Gregory–Cyril edge. Yet the loop survives. Mark **Gregory–John**
-as well. On suffering and mind the only triangle containing either
-mark contains both, since the only argument Gregory shares with
-IV.7 on these questions is the direct attribution of suffering.
-Every triangle therefore has even parity, while the old perimeter
-still crosses just one mark. Cancelling edges in pairs preserves
-parity, so no collection of triangles can fill that perimeter.
+With IV.7 alone, the triangle on Gregory, Cyril and IV.7 contains
+our marked Gregory–Cyril edge. On suffering and mind we can repair
+the proof by marking **Gregory–IV.7** as well. The only argument
+Gregory shares with IV.7 here is the direct attribution of suffering,
+and Cyril alone joins them in it. Thus the only triangle containing
+either mark contains both. The old perimeter still crosses just one.
+Since cancelling edges in pairs preserves parity, no collection of
+triangles can fill that perimeter.
 
-Changing the second question back to the title leaves exactly as
-many triangles, fifteen in each comparison. What changes is where
-they meet the marks. Gregory and John now share the title with
-each of 553, 681 and 1994. Each of those three triangles contains
-just the second mark. A failed certificate alone would leave us
-where we began with the mind. Here the three faces through John
+Keeping IV.7 alone but changing the second question back to the
+title gives exactly as many triangles, fifteen in each comparison.
+What changes is where they meet the marks. Gregory and IV.7 now
+share the title with each of 553, 681 and 1994. Each of those three
+triangles contains just the second mark. A failed certificate alone
+would leave the question open. Here the three faces through IV.7
 described above supply the positive proof of a filling.
 
-This gives a criterion for **any one additional witness** under the
+Return to suffering and mind and add III.6 as a separate witness.
+It joins Gregory and Cyril on suffering, and it joins Gregory and
+IV.7 on the same ground. Each of these two triangles contains just
+one mark. Mark **III.6–Cyril** and **III.6–IV.7** as well.
+
+To see why four marks suffice, group Gregory with III.6 and Cyril
+with IV.7. The marks run exactly between the two groups. All four
+witnesses grant suffering directly, so any three of them form a
+triangle with two marks. Among the four, only the first group grants
+the mind and only the second grants crucifixion. A triangle on a
+marked edge must therefore rest on direct suffering, which no
+other witness grants. That accounts for every triangle, while the
+old rim still has just one mark.
+
+Join the chapters and John can now share the mind with Gregory
+and 553, crucifixion with 553 and Cyril, and suffering with Cyril
+and Gregory. Each edge to John occurs twice. Cancelling those
+edges leaves the very rim that the four marks protected.
+
+What mattered in the two trials with a single new witness was
+whether it could supply all three grounds. This gives a criterion
+for **any one additional witness** under the
 registered readings and rules. The three faces through that witness
 suffice if it grants suffering, crucifixion and the chosen third
 claim directly. To see why each grant is necessary, keep the mark
@@ -274,15 +293,16 @@ since [Gregory’s record](../../sources/12-gregory/case.json) supplies
 neither premise. In either case the two marks occur together in
 one triangle and nowhere else among the triangles.
 
-The [replay](../../tests/test_warrant_unfilled.py) checks the marks
-against every triangle, including faces of larger groups. The
+The [replay](../../tests/test_warrant_unfilled.py) checks the two
+marks for IV.7 alone against every triangle, including faces of
+larger groups. The
 [independent calculation](../../tests/test_agreement_topology.py)
 tests all 512 subsets of the nine premises in minimal proofs of
 the three conclusions. Requiring three grants leaves six free
 choices, accounting for the 64 subsets per pair that allow a filling.
 
-Our second mark depends on keeping III.6 separate. An explicit
-attribution of a human mind in IV.7 would warrant reconsidering
+An explicit attribution of a human mind in IV.7 would give that
+chapter all three grants and warrant reconsidering
 the [local chapter mappings](../../tests/test_presentations.py)
 used with the excerpts above. The linked editions were not consulted.
 
@@ -348,21 +368,23 @@ share P itself with the newcomer and XII. This
 for `cross` at Gregory leaves a marked edge that defeats every
 attempt to fill the grounds loop with BMK.
 
-The [rational soul in Cyril’s Second Letter](#what-would-we-have-to-read-differently)
-could already fill the verdict triangle. In *ἐμψυχωμένην ψυχῇ
-λογικῇ* the participle describes the flesh. If the union makes its
-intellect the Word’s own, by analogy with the
+A fourth witness might even be superfluous. In the [Second
+Letter](#what-would-we-have-to-read-differently) *ἐμψυχωμένην ψυχῇ
+λογικῇ* describes the flesh as animated by a rational soul. If
+the union makes its intellect the Word’s own, by analogy with the
 [gloss on Chalcedon’s final confession](../../sources/05-chalcedon/README.md#L10),
-431 itself supplies M alongside B, I and S. All three then agree
-on the mind without a fourth witness. The local phrase and gloss
-leave open how each text connects the soul to the Son. Withholding
-M leaves Cyril’s argument for suffering intact.
+431 supplies M alongside B, I and S. The three witnesses then agree
+on the mind. The phrase and gloss leave open how each text connects
+the soul to the Son. Withholding M preserves Cyril’s argument for
+suffering but changes what we can conclude about his teaching on
+the mind. The contrast between BMK and BMPK raises a narrower
+question about edits that preserve *every* conclusion.
 
 ## A census with every individual verdict held fixed
 
-How often can we shorten the existing records as we shortened
-Cyril’s? Exactly three direct grants can each be removed without
-changing the document’s **closure**, the full set of affirmations
+In the registered records exactly three direct grants can each
+be removed without changing the document’s **closure**, the
+full set of affirmations
 and denials it establishes. Besides suffering in XII, we can omit
 the Marian title at 553 and in the Catholic–Assyrian declaration
 of 1994. Both recover it from the Word’s human birth and divinity.
@@ -381,25 +403,26 @@ of first cohomology.
 | 1994 title and Cyril suffering | 0 | 0 | 0 | 0 |
 | All three | 0 | 0 | 0 | 0 |
 
-The first two rows both give one loop for Passion and title, yet
-withholding the title at 553 forces a detour. Gregory can no longer
-go straight to the council. He can go by way of 1994, which shares
-the title itself with him and the argument from birth and divinity
-with 553. Four further pairs now exhibit loops, coupling the title
-with a human mind, two natures, the denial of one nature or the
-denial of three natures. Withholding the title at 1994 as well
-cuts the detour.
+Withholding the title at 553 leaves the two Passion counts unchanged
+but forces a detour on the way back from the council to Gregory.
+The council can still argue for the title from birth and divinity
+alongside 1994. The declaration in turn shares the title itself
+with Gregory. Withhold it there as well and the return path breaks.
+Four further pairs exhibit loops when only 553 loses the title,
+pairing it with a human mind, two natures, the denial of one nature
+or the denial of three natures.
 
 ## Which proofs travel together?
 
-The detour through 1994 works because the declaration supplies two
-proofs of Mary’s title. Where else can we change arguments? This
-time **draw a point for each proof**. Cyril’s Twelfth Anathema,
-once a corner of the triangle, now gives us a side. It joins the
-direct affirmation of suffering to the argument from crucifixion
-because we can cite both clauses in one passage. In general,
-each witness gives us a **simplex**, the filled group of proofs it
-supplies together, including all smaller faces.
+The declaration does for Mary’s title what Cyril’s **and** does
+for the Passion. Each lets us change proofs in the course of
+answering a single question. To see where such a change is possible,
+**draw a point for each proof**. Cyril XII, once a corner of the
+triangle, becomes the side joining the direct affirmation of
+suffering to the argument from crucifixion. The declaration joins
+the two proofs of the title. A witness supplying several proofs
+gives us a **simplex**, the whole group filled in along with all
+its smaller faces.
 
 For each signed assertion $q$, a **minimal support** is a set of
 direct grants sufficient for $q$ from which no grant can be dropped.
@@ -427,13 +450,15 @@ homotopy, as shown by [Chowdhury and Mémoli, Theorem 3](https://samirchowdhury.
 A change of documentary unit can change the vertex set itself, so
 comparisons across scales require a separate argument.
 
-On the registered reading, 553 and 1994 both grant the title
-directly. We can drop the column for the argument from the Word’s
-birth and divinity because its only two witnesses already appear
-together in the larger group granting the title.
+Return for a moment to the registered reading, before the detour.
+The column for the argument from birth and divinity contains only
+553 and 1994. Both already appear together in the larger column
+of witnesses granting the title directly. Dropping the smaller
+column leaves every document face intact. Once we withhold the
+title at 553, that very column supplies the link we need.
 
-We can thus preserve every document face by keeping one proof for
-each maximal family of suppliers, one contained in no larger family.
+For a fixed reading we can therefore keep one proof for each
+maximal family of suppliers, one contained in no larger family.
 The reduced drawing is the **nerve** of these families, with a face
 wherever they share a witness. The [atlas](../visualize.md#what-fills-the-triangle)
 also keeps the full list of labelled supports.
@@ -479,14 +504,16 @@ reconstructs the co-occurrences and replays every collapse.
 
 ## What counts as one witness?
 
-If we give each clause of XII its own entry, we can still cite one
-alongside Gregory and the other alongside the council. Where can
-we change proofs of suffering?
+The collapse left BC on the circle. What holds that edge in place
+is the decision to cite the two clauses of XII together. Give each
+its own entry and we can still cite one alongside Gregory and the
+other alongside the council. No passage now joins the two proofs.
 
-Each comparison moves a boundary while keeping the grants fixed.
-Both trials with Anathema I include its affirmation of the title.
-The last three columns count independent loops over $\mathbf F_2$
-for combinations of Passion ($P$), title ($T$) and human mind ($M$).
+To isolate the effect of grouping, keep the grants fixed within
+each comparison. In particular, both trials with Anathema I include
+its affirmation of the title. The last three columns count independent
+loops over $\mathbf F_2$ for combinations of Passion ($P$), title
+($T$) and human mind ($M$).
 
 | Unit chosen for Cyril | Witnesses | $P,T$ | $P,M$ | $P,T,M$ |
 | --- | ---: | ---: | ---: | ---: |
@@ -496,26 +523,26 @@ for combinations of Passion ($P$), title ($T$) and human mind ($M$).
 | Title from I attached to XII | 22 | 0 | 1 | 0 |
 | Second letter (431) and XII as one witness | 21 | 1 | 1 | 2 |
 
-Splitting XII preserves both proofs of suffering but removes the
-edge BC, since no witness now supplies both. Attaching the title
+Where splitting XII breaks the circle at BC, attaching the title
 from I to intact XII keeps BC and lets all three witnesses share
-the title. The triangle fills whenever the title counts, leaving
-the loop on suffering and mind untouched.
+the title. That fills the triangle whenever the title counts,
+leaving the loop on suffering and mind untouched.
 
-Why does joining Cyril’s Second Letter to XII produce a *second*
-loop on all three questions? Both texts already establish the Passion,
-and the [supplier theorem](theory.md#one-theorem-about-all-selections)
-ensures that pooling registered documents adds no signed conclusion
-beyond those available separately. The clue lies in which proofs
-we can now cite together.
+The last row is harder to explain. Joining Cyril’s Second Letter
+to XII gives us a *second* loop when we ask all three questions,
+although both texts already establish the Passion. By the
+[supplier theorem](theory.md#one-theorem-about-all-selections),
+pooling registered documents adds no signed conclusion beyond those
+available separately. What the merger can add is a way of moving
+between proofs.
 
 ### Which loops survive a merger?
 
-A merger changes the witnesses but keeps every old proof. In the
-drawing of proofs we can see how it closes a new circuit by joining
-the ends of an old path. It can also fill an existing circuit.
-The Mayer–Vietoris sequence used below for two questions separates
-these effects even when the old complex already has loops.
+Imagine two proofs that we can connect only by a path through
+other witnesses. Citing the proofs together gives us a short way
+back, closing a circuit. But the same citation might also supply
+a missing face and fill an old circuit. To separate these effects
+we need to know how much of the new simplex was already present.
 
 Fix the questions, the vocabulary of direct grants and the accepted
 rules. Write $R(D)$ for all labelled minimal supports $(q,S)$ with
@@ -637,30 +664,28 @@ identification of child and Word apply to the birth supplied by the
 first. Together they gain A, a proof already available to 431 and
 451 but new to both speakers.
 
-The pooled row ABCD meets the old complex in the perimeter BCD and
-the isolated point A. Filling the simplex kills BCD while the path through E
-again closes across CA. The rank stays at one, yet the map on first homology is zero.
-The new class is represented by ACE. Simply uniting the lists of
-proofs would have predicted only the loss of BCD. The attachment
-formula captures both changes because it uses the proofs of the
-pooled premises.
+The pooled row ABCD meets the old complex in the perimeter BCD
+and the isolated point A. Filling the simplex kills BCD while the
+path through E again closes across CA. The rank stays at one, yet
+the map on first homology is zero. The new class is represented by
+ACE. Simply uniting the speakers’ lists of proofs would have missed
+A and predicted only the loss of BCD.
 
 ## When one triangle replaces another
 
-A change in what we mean by agreement can also exchange one loop
-for another. Keep the 22 records separate and ask about the child’s
-human birth, the Word’s human mind and his suffering. On common
-grounds the mind closes the [original loop](#three-witnesses-three-grounds).
+We can see the same exchange of loops without inventing speakers
+or merging any documents. Keep the 22 records separate and ask
+about the child’s human birth, the Word’s human mind and his
+suffering. On common grounds the mind closes the [original loop](#three-witnesses-three-grounds).
 XII supplies neither mind nor birth and no third witness grants
 suffering directly, so the Gregory–Cyril edge still rules out a
 filling.
 
-Now accept a shared **verdict** however each witness reached it.
-The council’s inference from crucifixion counts alongside the two
-direct affirmations. All three sides remain, but together they
-bound a filled triangle. Follow the very same verdict about
-suffering to Cyril’s Second Letter and it supplies the missing
-side of a different circuit.
+Now allow each witness to reach the same **verdict** by its own
+argument. Watch what happens at 553. The council’s inference from
+crucifixion lets it join Gregory and XII in affirming the Passion,
+filling the old triangle. That very inference also lets it agree
+with Cyril’s Second Letter, closing a circuit through Chalcedon.
 
 | Witnesses | Shared conclusion |
 | --- | --- |
@@ -683,18 +708,19 @@ us the Word’s birth and identify him with the child, but our rule
 transfers birth only from child to Word. No third record supplies
 the child’s birth, so no triangle contains the edge 431–451.
 
-The old rim still exists but has a filling. The new rim has no
-filling but lacked a side in the old drawing. Counting one loop
-in each would miss both changes.
+Counting one loop in each drawing would make this exchange look
+like survival. To distinguish them we have to follow the old
+circuit into the new drawing and ask whether it has acquired
+a filling.
 
-For each triple of the 65 reachable signed claims, take the union
-of its three complexes first on common grounds $G$ and then on shared
-verdicts $V$. Every common proof gives a shared verdict, so we can
-trace every old circuit in $V$. The first Betti numbers count
-independent loops in the two drawings. The **rank of the map** on
-first homology counts how many independent classes we can still
-trace from the first drawing in the second. The [census](../../tests/test_agreement_topology.py)
-covers 43,680 triples over the field of two elements.
+Every common proof gives a shared verdict, so the complex of
+grounds $G$ lies inside the complex of verdicts $V$. The first
+Betti numbers count independent loops in each. The **rank of the
+map** on first homology counts how many old classes remain
+independent in $V$. The [census](../../tests/test_agreement_topology.py)
+takes the union of the three complexes for each triple of the 65
+reachable signed claims, first on grounds and then on verdicts.
+It covers 43,680 triples over the field of two elements.
 
 | First Betti number of G | First Betti number of V | Rank of the map | Triples |
 | ---: | ---: | ---: | ---: |
@@ -704,10 +730,10 @@ covers 43,680 triples over the field of two elements.
 | 0 | 1 | 0 | 23 |
 | 1 | 1 | 0 | 1 |
 
-For 246 triples we can follow the old loop all the way through
-the change. Only birth, mind and suffering give the last row,
-where the count stays at one but the rank is zero. The
-[comparison argument](theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+Read the two rows with a single loop on each side together.
+In 246 cases the old loop survives. Only birth, mind and suffering
+give the last row, where the map has rank zero. The [comparison
+argument](theory.md#which-distinctions-between-presentations-matter-under-which-operations)
 explains how verdicts can agree despite different grounds. To
 measure survival we must also find the boundaries that agreement adds.
 
@@ -720,22 +746,23 @@ an old cycle. Subtracting that dimension from $\dim Z_G$ gives the
 image rank. This argument applies to any inclusion, including the
 merger above when we keep the support labels fixed.
 
-The [inclusion calculation](../../casaubon/agreement.py) also recovers
-representatives. Given the two lists of facets, `inclusion(G, V)`
-first checks that every old facet lies in a new one. Even a triangle
-with all three sides present can fail this test if its interior is
-missing. Starting with a basis of old boundaries, we reduce the
-remaining triangle boundaries by cancelling outside edges first.
-In the resulting basis any sum using an outside pivot retains the
-largest such pivot. The columns confined to old edges therefore span
-the projection kernel, and those added after the old basis represent
-independent losses modulo $B_G$. Subtracting their number from the
-old Betti number yields `rank`. Each entry in `kernel` pairs a `cycle`
-with its `filling`, the triangles used in those cancellations.
+A rank alone cannot tell us which old circuit acquired a filling.
+The [inclusion calculation](../../casaubon/agreement.py) recovers
+both the circuit and its filling. Given the two lists of facets,
+`inclusion(G, V)` checks containment of whole facets, since three
+sides can survive without the triangle they enclose. Starting with
+a basis of old boundaries, reduce the remaining triangle boundaries
+by cancelling outside edges first. Any sum using an outside pivot
+retains the largest such pivot. The columns confined to old edges
+therefore span the projection kernel. Those added after the old
+basis represent independent losses modulo $B_G$. Subtracting their
+number from the old Betti number yields `rank`. Each entry in
+`kernel` pairs a `cycle` with its `filling`, the triangles used in
+those cancellations.
 
-To recover the surviving arguments, `inclusion_basis(G, V)` keeps
-both fields and adds `image`, a list of cycles given by their sorted
-source edges. Clear the old pivot edges from any source cycle by adding
+For the surviving classes, `inclusion_basis(G, V)` adds `image`,
+a list of cycles given by their sorted source edges. Clear the old
+pivot edges from any source cycle by adding
 the corresponding boundary columns, largest pivot first. This preserves
 its class in the target. The remainder is unique because every nonzero
 sum of those columns contains its largest pivot. Thus the cycles on
@@ -754,16 +781,18 @@ the difference.
 
 ### Does the triangle fill if we keep the proofs distinct?
 
-Cyril XII supplies both the direct attribution of suffering (B) and
-the premise for our inference from crucifixion (C). If we replace both by a single
-point for the Passion, the edge between them disappears. The other
-two sides of BCE then trace the same edge twice and cancel over
-$\mathbf F_2$. Can we exhibit a filling that still has all three sides?
+In the drawing of witnesses all three sides survived the change
+to verdicts. In the drawing of proofs a tempting shortcut would
+hide that fact. Identify Cyril’s direct attribution of suffering
+(B) with the inference from crucifixion (C) and the edge BC
+disappears. The other two sides of BCE trace the same edge twice
+and cancel over $\mathbf F_2$. To see the filling here too, we
+need a separate vertex for each pair of conclusion and minimal
+premises realised by a witness.
 
-Keep one vertex for each pair of conclusion and minimal premises
-realised by a witness. Alongside B and C we have F, the Second
-Letter’s argument from the child’s suffering and identity with the
-Word, E for a human mind and H for the child’s human birth. For
+Alongside B and C we have F, the Second Letter’s argument from
+the child’s suffering and identity with the Word, E for a human
+mind and H for the child’s human birth. For
 each conclusion take the union of its supplier sets and assign that
 union to each of its vertices. A witness that reaches the Passion now appears at
 all three copies B, C and F, whichever argument it used. This
@@ -860,30 +889,30 @@ a triangle boundary or zero. Adding the images of a source cycle
 basis to the target boundary columns increases their rank by exactly
 the dimension of the image on first homology.
 
-To follow one argument, `map_cycle(source, target, vertex_map, vertices)`
-takes the vertices of a simple source circuit once in cyclic order.
-Its image can be more complicated. Map six successive vertices to
-$x,y,z,x,u,v$. Filling $xyz$ accounts for a cycle on the image edges,
-but leaves the loop through $u,v$ unexplained. The same boundary
-criterion used for inclusions applies to the **whole** pushed chain.
-Reduce it against the target triangle boundaries, keeping track of
-the triangles added. A zero remainder gives a filling, here the two
-faces together once $xuv$ is available. Otherwise mark the leading
-free edge of the remainder and no other free edge. Assign marks to
-pivot edges in increasing order so each reduced boundary has even
-parity. Its other edges are smaller, so each choice is forced. The
-marks then pair evenly with every boundary and oddly with the
-original image. A circuit that cancels completely already has the
-empty filling. A missing source side instead gives `absent`.
+A single circuit can have a more complicated image. Map six
+successive vertices to $x,y,z,x,u,v$. Filling $xyz$ leaves the
+loop through $u,v$ unexplained. Given a simple circuit once in
+cyclic order, `map_cycle(source, target, vertex_map, vertices)`
+therefore reduces the **whole** image chain against the target
+triangle boundaries. A zero remainder gives a filling by the
+triangles used, here both faces once $xuv$ is available. Complete
+cancellation gives the empty filling. A missing source side gives
+`absent`.
+
+For a nonzero remainder mark its leading free edge and no other
+free edge. Assign marks to pivot edges in increasing order so each
+reduced boundary has even parity. Its other edges are smaller, so
+each choice is forced. The marks then pair evenly with every
+boundary and oddly with the original image.
 
 ### Which agreements connect birth to mind?
 
-Gregory and 553 can travel by way of Cyril XII from one argument
-for suffering to another. Yet at both ends of that path the claim
-that takes us back is the same, the affirmation of a human mind.
-To carry a loop over to the verdicts we need a path of agreements
-about suffering that connects an affirmation of the mind at one end
-to an affirmation of the child’s birth at the other.
+The path through Cyril XII changes proofs of suffering, but it
+begins and ends among witnesses to the mind. Once conclusions
+suffice, Gregory and 553 can agree directly on suffering as well
+as on the mind. For a class to survive, a chain of shared proofs
+of suffering must take us from someone who affirms the mind to
+someone who affirms the child’s birth.
 
 The [component calculation](#how-the-calculation-works) explains this
 test. Write $X$ for the complex of common grounds for suffering and
@@ -1044,7 +1073,7 @@ to include crucifixion would change a conclusion as well.
 
 ### What would we have to read differently?
 
-In [Letter 101](https://www.apotre.org/livres/gregoire-nazianze-lettre-cledonius/grc)
+In the Apôtre extract from [Letter 101](https://www.apotre.org/livres/gregoire-nazianze-lettre-cledonius/grc)
 Gregory anathematizes anyone who fails to worship *τὸν ἐσταυρωμένον*,
 “the Crucified”. The title presupposes a crucifixion. Does it give
 Gregory the premise he would need to argue alongside 553? To grant
@@ -1058,7 +1087,7 @@ The [registered reading of Gregory101](../studies/12-gregory.md#who-suffered)
 already grants P, `suffered(word,human)`, directly. It leaves K open.
 
 Leo names the subject, but the force of the verb is in dispute.
-In [Letter 28 to Flavian, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
+In Latin Wikisource’s [Letter 28 to Flavian, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
 [`leo-cross`](../../sources/catalog.json#L142-L155) reads
 *Et rursum Filius Dei crucifixus dicitur ac sepultus*. The Son of God
 “is said” to have been crucified and buried. The mapping for `Leo28`
@@ -1113,35 +1142,32 @@ premises the pair shared, we must [compare the supports](../../tests/test_warran
 before forgetting their labels. On the registered reading Gregory
 lacks K, so the same cut costs him his whole side with Cyril.
 
-Would insisting that the passage name its subject cost us both
-letters? Leo’s *Filius Dei* meets that demand if we keep the
-identification of the Son with the Word. We still have to accept
-Leo’s attribution and take its human respect from the ensuing
-contrast. That gives us K in Leo, from which the editor’s rule
-`cross` derives P. In Letter 101, however,
-[Gregory’s two adjectives](../studies/12-gregory.md#who-suffered)
+A demand that the passage name its subject bears differently on
+the two letters. Leo’s *Filius Dei* meets it if we identify the Son
+with the Word. Accept *dicitur* as an attribution and take its
+human respect from the ensuing contrast, and Leo retains K, hence
+P by `cross`. [Gregory’s two adjectives](../studies/12-gregory.md#who-suffered)
 name no subject. If we decline to supply the Word for either,
 both human and divine suffering remain `OPEN` in this fragment.
-Only Gregory’s common proof of P with Cyril XII disappears. Leo,
-Cyril XII and 553 still share K, and each agrees with 431 on P
-without sharing its proof.
+Of the four pairs sharing a proof of P, only Gregory and Cyril XII
+lose theirs. Leo, Cyril XII and 553 still share K, and each agrees
+with 431 on P without sharing its proof.
 
-Withholding both event attributions requires a different judgment.
-Read *dicitur* as a report alone, but allow that Gregory describes
-the Word. Capacity in the flesh need never be exercised, whereas
-incapacity in divinity rules out the event. On this reading we
-withhold Gregory’s P but keep his denial `!suffered(word,divine)`,
-so divine suffering is `OPPOSED`. The denial makes no difference to
-the pairs who can prove P. What costs us two further pairs is the
-loss of Leo’s K, his common ground with Cyril XII and with 553.
+Even if we take Gregory to be describing the Word, capacity in
+the flesh need never be exercised, whereas incapacity in divinity
+rules out the event. On this reading we still withhold P but
+restore the denial `!suffered(word,divine)`. Divine suffering is
+now `OPPOSED`. Restoring that denial alone leaves every comparison
+about human suffering unchanged.
 
-Of the four original pairs with a common proof, only Cyril XII
-and 553 now retain one. Their separate agreements with 431 are
-the only two left on conclusions alone, since neither shares
-431’s argument from the suffering of Mary’s child and his identity
-with the Word. The fall from three such agreements to two records
-the loss of Leo’s agreement with 431. No one has acquired a new
-reason to agree.
+Now read Leo’s *dicitur* as a report alone. Withdrawing K costs
+two further pairs their common proof, Leo with Cyril XII and Leo
+with 553. Only XII and 553 retain one. Their separate agreements
+with 431 are the only two left on conclusions alone, since neither
+shares the Second Letter’s argument from the suffering of Mary’s
+child and his identity with the Word. The fall from three such
+agreements to two records the loss of Leo’s agreement with 431.
+No one has acquired a new reason to agree.
 
 Could the identity that carries suffering from the child to the Word
 at 431 also carry the attribution of a human mind?
@@ -1188,15 +1214,14 @@ while also granting the Word’s mind directly at 431.
 | Child and transfer | `SUPPORTED` | `absent` | `boundary` |
 | Child, transfer and direct grant | `SUPPORTED` | `boundary` | `boundary` |
 
-The two changes taken singly leave the question open for different
-reasons. Granting the child a mind leaves us without a rule for
-attributing it to the Word, while adopting the rule alone leaves us
-without its second premise. Neither reading yields a denial.
-Together they fill the triangle on conclusions, where the three sides
-previously formed a nonzero loop. On grounds even the side 431–553
-is still absent. Cyril’s argument for the Word’s suffering starts from
-the child’s suffering, the council’s from crucifixion. Why does their new
-agreement about the mind fail to connect them?
+Granting the child a mind leaves us without a rule for attributing
+it to the Word, while adopting the rule alone leaves us without
+its second premise. Neither omission yields a denial. Together
+the premise and rule fill the triangle on conclusions. Yet on
+grounds even the side 431–553 is still absent. Cyril and the
+council already reached the Passion by different routes, one from
+the child’s suffering and the other from crucifixion. Their new
+agreement about the mind repeats that difficulty.
 
 This is an instance of the [test for safe comparison](theory.md#when-is-a-particular-comparison-safe).
 Take as the fixed comparison the premises common to [451](../../sources/05-chalcedon/case.json#L11-L24)
@@ -1305,34 +1330,31 @@ rim. The [letter of 382 on full humanity](../../sources/03-constantinople/case.j
 supplies the same mind premise as 681, so either witness can fill
 the first half while XII fills the second.
 
-In the [named circuit checks](../../casaubon/agreement.py),
-`cycle_filling`, `cycle_cocycle` and `verify_cocycle` take the same
-unordered triples in `exclude`. The vertices trace the rim once in
-order, with the last joined back to the first. If an edge is missing,
-`cycle_filling` reports `absent`. Otherwise all three checks keep
-every edge and list the triangles in all facets before striking
-out the specified triples. This
-matters for Leo, since discarding the whole tetrahedron would also
-discard the three faces we need. The certificate checks use the
-retained triangles to find or verify the edge marks.
+The distinction between setting aside a face and losing a witness
+matters especially for Leo. Discarding the tetrahedron would also
+remove the three faces we need. In the [named circuit checks](../../casaubon/agreement.py),
+`cycle_filling`, `cycle_cocycle` and `verify_cocycle` exclude only
+the unordered triples in `exclude`, keeping every edge and all
+other triangles from every facet. The last two checks find or
+verify marks against the retained triangles.
 
-The filling calculation starts from the bare rim. Its only
-nonempty cycle is the entire rim, since
-at each vertex taking one edge forces the other. Hence any nonzero
-kernel generator gives a `boundary` with an explicit list of triangles.
-If the kernel is zero the rim is `nonzero` under those exclusions.
-The [tests](../../tests/test_warrant_grounds_4.py) check the list by
-cancelling pairs of edges. Which of 382 and 681 appears in a filling
-carries no implication about the historical priority of either proof.
+For `cycle_filling` the vertices trace the rim once in order, the
+last joined back to the first. A missing edge gives `absent`.
+Otherwise the bare rim has just one nonempty cycle, since taking
+one edge forces the other at each vertex. Any nonzero kernel
+generator therefore gives a `boundary` with an explicit filling.
+A zero kernel gives `nonzero` under those exclusions. The
+[tests](../../tests/test_warrant_grounds_4.py) verify the filling by
+cancelling pairs of edges. Whether 382 or 681 appears in it tells
+us nothing about the historical priority of either proof.
 
 ### Can a change of reading remove just those two triangles?
 
-Striking two columns from the calculation let us keep all six
-agreements among Gregory, XII, 553 and Leo while removing both
-triangles on Gregory–XII. Could an editor do that by changing the
-reading? Withdrawing a premise costs every use of it. Let us keep
-the three sides of the circuit through [Anathema XII](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml),
-Gregory and 553 and ask which other sides we must sacrifice.
+We could set aside both triangles on Gregory–XII while keeping
+all six agreements among Gregory, XII, 553 and Leo. An editor who
+withdraws a premise loses every use of it. If the three sides
+through [Anathema XII](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml),
+Gregory and 553 must remain, which other sides would that cost?
 
 Start with all four granting crucifixion (K), and all except Leo
 granting suffering (P) directly. Keep K at 553 on the strength of
@@ -1388,14 +1410,16 @@ as a direct grant, even the one surviving summary is unavailable.
 
 ### Why deleting witnesses cannot reopen the loop once 553 grants P
 
-The [contact test](#which-agreements-connect-birth-to-mind) requires
-that no witness belong to all three questions. Granting the mind at
-431 breaks that hypothesis. The [simplex attachment argument](#which-loops-survive-a-merger)
-still applies, now to simplices of witnesses. Whenever the next simplex
-meets the preceding union in a simplex or the empty set, the intersection
-has zero reduced zeroth homology, so no new first homology arises.
-Restricting to any selection of witnesses simply restricts each such
-intersection to a smaller simplex or the empty set.
+Withdrawing a whole witness takes away every face containing it.
+We might expect the loss of so many possible fillings to reopen
+the loop. The [contact test](#which-agreements-connect-birth-to-mind)
+cannot settle every case, since granting the mind at 431 puts one
+witness on all three questions. The [simplex attachment argument](#which-loops-survive-a-merger)
+still applies, now to simplices of witnesses. Whenever the next
+simplex meets the preceding union in a simplex or the empty set,
+the intersection has zero reduced zeroth homology, so no new first
+homology arises. Restricting the witnesses leaves each such
+intersection a smaller simplex or the empty set.
 
 With Anathema 3 entered, begin with the mind simplex and attach the
 birth edge 431–451. They meet at 451 or along the whole edge. The
@@ -1528,10 +1552,10 @@ on how to read the council’s account of the birth.
 
 ### What survives every exact presentation?
 
-A reader looking only at verdicts can trace the loop through
-Chalcedon. A reader asking for shared grounds loses a side. Can
-we identify a circuit that survives **every** way of recording the
-same conclusions?
+Withholding Gregory’s title changes what his letter establishes.
+Shortening Cyril’s Anathema XII broke a circuit even though all
+his conclusions survived. Can we name a circuit that survives
+**every** way of recording the same conclusions?
 
 An exact presentation is a choice of direct grants that recovers
 each witness’s entire signed closure $C_d$. Under the registered
@@ -1653,34 +1677,37 @@ rules out *three* natures and only the exact count yields that denial.
 Persistence within the original family of exact presentations cannot
 decide between these readings.
 
-Within a fixed family, the endpoint image consists precisely of the full classes
-that admit a single representative throughout. Such a cycle must occur
-at the least end, and the factorization argument keeps every nonzero
-image nonbounding along the way. This says nothing about uniqueness
-of the circuit. Nor does equality of endpoint counts guarantee survival.
-In the birth comparison above, recording suffering directly at 553
-alone already fills the old loop, while 431 still lacks a common proof
-of suffering with 553. Between two counts of one the count falls to
-zero. The image list for the registered inclusion into the full record
-is empty.
+When the full closures stay fixed, the endpoint image consists
+precisely of the full classes that admit a single representative
+throughout. Such a cycle must occur at the least end, and the
+factorization argument keeps every nonzero image nonbounding along
+the way. Several circuits can represent that class.
+
+Equal counts at two stages offer no such assurance. In the birth
+comparison, recording suffering directly at 553 fills the old loop
+while 431 still lacks a common proof of suffering with 553. Between
+two counts of one the count falls to zero. The image list for the
+registered inclusion into the full record is empty. That inclusion
+only adds premises. An editor revising a summary may also withdraw
+one in the course of the same revision.
 
 ### Can two editors trace the same loop through opposite edits?
 
-Anathema 6 of [Constantinople II](../../sources/06-one-nature/case.json)
-gives Mary the title *Theotokos*. An editor who leaves that clause
-out of the record can still infer the title from the Word’s human
-birth and divinity. Conversely, entering the sufferings described in
-[Anathema 3](#what-did-the-council-itself-say) makes explicit what the
-editor already infers from crucifixion. Both edits preserve every
-individual conclusion. Does it matter which the editor makes first?
+Consider two changes at [Constantinople II](../../sources/06-one-nature/case.json).
+Omit the title *Theotokos* from Anathema 6 and the Word’s human
+birth and divinity still establish it. Enter the sufferings described
+in [Anathema 3](#what-did-the-council-itself-say) and we make explicit
+what we already infer from crucifixion. Neither edit changes an
+individual conclusion. Their order determines which agreements we
+can follow through the intervening record.
 
-Follow the four sides Gregory–Cyril XII–553–1994–Gregory on
-suffering and the Marian title, restricting the comparison to these
-witnesses. The outward path through XII uses Cyril’s two clauses.
-The return through the [1994 declaration, “Union and Marian titles”](../../sources/04-ephesus/case.json)
-works even without Anathema 6 because the declaration shares the
-argument from birth and divinity with 553 and the title itself
-with Gregory. Gregory lacks the premises for that inference.
+Restrict the comparison to Gregory–Cyril XII–553–1994–Gregory on
+suffering and the Marian title. The outward path through XII uses
+Cyril’s two clauses. The return through the [1994 declaration,
+“Union and Marian titles”](../../sources/04-ephesus/case.json)
+is the detour that survives the loss of Anathema 6. The declaration
+shares the argument from birth and divinity with 553 and the title
+itself with Gregory, who lacks the premises for that inference.
 
 Call the registered record $A$ and the result of both edits $B$.
 Withdrawing the title first leaves just the four sides at $L$.
@@ -1884,13 +1911,16 @@ decide how far the qualification extends.
 
 ### When does a constant count suffice?
 
-Suppose instead that the first Betti number is constant at **every**
-exact presentation. Then every inclusion between comparable records
-induces an isomorphism on first homology. The extra force of this
-hypothesis comes from our freedom to add individual grants in reverse
-prerequisite order. Starting at the least record, enter each consequence
-at all witnesses that derive it before entering any of its prerequisites
-as optional grants. Acyclicity permits this order.
+In the four-witness comparison the endpoint counts agreed, but
+the fuller record exposed the loss. Suppose the first Betti number
+is constant at **every** exact presentation. Then every inclusion
+between comparable records induces an isomorphism on first homology.
+
+The proof uses the freedom to add individual grants in any order
+within the full interval of exact presentations. Starting at the
+least record, enter each consequence at all witnesses that derive
+it before entering any of its prerequisites as optional grants.
+Acyclicity permits this reverse order.
 
 When a witness gains a direct grant of $p$, any newly shared proof
 using it to conclude a different sign must end downstream of $p$.
@@ -1915,13 +1945,15 @@ Restricting the admissible records could exclude the order used here.
 
 ### Which triples preserve a particular argument?
 
-Does Cyril explicitly say that the Word was born of Mary in his
-humanity, or must we first identify Mary’s child with the Word?
-For the [1994 declaration](../../sources/04-ephesus/case.json#L37-L49)
+When counts vary we can still follow a particular argument.
+Consider the closing side of a circuit involving two witnesses
+who agree that the Word was born of Mary in his humanity. For the
+[1994 declaration](../../sources/04-ephesus/case.json#L37-L49)
 we record that attribution directly under “Union and Marian titles”.
 For [Cyril’s second letter (431), on union and birth](../../sources/04-ephesus/case.json#L4-L23),
-we infer it from the identity and the child’s human birth. The difference
-matters even when we can name exactly who agrees with whom.
+we infer it from the child’s human birth and his identity with
+the Word. We can isolate the effect of that inference by keeping
+two sides fixed and changing the question that closes the circuit.
 
 In the [letters at Ephesus](../../sources/04-ephesus/README.md),
 Cyril and Nestorius deny that the Word was born of Mary in his divinity.
@@ -2121,23 +2153,23 @@ four withdrawals and two additions. The John experiments in the
 [documentary scale check](../../tests/test_presentations.py) each
 start with the unmodified collection.
 
-The same elimination yields a short certificate a reader can check
-without computing ranks. For a simple perimeter listed once in cyclic
-order, `cycle_cocycle(facets, vertices)` reduces its edge set by
-triangle boundaries, cancelling the largest edge whenever it leads
-a basis column. An absent perimeter or a zero remainder gives `None`.
-Otherwise mark the largest remaining edge. It leads no column.
-Visit the leading edges in increasing order, marking each if its
-column so far has odd parity. All other edges of that column are
-smaller, so its parity stays even thereafter. Only the initial mark
-meets the remainder, and adding back boundaries preserves that odd
-parity. The list need not be shortest.
+For a simple perimeter given once in cyclic order,
+`cycle_cocycle(facets, vertices)` uses the marking argument for
+mapped circuits. Reduce by triangle boundaries, cancelling the
+largest edge whenever it leads a basis column. An absent perimeter
+or a zero remainder gives `None`. Otherwise mark the largest
+remaining edge, which leads no column. Visit leading edges in
+increasing order, marking each if its column so far has odd parity.
+All other edges in that column are smaller, so its parity stays
+even thereafter. Only the initial mark meets the remainder, and
+adding back boundaries preserves that odd parity.
 
-To replay a proposed list, `verify_cocycle(facets, vertices, marks)`
-checks that the perimeter exists and the marks are distinct edges.
-It requires an odd number on the perimeter and an even number on
-every triangle in every facet. In particular a reader can check the
-two marks for IV.7 without accepting the choice of basis.
+The list need not be shortest. To check the two marks for IV.7
+alone or the four for both chapters separately, we can dispense
+with the basis entirely. `verify_cocycle(facets, vertices, marks)`
+checks that the perimeter exists, the marks are distinct edges and
+their number is odd on the perimeter and even on every triangle
+in every facet.
 
 Why does pairing the title with the human mind give no loop?
 Our [reading of Letter 101](../../sources/12-gregory/case.json) takes
@@ -2155,27 +2187,25 @@ triangle, while 451 stands alone. These two components meet different
 title components, so their columns are independent. The first Betti
 number is zero both locally and globally.
 
-The functions `betti1`, `comparison`, `triangle_class` and `incidence` accept
-finite iterables of facets, each a finite iterable of hashable,
-mutually sortable document labels. Either level
-may be read just once. To count edges and triangle boundaries from
-the same evidence, `betti1` saves both levels before either calculation.
-Otherwise reading the edges could exhaust the input and turn even the
+The order and form in which we list witnesses should make no
+difference to this argument. The functions `betti1`, `comparison`,
+`triangle_class` and `incidence` accept finite iterables of facets,
+each a finite iterable of hashable, mutually sortable document
+labels. Either level may be read just once. By saving both levels,
+`betti1` counts edges and triangle boundaries from the same evidence.
+Otherwise counting edges could exhaust the input and leave even the
 [single shared-essence triangle](../../tests/test_warrant_control_scope.py)
-into an apparently unfilled circuit.
+apparently unfilled.
 
-Before comparing components or computing boundaries, `comparison`
-sorts the labels so each edge has a single ordered pair of endpoints.
-It also retains only the maximal nonempty sets on each side. For
-example, the [title rule](../../casaubon/corpus.py) lets 553 and
-[1994](../../sources/04-ephesus/case.json) infer the title from the Word’s
-divinity and human birth from Mary. Their edge remains in the group that
-grants the title directly, even though the table loses sight of the
-second proof.
-
-Every discarded nonempty set lies in a retained facet, so the two
-complexes and hence their union and intersection keep exactly the
-same nonempty faces. In the [Passion and title example](../../tests/test_warrant_triangle_map.py),
+Sorting the labels in `comparison` gives each edge a single ordered
+pair of endpoints. Keeping only maximal nonempty sets on each side
+also preserves every nonempty face of the two complexes, hence of
+their union and intersection, since every discarded nonempty set
+lies in a retained facet. For example, the [title rule](../../casaubon/corpus.py)
+lets 553 and [1994](../../sources/04-ephesus/case.json) infer the title
+from the Word’s divinity and human birth from Mary. Their edge
+remains among the direct suppliers even when the table omits the
+second proof. In the [Passion and title example](../../tests/test_warrant_triangle_map.py)
 the three isolated witnesses in the intersection still give one
 relation, even when both collections arrive as iterators.
 
@@ -2209,11 +2239,10 @@ python3.12 -B -m unittest tests.test_grounds_coalescence
 ```
 
 The [offline atlas](../visualize.md#what-fills-the-triangle) separates
-the pictured witnesses from the full count. Its eight combinations
-of redundant grants give identical inventories of verdicts. To see
-what a historian would lose by keeping only that inventory, return
-to Cyril’s **and**. We could still say that Cyril and Gregory agree
-that Christ suffered. We could no longer tell whether a reader of
-the summary could cite the same grounds in both. A [proposed
-independent reading test](reading-test.md) asks how well that
-distinction travels to a different passage.
+the pictured witnesses from the full count. All eight choices of
+redundant grants leave the same inventory of verdicts. Imagine
+having only that inventory when we come back to Cyril’s **and**.
+We could still say that Cyril and Gregory agree that Christ suffered.
+We could no longer tell whether the summary gave us the same grounds
+to cite in both. A [proposed independent reading test](reading-test.md)
+asks how well that distinction travels to a different passage.

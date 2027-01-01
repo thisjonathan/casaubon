@@ -7,6 +7,18 @@ the canonical judgments.
 
 ## Unreleased
 
+### Checking v1
+
+* The [parallel edition](docs/research/editorial-invariance.md) lets readers
+  reverse four editorial choices independently. The reference cases keep
+  all 114 document–premise associations and 150 judgments.
+* Two fixes for one-pass inputs keep witnesses available throughout
+  `agreement.census` and let `dialogue.emit` report the certificate count
+  even when given an iterator.
+  The [verification guide](docs/verification.md) traces both checks, the
+  packaged excerpts, warrants and facsimile, and the archive rebuild with
+  `make verify-dist`. [Citation metadata](CITATION.cff) covers the software.
+
 ### Studies and evidence
 
 * [Why read the next chapter of Vincent?](docs/history/gregory-and-vincent.md)

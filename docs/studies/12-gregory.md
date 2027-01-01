@@ -7,18 +7,20 @@ leaves out when he becomes human remains unhealed. If that holds for
 each part of us, leaving out the mind would cost us the hope that
 our very power of thought has been healed.
 
-A reader who holds to that hope has good reason to resist the objection.
 Suppose we go further and grant that the intellect has been healed.
-Surely the Word must have taken a human mind after all? In Casaubon’s
-dialogue the reader supplies the premise about healing. Even then,
-the rules let us trace the objection to a clash over healing without
-deciding which claim to give up.
+Can we now conclude that the Word took a human mind? In Casaubon’s
+dialogue the reader supplies the premise about healing. Even with
+that premise, the maxim gives the reader no rule for affirming a
+human mind. What the reader can show, on applying the maxim to the
+intellect, is that accepting the objection would mean denying the
+very healing just affirmed. The rules leave it open which claim to
+give up.
 
-Gregory has his own answer about the mind. The case notes trace it to
-the wider argument of the letter, and in Oration 30 we can see him
-name the mind among the things the Son took as his own. The distinction
-between what Gregory says the Son took and what would follow if he
-left something out is the key to reading the maxim.
+Gregory’s own answer is easier to find. The case notes trace his
+affirmation of a human mind to the wider argument of the letter.
+In Oration 30 we can even read the list in which Gregory names
+the mind among the things the Son took as his own. What work does
+the maxim do if we already have that affirmation?
 
 <a id="read-the-maxim"></a>
 
@@ -31,23 +33,26 @@ left something out is the key to reading the maxim.
 > Τὸ γὰρ ἀπρόσληπτον, ἀθεράπευτον
 
 The local catalog gives the gloss “For what is unassumed is unhealed.”
-According to the [case notes](../../sources/12-gregory/README.md#L5-L21),
-the argument in Letter 101 (Ep. CI) leads from the objection about a
-mindless human through the example of half of Adam to the distinction
-between soul and intellect. We depend on the local records for the transcription,
-the gloss and this account of the argument. Neither the edition above
-nor [the linked letter](https://www.newadvent.org/fathers/3103a.htm) was
+The opening word of the gloss renders *γὰρ*. Gregory is giving a
+reason, but the words quoted here never mention the mind. According to the
+[case notes](../../sources/12-gregory/README.md#L5-L21), the argument
+in Letter 101 (Ep. CI) leads from the objection about a mindless human
+through the example of half of Adam to the distinction between soul
+and intellect. The notes also report that Gregory explicitly affirms
+a human mind. The catalog gives no separate Greek quotation for that
+affirmation. Neither the edition above nor
+[the linked letter](https://www.newadvent.org/fathers/3103a.htm) was
 consulted.
 
-Compare the short quotation with the editor’s entry for
+That difference in the evidence is easy to miss in the editor’s entry for
 [Ep. CI, against a Christ without a human mind](../../sources/12-gregory/case.json#L8-L11).
-The entry gives a speaker two starting premises, or *grants*. One is
-Gregory’s affirmation that the Word took a human mind, `mind(word)`.
-The case notes trace it to the surrounding argument, for which the
-catalog gives no separate Greek quotation. The other grant,
-`requires(intellect)`, is the only one attached to the maxim itself.
-It applies the maxim to the intellect. For this faculty to be healed,
-the Word must have assumed it, that is, taken it as his own.
+A speaker who accepts the passage receives two starting premises, or
+*grants*, under the same reference. The editor takes `mind(word)`,
+the affirmation that the Word took a human mind, from the wider
+argument. Only `requires(intellect)` is attached to the maxim itself.
+It records the editor’s decision to apply the maxim to the intellect.
+If the Word failed to assume this faculty, that is, to take it as
+his own, it would remain unhealed.
 
 The [typed vocabulary](../../casaubon/corpus.py#L12-L36) lets us ask
 one question about a person (`word`) and another about a faculty
@@ -65,23 +70,26 @@ requires a choice about how to read the Greek.
 ### Does “what is unassumed” range over each faculty?
 
 The two terms *ἀπρόσληπτον, ἀθεράπευτον* describe the same “what”
-in the catalog gloss. The excerpt names neither a
-faculty nor the one who assumes it. On a **distributive** reading,
-whatever component of humanity the Word leaves out would itself
-remain unhealed. The objection about a mindless human gives us reason
-to single out the intellect, especially in light of the distinction
-the case notes draw between intellect and soul. Taking the Word as
-subject and the intellect as one such component gives the editor
-R, `requires(intellect)`.
+in the catalog gloss. Whatever is left out is itself what goes
+unhealed. The excerpt names neither a faculty nor the one who
+assumes it. Does the wording allow us to single out one faculty?
 
-A reader concerned with **the whole** might take the example of half
-of Adam to establish the need for complete humanity. The distinction
-between soul and intellect would then explain why a soul alone falls
-short. On these grounds the reader could affirm A, `mind(word)`,
-while reserving judgment about the intellect’s own healing. The more
-sharply Gregory distinguishes the intellect from the soul, the more
-natural it may seem to apply the maxim to each in turn. The local
-excerpt gives too little of the surrounding Greek to settle the scope.
+On a **distributive** reading, we can take each component of humanity
+in turn. The objection about a mindless human gives us reason to
+single out the intellect. The more sharply Gregory distinguishes
+intellect from soul, the more natural it seems to ask what would
+become of the intellect if the Word took the soul but left the
+intellect out. Taking the Word as the one who assumes and applying
+the maxim to this faculty gives the editor R, `requires(intellect)`.
+
+A reader concerned with **the whole** can give the distinction between
+soul and intellect a different role. If the example of half of Adam
+shows why the Word had to take our humanity in full, the distinction
+explains why even a body with a soul would fall short without a mind.
+That reader can affirm A, `mind(word)`, while withholding R. What
+remains in doubt is whether we can speak of the intellect’s healing
+separately. The local excerpt gives too little of the surrounding
+Greek to settle the scope.
 
 Some of that difference disappears in the formal language. Since
 `intellect` is the only Faculty, R looks the same whether the editor
@@ -224,20 +232,22 @@ words as man would establish one. The title supplies neither
 `mind(word)` nor `!mind(word)`.
 
 **§21** When Gregory explains the name “man”, we no longer have
-to infer a faculty from what the Son says. Gregory lists what the Son
-became, sin excepted, and names *σῶμα, ψυχή, νοῦς* (“body, soul, mind”).
-Mind has its own place beside soul. Here we have independent grounds
-for `mind(word)`. Yet the same sentence speaks of the whole. The Son
-joins to himself *τὸ κατακριθὲν ὅλον* (“the whole that was condemned”)
-to release it from condemnation.
+to infer a faculty from what the Son says about the last day.
+In listing what the Son became, sin excepted, Gregory names
+*σῶμα, ψυχή, νοῦς* (“body, soul, mind”). By giving mind its own
+place beside soul, he supplies independent grounds for `mind(word)`.
+When he describes what the Son joins to himself to release it from
+condemnation, he speaks in the very same sentence of
+*τὸ κατακριθὲν ὅλον* (“the whole that was condemned”).
 
 If the mind too came under death, how could it be left out of that
-union? A reader might hear the letter’s maxim here. But the list
-answers a question about what the Son included. To conclude that
-**any faculty left unassumed would remain unhealed**, we would have
-to understand release from condemnation as healing and take union
-to be necessary for the healing of each faculty. Only with those
-further steps would this passage support `requires(intellect)`.
+union? A reader might hear the letter’s maxim here. Yet Gregory can
+name each part to show how fully the Son shared our humanity while
+still speaking of the whole as released from condemnation. To conclude
+that **any faculty left unassumed would remain unhealed**, we would
+have to understand release from condemnation as healing and take
+union to be necessary for the healing of each faculty. Only with
+those further steps would this passage support `requires(intellect)`.
 
 The [local XML](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml)
 attributes *De Filio (Orat. 30)* to Gregorius Nazianzenus (Gregory of

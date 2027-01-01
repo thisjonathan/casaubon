@@ -1,98 +1,111 @@
 # Why read the next chapter of Vincent?
 
-Vincent of Lérins asks how the Word could unite himself to a human
-being without changing into something else. Gregory of Nazianzus
-insists that Mary is *Theotokos*, the Mother of God. Suppose we put
-those two passages side by side. Could we argue that there was only
-one Christ to whom both the divine and the human acts belong?
+When Gregory of Nazianzus insists that Mary is *Theotokos*, Mother
+of God, how much does the title tell us about the child she bore?
+Vincent of Lérins describes how the Word could unite himself to a
+human being without changing into something else. If we take
+Gregory’s title together with Vincent’s account of union, can we
+infer that the divine and human acts belong to one personal subject?
 
-A search for missing inferences picked out precisely these two
-passages from 231 possible pairs. Reading a little further in Vincent
-reveals an argument running in the opposite direction. He starts from
-the unity of the person to explain why Mary deserves the title.
+Of 231 pairs of records, only Gregory and Vincent gain that conclusion
+when we try the inference. Yet in Vincent’s next chapter the very
+title we took as a premise needs explaining. His explanation turns
+on how early we can speak of one person.
 
 ## Why this pair?
 
-There are [22 short records](../../sources/README.md) in the comparison.
-Each records what an editor takes a passage to grant. The rules then
-tell us what else a reader can establish from those premises. We asked
-whether a new rule could change the answer for a pair of witnesses
-while leaving every individual record’s conclusions intact.
-
-Consider the following proposal, which we have left out of the rules.
+Casaubon’s reference edition gives us [22 short records](../../sources/README.md)
+of what editors take the passages to grant. From these premises a
+fixed set of rules tells us what else follows. Could we add a step
+that makes a difference only when we combine records? Consider this
+hypothetical rule.
 
 > If the Word is united to humanity and Mary is Mother of God,
 > there is one personal subject in Christ.
 
-Five records already yield both premises. All five yield the
-conclusion as well. They are Cyril’s second letter, Chalcedon,
-Constantinople II, Constantinople III and the Catholic–Assyrian
-declaration of 1994. This agreement gives us no evidence that the
-writers themselves *drew* the inference. It tells us why testing
-the proposed rule on those five records would reveal nothing.
+The five records that establish both premises already yield the
+conclusion. They are Cyril’s Second Letter, Chalcedon, Constantinople
+II, Constantinople III and the Catholic–Assyrian declaration of 1994.
+Their agreement explains why the rule changes no individual answer
+but gives us no evidence that the writers *drew* the inference.
 
-To make a difference, the premises must come together where the
-conclusion is missing. Among records that leave the count open,
-only [Vincent XIV](../../sources/05-chalcedon/case.json) supplies union
-and only [Gregory’s Letter 101](../../sources/12-gregory/case.json)
-supplies the title. Combining these excerpts puts the proposal to
-its first real test.
+Among the records that leave the count open, only
+[Vincent XIV](../../sources/05-chalcedon/case.json) supplies union.
+The Latin Library excerpt has *uniendo se homini*, “uniting himself
+to humanity”. Only [Gregory’s Letter 101](../../sources/12-gregory/case.json)
+supplies the title among those same records. The Apôtre excerpt
+begins with someone who refuses Mary the title. We credit Gregory
+with requiring it because the context note reports that he excludes
+the dissenter from divine fellowship.
 
 ## What the excerpts leave out
 
-In [Gregory’s Greek](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml)
-the words *ἕνα καὶ τὸν αὐτόν*, “one and the same”, occur in the
-very sentence from which the catalog takes the contrast between
-passibility in flesh and impassibility in divinity. Gregory follows
-the subject from before the incarnation into human life. Soon
-afterwards he rejects two Sons. A reader has grounds here for
-counting one subject even before reaching the passage about Mary.
+Even together these records leave the count open under the existing
+rules. How much of that silence can we attribute to the writers?
 
-There is a reservation worth preserving. To identify the one who
-acts before and after the incarnation is to answer a question about
-continuity. To exclude a second personal subject is to answer a
-question about number. Gregory’s rejection of two Sons helps us
-cross that gap. The step still depends on what we count as a subject.
+The catalog quotes [Gregory’s Greek in Early Church Texts](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml)
+on Christ’s capacity to suffer in flesh and his impassibility in
+divinity. The local account of the wider letter places *ἕνα καὶ τὸν αὐτόν*,
+“one and the same”, in that very sentence. Gregory follows one
+subject from before the incarnation into human life. But identifying
+the same subject on either side of the incarnation still leaves room
+to ask whether there was a second subject in Christ.
 
-[Vincent, *Commonitorium* XIV–XV](https://thelatinlibrary.com/vicentius.html),
-makes the importance of time especially clear. The question in XV
-is whether Christ was one person **already in the womb**. Vincent
-insists on that unity from conception. He can therefore attribute
-the birth to God the Word himself. The title follows. A woman who
-gives birth to a future bishop can later be called the bishop’s
-mother, although her child held no such office at birth. Vincent
-rules out just that explanation of Mary’s title.
+Gregory’s subsequent rejection of two Sons gives us a reason to
+exclude a second subject even before we reach the passage about
+Mary. Whether that settles the count depends on what we take a
+personal subject to be. In Vincent the difficulty runs the other
+way. Even if we agree on the count, can we explain the title?
 
-Counting one subject now would leave the bishop analogy unanswered.
-The registered count carries no date. The search has found a place
-where *when* the unity holds matters to the argument.
+The local excerpt from [Vincent, *Commonitorium* XIV–XV](https://thelatinlibrary.com/vicentius.html)
+stops in XIV. Our account of XV turns on the example of a bishop’s
+mother. We can call her that although her son held no such office
+when she gave birth. By the same reasoning we could call Mary Mother
+of God today and leave open whether she bore God the Word.
+
+Vincent rules out that retrospective use of the title by insisting
+that Christ was one person **already in the womb**, from conception.
+The birth itself therefore belongs to God the Word, and Mary deserves
+the title because it was he whom she bore. Our trial rule starts
+with the title and ends with a count. Since “one” carries no date,
+it leaves the bishop analogy unanswered.
 
 ## How selective was the search?
 
-The [calculation](../../casaubon/reading_probes.py) tries unordered
-pairs of distinct premises and a conclusion among the 65 reachable
-affirmations and denials. It excludes circular dependencies. Each
-proposal must have at least one witness to both premises, preserve
-every individual conclusion and change a pooled answer.
+What singled out these passages was the way the two premises
+were divided between them. By the [supplier criterion](../research/theory.md),
+every conclusion we can draw by pooling whole records under the
+existing rules already follows from some member of the pool.
+A trial rule changes a pool exactly when its members supply both
+premises between them and none supplies the conclusion. Choose one
+witness for each premise and we have a pair that gains the answer.
 
-For each claim we need only the set of witnesses that establish it.
-The [supplier criterion](../research/theory.md) shows that the existing
-rules produce no new answer by pooling these particular documents.
-Consequently a new rule changes a pool exactly when the witnesses
-between them supply both premises and none supplies the conclusion.
-Any pool that benefits contains a pair that already benefits.
+The [calculation](../../casaubon/reading_probes.py) draws an unordered
+pair of distinct premises and a conclusion from the 65 reachable
+affirmations and denials. It excludes circular dependencies and
+requires at least one record establishing both premises. Of the
+proposals that preserve every individual answer but change a pooled
+one, we preferred those with the most such examples, breaking ties
+in favour of the fewest affected pairs.
 
-The 3,327 proposals reduce to 824 patterns of three supplier sets.
-We preferred more witnesses to both premises, then fewer changed
-pairs. One pattern wins. It admits three formulations because the
-same records affirm one subject, deny two and deny three. Only the
-first formulation directly asserts the count.
+In the reference edition the 3,327 proposals fall into 824 patterns
+according to which records supply each premise and which supply the
+conclusion. Only one pattern comes first, with five examples and
+one affected pair. Three rules tie because the same records affirm
+one subject, deny two and deny three. Only the first conclusion
+gives the positive count.
+
+In the parallel edition a second pattern ties for first, affecting
+Vincent and Cyril’s Second Letter. What remains unique in both
+editions is the pair that gains one subject from union and Mary’s
+title. Of 231 pairs, only Gregory and Vincent do.
 
 The [tests](../../tests/test_reading_probes.py) check all 231 pairs
-and the stronger claim about arbitrary pools. Give either Gregory
-or Vincent the premise of one subject and the proposed inference
-adds nothing to any pool. The reason to revisit these sentences
-survives the disappearance of the result that led us to them.
+in the reference edition and establish a stronger result for the
+wider readings. Credit either writer with one subject and the trial
+rule adds nothing to any pool. Even a reader who finds the count
+settled in Gregory still has reason to read Vincent’s next chapter.
+It explains why the title applies at the birth itself.
 
 ```sh
 python3.12 -m casaubon.reading_probes

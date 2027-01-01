@@ -1,32 +1,35 @@
 # Constantinople III and Cairo · Whose “one will”?
 
 *υἱὸν δέ, τοῦτ᾿ ἔστι τὴν τοῦ πατρὸς βούλησιν* — “the Son, that is,
-the Father’s will”. A reader who cites [Constantine’s letter to
-Nicomedia](../history/facsimiles/gelasius-1918-193.jpg) for one personal
-will in Christ can point to a singular noun that names the Son himself.
-But to ask how many wills the Son **has** is already to change his
-place in the sentence. Constantine has told us whose will the Son **is**.
+the Father’s will”. In [Constantine’s letter to
+Nicomedia](../history/facsimiles/gelasius-1918-193.jpg) a singular
+noun, “will”, names the Son himself. Can we cite Constantine
+for one personal will in Christ? He has told us whose
+will the Son **is**. To ask how many wills the Son **has** is already
+to change his place in the sentence.
 
-What would it mean for the Son to have one will? In the local account of the
-*Exposition of faith* at Constantinople III, Christ’s human will
-follows his divine will. One person acts, and the two wills agree.
-We might be tempted to call that “one will”. Yet the very word
-*follows* distinguishes the two capacities to will, one belonging
-to Christ’s human nature and one to his divine nature.
+Consider a stronger reason for speaking of “one will”. In the local
+account of the *Exposition of faith* at Constantinople III, one
+person acts and Christ’s human will follows his divine will. Given
+their agreement, we might ascribe one will to the person who
+exercises both. Yet to say that one *follows* the other we have
+already distinguished two capacities to will, one belonging to
+Christ’s human nature and one to his divine nature.
 
-In Casaubon’s dialogue two readers start with those same council
-clauses. They differ over **what bears the will**. A counts the
-faculties belonging to Christ’s natures. B asks about a will
-attributed to Christ as the person who acts. Until a reader chooses,
-“one will” is **AMBIGUOUS**. The council’s count of two rules out
-one natural will (**OPPOSED**), while the selected clauses leave
-one personal will **OPEN**.
+In Casaubon’s dialogue “one will” is **AMBIGUOUS** until a reader
+specifies **what bears the will**. A and B put the same words to
+the same council. A asks whether Christ has just one natural
+faculty of willing. The council’s count of two rules that out
+(**OPPOSED**). B asks whether Christ as the person who acts has
+one personal will. The selected clauses leave that question
+**OPEN**. They give B grounds neither to affirm the claim nor to
+deny it.
 
-Now B keeps the question and admits a second witness. On the local
-reading of §8, the Cairo agreement of 2014 expressly attributes one
-personal will to the acting subject (**SUPPORTED**). We can tell
-that Cairo has answered B without reversing the answer to A because
-§8 also assigns each nature its own will.
+B now asks the personal question again, this time admitting a
+second witness alongside the council. On the local reading of §8,
+the Cairo agreement of 2014 attributes one personal will to the
+acting subject (**SUPPORTED**). Since §8 also assigns each nature
+its own will, B can cite Cairo alone for both counts.
 
 ## From a phrase to a count
 
@@ -62,11 +65,12 @@ passage in which the word “will” itself designates a person.
 
 ## Whose will at Nicomedia?
 
-Constantine writes to the church at Nicomedia. Both XML headers
-name Athanasius of Alexandria under
-*De decretis Nicaenae synodi (Chapters 41 and 42)*, but the [salutations](../history/nicomedia.md)
-identify the sender. A reader citing the opening words of this study
-as Athanasius’s own confession would need evidence of his assent.
+Both XML headers name Athanasius of Alexandria as the author of
+*De decretis Nicaenae synodi (Chapters 41 and 42)*. The
+[salutations](../history/nicomedia.md) identify the speaker in the
+letter quoted there. Constantine writes to the church at Nicomedia.
+To cite the opening words of this study as Athanasius’s own
+confession we would need evidence of his assent.
 
 The [Greek XML](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml)
 (`decrees-grc` 1.1) runs from “υἱὸν δέ, τοῦτ᾿” straight to
@@ -75,8 +79,13 @@ The [Greek XML](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml)
 I read *ἔστι*. With it, *τοῦτ᾿ ἔστι* introduces the phrase on line 2
 as an explanation of “Son”. The [Latin translation](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml)
 (`decrees-lat` 1.1, Latin line 1) has the same construction in
-“filium autem, hoc est voluntatem patris”. Restoring “that is” in
-the Greek leaves *τοῦ πατρὸς* intact. The will belongs to the Father.
+“filium autem, hoc est voluntatem patris”.
+
+Restoring “that is” in the Greek makes the identification clearer.
+It leaves *τοῦ πατρὸς* intact. In both languages the Father is
+the one to whom the will belongs. Even if we take the singular
+“will” to designate the Son himself, we still need a reason to
+turn that designation into a count of his own wills.
 
 Suppose B takes “the Son is the Father’s will” to warrant “the Son
 has one personal will”. We can see who supplies the count by letting
@@ -312,10 +321,16 @@ The `!` in `!opposition` denies that the wills conflict.
 | [Exposition, natural volitions and action](../../sources/07-wills/case.json#L16-L21) | `count(naturalwills,two)`, `count(operations,two)`, `concord`, `!opposition` |
 
 **`2014` · [Anglican–Oriental Orthodox Agreed Statement on Christology, Cairo revision, §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5).**
-The local summary of §8 assigns each nature its own will and energy,
-its power to act. When the summary speaks of one personal will, it
-attributes that will to the acting subject, the person who exercises
-those powers.
+The local summary of §8 reads “Each nature has its own will and
+energy. The single acting subject has one personal will.” The first
+sentence assigns a will and an energy, or power to act, to each
+nature. The second turns to the person who exercises those powers.
+
+In that second sentence “single” tells us how many subjects act.
+Only when we reach “one personal will” do we have an answer to B.
+The editor therefore makes two separate grants. If the wording of
+§8 itself warranted counting only the subject here, we could keep
+the single agent and still have to leave B’s question **OPEN**.
 
 | Local locator | Direct signed grants |
 | --- | --- |

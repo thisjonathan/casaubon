@@ -1,0 +1,37 @@
+[
+  {
+    "document": "Gregory101",
+    "literal": "theotokos(mary)",
+    "evidence": "E04",
+    "gloss": "If anyone does not regard holy Mary as Mother of God …",
+    "warrant": "The condition voices a dissenter’s view. The exclusion from divine fellowship reported in the context gives us reason to take the title as Gregory’s own requirement. With only the opening words we could identify the disputed title while withholding his assent."
+  },
+  {
+    "document": "Gregory101",
+    "literal": "mind(word)",
+    "evidence": "E05",
+    "gloss": "If anyone has put his hope in a human being without a mind …",
+    "warrant": "Gregory rebukes this hope. In the letter’s argument about complete humanity, we take the missing mind to be a human intellect that the Word assumed. A reader could grant that Christ has intelligence yet ask whether the divine Word supplies it in place of a human mind. The healing maxim alone cannot decide this."
+  },
+  {
+    "document": "553",
+    "literal": "mind(word)",
+    "evidence": "E09",
+    "gloss": "A soul endowed with reason and intellect.",
+    "warrant": "We take the soul to belong to the humanity united to the Word and its intellectual power to count as a human mind. The canon disputes how the union occurs. A reader could reserve judgment on which features of the account under criticism the council endorses, or decline to equate a description of the soul’s powers with an assertion about the Word."
+  },
+  {
+    "document": "553",
+    "literal": "theotokos(mary)",
+    "evidence": "E10",
+    "gloss": "Confesses her properly and truly as Mother of God.",
+    "warrant": "The context identifies her as Mary and condemns refusal to confess the title because the one born of her is the Word begotten of the Father. We therefore record the title directly. A reader who regards the grounds as inseparable from the confession could object that the bare title loses the distinction between a true and a merely figurative use."
+  },
+  {
+    "document": "553",
+    "literal": "crucified(word,human)",
+    "evidence": "E11",
+    "gloss": "Our Lord Jesus Christ, crucified in the flesh, is true God.",
+    "warrant": "We take the required confession to include the crucifixion it presupposes. Following the council mapping of the child and the Word as one person in Anathemas 2–3, we identify Jesus Christ with the Word and read flesh as his humanity. The excerpt names Jesus Christ. Calling him true God alone does not identify which divine person suffered."
+  }
+]

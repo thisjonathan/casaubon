@@ -1,8 +1,11 @@
 # A guide to Casaubon
 
-Augustine says there is one source of the Holy Spirit. How does a
-reader get from that count to the claim that the Spirit proceeds
-from the Son?
+Cyril names both suffering and crucifixion. If we infer the first
+from the second, can we still tell whom to cite alongside him?
+Begin with the [five investigations](research/first-reading.md),
+then follow [the mathematical argument](research/what-survives.md)
+to see when a summary preserves the answer. The [passage guide](../sources/_editions/evidence.md)
+separates the excerpts from the context an editor supplies.
 
 For the history of a disputed reading, start with the
 [historical essays](history/README.md). To see what changes when a
@@ -18,20 +21,18 @@ from the Latin to a checked proof below.
 | How did the question change over time? | [From Nicaea to Cairo](history.md) | [Thirteen studies by question](studies/README.md) · [Historical sources](../sources/README.md) |
 | How do different readers explain a divine plural? | [Who is the “we” in Genesis?](history/divine-plurals.md) | [Samlai’s two audiences](history/divine-plurals.md#what-did-the-visitors-hear) · [A test at Babel](history/babel.md) |
 | Can an author change his reading of a passage without changing his doctrine? | [Why did Christ take the girl’s hand?](history/command-and-touch.md) | [The reception of earlier texts](history/reception.md) |
-| What can we learn across the whole collection? | [Which witnesses distinguish the readings?](research/witnesses.md) | [When mappings change](research/observations.md) · [Research questions and results](research/README.md) |
+| What can we learn across the whole collection? | [Which witnesses distinguish the readings?](research/witnesses.md) | [Losing a witness in the parallel edition](research/editorial-invariance.md#why-the-price-of-losing-a-witness-rises) · [When mappings change](research/observations.md) · [Research questions and results](research/README.md) |
 | What did a particular witness say? | [John in Greek and Latin](john/README.md) | [Reading desk](reader/README.md) · [Collection browser](collection/README.md) |
 | What follows from an interpretation? | [Two speakers supply one proof](studies/10-premises.md) | [Dialogue language](dialogues/README.md) · [Comparing documents](compare/README.md) |
 | How can I check an answer? | [From a passage to a certificate](crosswalk/README.md) | [Python modules](../casaubon/README.md) · [Verification](verification.md) · [Agda](../agda/README.md) |
 
-Can writers agree on a conclusion for different reasons? The
-[research papers](research/README.md) trace such agreements across texts.
-In [A triangle of agreements](research/agreement-topology.md), the
-editor reads Gregory’s wider letter as affirming that the Word
-suffered. Shortening Cyril’s confession in the
-[interactive research atlas](visualize.md) breaks the triangle by
-removing the clause he shares with Gregory. Since crucifixion implies
-suffering under the editor’s rule, all three witnesses, including
-Constantinople II, still support the conclusion.
+In the [reference triangle](research/agreement-topology.md), shortening
+Cyril in the [interactive atlas](atlas.html) ([guide](visualize.md)) removes his direct ground
+for agreement with Gregory even though both still support suffering.
+The [parallel edition](research/editorial-invariance.md#two-ways-to-lose-the-same-agreement)
+leaves Cyril intact and reads Gregory more cautiously. Now even the
+conclusion is open in Gregory’s fragment. The [edition comparison](research/editorial-invariance.md#what-survives-the-four-replacements)
+shows the effect of each replacement alone and of all four together.
 
 ## Tools by task
 

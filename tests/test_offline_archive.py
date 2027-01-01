@@ -17,9 +17,11 @@ class OfflineArchiveTests(unittest.TestCase):
             package.build(target)
             with ZipFile(target) as archive:
                 files = set(archive.namelist())
-                for path in ("casaubon/figures.html", "docs/visualize.md"):
+                for path in ("casaubon/figures.html", "docs/visualize.md",
+                             "docs/history/facsimiles/gelasius-1918-193.jpg", "CITATION.cff",
+                             "sources/_editions/passages.json", "sources/_editions/README.md"):
                     self.assertEqual(archive.read("Casaubon/" + path), (package.ROOT / path).read_bytes())
-                for group in ("studies", "laws", "research"):
+                for group in ("studies", "laws", "research", "history"):
                     pages = list((package.ROOT / "docs" / group).glob("*.md"))
                     self.assertTrue(pages)
                     for page in pages:

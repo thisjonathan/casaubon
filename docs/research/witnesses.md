@@ -2,26 +2,27 @@
 
 [Research questions](README.md) · [Vocabulary](../language.md) · [Source notes](../../sources/README.md)
 
-When a speaker says that Christ has “one nature”, does “one” describe
-how his divinity and humanity are united, or does it tell us how many
-natures he has? The [anathemas of 553](../../sources/06-one-nature/README.md)
-show what hangs on the answer. In the seventh of these formal
-condemnations, the Second Council of Constantinople objects to
-dividing Christ into separate subjects on the strength of the
-distinction between his natures. In the eighth, the objection is
-to making a single substance out of divinity and humanity.
+A speaker confesses “one incarnate nature” but denies that Christ’s
+divinity and humanity have fused into a single substance. Has the
+speaker answered the Second Council of Constantinople? The eighth
+of the [anathemas of 553](../../sources/06-one-nature/README.md)
+condemns just such a fusion. The seventh warns against using the
+distinction between Christ’s natures to divide him into separate
+subjects.
 
-Suppose the speaker expressly denies any such fusion. Has that
-answered the council’s objection? Much depends on whether the
-speaker still means to count exactly one nature. On our reading
-of anathemas 7–8, the council counts two.
+On our reading of anathemas 7–8, the council counts two natures.
+A speaker can accept that count if “one” describes how divinity
+and humanity are united. If “one” means *exactly one nature*, the
+disagreement survives even after the speaker has disclaimed fusion.
+Suppose a reader wrote OPPOSED beside “one nature” and cited the
+council. Could we tell which objection the reader had in mind?
 
-To see where the objections come apart, we put three readings
-of “one nature” to three documents. Each column records what follows
-under our rules from one *fragment*, the passages selected from a
-single document. In this table SUPPORTED means that only the claim
-follows, OPPOSED that only its denial follows and OPEN that neither
-follows.
+To see what a citation can tell us, compare three documents.
+Each column gives the verdicts that follow under Casaubon’s rules
+from one *fragment*, the selected passages of a single document
+as recorded in the reference edition. In this table SUPPORTED
+means that only the claim follows, OPPOSED that only its denial
+follows and OPEN that neither follows from that fragment.
 
 | Reading of “one nature” | `553` | `681` | `2014` |
 | --- | --- | --- | --- |
@@ -29,64 +30,72 @@ follows.
 | Fusion | OPPOSED | OPEN | OPPOSED |
 | Exactly one nature | OPPOSED | OPPOSED | OPEN |
 
-The two OPPOSED entries in 553 hide a difference in the argument.
-We read anathemas 7–8 as rejecting fusion directly. To exclude
-exactly one nature takes a further step. The editor’s rule for
-exact counts makes one and two incompatible when they count the
-same thing. A speaker who means only that divinity and humanity
-are united without fusion or division can accept the count of two.
-Indeed, the council’s affirmation of union and rejection of division
-in anathemas 4–5, together with its rejection of fusion in 7–8,
-give us the first reading.
+The two OPPOSED entries in `553` conceal different arguments.
+We take the denial of fusion directly from anathemas 7–8. To
+exclude exactly one nature we need the editor’s rule that two
+different exact counts of the same thing are incompatible.
+The denial of fusion also helps explain the force of “one” in
+the first row. Together with the affirmation of union and rejection
+of division in anathemas 4–5, it gives us the very account of
+union that the speaker can defend while counting two natures.
 
-Each later fragment supplies grounds for just one of the objections.
-Immediately after its summary of the five synods, the
-[Exposition of 680–681](../../sources/07-wills/README.md) counts two
-natures. We read §§4–5 of the Cairo agreement of 2014 as excluding
-fusion. If we pooled their premises, we would have both objections
-again and lose sight of the difference between the two passages.
+The surprising entry is OPEN for fusion in the
+[Exposition of 680–681](../../sources/07-wills/README.md).
+Immediately after the summary of the five synods, the local Greek
+excerpt from Azbyka (E02) begins *ἐν δύο φύσεσιν ἀσυγχύτως*,
+“in two natures without confusion”. A reader might take the adverb
+to qualify how we acknowledge the two natures and hesitate to
+draw from it a separate claim about their union. The reference
+edition records union and the count of two here without entering
+a denial of fusion. **The silence belongs to the selected record
+of `681`.** It tells us nothing about whether the council as a
+whole rejected fusion.
 
 ## What counts as a distinction?
 
-Suppose a reader wrote OPPOSED beside “one nature” but left out
-which reading was tested. If the verdict came from 553, we cannot
-tell whether the reader tested fusion or a count of one. If it came
-from the Exposition, it must have been the count. The selected
-clauses leave fusion open. Their silence helps us recover the
-reader’s question without telling us what the council thought
-about fusion beyond those clauses. In Cairo the same verdict
-identifies fusion because the count is open.
+That silence lets us recover the reader’s question. Where a
+citation of `553` left two objections possible, OPPOSED on the
+evidence of `681` alone singles out the count. On our reading of
+§§4–5 of the Cairo agreement of 2014, the same mark identifies
+fusion because the count of natures remains open. Pool the two
+records and both objections follow again. We lose the clue that
+each citation supplied on its own.
 
-We call a fragment a *witness* to a distinction whenever it gives
-two readings different verdicts. The Exposition and Cairo each
-pass that test for fusion and number. The two different arguments
-in 553 end in a tie.
+A fragment is a *witness* to a distinction when it gives two
+readings different verdicts. To see how much turns on the adverb,
+take “without confusion” as an independent denial of fusion.
+That change alone costs us `681` as a witness to the distinction
+between fusion and number. Both verdicts are now OPPOSED.
+The parallel edition goes further, taking all four adverbs to
+exclude fusion, change, separation and division. With union already
+granted, we can now also infer union without fusion or division.
 
-How few of the 22 fragments would we need to distinguish the
-readings of all seven registered [English phrases](../language.md)?
-The [reading table](../readings/README.md) lets us choose witnesses
-for a single phrase. Here we must choose them before we know
-which phrase the reader has in mind.
+How far does the loss of that one distinction reach? For any
+one of the seven registered [English phrases](../language.md)
+we can choose witnesses from the [reading table](../readings/README.md).
+Suppose we had to choose from the 22 reference fragments before
+we knew which phrase the reader had marked.
 
-We compare readings within each phrase. “One nature” and “one
-incarnate nature” each have three readings, giving three pairs
-apiece. Each of the other five phrases adds one pair, for eleven
-comparisons in all.
+We need only distinguish readings of the same phrase. “One nature”
+and “one incarnate nature” each admit three readings, giving three
+pairs apiece. The other five phrases add one pair each. To find
+the fewest fragments that cover all eleven comparisons, start
+with a phrase for which we have very little choice.
 
 ## Why two become five
 
-Consider “one will”. A speaker might be counting the capacities
-for willing that belong to Christ’s natures or the wills of the
-person who acts. Only two fragments distinguish these readings.
-They are the very ones that separate fusion from number in the
-opening table.
+In speaking of “one will”, are we counting the capacities for
+willing that belong to Christ’s natures or the wills of the
+person who acts? Only `681` and Cairo distinguish these readings.
+Whichever we choose, we already have a witness to the difference
+between fusion and number in the reference edition.
 
-Neither helps us decide whether a speaker using *hypostasis* is
+Neither helps us tell whether a speaker using *hypostasis* is
 counting the divine essence shared by Father, Son and Spirit or
 the persons who share it. Nor can either distinguish the claim
 that Christ suffered in his humanity from the claim that he
-suffered in his divinity. The table lists every witness to each
-of these three distinctions.
+suffered in his divinity. To see whether one more fragment can
+do both jobs, compare the full lists of witnesses.
 
 | Comparison | Documents with different verdicts |
 | --- | --- |
@@ -94,72 +103,82 @@ of these three distinctions.
 | [One will](../studies/07-wills.md) as natural or personal | `681`, `2014` |
 | [God suffered](../studies/04-ephesus.md) in humanity or divinity | `431`, `Nestorius`, `Cyril12`, `Leo28`, `451`, `553`, `Gregory101` |
 
-If we have room for just two fragments, one place must go to
-`681` or `2014` for wills. Only `553` appears in both remaining
-rows, so it must take the other place. The same lists serve for
-“three hypostases” and “two wills”. In both forms of the nature
-question, `553` distinguishes union from each rival while its
-companion separates fusion from number. **These are the only two
-pairs that suffice for all eleven comparisons.**
+Only `553` appears in both the first and last rows. If we can
+keep just two fragments, it must accompany whichever witness we
+choose for wills. The same lists serve for “three hypostases” and
+“two wills”. In both forms of the nature question, `553` distinguishes
+union from each rival while its partner separates fusion from
+number. **Only these two pairs suffice for all eleven comparisons**
+in the reference edition. Substitute the parallel reading of `681`
+alone and only the pair of `553` and Cairo survives.
 
-Now suppose we chose `553` and `681` and lost `553`. Adding Cairo
-would restore every distinction about nature, yet we would still
-have no way to tell the readings of *hypostasis* apart or to
-distinguish the two claims about suffering. The gaps are the same
-if we start with Cairo and add `681`. How many fragments must we
-keep from the outset to withstand the loss of any one?
+Suppose we chose `553` and `681` from the reference edition and
+lost `553`. Adding Cairo would restore every distinction about
+nature, yet we would still lack a witness for hypostasis or
+suffering. Starting with Cairo and adding `681` leaves the same
+gaps. How many fragments must we keep from the outset to withstand
+the loss of any one?
 
 To survive a loss, each comparison needs at least two witnesses.
-With two, we can lose either and still tell the readings apart.
-That gives us six places to fill across the three rows. Only
-`553` can fill two places at once, so without it we would need
-six fragments. With it we need at least **five**. We must keep
-both witnesses for wills and choose one more witness each for
-hypostasis and suffering.
+With two we can lose either and still tell the readings apart.
+The three rows therefore require six places between them.
+Without `553` we would need six
+different fragments, since no other name occurs twice. With `553`
+we need at least **five**, including both witnesses for wills and
+one further witness each for hypostasis and suffering.
 
-The opening table shows why the nature questions cost us nothing
-extra. Both `553` and `2014` distinguish union from each rival,
-and both `681` and `2014` separate fusion from number. This holds
-for both forms of the phrase. We can therefore choose any of the
-three remaining witnesses for hypostasis and any of the six for
-suffering. That gives **18** minimum selections of five.
+Those five suffice because `553`, `681` and Cairo
+already cover the nature questions twice over. In both forms of
+the phrase, `553` and Cairo distinguish union from each rival,
+while `681` and Cairo distinguish fusion from number. We can
+therefore pair any of the three remaining witnesses for hypostasis
+with any of the six for suffering, giving **18** minimum selections
+of five.
 
-Losing both `681` and `2014` would leave the entire collection
-without a witness to the distinction between the readings of
-“one will”. Losing Cairo alone costs us something subtler.
-Although both fragments rule out one natural will, only Cairo
-§8 affirms one personal will. With the Exposition alone we can
-still distinguish the readings, but the personal count is OPEN.
+Losing both `681` and Cairo would leave even the full collection
+without a witness for “one will”. Losing Cairo alone shows how
+little it can take to preserve a distinction. Both fragments rule
+out one natural will by counting two. Although `681` also counts
+one acting subject, no rule carries that count over to personal
+wills. Where Cairo §8 affirms one personal will, the selected
+record of `681` leaves it OPEN. We can still tell the readings
+apart even though we can no longer cite a passage in our selection
+in favour of either.
 
 ## What if only explicit disagreement counts?
 
-A reader who insists that the same fragment support one reading
-and oppose the other must therefore keep Cairo for “one will”.
-For fusion and number even the full collection falls short.
-No fragment among the 22 supports either reading on its own,
-so wherever their verdicts differ, one meets a denial and the
-other meets silence. The stricter test loses precisely this
-comparison in both forms of the phrase.
+If we require the same fragment to support one reading and oppose
+the other, Cairo becomes indispensable for “one will”. For fusion
+and number even the full collection falls short. None of the 22
+reference fragments supports either claim on its own, so wherever
+their verdicts differ, one reading meets a denial and the other
+meets silence. The stricter test loses precisely this comparison
+in both forms of the nature phrase.
 
-The speaker who disclaims fusion still faces the council’s count
-of two if “one” means exactly one nature. What changes is the
-use we can make of the Exposition. It sustains the objection to
-the count, but to pass the stricter test it would also have to
-affirm fusion. The prominence of 553 in our smallest selections
-depends on the passages as we have read them and on what we count
-as a distinction. It gives us no ranking of the councils’
-historical authority.
+Consider what it would take for the Exposition to pass that test.
+Since the count of two excludes exactly one nature, the passage
+would have to *affirm* fusion. Reading “without confusion” as a
+denial of fusion takes us in the other direction. It gives us a
+second objection and costs us the ability to tell which one the
+reader meant.
+
+The speaker who disclaims fusion thus faces the same difficulty
+in 553 under either test. The count of two still stands against
+“one” if it means exactly one nature. What makes `553` indispensable
+in our smallest selections is its reach across two other questions,
+hypostasis and suffering. That depends on the passages as we have
+read them and on what we count as a distinction. It gives us no
+ranking of the councils’ historical authority.
 
 ## Reproduction
 
-Both commands run offline from the repository root. The first gives
-the opening table and the grounds for each verdict. The
-[test](../../tests/test_research_witnesses.py) derives the consequences
-of each fragment separately. For each requirement it examines
-selections in increasing order of size, finishing with all selections
-of the first successful size. It checks every single deletion from
-each qualifying five-member selection and identifies the comparisons
-that fail under the stricter definition of disagreement.
+Run both commands offline from the repository root. The first
+gives the opening table and the grounds for each verdict. The
+[test](../../tests/test_research_witnesses.py) derives each fragment’s
+consequences separately and checks all selections through the first
+successful size for each requirement. It checks every single deletion
+from the qualifying groups of five and identifies the comparisons
+lost under the stricter test.
 
 ```sh
 python3 -m casaubon.readings 'one nature' 553 681 2014

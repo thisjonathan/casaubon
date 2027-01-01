@@ -803,6 +803,8 @@ def component_map(x, y, z, *, allow_internal=False):
 
 def census(families):
     """Sparse list of the nonzero ranks, with a check on the single-complex hypothesis."""
+    # Both the hypothesis check and every pair need the same vertices.
+    families = {q: tuple(map(tuple, faces)) for q, faces in families.items()}
     if any(betti1(faces) for faces in families.values()):
         raise ValueError("Component kernel alone requires vanishing individual H₁")
     rows = []
