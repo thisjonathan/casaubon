@@ -1,34 +1,34 @@
 # An atlas of theological positions
 
-In his Twelfth Anathema Cyril of Alexandria uses two participles
-to say that the Word of God, the Son, suffered in the flesh and
-was crucified in the flesh. If we can infer suffering from
-crucifixion, what do we lose by leaving out the first clause?
+[Open the prepared atlas](atlas.html) and choose **Record only crucifixion**
+in **Passage**. Compare the highlighted **Short** column with **Both**.
+For **Cyril alone**, suffering still follows. In the row **Only shared
+premises**, the answer changes from **Follows** to **Open**.
 
 ## From the passage to a comparison
 
-[Open the prepared atlas](atlas.html) and choose **Record only crucifixion**
-in **Passage**. Compare the highlighted **Short** column with **Both**.
-For **Cyril alone**, suffering still follows because the editor
-accepts the inference from crucifixion. The difference comes when
-we read Cyril alongside Gregory of Nazianzus.
+In his Twelfth Anathema Cyril of Alexandria uses two participles
+to say that the Word of God, the Son, suffered in the flesh and
+was crucified in the flesh. Why keep the first clause if we can
+infer suffering from crucifixion?
 
-Gregory describes Christ as *capable* of suffering. The atlas takes
-the wider argument of Letter 101 to affirm that Christ *did* suffer.
-On that reading Gregory can supply Cyril’s first clause directly,
-but his excerpt supplies no premise about crucifixion.
-[The geometry of agreement](research/agreement-topology.md) asks
-whether the letter warrants the step from capacity to event.
+The columns show two ways of recording the same Greek. Each claim
+the editor takes directly from a passage is a *premise* or *grant*.
+With both clauses we can cite suffering directly. With only the
+second we need the editor’s rule that crucifixion implies suffering.
 
-A claim the editor takes directly from a passage is a *premise* or
-*grant*. Pooling the two records keeps whatever either supplies,
-so Cyril’s crucifixion premise still suffices. The row **Only shared
-premises** asks what follows once each witness gives up whatever
-the other lacks. With both clauses the pair can cite suffering
-directly. Shorten Cyril and the only premise from which he can
-infer suffering is precisely the one Gregory lacks. The answer
-changes from **Follows** to **Open**. Their common evidence now
-establishes neither the claim nor its denial.
+Now read Cyril alongside Gregory of Nazianzus. Gregory describes
+Christ as *capable* of suffering. The atlas takes the wider argument
+of Letter 101 to affirm that Christ *did* suffer, but records no
+crucifixion premise for Gregory.
+
+In **Pooled with Gregory** we keep whatever either witness supplies,
+so Cyril’s crucifixion premise still suffices. The last row asks
+what the two can prove after we set aside every premise that only
+one supplies. That rules out crucifixion in both columns. With
+Cyril’s first clause the two can still cite suffering directly.
+Without it the answer is **Open** because their shared premises
+and the rules establish neither the claim nor its denial.
 
 The first clause can also conceal a disagreement between readers
 of Cyril. Under **Who accepts the inference?** the two hypothetical
@@ -37,10 +37,16 @@ and both can cite suffering directly. Shorten the record again and
 only Reader A can still affirm it. Reader B withholds the inference
 without denying the event.
 
-With Cyril’s record still short, choose **Follow this reading into
-the triangle**. In **Topology** the missing side marks the argument
-Cyril can no longer share with Gregory. His remaining clause still
-connects him to the Second Council of Constantinople (553).
+Who shares Cyril’s proof from crucifixion? Leave his record
+short and choose **Follow this reading into the triangle**.
+In **Topology** the Gregory–Cyril side is missing, but crucifixion
+still connects Cyril to the Second Council of Constantinople (553).
+
+We could lose the same side with both of Cyril’s clauses intact.
+[The geometry of agreement](research/agreement-topology.md) follows
+what happens if we take Gregory’s adjective to express capacity
+and withhold the event. The diagram cannot tell us whether the
+wider letter warrants that step from capacity to event.
 
 ## How to generate a fresh edition
 
@@ -154,13 +160,13 @@ Word’s suffering. Repeating the latter proof adds no third entry.
 
 ## How the same answers can conceal different premises
 
-If we knew every conclusion a witness could reach, could we tell
-which ones the editor had taken directly from the text? In **Proof**,
-the argument for Mary’s title at [Ephesus](studies/04-ephesus.md)
-(431) turns on whom she bore. Since Mary bore the child and the
-child is the Word, we can infer that she bore the Word in his humanity.
-The excerpt `cyril-birth` warrants the denial that Mary gave divinity
-its beginning. The positive argument draws on the wider mapping.
+The triangle shows who shares an argument. To examine the grounds
+for each step, open **Proof**. At [Ephesus](studies/04-ephesus.md)
+(431) the argument for Mary’s title turns on whom she bore. Since
+Mary bore the child and the child is the Word, we can infer that
+she bore the Word in his humanity. The excerpt `cyril-birth`
+warrants the denial that Mary gave divinity its beginning. The
+positive argument draws on the wider mapping.
 
 Suppose the editor also records the Word’s human birth directly.
 Both readings establish the same 14 of the 65 signed conclusions
@@ -239,40 +245,49 @@ influence. Other witnesses appear separately because keys such as
 
 ## What can another question distinguish?
 
-From **History** we can tell when two witnesses reach the same
-conclusion. Whether they can defend it together depends on which
-premises they share. The [common-ground study](research/common-ground.md) finds five
-affirmations that some pair loses on keeping only shared premises.
-They concern the Word’s suffering and birth, Mary’s title and the
-Spirit’s procession from the Father and from the Son.
+**History** shows where two witnesses reach the same conclusion.
+It leaves open whether they can defend it from shared premises.
+For the pairs that lose an affirmation under that restriction,
+see the [common-ground study](research/common-ground.md).
+The five affirmations concern the Word’s suffering and birth,
+Mary’s title and the Spirit’s procession from the Father and
+from the Son.
 
-Take suffering first. In **Lattice** each witness contributes only
-the premises relevant to minimal proofs of suffering. By pooling
-sets (union) and keeping shared premises (intersection) we can form
+Choose suffering in **Lattice**. Each witness contributes only
+premises used in minimal proofs of suffering. By pooling sets
+(union) and keeping shared premises (intersection) we can form
 positions that no single witness need occupy. Lines connect smaller
 sets to larger ones with no intermediate position.
 
-How many of these distinctions would we see if we knew only the
-answers? **Quotient** considers all five questions together. Cyril’s
-**premise set** lists what the editor records directly. His **proof
-profile** lists the minimal supports available, including both ways
-to establish suffering. His **answer** records only which claims
-follow. Shortening Cyril changes the set and profile while preserving
-the answer. [What a summary preserves](research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
-explains why the difference matters.
+Which of those differences could we detect from the answers alone?
+**Quotient** lets us ask this across all five questions. Think back
+to Cyril. His **premise set** contains the two claims the editor
+grants directly, suffering and crucifixion. His **proof profile**
+lists the minimal supports he can supply. For suffering, either
+premise suffices on its own. His **answer** tells us only which
+of the five claims follow. Shorten the record and Cyril loses a
+premise and one way of proving suffering, yet gives the same answer.
+[What a summary preserves](research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+explains why pooling cannot expose this particular difference
+and comparing grounds can.
 
 Combining records as in **Lattice** across the eleven premises used
-in these proofs gives 336 premise sets. Sets with identical minimal
-supports share a mark, leaving 216 profiles. Grouping marks by answer
-leaves 18 groups. The largest contains 96 profiles affirming all five claims.
+in these proofs gives 336 premise sets. Sets with the same minimal
+supports share a mark, leaving 216 proof profiles. At **Starting
+point**, marks with the same answer fall into 18 groups. The largest
+contains 96 profiles affirming all five claims.
 
-Gregory helped us distinguish the two readings of Cyril because
-he could share only one of the two premises. Select two marks to
-find a question and a pool of documents that distinguish their
-profiles. Each test keeps only the original premises shared with
-the named documents taken together. An available proof survives
-exactly when the pool contains every premise it needs, so every
-set behind a mark gives the same result.
+The orange circle and blue square start in that largest group.
+Look under **What would separate them?** for a question and a pool
+of documents. To try another pair, select a mark and choose the
+second profile under **Compare with**.
+
+Gregory distinguished the two readings of Cyril because he could
+share only one of the two premises. Each test here works the same
+way. Pool the named documents, then keep only the premises the
+original set shares with that pool. A proof survives exactly when
+the pool contains every premise it needs, so every set behind a
+mark gives the same result.
 
 The **Original five witnesses** sequence shows how far three such
 tests separate the profiles. Each row retains the earlier answers
