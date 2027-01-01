@@ -15,14 +15,19 @@ single answer. Keep Gregory’s testimony and credit the council of
 Constantinople II with the suffering its third anathema presupposes.
 Now all three witnesses have a common starting point.
 
-To tell those possibilities apart, we can reverse each of four
-document replacements independently in the [parallel edition](../../sources/_editions/alternative.json).
-The [registered cases](../../sources/README.md) retain all 114 associations
+The side joining Gregory to Cyril tells these outcomes apart.
+We can then ask what the loss of Gregory’s testimony costs a
+reader trying to distinguish two senses of “God suffered”, and
+why we can still pair his testimony about Mary with Vincent of
+Lérins’s account of union.
+
+The [parallel edition](../../sources/_editions/alternative.json)
+lets us reverse four document replacements independently. The
+[registered cases](../../sources/README.md) retain all 114 associations
 between documents and premises in the reference edition (v1).
-I used the [local excerpts](../../sources/_editions/passages.json)
-and the accompanying notes, which paraphrase the surrounding arguments.
-I did not consult the external editions credited there. The masked
-readings behind [the decisions and rival readings](../../sources/_editions/comparison.md)
+I consulted the [local excerpts](../../sources/_editions/passages.json)
+and notes paraphrasing their context. I did not consult the external
+editions credited there. The [masked readings](../../sources/_editions/comparison.md)
 are **model reconstructions**. Their agreement cannot establish human
 consensus.
 
@@ -39,23 +44,20 @@ formula (E06, Apôtre). Even so, we must identify the crucified one
 as the Word and supply “in flesh” for the participle. Only Cyril
 puts the words together.
 
-Which of Cyril’s two clauses can we cite alongside Gregory?
-For Gregory, v1 records the suffering of the Word in his humanity
-as a starting premise, or *grant*, without granting crucifixion in
-the flesh. From “crucified” we can infer suffering when we read
-Cyril alone. When we cite him alongside Gregory, we need his
-other clause, “suffered”.
+For Gregory, v1 records the Word’s suffering in his humanity as
+a starting premise, or *grant*, without granting crucifixion in
+the flesh. So although Cyril’s “crucified” lets us infer suffering,
+only “suffered” gives us a premise we can cite alongside Gregory.
 
-In the dialogue the speaker called Author has only Gregory’s
-letter to draw on. Where v1 affirms that the Word suffered in his
-humanity and denies that he suffered in his divinity, the parallel
-edition withholds both judgments. Both questions are now OPEN.
-Neither suffering nor its denial follows in either respect from
-Gregory’s selected passages under these rules. A denial (`!`)
-requires evidence of its own and carries no constructive proof of
-negation. Of the two questions, the dialogue asks Author only
-whether the Word suffered in his humanity. That answer changes
-from SUPPORTED to OPEN.
+The dialogue asks the speaker called Author whether the Word
+suffered in his humanity. Author has only Gregory’s letter, so
+withholding the event changes the answer from SUPPORTED to OPEN.
+The parallel edition also withholds v1’s denial that the Word
+suffered in his divinity. The dialogue never puts that second
+question to Author, but it too is now OPEN. In neither respect
+does suffering or its denial follow from the selected passages
+under these rules. A denial (`!`) requires evidence of its own
+and carries no constructive proof of negation.
 
 The judgments could come apart. If the impassibility holds of the
 Word at the relevant time, we have grounds to restore the divine
@@ -82,13 +84,15 @@ to set it aside. That costs us the council’s inference from the cross.
 Nor can we begin with suffering as Gregory does, since the
 council’s record gives it only as a conclusion.
 
-To complete the [two original triangles](triangle-evidence.md),
-we need the grounds Gregory and the council do share. Both
-affirm Mary’s title *Theotokos*, Mother of God, and both
-attribute a human mind to Christ
-([E04–05 and E09–10](../../sources/_editions/links.json)).
-Take the title first. Join two witnesses if their common premises
-establish either the Passion or the title. Cyril’s two clauses
+The [evidence for the two original triangles](triangle-evidence.md)
+gives us two other grounds on which to join Gregory to the council.
+We credit both with Mary’s title *Theotokos*, Mother of God, and
+with a human mind in Christ. For the mind we read Gregory’s rebuke
+of a dissenter alongside the council’s description of a soul endowed
+with intellect ([the warrants for E04–05 and E09–10](../../sources/_editions/links.json)).
+
+For the first triangle we join two witnesses if their common
+premises establish either the Passion or the title. Cyril’s two clauses
 give us the two sides meeting at Cyril, and the title closes
 the triangle. It leaves the middle empty because Cyril’s Twelfth
 Anathema supplies no title and the three have no common proof of
@@ -134,23 +138,21 @@ no other loop takes their place in that edition.
 
 ## What survives the four replacements?
 
-The Passion column tracks both loops. In the `553` row each
-circuit survives as the *boundary* of a filled triangle, so neither
-counts as an independent loop. In the `Gregory101` row each circuit
-is *absent* because it has lost a side.
-Case 07 counts independent loops for three questions
-about natures, wills and division. Both comparisons use the
-two-element field, so a side traversed twice cancels.
+Gregory’s two OPEN answers no longer distinguish the readings of
+“God suffered”. For each of eleven pairs of readings within seven
+phrases, we need a witness that gives different answers. Ordinary
+gives the minimum number of documents needed / the number of such
+selections. One loss requires every distinction to survive the loss
+of any one selected document.
 
-Gregory’s two OPEN answers also cost us a way of telling which sense
-of “God suffered” a reader meant. A document distinguishes readings
-when it gives them different answers. For all eleven pairs of readings
-within seven phrases, Ordinary gives the minimum number of documents
-needed / the number of such selections. One loss requires the
-distinctions to survive the loss of any one selected document.
-Winners counts hypothetical rules tied for first place / distinct
-patterns of witnesses supplying their premises and conclusions.
-Each middle row replaces only the named document in v1.
+Each middle row replaces only the named document in v1. Passion
+tracks both circuits. Each becomes the *boundary* of a filled
+triangle under `553` and is *absent* under `Gregory101` because
+it has lost a side. Case 07 counts independent loops for
+natures, wills, and division. Both comparisons use the two-element
+field, so a side traversed twice cancels. Winners counts hypothetical
+rules tied for first place / distinct patterns of witnesses supplying
+their premises and conclusions.
 
 | Replacement | Ordinary | One loss | Passion | Case 07 | Winners |
 | --- | --- | --- | --- | --- | --- |
@@ -172,7 +174,7 @@ The row for `1994` looks exactly like v1, although the Catholic–Assyrian
 declaration gains four denials. Its account of union (E03, Vatican)
 says “without confusion or change, without division or separation.”
 The parallel edition reads these words as Chalcedon’s four exclusions
-of fusion, change, division and separation (`451`, E01, Azbyka).
+of fusion, change, division, and separation (`451`, E01, Azbyka).
 It makes the same choice at Constantinople III (`681`, E02, Azbyka).
 A reader could take the Greek adverbs to qualify only the *recognition*
 of Christ in two natures and hesitate to enter four independent denials
@@ -200,104 +202,96 @@ commitments.
 
 ## Why the price of losing a witness rises
 
-Although 681 and 1994 gain the same five conclusions, only the
-change at 681 costs us a sixth witness. The council already did
-two jobs in our smallest selections. To see which it can still do,
-consider the [exchange on one will](../../sources/07-wills/dialogue.txt).
-A and B share 681, but “one will” is AMBIGUOUS until they specify
-what they are counting. The council’s two natural wills exclude
-A’s count of one (OPPOSED) while leaving B’s personal count OPEN. Only B adds
+Although 681 and 1994 each gain five conclusions, only the change
+at 681 makes us seek a sixth witness. The council still distinguishes
+the two readings in the [exchange on “one will”](../../sources/07-wills/dialogue.txt).
+A and B share 681. Initially AMBIGUOUS, “one will” is OPPOSED
+on A’s natural reading because the council counts two natural
+wills, but OPEN on B’s personal reading. Only B adds
 [Cairo §8](../../sources/07-wills/README.md) of 2014, which supplies
-one personal will (SUPPORTED). The final joint questions deliberately
-pool their documents without transferring B’s reading to A.
+one personal will (SUPPORTED). The final joint questions pool
+their documents without transferring B’s reading to A.
 
-The entire exchange survives because the four adverbs in the earlier
-confession of two natures leave the distinction between the readings
-of “one will” intact. When we compare whole documents, however,
-the count of two natures links 681 to Chalcedon by excluding one
-nature. The count of two natural wills links 681 to Cairo, and
-denial of division links Cairo back to Chalcedon. Once we credit
-681 with “without division”, all three share that last ground.
-The loop fills just as the Passion triangles did when we credited
-the council of 553 with the event and kept Gregory’s wider reading.
+The [comparison of “without division” and “without confusion”](parallel-passages.md)
+shows why the exchange survives even as the Case 07 loop disappears.
+The adverbs qualify the earlier confession of two natures. In v1
+681 and Chalcedon exclude one nature, 681 and Cairo count two
+natural wills, and Cairo and Chalcedon deny division. Crediting
+681 with “without division” fills the triangle by giving all three
+that last ground.
 
-It is “without confusion” that costs the council its second role.
-The [single-adverb trials](parallel-passages.md) isolate the effect.
-In v1 the council of 681 opposes an exact count of one nature
-while leaving fusion open.
-Read “without confusion” as excluding fusion and both answers are
-OPPOSED. Cairo can still distinguish the two senses of “one nature”
-because it excludes fusion while leaving the count open. Of the two
-witnesses that distinguish the readings of “one will”, only Cairo
-can now partner 553 in a minimum pair.
+The sixth witness becomes necessary for a different reason.
+In v1 the council distinguishes two senses of “one nature” by excluding an exact
+count of one while leaving fusion open. If “without confusion”
+excludes fusion, both answers are OPPOSED. Cairo still excludes
+fusion while leaving the count open. Of the two witnesses that distinguish the readings
+of “one will”, only Cairo can now partner 553 in a minimum pair.
 
-To [survive a loss](witnesses.md), we need both witnesses for wills
-and two for every other distinction. The council of 553 does double
-duty for hypostasis and suffering, so alongside 553, 681 and Cairo
-we need one of three further witnesses on hypostasis and one of five
-on suffering. None of the other four can replace Cairo on fusion
-and number. That sixth place goes to Vincent of Lérins or, now that
-the declaration also excludes fusion without counting natures, to
-1994. With both sets of adverbs and Gregory’s original testimony
-there were six choices on suffering and 36 selections. With Gregory
-silent in both respects the total falls to 3 × 5 × 2 = 30.
+To [survive a loss](witnesses.md) we need both witnesses for wills
+and two for every other distinction. Alongside 681, Cairo, and 553,
+which covers both hypostasis and suffering, we need one of three
+further witnesses for hypostasis and one for suffering. None of
+Cairo’s four companions can distinguish fusion from an exact count.
+
+The sixth witness can be Vincent of Lérins or, once it too excludes
+fusion without counting natures, the declaration of 1994. With both
+sets of adverbs and Gregory’s original testimony, six witnesses
+can supplement 553 on suffering, giving 36 selections. With Gregory
+silent in both respects, only five can, leaving 3 × 5 × 2 = 30.
 
 ## What can a pool still reveal?
 
-Vincent can also supply what the council lacks if we credit 681
-with “without division” alone among the four qualifications. Each
-grants union. The council excludes division and Vincent excludes
-fusion, so together they establish qualified union (`united`).
-Of 231 pairs only this one gains a conclusion neither member could
-reach alone. Give the council all four denials and it can supply
-the entire argument itself.
+Vincent’s denial of fusion can also complete an argument. If we
+credit 681 with “without division” alone among the four qualifications,
+the council and Vincent each grant union and supply one of the two
+denials needed for qualified union (`united`). Of 231 pairs only
+this one gains a conclusion neither member could reach alone.
+With all four denials the council can make the argument by itself.
 
 In both complete editions every conclusion of a whole-document
 pool has an individual witness. For each of the 61 rules the
 [supplier test](theory.md#one-theorem-about-all-selections)
 finds a premise whose every supplier already proves the conclusion.
-Hence the pool yields exactly the union of the separate conclusions.
 Sharing a proof asks more. Even when we retain Gregory’s wider
 reading and E08 gives all three witnesses a common proof of suffering,
 Cyril’s Second Letter reaches it by identifying the child who suffered
 with the Word. In both complete editions the grants common to *all*
 suppliers fall short for the same five signs, the Word’s human birth,
-Mary’s title, human suffering and procession from the Father and
+Mary’s title, human suffering, and procession from the Father and
 from the Son.
 
-Since pooling whole documents adds no conclusions in either edition,
-which additional inference would change a pair’s answers while passing
-unnoticed in every individual document? The partial reading with
-division alone fails the pooling
-condition and so falls outside this comparison. For the two complete
-editions we [rank hypothetical rules](../../casaubon/reading_probes.py)
-by the number of documents already supplying both premises, breaking
-ties in favour of the fewest affected pairs. Each proposal must be
-acyclic and take two distinct premises and a conclusion from the
-reachable signs. Rules share a pattern when the same sets of witnesses
-supply their premises, in either order, and the same set supplies
-their conclusion. The field narrows from 3,327 rules in 824 patterns
-to 3,056 in 812.
+What could a pair establish if we allowed a further inference?
+Suppose Gregory’s insistence on Mary’s title and Vincent’s account
+of union together warranted counting one subject in Christ. In
+either complete edition all five documents supplying both premises
+already give the count. No individual answer would change, yet
+Gregory and Vincent would gain the count, the only pair to do so.
 
-In either edition the best score is five joint examples and just one
-affected pair. Gregory still requires Mary’s title, and Vincent
-supplies union. If together these warranted counting one subject
-in Christ, only that pair would gain the count. Excluding two or
-excluding three subjects instead gives the same suppliers and
-the same affected pair. All three rules therefore win on a single
-pattern, even though excluding two subjects alone cannot establish
-one.
+Five examples and one affected pair give the best score in both
+editions. We [rank hypothetical rules](../../casaubon/reading_probes.py)
+that preserve every individual answer but change at least one pair.
+We favour the most individual examples of both premises together,
+then the fewest affected pairs. Each trial needs an example and
+must keep the rules acyclic. Both premises must be distinct and,
+like the conclusion, reachable. The reading with division alone
+is ineligible because pooling already adds a conclusion there.
 
-The declaration of 1994 makes a difference here that its row alone
-could never show. Once 681 also excludes fusion, the declaration
-provides a fifth example for a second pattern. Combine any of the
-three judgments about subjects with denial of fusion to infer denial
-of division, denial of separation or qualified union. The nine rules
-that now tie for first affect only Vincent with Cyril’s Second Letter
-(`431`). It is the letter’s “one Son” that matters here. Substituting
-the Twelfth Anathema would lose the count.
+The field narrows from 3,327 rules in 824 patterns to 3,056 in 812.
+A *pattern* records who supplies each premise, in either order,
+and who supplies the conclusion. Counting one subject, excluding
+two, and excluding three have identical suppliers. All three rules
+therefore tie, although excluding two alone cannot establish one.
 
-Neither trial warrants attributing a new inference to the writers.
+Why do nine more rules tie when we make all four replacements?
+Neither 681 nor 1994 changes the winners on its own. Once both
+exclude fusion, 1994 supplies the fifth example for a second
+pattern. Any of the three judgments about subjects together with
+denial of fusion could lead to denial of division, denial of
+separation, or qualified union. All nine trials affect only Vincent
+with Cyril’s Second Letter (`431`). We need the letter’s “one Son”.
+Substituting the Twelfth Anathema would lose the count.
+
+Neither pattern warrants attributing a new inference to the writers.
 Gregory keeps his place beside Vincent because the sanction in the
 context note gives us reason to take Mary’s title as his own
 requirement. To cite him beside Cyril on the Passion we would need
