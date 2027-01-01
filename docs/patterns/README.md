@@ -4,9 +4,17 @@ The creed of 381 names the Father twice in a few words about the Spirit.
 The second time it names the Son alongside him. If we were making an
 index of the Spirit’s origins, should we enter both names?
 
-Suppose we then compare our index with one that gives a different
-source. If we keep only the names both indexes list, we lose even
-their agreement that there is a source. A pair of answers can save it.
+What we enter will affect which parallels a reader can find.
+Someone looking under the Father’s name could easily miss another
+triad in which the last member takes its origin from the middle one.
+How could an index bring the two accounts together without making
+them agree about the source?
+
+We begin by asking what the creed says the Father and Son have in
+common. Then we compare the creed with an imaginary triad to see how
+a pair of answers can preserve a relationship when the names change.
+Shortening the index brings out a further risk. It can send a reader
+back to the wrong clause.
 
 [Studies and tools](../studies/README.md) · [Reproduction](#reproduce-the-fourth-witness) · [Verification and scope](#verification-and-scope)
 
@@ -19,23 +27,28 @@ The local catalog attributes this passage to the creed of Constantinople I
 
 The catalog’s editorial gloss reads “Who proceeds from the Father, who is worshipped
 together with Father and Son.” The Son appears alongside the Father in
-the worship clause. The [mapping of the Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
+the worship clause. For procession, then, we enter the Father.
+The [mapping of the Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
 grants `proceeds(spirit,father)` directly. Reading “from the Father” as
 “from the Father alone” would add `soleorigin(spirit,father)` and
 [rule out procession from the Son](../../casaubon/corpus.py#L84-L89).
 With `381` alone, exclusivity remains `OPEN`. Neither it nor its denial
 follows from the selected clauses and rules.
 
-The Son has his own entry, `begotten(word,father)`. Both entries put
-the recipient first, as in the [Nicene dialogue](../../sources/01-nicaea/README.md).
-Draw an arrow the other way, from source to recipient. If we count
-generation and procession alike as immediate links of origin, the
-two arrows from the Father form a **fork**.
+If we extend the index to cover the Son’s own origin, he enters as
+a recipient. The mapping gives us `begotten(word,father)`, where
+`word` names the Son. Both entries put the recipient first, as in the
+[Nicene dialogue](../../sources/01-nicaea/README.md). We draw the
+arrows the other way, from source to recipient. If we count generation
+and procession alike as immediate links of origin, the two arrows
+from the Father form a **fork**.
 
-For comparison, imagine a **chain** from source through articulation
-to enactment. The table aligns this processional triad with the fork.
-The chain, the alignment and the use of a single arrow for two kinds
-of origin are our choices, beyond what the Greek says.
+In the imagined triad a **chain** leads from source through articulation
+to enactment. We put enactment in the same position as the Spirit so
+that we can ask what leads directly to each. In the table each
+letter names a pair of corresponding positions. The chain, the
+alignment, and the use of a single arrow for two kinds of origin are
+our choices, beyond what the Greek says.
 
 | Comparison name | Fork | Chain |
 | --- | --- | --- |
@@ -52,11 +65,14 @@ chain $b$ (articulation). Keeping only shared named arrows leaves
 $a\to b$ and loses the fact that each diagram gives $c$ a source.
 Pooling the arrows gives $c$ two named sources. Neither diagram does that.
 
-Instead, write the fork’s answer first and the chain’s second. In this
-**product** each name $i$ stands for $(i,i)$. An arrow must work in
-both positions, so only $w=(a,b)$ points to $(c,c)$. This fourth point, or vertex,
-records both answers without adding a person to the creed. A missing
-arrow in the fork carries no signed denial in the dialogue.
+We can keep both answers by pairing each vertex of the fork with
+each vertex of the chain, in that order. In this **product** each
+name $i$ stands for $(i,i)$. In particular, $c$ stands for $(c,c)$,
+the Spirit paired with enactment. An arrow must work in both
+coordinates, so only $w=(a,b)$ points to $(c,c)$. This fourth vertex
+alongside the three named pairs records both answers without adding
+a person to the creed. A missing arrow in the fork carries no signed
+denial in the dialogue.
 
 How small can we make the index? A **retraction** folds vertices
 together, sending arrows to arrows while fixing the names and every
@@ -70,11 +86,17 @@ blank, allowing a named value. The second row asks “Where does $a$ point?”
 | `E(a,y)` | 2 | 1 | 2 | 1 |
 
 Both rows end in a single answer. Only the first had one all along.
-Which link did a reader match with the first step of the chain?
-The two targets of $(a,a)$ tell us. The pair $(b,b)$ records generation
-and $(c,b)$ procession. Folding both onto $(b,b)$ gives back the Son
-even if the reader chose the Spirit. **A recipient survives, but the
-reader’s choice can disappear.**
+In the second row the chain’s first step always leads to articulation.
+A reader can match that step with either the generation of the Son
+or the procession of the Spirit. The two arrows out of $(a,a)$ in
+the product record the choice in their targets, $(b,b)$ for generation
+and $(c,b)$ for procession.
+
+Keeping the name $c$ protects the pair $(c,c)$. It leaves us free
+to fold $(c,b)$ onto $(b,b)$, since $(a,a)$ already points there.
+If we used the shorter index to find the clause the reader had in
+mind, it would send us to the Son even if the reader chose the Spirit.
+**A recipient survives, but the reader’s choice can disappear.**
 
 [Named.four and unnamed](../../agda/Comparisons.agda#L145-L163)
 certify the core and exclude every named predecessor of $c$ in it.
@@ -87,9 +109,11 @@ can fail even for the identity map on the product.
 ## Reproduce the fourth witness
 
 Run the examples from the [repository root](../../README.md) with
-Python 3.10 or newer and the standard library. These two commands
-use Python 3.12 to ask whether the Father is a source and whether
-he is the only source.
+Python 3.10 or newer and the standard library. Replace `python3.12`
+or `python3` with the name of your interpreter as needed. The first
+query asks whether the Spirit proceeds from the Father. The second
+asks whether the evidence from `381` also establishes that he is the
+only source.
 
 ```sh
 python3.12 -B -m casaubon source 381 'proceeds(spirit,father)'
@@ -101,16 +125,21 @@ The second prints `OPEN`. Its `BLOCKED` line explains that `jointnotsole`
 could establish a denial of exclusivity given a premise of joint origin,
 which the clause lacks.
 
-Use `explore` to check the comparison. It starts from the diagrams
-independently of the source queries.
+To check the comparison, use `explore`. It starts with the fork and
+chain defined in the program. Changing a source query leaves those
+diagrams untouched.
 
 ```sh
 python3 -m casaubon explore
 ```
 
-Look for `Immediate, named` among the five cores. The line marked `V`
-lists the surviving vertices. On the `E` line, follow the arrow into
-`(c,c)` back to `(a,b)`. The other runs change what a fold must preserve.
+Look for `Immediate, named` among the five cores. This run counts
+only direct arrows and fixes all three names. Of the nine pairs,
+four remain on the `V` line. On the `E` line, read `(a,b)→(c,c)`
+one coordinate at a time. The first entries give `a→c`, from the
+Father to the Spirit. The second give `b→c`, from articulation to
+enactment. We can cite both diagrams for the existence of an
+immediate source even though no single name works in both.
 
 | Arrow relation | Fixed names | Explicit apartness | Core size | Remaining pattern |
 | --- | --- | --- | --- | --- |
@@ -150,7 +179,12 @@ for m in (fork, chain, p, k):
 assert retract[("c", "b")] == b
 ```
 
-Read the last four lines of output by columns, `1 2`, `1 1`, `1 2`, `1 1`.
+The last four lines give the columns for the fork, chain, product,
+and core in turn. They read `1 2`, `1 1`, `1 2`, `1 1`. The first
+number counts sources of $c$ and the second counts recipients of $a$.
+From product to core only the second count falls. To recover which
+clause a reader matched with the first step of the chain, keep the
+product.
 
 **Why four suffice.** Pairing three positions with three gives nine
 vertices. Pairing two arrows with two gives the four arrows below.
