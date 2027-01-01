@@ -4,30 +4,42 @@ The [Nicene profession](../../sources/01-nicaea/README.md) contrasts
 begetting with making. Can an editor cite “not made” as evidence that
 the Word was never created?
 
-On the exported card for [`nicaea-son`](../../sources/catalog.json),
-look for *οὐ ποιηθέντα* under **Transcription** and “not made” under
-**Gloss**. The crucial choice appears under **Editorial reading**.
-The editor understands making as creation and identifies the Son
-with the Word. On that reading,
-[Profession §1, document 325](../../sources/01-nicaea/case.json)
-supplies a starting premise, or *direct grant*, `!created(word)`.
-The `!` marks a denial. Since the fragment yields only the denial,
-the answer to `created(word)` is **OPPOSED**.
+On the citation card for [`nicaea-son`](../../sources/catalog.json),
+the **Transcription** gives *οὐ ποιηθέντα* and the English **Gloss**
+gives “not made”. The word *creation* first appears in the
+**Editorial reading**. We can quote the gloss as it stands. If we
+write that the council denied the creation of the Word, we owe the
+reader an account of how we got from “made” to “created”.
 
-Compare **Direct grant** on the cards for the
+The editor takes the Son to be the Word and understands making here
+as creation. On that reading, the editor records `!created(word)` under
+[Profession §1, document 325](../../sources/01-nicaea/case.json).
+The `!` marks a denial. The export calls this a **Direct grant**
+because the proof starts from it. Since only the denial follows from
+this fragment, the answer to `created(word)` is **OPPOSED**.
+
+The cards for the
 [Greek text](https://www.fourthcentury.com/urkunde-24/) and the
-[Latin rendering](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm).
-Both point to Step 1 because *non factum* in `nicaea-latin` renders
-the same clause. An editor could accept both transcriptions yet
-hesitate to equate making with creating. Without that denial the
-remaining Nicene premises yield neither sign, leaving the question
-**OPEN**. Only the local catalog, glosses and mappings were consulted.
+[Latin rendering](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm)
+both point to Step 1. The Latin *non factum* in `nicaea-latin` renders
+the same clause, so the two excerpts document a single step in this
+proof. We consulted only the local catalog, glosses, and mappings.
 The edition links are for further review.
+
+We can accept both transcriptions yet hesitate to equate making with
+creating. Dropping the Latin citation would leave the premise in place.
+If instead we withhold the denial itself, the remaining Nicene premises
+yield neither an affirmation nor a denial of creation. The question
+would then be **OPEN** in this fragment.
 
 ## Export one question
 
-From the repository root, these commands write UTF-8 to standard output.
-Shell redirection creates or replaces the named files.
+The first command finds the Greek phrase in the catalog. The second
+uses the document key `325` from that result and asks whether the Word
+was created, `created(word)`. Run the commands from the repository root
+with Python 3.10 or newer (the examples use `python3.12`). They write
+UTF-8 to standard output. Shell redirection creates or replaces the
+named files.
 
 ```sh
 python3.12 -B -m casaubon catalog 'οὐ ποιηθέντα'
@@ -36,6 +48,13 @@ python3.12 -B -m casaubon.citation_export Leo28 'suffered(word,human)' > leo.txt
 python3.12 -B -m casaubon.citation_export 431 'theotokos(mary)'
 python3.12 -B -m casaubon.citation_export Nestorius 'theotokos(mary)'
 ```
+
+The search finds only the Greek, yet `nicaea.html` includes the Latin
+too. The first card explains the verdict. **Question** marks
+`created(word)` as absent in this fragment, while **Opposite** points
+to Step 1, `!created(word)`. The exporter looks up that denial in
+document `325`, so it finds both excerpts even though only one contains
+the Greek search phrase.
 
 The last two commands ask whether Mary may be called Mother of God.
 In `431`, three direct grants support the title through `birth` and
@@ -46,7 +65,9 @@ proof to annotate and no verdict on what the author held elsewhere.
 
 ## What can a reader cite for suffering?
 
-On the `Leo28` excerpt card, **Question** names suffering while
+The third command writes the argument from Leo’s letter to `leo.txt`.
+On the `Leo28`
+excerpt card, **Question** names suffering while
 **Direct grant** names crucifixion. In
 [Leo’s letter to Flavian](../../sources/04-ephesus/README.md#god-suffered),
 V, opening paragraph, *crucifixus dicitur* says the Son “is said to
@@ -120,8 +141,12 @@ denial = render("325", "!created(word)")
 direct = render("Leo28", "crucified(word,human)", html=True)
 ```
 
-Step 1 in the Nicene export gives the denial. A constructive proof
-that no affirmation follows requires a separate argument. The exporter
+The call that assigns `denial` asks about `!created(word)` itself.
+Step 1 now answers **Question**, so the verdict changes from **OPPOSED**
+to **SUPPORTED** with exactly the same evidence.
+
+Step 1 establishes the denial. A constructive proof that no affirmation
+follows requires a separate argument. The exporter
 issues no certificate. Backward certificate search uses the same grants
 and rules as forward closure, and [Agda](../../agda/README.md) checks
 the proofs in the emitted contexts. For the
