@@ -1,27 +1,32 @@
 # What was divided in the letter to Nicomedia?
 
-When Constantine asks the church of Nicomedia whether anything
-stands between Father and Son, he answers “nothing”. Yet creation
-received the will’s command. Did the Father’s will have to divide
-for the command to reach the world?
+In the letter to Nicomedia, creation receives the will’s command.
+The next clause tells us what creation did **not** separate, but
+just where we expect to find the object in
+[Greek 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
+the transcription passes straight from
+*τὴν*, “the”, to the verb *διέστησεν*, “separated”.
+
+At the right edge of line 15 in the printed edition I can read
+*βούλησιν*, “will”. Across [page 193, lines 15–16](facsimiles/gelasius-1918-193.jpg)
+the clause reads
+“οὐχὶ δὲ μερισθεῖσαν ἐκ τῆς τοῦ πατρὸς οὐσίας τὴν βούλησιν διέστησεν.”
 
 The salutation “Κωνσταντῖνος Σεβαστὸς” in
 [Greek 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L117-L119)
-tells us [who addresses the church](nicomedia.md) despite the file
-header’s attribution of *De decretis* to Athanasius. The difficulty
-in [Greek 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155)
-is a missing noun. Where Constantine tells us what creation did
-not separate, the transcription passes straight from *τὴν*, “the”,
-to the verb *διέστησεν*, “separated”.
+tells us [who addresses the church](nicomedia.md). Although the file
+header attributes *De decretis* to Athanasius, it is Constantine
+who asks in the quoted letter whether anything stands between
+Father and Son. He answers “nothing” and immediately distinguishes
+what creation received, the command, from what it did not separate,
+the will. Did the Father’s will have to divide for the command to
+reach the world?
 
-At the right edge of line 15 I can read *βούλησιν*, “will”.
-Across [page 193, lines 15–16](facsimiles/gelasius-1918-193.jpg) the edition reads
-“οὐχὶ δὲ μερισθεῖσαν ἐκ τῆς τοῦ πατρὸς οὐσίας τὴν βούλησιν διέστησεν.”
-
-The page settles what the transcription dropped. The will is the
-object of “separated”. But the editors record two endings for the
-participle meaning “divided”. With the final nu (ν), *μερισθεῖσαν*
-describes the will. Without it, *μερισθεῖσα* could describe creation.
+The same page that settles what the transcription dropped
+records two endings for the participle meaning “divided”. With the
+final nu (ν), *μερισθεῖσαν* describes the will. Without it,
+*μερισθεῖσα* could describe creation. Either way, *βούλησιν*
+remains the object of “separated”.
 
 ## A second occurrence?
 
@@ -71,31 +76,37 @@ their choice as a second confirmation of the Latin.
 
 ## Which denial would a reader be granting?
 
-Even with the nu, much depends on where we hear the emphasis.
+With the nu, we know what *divided* describes. How much does
+Constantine deny?
 My tentative gloss is “the fullness of things received the will’s
 command, but did not separate off a will divided from the Father’s
-substance”. The two verbs contrast what creation received with what
-it did not separate. Denying that whole act need neither assert nor
-independently deny the division.
+substance”. If the denial covers the whole act of separating off
+such a will, we can accept the sentence without deciding whether
+the will was divided. To cite it as a denial of division in its own
+right we need a reason to hear the emphasis on *divided*.
 
-Yet Constantine has called the Son the Father’s will in lines 1–2
-and described an undivided coming forth (*ἀμερίστῳ προελεύσει*) in
-line 10. Coming so soon after “nothing”, “οὐχὶ δὲ μερισθεῖσαν” invites
-us to stress *divided*. On this reading Constantine answers an
-objection to the Son’s coming forth. Creation could receive the
-command without the will breaking away from the Father’s substance.
+The opening of the printed page gives us such a reason. Constantine
+calls the Son the Father’s will in lines 1–2 and describes an
+undivided coming forth (*ἀμερίστῳ προελεύσει*) in line 10. If we
+hear an echo of *undivided* in “οὐχὶ δὲ μερισθεῖσαν” so soon after
+“nothing”, Constantine is answering an objection to the Son’s
+coming forth. Creation could receive the command without the will
+breaking away from the Father’s substance.
 
-With the shorter ending, *μερισθεῖσα* takes the form of the subject
-(the nominative). Now “πραγμάτων συμπλήρωσις”, the fullness of things,
-can be the subject of the participle as well as of both verbs.
-If we take “from the Father’s substance” with “separated”, even a
-creation divided into many things did not separate the will from
-the Father’s substance. The diversity of those receiving the command
-would pose no threat to unity. But lines 11–12 distinguish the care
-each thing needs according to its quality. To infer a division into
-parts from differences of quality takes a further step. I favour
-the printed reading because it answers the question about Father
-and Son directly and echoes the undivided coming forth.
+Lines 11–12 help us see the force of the shorter ending. The care
+each thing needs varies with its quality. With *μερισθεῖσα* in the
+nominative, “πραγμάτων συμπλήρωσις”, the fullness of things, can be
+the subject of the participle as well as of both verbs. If we take
+“from the Father’s substance” with “separated”, even a creation
+divided into many things did not separate the will from the Father’s
+substance. The diversity of those receiving the command would pose
+no threat to the unity of Father and Son.
+
+On that reading the sentence can do its work without ever describing
+the will as divided or undivided. Yet the step from differences of
+quality to a division into parts is one the reader must take. I
+favour the printed reading because it echoes the undivided coming
+forth and answers the question about Father and Son directly.
 
 What would we be granting if we cited the letter about the union
 of Christ’s two natures? Chalcedon’s [final confession](../../sources/catalog.json#L156-L174)
@@ -131,16 +142,19 @@ becomes `SUPPORTED`. The [rule for union](../../casaubon/corpus.py#L74-L75)
 requires exactly union, denial of fusion and denial of division.
 Vincent supplies the first two and Chalcedon all three.
 
-At Nicomedia the command reaches creation. Even if Constantine
-means that the will remains undivided, identifying the Son as
-that will tells us who commands without telling us how many wills
-he has. On the alternative
+Counting wills poses a similar difficulty. Even if Constantine means
+that the will remains undivided, whose will have we been reading
+about? In lines 1–2 he calls the Son the **Father’s** will. That
+identification may tell us who commands. To count one will **of the
+Son** we would have to turn what Constantine calls him into a
+statement about what he has.
+
+On the alternative
 [reading of the command](../studies/07-wills.md#whose-command-does-creation-receive)
 the will illustrates how the Son can act while remaining in the Father.
-The restored noun tells us what creation did not separate. Neither
-ending tells us whether that one word names all the incarnate
-Christ’s natural faculties of willing or how many personal wills
-he has.
+Restoring the singular *βούλησιν* gives us the object of a verb.
+Neither ending of *divided* tells us how many natural faculties of
+willing the incarnate Christ has or how many personal wills to count.
 
 ## Checking the two locations offline
 
