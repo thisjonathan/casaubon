@@ -1,9 +1,16 @@
 # When can two models share a pattern without sharing a named witness?
 
 The creed of 381 says that the Spirit proceeds from the Father.
-What could that account share with a chain in which the last step
-comes from an intermediary? Let each arrow mark an immediate link.
-A **witness** for `E(x,c)` answers the question **Who points to `c`?**
+Suppose we are looking for parallels in other accounts of origin.
+If we require a direct link from the first member of a triad to
+the last, we will miss a chain in which the last step comes from
+an intermediary. On what grounds could we cite the two accounts
+together?
+
+In the table we put the Spirit and the last member of an imagined
+chain in the same position, `c`. Each arrow marks an immediate link.
+A **witness** for `E(x,c)` is a value of `x` that answers the question
+**Who points to `c`?**
 
 | Model | Immediate arrows | Witness for `E(x,c)` |
 | --- | --- | --- |
@@ -15,8 +22,13 @@ the common arrow `a → b` loses that answer. Pooling the arrows gives
 `c` two predecessors where each row has just one. The
 [fork and chain comparison](../patterns/README.md#who-can-fill-the-blank)
 keeps the answers in order, fork first. The pair `(a,b)` records a source
-for `c` without identifying `a` with `b`. How far does that agreement
-extend?
+for `c` without identifying `a` with `b`.
+
+To see how far the parallel extends, we first trace the fork back
+to two clauses of the creed. Then we ask how much of the comparison
+we can keep in a smaller diagram. By setting the names aside we
+can also see whether the arrows alone reveal which diagram has
+an intermediary.
 
 ## Where do the arrows come from?
 
@@ -46,22 +58,28 @@ would add the third claim as a premise. The
 [exclusivity rule](../../casaubon/corpus.py#L84-L89) would then yield
 the signed denial `!proceeds(spirit,word)`.
 
-The two supported claims put the recipient first. Reverse that order
-to draw arrows from the Father (`a`) to the Son (`b`) and the Spirit
-(`c`). This hypothetical fork treats generation and procession as one
-relation `E`. For the chain we align the same letters with source,
-articulation and enactment. Both choices belong to the experiment.
-A missing arrow supplies no signed denial or dialogue verdict.
+The two supported claims put the recipient first. We reverse that
+order to draw arrows from the Father (`a`) to the Son (`word`, here
+`b`) and the Spirit (`c`). To obtain the fork we treat generation
+and procession as instances of one relation `E`. In the imagined
+chain the same letters stand for source, articulation, and enactment.
+Both the choice of relation and the alignment belong to the experiment.
+The searches use these two diagrams as given. A missing arrow
+supplies no signed denial or dialogue verdict.
 
 ## What survives the fold?
 
 The **product** pairs each vertex of the fork with each vertex
-of the chain. Among the nine pairs, only `(a,b)` points to `(c,c)`,
-since an arrow must work in both positions. Each fixed name denotes
-a pair of like letters, so this predecessor is unnamed.
+of the chain. An arrow must work in both coordinates. Each fixed
+name denotes a pair of like letters, so we look for an arrow
+into `(c,c)`. Reading `(a,b) → (c,c)` one
+coordinate at a time gives us `a → c` in the fork and `b → c` in
+the chain. These are the only arrows into `c` on their respective
+sides. Of the nine pairs, then, only `(a,b)` points to `(c,c)`,
+and none of the three names denotes that pair.
 
 A map assigns each vertex an image, preserving names, sorts
-(kinds of vertices) and facts.
+(kinds of vertices), and facts.
 Here we have one sort and one binary relation `E`. A **retraction**
 folds a model onto part of itself, fixing every vertex it keeps.
 Preserving the arrow into `(c,c)` forces it to keep `(a,b)` alongside
@@ -87,17 +105,32 @@ searches below run independently and have no Agda certificate.
 
 ## Find a smallest distinguishing question
 
-In the chain the source of `c` has a source of its own. In the fork
-nothing points to `a`. Cover up the names and either diagram can
-supply a single arrow. But asking for `E(x,y)` and `E(y,z)` forces
-the middle vertex `y` to receive and pass on an arrow. With separate
-blanks we could use one arrow twice.
+In `E(x,c)` we fixed the destination `c` and let each diagram
+supply its own source. In the chain that source has a source of
+its own. In the fork nothing points to `a`. Could we still detect
+the intermediary if we had no grounds for matching even the last
+member of one triad with the last member of the other?
+
+Without fixed names we can ask for an arrow `E(x,y)` anywhere in
+the diagram. Either diagram supplies one. Even the two arrows of
+the fork, `E(x,y)` and `E(x,z)`, can be matched in the chain.
+We can use `a → b` twice by giving `y` and `z` the same value `b`.
+But in `E(x,y)` and `E(y,z)` the same vertex `y` must receive
+one arrow and send out the other.
 
 The examples run offline from the repository root with Python 3.10
 or later and the standard library. `python3 -m casaubon explore`
-prints the five example cores and all six name alignments.
-Here `distinguish` compares the original graphs directly, looking
-for the fewest requirements (atoms) that separate them.
+prints the five example cores and all six name alignments. In the
+`Immediate, named` example, the `E` line includes `(a,b)→(c,c)`,
+which tells us that both diagrams give `c` a source. In `Immediate`
+only one arrow survives. Once we release the names, that single
+arrow can serve twice, just as `a → b` did in the chain.
+
+To find where the diagrams differ, `distinguish` compares the
+original graphs directly. It looks for a question with the fewest
+requirements (atoms) that has a solution on just one side. By
+default `graph` keeps the letters as labels for reporting answers
+but leaves them out of the questions.
 
 ```python
 from casaubon.explore import CHAIN, FORK, distinguish, graph
@@ -116,16 +149,25 @@ assert named.side == "left" and named.atoms == (("E", ("a", "c")),)
 assert named.witness == () and named.failed_maps == 1
 ```
 
-The chain answers with `a, b, c`, putting `b` in the middle
-(variable 1). In the fork no vertex can play that part. Three
-choices for each blank give 27 assignments, including those that
-merge variables. At step 45 one remains untried. Only at step 46
-has the search rejected them all. Exhausting the one-atom questions
-explains why two arrows are needed.
+`right` tells us that the chain, the second argument, supplies
+the witness. In `r.atoms` the repeated index `1` marks the middle
+blank `y`. Reading positions `0, 1, 2` of `r.witness` gives `a, b, c`,
+so `b` receives the first arrow and sends out the second.
 
-Restore the names and `E(a,c)` alone picks out the fork, while
-`E(b,c)` picks out the chain. Neither question has a blank to fill,
-so there is just one assignment to check, the empty one.
+In the fork no vertex can do both. The search tries all three
+choices for each blank, including assignments that merge variables.
+That accounts for the 27 failures in `r.failed_maps`. The 46 steps
+also include the earlier questions and the cost of proposing each
+candidate. At step 45 one assignment remains untried. The separate
+run with `max_atoms=1` returns `exhausted`, so no single atom can
+make this distinction without names.
+
+With `named=True` we can ask about particular endpoints again.
+Even with no blanks allowed (`max_variables=0`), `E(a,c)` picks out
+the fork (`left`), while `E(b,c)` picks out the chain. Each question
+has just one assignment to check, the empty one. The diagrams agree
+that `c` has a source. Specifying the source is enough to tell them
+apart.
 
 ### Specify sorts
 
