@@ -53,13 +53,16 @@ whole rejected fusion.
 
 ## What counts as a distinction?
 
-That silence lets us recover the reader’s question. Where a
-citation of `553` left two objections possible, OPPOSED on the
-evidence of `681` alone singles out the count. On our reading of
-§§4–5 of the Cairo agreement of 2014, the same mark identifies
-fusion because the count of natures remains open. Pool the two
-records and both objections follow again. We lose the clue that
-each citation supplied on its own.
+Suppose the reader had cited `681` alone. Since the reader needs
+a denial to write OPPOSED, we can set fusion aside even though
+the fragment gives us no reason to affirm it. Of the three
+readings in the table, only an exact count of one nature could
+have earned that mark.
+
+On our reading of §§4–5 of the Cairo agreement of 2014, the same
+mark singles out fusion because the count of natures remains open.
+Pool the two records and both objections follow again. We lose
+the clue that each citation supplied on its own.
 
 A fragment is a *witness* to a distinction when it gives two
 readings different verdicts. To see how much turns on the adverb,
@@ -70,13 +73,13 @@ The parallel edition goes further, taking all four adverbs to
 exclude fusion, change, separation and division. With union already
 granted, we can now also infer union without fusion or division.
 
-How far does the loss of that one distinction reach? For any
-one of the seven registered [English phrases](../language.md)
-we can choose witnesses from the [reading table](../readings/README.md).
-Suppose we had to choose from the 22 reference fragments before
-we knew which phrase the reader had marked.
+Suppose we have to choose among the 22 reference fragments before
+we know which of the seven registered [English phrases](../language.md)
+the reader has marked. How small a selection will do if we can
+consult a different witness for each comparison?
 
-We need only distinguish readings of the same phrase. “One nature”
+In the [reading table](../readings/README.md) we need only
+distinguish readings of the same phrase. “One nature”
 and “one incarnate nature” each admit three readings, giving three
 pairs apiece. The other five phrases add one pair each. To find
 the fewest fragments that cover all eleven comparisons, start
@@ -103,37 +106,54 @@ do both jobs, compare the full lists of witnesses.
 | [One will](../studies/07-wills.md) as natural or personal | `681`, `2014` |
 | [God suffered](../studies/04-ephesus.md) in humanity or divinity | `431`, `Nestorius`, `Cyril12`, `Leo28`, `451`, `553`, `Gregory101` |
 
-Only `553` appears in both the first and last rows. If we can
-keep just two fragments, it must accompany whichever witness we
-choose for wills. The same lists serve for “three hypostases” and
-“two wills”. In both forms of the nature question, `553` distinguishes
+Only `553` appears in both the first and last rows. We read
+anathema 1 as counting one divine essence and three persons, so
+“one hypostasis” wins support if we count essences and meets a
+denial if we count persons. For “God suffered” the distinction
+is subtler. From anathema 10 we take the premise that the Word
+was crucified in the flesh. The inference from crucifixion to
+suffering keeps the qualification “in the flesh”, so it gives
+us grounds for saying that Christ suffered in his humanity.
+Whether he suffered in his divinity remains OPEN.
+
+With only two places to fill, then, we must keep `553` alongside
+either `681` or Cairo. The lists for “one hypostasis” and “one will”
+also serve for “three hypostases” and “two wills” respectively.
+In both forms of the nature question, `553` distinguishes
 union from each rival while its partner separates fusion from
 number. **Only these two pairs suffice for all eleven comparisons**
 in the reference edition. Substitute the parallel reading of `681`
 alone and only the pair of `553` and Cairo survives.
 
 Suppose we chose `553` and `681` from the reference edition and
-lost `553`. Adding Cairo would restore every distinction about
-nature, yet we would still lack a witness for hypostasis or
-suffering. Starting with Cairo and adding `681` leaves the same
-gaps. How many fragments must we keep from the outset to withstand
-the loss of any one?
+then lost `553`. Adding Cairo would restore every distinction
+about nature. Yet for “God suffered” each document would give
+us OPEN on both readings, just as it would for “one hypostasis”.
+Reversing the order in which we choose the two witnesses for
+wills leaves the same gaps. How many fragments must we keep
+from the outset if every distinction is to survive the loss
+of any one?
 
 To survive a loss, each comparison needs at least two witnesses.
-With two we can lose either and still tell the readings apart.
-The three rows therefore require six places between them.
-Without `553` we would need six
-different fragments, since no other name occurs twice. With `553`
-we need at least **five**, including both witnesses for wills and
-one further witness each for hypostasis and suffering.
+If a single fragment distinguishes the readings, we might lose
+that very fragment. With two different documents we can lose
+either and still consult the other.
 
-Those five suffice because `553`, `681` and Cairo
-already cover the nature questions twice over. In both forms of
-the phrase, `553` and Cairo distinguish union from each rival,
-while `681` and Cairo distinguish fusion from number. We can
-therefore pair any of the three remaining witnesses for hypostasis
-with any of the six for suffering, giving **18** minimum selections
-of five.
+For wills this forces us to keep both `681` and Cairo. Without
+`553` we would need six fragments in all, two from each row.
+Keeping `553` saves us one place because it serves for both
+*hypostasis* and suffering. In case we lose it, we still need
+a second witness for each. Since no other fragment appears in
+both rows, these three comparisons alone require **five** fragments.
+
+The opening table shows why we can stop at five. If we lose
+`553`, Cairo still distinguishes union from each rival. If we
+lose Cairo, `553` does the same. And since `681` and Cairo each
+distinguish fusion from number, that distinction too survives
+any single loss. The argument holds for “one incarnate nature”
+as well. We can therefore pair any of the three remaining
+witnesses for *hypostasis* with any of the six for suffering,
+giving **18** minimum selections of five.
 
 Losing both `681` and Cairo would leave even the full collection
 without a witness for “one will”. Losing Cairo alone shows how
