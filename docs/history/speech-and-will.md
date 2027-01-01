@@ -8,28 +8,38 @@ the prayer comes just as Gregory is describing how often we
 struggle against what God wills. For a moment it sounds as though
 Christ is about to give us an example.
 
-At *Father* the voice changes from Gregory’s to Christ’s. In
-“ὃ ἐγὼ θέλω” (*what I will*), *I* is the subject of *will* and
-*what* its object. I take *what* to refer back to the request
-to be spared.
+At *Father* Gregory begins to quote Christ. The Son asks that
+the cup pass from him, then speaks of “ὃ ἐγὼ θέλω” (*what I will*).
+Here *I* is the subject of *will* and *what* its object. I take
+*what* to refer back to the prospect of being spared. Why then
+does the Son put a *not* before *what I will*?
 
-It is still Christ speaking when we hear “τὸ σὸν” (*your*).
+We have to wait for the last verb to hear what he rules out.
+At “τὸ σὸν” (*your*) the Son is still addressing the Father.
 Only at the end of “ἰσχυέτω θέλημα” (*let the will prevail*) do
-we hear the noun that goes with *your*. The Father’s will has
-become the subject of *prevail*, but the Father has said nothing.
-It is the Son who asks that his Father’s will prevail. He can
-do so without denying that he wishes to escape the cup.
+we hear the noun that goes with *your*. The Father’s will is now
+the subject of *prevail*, but the Father has said nothing. The
+Son asks that his Father’s will take precedence over his own
+wish. He can do so and still wish to be spared.
 
-When Gregory resumes speaking, he doubts that Christ would pit
-one will against another. Even a reader who hears resistance here
-has a further step to take. The prayer distinguishes the Son from
-the Father he addresses. How do we get from those two persons to
-two capacities for willing in the Son himself?
+Gregory resumes speaking as soon as the prayer ends. He doubts
+that Christ would pit one will against another. Even if we hear
+the Son resisting his Father, we have still to explain how a
+disagreement between them could be a conflict *within the Son*.
+
+Much depends on how the Father’s will can also be the Son’s.
+In Constantine’s letter to Nicomedia, the Father’s will is
+a name for the Son. In Gregory’s account of why the Son came
+down from heaven, it is something the Son shares with his Father.
+The difference helps us see where a reader who hears resistance
+in the prayer would disagree with the council of Constantinople
+in 681.
 
 ## When the will acts
 
-Even the place of *will* in a sentence can mislead us. In the
-[letter to Nicomedia](nicomedia.md) a will acts and governs.
+In the prayer the Son asks that his Father’s will prevail.
+In the [letter to Nicomedia](nicomedia.md) the Father’s will
+itself acts and governs. Who gives it that role?
 Both the Greek text and its Latin translation are catalogued under
 Athanasius, *De decretis Nicaenae synodi* (Chapters 41 and 42),
 but the salutations at
@@ -72,28 +82,30 @@ Gregory’s next judgment. I take *his* to refer back to that man
 in the Saviour. Gregory describes his willing as wholly deified
 (made divine) and in no way opposed to God.
 
-That makes the prayer a surprising choice to illustrate our
-struggle. Yet a reader who hears Christ resist and then yield
-can point to the order of the petitions. Only after asking that
-the cup pass does Christ ask that the Father’s will prevail.
-On that reading we hear the moment when resistance ends.
+If Christ’s willing is in no way opposed to God, why does Gregory
+quote Christ just when he has been describing our resistance?
+A reader who hears Christ resist and then yield can point to
+the order of the petitions. Only after asking that the cup pass
+does Christ ask that the Father’s will prevail. On that reading
+we hear the moment when resistance ends.
 A [footnote in Mason’s edition](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1400-L1405)
 speaks of how “it ceased to struggle” (line break replaced by a space).
 The surrounding English is garbled in the transcription.
 
 What gives me pause is the condition *if possible*. It qualifies
-the request that the cup pass. As soon as the quotation ends,
-Gregory doubts that Christ was ignorant of whether this was
-possible, just as he doubts that Christ would set will against
-will. I take Christ to leave the decision to his Father even as
-he asks to be spared. On this reading the last words make explicit
-a consent already present in the first petition. The order of the
-words alone cannot tell us when Christ consented.
+the very request in which this reader hears resistance. As soon
+as the quotation ends, Gregory doubts that Christ was ignorant
+of whether this was possible, just as he doubts that Christ
+would set will against will. I take Christ to leave the decision
+to his Father even as he asks to be spared. On this reading the
+last words make explicit a consent already present in the first
+petition. The order of the words alone cannot tell us when
+Christ consented.
 
 When we next hear the Son speak in the first person, it is easy
-to think we are still in the Garden. But Gregory has returned to
-the descent from heaven. The one who came down, he says, was the
-Son who took on humanity. The
+to think we are still in the Garden. We can tell which saying
+Gregory is explaining because he identifies the speaker as the
+one who came down from heaven, the Son who took on humanity. The
 [edition’s footnote on line 9](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1410-L1414)
 identifies the saying Gregory now takes up again as John vi 38
 (John 6:38) and distinguishes it from “the cry in the Garden.”
@@ -112,11 +124,14 @@ nor shows that one writer drew on the other.
 
 ## What would resistance change?
 
-To hear a conflict *within Christ* we would have to take the
-request to be spared as an expression of his human will and
-identify the Father’s will with the divine will the Son shares.
-Even then, the two would conflict only if asking to be spared
-meant resisting what the Father willed.
+If we carry Gregory’s account of what Father and Son share back
+to the Garden, *your* can refer to a divine will that belongs
+to the Son as well. That brings one side of the apparent conflict
+within Christ. On the other side, *what I will* tells us what
+the Son wants. To find two faculties in the prayer we would have
+to take his wish to be spared as an exercise of a distinct human
+capacity to will. Even then, the two would conflict only if
+asking to be spared meant resisting what the Father willed.
 
 The count comes from elsewhere. In the
 [local account of Constantinople III](../../sources/07-wills/README.md),
@@ -136,15 +151,17 @@ capacities. Even when both choose left, agreement cannot tell us
 which follows which. The example assumes one person throughout,
 so it cannot identify the speaker for us.
 
-Where would a reader who hears resistance in the prayer disagree
-with the council? In a hypothetical Casaubon dialogue, B starts
-with the selected council clauses alone. When B asks whether the
-wills conflict (`opposition`), the answer is OPPOSED because the
-editor has recorded the council’s denial. Once B accepts the
-reading that finds resistance, the answer becomes BOTH. B supplies
-the affirmation while the council’s denial still stands. Even a
-moment’s resistance would suffice here because the question makes
-no distinction between that and lasting conflict.
+Suppose we accept the council’s count and hear Christ resist
+and then yield. In a hypothetical Casaubon dialogue, B first
+asks whether the two wills conflict (`opposition`) on the
+evidence of the selected council clauses alone. The answer is
+OPPOSED because the editor has recorded the council’s denial.
+B now takes the first petition to express resistance of the
+human will to the divine and accepts that the two conflict.
+The answer becomes BOTH. B supplies the affirmation while the
+council’s denial still stands. Even a moment’s resistance would
+suffice here because the question makes no distinction between
+that and lasting conflict.
 
 One natural will remains OPPOSED for a different reason. The
 council’s count of exactly two rules out exactly one of the same
