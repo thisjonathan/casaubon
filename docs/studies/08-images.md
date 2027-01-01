@@ -61,15 +61,16 @@ verdict. The [signature](../../casaubon/corpus.py#L12-L50), which
 specifies what belongs in each place, requires an `Image` there.
 In `permitted(veneration,word)` we have given it a person.
 
-To follow the honour we need a second statement about the same
-image. In `represents(icon,word)` the icon comes **first**, leaving
-the second place for the `Person` it depicts. The
+How, then, can the Word receive the honour? Keep the icon as
+the object of veneration and ask whose portrait it is. In
+`represents(icon,word)` the icon comes **first**, leaving the
+second place for the `Person` it depicts. The
 [rule `honour`](../../casaubon/corpus.py#L90-L92) joins this
-description to the permission to venerate the icon. We can read
-its conclusion, `honourreaches(icon,word)`, from left to right,
-from the icon to the Word. It tells us where the honour would go
-if someone venerated the icon. Permission alone tells us nothing
-about whether anyone did.
+description to the permission to venerate that very icon. Its
+conclusion, `honourreaches(icon,word)`, tells us who would
+receive the honour if someone venerated the icon. The permission
+still concerns the painting. Neither premise tells us whether
+anyone actually venerated it.
 
 ### Can we cite one passage for both answers?
 
@@ -143,8 +144,7 @@ keep the painting fixed and change the name of its sitter.
 
 ## If the Son is the Father’s image, does the honour go further?
 
-Athanasius complicates the comparison by calling the sitter
-himself an image. In [*On the Incarnation* §14.1](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L269-L271)
+In [*On the Incarnation* §14.1](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L269-L271)
 dirt has obscured a portrait on wood. To renew it on the same
 material, the sitter must return. The clause *οὗ καὶ ἔστιν ἡ μορφή*
 (“whose likeness it is,” my tentative local gloss) tells us who
@@ -152,22 +152,34 @@ must come without giving a proper name or granting permission to
 venerate the wood. The local §14.1 breaks off at `ἀνατυ`.
 
 In [§14.2](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L272-L273)
-Athanasius of Alexandria gives the sitter’s part to the Son.
+Athanasius of Alexandria calls the very person who comes an image.
 
 > Υἱός, εἰκὼν ὦν τοῦ Πατρός, παρεγένετο
 
 My tentative local gloss is “the Son, being the image of the Father,
-came.” Athanasius speaks here in his own voice, before the two
-sayings he attributes to Christ, both marked as quotations in
-the XML. The Son bears the Father’s likeness, yet it is the
-human being made after the Son who needs renewal. That explains
-why the Son takes the sitter’s part and must come in person.
+came.” Athanasius speaks here in his own voice. The two sayings
+he attributes to Christ come later, both marked as quotations
+in the XML.
 
-A reader following the honour might see a second prototype here.
-If honour passes from the painting to the Son, why should it
-stop with him when he in turn images the Father? In this
-**hypothetical** reading I take the Son as `word`. The first
-two questions try to express both relations in the same terms.
+If we follow the word “image” from the portrait to the Son,
+we might give him the part of the damaged painting. Yet “being
+the image of the Father” describes the subject of “came”. To
+find the counterpart of the damaged portrait we need the purpose
+clause that follows. The Son came to renew the human being made
+after him. The Son bears the Father’s likeness, but the human
+being bears the Son’s. That is why the Son takes the sitter’s
+part.
+
+Could the Father then be a second prototype? A reader might
+reason that if honour passes from the painting to the Son, it
+should pass on to the Father whose image the Son is. The Son
+would first receive the honour paid to the icon and then, as
+an image himself, convey it to the Father. Athanasius’s account
+of renewal gives us the likeness on which this argument depends.
+It leaves us to explain why honour should travel that way.
+
+In this **hypothetical** argument I take the Son as `word`. The
+first two questions try to express both relations in the same terms.
 
 ```sh
 python3.12 -B -m casaubon.patristics incarnation 14.2
@@ -211,12 +223,13 @@ in §14.2, from Open Greek and Latin’s
 
 ## Would the honour reach any prototype?
 
-The question about the painting gives us a way to test a
-broader reading of the Definition. Perhaps the Word is only
-an example and honour goes to **any** person the icon depicts
-whenever veneration is permitted. The open verdict about the
-Father fits this reading too, since we have no grounds so far
-for saying that the icon depicts him.
+If the painting itself depicted the Father, we could ask whether
+honour reaches him without going by way of the Son. On a broader
+reading of the Definition, the Word is only an example and honour
+goes to **any** person the icon depicts whenever veneration is
+permitted.
+The open verdict about the Father fits this reading too, since
+we have no grounds so far for saying that the icon depicts him.
 
 In a **counterfactual** [supposition](../dialogues/README.md#commands),
 A adds `represents(icon,father)` while keeping permission to
