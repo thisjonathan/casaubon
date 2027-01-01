@@ -1,28 +1,30 @@
 # Who wills in the prayer about the cup?
 
 Christ asks his Father to let the cup pass, to spare him the suffering
-ahead. Before the prayer ends he asks that his Father’s will prevail.
-Has he changed his mind? In
+ahead. By the end of the same prayer he is asking that his Father’s
+will prevail. Has he changed his mind? In
 [Gregory of Nazianzus, Oration 30 §12](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1362-L1377),
 the prayer comes just as Gregory is describing how often we
 struggle against what God wills. For a moment it sounds as though
 Christ is about to give us an example.
 
-At the word *Father* Gregory begins to quote Christ. In
+At *Father* the voice changes from Gregory’s to Christ’s. In
 “ὃ ἐγὼ θέλω” (*what I will*), *I* is the subject of *will* and
-*what* its object. As Christ turns from what he wills to what his
-Father wills, we hear the possessive “τὸ σὸν” (*your*).
+*what* its object. I take *what* to refer back to the request
+to be spared.
+
+It is still Christ speaking when we hear “τὸ σὸν” (*your*).
 Only at the end of “ἰσχυέτω θέλημα” (*let the will prevail*) do
 we hear the noun that goes with *your*. The Father’s will has
-become the subject of *prevail*. The Father himself has yet to
-say a word.
+become the subject of *prevail*, but the Father has said nothing.
+It is the Son who asks that his Father’s will prevail. He can
+do so without denying that he wishes to escape the cup.
 
 When Gregory resumes speaking, he doubts that Christ would pit
-one will against another. If we take the request to be spared as
-a sincere expression of what Christ wants, must we also hear him
-resisting his Father? Either way, the prayer distinguishes the Son
-from the Father he addresses. That distinction alone cannot tell
-us how many capacities for willing the Son himself has.
+one will against another. Even a reader who hears resistance here
+has a further step to take. The prayer distinguishes the Son from
+the Father he addresses. How do we get from those two persons to
+two capacities for willing in the Son himself?
 
 ## When the will acts
 
@@ -74,26 +76,32 @@ That makes the prayer a surprising choice to illustrate our
 struggle. Yet a reader who hears Christ resist and then yield
 can point to the order of the petitions. Only after asking that
 the cup pass does Christ ask that the Father’s will prevail.
+On that reading we hear the moment when resistance ends.
 A [footnote in Mason’s edition](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1400-L1405)
 speaks of how “it ceased to struggle” (line break replaced by a space).
 The surrounding English is garbled in the transcription.
 
-What gives me pause is the condition *if possible*. Even as he
-asks, Christ can genuinely wish to escape the cup while leaving
-the decision to the Father. On this reading the last words make
-explicit a consent already present in the first petition. It
-becomes easier to see why Gregory doubts that Christ would set
-will against will.
+What gives me pause is the condition *if possible*. It qualifies
+the request that the cup pass. As soon as the quotation ends,
+Gregory doubts that Christ was ignorant of whether this was
+possible, just as he doubts that Christ would set will against
+will. I take Christ to leave the decision to his Father even as
+he asks to be spared. On this reading the last words make explicit
+a consent already present in the first petition. The order of the
+words alone cannot tell us when Christ consented.
 
-The [edition’s footnote on line 9](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1410-L1414)
+When we next hear the Son speak in the first person, it is easy
+to think we are still in the Garden. But Gregory has returned to
+the descent from heaven. The one who came down, he says, was the
+Son who took on humanity. The
+[edition’s footnote on line 9](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1410-L1414)
 identifies the saying Gregory now takes up again as John vi 38
 (John 6:38) and distinguishes it from “the cry in the Garden.”
-Gregory gives us a clue when he returns to the descent from
-heaven. The one who came down, he says, was the Son who took
-on humanity. How can the Son himself speak of doing the
-Father’s will instead of his own? Gregory reads the contrast
-as denying that the Son has a separate will to set aside. In his
-reformulation we hear the Son speak again, this time of
+
+How can the Son himself speak of doing the Father’s will instead
+of his own? Gregory reads the contrast as denying that the Son
+has a separate will to set aside. To bring out what he thinks
+the saying means, Gregory has the Son speak of
 “τὸ κοινὸν ἐμοῦ τε καὶ σοῦ” (*what is common to me and you*).
 Just as Father and Son share “μία θεότης” (*one Godhead*), the same
 divinity, so they share “βούλησις” (*will*).
