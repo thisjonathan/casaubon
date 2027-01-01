@@ -5,50 +5,59 @@
 ## Which distinctions matter when we compare arguments?
 
 Gregory calls Christ *capable of suffering* in the flesh. Can we cite
-him alongside Cyril, who says that the Word *suffered* in the flesh? In the [parallel reading of Letter 101](editorial-invariance.md),
-[the answer about the event](../../sources/12-gregory/dialogue.txt#L18)
-changes from SUPPORTED to OPEN. Neither the event nor its denial
-follows from this fragment under the rules. This is the **only change
-in 150 dialogue judgments**, yet both triangles of agreement lose a side.
+him alongside Cyril, who says that the Word *suffered* in the flesh?
+The reference edition takes Gregory’s wider letter to affirm the event.
+In the [parallel reading of Letter 101](editorial-invariance.md),
+[the verdict](../../sources/12-gregory/dialogue.txt#L18) changes from
+SUPPORTED to OPEN. Neither the event nor its denial follows from that
+fragment under the rules.
 
-In the reference reading, Gregory and Cyril share the event, Cyril
-and Constantinople II share crucifixion, and Gregory and the council
-close the triangle through Mary’s title or Christ’s human mind.
-If we keep that reading of Gregory and count the suffering presupposed
-in Anathema 3, all three witnesses can cite the event directly.
+This is the **only change in 150 dialogue judgments**, yet it breaks
+two triangles. In the reference edition Cyril shares suffering with
+Gregory and crucifixion with Constantinople II (553). Gregory and the
+council close the triangle through Mary’s title or Christ’s human mind.
+Both triangles lose the side joining Gregory to Cyril.
+
+* [A shared proof or a shared conclusion?](agreement-topology.md#when-one-triangle-replaces-another)
+  Compare suffering, the mind and the child’s birth in the reference
+  edition. Allowing different proofs of the same conclusion replaces
+  one loop with another. The count alone conceals the change.
+* [Which witnesses distinguish readings?](witnesses.md#why-two-become-five)
+  Pair 553 with Constantinople III (681) or Cairo (2014) to distinguish
+  all eleven pairs of readings within seven phrases. Only the Cairo
+  pair still works in the parallel edition. To withstand one deletion,
+  the minimum rises from five documents to six.
+* [What can we prove by pooling whole documents?](hidden-bridges.md#what-the-singletons-establish)
+  In either complete edition, every affirmation or denial the pool
+  establishes already follows from one document. It can still take
+  two witnesses to reveal a disagreement.
+
+The [triangle controls](triangle-evidence.md#what-if-the-passion-is-only-implicit)
+show why a loop can disappear even as agreement grows. Keep the wider
+reading of [Gregory’s worship formula and adjective](../../sources/_editions/gregory.md)
+(E06, E12) and grant the suffering [presupposed in Anathema 3](../../sources/_editions/council.md)
+(E08, compare E11). All three now share the event directly.
 
 The [reference cases](../../sources/README.md) retain all 114 direct
 associations between documents and premises. The [parallel edition](../../sources/_editions/alternative.json)
-replaces four documents independently. Restore any reference document
-to undo its changes. Start with the [passage index](../../sources/_editions/index.md)
-to trace a premise through the [excerpts and context notes](../../sources/_editions/passages.json)
-to the [editorial decisions](../../sources/_editions/comparison.md).
-The notes paraphrase the context. The masked readings are model
-reconstructions and cannot establish human consensus. Only the local
-packet was consulted, with [external editions credited here](../../sources/_editions/README.md).
+lets us replace or restore four documents independently. Follow the
+[passage index](../../sources/_editions/index.md) from [excerpts and context paraphrases](../../sources/_editions/passages.json)
+to [editorial decisions](../../sources/_editions/comparison.md).
+The [edition credits](../../sources/_editions/README.md) identify external
+sources. Only the local packet was consulted. The masked readings are
+model reconstructions and cannot establish human consensus.
 
-* Compare [Gregory’s worship formula and adjective](../../sources/_editions/gregory.md)
-  (E06, E12) with [what the council assumes and asserts](../../sources/_editions/council.md)
-  (E08, E11). The [triangle controls](triangle-evidence.md#what-if-the-passion-is-only-implicit)
-  separate a missing side from a filled triangle. Even an unchanged
-  count can [conceal a different loop](agreement-topology.md#when-one-triangle-replaces-another).
-* Follow [four adverbs](../../sources/_editions/parallel.md) from Chalcedon
-  to Constantinople III and the declaration of 1994 (E01–E03).
-  The [parallel passages](parallel-passages.md#sharing-an-argument-and-completing-one)
-  explain why carrying over just “without division” makes Vincent
-  indispensable to a proof the council can give alone with all four.
-* For the [reference selection](witnesses.md#why-two-become-five),
-  pair Constantinople II (553) with Constantinople III (681) or Cairo (2014).
-  Only the Cairo pair still distinguishes all eleven pairs of readings
-  within seven phrases in the parallel edition. Surviving one loss takes six
-  documents instead of five, although [pooling whole documents](hidden-bridges.md#what-the-singletons-establish)
-  still adds no conclusion in either complete edition.
+Follow [four adverbs](../../sources/_editions/parallel.md) from Chalcedon
+to Constantinople III and the declaration of 1994 (E01–E03). The
+[parallel passages](parallel-passages.md#sharing-an-argument-and-completing-one)
+show why carrying over just “without division” makes Vincent indispensable
+to a proof the council can give alone with all four.
 
-For the disputes behind the results, see the [historical studies](../studies/README.md),
+For the disputes see the [historical studies](../studies/README.md),
 [chronology](../history.md) and [type system](../language.md).
-In the directory, a *grant* is a premise an editor accepts directly.
-The grants and their consequences form the *closure*. A verdict
-reports which signs of a particular claim occur in that closure.
+A *grant* is a premise an editor accepts directly. A verdict reports
+whether the *closure* (grants and consequences) contains an affirmation,
+its denial, both or neither.
 
 ## Investigations
 
@@ -108,15 +117,15 @@ supplying the human respect. At 553, [Anathema 10](../../sources/06-one-nature/c
 [Anathema 3](agreement-topology.md#what-did-the-council-itself-say)
 (E08, Papal Encyclicals) we take the Word as the subject of the sufferings.
 
-In the [atlas](../atlas.html),
-**Record only crucifixion** leaves Cyril’s [closure unchanged](theory.md#which-distinctions-between-presentations-matter-under-which-operations)
-because `cross` gives suffering. But [intersect the grants first](theory.md#when-is-a-particular-comparison-safe)
-and Cyril loses his proof with Gregory, who lacks crucifixion, while
-retaining his proof with 553. The [families of proofs](agreement-topology.md#which-proofs-travel-together)
-show who can still cite each clause. In the [Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
-only A accepts [the inference](theory.md#what-if-the-inference-itself-is-in-dispute).
-Both readers can cite the full text. After the cut only A can affirm
-suffering, leaving it OPEN on their common premises and rules.
+In the [atlas](../atlas.html), **Record only crucifixion** preserves
+[Cyril’s closure](theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+because `cross` gives suffering. On [shared grants](theory.md#when-is-a-particular-comparison-safe)
+Cyril keeps [his proof with 553](agreement-topology.md#which-proofs-travel-together)
+but loses it with Gregory, who lacks crucifixion.
+
+In the [Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
+both readers can cite the full text but only A [accepts the inference](theory.md#what-if-the-inference-itself-is-in-dispute).
+After the cut suffering is OPEN on their common premises and rules.
 
 ### Can a new shared argument leave the diagram unchanged?
 
@@ -192,36 +201,36 @@ preserve the distinction between choosing a sense and adding evidence.
 
 [*Sanhedrin* 38b](../history/babel.md#which-verb-does-the-reader-choose)
 answers “let us make” in [Genesis 1:26](../history/divine-plurals.md)
-with “he created” (1:27), but “let us descend” (11:7) with the earlier
-“he descended” (11:5). Substituting the scattering in 11:8 preserves
-a nearby singular while losing the echo. An [adequate report](theory.md#how-much-must-accompany-the-conclusions)
-must distinguish those accounts if the verb matters.
+with “he created” (1:27), yet reaches back from “let us descend”
+(11:7) to “he descended” (11:5). Substituting the scattering (11:8)
+keeps a nearby singular but loses the echo. If the verb matters,
+an [adequate index](theory.md#how-much-must-accompany-the-conclusions) must distinguish the two.
 
-In [*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
-Samlai gives visitors the singular and students a role for parents
-and the divine presence at later births. Neither reply alone rebuts
-the objection and explains the plural. Together they do so only if
-“let us make” looks ahead to those births.
+Keep track of audiences too. In [*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear)
+Samlai answers visitors with the singular and tells students about
+parents and the divine presence at later births. Only together,
+and only if “let us make” anticipates those births, do the replies
+both rebut the objection and explain the plural.
 
-[Philo, *Flight* §§68–72](../history/divine-plurals.md#why-would-a-creator-employ-help)
-assigns the mortal part of the soul to the powers. At [Babel](../history/babel.md#who-takes-responsibility)
-others punish so God remains the source of good (*Confusion* §§180–182),
+In Philo’s [Babel](../history/babel.md#who-takes-responsibility) others
+punish so God remains the source of good (*Confusion* §§180–182),
 though §175 denies he needs help. Cyril (*Against Julian* IV.15)
 hears the Trinity addressing itself in both invitations. Even granting
-Julian companions, disrupting communication could halt work without
-corrupting the builders. Animal mortality suffices for subordinate
-makers in [Julian’s Plato, Wright pp. 339–341](../history/divine-plurals.md#who-made-the-animals).
-Philo’s culpable choice (*Creation* §73) gives no such prediction.
+Julian his companions, confused speech could halt work without corrupting
+the builders.
 
-A narrower comparison matches contributions at formation. In *Flight*
-and [Domaradzki’s account of Proclus](../history/divine-plurals.md#who-made-the-animals)
-(*In Timaeum* III.233.13–234.5 and 236.31–237.14), God and the Demiurge
-supply the rational part. The powers and the young gods supply what
-perishes. Matching roles neither identifies these groups nor settles
-address, delegation or responsibility. Philo’s passage lacks a counterpart
-to the Demiurge’s first vehicle. We infer no reading of Genesis by Proclus.
-These comparisons use local paraphrases. The linked editions and
-Domaradzki’s study remain unconsulted.
+Animal mortality warrants subordinate makers in [Julian’s Plato, Wright pp. 339–341](../history/divine-plurals.md#who-made-the-animals).
+Philo’s culpable choice (*Creation* §73) gives no such prediction.
+Compare [*Flight* §§68–72](../history/divine-plurals.md#why-would-a-creator-employ-help)
+with [Domaradzki’s account of Proclus](../history/divine-plurals.md#who-made-the-animals)
+(*In Timaeum* III.233.13–234.5 and 236.31–237.14). At formation God
+and the Demiurge supply the rational part. Philo’s powers supply the
+mortal part of the soul, Proclus’s young gods the perishable constituents.
+Philo’s passage has no counterpart to the Demiurge’s first vehicle.
+Matching roles neither identifies the groups nor settles address,
+delegation or responsibility. We infer no reading of Genesis by Proclus.
+These are local paraphrases. The linked editions and Domaradzki’s
+study remain unconsulted.
 
 </details>
 
@@ -235,26 +244,26 @@ fragment under these rules.
 
 ## How many differences must survive?
 
-Count the documents where two readings give different answers,
-tracking affirmation and denial separately. For [witness selection](witnesses.md)
-two differences per pair are necessary and sufficient for initial
-separation and survival after any one deletion. Without initial
-separation the empty list would pass vacuously. In
-[Separation.agda](../../agda/Separation.agda), `ResilientObservations.Deletion.classification`
-uses decidable key equality. With decidable reading equality,
-`uniqueReading` shows three differences suffice to correct one mistake.
+For [witness selection](witnesses.md), count the documents where two
+readings differ in affirmation or denial. At least two differences per pair
+are necessary and sufficient to distinguish the readings initially
+and after any one deletion. Without the initial test even an empty
+list would pass. In [Separation.agda](../../agda/Separation.agda),
+`ResilientObservations.Deletion.classification` uses decidable key
+equality. With decidable reading equality, `uniqueReading` shows
+three differences suffice to correct one mistake.
 
 The [error correction study](error-correction.md) explains why a mistake
-costs twice as much as a blank. To allow both kinds of damage, fix a finite selection, at least
-two readings and a nonempty finite family of admissible mappings.
-Each rival uses one mapping throughout, consistent with the same
-reliable note. Let D be the least distance across rival readings.
-Recovery with at most e marked erasures and t other substitutions
-is guaranteed exactly when **D > e + 2t**. Blanks hide at most e differences
-and each rival can explain away t more. Conversely, erase min(e, D)
+costs twice as much as a blank. Fix a finite selection, at least two
+readings and a nonempty finite family of admissible mappings. Each
+rival uses one mapping throughout, consistent with the same reliable
+note. If D is the least distance across rival readings, recovery with
+at most e marked erasures and t other substitutions is guaranteed
+exactly when **D > e + 2t**. Blanks hide at most e differences and
+each rival can explain away t more. If the bound fails, erase min(e, D)
 differences from a closest pair and split the rest into two sets of
-at most t when the bound fails. Copy one rival on each set. Both fit.
-This extension goes beyond the Agda results.
+at most t. Copy one rival on each set and both fit. This extension
+goes beyond the Agda results.
 
 ## What if the copy omits the editor’s decision?
 
@@ -383,14 +392,14 @@ witness can break.
 
 ## Why does pooling need a different theorem?
 
-Pooling combines the grants of all participants before inference.
-For each registered rule, at least one premise has the property that
-every whole fragment proving it already proves the conclusion. At the first step apparently needing
-a pool, one fragment therefore suffices. This [supplier theorem](theory.md#one-theorem-about-all-selections)
-explains both the [177 singleton supports](hidden-bridges.md) and
-[780 unbroken ties](silent-pairs.md). For each sign, adding the same
-documents to tied witnesses preserves the tie. A hypothetical rule
-about worship and creaturehood [breaks the law](theory.md#a-rule-invisible-on-every-individual-document)
+Pooling combines grants before inference. The [supplier theorem](theory.md#one-theorem-about-all-selections)
+explains the [177 singleton supports](hidden-bridges.md) and why
+[780 ties hold](silent-pairs.md) when we add the same documents to
+witnesses tied on a sign. For each registered rule we can choose a
+premise such that every whole fragment proving it already proves the
+conclusion. Even the first
+step that seems to require a pool therefore has a single witness.
+A hypothetical rule about worship and creaturehood [breaks this property](theory.md#a-rule-invisible-on-every-individual-document)
 without changing individual closures.
 
 Dividing premises between speakers changes the result. A speaker who
