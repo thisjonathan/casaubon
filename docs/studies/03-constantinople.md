@@ -1,10 +1,10 @@
 # Constantinople · Does shared worship settle whether the Spirit is created?
 
-The creed attributed to Constantinople in 381 places the Holy Spirit
-beside the Father and the Son in worship. Could a creature keep such
-company? A reader who takes this worship to belong only to the
-uncreated already has an answer. The difficulty is to say where the
-reader learned that restriction.
+The creed attributed to Constantinople in 381 describes the Holy
+Spirit as “worshipped together with Father and Son.” Could a creature
+receive that worship? If it belongs only to the uncreated, then
+the creed has told us enough to rule out a created Spirit. Where
+does the restriction come from?
 
 In Casaubon’s dialogue the question whether the Spirit is created,
 `created(spirit)`, initially receives the answer `OPEN`. Neither the
@@ -12,11 +12,11 @@ claim nor its denial follows from the selected clauses of the creed
 and the rules in use. When the reader adds the next synod’s letter
 of 382, the answer becomes `OPPOSED`. Now the denial alone follows.
 
-Perhaps the creed tells us who receives worship and the letter tells
-us who can receive it. If the letter supplied only that restriction,
-we would still need the creed to apply it to the Spirit. Yet **the
-letter alone gives the same answer**. The editor’s reading of its
-confession already supplies the conclusion.
+Perhaps the creed tells us who receives this worship and the letter
+tells us who can receive it. If that were all the letter contributed
+to the argument, we would still need the creed to identify the
+Spirit as a recipient. Yet **the letter alone gives the same answer**.
+To see why, we need to follow the subject of each clause.
 
 <a id="381--follow-the-two-clauses"></a>
 
@@ -52,18 +52,22 @@ Moving the Son across the comma into the list of sources would give
 us `proceeds(spirit,word)`, where `word` names the Son. The editor
 leaves both possibilities open.
 
-The second grant, `coworship(spirit)`, needs only a
+The second “who” in the gloss brings us back to the Spirit.
+He is the one described as συμπροσκυνούμενον, and the grant
+`coworship(spirit)` needs only a
 [single person argument](../../casaubon/corpus.py#L24-L32) because
 worship with Father and Son is already part of what `coworship`
-means. Who qualifies for such worship is a further question.
+means.
 
-Could we infer that the Spirit is uncreated from the worship he
-receives? None of the [rules](../../casaubon/corpus.py#L65-L105)
-makes that inference. In fact no rule affirms or denies that anyone
-was created. The creed does supply a denial under
+The editor does record a denial of creaturehood under
 [Exposition of the 150, Son](../../sources/03-constantinople/case.json#L8-L14),
-but in `!created(word)` the exclamation mark denies creation of the
-person named in parentheses, the Son.
+where the exclamation mark in `!created(word)` denies that the Son
+was created. To extend that denial to the Spirit on the strength
+of the worship they receive together, a reader might reason that
+no creature could receive such worship. None of the
+[rules](../../casaubon/corpus.py#L65-L105) makes that inference.
+Indeed, since no rule affirms or denies that anyone was created,
+the denial we find on adding the letter must come from a grant.
 
 <a id="382--locate-the-denial"></a>
 
@@ -76,12 +80,15 @@ appear on the [same source page](https://www.papalencyclicals.net/councils/ecum0
 Canon 1 helps situate the dispute, but naming a party there supplies
 no rule for deciding what follows from the confession.
 
-Under [Letter to the western bishops, confession of the Trinity](../../sources/03-constantinople/case.json#L21-L31),
-the editor takes the Spirit to belong to the uncreated Trinity and
-records `!created(spirit)` directly. The confession also counts one
-divine essence and three hypostases, or persons. We need neither
-count to reach the denial. Indeed, the letter as read here leaves
-shared worship itself open.
+In the case notes the editor describes the Spirit as belonging to
+the uncreated Trinity. Under
+[Letter to the western bishops, confession of the Trinity](../../sources/03-constantinople/case.json#L21-L31),
+the editor takes the Spirit himself to be uncreated and enters
+`!created(spirit)` as a grant alongside the counts of one divine
+essence and three hypostases, or persons. Neither count enters the
+argument. A reader who accepts only the letter on these terms can
+already deny that the Spirit was created while leaving open whether
+he receives worship with Father and Son.
 
 How close does this bring us to the bishops’ words? Compare the
 [Quicumque passage in study 13](13-procession.md#three-latin-excerpts).
@@ -93,18 +100,20 @@ the mapping**. We have only the editorial paraphrase, with no
 original-language excerpt in the catalog against which to check
 the letter’s wording.
 
-Suppose we heard the same denial in the worship clause of 381.
-Recording it there would give `OPPOSED` both before and after the
-letter arrived. A general rule excluding creatures from such worship
-would give exactly those answers too. To tell the readings apart,
-consider a speaker who accepts only that the Spirit receives this
-worship, without subscribing to the creed. The rule would give that
-speaker grounds for the denial. An extra grant attached to the creed
-would do nothing for someone who had never accepted it.
+A reader might hear the denial in the very act of confessing in
+381 that the Spirit is worshipped with Father and Son. If the editor
+recorded that reading as a further grant of the creed, the answer would be
+`OPPOSED` both before and after the letter arrived. A general rule
+excluding creatures from such worship would give exactly those
+answers too. The difference emerges for a speaker who accepts only
+that the Spirit receives this worship, without subscribing to the
+creed. The rule would give that speaker grounds for the denial.
+An extra grant attached to the creed would do nothing for someone
+who had never accepted it.
 
-Gregory of Nazianzus gives us an example of a reader arguing that
-the Spirit is no creature. His reason lies in the relation named
-just before the worship clause.
+For an example of an argument that the Spirit is no creature,
+consider Gregory of Nazianzus. His reason lies in the relation the
+creed names just before the worship clause.
 
 ## Where does Gregory’s inference begin?
 
@@ -118,10 +127,11 @@ put the Spirit who proceeds? Gregory appeals to the Saviour’s words.
 My tentative local gloss is “who proceeds from the Father. Insofar as
 he proceeds from there, he is no creature.” The [edition’s note](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L786-L792)
 identifies John 15:26. In the [local Greek verse](../../sources/_texts/john-wh.txt#L681)
-the Spirit proceeds from the Father and goes on to bear witness.
-Where John turns to testimony, Gregory repeats the verb of procession.
-With the second ὃ he begins his own argument. “From there” points
-back to the Father and gives the reason why the Spirit is no creature.
+the Saviour goes on to say that the Spirit will bear witness to him.
+With the second ὃ Gregory begins his own argument, repeating the
+verb of procession. “From there” points back to the Father and
+gives Gregory his reason for saying οὐ κτίσμα, “no creature”.
+The denial thus falls outside the quotation from John.
 The next “insofar as” answers a different objection. Since the Spirit
 is not begotten, Gregory can exclude a second son too.
 
