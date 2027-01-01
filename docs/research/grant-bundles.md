@@ -9,17 +9,29 @@ divinity to her.
 The [indexed Greek excerpt and local gloss](../../sources/catalog.json#L95-L109)
 at `cyril-birth` give τὴν ἀρχὴν τοῦ εἶναι this force.
 
-The [editor of the argument](../../sources/README.md#where-the-interpretation-enters)
-leaves the title to be proved. Suppose exactly one premise goes
-missing. We can still establish that Mary bore the Word in his
-humanity, but we can no longer establish that she is Mother of God.
-**What have we lost between the birth and the title?** We still
-know whom Mary bore. What the last step lacks is the premise that
-the Word is God.
+On what grounds, then, can Cyril call her Mother of God? The
+[editor of the argument](../../sources/README.md#where-the-interpretation-enters)
+leaves the title to be proved from the wider letter. On this
+reading, the child born of Mary as a human being is the Word.
+We can therefore name the Word as the one born without changing
+the respect in which he was born. Mary bore him in his humanity.
+Naming the Word tells us whom Mary bore, but to call her Mother
+of God we need the further premise **that the Word is God**.
 
-Cyril himself uses the title. Why not grant it outright? Before
-the loss every question gets the same answer either way. Removing
-each premise in turn reveals what the shortcut costs.
+Now suppose exactly one premise goes missing and we can still
+establish that Mary bore the Word in his humanity, but no longer
+that she is Mother of God. **What have we lost between the birth
+and the title?** The only way to establish the Word’s human birth
+here is to start from the child’s birth and identify him with the
+Word. Both premises must have survived. That leaves just the
+premise about the Word’s divinity.
+
+Since Cyril himself uses the title, an editor might also record
+it directly. Before any loss every question gets the same answer
+either way. We can see what difference the choice makes by removing
+each premise in turn. First we try to recover it from a dialogue
+that asks about both the birth and the title. Then we see how much
+we can recover when the only clue comes from the account of suffering.
 
 ## What did the reader keep?
 
@@ -39,22 +51,27 @@ a denial.
 | One Son | C `count(subjects,one)` |
 
 D denies that Mary bore the Word in his divinity, while O denies
-that she gave divinity its beginning. The [rules](../../casaubon/corpus.py#L68-L77)
-start with the child’s human birth from Mary (B). Since that child
-is the Word (I), the Word was born of Mary as a human being,
-`born(word,mary,human)`. That birth together with his divinity (G)
-warrants `theotokos(mary)`. The same identification I lets us
-attribute the child’s suffering (S) to the Word in the flesh,
-`suffered(word,human)`.
+that she gave divinity its beginning. Neither denial serves as a
+premise in the [rules](../../casaubon/corpus.py#L68-L77) for the
+title. Only I and B together let us infer the Word’s human birth
+from Mary, `born(word,mary,human)`. That birth together with G
+warrants `theotokos(mary)`.
 
-The reader has only the answers after the loss and knows whether
-the editor also granted the title, keeping it through all nine
-omissions. Neither trial draws on Nestorius’s reply or the later
-declaration. Two kinds of record might survive.
+We need I again in the account of suffering. The editor attributes
+suffering to the child (S), so only by identifying him with the Word can we
+say that the Word suffered in the flesh, `suffered(word,human)`.
+An answer about suffering can therefore tell us whether we kept
+the identification that allowed us to name the Word at the birth.
+
+We give the reader only the answers after the loss and say which
+convention the editor adopted. Under both conventions we remove
+one of the same nine grants. When the editor also grants the title,
+we keep that extra grant through all nine omissions. Neither trial
+draws on Nestorius’s reply or the later declaration.
 
 The **dialogue record** keeps six judgments of speaker C in
 [case 04](../../sources/04-ephesus/dialogue.txt). Before any loss,
-the letter supports the denial F, the Word’s human birth, the title
+the letter supports the denial F, the Word’s human birth, the title,
 and his human suffering. It opposes the claims that Mary gave
 divinity its beginning and bore the Word in his divinity. As in the
 [rule study](minimal-rule-set.md), we ask again about each conclusion
@@ -66,24 +83,35 @@ The **phrase record** covers all sixteen readings of the seven
 [registered phrases](../../casaubon/dialogue.py#L53-L62). The two
 nature phrases repeat three questions, leaving thirteen distinct
 claims. Only “God suffered” gets a settled answer before the loss,
-SUPPORTED in the flesh and OPPOSED in divinity. Removing I or S
-leaves the first reading OPEN, while removing F leaves the second
-OPEN. The other six omissions change nothing. OPEN means that neither
-the claim nor its denial follows from this fragment under these rules.
+SUPPORTED in the flesh and OPPOSED in divinity. In both readings
+the dialogue takes *God* as a name for the Word and asks whether
+he suffered in the specified respect. Neither answer requires the
+separate premise that the Word is God (G).
+
+Removing I or S leaves the first reading OPEN, while removing F
+leaves the second OPEN. The other six omissions, including G, change
+nothing in this record. OPEN means that neither the claim nor its
+denial follows from this fragment under these rules.
 
 ## How much does the title reveal?
 
-If the dialogue leaves the Word’s human birth OPEN, either I or B
-is missing. Here §2 helps us read the account of the birth. If we
-can still attribute suffering to the Word, the identification I
-survives, so B must be missing. Otherwise losing I explains both gaps.
+When the inferred title is OPEN, the dialogue lets us locate the
+break in the argument. If the Word’s human birth is still SUPPORTED,
+G is missing, as in our opening example. If the birth too is
+OPEN, either I or B is missing. Here §2 helps us read the account
+of the birth. If we can still attribute suffering to the Word, the
+identification I survives, so B must be missing. If both birth and
+suffering are OPEN, only the loss of I can explain both gaps with
+a single omission.
 
-Letters grouped together give identical answers throughout a record.
-A **fixed** list of extra questions must distinguish all nine omissions
-with the help of that record. An **adaptive** reader sees the record
-first and chooses each further question in light of previous answers.
-Both costs count only extra questions, taking the longest route for
-adaptation.
+The dialogue thus distinguishes all three ways the argument for
+the title can fail. To see what remains to be settled, we group
+the letters in the table wherever the omissions give identical
+answers throughout a record. A **fixed** list of extra questions
+must distinguish all nine omissions with the help of that record.
+An **adaptive** reader sees the record first and chooses each
+further question in light of previous answers. Both costs count
+only extra questions, taking the longest route for adaptation.
 
 | Title | Record | Classes | Fixed minimum | Minimum lists (unordered) | Adaptive minimum |
 | --- | --- | --- | ---: | ---: | ---: |
@@ -95,30 +123,43 @@ adaptation.
 With the title inferred, only two losses look alike in the dialogue,
 the count of one subject (C) and the union (U). Asking about the
 union settles it, as does any of the three subject counts, since one
-excludes both two and three. Granting the title directly hides the
-loss of G we diagnosed at the outset. Now only questions about
-divinity, union or the count separate G, U and C. Each isolates one
-omission, so any two topics suffice.
+excludes both two and three.
 
-The phrase rows leave exactly the same groups tied. Why can an
-adaptive reader save a question in only one of them? For IS, the
-Word’s human birth distinguishes the omissions either way. In the
-six cases where nothing changes, we can still attribute suffering
-to the Word, so we know the identification I survives.
-The inferred title can therefore fail for **either B or G**. If it
-fails, a surviving birth points to G and a lost birth to B. If it
-survives, three individual checks suffice among C, D, O and U.
+When we grant the title directly, losing I or B still costs us the
+Word’s human birth. Losing G now leaves the title intact as well as
+the birth. Since no other dialogue answer depends on G, its loss
+looks just like the loss of C or U. Only questions about the Word’s
+divinity, union, or the count separate G, U, and C. Each isolates
+one omission, so any two topics suffice.
+
+The phrase record asks about neither the birth nor the title, so
+the same groups remain tied under both conventions. If only the
+Word’s suffering in the flesh becomes OPEN, we can distinguish I
+from S by asking about his human birth. Of the two omissions,
+only the loss of I also costs us the birth.
+
+The harder case is the group of six omissions that leave every
+phrase answer unchanged. We can still attribute suffering to the
+Word, so we know I survives. Now asking about the inferred title
+tests **both B and G** at once. If the title is OPEN, we ask next
+whether Mary bore the Word in his humanity. A surviving birth
+points to G and a lost birth to B. If the title is SUPPORTED,
+we can rule out both B and G. Asking about any three of C, D, O,
+and U then settles which of the four is missing by elimination.
 Even the longer route takes only four questions including the title.
+With a direct grant the title is SUPPORTED in all six cases, so
+its answer can no longer tell us which route to take.
 
 ## Why the savings have a limit
 
-A fixed list must cover both routes. Could another question shorten
-it? An affirmation or denial we had at the outset disappears
+A fixed list must cover both routes through the six omissions.
+Could another question do as much work as the inferred title?
+An affirmation or denial we had at the outset disappears
 exactly when **every proof of it uses the missing grant**. Any proof
-avoiding the grant survives, and deletion cannot create a proof. Here no claim initially has both
-signs, so every change is to OPEN. A signed denial is evidence in
-its own right. A constructive proof that no derivation exists is a
-separate matter.
+avoiding the grant survives, and deletion cannot create a proof.
+Here no claim initially has both signs, so every change is to
+OPEN. A signed denial is evidence in its own right. A constructive
+proof that no derivation exists is a separate matter.
 
 At `431` the only consequences beyond the nine grants are the three
 inferences above and the two excluded subject counts. Among the six
@@ -132,7 +173,7 @@ one particular pair. A fixed list needs **k − 1** questions.
 Testing all but one candidate suffices by elimination. Any shorter
 list of individual tests leaves at least two candidates untested.
 Including the pair costs one question, another to separate its
-members and at least k − 3 to distinguish the remaining candidates.
+members, and at least k − 3 to distinguish the remaining candidates.
 
 An adaptive reader can ask about the pair first and pursue only
 the relevant branch, taking 1 + max(1, k − 3) = **k − 2** questions
@@ -142,10 +183,10 @@ individual tests. Each answer could eliminate just one, which gives
 the matching lower bound. Without the pair even adaptation takes k − 1.
 
 For the six candidates, one list of five asks about the Word’s
-human birth, G, D, O and U. The birth also separates I from S.
+human birth, G, D, O, and U. The birth also separates I from S.
 Every minimum list without the title needs that question, since
 asking directly about I or S would tell us nothing about the six.
-We must then test four of G, D, O, U and C. There is one way to
+We must then test four of G, D, O, U, and C. There is one way to
 omit C and twelve ways to include it, since we can leave out any
 of the other four and ask about any of three counts.
 
@@ -153,7 +194,7 @@ That accounts for the 13 lists available under either convention.
 The inferred title also separates I from S, so lists using it have
 three ways to distinguish B from G. We can ask about the Word’s
 divinity or about the human birth with either the child or the Word
-as subject. Testing three of C, D, O and U gives 1 + 3 × 3 choices
+as subject. Testing three of C, D, O, and U gives 1 + 3 × 3 choices
 by the same reasoning. The 30 additional lists bring the total to 43.
 
 Why insist on separating every omission? By the [selection criterion](../../agda/Manifestation.agda)
