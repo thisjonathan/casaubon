@@ -1,8 +1,12 @@
 # A reading test for Leo’s letter to Flavian
 
-**What does the passage let us count?** This is a proposed test for
-two independent readers. The comparison is open. There are no
-submitted readings or external verdicts here.
+**What does the passage let us count?** Leo says what each form
+does, yet he also insists on their cooperation. How much can we
+infer from the way he divides the work?
+
+This proposed test awaits two independent readings. There are no
+submissions or external verdicts here. Readers taking the test
+should finish each stage before turning to the next.
 
 ## First reading
 
@@ -12,8 +16,8 @@ English translation.
 
 > For each form does what is proper to it with the co-operation of the other
 
-The next sentences assign different activities to the Word and the
-flesh, then speak of miracles and injuries. A reader working in a
+The next sentences distinguish what the Word does from what the
+flesh does, then speak of miracles and injuries. A reader working in a
 different edition can identify the unit by these examples.
 
 Each reader prepares a short account independently, before looking
@@ -31,36 +35,68 @@ important distinction is missing from the question.
 
 ## Second reading
 
-Once the first responses are fixed, the second unit includes the
-reception of the sentence. In [Evagrius, *Ecclesiastical History*
+Once both readers have recorded their first responses, they turn
+to an account of how the bishops received the sentence.
+In [Evagrius, *Ecclesiastical History*
 II.18](https://www.ecatholic2000.com/history3/untitled-46.shtml),
 the passage begins in translation
 
 > For there operates in each form its peculiar property
 
-The account reports hesitation among bishops of Illyria and Palestine
-and an answer drawn from Cyril. This is a later account of the
-discussion, mediated here by a translation. The English subjects
-of the two sentences differ. That alone cannot prove a difference
-between Leo and the bishops or establish a textual variant. What
-does the reported reply change about the first reading? Each reader
-records any revision and the phrase responsible for it.
+In the first English excerpt “each form” does something. Here
+“its peculiar property” operates “in each form”. Does the change
+of grammatical subject affect the reader’s judgment about who acts?
+Evagrius gives a later account of the discussion, and we have it
+here in translation. The English wording alone cannot establish
+a textual variant or a disagreement between Leo and the bishops.
+
+Evagrius reports hesitation among bishops of Illyria and Palestine
+and an answer drawn from Cyril. The excerpt above stops before
+that exchange. Each reader should read the reported reply in II.18
+and record whether it changes the first reading, citing the phrase
+that prompts any revision.
 
 ## Comparison after both submissions
 
-The registered [Leo excerpt](../../sources/04-ephesus/case.json)
-concerns crucifixion in section V. The section IV exchange above has
-no assigned grants in the registry. The comparison keeps the new
-readings outside the shared corpus while testing them.
+Suppose both readers take “each” and “the other” to distinguish
+two forms, Christ’s divinity and humanity. Even if they agree on
+how Leo distributes miracles and injuries between the two, they
+could still disagree about the number of operations.
 
-For each disputed conclusion the editor records both readers’ direct
-claims and accepted inferences, keeping a written justification for
-each. The counts of operations and of acting subjects are separate
-questions in the [type system](../language.md). If a reader needs
+Consider one possible meaning of *operation*. We might count the
+natural principles of action, asking what enables Christ to act
+as God and what enables him to act as a human being. To infer
+exactly two from the two forms, one reader might argue that each
+form has exactly one such principle, that the principles are
+distinct and that there are no others. The other reader might
+find that miracles and injuries distinguish kinds of work within
+one undertaking, leaving the number of principles undecided.
+Withholding the inference gives no grounds for counting just one.
+
+The editor could ask both readers to return to “what is proper
+to it”. Must distinct works have distinct principles? Readers
+who give different answers here disagree about the inference.
+But if one has been counting kinds of work and the other principles
+of action, their counts alone cannot tell us where either stands
+on that question.
+
+Casaubon’s registered [Leo excerpt](../../sources/04-ephesus/case.json)
+concerns crucifixion in section V. The editors have assigned no
+premises to the section IV exchange, and Casaubon has no rule
+for inferring a count of operations from a count of forms. The
+editor would keep both submissions outside the shared corpus.
+
+For each disputed conclusion the editor would record what each
+reader takes the text to say directly and which inferences they
+accept, with a written justification for each choice. The counts
+of operations and of acting subjects are separate questions in
+the [type system](../language.md). If a reader needs
 to distinguish a grammatical subject from an agent, an activity from
 a faculty, or two senses of *form*, the comparison preserves the
 distinction in prose wherever the current language cannot express it.
-An unrepresentable claim must never be reported as an open verdict.
+An open verdict means that the selected premises and rules support
+neither a claim nor its denial. It requires a question the language
+can express.
 
 The [two-reader comparison](theory.md#what-if-the-inference-itself-is-in-dispute)
 can vary one recorded choice at a time. Does changing only the unit,
