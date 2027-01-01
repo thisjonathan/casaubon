@@ -194,14 +194,13 @@ him as the Word or name the Word from the outset, the birth is
 human. Likewise, when Cyril attributes the child’s suffering to
 the Word, he keeps the qualification *in the flesh*.
 
-When we write `!changed` for both Vincent and Chalcedon, we lose
-even the name of the one said to be unchanged. The same denial
-could concern the Word who became human or the properties of the
-two natures in the union.
+The denial `!changed` we record for Vincent and Chalcedon leaves
+out even the name of the one said to be unchanged.
 
 ## Can one denial answer both questions?
 
-We can test the apparent agreement by recording the answers separately.
+To see whether the two denials concern the same thing, we need to
+say what would count as a change in each passage.
 
 * **W** asks whether the Word himself undergoes conversion in becoming
   human. The force of *sui* survives the affirmation in *factus est homo*
@@ -213,18 +212,20 @@ We can test the apparent agreement by recording the answers separately.
   natures, with no separate grammatical subject “each nature” for the
   adverb. The move to loss of properties is editorial.
 
-To compare like with like, we ask W of both passages, then N of
-both. At W we keep only the Latin denial of change, at N only the
-Greek. Each qualification remains in the gloss even where we withhold
-it as a grant. All other grants of each **whole document** stay fixed.
-Neither question assumes a general definition of change.
+We ask W of both passages, then N of both, without assuming a general
+definition of change. We grant only the Latin denial for W and
+only the Greek for N. We keep both glosses and all other grants of each
+**whole document** fixed.
 
-With Vincent’s denial in place, asking about `changed` gives
-`OPPOSED`. The denial follows and the affirmation does not.
-Where neither affirmation nor denial follows from the selected
-fragment under these rules, the answer is `OPEN`. The last column
-keeps every affirmation and denial in the row but drops the record
-of which question each answered.
+The first two rows compare the witnesses. In the last two a
+hypothetical reader keeps Vincent’s three grants, including his
+denial at W, and affirms a change at N or at W. We attribute
+neither affirmation to Vincent.
+
+Where only the denial of `changed` follows, the answer is `OPPOSED`.
+Where neither sign follows from the selected fragment under these
+rules, it is `OPEN`. The last column keeps every affirmation and
+denial in the row but forgets which question each answered.
 
 | Assignment | W | N | Merged |
 | --- | --- | --- | --- |
@@ -233,21 +234,7 @@ of which question each answered.
 | Across scopes | OPPOSED | SUPPORTED | BOTH |
 | Within W | BOTH | OPEN | BOTH |
 
-Read down the last column and Vincent and Chalcedon give the same
-answer, `OPPOSED`, just as in the registered comparison. Read across
-and the agreement disappears. On this interpretation Vincent denies
-conversion of the Word and Chalcedon denies loss of a nature’s
-properties.
-
-The same omission can make a clash appear where there was none.
-In both remaining rows a hypothetical reader starts with Vincent’s
-three grants, taking his denial at W. In the third the reader affirms
-a loss of properties at N. Only in the fourth does the reader affirm
-the very conversion denied at W. Neither affirmation is attributed
-to Vincent. Yet dropping the distinction within each row gives
-identical grants, hence identical *closures*, the full sets of
-affirmations and denials that follow. Both rows yield `BOTH` without
-pooling speakers or rival readings.
+Only the last column gives `OPPOSED` for both witnesses.
 
 There is a good grammatical objection to the second row. Since
 *ἀτρέπτως* qualifies the recognition of the one confessed, a reader
@@ -260,9 +247,10 @@ needs the converse assumption. Neither direction is a registered rule.
 
 ### What survives the loss of scope?
 
-Given only `OPPOSED`, could we recover the answer to W? The first
-row requires `OPPOSED` and the second `OPEN`. We would need more
-information, perhaps a document key or a gloss.
+If we accept the reading in the table, the merged verdict
+`OPPOSED` cannot tell us whether to answer W with Vincent’s
+`OPPOSED` or Chalcedon’s `OPEN`. A document key or a gloss
+could tell us which answer to give.
 
 This is an instance of the [exact presentation bound](../../agda/Manifestation.agda#L28-L42).
 Each assignment of grants is an origin and each question at a given
@@ -277,7 +265,14 @@ their sign sets agree in every admissible assignment. Even allowing
 the decoder to answer the two questions differently cannot rescue
 the merged verdict here.
 
-For the last two rows, picture two lists of questions, P for those
+The same omission can make a clash appear where there was none.
+Only in the fourth row does the reader affirm the very conversion
+denied at W. Yet once we drop the scope, the last two rows have
+identical grants and hence identical *closures*, the full sets of
+affirmations and denials that follow. Both yield `BOTH` without
+pooling speakers or rival readings.
+
+To locate a clash, picture two lists of questions, P for those
 with an affirmation and D for those with a denial. However many
 scopes we allow, merging gives `BOTH` exactly when neither list is
 empty. A clash at one scope requires the same question on both
@@ -307,7 +302,7 @@ rules and the questions asked. The Agda bound gives a necessary
 condition for exact reporting without deciding how to read either
 passage.
 
-The [offline test](../../tests/test_foundations_change.py) compares
+The [test of the scope distinction](../../tests/test_foundations_change.py) compares
 complete assignments with [`assess`](../../casaubon/observations.py),
 checks the rule vocabulary and replays the original exchange and its
 reduction.
@@ -467,8 +462,8 @@ python3.12 -B -m casaubon.patristics oration-30 8
 
 ## Mason control · Who holds both signs?
 
-Suppose P already shares C’s denial. In a fresh hypothetical exchange
-P keeps the three starting grants and C again takes `451` privately.
+Would the pooled answer change if P already shared C’s denial?
+We keep P’s three starting grants and C’s private use of `451`.
 This time P also adopts the exclusion in
 [Mason’s commentary](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L152-L157)
 on `oration-30` §1. Where Gregory names the sufferer, the added denial
@@ -545,14 +540,12 @@ argument from the Latin itself.
 
 ## Ask the same question twice
 
-A pooled answer cannot tell us whether Vincent also supplies a
-premise available from Chalcedon. We therefore ask two readers
-separately, V with the full mapping for Vincent and C with the full
-mapping for Chalcedon. Both oppose `changed` and support its denial
-`!changed`, despite the possible difference of scope. A third reader,
-Trial, keeps only `union` and `!fusion`. For Trial both questions
-remain `OPEN`. In each passage the denial of change has words of
-its own.
+Suppose we keep Vincent’s words for union and confusion but omit
+*absque ulla sui conversione*. A reader called Trial grants just
+`union` and `!fusion`. Both `changed` and its denial `!changed`
+remain `OPEN` for Trial. With the full editorial grants, V reading
+Vincent and C reading Chalcedon can each deny change, though they
+may mean different things by it.
 
 Does division need words of its own too? On the weak reading of
 “one nature” the [rule for `united`](../../casaubon/corpus.py#L74-L75)
@@ -583,19 +576,21 @@ Across the three readings C has changed only the question.
 
 From the repository root, `python3.12 -B -m casaubon catalog --case 05`
 lists the two passages and `python3.12 -B -m unittest tests.test_foundations_change`
-checks the scope comparison.
+checks the scope comparison. To replay the canonical exchange,
+use `python3.12 -B -m casaubon run 05`.
 
-For the Gregory trial the two dialogue blocks run in order in one
-file with `python3.12 -B dialogue.py`. The Mason control runs in a
-fresh `python3.12 -B dialogue.py` session.
-The canonical exchange runs with `python3.12 -B -m casaubon run 05`.
+Start each [dialogue session](../dialogues/README.md) without documents,
+commitments, or readings. For Gregory, run both blocks in order in
+one file with `python3.12 -B dialogue.py` so P keeps the three
+starting grants. The Mason control repeats those grants and runs
+separately with `python3.12 -B dialogue.py`.
 
-The following [dialogue](../dialogues/README.md) begins in another
-fresh `python3.12 -B dialogue.py` session without documents, commitments
-or readings. V and C select private fragments. “One nature” is a trial
-question in the [interpreter’s vocabulary](../../casaubon/dialogue.py#L43-L59).
-The comments give expected answers, with the verdict on each `+` line
-taken before commitment. Each `pop` restores V’s original grants.
+In the exchange below, V and C select their documents privately.
+“One nature” is a trial question in the [interpreter’s vocabulary](../../casaubon/dialogue.py#L43-L59).
+Use one `python3.12 -B dialogue.py` session for the block and the
+six questions that follow it. The comments give expected answers,
+with each `+` verdict taken before commitment. Each `pop` restores
+V’s original grants so the two additions can be tried independently.
 
 ```text
 V uses Vincent14
@@ -640,7 +635,8 @@ Trial + !fusion          # OPEN
 Trial ? !changed         # OPEN
 ```
 
-These paired questions continue the same session.
+Asking about both signs distinguishes a reader who denies change
+from one who has no grounds to decide.
 
 | Move | Expected answer |
 | --- | --- |
@@ -659,12 +655,11 @@ because C’s denial of division is available to the joint argument.
 ## Return to the canonical exchange
 
 In the [original transcript](../../sources/05-chalcedon/dialogue.txt)
-the readers deliberately share `451`. By the time A asks `A ? changed`
-on line 6, the count and fusion have already come up. Does the answer
-depend on those earlier questions? Keeping only lines 2 and 6 gives
-`use 451` followed by `A ? changed`. Even in a fresh session
-without grants or readings, the shared document yields `OPPOSED`.
-Neither the count nor the denial of fusion has to be elicited first.
+both readers deliberately share `451`. By the time A asks
+`A ? changed` on line 6, the count and fusion have already come up.
+We can omit both topics. Starting without grants or readings,
+we keep just lines 2 and 6, `use 451` followed by `A ? changed`.
+The answer is still `OPPOSED`.
 
 The two parts of [answer 39](../../agda/Sessions.agda#L561-L569)
 explain why silence would not suffice for this verdict. The proof
@@ -673,16 +668,16 @@ to an impossibility (the empty type). This is constructive negation
 of derivability. To oppose the claim we also need grounds for denying
 it. The separate proof `proof-11` draws that denial directly from `451`.
 
-Lines 2 and 7 isolate division in a fresh session.
+Starting again with only lines 2 and 7 isolates division.
 
 ```text
 use 451
 A ? divided
 ```
 
-Here too the shared `451` suffices. A’s `OPPOSED` for the affirmation
-and C’s `SUPPORTED` for the denial express the same finding from
-opposite sides. In [Answer 40](../../agda/Sessions.agda#L571-L579),
+With the same `451`, A asks whether the Son is divided and gets
+`OPPOSED`. In the private comparison C asked for the denial and
+got `SUPPORTED`. In [Answer 40](../../agda/Sessions.agda#L571-L579),
 `absent-12` rules out a derivation of division while `proof-13` draws
 the denial directly from the Definition.
 
