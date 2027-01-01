@@ -2,39 +2,45 @@
 
 In [*On the Incarnation* §20.6](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L366-L367)
 Athanasius of Alexandria explains why the Word, God’s Son, took a
-body capable of dying. The Word himself could not die. Of *ὁ Λόγος*
-(“the Word”) Athanasius says *ἀθάνατος γὰρ ἦν* (“for he was immortal”).
-We might expect a neat division between what the body undergoes
-and what the Word accomplishes through it. Yet in the same sentence
-the Word who offers the body appears as the sufferer.
+body capable of dying. The Word himself could not die
+(*ἀθάνατος γὰρ ἦν*, “for he was immortal”). Yet in the same sentence,
+just after describing the offering of the body, Athanasius writes
+*ὡς αὐτὸς ὑπὲρ πάντων πάσχων* (“as he himself suffers for all”).
+If the body dies, why does Athanasius name the Word as the sufferer?
 
 In [§20.4](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L362-L363)
 the opening words *Τὸ μὲν οὖν σῶμα* (“the body, then”) supply the
-subject of *καὶ ἀπέθνησκε* (“and it died”). Why did the body share
-our mortality? Athanasius answers *σῶμα γὰρ ἦν ἀνθρώπινον* (“for it
-was a human body”). It escaped decay because the Word dwelt in it.
+subject of *καὶ ἀπέθνησκε* (“and it died”). Athanasius explains
+the body’s mortality by its humanity, *σῶμα γὰρ ἦν ἀνθρώπινον*
+(“for it was a human body”). That same body escaped decay because
+the Word dwelt in it.
 
-In §20.6 the body becomes the object of the verb. When Athanasius
-gives the Word’s purpose, *αὐτὸ προσενέγκῃ* (“that he might offer it”),
-“he” is the Word and the neuter *αὐτὸ* (“it”) is the body.
-Then comes *ὡς αὐτὸς ὑπὲρ πάντων πάσχων*
-(“as he himself suffers for all”). The emphatic pronoun *αὐτὸς*
-and the participle *πάσχων* are both masculine nominative singular.
-They agree with *ὁ Λόγος*. The Word is the subject of “suffers”
-just as he is the subject of “offer.”
+In §20.6 *ὁ Λόγος* (“the Word”) takes the body to offer it as his
+own. In *αὐτὸ προσενέγκῃ* (“that he might offer it”), “he” is still
+the Word, while the neuter *αὐτὸ* (“it”) refers to the body, now
+the object of “offer.” In the next phrase the English verb
+“suffers” translates a Greek participle, *πάσχων*.
+Both the participle and the emphatic pronoun *αὐτὸς*
+are masculine nominative singular and agree with *ὁ Λόγος*.
+The change from “it” to “he himself” takes us back to the one
+who offers the body.
 
-The edition marks the start of a quotation only at *καταργήσῃ*
-(“that he might bring to nothing”), leaving the description of
-the sufferer in Athanasius’s own words.
+The local edition marks the start of a quotation a few words later,
+at *καταργήσῃ* (“that he might bring to nothing”). On that division
+the description of the sufferer belongs to Athanasius’s own argument.
 
 ## How much does “as” concede?
 
-Suppose *ὡς* (“as”) qualifies the whole attribution. As the
-[Ephesus study](../studies/04-ephesus.md) explains, Athanasius
-allows such language in §18.1 because the body that suffered
-belonged to the Word. A cautious reader could take “he himself”
-to tell us whom we may speak of as suffering even if the body
-alone underwent the experience.
+A reader can agree that “he himself” means the Word and still
+take *ὡς* (“as”) to qualify the whole attribution. Consider the
+distinction Athanasius draws in §18.1, discussed in the
+[Ephesus study](../studies/04-ephesus.md). He reports that
+theologians speak of the Word eating, drinking and being born.
+Suffering enters the account when Athanasius explains why they
+can speak this way. The body that ate, was born and suffered
+belonged to the Word. On the cautious reading, that is enough
+to explain why Athanasius can name the Word as sufferer in §20.6
+even if the body alone underwent the experience.
 
 At the cross in
 [§19.3](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L350-L351),
@@ -45,12 +51,17 @@ single Greek article governing both masculine participles. Even if
 “in the body” goes only with “made known,” creation recognizes
 the sufferer himself as the Son of God.
 
-Since Athanasius needs no “as” here to bring the Son and the
-sufferer together, I read §20.6 as saying that the Word himself
-suffered. To say that he suffered **in his humanity** takes a
-further step. I infer this from the account of the body in §20.4.
-The gender of the participle alone cannot tell us in what respect
-he suffered.
+The cautious reader could appeal to §18.1 here too. If the body
+was the Son’s, creation could speak of its suffering as his.
+What weighs with me is that Athanasius makes the identity of the
+sufferer part of the confession itself, without any “as.”
+I therefore read §20.6 as saying that the Word himself suffered.
+
+Even on my reading, to say that the Word suffered **in his humanity**
+takes a further step. The agreement of the participle with “the Word”
+tells us whom it describes, but leaves open in what respect he
+suffered. I infer that from §20.4, where Athanasius explains why
+the body could die.
 
 ## When the two readings give the same answer
 
@@ -86,7 +97,7 @@ no dependence between the authors.
 
 The dialogue still shows where each answer came from. B must
 appeal to Leo, while A can cite the original commitment based on
-“he himself” in Athanasius.
+“he himself” in §20.6 and the account of the human body in §20.4.
 
 ## Text and offline reading
 

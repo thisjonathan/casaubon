@@ -1,21 +1,31 @@
 # From a passage to a theological claim
 
-The [historical essays](../docs/history/README.md) follow changes in
-the use of a passage. In [the sculptor’s workshop](../docs/history/divine-plurals.md#the-sculptors-self-address),
-the same Greek verb occurs twice in one extract. Only the second
-occurrence quotes Genesis. The [Greek reader](_texts/first1k/README.md)
-lets us check both in context.
+What does a citation establish? In John 15:26 the phrase *qui a Patre
+procedit* names the Father as the one from whom the Spirit proceeds.
+The [Latin excerpt](13-procession/README.md) leaves a question open
+that a later reader might bring to it. Does the Spirit proceed from
+the Father *alone*? If we supply that one word, we settle the question
+of the Son’s participation before we have even begun to compare John
+with [Florence](09-florence/README.md).
 
-**What does a citation establish?** In John 15:26, the phrase
-*qui a Patre procedit* names the Father. The [Latin excerpt](13-procession/README.md)
-does not say *alone*. Reading that restriction into the clause would
-decide the question of the Son's participation before the comparison
-with [Florence](09-florence/README.md) had begun.
+To see where a reading like this enters an argument, we can follow a
+claim through three stages. First we need the words of the passage,
+then an account of what the editor takes them to mean, and finally a
+record of what a particular speaker was prepared to accept. The table
+below gives an example of each and shows how to compare witnesses.
 
-The [reception records](_reception/command-and-touch.json) preserve
-a different unit of evidence. Each records how a later reader used an
-earlier text. The [first study](../docs/history/command-and-touch.md)
-keeps these interpretations separate from the document grants below.
+Even identifying the words of a quotation can take some care. In
+[the sculptor’s workshop](../docs/history/divine-plurals.md#the-sculptors-self-address),
+for example, the same Greek verb occurs twice, first in the sculptor’s
+speech and then in a quotation from Genesis. The [Greek reader](_texts/first1k/README.md)
+places both occurrences in context.
+
+The [historical essays](../docs/history/README.md) go on to ask what
+later readers made of the words they quoted. For this question the
+[reception records](_reception/command-and-touch.json) preserve each
+act of interpretation separately. That is how the [study of Cyril
+and Maximus](../docs/history/command-and-touch.md) distinguishes
+Cyril’s argument from the uses Maximus made of it.
 
 | Reader's question | Evidence in this directory | Further analysis |
 | --- | --- | --- |
@@ -24,11 +34,13 @@ keeps these interpretations separate from the document grants below.
 | Which reading did a speaker adopt? | [Dialogue on the wills](07-wills/dialogue.txt) | [The type system](../docs/language.md) |
 | Which texts distinguish the readings? | [Anathemas of 553](06-one-nature/README.md) and [the two accounts of will](07-wills/README.md) | [A comparison of all 22 fragments](../docs/research/witnesses.md) |
 
-Each numbered directory pairs a source note with a mapping in
-`case.json` and a constructed exchange in `dialogue.txt`. The
-[historical sequence](../docs/history.md) relates the cases to one
-another. Edition links lead outside this repository. The included
-readings and the inputs to the checker are available offline.
+Within each numbered directory, the source note explains the reading,
+`case.json` records the premises it supplies, and `dialogue.txt` shows
+what a speaker can do with those premises in a constructed exchange.
+The [historical sequence](../docs/history.md) relates the cases to one
+another. The readings and the material needed to check them are
+available offline, although links to the editions lead outside this
+repository.
 
 ## Run an example in place
 

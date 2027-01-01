@@ -8,16 +8,23 @@ nor divided, have we already said that they are united?
 Consider three ways of hearing “one nature”. The speaker might mean
 that divinity and humanity are united without fusion or division,
 that they fuse, or simply that the number of natures is one.
-**The excerpt singles out the first reading even when it gives us
-too little to affirm it.**
+On the catalog reading, the first adverb excludes fusion and the
+count of two rules out exactly one. To accept the first reading
+by elimination we would have to assume that the council must
+endorse one of the three.
 
-Compare the claims an editor takes directly from the quotation with
-those drawn from the [wider reading of the Definition](../../sources/05-chalcedon/case.json).
-Casaubon calls each such claim a grant. The catalog entry
-`chalcedon-natures` links the numeral to an exact count and the adverbs
-to separate denials of fusion, change, division and separation.
-The wider reading of Chalcedon (document key `451`) also grants
-`union`. Under the [rules of the calculus](../../casaubon/corpus.py),
+The first reading makes a positive claim of its own. It says that
+the natures are united. The editor takes the denials of fusion and
+division from the adverbs but finds the affirmation of union in
+the wider confession of one Son.
+**The excerpt still singles out the first reading even when it
+gives us too little to affirm it.**
+
+Casaubon calls each claim an editor takes directly from a passage
+a grant. The catalog entry `chalcedon-natures` links the numeral to
+an exact count and the adverbs to separate denials of fusion, change,
+division and separation. The [wider reading of the Definition](../../sources/05-chalcedon/case.json)
+(document key `451`) also grants `union`. Under the [rules of the calculus](../../casaubon/corpus.py),
 that affirmation together with the denials `!fusion` and `!divided`
 establishes qualified union (`united`).
 
@@ -26,16 +33,17 @@ establishes qualified union (`united`).
 | Final confession and exclusions | SUPPORTED | OPPOSED | OPPOSED |
 | Excerpt links alone | OPEN | OPPOSED | OPPOSED |
 
-Imagine being told only which readings get the same answer. Fusion
-and the numerical reading go together in both rows, since the adverb
-excludes fusion and a count of two rules out one. Qualified union
-stands apart in both. From that grouping alone we could never tell
-whether the reader found grounds to affirm union or had to leave
-the question unanswered. OPEN means that neither affirmation nor
-denial follows from the selected evidence under these rules.
+Suppose we kept only a record of which readings received the same
+answer. In both rows we would put fusion and the numerical reading
+together and leave qualified union on its own. In the first row it
+stands alone because the wider confession supports it. In the second
+it stands alone because the excerpt leaves it OPEN. Neither affirmation
+nor denial follows from the five grants under these rules.
 
 A reader who takes the qualifications themselves to affirm union
-could restore the first answer without changing a single comparison.
+could restore the first answer without changing any comparison
+among these three readings.
+
 The Greek here follows the local transcription of the [Early Church Texts
 edition](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml).
 For the wider passages we rely on the repository’s mappings and
@@ -298,27 +306,32 @@ a different kind of evidence.
 
 ## What can Gregory and the council prove on the same grounds?
 
-In its [second anathema](https://www.papalencyclicals.net/councils/ecum05.htm)
-Constantinople II calls Mary Mother of God while recounting the
-Word’s human birth. In Anathema 6 it gives reasons for calling her
-that. An editor looking for a defence of the title has good reason
-to index only the sixth, as the registered mapping does. A reader
-collecting uses of *Theotokos* can also cite the second.
+According to the local account of Constantinople II’s
+[second anathema](https://www.papalencyclicals.net/councils/ecum05.htm),
+the council calls Mary Mother of God while recounting the Word’s
+human birth. In Anathema 6 it explains why the title applies.
+The registered mapping directs a reader seeking a defence of
+*Theotokos* to Anathema 6. A reader collecting uses of the title
+would have reason to mark the earlier passage too.
 
-Suppose we have just the council’s passage on the birth (Anathemas
-2–3) and a passage from Gregory of Nazianzus. In the [mapping of Letter 101](../../sources/12-gregory/case.json),
-“Ep. CI, attribution of the passion and the Marian title” gives Mary
+Read Anathemas 2–3 alongside Gregory of Nazianzus. In the
+[mapping of Letter 101](../../sources/12-gregory/case.json),
+“Ep. CI, attribution of the passion and the Marian title” supplies
 the title directly. If we **pool** the passages, Gregory’s testimony
-alone settles the question. To cite **common grounds** we must start
-from claims each witness grants. Count the name the council gives
-Mary in passing and we can point to the title in both passages.
-Require the defence in Anathema 6 and only Gregory supplies the
-title in our selection.
+alone suffices. Now add Anathema 10. Its affirmation of the Word’s
+divinity, taken with his human birth from Mary in Anathemas 2–3,
+gives the council’s reader both premises of the editor’s rule for
+the title. Even without Anathema 6, each witness can now support
+the same conclusion independently.
 
-Adding Anathema 10 would let the council’s reader infer the title
-because Mary bore the Word in his humanity and the Word is God.
-Gregory’s mapping supplies neither premise. The only argument the
-two witnesses can share for the title is the direct attribution itself.
+Could the two readers give the same reason? To find **common grounds**
+we first keep only the premises both witnesses grant, then ask what
+follows. Gregory’s mapping supplies neither the birth nor the divinity,
+so the inference from the council’s passages cannot serve them both. The only argument
+they can share for the title is the direct attribution itself.
+If we count the name given to Mary in Anathema 2 as a direct grant,
+we can cite both witnesses for the title even before adding Anathema
+10. For the council’s defence we must still turn to Anathema 6.
 
 Starting with the catalog excerpts, we have Gregory’s claims about
 suffering but lack the title. We can add any of six council passages
@@ -332,8 +345,9 @@ be included or left out.
 Counting the earlier use as a grant raises the shared count
 **from 64 to 96** across all [256 selections](../../tests/test_occurrences.py).
 The additional selections all include Gregory’s title and Anathemas
-2–3, which now supply the council’s testimony in the absence of
-Anathema 6.
+2–3 but lack Anathema 6. That leaves five passages free to vary.
+Anathema 10 is one of them because the earlier use of the title
+already gives the two witnesses common grounds.
 
 For a pooled proof the extra citation helps only **when Gregory’s
 title is missing**, since his testimony alone would suffice.

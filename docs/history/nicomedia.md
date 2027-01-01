@@ -3,20 +3,21 @@
 “ἐκέλευσα ὡς πορρωτάτω ἐξορισθῆναι” (*I ordered them
 to be banished as far away as possible*). Who is the *I* in
 [Greek 1.17](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L346-L353)?
-The headers of both the Greek edition and the Latin translation name
-*Athanasius of Alexandria* as the author of
-*De decretis Nicaenae synodi (Chapters 41 and 42)*. A reader going by
-those headers alone would credit Athanasius with ordering the exile
-of Eusebius and Theognius. But the sentence comes near the end of a
-letter quoted in the work. Its opening tells us whose voice we hear.
+The verb *ἐκέλευσα* gives us the first person singular. The headers
+of the Greek edition and the Latin translation supply a name,
+*Athanasius of Alexandria*, but they identify the author of
+*De decretis Nicaenae synodi (Chapters 41 and 42)*. Before we credit
+Athanasius with ordering the exile, we need to follow the closing
+quotation mark at the end of the paragraph back to the start of
+the letter.
 
 ## Who hears the order?
 
-The first line of [Greek 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L115-L121)
-is a heading, “Κατὰ Εὐσεβίου καὶ Θεογνίου” (*against Eusebius and Theognius*).
-The quotation mark comes **after** those names, just before
-“Κωνσταντῖνος Σεβαστὸς” (*Constantine Augustus*). Constantine
-addresses his letter “τῇ καθολικῇ ἐκκλησίᾳ Νικομηδέων” (*to the catholic church of the Nicomedians*).
+The first two names in [Greek 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L115-L121)
+belong to the heading, “Κατὰ Εὐσεβίου καὶ Θεογνίου” (*against Eusebius and Theognius*).
+The quotation begins **after** those names. Its first words give
+the sender, “Κωνσταντῖνος Σεβαστὸς” (*Constantine Augustus*), and
+the next give the address, “τῇ καθολικῇ ἐκκλησίᾳ Νικομηδέων” (*to the catholic church of the Nicomedians*).
 
 Where the Greek gives the heading, [Latin 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L112-L118)
 gives a manuscript reference, “cod. Paris. Lat. 1682”. The greeting
@@ -26,33 +27,40 @@ Both openings place Constantine’s words about Father and Son
 in a letter to this church, the starting point for
 [the study of the Father’s will](../studies/07-wills.md#whose-will-at-nicomedia).
 
-Near the close of the letter Constantine accuses two bishops of
-sharing in the wrongdoing of the men they sheltered. His decision
-about the bishops follows at once. In [Latin 1.16](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L262-L270)
-“raptos enim eos iussi” continues with “longissime exterminari”
-(*for I ordered them seized and banished as far away as possible*).
-The *them* refers back to the bishops, Eusebius and Theognius,
-the men named in the Greek heading. With “Nunc vestrum est”
-(*now it is for you*), Latin 1.17 turns to the congregation.
+Near the close of the letter the Latin translation gives us *iussi*
+(*I ordered*) twice. The first order, in 1.15, concerns the transfer
+of some Alexandrians. By the time Constantine reports the order of exile
+in [Latin 1.16](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L262-L270),
+his accusation has shifted to the bishops who sheltered them.
 
-Although both texts run from 1.1 to 1.17, a reader looking for the
-order in Latin 1.17 would arrive a sentence too late. Greek 1.17
-keeps the order and the appeal together, ending with “ἀγαπητοὶ ἀδελφοί”
-(*beloved brothers*). In both languages the turn from *I* to *you*
-brings us back to the greeting. Constantine tells the church what
-he has done and what now falls to its members.
+Constantine distinguishes *isti boni et benigni episcopi*
+(*these good and kindly bishops*) from *illos* (*those men*) whom
+they received. But the bishops, he says, shared in the Alexandrians’
+wrongdoing. When he announces his decision about *istos ingratos*
+(*these ungrateful men*), I take *these* to point back to the bishops.
+In the next sentence “raptos enim eos iussi” continues with “longissime exterminari”
+(*for I ordered them seized and banished as far away as possible*).
+The pronoun *eos* (*them*) thus takes us back to Eusebius and
+Theognius, the pair named in the Greek heading.
+
+Both texts run from 1.1 to 1.17, but by Latin 1.17 Constantine
+has already turned to the congregation with “Nunc vestrum est”
+(*now it is for you*). Greek 1.17 keeps the order and the appeal
+together. The quotation that began with Constantine’s greeting
+to the church closes only after “ἀγαπητοὶ ἀδελφοί” (*beloved brothers*).
+The church hears from Constantine what he has ordered and what
+now falls to its members.
 
 ## Which two letters?
 
-The Greek quotation closes with that farewell. In
-[Latin 1.17](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L269-L281)
-the paragraph continues beyond “fratres dilectissimi”
+The paragraph in [Latin 1.17](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L269-L281)
+continues beyond “fratres dilectissimi”
 (*dearest brothers*). The words “Haec exemplaria duarum epistolarum” (*these copies of two letters*)
 introduce a report that the copies were sent “papae Vigilio” (*to Pope Vigilius*)
 and translated “de Graeco in Latino” (*from Greek into Latin*).
-Since Constantine has already taken leave of the church and Vigilius
-receives the copies, I read these lines as a notice about how the
-letters reached him. The German date gloss below belongs to a footnote.
+By now Constantine has taken leave of the church. Vigilius figures
+as the recipient of copies, so I read these lines as a notice about
+how the letters reached him. The German date gloss below belongs to a footnote.
 
 A second greeting in the Greek suggests which two letters the
 notice might mean. Only the Greek continues through 2.1–2.3.

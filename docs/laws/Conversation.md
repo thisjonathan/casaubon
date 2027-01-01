@@ -1,22 +1,33 @@
 # Which proofs survive a conversation?
 
 A reader of Cyril’s second letter to Nestorius can defend Mary’s
-title *Theotokos*, Mother of God, and then raise an objection to
-it. Suppose the reader goes so far as to deny the title. What
-becomes of the argument for it?
+title *Theotokos*, Mother of God, and deny that Mary gave divinity
+its beginning. The local excerpt from Cyril’s closing explanation
+supplies that denial. How can the reader make both claims?
 
-Mary bore a child in his humanity. If that child is the Word,
-the divine Son, then the person she bore is God. As long as the
-reader keeps those premises, every step still works. What changes
-is the verdict, since the reader can now defend both sides.
+On the reading adopted here, the title tells us **whom Mary bore**.
+The editor takes the account of union and birth in the letter (`431`)
+to identify Mary’s child with the Word, the divine Son. Since Mary
+bore the child in his humanity, we can attribute that human birth
+to the Word. His divinity then gives us the title. Agda checks these
+inferences from the premises recorded for the letter. Whether the
+passage warrants those premises remains a question for the reader.
 
-Call an adopted document or a speaker’s own commitment a **grant**.
-A **world** records which grants each of two speakers, A and B, may
-use. A **signed claim** is an affirmation or a denial. For any
-[Script Γ Δ](../../agda/Conversation.agda) from world Γ to world Δ,
-**every grant in Γ remains available in Δ to the same speaker**.
-Hence for either speaker and any fixed signed claim, every derivation
-at the start can be carried to the end.
+With the letter alone, the verdict on the title is SUPPORTED.
+Suppose the reader now quotes someone who denies the title itself.
+Merely reporting the objection leaves the verdict unchanged.
+Endorsing it while keeping the letter changes the verdict to BOTH.
+Every step of the argument still works, but the reader now has
+grounds for denying the title as well.
+
+To say exactly what survives, we call an adopted document or a
+speaker’s own commitment a **grant**. A **world** records which grants
+each of two speakers, A and B, may use. A **signed claim** is an
+affirmation or a denial. For any [Script Γ Δ](../../agda/Conversation.agda)
+from world Γ to world Δ, **every grant in Γ remains available in Δ to
+the same speaker**. For either speaker and any fixed signed claim,
+we can therefore carry every derivation from the start of the script
+to the end.
 
 ```agda
 scriptInclusion : ∀ {Γ Δ} → Script Γ Δ → (s : Voice) → Inclusion (Γ s) (Δ s)
@@ -26,36 +37,51 @@ preservePool : ∀ {Γ Δ} → Script Γ Δ → Transport (Pool Γ) (Pool Δ)
 sharedToPool : ∀ {Γ p} → Shared Γ p → Derive (Pool Γ) p
 ```
 
-To see why Agda can check the first guarantee, follow one grant
-through a conversation. A new commitment (`commit`) or book
-(`adopt`) keeps the grant as `old`.
-Reports, answers and joint queries leave the world unchanged.
-So does a whole supposition (`within`), since closing it restores
-the world at entry. Joining two stretches of conversation preserves
-the grant through both. This induction gives `scriptInclusion`.
+The proof of `scriptInclusion` follows one grant through the script.
+A new commitment (`commit`) or book (`adopt`) keeps the grant as `old`.
+Reports, answers, and joint queries leave the world unchanged.
+A supposition (`within`) may introduce new premises, but closing it
+restores the world at entry. When two scripts follow one another,
+the grant survives the first and so is available at the start of
+the second. This completes the induction.
 
-Now follow an argument back to its starting premises, the leaves
-of its proof tree. Since each is still available, we can repeat
-the same inferences. This is how [KnowledgeOrder.transport](KnowledgeOrder.md)
-gives `preserveSpeaker`. If A and B can each prove p independently
-(`Shared Γ p`), repeating the argument for each speaker gives
-`preserveShared`, even when their grounds differ.
+What does keeping a grant do for an argument? If A argues from
+Cyril, [KnowledgeOrder.transport](KnowledgeOrder.md) keeps the citation
+at each leaf of A’s proof tree and repeats the inferences that lead
+to the title (`preserveSpeaker`). If B affirms the title directly,
+we can also compare the two speakers. They share a conclusion
+even though they reach it on different grounds. In general,
+`Shared Γ p` requires a proof of p from each speaker’s own grants.
+Carrying each proof forward separately gives `preserveShared`.
 
-Pooling lets us use grants from either speaker in a single proof.
-Either independent proof will do (`sharedToPool` chooses A’s), but
-we can also assemble an argument that neither speaker can make
-alone. In `Pool Γ` each grant names its supplier, so `preservePool`
-can keep the right speaker at every leaf.
+If instead we pool their grants, a single proof can draw on both
+speakers. Either independent proof suffices when they agree
+(`sharedToPool` chooses A’s). Now suppose we divide the premises
+between them. A grants that Mary bore the child in his humanity.
+B identifies the child with the Word and affirms the Word’s divinity.
+Neither can establish the title alone. Each grant in `Pool Γ` names
+its supplier, so
+`preservePool` can carry even this proof forward by following each
+premise back to the speaker who supplied it.
 
-A verdict asks two questions. Can we prove the claim, and can we
-prove its opposite? A certificate answers each with a proof or
-with a demonstration that any proposed proof leads to contradiction.
-That demonstration is **constructive negation**. A speaker’s denial
-can coexist with an affirmation, as in the objection to Mary’s title.
-To preserve a verdict we must also account for any missing proofs.
-When proofs travel both ways, we can rule out a new proof by carrying
-it back to where it was impossible. Even this argument assumes we
-know which claim the speaker means.
+Why could the reader who kept the letter lose the verdict SUPPORTED?
+A certificate must account for each sign, either by giving a proof
+or by showing that any proposed proof leads to contradiction. The
+latter is **constructive negation**. For SUPPORTED we need a proof
+of the title and a way to rule out every proof of its denial.
+Once the reader endorses the objection, the new commitment itself
+proves the denial. We cannot carry that proof back to the letter alone.
+
+When proofs of both signs can travel both ways, we can preserve the
+whole verdict. Any proof ruled out at the start would also be
+impossible at the end, since we could carry it back.
+
+This argument assumes that the question stays fixed. To see why
+that matters, we first ask what two readers of the same council
+mean by “one will”. We then hold the question fixed and ask whether
+an earlier work of Maximus can support an answer he gives in a later
+one. When we return to Mary’s title, we will see how a joint verdict
+can conceal who supplied an argument and when it became available.
 
 ## Does the same question survive a change of reading?
 

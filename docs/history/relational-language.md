@@ -23,16 +23,21 @@ stands to the Son and, in turn, the Son to the Father. A maker also
 stands in a relation to what he makes. Why should fatherhood
 tell us more?
 
-Gregory appeals to the way we speak of our own families. Among us,
+A human father begets a human child. Gregory appeals to the way
+we speak of that kinship in our own families. Among us,
 he says, *αἱ κλήσεις αὗται* (“these appellations”) make genuine
-kinship known. A human father begets a human child. In the divine
-case, he argues, the names *ὁμοφυίαν σημαίνουσιν* (“signify sameness
+kinship known. The same plural subject carries over to the divine
+case, where the names *ὁμοφυίαν σημαίνουσιν* (“signify sameness
 of nature”) between the one who begets and the one begotten.
-The [edition’s note on §16](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L1815-L1821)
-takes the relation itself to imply a common nature. That reading
-has force if we already understand genuine fatherhood as Gregory
-does. How far could we get simply by insisting that the title
-must be true?
+So Gregory can deny that “Father” names the divine essence
+and still appeal to the kinship expressed by the two names as
+evidence that Father and Son share a nature.
+
+In the [edition’s note on §16](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L1815-L1821)
+Arthur James Mason takes the relation itself to imply a common
+nature. That reading has force if we already understand genuine
+fatherhood as Gregory does. How much of his argument would another
+writer have to accept to insist that the title is true?
 
 ## Could the title be false?
 
@@ -40,58 +45,70 @@ A man can have a word in mind without being a father. In
 [*Against Marcellus* 1.1.15](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L191-L192)
 Eusebius of Caesarea objects to reducing the Son to just such a
 word, silent within us until we speak. The Father, he insists,
-bears *τὴν προσηγορίαν* (“the designation”) *οὐ μέχρι φωνῆς*
-(“not merely in sound”). What makes the title true emerges in
-the answering clause, *ὁ υἱὸς ἀληθῶς υἱός* (“the Son truly Son”).
+is called Father *οὐ μέχρι φωνῆς* (“not merely in sound”).
+Eusebius goes on to deny that *τὴν προσηγορίαν* (“the designation”)
+is false. What makes the title true emerges in the answering
+clause, *ὁ υἱὸς ἀληθῶς υἱός* (“the Son truly Son”).
 
 Eusebius’s singular “designation” corresponds to Gregory’s plural
 “appellations.” Both words pick out titles, whereas Gregory’s
-“of relation” explains what a title signifies.
+“of relation” explains what a title signifies. For Eusebius the
+test here is whether there really is a Son. Does he also tell us
+whether the Son shares the Father’s substance?
 
 In [*Against Marcellus* 1.1.17](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L197-L198)
-Eusebius might even seem to deny that Father and Son share a
-substance. He attacks a position that allows *ὀνόμασιν μὲν διαφόροις*
-(“different names”) while maintaining *οὐσίᾳ δὲ καὶ ὑποστάσει ἓν ὄντα*
-(“yet being one in substance and subsistence”). Eusebius supposes
-that *ἐπισκόπων τις* (“some bishop”) holds this view. We have no
-direct confession by [Marcellus](../studies/11-counterpositions.md#does-marcellus-supply-collapses-premise)
+Eusebius asks what would follow if *ἐπισκόπων τις* (“some bishop”)
+held the view he is attacking. In his account of that view,
+Father and Son bear *ὀνόμασιν μὲν διαφόροις* (“different names”),
+*οὐσίᾳ δὲ καὶ ὑποστάσει ἓν ὄντα* (“yet being one in substance and subsistence”).
+We have no direct confession by [Marcellus](../studies/11-counterpositions.md#does-marcellus-supply-collapses-premise)
 here.
 
-The bishop’s position joins two claims. Later in the section
+We might take Eusebius’s objection to mean that he denies
+that Father and Son are one in substance. But the same word
+“one” covers subsistence as well. Later in the section
 Eusebius warns against taking the Father for the Son or the Son
-for the Father. If being one in subsistence here means being the
-same person, his warning explains why he rejects the combination
-without settling his view of unity of substance alone.
+for the Father. If being one in subsistence here means being
+the same person, that warning gives him reason enough to reject
+the combination. We still need to know whether he would object
+to unity of substance on its own.
 
 ## What would settle the question?
 
-The [Trinitarian confession in the letter of 382](../../sources/03-constantinople/case.json#L21-L31)
-illustrates the difference. Of the [direct grants for `382`](../../agda/Councils.agda#L132-L134)
-in Casaubon, one affirms that Father and Son share an essence
-while another denies that they are the same person. This is a
+Consider how Casaubon’s editors read the
+[Trinitarian confession in the letter of 382](../../sources/03-constantinople/case.json#L21-L31).
+Among the [direct grants for `382`](../../agda/Councils.agda#L132-L134),
+one affirms that Father and Son share an essence while another
+denies that they are the same person. This combination gives us a
 counterexample to the inference that distinct persons must differ
 in substance. It tells us nothing about whether Eusebius would
 have accepted the letter.
 
-Suppose we take Eusebius’s warning to distinguish two persons
-and grant that the Father begot the Son. Whether the Son
-(`word`) shares the Father’s essence, `sameessence(word,father)`,
-remains `OPEN`. Neither answer follows from these premises.
+Set the letter aside. Suppose we take Eusebius’s warning to
+distinguish two persons and grant that the Father begot the Son.
+Whether the Son (`word`) shares the Father’s essence,
+`sameessence(word,father)`, remains `OPEN`. Neither answer
+follows from these premises.
 As in the [argument about isolated claims](../studies/01-nicaea.md#how-much-does-each-frame-supply),
 neither the claim nor its denial figures in the [rules](../../casaubon/corpus.py#L65-L101).
 Reading Eusebius as denying shared essence would supply the denial
 directly and give `OPPOSED`.
 
 What warrants an affirmation in Gregory’s case? A human father
-and child might illustrate only likeness in kind. Yet when Gregory
-returns to the suggestion that “Father” names an activity, he grants
-it for argument’s sake and still speaks of *τὸ ὁμοούσιον* (“what
-is of the same substance”). I take that reply as reason to read
-the earlier appeal to kinship as supporting shared essence. Adding
-that judgment gives `SUPPORTED` while personal identity remains
-`OPPOSED`. For Eusebius the title requires a true Son. Gregory
-finds in the kinship it expresses a clue to what Father and Son
-share.
+and child might illustrate only likeness in kind. If we stop
+there, the answer remains `OPEN`. But Gregory returns to the
+suggestion that “Father” names an activity. At the outset he had
+anticipated his opponents’ objection that what is made could
+hardly be the same as its maker.
+Granting the description for argument’s sake, Gregory replies
+that the very thing the Father’s activity would produce is
+*τὸ ὁμοούσιον* (“what is of the same substance”).
+
+That reply is why I read the earlier appeal to kinship as supporting
+shared essence. Adding that judgment as a premise gives `SUPPORTED`
+while personal identity remains `OPPOSED`. For Eusebius the title
+requires a true Son. Gregory finds in the kinship it expresses a
+clue to what Father and Son share.
 
 ## Reading offline
 

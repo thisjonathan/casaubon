@@ -2,51 +2,70 @@
 
 [Theological glossary](../glossary/theology.md) · [Historical sequence](../history.md) · [The type system](../language.md) · [Tools by task](../README.md#tools-by-task)
 
+The studies begin with a difficulty familiar to anyone who has
+tried to quote an ancient author fairly. Before we can say what a
+sentence commits its author to, we need to know who is speaking,
+what the words mean in that exchange, and how much of the exchange
+belongs in the quotation.
+
+The distinction between speakers matters even in a two-verse story.
 In [Genesis 1:26–27](../history/README.md#why-would-one-maker-say-let-us)
-God says “let us make a human being”, yet the narrator says “and he
-created”. At [Babel](../history/babel.md#which-verb-does-the-reader-choose)
+God says “let us make a human being,” yet the narrator says “and he
+created.” At [Babel](../history/babel.md#which-verb-does-the-reader-choose)
 the narrator has already said “he descended” when God says “let us
-descend” (Genesis 11:5–7). In either order, God invites and the narrator
-reports an act. Can we count those who acted by counting those invited?
+descend” (Genesis 11:5–7). In either order, the plural belongs to
+an invitation and the singular to an account of what happened.
+Can we count those who acted by counting those invited?
 
 **Whose claim is it?** In Genesis we can tell when the narrator
 speaks and when God does. In [the dispute at Nicaea](01-nicaea.md#the-voice-in-the-anathema),
 Arius and the bishops use the very same words, *οὐκ ἦν* (“he was not”).
-Whether the bishops agree with Arius depends on what they do with
-the words they quote. The [worked proof](#route-1-from-greek-to-a-certificate)
-takes up a difficulty that remains even when the bishops speak for
-themselves. What do they deny by saying “not made”?
+A reader who quotes just those words could easily mistake a
+condemnation for an agreement. The [worked proof](#route-1-from-greek-to-a-certificate)
+turns from the words the bishops condemn to a phrase they use on
+their own account. What do they deny by saying “not made”?
 
-**What does the plural count?** At [Alexandria](02-hypostasis.md#362--athanasius-and-the-alexandrian-synod)
-the bishops could ask the speakers. According to Athanasius, those
+**What does the plural count?** A shared phrase can hide a
+disagreement. At [Alexandria](02-hypostasis.md#362--athanasius-and-the-alexandrian-synod)
+in 362 the bishops faced the opposite difficulty. Two groups
+appeared to contradict each other over the number of *hypostases*.
+The bishops could ask the speakers what they were counting.
+According to Athanasius, those
 who spoke of “one” *hypostasis* meant the divine essence shared by
-Father, Son and Spirit. Those who spoke of “three” counted the persons
+Father, Son, and Spirit. Those who spoke of “three” counted the persons
 themselves. Had both counted essences, their answers would have
 conflicted. On this reading we need the second group’s explanation
 to learn how many persons there are.
 
-**What did the visitors hear?** In [*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
+**What did the visitors hear?** At Alexandria the parties heard
+each other’s explanations. In the account of [*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear)
+used here, the audience changes in the course of the exchange.
 Rabbi Samlai answers the suggestion of several gods by pointing to
 the singular verb and possessive in Genesis 1:27. Why, then, “let us
 make”? Only after the visitors leave does he tell his students that
-a man, a woman and the divine presence share in the generation of
+a man, a woman, and the divine presence share in the generation of
 Adam and Eve’s descendants. Unless the invitation looks ahead to
 those births, the plural at the creation of the first pair still
 needs explaining.
 
-Even if the invitation does look ahead, a reader who puts the two
-replies together has an explanation the visitors never heard.
-In [Case 10](10-premises.md#where-the-speakers-need-each-other)
-two speakers each supply part of an argument for calling Mary
-Mother of God. What can they prove together that neither could
-prove alone?
+Even if the invitation does look ahead, we would misrepresent
+the answer the visitors heard if we included the explanation
+Samlai gave his students. The same danger arises when we piece
+together an argument from the words of two speakers. In
+[Case 10](10-premises.md#where-the-speakers-need-each-other) each
+supplies part of an argument for calling Mary Mother of God.
+If we can prove the title from their combined testimony, could
+either speaker have proved it alone?
 
 ## Studies by question
 
-You can start with any study. Most begin with selected passages.
-In the constructed dialogues the speakers try out assumptions.
-An answer of `OPEN` means that neither the claim nor its denial
-follows from the premises and rules in use.
+Each study can be read on its own. Most pair selected passages with
+a constructed dialogue in which speakers try out competing readings.
+We can give two speakers the same passage and vary what they take
+a word to mean, or keep the meaning fixed and ask what a second
+passage adds. When neither a claim nor its denial follows from the
+premises and rules in use, we record the answer as `OPEN`. A writer
+may well have answered the question elsewhere.
 
 ### Who speaks, and what follows from the words?
 
@@ -82,20 +101,34 @@ follows from the premises and rules in use.
 
 ## Three reading routes
 
-How far can a phrase take us? In **Route 1** the editor reads
-“not made” at Nicaea as a denial that the Son was created. What
-can a proof check once we accept that reading?
+How much of a passage do we need to quote so that another reader
+can follow the argument? In **Route 1** we first look for the
+words that distinguish Arius’s assertion from the bishops’
+condemnation of it. We then ask what a proof can establish once
+we accept the editor’s reading of “not made” in the bishops’
+own profession of faith.
 
-**Route 2** follows Cyril’s argument for calling Mary Mother of
-God. Dividing the premises between two speakers reveals the first
-step neither can take alone.
+In **Route 2** a short quotation tells us what Cyril denies about
+Mary. To see why he calls her Mother of God, we need his account
+of whom she bore. Dividing the argument between two speakers lets
+us find the first inference that requires both their contributions.
 
-**Route 3** asks how far two Latin accounts of the Spirit’s origin
-agree. On the editor’s reading we can infer from Augustine what
-the Quicumque says directly about the Son. Only Augustine gives
-the number of principles.
+**Route 3** brings us back to the difficulty at Alexandria. Before
+we compare two numbers, we need to know what each counts. The
+Quicumque names two persons from whom the Spirit proceeds. We
+will see why Augustine can include both and still count one
+principle.
 
 ### Reproduction
+
+A search for *οὐκ ἦν* (“he was not”) finds the same words on
+both sides of the dispute at Nicaea. In Arius’s letter the words
+just before the phrase tell us **when** the Son is said to have
+lacked existence. In the creed the words surrounding the quotation
+tell us **how the bishops judge** that claim.
+
+<details>
+<summary>Find the Greek and compare the two answers</summary>
 
 The examples run offline from the [repository root](../../README.md)
 with Python 3.10+ and the standard library. The commands use `python3.12`.
@@ -103,51 +136,61 @@ The [source directory](../../sources/README.md) lists cases and document keys.
 The [catalog](../../sources/catalog.json) links each transcription to
 its edition for attribution. The examples use the local records.
 
-The first search finds “he was not” on both sides of the dispute
-at Nicaea. The two answers show why the editor’s English gloss
-and premises sometimes draw on more than the words retrieved.
-
 ```sh
 python3.12 -B -m casaubon catalog 'οὐκ ἦν'
 python3.12 -B -m casaubon source Arius 'priorabsence(word)'
 python3.12 -B -m casaubon source 325 'priorabsence(word)'
 ```
 
-In §4 of his letter
-([arius-before](../../sources/catalog.json#L17-L31)), Arius lists several
-alternatives. On the first, the Son did not exist before the Father
-begot him. Taking “he was not” with that first alternative gives
-the claim Casaubon calls `priorabsence(word)`. Arius affirms it
-(`SUPPORTED`).
+</details>
 
-The same words occur in the second proposition quoted in Nicaea’s
-closing anathemas ([nicaea-before](../../sources/catalog.json#L64-L78)).
-Quotation alone would leave the bishops’ view uncertain. The
-[frame of condemnation](../../sources/01-nicaea/README.md#read-the-witnesses),
-absent from the short excerpt, warrants recording their denial as
-`!priorabsence(word)`. For `325` the answer is therefore `OPPOSED`.
+In §4 of his letter to Eusebius of Nicomedia
+([arius-before](../../sources/catalog.json#L17-L31)), Arius lists several
+alternatives. The first concerns the Son’s generation. Taking
+“he was not” with that alternative gives us the claim that the
+Son did not exist before the Father begot him. Casaubon calls
+the Son the Word and writes this claim as `priorabsence(word)`.
+On this reading Arius affirms it (`SUPPORTED`).
+
+The bishops quote that very claim in the second proposition of
+Nicaea’s closing anathemas ([nicaea-before](../../sources/catalog.json#L64-L78)).
+The short excerpt omits the [frame of condemnation](../../sources/01-nicaea/README.md#read-the-witnesses).
+Restoring it explains why the editor puts a mark of denial in
+front of the same claim, `!priorabsence(word)`. For `325` the answer
+to the question about the Son’s prior absence is therefore `OPPOSED`.
 
 ### Route 1 From Greek to a certificate
 
 In the profession of faith at [Nicaea](01-nicaea.md) the bishops
-speak for themselves. The local gloss renders *οὐ ποιηθέντα* in
-the clause on the Son (`nicaea-son`) as “not made”. The editor
-takes “made” to mean “created” and records the denial `!created(word)`
-directly under [325, Profession §1](../../sources/01-nicaea/case.json).
-The Latin parallel shares this reading. Without the identification
-of making with creation, the grounds for `OPPOSED` disappear.
+speak for themselves. They distinguish begetting the Son from
+making him. The local gloss renders *οὐ ποιηθέντα* in the clause
+on the Son (`nicaea-son`) as “not made”. Does that give us grounds
+to say that the bishops deny that the Son was created?
 
-When Defender asks whether the Son was created, finding a denial
-still leaves one possibility to check. Could the same premises
-give Defender grounds for both answers? The
-[crosswalk](../crosswalk/README.md) connects
+The editor takes “made” to mean “created” in both the Greek and
+the Latin parallel. On that reading [325, Profession §1](../../sources/01-nicaea/case.json)
+supplies the denial directly, `!created(word)`. If we decline to
+identify making with creation, we lose the grounds for that denial.
+
+In the dialogue, Defender relies on the council alone. To report
+that the council opposes the claim that the Son was created
+(`OPPOSED`), we still have to rule out the possibility that the
+same premises also support the claim. If they did, Defender would
+have grounds for both answers.
+
+The [crosswalk](../crosswalk/README.md) connects
 [Defender’s question on line 10](../../sources/01-nicaea/dialogue.txt)
-to the certificate
+to a record of both parts of the proof, the certificate
 [Scope-2.answer-6](../../agda/Sessions.agda#L75) in
-[Sessions.agda](../../agda/Sessions.agda). Agda checks that the
-certificate derives the denial and rules out a proof of the
-affirmation from the same premises. Whether “made” means “created”
-here remains a question for the reader of the creed.
+[Sessions.agda](../../agda/Sessions.agda). The profession supplies
+the denial. As for the affirmation, none of Defender’s premises
+asserts it, and no rule has it as a conclusion. That exhausts
+the ways a proof of the affirmation could end. Agda checks both
+parts for the premises and rules recorded there. Whether “made”
+means “created” here remains a question for the reader of the creed.
+
+<details>
+<summary>Find the clause and follow Defender’s question to the certificate</summary>
 
 ```sh
 python3.12 -B -m casaubon catalog 'οὐ ποιηθέντα'
@@ -155,48 +198,72 @@ python3.12 -B -m casaubon source 325 'created(word)'
 python3.12 -B -m casaubon.crosswalk --case 01
 ```
 
+</details>
+
 ### Route 2 Who can prove the title
 
-How can Cyril call Mary *Theotokos*, Mother of God, if he denies
-that she gave divinity its beginning? The [Ephesus study](04-ephesus.md)
-traces the argument through Cyril’s second letter to Nestorius.
-The excerpt `cyril-birth` supplies just the denial,
-`!originates(mary,divine)`. The premises for the title come from
-the wider account of whom Mary bore.
+Cyril of Alexandria also makes a denial whose scope matters.
+In his second letter to Nestorius he denies that Mary gave the
+Word’s divinity its beginning. How, then, can he call her
+*Theotokos*, Mother of God?
+
+The [Ephesus study](04-ephesus.md) traces the distinction between
+giving divinity its beginning and giving birth to someone who is
+divine. The short Greek excerpt (`cyril-birth`) supplies only the
+denial, `!originates(mary,divine)`. For the title we need to know
+who the child was.
 
 In the [431 mapping, Cyril II, union and birth](../../sources/04-ephesus/case.json)
 the editor takes Mary’s child to be the Word, the Son of God.
-Given the child’s human birth, the rule `birth` then lets us say
-that Mary bore the Word in his humanity. Since the Word is divine,
-the rule `title` gives `theotokos(mary)` (`SUPPORTED`). The selected
-reply attributed to Nestorius leaves the title `OPEN` under these
-rules.
+Mary gave birth to the child in his humanity. If the child and
+the Word are the same person, we can say that Mary bore the Word
+in his humanity. The rule `birth` allows this change of name while
+keeping the human character of the birth in view. Since the Word
+is divine, the rule `title` then gives us Mary’s title,
+`theotokos(mary)` (`SUPPORTED`).
 
-The [constructed dialogue](10-premises.md) asks who can make that
-argument when the premises are divided. A grants the child’s human
-birth and B the Word’s divinity. Even together they lack a reason
-to say that Mary bore the Word. When B provisionally identifies
-the child with the Word, pooling their premises yields `SUPPORTED`
-for the title at [line 11](../../sources/10-premises/dialogue.txt).
-Neither can prove it alone, so comparing their separate conclusions
-misses the title.
+The selected reply attributed to Nestorius also grants the Word’s
+divinity. It leaves us without the premise that Mary bore the
+Word in his humanity. Under these rules the title remains `OPEN`
+on the evidence of the reply.
 
-The [supplier criterion](../research/theory.md#one-theorem-about-all-selections)
-helps locate the first step neither speaker can take alone. At
-`birth`, A needs B’s identification and B needs A’s account of the
-birth. If B also granted that birth, B could prove the title alone
-without changing what the pair could prove together.
+In the [constructed dialogue](10-premises.md) we divide the
+premises for Cyril’s argument between two invented speakers.
+A grants the child’s human birth from Mary, and B grants the
+Word’s divinity. So far even the two together have no reason
+to identify the child with the Word. When B provisionally makes
+that identification, we can prove the title by pooling their
+premises (`SUPPORTED` at [line 11](../../sources/10-premises/dialogue.txt)).
+If we compare only the conclusions each can reach alone, the
+title appears on neither list.
 
-In the dialogue A goes on to deny the title. Since the pair still
-have all the premises for affirming it, they now have grounds for
-both answers. Then `pop` withdraws both the denial and the trial
-identification, leaving the pooled question `OPEN` again.
+To find where the two speakers first need each other, we can
+ask who supplies each premise of the first inference. At `birth`,
+A needs B’s identification and B needs A’s account of the birth.
+Only together can they establish that Mary bore the Word. The
+[supplier criterion](../research/theory.md#one-theorem-about-all-selections)
+explains how to change who can make the argument while keeping
+the pooled evidence fixed. If B also granted the child’s birth
+from Mary, B could take the first step alone. B already grants
+the Word’s divinity, so the title too would follow for B alone.
 
-Here two speakers contribute to one conclusion. Rabbi Samlai’s
-two replies answer different questions. The singular answers the
-visitors’ objection about several gods, while the reply to his
-students explains the plural if “let us make” looks ahead to
+In the dialogue itself, B leaves the birth to A, and A goes on
+to deny the title. Since the pair still have all the premises for
+affirming it, they now have grounds for both answers. When the
+trial ends, `pop` withdraws both A’s denial and B’s identification
+of the child. Without that identification the proof fails at the
+first step, leaving the pooled question `OPEN` again.
+
+The trial shows why it matters whether we attribute the argument
+to A, to B, or to the two together. With Rabbi Samlai we faced a
+similar question about what we could attribute to a single reply.
+There the two replies do different work. The singular answers
+the visitors’ objection about several gods, while the reply to
+his students explains the plural if “let us make” looks ahead to
 later births.
+
+<details>
+<summary>Compare the letters and replay the division of premises</summary>
 
 ```sh
 python3.12 -B -m casaubon catalog 'τῆς θεότητος'
@@ -205,33 +272,48 @@ python3.12 -B -m casaubon source Nestorius 'theotokos(mary)'
 python3.12 -B -m casaubon run 10
 ```
 
+</details>
+
 ### Route 3 What does the Latin count
 
-Augustine and the Latin creed known as the Quicumque agree that
-the Holy Spirit proceeds from Father and Son. How much does that
-agreement settle? In [Procession](13-procession.md) we ask whether
-naming two persons means counting two principles, or sources of
-the Spirit’s eternal origin.
+In the study of [Procession](13-procession.md) we keep the two
+witnesses separate because we want to know whether we can cite
+each of them for the same claim. Augustine and the Latin creed
+known as the Quicumque both support the view that the Holy Spirit
+proceeds from Father and Son. To see how far they agree, we need
+to distinguish the two persons they name from what we might count
+as two principles, or sources of the Spirit’s eternal origin.
 
 The [Quicumque Spirit clause](../../sources/13-procession/case.json)
-names Father and Son, so the editor records procession from the
-Son directly as `proceeds(spirit,word)`. Augustine’s *unum principium*
-(`augustine-principle`) gives a count, “one principle” in relation
-to the Spirit.
+names Father and Son. The editor takes the creed to say of each
+that the Spirit proceeds from him. On this reading the creed gives
+us procession from the Son directly, `proceeds(spirit,word)`.
 
-To learn who constitutes that one principle in `Augustine5`,
-V.14.15, the editor looks back to the preceding argument and
-identifies Father and Son together. From that identification,
-`jointorigin(spirit,father,word)`, the rule `jointson` lets us infer
-what the creed says directly about the Son. The count alone would
-leave us unable to make that inference.
+Augustine’s *unum principium* gives us “one principle” in relation
+to the Spirit. The short excerpt (`augustine-principle`) names
+neither the Father nor the Son. If we quoted only those words,
+we could give the count but would have no grounds for including
+the Son.
 
-Conversely, the two names alone leave the number of principles
-unsettled. In the [replay](../../sources/13-procession/dialogue.txt),
-lines 12 and 18, the claim that there are two principles is `OPEN`
-for Q (the Quicumque). For A (Augustine) the explicit count of one
-rules out two (`OPPOSED`). Q’s later commitment to two principles
-belongs to a hypothetical trial.
+To identify the one principle, the editor looks back to the
+preceding argument in *De Trinitate* V.14.15 (`Augustine5`).
+On this reading Father and Son together are the origin of the
+Spirit, `jointorigin(spirit,father,word)`. The rule `jointson` lets us
+infer from this claim about the pair that the Spirit proceeds
+from the Son. We can therefore cite both witnesses for the Son’s
+participation, though only the creed supplies it directly.
+
+To infer two principles from the creed, we would have to assume
+that each person counts as a distinct source.
+The two names alone leave that assumption unsettled. In the
+[replay](../../sources/13-procession/dialogue.txt), Q speaks for the
+Quicumque and A for Augustine. At line 12 the claim that there
+are two principles is `OPEN` for Q. At line 18 Augustine’s exact
+count of one rules out two for A (`OPPOSED`). Q’s later commitment
+to two principles belongs to a hypothetical trial.
+
+<details>
+<summary>Find Augustine’s Latin and compare the two witnesses</summary>
 
 ```sh
 python3.12 -B -m casaubon catalog 'unum principium'
@@ -239,6 +321,8 @@ python3.12 -B -m casaubon source Quicumque 'proceeds(spirit,word)'
 python3.12 -B -m casaubon source Augustine5 'proceeds(spirit,word)'
 python3.12 -B -m casaubon run 13
 ```
+
+</details>
 
 ## Tools by task
 

@@ -5,62 +5,88 @@ names the Father and the Son together in worship. When it speaks of
 the Spirit’s procession, it names the Father. Does the omission of the
 Son here count against procession from the Son?
 
-A reader who takes “from the Father” to mean “from the Father alone”
-has grounds to deny procession from the Son. Without that restriction
-the selected passage leaves the question open. Simply recording that
-neither reader can prove the claim would hide their disagreement.
+On the reading adopted in the local catalog, “from the Father”
+identifies a source without settling whether the Father is the
+sole source. A reader who takes the phrase to mean “from the Father alone”
+has grounds to deny procession from the Son.
+Simply recording that neither reader can establish procession from
+the Son would hide the very point on which they differ.
 
 Casaubon asks separately whether the claim follows and whether its
-denial follows. For procession from the Son the verdict is **OPEN**
-in the selected fragment and **OPPOSED** if we add the exclusive
-premise. For procession from the Father the verdict is **SUPPORTED**
-on either reading, since the affirmation follows and the denial does
-not.
+denial follows. With the selected clauses and rules, procession from
+the Son is **OPEN** because neither follows. Adding the premise that
+the Father is the sole source makes it **OPPOSED** because we can
+now derive the denial. Procession from the Father is **SUPPORTED**
+on either reading because the affirmation alone follows.
 
-Why a fourth verdict? Suppose an editor files Constantinople III’s two
-natural wills (the faculties of Christ’s two natures) and Cairo’s one
-personal will (the will of the acting subject) under a single count.
-The second count affirms one directly. The first rules it out because
-two different exact counts of the same thing are incompatible.
-**BOTH** preserves the conflict so we can trace it back to the editor’s
-decision.
+Even when we have grounds for an affirmation, we still need to ask
+about its denial. Constantinople III counts two natural wills, the
+faculties of Christ’s two natures. The Cairo agreement also counts
+two natural wills and speaks of one personal will, the will of the
+acting subject. Suppose an editor files both numbers under a single
+heading, the number of natural wills. The entry for one now affirms
+what the entry for two rules out, since different exact counts of
+the same thing are incompatible. The verdict **BOTH** lets us trace
+the conflict to the editor’s decision to count unlike things together.
+
+What distinctions can we afford to lose when we compare two accounts?
+We begin by drawing the relations of origin in the creed. The drawing
+preserves enough to tell us who receives from whom, even when it
+loses a denial. We then ask when evidence for a role in each of two
+drawings suffices to establish that role in their product. Finally,
+we return to the wills to see what a change of names must preserve
+if it is to leave all four verdicts intact.
 
 ## Which way does the arrow run?
 
-A drawing can hide the same distinction between silence and denial.
 The [mapping for `381`](../../sources/03-constantinople/case.json#L8-L18)
 puts the recipient first in `proceeds(spirit,father)` and
-`begotten(word,father)`. To compare procession with the Son’s generation,
+`begotten(word,father)`, where `word` names the Son.
+To compare procession with the Son’s generation,
 the [fork](../patterns/README.md#from-a-clause-to-an-arrow) draws one
-kind of arrow for both, **from** the Father to each recipient. The
-missing arrow from the Son to the Spirit records no denial.
+kind of arrow for both, **from** the Father to each recipient.
+We get exactly the same fork on the exclusive reading. The added
+premise gives us a denial, and we draw arrows only for affirmations.
+The missing arrow from the Son to the Spirit therefore cannot tell
+us whether the answer was OPEN or OPPOSED.
 
 In the [fourfold comparison](../patterns/README.md#does-the-fourth-witness-yield-a-fourfold)
-we ask instead which way the arrows run. The **boundary** specifies
-which neighbours count as witnesses. The point under study may lie
-outside it. With everyone admitted, the Father only produces (10),
-while the Son and the Spirit only receive (01). A middle would do
-both (11). With nobody admitted, every point scores 00.
+we ask whether a point sends an arrow to a neighbour and whether
+it receives one from a neighbour. The **boundary** specifies which
+neighbours count as witnesses. The point under study may lie outside it.
+With everyone admitted, the Father only produces (10), while the Son
+and the Spirit only receive (01). A middle would do both (11).
+With nobody admitted, every point scores 00.
+
+The two digits, or bits, record **outgoing, incoming** in that order.
+At the full boundary the Father supplies the 1 in the Son’s 01. To justify
+the 0 we can examine both arrows in the fork. Each starts at the Father,
+so neither can start at the Son. This argument rules out an outgoing
+witness in the drawing even on the reading that leaves procession
+from the Son open.
+
+In general a 1 requires an arrow and evidence that its far endpoint
+counts. A 0 requires a way to derive a contradiction from any proposed
+witness (a function to the empty type). An unsuccessful search alone
+would leave that obligation unmet. We cannot assume arbitrary tests
+are decidable.
 
 Drawing the arrows in argument order while still calling the tail the
 producer would turn the Father into a recipient at the full boundary.
 To read the arrow as “receives from” we must exchange the tests too.
 Neither convention changes the passage or its grants.
 
-The two digits, or bits, record **outgoing, incoming** in that order.
-A 1 requires an arrow and evidence that its far endpoint counts.
-A 0 requires a way to derive a contradiction from any proposed
-witness (a function to the empty type). An unsuccessful search
-alone would leave that obligation unmet. We cannot assume arbitrary tests are decidable.
-
 For any type X in Agda’s `Set`, let E specify the arrows and B the
-boundary. Reversing E keeps the point x and B fixed. The neighbour
-that x reached now points to x, with the same evidence. Since the
+boundary. Suppose we have justified both bits at a point x. When we
+reverse E and keep x and B fixed, the neighbour that x reached now
+points to x, with the same evidence. Since the
 change works both ways, a proof excluding a witness travels with
 its test too. In [Fourfold](../../agda/Fourfold.agda), `Transpose.swap`
-exchanges 10 and 01. Only 11 and 00 stay fixed in this order
-(`Transpose.fixed`), though the unordered pair always survives.
-Thus reversal exchanges producers and recipients in the
+exchanges 10 and 01. If the ordered bits stay the same, they must
+agree. Otherwise the witness for the 1 would contradict the proof
+of absence for the 0 after reversal (`Transpose.fixed`). Thus only
+11 and 00 stay fixed, though the unordered pair always survives.
+Reversal exchanges producers and recipients in the
 [four-vertex core](../patterns/README.md#does-the-fourth-witness-yield-a-fourfold)
 and still leaves it without a middle.
 
@@ -357,13 +383,26 @@ of 681, *Exposition*, natural volitions and action, supplies two.
 Since different exact counts on the same axis exclude one another,
 one natural will is **OPPOSED**.
 
-For B the question is **OPEN**. The council’s one acting subject
-would settle the personal count if unity of subject implied one
-personal will. Without that extra inference neither sign follows
-in this fragment. B alone adds 2014, Cairo §8, p. 5. One personal
-will is now **SUPPORTED** by direct grant alongside two natural
-wills. The [source notes](../../sources/07-wills/README.md) link both
-documents. Only the local summaries and mappings were consulted.
+For B to make the same argument against one *personal* will, the
+council would have to supply a count of two or three personal wills.
+Neither count is available. What about the council’s one acting
+subject? That count would settle the question if we took unity of
+subject to imply one personal will.
+Without that extra inference neither sign follows in this fragment.
+B’s question is **OPEN**.
+
+In the original exchange, `answer-66` in `Sessions.agda` rules out
+every derivation of either sign with only 681 available to B. Ruling
+out a proof of one personal will is only half the work here. If it
+amounted to a denial, B would already have the same verdict as A.
+Agda checks both halves of the proof against the grants and rules
+in the generated context. Whether the council’s words warrant those
+grants remains a question for the reader.
+
+B alone adds 2014, Cairo §8, p. 5. One personal will is now
+**SUPPORTED** by direct grant alongside two natural wills. The
+[source notes](../../sources/07-wills/README.md) link both documents.
+Only the local summaries and mappings were consulted.
 
 A’s denial and B’s affirmation can stand together because they answer
 different questions. To see what a mere change of names would preserve,

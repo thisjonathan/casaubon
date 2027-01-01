@@ -10,55 +10,81 @@ substance of divinity and humanity? The
 [mapping for `Vincent14`](../../sources/05-chalcedon/case.json)
 takes it to do so. On that reading, the analogy counts against
 “one nature” understood as **fusion**. It leaves **exactly one
-nature** open, since Vincent gives no count here.
+nature** open, since the excerpt gives no count.
 
-An editor could accept the translation yet hesitate to credit
-Vincent with that precise denial of fusion (`!fusion`). Withhold
-just that judgment, keeping the union and the denial that the Word
-himself changes, and the fusion reading loses the only objection
-that distinguishes it from the numerical reading in this fragment.
+Suppose we accept the translation but hesitate to give “without
+confusion” that precise force. We still credit Vincent with affirming
+the union and denying that the Word himself changes. Under our
+rules even those two claims together leave open whether divinity
+and humanity form a single substance. If we withhold the separate
+denial of fusion (`!fusion`), we lose Vincent’s only objection to
+the fusion reading. The numerical reading was open all along.
 
-What would it take to erase the distinction across the collection?
-Three witnesses distinguish fusion from number, while only two
-distinguish natural from personal will. Yet each distinction takes
-three individual premises to erase. Only when both readings must
-use the same evidence and whole passages stand or fall together
-does the distinction about will prove easier to lose.
+Across the reference edition, three witnesses distinguish fusion
+from number, while only two distinguish natural from personal will.
+Yet each distinction takes three individual premises to erase. The
+reason lies in §8 of the Cairo agreement, where two premises answer
+different questions about Christ’s will. We will see why the
+distinction about will becomes easier to lose only when we withhold
+whole passages and use the same evidence for both readings. Then
+we turn the inquiry around. When two answers agree, what can we
+learn by withholding a passage that only one of them needs?
 
 ## Where does the third withdrawal go?
 
-A record has one entry for each of 22 documents. From a document’s
-selected passages we may derive just the claim (SUPPORTED), just its denial
-(OPPOSED) or neither (OPEN). A *grant* is a premise credited directly
-to a document. After each withdrawal we derive the consequences
-afresh, keeping even an empty fragment in the record.
+For each reading we keep a record of how the 22 documents answer
+the question, taking each document separately. A *grant* is a premise
+we credit directly to a document. From the grants for its selected
+passages we may derive just the claim (SUPPORTED), just its denial
+(OPPOSED), or neither (OPEN). After each withdrawal we derive the
+consequences afresh. Even a document left with no grants keeps its
+place in the record. To erase a distinction the answers must agree
+at every entry.
 
 Once we set aside Vincent’s denial, two differences remain. In the
 [Exposition following the five synods](../../sources/07-wills/case.json)
-Constantinople III (`681`) counts two natures. That excludes exactly
-one but leaves fusion OPEN. The Cairo agreement (`2014`, §§4–5)
-excludes fusion but leaves the count OPEN. So the fusion reading
-loses its last distinguishing objection when we withhold Cairo’s
-denial, and the numerical reading loses its own when we withhold
-the council’s count. Only [Chalcedon, final confession](../../sources/05-chalcedon/case.json)
+we credit Constantinople III (`681`) with a count of two natures.
+Two different exact counts of the same thing are incompatible,
+so the count of two rules out exactly one. It tells us nothing
+about how the natures are united. The local Greek excerpt (E02)
+does add *ἀσυγχύτως*, “without confusion”. In the reference edition
+we credit Vincent’s *non confundendo* with a separate denial of
+fusion but make no such inference from the council’s Greek.
+That choice makes the council a witness to the distinction.
+The numerical reading is OPPOSED and fusion is OPEN. Crediting the
+council with the denial would leave both readings OPPOSED.
+
+The Cairo agreement (`2014`, §§4–5) gives us the reverse of the
+council’s answers. We credit it with excluding fusion but leave
+the count OPEN. Withholding Cairo’s denial thus removes the last
+distinctive objection to fusion. Withholding the council’s count
+removes the only distinctive objection to exactly one nature.
+Only [Chalcedon, final confession](../../sources/05-chalcedon/case.json)
 and [Constantinople II, anathemas 7–8](../../sources/06-one-nature/case.json)
 still oppose both readings. Every other entry is OPEN.
 
-In the [one-withdrawal comparison](README.md#what-if-the-copy-omits-the-editors-decision)
-each account could lose only one grant. After Vincent’s denial and
-the council’s count went, the records coincided only if the copy
-also lost Cairo’s entry. Here we can withhold Cairo’s denial and
-keep the entry.
+The [one-withdrawal comparison](README.md#what-if-the-copy-omits-the-editors-decision)
+allowed each account to lose just one grant. With Vincent’s denial
+withheld on the fusion side and the council’s count on the numerical
+side, Cairo still distinguished the readings unless the copy lost
+that entry. Here a third withdrawal lets us keep Cairo in the record
+with both questions OPEN.
 
-For “one will” the third withdrawal falls within Cairo §8. In the
+For “one will” we need two withdrawals from Cairo §8 itself. In the
 [case 07 account](../../sources/07-wills/README.md), both the council
 and Cairo count two natural faculties of willing, one for each of
 Christ’s natures. Only Cairo also counts one personal will of the
-acting subject. Even if we withdraw both natural counts, Cairo still
-supports the personal reading. Withdrawing just the personal count
-leaves the natural reading OPPOSED at both witnesses. We need all
-three withdrawals because neither the agreement of the wills nor
-the unity of the subject supplies a personal count under these rules.
+acting subject. A count of two natural wills excludes one natural
+will. It cannot exclude one personal will, since we have changed
+what we count.
+
+At Cairo, then, “one will” is OPPOSED on the natural reading and
+SUPPORTED on the personal reading. Withholding the personal count
+alone leaves both witnesses opposed to one natural will. Withholding
+both natural counts instead leaves Cairo’s support for one personal
+will intact. We need all three withdrawals. Neither the unity of
+the subject nor the agreement of the wills supplies a missing
+personal count under these rules.
 
 The [original dialogue](../../sources/07-wills/dialogue.txt) and its
 [eight-move reduction](error-correction.md#two-ways-to-get-the-same-record)
@@ -72,12 +98,13 @@ tell which passage supplied each count.
 
 ## When can one withdrawal serve both readings?
 
-The first table counts withdrawals in two ways. With **independent**
-choices the natural reading needs two withdrawals and the personal
-reading one. A budget of two *per account* thus covers either side,
-with three withdrawals in total. A **shared** choice applies to both
-readings and costs three here because the two lists have no grant
-in common.
+The first table lets us compare two ways of editing the record.
+With **independent** choices we can withhold just the two natural
+counts in one account and just the personal count in the other.
+A budget of two *per account* thus covers either side, with three
+withdrawals in total. With a **shared** choice both readings must
+use the same remaining grants. We still pay for three withdrawals
+because the two lists have no grant in common.
 
 In either case we can solve the problem one document at a time.
 [Independent.combine](../../agda/Observations.agda) lets us assemble
@@ -85,12 +112,15 @@ local ties because even editors bound to use the same evidence for
 both readings at Vincent can decide afresh at Cairo. Each document
 bears its own costs, so the local minima add.
 
-Wherever answers differ in these eleven comparisons, they share
-neither affirmation nor denial. Removing grants can only remove
-proofs, so the only possible tie there is OPEN. We can leave matching
-entries intact. To reach OPEN we must remove at least one grant from
-every proof of either sign. This suffices because any surviving
-proof would be one we missed.
+Why must we lose both counts at Cairo? Withdrawing evidence cannot
+turn an objection to one natural will into an affirmation of it,
+or supply an objection to one personal will. The only answer within
+reach of both readings is OPEN. The same reasoning applies wherever
+answers differ in these eleven comparisons. They share neither
+affirmation nor denial, and every proof available after a withdrawal
+was already available before it. So we must break every proof of
+either sign by removing at least one of its grants. We can leave
+matching entries intact.
 
 Independent editors can therefore attain both minima at once.
 The larger minimum gives the least uniform budget per account and
@@ -286,22 +316,29 @@ suffices. Only withholding 4–5 separates the answers in one move.
 Withholding 7–8 leaves both OPEN. Neither inference equates the
 council’s language of union with a numeral.
 
-Cyril’s twelfth anathema complicates this simple test because a
-second proof can survive the loss of the first. The
-[argument from minimal supports](theory.md#constructing-the-classes-without-a-table-of-partners)
-asks when accounts agree under every addition of premises. The same
-idea tells us which withdrawals can expose a difference. We must
-protect one proof on one side while breaking **every** proof of
-the corresponding sign on the other.
+In the two accounts of Cyril’s twelfth anathema, both editors can
+infer suffering from crucifixion. As long as that proof survives,
+we cannot tell from their answers which editor also grants the
+direct assertion of suffering. To tell them apart we must keep
+that assertion and withhold crucifixion. If we can withdraw only
+whole passages, the very passage we need to keep is the one we
+need to withdraw.
+
+The [argument from minimal supports](theory.md#constructing-the-classes-without-a-table-of-partners)
+asks when accounts agree under every addition of premises. We can
+apply it here by asking which sets of premises still suffice for
+a proof after a withdrawal. To separate the answers we must protect
+one proof on one side while breaking **every** proof of the
+corresponding sign on the other.
 
 From all the consequences of the retained grants (their *closure*)
 we record whether the claim follows and whether its opposite follows.
-For either result, or *coordinate*, let $L$ and $R$ collect
-the supports on the left and right. A support lists the units one
-proof needs, whether individual grants or whole passages. We make
-the same withdrawals $W$ on both sides, with no effect where a unit
-supplied no grant. The coordinate survives only on the left exactly
-when
+For each of these two questions, or *coordinates*, a *support* lists
+the units one proof needs, whether individual grants or whole passages.
+For a fixed coordinate let $L$ and $R$ collect all such supports on
+the left and right **before** any withdrawal. We make the same
+withdrawals $W$ on both sides, with no effect where a unit supplied
+no grant. The coordinate survives only on the left exactly when
 
 $$
   (\exists S\in L\; S\cap W=\varnothing)

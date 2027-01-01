@@ -8,59 +8,86 @@ omit the second numeral and trust a reader to infer it from the first?
 
 The [mapping of the Exposition](../../sources/07-wills/case.json#L8-L21)
 for `681` records one acting subject and two natures in the passage
-following the five synods. Under “natural volitions and action” it
-records the two counts separately, along with concord and the denial
-of opposition. I use this mapping and summary. The [linked council edition](https://www.papalencyclicals.net/councils/ecum06.htm)
+following the five synods. Under “natural volitions and action” the
+editors take each count as a separate premise, alongside concord and
+the denial of opposition. I use the local summary and mapping. The
+[linked council edition](https://www.papalencyclicals.net/councils/ecum06.htm)
 remains unconsulted. The [case study](../studies/07-wills.md) takes up
 the separate question of a personal will.
 
-In Casaubon a count of two excludes one of the same kind.
-Withhold just `count(operations,two)` and both one operation
-and two are **OPEN**. The remaining clauses and rules support
-neither answer nor its denial. Restoring that premise and withholding
-the will count leaves the same gap for natural wills.
+In Casaubon a count of two rules out one **of the same kind**.
+If we withhold just `count(operations,two)`, we can still rule
+out one natural will, but we lose the grounds for denying one
+operation. Both one operation and two are **OPEN**. The remaining
+premises and rules support neither claim nor its denial. Restoring
+the operation count and withholding the will count leaves the same
+gap for natural wills.
+
+To see what would close the gap, we can try reading the link
+between a will and an operation in each direction. Once we know
+which direction matters, we can ask how much of the pairing we
+need to recover the number. A passage about the creation of a
+human being will then let us ask how much we can infer about
+the number of acts from the number of participants.
 
 ## Which way must the inference run?
 
-Try an extra rule outside Casaubon’s calculus. Give each nature a
-*slot* for one will and one operation, counting a power entered twice
-only once. One subject exercises them all.
+For this experiment we go beyond Casaubon’s rules. We give each
+nature a *slot* for one will and one operation. The same subject
+exercises all these powers, and we count a power only once even
+if it appears in both slots.
 
-Suppose the will tells us which operation belongs beside it. We could
-still enter the same operation beside both wills and give each will
-a definite answer. Now read **backwards**. If the operation must
-identify the will of its own nature, a shared operation would have
-to identify two different wills. Since the rule allows only one
-answer and we have only two slots, there must be two operations.
+Suppose each will determines which operation goes beside it.
+We could enter the **same operation** beside the human will
+and beside the divine will. Each will would still pick out
+just one operation.
 
-This is an instance of
-[`FacultyMap.reflectsTwo`](../../agda/Independence.agda).
-For the number alone it suffices to assign each operation to one
-will and reach every will. Such a function is called *onto*, or a
-*surjection*. One operation cannot reach both wills, though two can
-even if we exchange their human and divine assignments. Respecting
-both origins guarantees coverage because every will occurs somewhere.
+Now suppose we must be able to tell **from the operation alone**
+which will goes beside it. A shared operation would have to give
+us the human will in the human slot and the divine will in the
+divine slot. Only by consulting the slot could we tell which
+answer to give. The reverse rule therefore requires distinct
+operations, and there is no room for a third because we allowed
+just one operation per nature.
+
+This reverse inference is an instance of
+[`FacultyMap.reflectsTwo`](../../agda/Independence.agda), with
+operations as inputs and wills as outputs. Requiring the answer
+to agree with the will in each slot guarantees that we reach
+every will, since each occurs in some slot. A function that
+reaches every output is called *onto*, or a *surjection*.
+
+For the number alone, any surjection from operations to wills
+will do. One operation cannot reach both wills. Two can, even
+if we exchange their human and divine assignments. Such an
+exchange preserves the count but loses the pairing by nature.
 The [two-slot classification](../../agda/README.md#what-forces-two-natural-wills)
 and the [study of links between classes](../studies/07-wills.md#can-refinement-connect-the-two-counts)
 explain why the count on the receiving end cannot be larger.
 
-Two wills in two slots leave no doubt about which entries differ.
-In three slots, which pair shares a will? The third slot tests the
-inference without attributing a third nature to the council.
+With two wills and two operations in two slots, the slots differ
+on both counts. If we distribute those same powers over three
+slots, does the pair that shares a will also share an operation?
+The third slot lets us test what the numbers leave undecided
+without attributing a third nature to the council.
 
 ## The cost of leaving an origin unspecified
 
 Let $W$ and $E$ assign a will and an operation to each of $n ≥ 1$
-slots. Choose two functions independently, each defined on all
-values in use and returning only values in use. The forward function
+slots. For each such arrangement we choose two functions
+independently, each defined on all values in use and returning
+only values in use. The forward function
 takes wills to operations and must send $W(i)$ to $E(i)$ at every
 slot $i$ in a set $F$. The reverse function takes operations to
 wills and must send $E(i)$ to $W(i)$ in a set $R$. Either or both
 may be required to be onto.
 
-Fix $W$. Let $a$ count all distinct wills and $w(S)$ the distinct
-wills in a set of slots $S$. **Every integer between these bounds
-is a possible number of operations.**
+We fix $W$ and the requirements on both functions. How many
+distinct operations can we obtain as we vary the assignment of
+operations and choose functions that meet those requirements?
+Let $a$ count all distinct wills
+and $w(S)$ the distinct wills in a set of slots $S$. **Every
+integer between these bounds is a possible number of operations.**
 
 * The lower bound is $\max(1, w(R))$, replaced by $a$ if the reverse function must be onto.
 * The upper bound is $n - |F| + w(F)$, replaced by $a$ if the forward function must be onto.

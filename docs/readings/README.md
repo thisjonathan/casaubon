@@ -1,54 +1,69 @@
 # Compare readings of a phrase
 
 How can the [Cairo agreement of 2014, §8](../../sources/07-wills/README.md)
-affirm one will in Christ while acknowledging two? It assigns a power
-of willing to each of Christ’s two natures, human and divine. When it
-speaks of one will, it attributes that will to the person who acts.
-A claim of one *natural* will would still contradict the passage.
+affirm one will in Christ while acknowledging two? On the local reading
+of §8, each of Christ’s two natures, human and divine, has its own power
+of willing. When the agreement speaks of one will, it attributes that
+will to the person who acts. A claim of one *natural* will would still
+contradict the passage.
 
-Could Constantinople III alone have given us both answers?
-The [wills dialogue](../../sources/07-wills/dialogue.txt) lets us
-change one thing at a time. The [counterpositions](#where-the-disagreement-survives)
-test a genuine disagreement about the number. A [comparison of Cyril and Leo](#trace-a-grant-to-an-excerpt)
-shows how agreement can hide a difference in reasoning.
+Could we cite Constantinople III for both counts? In the
+[wills dialogue](../../sources/07-wills/dialogue.txt) two readers put
+different questions to the council before one of them brings in Cairo.
+Their exchange shows how far we can get by clarifying “one will”.
+The [counterpositions](#where-the-disagreement-survives) show where
+disagreement persists even when the speakers count the same thing.
+A [comparison of Cyril and Leo](#trace-a-grant-to-an-excerpt) takes up
+the converse difficulty. When two writers give us grounds for the
+same answer, can we credit them with the same argument?
 
 ## Read the results
 
-A and B deliberately share the same clauses of the council’s
-*Exposition of faith* (`681`). At first “one will” is **AMBIGUOUS**.
-Even if the evidence favours just one reading, it cannot tell us
-what the speaker meant to ask.
+A and B begin with the same clauses of the council’s *Exposition of
+faith* (`681`). When A first asks about “one will”, Casaubon replies
+**AMBIGUOUS**. We need to know what A is counting before we can say
+whether the council agrees. Choosing a reading tells us which claim
+to examine without committing A to its truth.
 
-**Read down a column to change the sense. Read across a row to change
-the evidence.** Each row spells out a claim and each column tests it
-against one document alone.
+The two rows below spell out the alternatives. **Down the `681`
+column**, we can compare A’s and B’s readings against the same clauses.
+**Across either row**, the question stays fixed and we hear each
+witness separately. The `2014` column gives Cairo’s answer alone.
 
 | Reading of “one will” | Signed question | 681 | 2014 |
 | --- | --- | --- | --- |
 | natural | `count(naturalwills,one)` | OPPOSED | OPPOSED |
 | personal | `count(personalwills,one)` | OPEN | SUPPORTED |
 
-A counts natural faculties. The
+A asks whether Christ has just one natural faculty of willing. The
 [mapping of natural volitions and action](../../sources/07-wills/case.json#L16-L21)
 records two as a *grant*, a premise the editor takes directly from the
-passage. By the [rule for exact counts](../../casaubon/corpus.py#L94-L101),
-two excludes one when we count the same thing. The human will’s
-agreement with the divine (`concord`) presupposes the distinction.
-Equating agreement with identity would contradict the council’s count.
+passage. The [rule for exact counts](../../casaubon/corpus.py#L94-L101)
+excludes one because both counts concern natural faculties. That is
+why A’s claim is **OPPOSED** even though the human will follows the
+divine will. To take their agreement (`concord`) for identity would
+contradict the council’s count.
 
-B counts personal wills. Although the council counts one acting subject,
-no rule transfers that number to personal wills. **OPEN** means B has
-asked a precise question and neither the claim nor its denial follows
-from the selected clauses and rules.
+For B, the question is whether the person who acts has one personal
+will. The council counts one acting subject, but no rule transfers
+that count to personal wills. B’s question is precise, yet it remains
+**OPEN** because neither the claim nor its denial follows from the
+selected clauses and rules.
 
-In the dialogue B now accepts both documents. The last column tests
-Cairo alone, showing that [§8](../../sources/07-wills/case.json#L34-L39)
-supplies one personal will alongside two natural faculties.
+B now asks exactly the same question after adding Cairo to the
+council. The dialogue gives **SUPPORTED**. To see whether B needs
+both witnesses, we can follow the personal row across the table.
+Cairo alone suffices. The editor takes one personal will directly
+from [§8](../../sources/07-wills/case.json#L34-L39), alongside two
+natural faculties. Crediting the council with B’s answer would
+read §8 back into the *Exposition*.
 
-This illustrates the [result about pooling whole documents](../research/theory.md).
-Under the registered rules, every conclusion from such a pool already
-follows from at least one of its documents. To credit the council with
-B’s answer would be to read §8 back into the *Exposition*.
+The [result about pooling whole documents](../research/theory.md)
+explains why we can always look for a single witness in a case
+like this. With the registered rules and the grants of whole
+documents in this edition, every conclusion from a pool already
+follows from at least one member. In the next exchange one speaker goes
+beyond those documents to dispute the council’s count.
 
 ## Where the disagreement survives
 
@@ -207,9 +222,10 @@ JSON
 ```
 
 The JSON list records one change at position 1, from `opposed` to
-`open`. Using `personal` on both sides gives `[]`. The Python equivalent,
-`reading_delta`, shows why even a change that leaves the verdict
-untouched can count.
+`open`. Using `personal` on both sides gives `[]`. A change of claim
+also appears in the list even when the verdict stays the same.
+We can see why in the last of these three calls to `reading_delta`,
+the Python equivalent of `--batch`.
 
 ```python
 from casaubon.readings import reading_delta
@@ -222,30 +238,34 @@ print(reading_delta(["one will"], "681", {}, {"will": "personal"}))
 print(reading_delta(["one nature"], "553", {"nature": "fusion"}, {"nature": "number"}))
 ```
 
-Only “one will” depends on the choice of `will` in the first call.
-The [681 Exposition](../../sources/07-wills/case.json) gives A grounds to
-deny `count(naturalwills,one)` and leaves B’s `count(personalwills,one)`
+Of the three questions in the first call, only “one will” appears
+in the result. Changing `will` changes what we ask the
+[681 Exposition](../../sources/07-wills/case.json). It gives A grounds
+to deny `count(naturalwills,one)` and leaves B’s `count(personalwills,one)`
 open. The explicit formula already names what to count, while “one
 nature” remains ambiguous on both sides.
 
-The second call captures the step from ambiguity to an open question.
-On the left, `ambiguous=True` and both `claim` and `verdict` are `None`.
-On the right, choosing `personal` supplies a claim with verdict `open`.
-To test Cairo alone, change the document to `"2014"`. Neither side can
+The second call shows why **AMBIGUOUS** and **OPEN** cannot be used
+interchangeably. With no reading on the left, `ambiguous=True` and
+both `claim` and `verdict` are `None`. Choosing `personal` on the right
+supplies a claim whose verdict is `open`. Changing the document to
+`"2014"` would test both sides against Cairo alone. Neither side can
 add a document as B does in case 07.
 
-The last comparison keeps **two different claims with the same verdict**.
-[553, anathemas 7–8](../../sources/06-one-nature/case.json) grants
-`!fusion` directly. The count of two rules out `count(natures,one)` by
-inference. Both questions are **OPPOSED**. The proof trees in
-`reading_table` preserve the difference.
+The last call returns **two different claims with the same verdict**.
+On the local reading of [553, anathemas 7–8](../../sources/06-one-nature/case.json),
+the council rules out fusion directly (`!fusion`). Its count of two
+natures rules out `count(natures,one)` by inference. Both claims are
+**OPPOSED**. The proof trees in `reading_table` show how the grounds
+for the two denials differ.
 
-Both interfaces use one document’s closure without local commitments
-or pooling. The JSON-ready list keeps changed occurrences in order,
-including repetitions, original `question` spelling and one-based
-`position`. Each side records `claim`, `verdict` and `ambiguous`. An empty
-list means all three agree for every question asked. Neither interface
-produces proof trees or Agda certificates.
+Both `reading_delta` and `--batch` use one document’s closure
+without local commitments or pooling. The JSON-ready list keeps
+changed occurrences in order, including repetitions, original
+`question` spelling, and one-based `position`. Each side records
+`claim`, `verdict`, and `ambiguous`. An empty list means all three agree
+for every question asked. Neither interface produces proof trees
+or Agda certificates.
 
 In Python supply a list or tuple of signed phrases or typed formulas.
 Each side maps case-sensitive axes to senses as in `A read will natural`.
@@ -268,18 +288,26 @@ Tables and `--cost` work without standard input.
 
 ### When does a new premise matter only on the other reading?
 
-The [Definition of Chalcedon](../../sources/05-chalcedon/case.json)
-poses a difficulty for a reader asking whether “God suffered”. Its
-exclusions deny suffering in the divine nature, while the final
-confession identifies Mary’s child with the Word. On this mapping,
-`sameperson(child,word)` tells us **who** suffered if the child suffered.
-It leaves the event itself open.
+In the wills dialogue we could see what Cairo contributed because
+B kept the personal reading when adding a witness. Had we followed
+only A’s question, we would have missed the difference. Both
+witnesses oppose one natural will.
 
-Suppose for one trial that the child suffered in his humanity. For a
-second trial, suppose instead that the Word lacked a human mind. This
-second premise conflicts with the confession’s `mind(word)`, but supplies
-no evidence of suffering. The following Python example keeps the two
-suppositions separate.
+Instead of adding a whole document, we can try a single hypothetical
+premise. Consider what the [Definition of Chalcedon](../../sources/05-chalcedon/case.json)
+allows us to say about “God suffered”. On the local reading of `451`,
+the exclusions deny suffering in the divine nature. The final
+confession identifies Mary’s child with the Word. That identity,
+`sameperson(child,word)`, tells us **who** suffered if the child
+suffered in his humanity. It leaves the event itself open.
+
+Suppose for one trial that the child suffered in his humanity. For
+a second trial, suppose instead that the Word lacked a human mind.
+This conflicts with the confession’s `mind(word)`, but supplies no
+evidence of suffering. In each trial we ask about the divine nature
+on the left (`divinity`) and the human nature on the right (`flesh`).
+The first two verdicts in each row use `451` alone. The next two
+repeat the comparison with the supposition added.
 
 ```python
 from casaubon.readings import reading_premise_comparison
@@ -297,15 +325,16 @@ for premise in ("suffered(child,human)", "!mind(word)"):
 | `suffered(child,human)` | opposed | open | opposed | supported |
 | `!mind(word)` | opposed | open | opposed | open |
 
-Read the divine and flesh answers first without the premise, then
-with it. Neither supposition challenges the divine denial. The first
-three answers agree across trials, yet we cannot predict the fourth
-from them.
+To find out what the supposition contributes on the divine reading,
+we compare `baseline` with `premise_only`. Neither supposition changes
+the answer. On the human reading the corresponding comparison is
+between `reading_only` and `reading_and_premise`. Here the two trials
+part company. Even knowing the first three answers, identical in
+both trials, would not tell us the fourth.
 
-The difference appears only when we ask about the flesh *and* allow
-the new evidence. The [`passion` rule](../../casaubon/corpus.py#L70-L71)
-needs both the identity of child and Word and an event to attribute
-to that person. Only the first supposition supplies the event, yielding
+The [`passion` rule](../../casaubon/corpus.py#L70-L71) needs both the
+identity of child and Word and an event to attribute to that person.
+Only the first supposition supplies the event, yielding
 `suffered(word,human)`. Had the editor credited `451` itself with the
 event, `reading_only` would already show support in both rows.
 
@@ -318,11 +347,14 @@ compares readings alone.
 
 ### How many documents separate the readings?
 
-How could we tell fusion from an exact count of one if we saw only
-the verdicts? `reading_cost` finds a smallest set of columns preserving
-every distinction in the full table. Each document costs one. By
-default only closure verdicts count, so different claims or proofs
-can tie. With `--cost`, omitting the keys searches the full registry.
+We saw that `553` opposes two readings of “one nature” on different
+grounds. If all we kept were the verdicts, which other witness could
+distinguish fusion from an exact count of one? We can ask the same
+question for every pair of readings at once. `reading_cost` finds a
+smallest set of columns preserving every distinction in the full
+table. Each document costs one. By default only closure verdicts
+count, so different claims or proofs can tie. With `--cost`, omitting
+the keys searches the full registry.
 
 ```sh
 python3.12 -B -m casaubon.readings 'one nature' 553 --cost
@@ -378,8 +410,11 @@ table with document keys. Combining `--cost` with `--reading`,
 
 #### Does the council deny both readings directly?
 
-Before adding a second council, try keeping one more fact about
-each answer in `553`. Could we give it from the grants alone?
+Comparing the councils by verdict alone left us dependent on `681`
+to distinguish fusion from a count of one. Could we dispense with
+`681` if we also recorded which answers the grants of `553` supply
+on their own?
+
 The [mapping of anathemas 7–8](../../sources/06-one-nature/case.json)
 denies fusion directly (`!fusion`). It also grants two natures, but
 neither affirms nor denies a count of one directly. Only the

@@ -5,34 +5,46 @@ speaks of the Holy Spirit’s procession, his eternal origin. It names
 both Father and Son when it turns to worship. Does the change from
 one name to two mean that the Spirit proceeds from the Father alone?
 
-That inference requires us to take the first list as complete. On the
-inclusive reading in [Case 09](../../sources/09-florence/README.md),
+To infer that the first clause excludes the Son, we would have to
+assume that it names everyone from whom the Spirit proceeds.
+On the inclusive reading in [Case 09](../../sources/09-florence/README.md),
 [381, Exposition of the 150, Spirit](../../sources/03-constantinople/case.json)
-gives us “from the Father” directly. We reach the same conclusion from
+gives us “from the Father” directly. For `381` the question of
+exclusivity remains `OPEN`. The selected premises and rules yield
+neither the claim that the Father is the sole origin nor its denial.
+
+Florence shows why the distinction matters. In our reading of
 [1439, Laetentur caeli, procession](../../sources/09-florence/case.json)
-because Florence includes the Father in a joint origin with the Son
-(`jointfather`). That joint origin also rules out “the Father alone”
-(`jointnotsole`). For `381` exclusivity is `OPEN`. The selected
-premises and rules yield neither the claim nor its denial.
+we grant that the Spirit proceeds from Father and Son jointly.
+From that premise we can infer both that the Spirit proceeds from
+the Father (`jointfather`) and that he does not proceed from
+“the Father alone” (`jointnotsole`). The very premise that lets us
+cite Florence alongside the creed for the Father’s part would put
+the two in conflict if we supplied “alone” in the creed.
 
-John 15:26 in Case 13 likewise gives us the Father without “alone”.
-Even two names need not settle how many principles, or sources of
-procession, to count. On the distributive reading of the *Quicumque*
-we grant procession from the Father and from the Son separately. No rule combines
-those grants into a joint origin or a count. The reading of Augustine’s
-*De Trinitate* V.14.15, like that of Florence, supplies joint origin
-and one principle separately. A reader could accept Augustine’s count
-while questioning the editor’s identification of Father and Son from
-the preceding argument.
+In Case 13 the relative clause in John 15:26 likewise gives us the
+Father without “alone”. Even where the *Quicumque* names both Father
+and Son, we still have to decide what the two names establish. On
+the distributive reading we grant procession from the Father and
+from the Son separately. No rule combines those grants into a joint
+origin or tells us how many principles, or sources of procession,
+to count. For Augustine’s *De Trinitate* V.14.15, as for Florence,
+we grant joint origin and one principle separately. A reader could
+accept Augustine’s count while questioning the editor’s identification
+of Father and Son from the preceding argument.
 
-What changes if we take the list of origins as complete?
-[Origins](../../agda/Origins.agda) compares two such accounts, one
-giving the Father alone and the other Father and Son jointly. Can one
-expression for a source, called a *term*, yield both descriptions?
+Suppose now that two readers agree to count one principle but
+disagree about who constitutes it. In [Origins](../../agda/Origins.agda)
+each reader allows just one answer to the question of the Spirit’s
+source. One gives the Father alone, the other Father and Son jointly.
+The first reader thus goes beyond what we granted on the evidence
+of the creed of 381 or John. We can record the two
+answers side by side. Can we also write one expression for a source,
+called a *term*, from which we can recover both answers?
 
 A source has one place in `single a` and two ordered places in
 `joint a b`. These ways of building a term are called *constructors*.
-Put a pair of people in each place, one from each reading. Then
+When we put a pair of people in each place, one from each reading,
 `split` gives two *projections* by collecting left and right entries
 separately. For example, `joint (a , b) (a , a)` gives `joint a a` on the
 left and `joint b a` on the right.
@@ -41,9 +53,9 @@ For any two types of people P and Q in Agda’s `Set`, a term over
 pairs P × Q that splits into (x,y) is a *preimage* of that pair.
 **A preimage exists exactly when x and y have the same constructor.**
 Neither projection changes the number of places, so a single and a
-joint cannot be the two projections in either order. Checking both constructors proves
-`splitShape`, and the equation `Preimage.projects` transfers this
-agreement in shape to x and y. Conversely, `rebuild` pairs the
+joint cannot be the two projections in either order. Checking both
+constructors proves `splitShape`, and the equation `Preimage.projects`
+transfers this agreement in shape to x and y. Conversely, `rebuild` pairs the
 participants of two singles or matches first with first and second
 with second for two joints, supplying both term and projection equation.
 
@@ -76,7 +88,7 @@ example u = preimageTermUnique u (rebuild (joint a a) (joint b a) refl)
 
 The closed [tables](../../agda/Trinity.agda) list every allowed
 origin in each account. Their vocabulary, the signature `Σ₀`,
-distinguishes people from principles and names the Father a, the Son b
+distinguishes people from principles and names the Father a, the Son b,
 and the Spirit c. While `begets` and `proceedsTo` each link a principle
 to a person, two other relations record how the principle is built.
 `isSingle` links one person to the principle and `isJoint` links two
@@ -108,7 +120,7 @@ about construction, but a row on one side alone need not lift to the
 product. Here the unique witness to procession lies outside both
 constructor graphs.
 
-Maps that preserve sorts, names and facts are called homomorphisms.
+Maps that preserve sorts, names, and facts are called homomorphisms.
 Given two such maps from a common model, one into each table, we can
 pair their values to get a map into the product. By the
 [product law `unique`](../../agda/Patterns.agda), any map with those
@@ -118,17 +130,38 @@ no term constructs it from paired people.
 
 ## Check the example
 
-In Case 09, pooling the readers’ premises gives us Florence’s
-affirmation of joint origin. Only when the reader of `381` temporarily
-adds “alone” does `solejoint` give us a signed denial as well.
-Florence’s affirmation survives, so the pooled answer changes from
-`SUPPORTED` to `BOTH` and back to `SUPPORTED` on withdrawal.
+The product keeps the two accounts separate. In Case 09 we can
+instead pool the readers’ premises and ask whether the Spirit
+proceeds from Father and Son jointly. Florence supplies the
+affirmation throughout. When the reader of `381` temporarily adds
+“alone”, the rule `solejoint` gives the pool a signed denial of
+joint origin as well. The answer changes from `SUPPORTED` to
+`BOTH` and back to `SUPPORTED` on withdrawal.
 
-The proof that no term splits to `mixed` supplies no such denial in
-either case. The mismatch follows from the number of places in each
-term. Closing the tables makes those terms the only choices. To apply
-`sole` to the creed or to John we would still need evidence that
-naming the Father excludes the Son.
+The proof that no term splits to `mixed` supplies no such denial
+in either case. A term cannot have one place in one projection and
+two in the other. Only because we closed the tables can we conclude
+that **every** witness to the Spirit’s procession in their product
+has this mismatch. To apply `sole` to the creed in Case 09 or to
+John in Case 13 we would still need evidence that naming the Father
+excludes the Son.
+
+For the dialogues, Agda checks a different argument. To certify
+that exclusivity is `OPEN` for the creed and for John, answers 78
+and 139 in `Sessions.agda` rule out a derivation of either sign
+in each reader’s initial context. Neither reader has a premise or
+rule that establishes exclusivity. To rule out a denial the proofs
+must also account for `jointnotsole`. Neither the creed nor John
+supplies the joint origin that lets the reader of Florence apply
+that rule.
+
+The interpreter works forward from the premises, while the
+certificate generator searches backward from the claim and its
+denial. Both use the same premises and rules. Agda checks each
+verdict against the context the generator supplies. We still have
+to check that the context records the dialogue faithfully, that
+the passage was transcribed accurately, and that it warrants the
+premises the editor drew from it.
 
 To check the tables and replay the dialogue from the repository root, run
 

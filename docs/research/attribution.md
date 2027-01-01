@@ -2,16 +2,25 @@
 
 [Investigations](README.md) · [Case 01](../studies/01-nicaea.md) · [Executable check](../../tests/test_research_attribution.py)
 
-“Before he was begotten he was not.” Who believed this about the
-Son of God? The last two Greek words, οὐκ ἦν, occur both in Arius’s
-letter to Eusebius of Nicomedia and in the creed of Nicaea. If we
-cited both witnesses for the Son’s prior absence, we might credit
-one with a claim it quotes to condemn.
+“Before he was begotten he was not.” Can we cite both Arius and
+the bishops at Nicaea for this claim about the Son of God? The last
+two Greek words, οὐκ ἦν, occur both in Arius’s letter to Eusebius
+of Nicomedia and in the creed. Yet a writer can quote the very
+claim he condemns.
 
-Suppose all that survived of a reader’s notes was the observation
-that one witness affirmed the claim and the other denied it. **One
-answer tied to a name would tell us who took which side.** Even both
-answers together would leave the quotation itself invisible.
+Suppose a reader noted that one witness affirmed the Son’s prior
+absence and the other denied it, but left out the names. If we
+learn that Arius affirmed it, the denial must belong to the
+bishops. **One named answer suffices because we already know there
+was a disagreement.** What should the reader record if even that
+is in doubt?
+
+We first trace the disagreement to the way we read each passage.
+Then we ask how much of that reading we can recover from a record
+of who affirmed or denied the claim. Even a complete record of
+those answers leaves out the act of quotation. With Athanasius
+we face the converse difficulty. We can see him quoting Peter,
+but does he adopt Peter’s words as a premise of his own?
 
 ## What the words supply
 
@@ -48,41 +57,55 @@ borrowing. If the bishops spoke here in their own voice, they would
 agree with Arius. If they merely reported the claim, only Arius would
 be committed.
 
-The catalog tells us what the excerpt leaves out. In the closing
-anathemas, the formal condemnations in §2 of the creed, the bishops
-condemn the very claim they quote. That framing warrants the denial
-`!priorabsence(word)`.
+The catalog supplies the missing context. The proposition appears
+among the anathemas, the formal condemnations in §2 of the creed.
+We take the bishops’ condemnation to mean that they deny the claim
+they quote. In `!priorabsence(word)` the absence belongs to the
+quoted speaker’s claim and the `!` to the bishops’ response.
 
 ## Can the conflict be assigned from the verdicts?
 
-The [comparison guide](../compare/README.md) varies the reading of
-the council’s words. [Hidden bridges](hidden-bridges.md) locates the
-original clash, and [Witnesses](witnesses.md) seeks the fewest documents
-that distinguish fixed readings. Here we know which two documents we
-have. How few answers about `priorabsence(word)` would let us put the
-names back if we were unsure of **both** readings?
+If we knew only that the two texts between them supplied an
+affirmation and a denial, could we be sure the witnesses disagreed?
+Suppose the letter alone supplied both and the council remained
+silent. We would find both positions in the two texts and neither
+in common, just as we would if the witnesses took opposite sides.
 
-Each row below assigns a position to the letter first and the council
-second. Each may affirm (+), deny (-) or omit (0) the claim. Only
-`+-` represents the documented reading. In the eight hypothetical
-alternatives we change only what we take directly from the texts
-about prior absence. We call such direct premises *grants*.
+To rule out that possibility we assign each witness **at most one
+sign** on the question of prior absence. A witness may affirm (+),
+deny (-), or do neither (0). Now if we find both signs among the
+premises, one witness must supply the affirmation and the other
+the denial. We still need a way to put the names back.
 
-Could the [other grants](../../sources/01-nicaea/case.json) give the
-letter away? Both witnesses grant `begotten(word,father)`. The letter
-also grants `beforeages(word)`, while the council adds `!created(word)`,
-`sameessence(word,father)` and `god(word)`. Placing the Son before the
-ages still leaves open whether he existed before his generation.
+The [comparison guide](../compare/README.md) holds Arius’s affirmation
+fixed while varying the reading of the council’s words.
+[Hidden bridges](hidden-bridges.md) locates the original clash, and
+[Witnesses](witnesses.md) seeks the fewest documents that distinguish
+fixed readings. Here we keep the two documents and ask how few
+answers would identify each witness’s position if **both** readings
+could vary.
+
+We vary only what we take directly from each text about prior
+absence. We call such direct premises *grants*. All the
+[other grants](../../sources/01-nicaea/case.json) stay fixed. Both
+witnesses grant `begotten(word,father)`. The letter also grants
+`beforeages(word)`, while the council adds `!created(word)`,
+`sameessence(word,father)`, and `god(word)`. Placing the Son before
+the ages leaves open whether he existed before his generation.
 Indeed, no [rule](../../casaubon/corpus.py) uses or concludes either
-sign of prior absence. We need only track direct affirmations and
-denials. No phrase readings enter the comparison.
+sign of prior absence. So even when we combine the premises, an
+affirmation or a denial can come only from a direct grant.
+No phrase readings enter the comparison.
 
-We count one observation per verdict. A gives the letter’s answer and
-C the council’s. **Shared** keeps the conclusions both witnesses reach
-independently, while **Pool** combines their premises before drawing
-conclusions. Here a sign survives in Shared if both grant it and in
-Pool if either does. An affirmation alone gives SUPPORTED, a denial
-alone OPPOSED, neither sign OPEN and both signs BOTH.
+The table puts the letter first and the council second, so `+-`
+represents the documented reading. The other eight assignments are
+hypothetical. We count one observation per verdict on
+`priorabsence(word)`. A gives the letter’s answer and C the council’s.
+**Shared** keeps the conclusions both witnesses reach independently.
+**Pool** combines their premises before drawing conclusions. Here a
+sign survives in Shared if both grant it and in Pool if either does.
+An affirmation alone gives SUPPORTED, a denial alone OPPOSED,
+neither sign OPEN, and both signs BOTH.
 
 | Assignment | A | C | Shared | Pool |
 | --- | --- | --- | --- | --- |
@@ -96,40 +119,46 @@ alone OPPOSED, neither sign OPEN and both signs BOTH.
 | `0-` | OPEN | OPPOSED | OPEN | OPPOSED |
 | `00` | OPEN | OPEN | OPEN | OPEN |
 
-Compare `+-` with `-+`. In both rows Shared gives OPEN because the
-witnesses have neither sign in common, while Pool gives BOTH because
-between them they supply both signs. **Reversing the names changes
-neither answer.** We can tell that the witnesses disagree only because
-each may supply at most one sign. If the letter alone supplied both
-while the council remained silent, we would see the same OPEN and BOTH.
+In `+-` the letter’s affirmation and the council’s denial give
+BOTH in Pool. Neither witness can supply the other’s answer, so
+Shared gives OPEN. **Reversing the names changes neither answer.**
+From Shared and Pool alone we cannot tell `+-` from `-+`. Once
+we have narrowed the choice to those two rows, either named answer
+settles which row we have.
 
 When Pool gives just one sign, Shared tells us whether it has a
 second witness. In `++` and `+0` the letter’s affirmation suffices
-for SUPPORTED in Pool. Only in `++` does the council concur. The same
-reasoning applies to a denial. Together Shared and Pool recover
-exactly the six pairs we get by ignoring order.
+for SUPPORTED in Pool. Only in `++` does the council concur, so
+only there does Shared give SUPPORTED. The same reasoning applies
+to a denial. If Pool gives OPEN, neither witness supplies either
+sign. Together Shared and Pool thus recover exactly the six pairs
+we get by ignoring order.
 
-This is why it matters **when** we choose our observations. Once we
-know the witnesses disagree, either named answer settles who affirms
-the claim. If we choose A and Pool in advance, we risk encountering
-`++` or `+0`. Neither column tells agreement from silence in those rows.
+Suppose instead that we choose **two columns in advance**. If we
+keep A and Pool, we could mistake a bare report by the bishops for
+assent. Both columns give SUPPORTED in `+0` and `++`. Would keeping
+Shared in place of Pool solve the problem? It would distinguish
+those two rows, but now `+0` and `+-` look alike. Whether the bishops
+merely report the claim or condemn it, Arius affirms it and the
+bishops do not. A gives SUPPORTED and Shared gives OPEN either way.
 
-To identify any of the nine assignments, the **unique smallest set
-is A and C**. Each named verdict identifies one witness’s position,
-so together they recover the whole row. No single column has more
-than four values. To check uniqueness, count how many different
-pairs of answers appear down each pair of columns. AC, A–Shared,
-A–Pool, C–Shared, C–Pool and Shared–Pool distinguish 9, 5, 7, 5, 7
-and 6 classes respectively.
+Exchanging the witnesses shows why C paired with either Shared
+or Pool fails in turn. That leaves **A and C as the unique smallest
+set** that identifies all nine assignments. Each named verdict
+gives one witness’s position, and no single column has more than
+four values. Counting the distinct pairs of answers down the table
+gives the same result. AC, A–Shared, A–Pool, C–Shared, C–Pool, and
+Shared–Pool distinguish 9, 5, 7, 5, 7, and 6 classes respectively.
 
 ## What the reader can recover
 
+The two named answers are worth saving if we keep only verdicts.
 In the [original dialogue](../../sources/01-nicaea/dialogue.txt) two
-invented readers begin without commitments or phrase readings. When
-they pool their premises, the proofs behind BOTH name the source of
-each sign. Even without those labels, four moves suffice to recover
-the attribution. Each reader accepts one document and then answers
-the same question (`?`) from that document alone.
+invented readers begin without commitments or phrase readings.
+When they pool their premises, the proofs behind BOTH already name
+the source of each sign. Even without those labels, four moves
+suffice to recover the attribution. Each reader accepts one document
+and then answers the same question (`?`) from that document alone.
 
 ```text
 Reader uses Arius
@@ -141,7 +170,7 @@ Defender ? priorabsence(word)
 Reader answers SUPPORTED and Defender OPPOSED. That puts the letter
 and the creed back in the documented order. But where in these answers
 could we hear the bishops quoting the very claim they reject? Consider
-a speaker who begins with no documents, commitments or readings and
+a speaker who begins with no documents, commitments, or readings and
 uses `~` to report the claim.
 
 ```text
@@ -306,7 +335,7 @@ python3.12 -B -m unittest tests.test_grounds_scope
 
 In a fresh `python3.12 -B dialogue.py` session, Q represents the
 quotation as interpreted above and A the reader of §12. Both begin
-without documents, grants or phrase readings.
+without documents, grants, or phrase readings.
 
 ```dialogue
 Q + crucified(word,human)
@@ -317,10 +346,10 @@ A + crucified(word,human)
 A ? suffered(word,human)
 ```
 
-The three questions give OPEN, SUPPORTED and SUPPORTED. The pooled
+The three questions give OPEN, SUPPORTED, and SUPPORTED. The pooled
 proof at turn 4 cites Q’s grant from turn 1. A’s final proof cites
 A’s own grant from turn 5. Each `+` shows OPEN before commitment.
-Keeping only moves 3, 5 and 6 preserves the change in A’s answer.
+Keeping only moves 3, 5, and 6 preserves the change in A’s answer.
 The separate comparison tests whether both readers supply the same
 grounds.
 

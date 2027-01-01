@@ -23,22 +23,32 @@ these clauses. B’s answer is OPEN until B admits [Cairo §8, p. 5](https://www
 will to Christ while retaining both natural wills. I used the local
 notes and mappings throughout. I did not consult the linked editions.
 
-Can B set Cairo aside and still ask the question learned from it?
-**Clearing the supplementary list leaves B’s reading intact.**
-Ending a supposition can undo B’s choice of meaning too.
+When B sets Cairo aside and repeats “one will”, is B still asking
+about the person? **Clearing the supplementary list leaves B’s reading intact.**
+But if B accepted Cairo only for the sake of argument, ending the
+supposition can undo the choice of meaning too. By asking B to put
+the personal question in full, A can tell whether a different reply
+reflects a change of evidence. We can then ask how much of the
+earlier conversation A needs to remember to predict the reply.
 
 ## What survives the withdrawal?
 
-Suppose A listens as B tries both orders. Each hypothetical trial
-starts afresh with `use 681` and `B uses none`, declaring B with
-all the council premises, no supplementary books, no local claims
-and no reading.
+Suppose A listens as B tries settling the meaning of “one will”
+before withdrawing Cairo and then tries the reverse order. Each
+hypothetical trial starts afresh with `use 681` and `B uses none`.
+B has all the council premises, no supplementary books, no local
+claims, and no reading.
 
-B adds Cairo (`B uses 2014`). If B chooses the personal sense
-(`B read will personal`) first, A hears SUPPORTED for “one will”
-until B clears Cairo (`B uses none`). If B clears Cairo first,
-the phrase remains AMBIGUOUS until B chooses. Either way B ends
-with a precise question that the council leaves OPEN.
+B adds Cairo (`B uses 2014`) in both trials. In the first, B chooses
+the personal sense (`B read will personal`) while §8 is still available.
+A hears SUPPORTED for “one will”. When B clears Cairo (`B uses none`),
+the same words still ask about the person, but the council alone
+leaves the answer OPEN.
+
+In the second trial B clears Cairo before choosing a sense. This
+time A hears AMBIGUOUS. B has yet to say whether to count the
+faculties or to ask about the person. Once B chooses the personal
+sense, A hears OPEN again.
 
 Choosing a sense tells B what to ask without adding evidence.
 Changing the supplementary list leaves the sense alone. At any
@@ -47,26 +57,35 @@ reach the same position. A question between them can still reveal
 the order.
 
 Now B begins with A’s reading (`B read will natural`) and takes
-Cairo for the sake of argument. Opening a supposition (`push`)
-saves the reading and source list before B adds Cairo. Closing it
-(`pop`) restores both. If B switches to the personal sense just
-**before** closing, the switch lapses with Cairo. B is back to
-asking A’s question, `count(naturalwills,one)`, and gets OPPOSED.
-If B switches just **after** closing, the new reading stands and
-“one will” gets OPEN.
+Cairo for the sake of argument. In both trials B opens a supposition
+(`push`) before adding Cairo. When B closes it (`pop`), the dialogue
+restores **both the sources and the reading** B had at the opening.
+That includes the decision to count natural wills.
 
-A can check what changed by asking B to spell out the claim.
-Whereas `B ? one will` follows the current reading,
+If B switches to the personal sense just **before** closing, the
+switch lapses with Cairo. A hears OPPOSED because B’s “one will”
+once again asks whether Christ has a single natural faculty,
+`count(naturalwills,one)`. If B switches just **after** closing,
+the new reading stands and A hears OPEN. The council is the sole
+witness both times. The two replies answer different questions.
+
+A can check this by asking B to spell out the personal claim in
+both trials. Whereas `B ? one will` follows the current reading,
 `B ? count(personalwills,one)` always asks about the person.
-It gives OPEN both times. Exchanging a reading with a `pop` alone
-**can never change this explicit answer** here, since both orders
-restore the same sources.
+Even when B has reverted to A’s natural reading, B can ask the
+personal question in full and get OPEN. Exchanging a reading
+with a `pop` alone **can never change this explicit answer** here.
+Both orders restore the same sources, and choosing a meaning
+supplies no premise.
 
 ## Can the same claim receive different answers?
 
-This time A listens for when B accepts Cairo, inside the supposition
-in the first trial and just before it in the second. B asks about
-one personal will twice, first through the phrase and then explicitly.
+What would it take for A to hear different replies even when B
+spells out the claim? This time we keep the choice of meaning
+inside the supposition and vary when B accepts Cairo. In the first
+trial B has only the council when the supposition begins. In the
+second B can already cite §8. In each trial B asks about one
+personal will twice, first through the phrase and then explicitly.
 
 ```text
 use 681
@@ -90,19 +109,23 @@ pop
 B ? count(personalwills,one)
 ```
 
-A hears SUPPORTED at the first question in each trial. With the
-same reading and sources in force, even the explicit question
-would give identical replies inside the supposition. Yet in the
-first trial `pop` restores the council alone, leaving the personal
-count OPEN. In the second it restores Cairo too, so the count
-remains SUPPORTED. Both trials lose the personal reading.
+A hears SUPPORTED at the first question in each trial. Even if B
+spelled out the claim at that point, A could hear no difference.
+B can cite §8 in both trials. What A needs to know is whether B
+could cite it **when the supposition began**.
+
+In both trials `pop` leaves B with no reading, so repeating
+“one will” would give AMBIGUOUS. The explicit question brings
+out the difference. In the first trial B is back to the council
+alone and gets OPEN. In the second B retains Cairo and gets SUPPORTED.
 **Spelling out the claim recovers the question even when the
 grounds for answering it have gone.**
 
-Omitting the reading and the first question leaves `push`, adoption,
-`pop` against adoption, `push`, `pop`, each followed by the explicit
-question. The difference survives. It disappears if we also omit
-the adoption or the matched opening and closing.
+The difference survives even if we omit the reading and the first
+question. All that matters now is whether B adopts Cairo between
+`push` and `pop` or before `push`. B asks the explicit question
+after `pop` in either case. Without the adoption both trials give
+OPEN. Without the matched opening and closing both give SUPPORTED.
 
 [ExtensionExchange.For](../laws/Conversation.md#can-the-final-verdict-tell-us-who-spoke-first)
 shows why two permanent additions to the premises give the same
@@ -114,23 +137,36 @@ while B still has several suppositions open?
 
 ## How long can agreement last?
 
-Of the eight moves we use from the [dialogue language](../dialogues/README.md#commands),
+Of the eight moves we use after the initial setup in the
+[dialogue language](../dialogues/README.md#commands),
 only `pop` requires an open supposition. It restores the most
 recently saved pair of settings. Complete trials close every
 opening, though A can compare answers along the way.
 
-Together the questions tell A exactly where B stands. The explicit
-answer reveals whether Cairo is present. The phrase gives AMBIGUOUS
-for no reading, OPPOSED for A’s natural reading and either OPEN or
-SUPPORTED for the personal reading.
+The two trials show how A can recover both parts of B’s current
+position. The explicit question reveals whether B has Cairo because
+§8 is the only available source of the personal count. If we
+inferred one personal will from the council’s one acting subject,
+A would hear SUPPORTED with or without Cairo and lose that clue.
+Under the rules used here, A can also tell which reading B has
+chosen. The phrase gives AMBIGUOUS for no reading, OPPOSED for A’s
+natural reading, and either OPEN or SUPPORTED for the personal
+reading. Even with Cairo, the natural answer stays OPPOSED because
+both witnesses count two natural wills.
 
-Compare two trials with equally many suppositions open. Start with
-B’s current settings and work back through the saved pairs, newest
-first. If the first difference lies k levels down, the shortest way
-to hear it takes **k pops and one question**. Each return uncovers
-one pair. Before k returns, the same moves on both sides
-can only expose equal settings, overwrite them alike or save equal
-copies. No earlier question can distinguish the trials. If every
+Once B had chosen the personal reading in both trials, A had to
+wait for one return to hear the difference. Suppose now that two trials
+have equally many suppositions open. We compare B’s current reading
+and sources, then the saved pairs, newest first. If the first
+difference lies k levels down, the shortest way to hear it takes
+**k pops and one question**. After k returns, A can tell whether
+the sources differ by listening to the explicit answer. If only
+the readings differ, the replies to “one will” reveal the difference.
+
+Why can A do no better? Each return uncovers just one pair.
+Before k returns, the same moves on both sides can only expose
+equal settings, overwrite them alike, or save equal copies.
+No earlier question can distinguish the trials. If every
 pair agrees, every legal continuation preserves agreement. We
 count moves through the first differing answer and allow any
 remaining suppositions to close afterwards.
@@ -165,7 +201,7 @@ keeping the most recent saved pair would fall short.
 
 The argument works at any finite depth for these moves and relies
 on these witnesses making both settings observable. It excludes
-commitments, other books, proof origins and transcript history.
+commitments, other books, proof origins, and transcript history.
 A can discover whether B still has Cairo to cite. The council’s
 account of concord supplies no personal count in either order.
 

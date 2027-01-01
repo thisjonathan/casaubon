@@ -14,9 +14,15 @@ documents that keep every pair of readings of the same phrase
 distinct even if one document goes missing. A gap in the notes tells
 us which answer we have lost. A wrong answer can look just as
 trustworthy as the right one beside it. Even with all 22 fragments
-we can then mistake one sense of *will* for the other. Recording
-answers about “two wills” as well lets us correct one wrong answer,
-provided a single mistake can spoil only one entry.
+we can then mistake one sense of *will* for the other.
+
+Recording answers about “two wills” as well lets us correct one
+mistake, provided it can spoil only one entry. We will see why
+the guarantee disappears if a single slip can spoil both answers
+for the same document. Then we turn to a choice made before copying
+begins. For “one nature”, whether we can correct a single wrong
+answer depends in part on how we read two Latin words in Vincent
+of Lérins.
 
 ## Two ways to get the same record
 
@@ -51,10 +57,13 @@ B ? one will
 
 The first question is AMBIGUOUS because A has yet to say what
 counts as a will. Once A chooses natural faculties, the council’s
-exact count of two rules out one (OPPOSED). B asks about a personal
-will. Since the selected clauses neither affirm nor deny that count
-under our rules, B gets OPEN. Both speakers keep `681`. Only B adds
-`2014`, bringing the answer to SUPPORTED.
+exact count of two rules out one (OPPOSED). That inference works
+only when both counts refer to the same thing. Two natural wills
+therefore give B no grounds to deny one personal will. And although
+the council counts one acting subject, our rules do not infer one
+personal will from one subject. With neither a denial nor an
+affirmation from the selected clauses, B gets OPEN. Both speakers
+keep `681`. Only B adds `2014`, bringing the answer to SUPPORTED.
 
 To reconstruct the notes we need a separate answer from each
 document. Where B could draw on both texts, the entry for Cairo must
@@ -64,13 +73,16 @@ wills writes **(OPEN, SUPPORTED)**. The other twenty fragments give
 the same answers on either reading.
 
 Suppose the council’s entry is blank and Cairo’s reads SUPPORTED.
-We can recover the personal reading from Cairo alone. Now suppose
-we find **(OPPOSED, SUPPORTED)**. If we trust Cairo, the copyist
-must have changed OPEN to OPPOSED at the council. If we trust the
-council, the reader counted natural wills and the copyist reversed
-Cairo’s answer. We can detect the mistake without knowing where to
-correct it. Only one other copy fits both accounts after one error,
-**(OPEN, OPPOSED)**, with the documents exchanging roles.
+If the surviving entries are faithful, Cairo alone tells us the
+reader meant one personal will. Now suppose we find
+**(OPPOSED, SUPPORTED)** and allow at most one copying mistake.
+Neither reader would have written that pair. If we trust Cairo,
+the copyist must have changed OPEN to OPPOSED at the council.
+If we trust the council, the reader counted natural wills and the
+copyist reversed Cairo’s answer. We can detect the mistake without
+knowing where to correct it. Only one other copy fits both accounts
+after one error, **(OPEN, OPPOSED)**, with the documents exchanging
+roles.
 
 ## How far apart are the readings?
 
@@ -131,8 +143,9 @@ rest. The copy lies within *t* changes of either original.
 
 ## Does recording both will questions help?
 
-The identical distances might suggest that asking about two wills
-adds little. But both questions share a single
+Our copy of the answers to “one will” gave us OPPOSED at the
+council and SUPPORTED at Cairo. Could the entries for “two wills”
+tell us which answer to correct? Both questions share a single
 [`will` key](../../casaubon/dialogue.py#L53-L57). We assume the reader
 kept the same sense for both questions in every document. Otherwise
 we would have two labels to recover.
@@ -144,11 +157,21 @@ personal wills writes (OPEN, OPEN) at `681` and (SUPPORTED, OPPOSED)
 at `2014`, since Cairo’s count of one excludes two. The other twenty
 rows read (OPEN, OPEN) either way.
 
-The same page gives us two distances. If a copying slip changes
-one answer, we count the individual entries. The two records of
-44 answers differ in 4 positions, two in each of the decisive rows.
-If a slip can replace a whole row, we count each pair as one block.
-The two records of 22 blocks differ in 2 positions. Asking a second
+Suppose we find SUPPORTED beside “two wills” for both documents
+and the usual pair of OPEN answers in each of the other twenty rows.
+The council’s row now reads (OPPOSED, SUPPORTED). On the personal
+reading we would have to correct **both** entries to OPEN. If only
+one answer on the page can be wrong, the reader must have counted
+natural wills. Changing Cairo’s answer to “one will” from SUPPORTED
+to OPPOSED gives us exactly the two matching rows we would expect.
+
+Even if a copyist could replace a whole row in one stroke, we
+could still correct this particular copy. Cairo’s two SUPPORTED
+entries fit neither reading, so the mistake must be there. What
+we lose is the guarantee that we can **always** locate the mistake.
+The two records of 44 answers differ in 4 positions, two in each
+of the decisive rows. If each row counts as one block,
+the two records of 22 blocks differ in 2 positions. Asking a second
 question doubles the number of distinguishing answers without
 adding a third distinguishing document.
 
@@ -161,11 +184,14 @@ readings, with the other twenty rows unchanged.
 * `681` (OPEN, OPEN) and `2014` (OPPOSED, SUPPORTED)
 * `681` (OPPOSED, SUPPORTED) and `2014` (SUPPORTED, OPPOSED)
 
-The first copy takes the council from the personal reader and Cairo
-from the natural reader. The second reverses the choice. In each
-case recovering either original takes two changes of answer in
-one row. That puts the correction radius at **one answer** when we
-copy individual entries and **zero blocks** when we copy whole rows.
+The second copy differs from our earlier example in just one
+entry. Cairo now reads OPPOSED for “two wills”. The council’s row
+matches the natural reading in both entries and Cairo’s matches the
+personal reading in both. Either row could be the replacement.
+The first copy exchanges their roles. Recovering either original
+takes two changes of answer in one row. That puts the correction
+radius at **one answer** when we copy individual entries and
+**zero blocks** when we copy whole rows.
 
 A mark identifying the damaged row resolves the doubt. In the
 second copy a mark at `681` leaves Cairo’s (SUPPORTED, OPPOSED),
@@ -337,11 +363,16 @@ in the whole collection**, we can still distinguish fusion from a
 count of one nature. Yet **no single document** distinguishes them
 under every allowed mapping.
 
-The difficulty is in naming a witness in advance. At each of the
-three original witnesses, `Vincent14`, `681` and `2014`, withholding
-the decisive grant makes the two readings tie at OPEN. Whichever
-witness falls silent, the other two remain, and a single marked loss
-can remove only one of them. Two losses can defeat the guarantee.
+Suppose the editor withholds Vincent’s denial of fusion. We
+can afford to lose the council’s answer because Cairo still
+distinguishes the readings. Could we rely on Cairo in advance?
+The editor could instead withhold Cairo’s denial, leaving Vincent
+and the council to distinguish them. At each of the three original
+witnesses, `Vincent14`, `681`, and `2014`, withholding the decisive
+grant makes the two readings tie at OPEN. The limit of one withdrawal
+means that at least two witnesses remain in any one table, and a
+single marked loss can remove only one of them. Two losses can
+defeat the guarantee.
 With Vincent’s `!fusion` withheld, erasing `681` and `2014` leaves
 identical records.
 

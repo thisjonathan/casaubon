@@ -4,11 +4,14 @@ Arius writes οὐκ ἦν, “he was not”, of the Son. The same words appear
 in the creed of Nicaea. Taken in isolation they suggest agreement,
 yet the bishops quote the very claim they condemn.
 
-Does either account contradict itself? **Neither does, on this
-reading.** A reader who puts the letter and the creed together can
-make a case for both sides. To see how the clash could arise within
-one speaker’s account, we can set the letter aside and follow a
-reader of the creed who makes a single concession.
+Does either text both affirm and deny that the Son did not exist
+before the Father begot him? **Neither does, on this reading.**
+We can make a case for both sides by putting the letter and the
+creed together. But suppose a reader accepts the creed and then,
+for the sake of argument, concedes Arius’s point. The clash now
+arises within one reader’s commitments. By tracing the affirmation
+back to its source in each case, we can see who made it and what
+we could withdraw to resolve the clash.
 
 [The two passages](#which-grounds-support-each-side) · [The readers’ trial](#reading-the-results) · [Reproduction](#which-grants-suffice-for-a-clash)
 
@@ -41,7 +44,7 @@ The proof records cite [`Arius`, Theodoret, *Church History* I.4, close of lette
 and [`325`, Closing anathemas §2](https://www.papalencyclicals.net/councils/ecum01.htm).
 These registry references differ from the catalog’s edition links.
 Throughout this guide the readings come from local excerpts, glosses,
-notes and mappings. The external editions were not consulted.
+notes, and mappings. The external editions were not consulted.
 
 ## Reading the results
 
@@ -53,9 +56,12 @@ Son (`begotten(word,father)`). On whether the Son once lacked
 existence, Reader can only affirm (`SUPPORTED`) and Defender can
 only deny (`OPPOSED`). Neither answer is shared.
 
-The first five moves below isolate that dispute. The `&` pools the
-speakers’ premises for one question. Look at Defender’s answer
-immediately after that joint question and again after the `+` move.
+What happens if we allow a reader to draw on both texts at once?
+The first five moves below isolate the dispute over prior absence
+in the registered dialogue. The `&` **pools** the two readers’
+premises for one question. We then extend the dialogue to see
+what Defender can establish alone. The comments give the answers
+to the `?` moves.
 
 ```text
 Reader uses Arius
@@ -71,19 +77,25 @@ pop
 Defender ? priorabsence(word)           # OPPOSED
 ```
 
-The first `BOTH` takes two speakers. In the
-[pooled certificate](../../agda/Sessions.agda#L78-L91) the proof of
-the affirmation cites Arius and the proof of the denial cites the
-creed. Asked again alone, Defender still answers `OPPOSED`. Pooling
-has transferred nothing from Reader.
+The joint answer `BOTH` means that we have a proof of the claim
+and a proof of its denial. In the [pooled certificate](../../agda/Sessions.agda#L78-L91)
+the affirmation comes from Arius and the denial from the creed.
+Asked again alone, Defender still answers `OPPOSED`. Pooling has
+given Defender no new commitment.
 
-The second `BOTH` belongs to **Defender alone**. After `push` saves
-the starting position, Defender makes a [local commitment](../dialogues/README.md#commands)
-to the claim the creed condemns. The interpreter shows the opposition
-before recording the concession and immediately reports the clash.
-At `pop` the concession disappears and the creed’s denial stands
-alone again. To attribute this contradiction to the bishops we would
-need evidence that they too endorsed the words they quoted.
+What would it take to change that answer? After `push` saves the
+two readers’ positions, Defender makes a [local commitment](../dialogues/README.md#commands)
+with `+`, conceding that the Son did not exist before his generation.
+The interpreter prints `BEFORE COMMITMENT  OPPOSED` and then reports
+`BOTH` as soon as it records the concession. The next question
+confirms that **Defender alone** can now argue both sides.
+
+The denial still comes from the creed. In this shortened transcript,
+the proof of the affirmation cites `Defender, turn 8` where the
+joint answer cited Arius. At `pop` the concession disappears and
+the denial stands alone again. To attribute the contradiction to
+the bishops we would need evidence that they too endorsed the words
+they quoted.
 
 Could the first clash have required a third text? By the
 [theorem on whole documents](../research/theory.md#one-theorem-about-all-selections),
@@ -130,11 +142,12 @@ a historical speaker for it.
 
 ## Which grants suffice for a clash?
 
-From the repository root, the catalog finds both Greek occurrences,
-`run 01` replays the full dialogue and `--common` retains only what
-each text proves separately. For each dialogue block start a fresh
-`python3.12 -B dialogue.py` session with no documents, commitments or
-readings. All examples run offline.
+From the repository root, the catalog search finds both Greek
+occurrences. `run 01` replays the full registered dialogue, including
+the pooled question. To try Defender’s concession, enter the full
+block under *Reading the results* in a fresh `python3.12 -B dialogue.py`
+session. Start each dialogue block with no documents, commitments,
+or readings. All examples run offline.
 
 ```sh
 python3.12 -B -m casaubon catalog 'ουκ ην'
@@ -142,8 +155,11 @@ python3.12 -B -m casaubon run 01
 python3.12 -B dialogue.py --common 325 Arius
 ```
 
-Here `use` replaces the shared documents each time. The two repairs
-clear the same clash but leave opposite answers.
+The last command, `--common`, returns only `begotten(word,father)`.
+It keeps what each text proves separately. In the next dialogue
+we return to the pool of three documents. Each `use` replaces the
+shared document list. The two repairs clear the same clash but
+leave opposite answers.
 
 ```text
 use 325 Arius 381
@@ -183,10 +199,12 @@ Each `--assume NAME=FORMULA` adds a separate hypothetical signed grant.
 Names label trials, including alternatives with identical formulas.
 Use unique ASCII alphanumeric names beginning with a letter and shell
 quotes around formulas containing parentheses or `!`. The search
-inherits no documents, commitments or phrase readings.
+inherits no documents, commitments, or phrase readings.
 
-Adding `--max-pairs 1` to the first search separates the grounds for
-the two signs. Here the proofs share no documents, URLs or direct grants.
+Adding `--max-pairs 1` to the first search shows which member of
+the pair supplies each sign. The output lists `doc:Arius` under
+`query` and `doc:325` under `opposite`. Here the proofs share no
+documents, URLs, or direct grants.
 
 ```sh
 python3.12 -B -m casaubon.conflicts 'priorabsence(word)' \
@@ -343,9 +361,12 @@ exponentially. These settings leave `analyze` unchanged.
 
 ### What if the reader supplies the affirmation?
 
-Replacing Arius’s letter with the trial `Yes` recreates Defender’s
-private clash. The affirmative proof now ends at a reader’s assumption.
-Remove the creed too and only that affirmation survives.
+To reproduce Defender’s concession in a search, we keep `325` and
+replace Arius’s letter with the trial `Yes`. The verdict stays
+`both`, but the proof of the affirmation now cites the assumption
+`Yes`. The search records the name we give the trial. Only the
+dialogue tells us which reader made the concession. Without the
+creed, only the affirmation survives.
 
 ```python
 from casaubon.conflicts import analyze

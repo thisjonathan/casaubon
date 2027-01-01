@@ -19,26 +19,61 @@ and witnesses. For bounded_negative give three limitations starting with "Domain
 interpretations, texts and proofs separate. Only computations may become automatic
 premises. For blocked ask a precise question or specify "Missing: ".
 
-Write the paper for a reader who knows the subject but has never run Casaubon.
-Start from a difficulty in a passage or an argument. Give the reader enough
-context to see why it matters and state what the inquiry establishes. Develop one
-thought across a paragraph, explaining how the evidence supports the inference
-and why an alternative would lead elsewhere. A table needs an interpretation,
-especially when two rows seem to support the same conclusion. Let the question
-raised by one section motivate the next.
+Write the README pages for historians and philosophers who may never run
+Casaubon. A passage, a puzzle about its interpretation, and a reason to care
+about the answer give a visitor a way in. Let the opening of a longer account
+anticipate how the argument will unfold. A useful preview names the work each
+part does. A list of section titles or a succession of links seldom does.
+Keep operating instructions where someone has actually chosen to use a tool.
 
-Vary the length and shape of sentences. Save short statements for emphasis.
-When several consecutive sentences announce facts, ask which fact explains,
-qualifies or depends on another. Make that relationship explicit in the syntax.
-For example, “The council counts two natural wills. The personal count stays
-open. Cairo adds one.” becomes “Although the council counts two natural wills,
-its selected clauses leave the number of personal wills undecided. The Cairo
-agreement supplies the missing personal count without disturbing the council’s
-answer about natural faculties.” Adapt the style to the passage. Avoid filler,
-mechanical transitions, strings of rhetorical questions and repeated labels.
-Keep a researcher’s account of the result distinct from commands for reproducing
-it. Put details needed only by reviewers in the report. Read the whole revised
-section to check its continuity, including the passages surrounding an addition.
+Read each paragraph as part of a continuous argument. What did the last
+sentence establish? What can the reader now understand, and what still needs
+explaining? Carry a particular word, example, or difficulty across the join.
+If the subject changes, make the reason for the change apparent. When an
+alternative reading enters, identify whose it is and which inference it calls
+into question. A reference to a table should explain what we learn from it.
+Give a reader who enters midway enough context to follow the argument.
+
+For example, “Choose the personal reading. The count is open. Add Cairo.”
+leaves out the very distinction the reader needs. A connected account might
+read “The council counts the faculties that belong to Christ’s two natures.
+If we ask instead how many wills belong to the person who acts, the clauses
+we have selected leave that question open. We need a witness who speaks of
+the person, and the Cairo agreement supplies one.” The extra words explain
+why a second text matters. Use this as an example of reasoning, never a template.
+
+Prefer familiar words and precise verbs. Use “we” when a choice or an inference
+is ours. Let a writer, a clause, or a mathematical object take the subject
+when it does the work. Reserve imperatives for actual instructions. In an essay,
+“We compare the two replies separately because the visitors heard only the
+first” invites the reader into the argument. Explain what a comparison holds
+fixed and what it varies. Avoid mechanical transitions, compressed labels,
+and a string of questions or short declarations. A well-placed short sentence
+can still give a point its due weight.
+
+In mathematics, introduce the object before its properties. Distinguish the
+given data from what we construct and state which choices depend on which
+parameters. For a longer proof, explain the strategy before the details.
+When a result is invoked, show how its hypotheses apply here. Supply the
+intermediate calculation, reason, or precise reference that makes the
+inference checkable. “Clearly” and “one checks” cannot supply a missing step.
+Keep established terms, stable notation, and necessary hypotheses. Use
+“test functions” when that is the mathematical object. Software tests and
+questions put to witnesses have their own names.
+
+Use the Oxford comma in English lists. Sentence punctuation belongs outside
+inline math. Omit terminal prose punctuation from displays, preserving signs
+that belong to the notation. Respect protected blocks and quoted wording.
+Flag substantive gaps and proposed changes of meaning in the report.
+
+Authors and critics should compare the revised passage with the original,
+including the paragraphs on either side. Read it straight through, without
+the assignment or a change summary to explain the joins. If a new reader
+would have to guess why one sentence follows another, identify the missing
+connection. Repair it locally when possible. In a pass on economy, cut a
+repeated explanation only if the reader can still reconstruct the inference.
+Word counts are descriptive. A shorter passage can be a worse explanation.
+Apply these preferences where they help, without imposing a uniform voice.
 
 Before opening or proposing an investigation, locate the nearest theorem and say
 whether the proposed result is an instance. Consider a stronger statement that
