@@ -3,18 +3,18 @@
 [Studies](README.md) · [Closure and pooling](../research/theory.md) · [Executable comparison](../../tests/test_restoration.py)
 
 How old shall we be when we rise from the dead? In Gregory of
-Nyssa’s dialogue the teacher answers by describing what happens
-to the human nature we all share. I wonder about my own will.
+Nyssa’s dialogue the teacher answers by describing the return of
+our common nature to its original form. I wonder about my own will.
 If I regain the ability to choose the good, could I still resent it?
 
+I compare three short passages in English translation with a
+position I construct to test what follows if everyone rises.
 Even if restoring our nature heals every will, we still need to
 explain why everyone will share in God’s goodness and why those
-who receive it with healed wills will delight in it.
-
-I compare three short passages in English translation with a
-position I construct to test these inferences. The comparison also
-brings out a difficulty about time. Even if each person is eventually
-healed for good, there may be no day from which all remain healed.
+who receive it with healed wills will delight in it. The comparison
+also brings out a difficulty about time.
+Even if each person is eventually healed for good, there may be
+no day from which all remain healed.
 
 ## Three different subjects of predication
 
@@ -26,59 +26,67 @@ His association of subjection to Christ, or coming under Christ’s
 rule, with salvation invites us to read the recall of all creatures
 as the salvation of all.
 
-Yet in Frederick Crombie’s translation Origen opens the inquiry by
-warning against taking it for a settled decision. Even if subjection
-means salvation, the possibility of recall gives us no assurance
-that every creature will be saved. And “creature” and “human person”
-have different ranges. Suppose we narrow the inquiry to human persons
-and grant that everyone rises. What have we granted about the will
-of each?
+In Frederick Crombie’s translation, however, Origen opens the
+inquiry by warning against taking it for a settled decision.
+The word *all* tells us how far the recall would extend. It falls
+within the scope of *may*, so even if subjection means salvation,
+the possibility of recall gives us no assurance that every creature
+will be saved. And “creature” and “human person” have different
+ranges. Suppose we narrow the inquiry to human persons and grant
+that everyone rises. What have we granted about the will of each?
 
 ### Gregory of Nyssa · What returns?
 
-In [*On the Soul and the Resurrection*](https://www.newadvent.org/fathers/2915.htm)
+In William Moore and Henry Austin Wilson’s translation of
+[*On the Soul and the Resurrection*](https://www.newadvent.org/fathers/2915.htm),
 the teacher answers the question about bodily age by defining
 resurrection as “the reconstitution of our nature in its original
-form.” Later in the dialogue the analogy of the grain yields
-“countless myriads of ears”. Both excerpts follow William Moore
-and Henry Austin Wilson’s translation.
+form.” What returns to its original form here is *our nature*.
+If we grant that everyone rises, I take the definition to tell us
+that the nature we share is restored.
 
-With so many ears of grain it is hard to picture humanity returning
-to its original form by becoming a single individual. Yet people who
-remain distinct might be reconciled to one another or still estranged.
-The image helps us picture their number without telling us what
-they want.
-
-Suppose the ability to choose the good belongs to human nature.
-Restoring that ability to everyone would still leave us asking how
-each person will use it. A reader who takes our original condition
-to include always choosing the good could draw a stronger conclusion.
+The force of that answer depends on what belongs to the original
+form of human nature. Suppose it includes the ability to choose the
+good. I could then count on recovering that ability and still wonder
+how I would use it. A reader who takes our original condition to
+include always choosing the good has an answer to my question.
 On that reading, restoring our nature would itself heal each will.
 
-If all rise, I take the definition to tell us that our common
-nature is restored. I find no explicit reason in the reply about
-bodily age to say how each of us will choose, though other parts
-of the dialogue might supply one. Consider someone who rises to
-face punishment. How much could we learn about that person’s will
-from knowing how long the punishment lasts?
+Later in the dialogue the analogy of the grain helps us picture
+how a nature common to all can be restored to many. In the same
+translation the grain yields “countless myriads of ears”. With so
+many ears it is hard to picture humanity returning to its original
+form by becoming a single individual. Yet people
+who remain distinct might be reconciled to one another or still
+estranged. The image suggests how many there are without telling
+us what they want.
+
+I therefore leave open how each of us will choose. The reply about
+bodily age gives no explicit reason to settle that question, though
+other parts of the dialogue might supply one. Consider someone who
+rises to face punishment. Could the duration of the punishment tell
+us how long that person resists the good?
 
 ### Augustine · How long does punishment last?
 
 In [*City of God* XXI.23](https://www.newadvent.org/fathers/120121.htm),
 Augustine’s final argument turns on how we read the two halves of
-Matthew 25:46 together. In Marcus Dods’s translation the verse sets
-“punishment eternal” alongside “life eternal”. If life has no end,
-allowing punishment to end after even a very long time would give
-the same word a different force in the two halves of the verse.
+Matthew 25:46 together. As Augustine quotes it in Marcus Dods’s
+translation, the verse sets “punishment eternal” alongside “life eternal”.
+If life has no end, allowing punishment to end after even a very
+long time would give the same word a different force in the two
+halves of the verse.
 On the strength of this parallel Augustine concludes that punishment
 for those condemned has no end.
 
 If eternity lies outside the succession of moments, we need a
-further argument to draw any conclusion about duration. Even on
-a temporal reading, the parallel leaves the source of suffering
-uncertain. Someone might impose a penalty from without. But suppose
-the very good in which everyone shares is painful to someone who
-resents it.
+further argument to draw any conclusion about duration. On a
+temporal reading, *eternal* tells us how long the punishment lasts.
+To infer that the sufferer resists the good forever we would need
+to know whether punishment could outlast resistance. Someone
+might impose a penalty from without.
+But suppose the very good in which everyone shares is painful to
+someone who resents it.
 
 ## A constructed position
 
@@ -100,11 +108,12 @@ distinct, everyone participates in divine goodness (**P**), and
 resistance to that good causes pain. Whether participation amounts
 to deification, or becoming divine, remains open throughout.
 
-In both trials I leave room for the two readings of Gregory’s
-reply. Readers who agree that human nature is restored (**N**)
-may differ over whether every individual will is healed (**W**).
-I therefore separate the premise I call Healing from the one
-that applies Gregory’s definition.
+In both trials a reader can accept Definition, the step from
+everyone rising to the restoration of human nature (**N**), while
+withholding judgment about how anyone will use a restored capacity
+to choose. The stronger reading of Gregory’s reply supplies a reason
+to take the further step I call Healing. From the restoration of
+our nature we then infer that every individual will is healed (**W**).
 
 I try every combination of the four editorial premises below.
 Each licenses a positive inference and none is a quotation.
