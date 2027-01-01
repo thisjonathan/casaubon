@@ -1,0 +1,135 @@
+{
+  "553": {
+    "title": "Constantinople II · 553",
+    "url": "https://www.papalencyclicals.net/councils/ecum05.htm",
+    "passages": {
+      "Anathema 1": [
+        "count(essences,one)",
+        "count(hypostases,three)"
+      ],
+      "Anathemas 2–3": [
+        "born(word,mary,human)",
+        "sameperson(child,word)",
+        {
+          "literal": "theotokos(mary)",
+          "speaker": "council",
+          "role": "presupposed",
+          "grammar": "E07 · Anathema 2, apposition to Mary",
+          "grant": true
+        },
+        {
+          "literal": "suffered(word,human)",
+          "speaker": "council",
+          "role": "presupposed",
+          "grammar": "E08 · Anathema 3, definite noun with relative clause",
+          "grant": true
+        }
+      ],
+      "Anathemas 4–5": [
+        "mind(word)",
+        "count(subjects,one)",
+        "union",
+        "!divided"
+      ],
+      "Anathema 6": [
+        {
+          "literal": "theotokos(mary)",
+          "speaker": "council",
+          "role": "argued",
+          "grammar": "E10 · predicate in the required confession",
+          "grant": true
+        }
+      ],
+      "Anathemas 7–8": [
+        "count(natures,two)",
+        "!fusion",
+        "!changed",
+        "!separated"
+      ],
+      "Anathema 10": [
+        {
+          "literal": "crucified(word,human)",
+          "speaker": "council",
+          "role": "presupposed",
+          "grammar": "E11 · relative clause qualifying Jesus Christ",
+          "grant": true
+        },
+        {
+          "literal": "god(word)",
+          "speaker": "council",
+          "role": "asserted",
+          "grammar": "E11 · main predication in the required confession",
+          "grant": true
+        }
+      ]
+    }
+  },
+  "681": {
+    "title": "Constantinople III · 680–681",
+    "url": "https://www.papalencyclicals.net/councils/ecum06.htm",
+    "passages": {
+      "Exposition, following the five synods": [
+        "count(subjects,one)",
+        "count(natures,two)",
+        "mind(word)",
+        "union",
+        "god(word)",
+        "theotokos(mary)",
+        "!fusion",
+        "!changed",
+        "!separated",
+        "!divided"
+      ],
+      "Exposition, natural volitions and action": [
+        "count(naturalwills,two)",
+        "count(operations,two)",
+        "concord",
+        "!opposition"
+      ]
+    }
+  },
+  "1994": {
+    "title": "Catholic–Assyrian Common Christological Declaration",
+    "url": "https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html",
+    "passages": {
+      "Union and Marian titles": [
+        "union",
+        "god(word)",
+        "count(subjects,one)",
+        "born(word,mary,human)",
+        "theotokos(mary)",
+        "christotokos(mary)",
+        "!fusion",
+        "!changed",
+        "!divided",
+        "!separated"
+      ]
+    }
+  },
+  "Gregory101": {
+    "title": "Gregory of Nazianzus · Letter 101 to Cledonius",
+    "url": "https://www.newadvent.org/fathers/3103a.htm",
+    "passages": {
+      "Ep. CI, against a Christ without a human mind": [
+        "mind(word)",
+        "requires(intellect)"
+      ],
+      "Ep. CI, attribution of the passion and the Marian title": [
+        {
+          "literal": "!theotokos(mary)",
+          "speaker": "hypothetical dissenter",
+          "role": "quoted",
+          "grammar": "E04 · negative judgment in the conditional antecedent",
+          "grant": false
+        },
+        {
+          "literal": "theotokos(mary)",
+          "speaker": "Gregory",
+          "role": "argued",
+          "grammar": "E04 · requirement inferred from the sanction in the continuation",
+          "grant": true
+        }
+      ]
+    }
+  }
+}
