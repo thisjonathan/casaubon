@@ -6,31 +6,39 @@ In the opening paragraph of section V of Leo’s Letter 28 to Flavian,
 the Son of God *is said* to have been crucified and buried. Can we
 cite both passages for suffering on the same grounds?
 
-Use this **two-document comparison** to trace a proof back to the
-words that warrant it. To see how cutting Cyril’s first clause changes
-which witnesses share an argument across the collection, try **Passage**
-in the larger **interactive atlas** (`docs/atlas.html`, guided by
-`docs/visualize.md`).
+Use the **two-document comparison** (`atlas.html`, generated below)
+to follow the proof for Leo back to the Latin. Does the phrase
+*in the flesh* come from the quoted words or from the editor’s
+reading of their context?
 
-The comparison asks each passage separately about “God suffered · flesh”.
+To see what we lose by omitting Cyril’s first clause, open
+**Passage** in the larger **interactive atlas** (`docs/atlas.html`,
+guided by `docs/visualize.md`). We can still infer suffering from
+crucifixion, but we lose the ground Cyril shares with Gregory of
+Nazianzus. On the editor’s reading, Gregory’s letter affirms that
+Christ suffered in the flesh, while the selected passage says
+nothing about crucifixion.
+
+Choose `Cyril12` and `Leo28` in the two-document comparison.
+Asked separately about “God suffered · flesh”, both passages yield
+**SUPPORTED**.
 In `suffered(word,human)`, `word` names the Son of God and `human`
-says he suffered in his humanity. Both answers are **SUPPORTED**.
-Each displayed proof leads back to a *grant*, a premise the editor
-takes directly from the passage.
+says he suffered in his humanity. Each proof leads back to a *grant*,
+a premise the editor takes directly from the passage.
 
 | Document | Grant in the displayed proof | How it establishes suffering | Transcription |
 | --- | --- | --- | --- |
 | `Cyril12` | `suffered(word,human)` | Direct grant | [cyril-cross](../../sources/catalog.json#L125-L140) |
 | `Leo28` | `crucified(word,human)` | Derived by `cross` | [leo-cross](../../sources/catalog.json#L141-L155) |
 
-Why does only Leo’s proof mention crucifixion? The comparison
-records grants before applying rules and keeps the first proof of
-each affirmation or denial. Cyril’s Greek repeats σαρκὶ after each
-event. Reading both occurrences as references to Christ’s humanity gives us
-**two** grants. The first settles suffering immediately.
-Ask about crucifixion and both passages grant it directly. Cyril
-too can use the [rule that Leo needs](../../casaubon/corpus.py#L72-L73)
-to infer suffering from crucifixion.
+Only Leo’s proof mentions crucifixion, yet Cyril’s second clause
+supplies the very premise Leo needs. Cyril’s Greek repeats σαρκὶ
+after each event. Reading both occurrences as references to Christ’s
+humanity gives us **two** grants. The comparison records grants before
+applying rules and keeps the first proof of each affirmation or denial,
+so Cyril’s proof ends at his first clause. Ask about crucifixion
+instead. Both passages grant it directly, and both can use the
+[same rule](../../casaubon/corpus.py#L72-L73) to infer suffering.
 
 That shared proof depends on how we read Leo’s *dicitur*. The catalog
 transcribes
@@ -69,10 +77,12 @@ and the crucifixion needed for `cross`. Its **OPEN** answer about
 suffering in the flesh gives us no grounds for saying that Nestorius
 took the child and the Word to be two persons.
 
-The [Ephesus study](../studies/04-ephesus.md) follows the identification
-of the child back to Mary’s title. The [study of common ground](../research/common-ground.md#can-the-last-step-predict-survival)
-explains why comparing final steps alone can miss what two witnesses
-could prove from the premises they share.
+The [Ephesus study](../studies/04-ephesus.md) asks how identifying
+Mary’s child with the Word also helps Cyril defend her title, Mother
+of God. To see why the choice of Cyril’s text matters when we cite
+him alongside Leo, turn to the [study of common ground](../research/common-ground.md#can-the-last-step-predict-survival).
+The displayed proofs differ in both comparisons, yet only the anathema
+gives Cyril a way to repeat Leo’s argument.
 
 ## Using the atlas offline
 
