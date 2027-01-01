@@ -1,8 +1,17 @@
 # Check a dialogue before emitting certificates
 
-In case 08, a rule drawn from Nicaea II lets us say that honour paid
-to an image of Christ reaches Christ himself. Can we also say that the
-image suffered in the flesh?
+If the honour paid to an image of Christ reaches Christ himself, can
+we also say of the image that it suffered in the flesh?
+
+In case 08, we choose an icon of Christ and read the Definition of
+Nicaea II (`787`) as permitting its veneration. From those two premises
+the rule `honour` lets us conclude on line 6 that the honour would
+reach the Word, the person the icon depicts.
+
+The next two questions put the image in the person’s place. Replay
+continues past both questions, yet neither yields a judgment for
+Agda to check. The linter helps us spot such gaps before we generate
+certificates.
 
 Run the linter from the repository root with Python 3.10 or newer.
 
@@ -13,24 +22,33 @@ python3 -m casaubon.lint < sources/07-wills/dialogue.txt
 ```
 
 The linter runs each UTF-8 transcript in memory with no initial sources,
-speakers, readings or suppositions. It leaves files untouched and emits
+speakers, readings, or suppositions. It leaves files untouched and emits
 no certificates. Omit filenames to read standard input through EOF.
 
 ## Reading the results
 
-Case 08 deliberately tests that inference. Here is its second warning.
+The first command prints two warnings for case 08. On line 7, A asks
+whether the icon and the Word are the same person. The question
+requires two terms that name persons, and the first names an image.
+On line 8, A makes the same image the subject of suffering, prompting
+the second warning.
 
 ```text
 sources/08-images/dialogue.txt:8: warning ILL-TYPED suffered argument 1 needs Person, got icon (Image).
 ```
 
-The [dialogue language](../dialogues/README.md) requires a person as
-the subject of suffering. If you meant Christ, replace `icon` with `word`.
-As written, line 8 gives Agda no judgment to check.
+In the [dialogue language](../dialogues/README.md), the first argument
+of `suffered` must name a person. If you meant to ask whether Christ
+suffered, replace `icon` with `word` on line 8. We keep `icon` in
+case 08 to show where the substitution fails. Neither warning
+amounts to a denial.
 
-Line 9 asks whether honour reaches the Father. The selected passages
-and rules establish neither answer. Lint stays silent because `OPEN`
-is a judgment Agda can check for this fragment.
+On line 9, A returns to the question of honour and asks whether it
+reaches the Father. The image is the same as on line 6, but A has
+changed the proposed recipient. The Father, like the Word, is a
+person, so the linter gives no warning. The selected passages and
+rules establish neither the claim nor its denial. Replay therefore
+reports `OPEN`, a judgment Agda can check for this fragment.
 
 | Code | Meaning |
 | --- | --- |
@@ -42,16 +60,16 @@ is a judgment Agda can check for this fragment.
 File replay stops at the first rejection. Lint continues, so an earlier
 error that left a speaker undeclared can explain a later rejection.
 A type error in a pooled question also causes rejection. Blocked rules,
-opposed answers and conflicts are valid results.
+opposed answers, and conflicts are valid results.
 
 Diagnostics go to standard output in argument order, then line order.
-`--json` prints one array with `file`, `line`, `severity`, `code` and `message`
+`--json` prints one array with `file`, `line`, `severity`, `code`, and `message`
 per diagnostic. Standard input appears as `<stdin>`. Lines count from 1,
 including comments and blank lines. An unreadable file has a null line.
 With no diagnostics, expect silence in human mode and `[]` in JSON.
 
 * Exit 0 means no errors. Warnings are allowed by default.
-* Exit 1 means a rejected move, an unclosed frame or any warning under
+* Exit 1 means a rejected move, an unclosed frame, or any warning under
   `--strict`. Strict mode leaves the diagnostics unchanged.
 * Exit 2 means an input or command-line error and takes precedence over 1.
 
