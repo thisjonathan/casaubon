@@ -7,11 +7,13 @@ passage and the words “in the flesh” from the other? Cyril of
 Alexandria saves us that decision. His Twelfth Anathema asks us to
 confess that the Word *suffered* in the flesh.
 
-Withhold the connection in Gregory and just [one answer in 150](../../sources/12-gregory/dialogue.txt#L18)
-changes in the dialogues. Yet both loops of agreement that distinguished
-these authors among 22 witnesses disappear. We could lose both even
-if we accepted Gregory’s testimony. It would suffice to credit
+The reference edition counts Gregory alongside Cyril as a witness
+to the event. Withhold that judgment and [one answer in 150](../../sources/12-gregory/dialogue.txt#L18)
+changes in Casaubon’s dialogues. We also lose two loops of agreement
+among 22 witnesses. Yet we can lose both loops without changing a
+single answer. Keep Gregory’s testimony and credit the council of
 Constantinople II with the suffering its third anathema presupposes.
+Now all three witnesses have a common starting point.
 
 To tell those possibilities apart, we can reverse each of four
 document replacements independently in the [parallel edition](../../sources/_editions/alternative.json).
@@ -37,13 +39,23 @@ formula (E06, Apôtre). Even so, we must identify the crucified one
 as the Word and supply “in flesh” for the participle. Only Cyril
 puts the words together.
 
-Where v1 supports human suffering and opposes divine suffering,
-the parallel edition leaves both questions OPEN. Neither suffering
-nor its denial follows in either respect from Gregory’s selected
-passages under these rules. A denial (`!`) requires evidence of its
-own and carries no constructive proof of negation. Of the two
-questions the dialogue puts only the human event to the Author,
-hence the single change from SUPPORTED to OPEN.
+Which of Cyril’s two clauses can we cite alongside Gregory?
+For Gregory, v1 records the suffering of the Word in his humanity
+as a starting premise, or *grant*, without granting crucifixion in
+the flesh. From “crucified” we can infer suffering when we read
+Cyril alone. When we cite him alongside Gregory, we need his
+other clause, “suffered”.
+
+In the dialogue the speaker called Author has only Gregory’s
+letter to draw on. Where v1 affirms that the Word suffered in his
+humanity and denies that he suffered in his divinity, the parallel
+edition withholds both judgments. Both questions are now OPEN.
+Neither suffering nor its denial follows in either respect from
+Gregory’s selected passages under these rules. A denial (`!`)
+requires evidence of its own and carries no constructive proof of
+negation. Of the two questions, the dialogue asks Author only
+whether the Word suffered in his humanity. That answer changes
+from SUPPORTED to OPEN.
 
 The judgments could come apart. If the impassibility holds of the
 Word at the relevant time, we have grounds to restore the divine
@@ -54,47 +66,78 @@ settle that question by the [rule from crucifixion to suffering](../../casaubon/
 All three witnesses would then share a proof from the cross, for
 Constantinople II already supplies that premise.
 
-In the [reference mapping](../../sources/06-one-nature/case.json)
-of the council (`553`), that is the only route to the event.
+For Constantinople II the argument from the cross is indispensable
+in the [reference mapping](../../sources/06-one-nature/case.json).
 Anathema 10 calls “our Lord Jesus Christ who was crucified in the
-flesh” true God (E11, New Advent). The parallel edition records
-crucifixion as presupposed and divinity as asserted. But Anathema 3
-already speaks of “the sufferings which he voluntarily underwent in
-the flesh” (E08, Papal Encyclicals). According to the context note
-the canon rejects a division between the one who worked miracles
-and the one who suffered. Taking “he” to be the Word of Anathemas
-2–3, the parallel edition counts the event itself as a direct
-premise, or *grant*.
+flesh” true God (E11, New Advent). Identifying this Lord with the
+Word and taking “in the flesh” to mean in his humanity gives the
+council (`553`) the same premise as Cyril’s “crucified”. From it
+we infer that the Word suffered in his humanity.
 
-Since the council could already prove the event, this addition leaves
-all its conclusions intact. The [closure argument](theory.md#which-distinctions-between-presentations-matter-under-which-operations)
-explains why even pooling the council’s premises with any others
-cannot reveal the addition. Whatever the new premise contributes to
-a proof, the inference from crucifixion can supply in its place.
+All three witnesses can therefore establish the event in v1.
+Can Gregory and the council make the same argument for it?
+We have to **keep only their common premises before drawing
+conclusions**. Since Gregory’s record lacks crucifixion, we have
+to set it aside. That costs us the council’s inference from the cross.
+Nor can we begin with suffering as Gregory does, since the
+council’s record gives it only as a conclusion.
 
-To compare grounds we first set aside every premise the witnesses
-do not share. In [both original triangles](triangle-evidence.md),
-Cyril shares the event with Gregory and crucifixion with the council.
-Either pair can therefore establish suffering on common grounds.
-Gregory and the council reach that conclusion separately, but the
-premise each uses is missing from the other’s record. They close
-the triangle on a different ground, either Mary’s title *Theotokos*,
-Mother of God, or Christ’s human mind
+To complete the [two original triangles](triangle-evidence.md),
+we need the grounds Gregory and the council do share. Both
+affirm Mary’s title *Theotokos*, Mother of God, and both
+attribute a human mind to Christ
 ([E04–05 and E09–10](../../sources/_editions/links.json)).
+Take the title first. Join two witnesses if their common premises
+establish either the Passion or the title. Cyril’s two clauses
+give us the two sides meeting at Cyril, and the title closes
+the triangle. It leaves the middle empty because Cyril’s Twelfth
+Anathema supplies no title and the three have no common proof of
+the Passion. Substituting the human mind for the title gives the
+second triangle.
 
-Keep Gregory as in v1 and credit the council with E08. All three
-now grant the event, filling both triangles. Withhold the event
-from Gregory and the side joining him to Cyril disappears instead.
-To recover the original loops we would need direct testimony to the
-event in Gregory **and** a reason to withhold it at E08, such as a
-quotation frame showing that the council disowns the attribution.
+The side joining Gregory to Cyril explains why both loops survive
+among all 22 witnesses. Since Cyril’s Twelfth Anathema supplies
+neither the title nor the mind, a third witness could fill a
+triangle on that side only by sharing the suffering itself.
+No other witness grants it directly in v1. However many boundaries
+of filled triangles we add together, none can contribute that side.
+
+Withhold the event from Gregory and we lose that very side in
+both comparisons. The same gap that leaves Author’s question OPEN
+breaks both circuits.
+
+Keep Gregory as in v1 instead and turn back from Anathema 10 to
+Anathema 3. The council speaks of “the sufferings which he voluntarily
+underwent in the flesh” (E08, Papal Encyclicals). According to the
+context note the canon rejects a division between the one who
+worked miracles and the one who suffered. Taking “he” to be the
+Word of Anathemas 2–3, the parallel edition credits the council
+directly with the event it presupposes, just as it records
+crucifixion as presupposed and divinity as asserted in Anathema 10.
+
+Now set aside crucifixion again. **All three still grant the
+suffering itself.** Every side survives, but the common premise
+fills both triangles. Changing the council alone leaves all 150
+dialogue answers intact. Even when we pool the council’s premises
+with others, we keep the crucifixion and can infer the suffering
+wherever a proof needs it. As the [closure argument](theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+shows, adding a premise we could already derive leaves every
+conclusion of every such pool unchanged.
+
+To recover the original loops we would need direct testimony to
+the event in Gregory **and** a reason to withhold it at E08, such
+as a quotation frame showing that the council disowns the attribution.
+In the full parallel edition the council gains the premise but
+Gregory loses it, so the side joining him to Cyril is still missing.
 Across all 2,080 pairs of 65 reachable signs (affirmations or denials),
-no other loop takes their place in the parallel edition.
+no other loop takes their place in that edition.
 
 ## What survives the four replacements?
 
-The Passion column tracks both loops. A *boundary* still has all
-three sides, whereas an *absent* circuit has lost a side.
+The Passion column tracks both loops. In the `553` row each
+circuit survives as the *boundary* of a filled triangle, so neither
+counts as an independent loop. In the `Gregory101` row each circuit
+is *absent* because it has lost a side.
 Case 07 counts independent loops for three questions
 about natures, wills and division. Both comparisons use the
 two-element field, so a side traversed twice cancels.
