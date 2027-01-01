@@ -1,130 +1,153 @@
 # When can we cite two writers together?
 
 Cyril of Alexandria asks his readers to confess that the Word of God
-suffered in the flesh and was crucified in the flesh. What would we
-lose by starting at the crucifixion? Anyone prepared to infer suffering
-from crucifixion can still recover the first claim. But imagine having
-to underline the words Cyril has in common with another writer who
-speaks of suffering and says nothing here about the cross.
+suffered in the flesh **and** was crucified in the flesh. An editor
+short of space might begin at the crucifixion. If crucifixion entails
+suffering, the reader can still tell what happened. But suppose she
+wants to cite Cyril alongside a writer who speaks of suffering without
+mentioning the cross. Which words can she underline in both accounts?
 
-Casaubon lets us try that cut. An editor records what a passage gives
-us directly, then a fixed set of rules tells us what follows. The cut
-preserves every conclusion we can draw from Cyril while changing whom
-we can cite alongside him. How much of an argument can we attribute
-to a witness when we already know the answer?
-
-**For a shorter route**, start with the stories in sections 3 and 4.
-Listen for the change of audience in the first and the change of
-question in the second, then return to Cyril in section 5.
+In Casaubon an editor records the premises a passage supplies, then
+a fixed set of rules tells us what follows. Shortening the record of
+Cyril costs us none of those conclusions. It can cost us the very
+clause that lets us cite the two writers together.
 
 ## 1. [The geometry of agreement](agreement-topology.md)
 
-In [Anathema XII, Greek text from Early Church Texts](../../sources/catalog.json#L125-L140),
-Cyril gives us both clauses. Take Gregory of Nazianzus for the moment
-as a witness to the suffering itself. Cyril can then stand beside him
-on suffering and beside the council of Constantinople in 553 on
-crucifixion. For now we infer suffering in the council’s record from
-crucifixion alone. Gregory and the council have a third point in common.
-Both require the title *Theotokos*, Mother of God, for Mary. Draw a
-line for each shared ground and the three lines enclose an empty
-triangle. No single argument for suffering or for Mary’s title joins
-all three in these records.
+Keep both clauses of [Anathema XII, Greek text from Early Church Texts](../../sources/catalog.json#L125-L140).
+Take Gregory of Nazianzus for the moment as a witness to the suffering
+itself. For the council of Constantinople in 553, begin with the
+crucifixion and infer the suffering. All three witnesses now agree
+that the Word suffered in his humanity.
 
-Shortening Cyril erases the line to Gregory. Whatever we add to the
-shortened text, we can still infer the missing clause from the cross.
-That is why the conclusions we reach by **pooling** evidence never
-reveal this cut, although **comparing** what each supplies directly
-does. What if we deliberately put different grounds together to see
-where an argument might lead?
+To see how far they can make the same argument, keep only the premises
+each pair shares. Cyril and Gregory can cite the suffering itself,
+while Cyril and the council can argue from the cross. Gregory and the
+council have no common ground for suffering, but both require the
+title *Theotokos*, Mother of God, for Mary. Draw a line for each of
+these agreements and the three lines enclose an empty triangle.
+No one argument for suffering or for Mary’s title serves all three.
+
+Shorten Cyril and the line to Gregory disappears. **Comparing** their
+grounds now leaves us without even the crucifixion, since only Cyril
+supplies it. **Pooling** keeps what either writer supplies. Whatever
+other evidence we put beside the shortened record, the cross still
+gives us back the missing clause. What could we establish by pooling
+two premises that the writers supply separately?
 
 ## 2. [Gregory and Vincent](../history/gregory-and-vincent.md)
 
-Even Gregory’s contribution needs care. The [Apôtre extract from
-Letter 101](../../sources/_editions/passages.json#L29-L37) begins with
-someone who refuses Mary the title. It is the sanction reported in
-the context note that warrants counting Gregory *for* it. Add the
-union of the Word with humanity from [Vincent of Lérins, Commonitorium
-XIV, The Latin Library](../../sources/catalog.json#L285-L301).
-Would the title and the union together establish one personal subject
-in Christ? Casaubon normally leaves that step to the reader. Try it
-as a **hypothetical rule** and only this pair among the 231 pairs of
-excerpts gains the answer.
+Consider what Gregory contributes to an argument about whom Mary
+bore. The [Apôtre extract from Letter 101](../../sources/_editions/passages.json#L29-L37)
+opens with a hypothetical dissenter who refuses her the title.
+We know where Gregory stands from the context note, which reports
+that he excludes the dissenter from divine fellowship. Alongside
+Gregory’s insistence that Mary bore God, put the union of the Word
+with humanity in [Vincent of Lérins, Commonitorium XIV, The Latin Library](../../sources/catalog.json#L285-L301).
+Could we say that the divine and human acts belong to one personal
+subject in Christ?
 
-The essay’s account of XV reverses the argument. Vincent starts with
-unity **at conception** to explain why Mary bore God. A bishop’s
-mother could acquire her title years after giving birth. A count of
-one person without a date leaves that possibility untouched. We have
-the local extract of XIV and only the essay’s report of XV. Even
-where one speaker supplies both halves of an argument, the reader
-may still have to supply the connection.
+Casaubon’s rules leave the count open for these two excerpts even
+when we read them together. Try inferring one subject from the title
+and the union as a **hypothetical rule**. Of the 231 pairs of excerpts,
+only Gregory and Vincent gain the count. Neither supplies it alone,
+yet between them they supply both premises.
+
+For XIV we have the local extract. For XV we have only the essay’s
+account, in which Vincent argues the other way round. He can call
+Mary Mother of God because Christ was one person **at conception**.
+Consider the mother of a bishop. She may acquire that title years
+after giving birth, when her son takes office. Our proposed inference
+gives us a count without a date, leaving open just the possibility
+Vincent means to exclude.
 
 ## 3. [The divine plurals](../history/divine-plurals.md)
 
+Could later births explain a word God spoke at creation?
 In the [local paraphrase of Genesis Rabbah 8.9](../history/divine-plurals.md#L1126-L1150),
 Rabbi Samlai answers visitors who hear several gods in “let us make”
-by pointing to “he created” in Genesis 1:27. After they leave, he
-tells his students about the man, woman and divine presence involved
-in later births. Read the two replies together and they explain the
-plural as well as rebut the objection only if the invitation already
-looks ahead to those births.
+by pointing to “he created” in Genesis 1:27. The singular rebuts
+their objection but leaves the choice of a plural unexplained.
+Only after the visitors leave do we hear what might explain it.
+Samlai tells his students that a man, a woman and the divine presence
+take part in later births.
 
-Restrict it to the first human being and another explanation becomes
-especially vivid. In a [quotation preserved by Eusebius, Against
-Marcellus 2.2.38, Klostermann’s Greek text](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788),
-a sculptor says “let us make” to his own reason before the same verb
-recurs in the citation of Genesis. We need no second sculptor. The
-comparison shows how a plural can leave the number of workers
-undecided. A singular can be just as elusive when we count what
-one worker does.
+Even with one speaker we have to supply a connection between his
+replies. They answer both questions together only if “let us make”
+already takes in the generations to come. If God speaks only of
+making the first human being, the students could accept every word
+about later births and still wonder why he says “us”.
+
+A [quotation preserved by Eusebius, Against Marcellus 2.2.38,
+Klostermann’s Greek text](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788)
+offers a reason to use the plural on the occasion itself. A sculptor
+has worked out the proportions of a statue and prepared the bronze
+when he says “let us make” to his own reason. The same verb recurs
+in the quotation from Genesis. As the sculptor addresses his reason,
+so God addresses his Word. We need no second sculptor to explain the
+plural. Even when we know who acts, though, we may have trouble
+counting the activities.
 
 ## 4. [Command and touch](../history/command-and-touch.md)
 
 Christ commands a dead girl to rise and takes her hand. If the word
 sufficed, why touch her? Cyril wants to explain why receiving Christ’s
-flesh at the Eucharist gives life. The touch matters because it too
-gives life. In the [English translation at CCEL of his Commentary on
-John, book IV, on 6:53, pp. 418–419](../../sources/_reception/command-and-touch.json)
-he speaks of “one kindred operation through both.”
+flesh at the Eucharist gives life. For the miracle to explain what
+happens at the table, the touch itself must give life. In the [English
+translation at CCEL of his Commentary on John, book IV, on 6:53,
+pp. 418–419](../../sources/_reception/command-and-touch.json) he speaks
+of “one kindred operation through both.”
 
-For Maximus the Confessor, the difficulty is what Cyril calls *one*.
-Does he mean the divine power at work through both means, or the
-divine and human activities exercised together? The four summaries in
-the dossier allow a human gesture and a life-giving touch throughout.
-That agreement leaves room both for Hans van Loon’s account of a
-shift from the joint reading to the divine one and for a divine
-reading from the start. To tell the histories apart we would need
-Maximus’s own explanation of the singular. Even a clear answer in
-debate might concede an opponent’s wording for the sake of argument.
+For Maximus the Confessor the difficulty lies in *one*. Christ
+reaches for the girl with a human hand, yet the same divine power
+can give life through touch and command. Does Cyril call that power
+alone the one operation, or does he mean the divine and human
+activities exercised together?
+
+All four summaries of Maximus’s works in the local dossier allow
+both a human gesture and a life-giving touch. That leaves room for
+Hans van Loon’s account of a shift from the joint reading to the
+divine one and for a divine reading from the start. To distinguish
+them we need to know when Maximus himself explains what Cyril’s
+singular names. In debate he might grant an opponent’s wording for
+the sake of argument. Even a reader sure of what raised the girl
+could hesitate to cite Maximus for a particular reading of *one*.
 
 ## 5. [Can we still cite Gregory alongside Cyril?](editorial-invariance.md)
 
-The distinction between what a writer grants and what a reader
-supplies leads back to Gregory.
+How sure are we of the words we meant to underline in Gregory?
 In [Letter 101, Early Church Texts](../../sources/_editions/passages.json#L101-L109)
-he says *capable of suffering* in flesh. The reference reading draws
-on the wider letter for the event. Gregory even demands worship of
-[“the crucified” in the Apôtre extract](../../sources/_editions/passages.json#L47-L55).
-But joining the extracts still requires us to identify the crucified
-one as the Word suffering in his humanity. Withhold that step and the
-line between Gregory and Cyril disappears even with Cyril intact.
-The [question put to Gregory](../../sources/12-gregory/dialogue.txt#L18)
-now stays open. The selected evidence neither establishes the event
-nor denies it.
+he calls Christ *capable of suffering* in flesh. To say that he
+*did* suffer, the reference edition draws on the wider letter.
+Gregory even demands worship of [“the crucified” in the Apôtre extract](../../sources/_editions/passages.json#L47-L55).
+Yet to join the extracts we still have to identify the crucified
+one as the Word suffering in his humanity.
 
-Restore Gregory and change only the council. [Anathema 3 in the
-Papal Encyclicals translation](../../sources/_editions/passages.json#L65-L73)
+Withhold that identification and we lose the line to Cyril even
+with both of Cyril’s clauses intact. This time we also lose an
+answer. The [question put to Gregory](../../sources/12-gregory/dialogue.txt#L18)
+goes from SUPPORTED to OPEN because neither the event nor its denial
+follows from the selected evidence under these rules.
+
+Restore the wider reading of Gregory and change only the council.
+[Anathema 3 in the Papal Encyclicals translation](../../sources/_editions/passages.json#L65-L73)
 mentions “the sufferings which he voluntarily underwent in the flesh”.
-If “he” is the Word, we can credit the council directly with what we
-already inferred from crucifixion. Again the empty triangle disappears,
-this time because **all three share the ground**. Counting gaps alone
-would make the loss of a witness look just like unanimous testimony.
+If “he” is the Word, we can credit the council directly with what
+we already inferred from crucifixion. The empty triangle disappears
+again, this time because **all three share the ground**. Counting
+gaps alone would make the loss of a witness look just like unanimous
+testimony.
 
 The [parallel edition](../../sources/_editions/alternative.json) lets
 us reverse the changes to [each of four documents](../../sources/_editions/index.md)
-independently.
-Taken together they change just one of 150 dialogue answers, Gregory’s.
-The 114 original associations between documents and premises remain
-available in the reference edition. These alternatives are model
-reconstructions. Agreement among masked readings cannot establish
-human consensus. What the comparison establishes is where a citation
-depends on a reader’s judgment, even when the conclusion seems secure.
+independently, preserving all 114 original associations between
+documents and premises in the reference edition. These alternatives
+are model reconstructions. Agreement among masked readings cannot
+establish human consensus.
+
+Taken together the four changes alter just one of 150 dialogue
+answers, Gregory’s. If we looked only at those answers, we would
+have a reason to reread his adjective and none to pause over the
+council’s pronoun. Yet if we accept the wider reading of Gregory,
+our reading of “he” decides whether we can cite all three witnesses
+on the same grounds.
