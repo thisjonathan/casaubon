@@ -22,16 +22,20 @@ gives Chalcedon’s Definition (`451`, E01) as *ἐν δύο φύσεσιν
 following the five synods (`681`, E02) the clause ends with
 *ἀχωρίστως, ἀδιαιρέτως*. The [context note](../../sources/_editions/README.md)
 distinguishes this confession from the later discussion of willing
-and acting. Reversing the final adverbs leaves both qualifications
-in the confession.
+and acting. To follow “without division” from one confession to
+the other, look for *ἀδιαιρέτως*. It comes third at Chalcedon
+and last at Constantinople III, trading places with *ἀχωρίστως*,
+“without separation”.
 
 The [registered mapping of 451](../../sources/05-chalcedon/case.json)
 takes the four adverbs in order as denials of fusion, change,
-division and separation (`!fusion`, `!changed`, `!divided`,
-`!separated`). Treating confusion as fusion already interprets
-the expression. A reader might keep the adverbs attached to the
-manner of acknowledging two natures and hesitate to assert each
-denial independently. The [mapping of 681](../../sources/07-wills/case.json)
+division and separation. Consider the opening pair, *ἀσυγχύτως*,
+“without confusion”, and *ἀτρέπτως*, “without change”. To cite
+the first against fusion we have to take confusion here to mean
+fusion and to read the adverb as a claim about the union itself.
+A reader might instead keep all four adverbs attached to the manner of
+acknowledging two natures and hesitate to assert each denial
+independently. The [mapping of 681](../../sources/07-wills/case.json)
 records the count and union without those four commitments.
 Its silence cannot show that the council omitted the words.
 
@@ -46,15 +50,25 @@ of one and supplies no count of natures from this sentence.
 Only the local extracts and mappings were consulted. The linked
 editions were not independently collated.
 
-We can bring the three records into line on these four denials
-without assuming that the passages answer the same questions.
+Suppose we admit just “without division” as an independent
+premise at Constantinople III. We can now cite the council
+alongside Chalcedon and Cairo §§4–5 against division. Can we also
+cite the council alone for union without fusion or division?
+One might think that in counting two natures the council has
+already excluded fusion. The rule for exact counts lets us
+exclude one nature on that evidence, but no rule takes us
+from the count to a denial of fusion. Admitting all four
+denials supplies the missing ground through “without confusion”.
+Neither change nor separation figures in this particular inference.
+
 Each row starts afresh with the 22 reference fragments, one per
-document. A dash in either of the first two columns keeps that
-document’s original premises, or grants. “Four” adds all four
-denials. The single additions isolate the work of two adverbs
-without suggesting that a shorter text circulated. All 61 rules
-stay fixed. A leading `!` marks a denial requiring evidence of
-its own. It carries no constructive proof of negation.
+document, and the same 61 rules. A dash in either of the first
+two columns keeps that document’s original premises, or grants.
+“Four” adds the denials recorded at Chalcedon (`!fusion`,
+`!changed`, `!divided`, `!separated`). A leading `!` marks a
+denial requiring evidence of its own. It carries no constructive
+proof of negation. The single additions isolate the work of two
+adverbs without suggesting that a shorter text circulated.
 
 The ordinary and loss columns give **minimum size / number of selections**
 for distinguishing rival readings, choosing the witnesses before
@@ -72,8 +86,9 @@ which hypothetical inferences a check of single texts would miss.
 
 Compare the two rows that add just one denial. Only “without
 division” fills the triangle of agreement. Yet it is “without
-confusion” that makes us seek a sixth witness. How can a more
-explicit answer make it harder to tell two readings apart?
+confusion” that makes us seek a sixth witness if we want every
+distinction to survive one loss. How can a more explicit answer
+make it harder to tell two readings apart?
 
 ## Why Vincent becomes indispensable
 
@@ -144,22 +159,23 @@ field falls from one to zero. Extending `1994` enlarges the group
 sharing the denial without reopening the loop.
 
 Vincent cannot join that group because his fragment leaves division
-open. Yet the very denial he cannot share with the council could
-complete an argument for him. When we **pool** their premises, we
-keep whatever either witness supplies.
-The [rule for qualified union](../../casaubon/corpus.py) requires
-`union`, `!fusion` and `!divided` to conclude `united`. Vincent and
-`681` both grant union. If we credit the council with “without
-division” alone among the four adverbs, it supplies exactly what
-Vincent lacks, while his *non confundendo* supplies what the council
-lacks. Each leaves `united` OPEN, but together they support it.
-Of 231 pairs, only this one gains a sign (an affirmation or denial)
-beyond the separate conclusions.
+open. Yet in the third row he can help the council make a stronger
+claim. Both witnesses affirm union. Vincent’s *non confundendo*
+excludes fusion, while the council’s *ἀδιαιρέτως* excludes division.
+If we kept only their common premises we would lose both denials.
+When we **pool** their premises, we can use both.
+
+That gives us exactly what the [rule for qualified union](../../casaubon/corpus.py)
+requires to conclude `united` from `union`, `!fusion` and `!divided`.
+Each fragment alone leaves `united` OPEN. Of 231 pairs, only this
+one gains a sign (an affirmation or denial) beyond the separate
+conclusions.
 
 The third and fourth rows agree on the loop because denying division
-suffices to fill the triangle. Give the council all four denials
-and the pair still proves `united`, but now the council can exclude
-fusion on its own. Vincent’s help has become unnecessary.
+suffices to fill the triangle. What changes is who can complete
+the argument for `united`. With all four denials the council can
+exclude fusion on its own. The pair still proves `united`, but
+we no longer need Vincent’s testimony to reach that conclusion.
 
 The [supplier theorem](theory.md#one-theorem-about-all-selections)
 extends the comparison to groups of any size. Every pooled conclusion
