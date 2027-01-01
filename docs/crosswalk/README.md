@@ -1,10 +1,18 @@
 # From a passage to a session answer
 
 **If Mary’s child suffered, can we say that God suffered?** In the
-[Ephesus dialogue](../../sources/04-ephesus/dialogue.txt), C asks
-`C ? God suffered` twice. Specifying **in the flesh** makes the
-question precise. The reason C can answer yes lies in a passage
-about whom Mary bore.
+[Ephesus dialogue](../../sources/04-ephesus/dialogue.txt), the reader C asks
+`C ? God suffered` twice. Once C specifies **in the flesh**, the answer
+is yes. A second reader, N, puts the same words to a different letter
+and gets a denial. Do the letters disagree?
+
+The crosswalk connects each answer to its proof. We can follow the
+two proofs back to the letters to see whether N denies what C affirms.
+At [Nicaea](#two-claims-in-one-clause) we follow the argument in the
+other direction, from the Greek for “made” to the answer that depends
+on how we understand that word. The [wills dialogue](#which-other-books-grant-the-same-claim)
+shows how to tell which document a proof cites when two supply the
+same premise.
 
 ## Whose suffering does the line describe?
 
@@ -16,45 +24,60 @@ the same words at [line 16](../../sources/04-ephesus/dialogue.txt#L16)
 ask about his humanity, `suffered(word,human)`.
 
 C accepts [one document](../../sources/04-ephesus/dialogue.txt#L2),
-Cyril’s second letter as read under the key `431`. The claims a reader
-accepts with a document are called *grants*. In the editor’s mapping
-of [§2 on suffering](../../sources/04-ephesus/case.json#L16-L19),
-the grant `suffered(child,human)` names Mary’s child. What licenses
-the change from `child` to `word`?
+Cyril’s second letter to Nestorius. Under the key `431` the editor
+records the premises, or *grants*, that come with accepting this letter.
+One grant from [§2 on suffering](../../sources/04-ephesus/case.json#L16-L19)
+names Mary’s child, `suffered(child,human)`. What licenses the change
+from `child` in the premise to `word` in C’s answer?
 
-The crosswalk links C’s turn, reading and grants to the proof of the
-answer, [Scope-9.answer-32](../../agda/Sessions.agda#L437).
-In the [proof of the affirmation](../../agda/Sessions.agda#L427-L431),
-`proof-14` supplies the child’s suffering. The other premise,
-`proof-3`, is [the identity already used for the birth](../../agda/Sessions.agda#L378-L385),
-`sameperson(child,word)`. Since both names refer to one person,
-the rule `passion` in `proof-15` attributes the suffering to the Word
-while keeping the qualification “in the flesh”. The verdict is **SUPPORTED**
-because the [other half of the answer](../../agda/Sessions.agda#L433-L438),
+The [proof of the affirmation](../../agda/Sessions.agda#L427-L431)
+pairs the child’s suffering (`proof-14`) with
+[the identity already used for the birth](../../agda/Sessions.agda#L378-L385)
+(`proof-3`). The editor reads Cyril’s account of union and birth as
+identifying the child with the Word, `sameperson(child,word)`. Both
+premises come from the editor’s reading of the wider letter. The only
+catalog excerpt from it, `cyril-birth`, denies that the Word’s divinity
+took its beginning from Mary. It supplies neither premise.
+
+Given that identity, the rule `passion` in `proof-15` attributes the
+child’s suffering to the Word while keeping the qualification
+“in the flesh”. This establishes the affirmation in C’s answer,
+[Scope-9.answer-32](../../agda/Sessions.agda#L437). The verdict is
+**SUPPORTED** because [the other half of the answer](../../agda/Sessions.agda#L433-L438),
 `absent-16`, also shows that C cannot derive a denial from these grants.
 
-N’s **OPPOSED** at [line 18](../../sources/04-ephesus/dialogue.txt#L18)
-might seem to contradict C. In the reply attributed to Nestorius, the
+What, then, does N deny? In the reply attributed to Nestorius, the
 catalog places [nestorius-passion](../../sources/catalog.json#L110-L124)
 after the citations on Christ suffering in the flesh. Yet the local
 gloss warns against thinking **the divinity of the Son** susceptible
-to bodily suffering (πάθους σωματικοῦ δεκτικήν). The
-[mapping of the reply](../../sources/04-ephesus/case.json#L25-L34)
-therefore records `!suffered(word,divine)`, where `!` marks a denial.
+to bodily suffering (πάθους σωματικοῦ δεκτικήν). The warning concerns
+a capacity. The editor takes the warning to mean that the Son’s
+divinity could not undergo bodily suffering and so concludes that
+the Son did not suffer in his divinity.
+The [mapping of the reply](../../sources/04-ephesus/case.json#L25-L34)
+records that judgment as `!suffered(word,divine)`, where `!` marks a denial.
 
 Since N [chose divinity](../../sources/04-ephesus/dialogue.txt#L17),
-[Scope-10.answer-33](../../agda/Sessions.agda#L489) uses
-[that direct denial](../../agda/Sessions.agda#L444-L448).
-C accepts it too, as the [earlier exchange](../../sources/04-ephesus/dialogue.txt#L4-L5)
-shows. Only a denial extending to Christ’s humanity would contradict
-C’s affirmation. On the narrower reading the human question remains
-OPEN for N. Neither sign follows from this fragment of the reply.
+the question at [line 18](../../sources/04-ephesus/dialogue.txt#L18)
+is `suffered(word,divine)`. In
+[Scope-10.answer-33](../../agda/Sessions.agda#L489), `proof-1` draws
+[that direct denial](../../agda/Sessions.agda#L444-L448) from the reply
+and `absent-2` rules out a proof of the affirmation from N’s grants.
+That pair gives N the verdict **OPPOSED**.
+
+C accepts the same denial, as the [earlier exchange](../../sources/04-ephesus/dialogue.txt#L4-L5)
+shows. To contradict C’s affirmation we would have to extend the
+warning to suffering in Christ’s humanity. On the editor’s narrower
+reading, that question remains OPEN for N because neither sign follows
+from this fragment of the reply.
 
 ## Could the same claim rest on different premises?
 
-Compare Cyril’s second letter with Leo’s letter to Flavian. Both
-support `suffered(word,human)`, but only Cyril’s argument needs the
-identification of Mary’s child with the Word.
+If we keep C’s question and change only the letter, we can reach
+`suffered(word,human)` by a different argument. The first row shows
+why Cyril’s second letter needs the identity of the child with the
+Word. In the second, Leo’s letter to Flavian supplies a single premise
+about crucifixion.
 
 | Document | Direct premises used | Rule |
 | --- | --- | --- |
@@ -86,10 +109,9 @@ follows because `431` supplies both premises. If we allow only
 withdrawing either leaves no proof.
 
 The [Ephesus study](../studies/04-ephesus.md#does-the-same-subject-carry-over-to-the-passion)
-traces the identity back to Mary’s title. To see how a single word
-can justify a grant, consider “made” at [Nicaea](#two-claims-in-one-clause).
-The [wills dialogue](#which-other-books-grant-the-same-claim) then shows
-how to tell which of two documents supplied the same grant.
+traces the identity back to Mary’s title. In the Nicene Creed,
+withdrawing one premise lets us see how much depends on the reading
+of a single word.
 
 ## Two claims in one clause
 
@@ -104,15 +126,16 @@ as the Father.” The catalog credits Fourth Century Christianity,
 [Urkunde 24, Greek text after Dossetti](https://www.fourthcentury.com/urkunde-24/).
 The edition links record attribution only. No external edition was consulted.
 
-Searching for ὁμοούσιον finds the clause through its last expression,
+A search for ὁμοούσιον finds the clause because of its last expression,
 which the editors read as shared essence, `sameessence(word,father)`.
-The denial comes earlier. Contrasted with γεννηθέντα, “begotten”,
-**οὐ ποιηθέντα** excludes making. If making means creating, the Son
-was not created. That is the step the editor records as `!created(word)`
-in [`325`, Profession §1](../../sources/01-nicaea/case.json#L8-L13).
+The grounds for denying that the Son was created lie earlier in the
+clause. The contrast with γεννηθέντα, “begotten”, excludes being
+“made”. To get from **οὐ ποιηθέντα** to `!created(word)` we have to
+take making here to mean creating. The editor records that denial
+under [`325`, Profession §1](../../sources/01-nicaea/case.json#L8-L13).
 The Latin rendering [nicaea-latin](../../sources/catalog.json#L48-L63),
 credited to [Early Church Texts](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm),
-has *non factum*. Both excerpts point to one denial under the same key.
+has *non factum*.
 
 As the [Nicaea study](../studies/01-nicaea.md#compare-the-two-languages-of-the-profession)
 explains, the links cover only part of the profession. Although the
@@ -128,12 +151,14 @@ a Person and `word` names the Son. The question asks whether the Son
 was created. Even with grounds for denial, Defender might also have
 grounds for saying yes.
 
-The certificate [Scope-2.answer-6](../../agda/Sessions.agda#L75) pairs
-the two checks. On the right, [`from-325-2`](../../agda/Councils.agda#L90)
-says that anyone accepting `325` may derive `!created(word)`.
+The crosswalk prints [Scope-2.answer-6](../../agda/Sessions.agda#L75)
+as `absent-5 , proof-6`. On the right we can see where the editor’s
+reading of “made” enters the proof. [`from-325-2`](../../agda/Councils.agda#L90)
+makes the denial in Profession §1 available to anyone accepting `325`.
 [`proof-6`](../../agda/Sessions.agda#L71-L72) applies it to `read-325`,
-Defender’s acceptance of the creed. This is where the proof uses
-the editor’s reading of “made”.
+Defender’s acceptance of the creed. Both `nicaea-son` and `nicaea-latin`
+appear under this one step because both records link `325` to the same
+denial, `!created(word)`.
 
 On the left, [`absent-5`](../../agda/Sessions.agda#L68-L69) shows that
 any proof of the affirmation would yield a value of the empty type

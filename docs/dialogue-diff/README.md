@@ -2,20 +2,27 @@
 
 In the [dialogue on Constantinople II](../../sources/06-one-nature/dialogue.txt#L2-L9),
 A and B ask about “one incarnate nature.” C asks about “one nature.”
-Both B and C meet an objection. Did dropping *incarnate* cost C anything?
+B and C both meet an objection. If we shortened B’s question to
+match C’s, would the same argument answer both?
 
-**All three speakers can exchange the long and short forms without
-changing a single answer or its grounds.** What matters here is the
-claim each speaker hears in *one*.
+**The two objections would still differ.** As long as each speaker
+keeps the same reading, all three can exchange the long and short
+forms without changing a single answer or its grounds. We can see
+what makes the difference by shortening B’s question first and then
+letting B adopt C’s reading. Only the second edit changes the argument
+against B’s claim.
 
 ## What does the objection rule out?
 
 The [local account of anathemas 7 and 8](../../sources/06-one-nature/README.md)
-distinguishes two dangers. We might divide Christ into two individuals
-or blend his humanity and divinity until we can no longer distinguish
-them. The [editorial mapping of `553`](../../sources/06-one-nature/case.json#L16-L30)
+describes two uses of the word *nature*. In 7 a speaker distinguishes
+two natures and goes on to divide Christ into two individuals. In 8
+a speaker appeals to “one incarnate nature” to argue that Christ’s
+humanity and divinity blend into a single substance. The
+[editorial mapping of `553`](../../sources/06-one-nature/case.json#L16-L30)
 takes anathemas 7–8 to rule out that blending (fusion) and to count
-two natures.
+two natures. Those two premises explain why B and C can both receive
+the answer OPPOSED for different reasons.
 
 | Speaker | Reading of either phrase | Answer | Grounds |
 | --- | --- | --- | --- |
@@ -36,17 +43,21 @@ fixed context the search for proofs for and against that claim
 therefore starts from identical inputs.
 
 A reader who took *incarnate* itself to exclude fusion would bar
-B’s reading of the longer form. The
+B’s reading of the longer form. On that account, shortening B’s
+question would make a reading available that the original wording
+ruled out. As the
 [study of the anathemas](../studies/06-one-nature.md#what-the-anathemas-distinguish)
-explains the limits of the evidence. These English questions belong
-to a constructed exchange. The external edition was not consulted.
+explains, we have only a summary of 7–8 here. The English questions
+belong to a constructed exchange. The external edition was not consulted.
 
 ## Two revisions with the same answers
 
-The first transcript keeps lines 2 and 4–9 of case 06. Both versions
-start empty. Sharing just `553` gives everyone the same evidence.
-Each `read` selects a meaning for that speaker without committing
-anyone to the claim. The `?` asks whether the evidence supports it.
+The first transcript keeps lines 2 and 4–9 of case 06. We leave out
+A’s first question at line 3 because A has yet to say what *one*
+means. Both transcripts start empty. All three speakers share just
+`553`, so they have the same evidence. Each `read` selects a meaning
+for that speaker without committing anyone to the claim. The `?`
+asks whether the evidence supports it.
 
 ```text
 use 553
@@ -58,8 +69,8 @@ C read nature number
 C ? one nature
 ```
 
-In the hypothetical revision A and B shorten their questions and C
-expands the last one.
+In the first revision we imagine A and B dropping *incarnate*
+and C adding it. Each speaker keeps the same reading.
 
 ```text
 use 553
@@ -71,49 +82,70 @@ C read nature number
 C ? one incarnate nature
 ```
 
-The comparison pairs each speaker’s questions by formula. On these
-three **typed** rows, `left.text` and `right.text` preserve the different
-words while the empty `changes` list tells us that the verdict and
-selected proofs agree.
+On line 5 of each block, B asks whether Christ’s humanity and
+divinity fuse. The comparison pairs B’s two questions because both
+have the formula `fusion`. In each version the objection comes
+straight from `!fusion` in anathemas 7–8. The heading of B’s row
+reads `typed · same verdict and grounds`. A and C each get that
+heading too. In the JSON for all three **typed** rows, `left.text`
+and `right.text` preserve the different words, and `changes` is
+empty because the verdict and selected proofs agree.
 
-Now change only line 4 of the revision to `B read nature number`.
-Before and after this edit B asks “one nature”, so the two questions
-pair in a **meaning** row. Both answers are OPPOSED, yet the objection
-has shifted from the denial of fusion to the count of two.
-Here `changes` is empty because the comparator
-skips the test for agreement when the verdicts answer different questions.
+For the second revision we change just line 4 of the block above
+to `B read nature number`. Comparing the two revisions, we now find
+“one nature” on both sides of B’s row. On the left B still asks
+about fusion. On the right B asks whether we can distinguish exactly
+one nature, `count(natures,one)`. The count of two now supplies the
+objection. Both verdicts are OPPOSED.
 
-Compared directly with the first transcript, B’s question has changed
-in both wording and formula. The old question appears as a deletion
-and the new one as an insertion.
+The label `meaning changed (same wording)` tells us why the
+identical verdicts can be misleading. On a **meaning** row the words
+let us pair the questions, but the formulas differ, so the program
+skips the comparison of verdicts and grounds. Here an empty
+`changes` list says nothing about agreement.
+
+If we compare the first transcript directly with the second revision,
+we lose even the common wording. With neither formula nor wording
+to connect B’s questions, the old one appears as a deletion and the
+new one as an insertion.
 
 ## Change one reading or one source
 
-What would make an answer change while the question stayed fixed?
-In [case 07](../../sources/07-wills/dialogue.txt), “one will” gets
-AMBIGUOUS, OPPOSED, OPEN and SUPPORTED at lines 3, 5, 11 and 14.
-A and B share Constantinople III (`681`) to see what difference a
-reading makes. The [local mapping](../../sources/07-wills/case.json) of
-“Exposition, natural volitions and action” counts two natural wills.
-That settles A’s question about natural faculties. Two such wills
-rule out just one. B asks whether the acting subject has one personal
-will. Neither that claim nor its denial follows from these clauses
-and rules, so B gets OPEN.
+To see what a change of evidence can do, we need two questions
+with the same formula. In [case 07](../../sources/07-wills/dialogue.txt),
+“one will” gets AMBIGUOUS, OPPOSED, OPEN, and SUPPORTED at lines 3,
+5, 11, and 14. Only the last two replies answer the same claim.
 
-B keeps the reading chosen at line 10. The replay viewer shows B
-adding the Cairo agreement (`2014`) at line 13. The timeline shows
-that B can already prove the claim then, before asking again at 14.
-Cairo’s “§8, natural faculties and personal will” grants one personal
-will. Reading that count back into the council would erase the
-difference between B’s answers. The
-[edition links](../../sources/07-wills/README.md) identify both sources.
+A and B share Constantinople III (`681`) so that we can vary the
+reading while keeping the evidence fixed. At line 3 A has yet to
+say what kind of will to count. By line 5 A is counting natural
+faculties. The [local mapping](../../sources/07-wills/case.json) of
+“Exposition, natural volitions and action” counts two natural wills.
+Two such wills rule out just one. At line 11 B asks whether the
+acting subject has one personal will. Neither that claim nor its
+denial follows from these clauses and rules, so B gets OPEN.
+
+B keeps the personal reading chosen at line 10. The replay viewer
+shows B adding the Cairo agreement (`2014`) at line 13. The local
+mapping of Cairo’s “§8, natural faculties and personal will” grants
+one personal will. That is why the timeline shows B can already
+prove the claim at 13, before asking again at 14. Reading that count
+back into the council would erase the difference between B’s answers.
+The [edition links](../../sources/07-wills/README.md) identify both sources.
 Neither external edition was consulted.
 
-Removing Cairo from a copy of the transcript costs B that proof.
-For A we can try a subtler change. Since Cairo also counts two
-natural wills, substituting it for the council leaves
-the objection intact. Only `grounds` changes on that **typed** row
-because the same inference now cites a different passage.
+We can isolate Cairo’s contribution by comparing the transcript
+with a copy in which `B uses none` replaces `B uses 2014` at line 13.
+B’s answer at line 11 stays OPEN. At line 14 it goes from SUPPORTED
+to OPEN. This time the question stays the same and B loses the
+proof, so the **typed** row records both `verdict` and `grounds`
+in `changes`.
+
+For A’s question about natural wills we can change the grounds
+alone. If we substitute Cairo for the council, we can still infer
+from two natural wills that there cannot be just one. A’s answer
+remains OPPOSED, but the proof now cites §8 for the count of two.
+Only `grounds` changes on that **typed** row.
 
 ## Compare two dialogue transcripts offline
 
@@ -134,9 +166,9 @@ invalid sequence’s start both count from 1 at the beginning of the
 file. Python’s `str.splitlines()` counts CRLF as one break and
 recognizes Unicode line separators.
 
-Each replay starts without documents, commitments, readings or open
+Each replay starts without documents, commitments, readings, or open
 suppositions. `Session.turn` processes every physical line, but only
-explicit `?` moves get rows. Commitments, reports, rule attempts and
+explicit `?` moves get rows. Commitments, reports, rule attempts, and
 clash checks supply no questions.
 
 In either output mode the first decoding failure or rejected command
@@ -152,6 +184,10 @@ compare them from the repository root.
 ```sh
 python3.12 -B -m casaubon.dialogue_diff left.txt right.txt
 ```
+
+To compare the two revisions, use the second block as `left.txt`
+and a copy with `B read nature number` on line 4 as `right.txt`.
+Run the same command again.
 
 The Python interface takes one string per physical line. In this
 reduction of case 07, switching A to the personal reading gives a
@@ -245,7 +281,7 @@ files stay independent.
   (the claim with its affirmation or denial) can match across reordering
   or a switch from phrase to formula.
 * **meaning** pairs remaining typed questions by wording, ignoring
-  comments, case and whitespace runs. Unpaired typed questions give
+  comments, case, and whitespace runs. Unpaired typed questions give
   **deletion** on the left and **insertion** on the right.
 * AMBIGUOUS and ILL-TYPED questions stay in separate **diagnostic**
   rows on each side. Comparing case 07 with itself thus gives ten
@@ -260,20 +296,20 @@ cannot tell us where the edit occurred.
 
 Open `push` line numbers record scope without constraining matches.
 In [case 10](../../sources/10-premises/dialogue.txt) the pool asks four
-times whether Mary is Mother of God. Lines 6, 11, 13 and 16 yield
-OPEN, SUPPORTED, BOTH and OPEN. The last answer returns to OPEN
+times whether Mary is Mother of God. Lines 6, 11, 13, and 16 yield
+OPEN, SUPPORTED, BOTH, and OPEN. The last answer returns to OPEN
 because `pop` removes the trial identity and denial. Later readings
 never rewrite saved questions.
 
 `compare(left, right, left_label="left", right_label="right")` returns the
 same list as `--json`. Labels identify errors in raised `ValueError`s.
-Each row has `kind`, `left`, `right` (null for an absent side) and `changes`.
+Each row has `kind`, `left`, `right` (null for an absent side), and `changes`.
 Only **typed** matches test verdict and grounds. Grounds compare the selected
 proof trees for both signs, including rule and document origins or local
 speaker. Local turn renumbering alone is ignored. Adding or losing a proof
 changes grounds too. Unused grants and alternative proofs do not count.
 The JSON fields `documents` and `local` give the effective context. Original
-question text, readings and proof turn numbers are retained.
+question text, readings, and proof turn numbers are retained.
 
 The tool keeps both question lists in memory and makes two matching passes,
 without searching for an optimal edit script or truncating results. It writes

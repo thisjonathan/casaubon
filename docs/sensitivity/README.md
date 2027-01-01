@@ -36,24 +36,32 @@ the council’s count of two natural wills.
 
 ## What survives either omission but disappears under both?
 
-Leo’s Letter 28 to Flavian shows why it matters whether we question
-a grant or a rule. In V, opening paragraph, the local Latin
+Can we cite Leo’s Letter 28 to Flavian for the claim that the Word
+suffered in his humanity? In the opening paragraph of section V,
+the local Latin excerpt
 [leo-cross](../../sources/catalog.json#L142-L154) has *crucifixus dicitur*,
 “is said to have been crucified” in the catalog gloss. The
 [reading of Leo28](../../sources/04-ephesus/README.md#god-suffered)
-takes Leo to attribute crucifixion to the Son, identifies the Son
-with the Word and takes the contrast with divinity to mean that
-he was crucified in his humanity. From `crucified(word,human)` the
-rule `cross` then yields `suffered(word,human)`.
+takes Leo to attribute crucifixion to the Son. We identify the Son
+with the Word and use Leo’s contrast with divinity to locate the
+crucifixion in his humanity. That gives us one grant,
+`crucified(word,human)`. From it the rule `cross` yields
+`suffered(word,human)`.
 
-Two readers could leave suffering OPEN for Leo alone. One **omits
-the rule** and can still cite Leo for the crucifixion. The other
-reads *dicitur* as mere report and **withdraws the grant**. This
-reader accepts the inference but lacks the evidence to use it.
-The [study of retractions](../retractions/README.md) follows that
-second choice. If instead Leo’s reference to suffering in the
-contrast counts as a direct assertion, suffering remains SUPPORTED
-even without `cross`.
+Two readers could leave suffering OPEN for Leo alone. We can tell
+their reasons apart by asking whether they can still cite Leo for
+the crucifixion. A reader who **omits the rule** can do so but
+declines to infer suffering from it. A reader who takes *dicitur*
+as mere report **withdraws the grant**. This reader accepts the
+inference but lacks the premise to use it. The
+[study of retractions](../retractions/README.md) follows that second
+choice.
+
+What if Leo’s reference to suffering in the contrast itself counts
+as a direct assertion? On that reading, suffering remains SUPPORTED
+even without `cross`. We can see the difference between a second
+argument and a direct assertion by keeping Leo’s single grant and
+bringing in two works of Cyril.
 
 In [Cyril’s second letter](../../sources/04-ephesus/case.json#L7-L19)
 (`431`), “union and birth” identifies Mary’s child with the Word,
@@ -67,12 +75,12 @@ the Word in the required confession. The catalog gloss gives
 “having suffered in flesh and been crucified in flesh.” Taking
 “flesh” to mean his humanity gives us both claims directly.
 
-Pool the grants of Leo28 and 431 and we have two independent arguments
-for the Word’s human suffering. Either can stand alone, so omitting
-either rule preserves all 15 signed conclusions (affirmations and
-denials counted separately). Omit both and 14 remain. Only the Word’s
-human suffering moves from SUPPORTED to OPEN. Adding Cyril12 preserves
-all 15 even then, because we can quote the confession itself.
+Pooling the grants of Leo28 and 431 gives us two independent arguments
+for the Word’s human suffering. Omitting either `cross` or `passion`
+preserves all 15 signed conclusions (affirmations and denials counted
+separately). With both rules omitted, 14 remain. Only the
+Word’s human suffering moves from SUPPORTED to OPEN. Adding Cyril12
+preserves all 15 even then, because we can quote the confession itself.
 
 ### When can readers agree without sharing an argument?
 
@@ -251,10 +259,15 @@ agreement between speakers.
 
 ### Single and paired withdrawals
 
-Compare `remaining` for Leo alone, Leo with Cyril’s second letter,
-and the anathema alone. The origins lead back to the transcription at
-[sources/catalog.json#142](../../sources/catalog.json#L142) and the
-grants in [sources/04-ephesus/case.json](../../sources/04-ephesus/case.json).
+What grounds remain for saying that the Word suffered in his humanity
+if we set aside the inference from crucifixion? For each selection
+of documents, `analyze` starts with all the rules and keeps the grants
+fixed. The two labels in `rules` name the rules to omit in separate
+trials. The example prints only the trial without `cross`.
+
+The transcription at [sources/catalog.json#142](../../sources/catalog.json#L142)
+gives Leo’s wording. The grants for all three documents appear in
+[sources/04-ephesus/case.json](../../sources/04-ephesus/case.json).
 
 ```sh
 python3.12 -B - <<'PY'
@@ -271,8 +284,21 @@ for docs in [["Leo28"], ["Leo28", "431"], ["Cyril12"]]:
 PY
 ```
 
-Only losses requiring both omissions appear in `joint_only`.
-With Cyril12 the surviving direct step points to “Twelve Anathemas, 12”.
+With Leo alone, `lost` lists only `suffered(word,human)`. The verdict
+changes from `supported` to `open`, and `remaining` is empty for
+suffering. Leo’s grant of crucifixion still stands.
+
+The next two results both show `supported` before and after the
+omission, with an empty `lost` list. The difference lies in
+`remaining`. With Leo and Cyril’s second letter, it names `passion`
+and gives the two premises about Mary’s child. With the anathema
+alone, it points straight to “Twelve Anathemas, 12”.
+
+That difference tells us where omitting `passion` as well will
+matter. In the pool of Leo and the second letter, suffering appears
+in `joint_only` because it survives either omission alone and fails
+under both. When we add Cyril12 to that pool, `joint_only` is empty
+and the direct grant remains.
 
 ```sh
 python3.12 -B - <<'PY'

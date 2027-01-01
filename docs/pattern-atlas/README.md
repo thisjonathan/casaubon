@@ -1,9 +1,15 @@
 # Trace the fourth witness
 
-The creed of 381 says the Spirit proceeds from the Father. Draw an
-arrow from the Father to the Spirit and another to the Son to make
-a fork. Compare the first arrow with the last step of an imagined
-chain. If both end at `c`, do their sources share a name too?
+The creed of 381 says that the Spirit proceeds from the Father and
+that the Son is begotten of the Father. If we draw an arrow from
+the Father to each, we get a fork. We have chosen to use the same
+kind of arrow for procession and generation.
+
+Suppose we want to compare the Spirit’s origin with the last step
+of an imagined chain. We give both destinations the name `c`. Does
+the parallel extend to the source? In the atlas we can trace both
+arrows in one picture and see what it would take for the two
+sources to share a name.
 
 Choose a new filename in an existing directory on a filesystem that
 supports hard links. From the repository root, run
@@ -13,41 +19,61 @@ python3.12 -B -m casaubon.pattern_atlas --output patterns.html
 ```
 
 Open the UTF-8 file in a browser with JavaScript enabled. All twelve
-comparisons, diagrams and tables work without a network or server.
+comparisons, diagrams, and tables work without a network or server.
 
 ## Follow one pair
 
-Start with immediate arrows and the alignment `a, b, c`. Follow the
-gold highlights from **Fork** and **Chain** to **Product**. The Father
-(`a`) points to `c` in the fork and `b` points to `c` in the chain.
-Together they give `(a,b) → (c,c)`. Look for the names in brackets.
-Only `(a,a)`, `(b,b)` and `(c,c)` carry one.
+The atlas opens with immediate arrows and the alignment `a, b, c`.
+In **Fork** the letters stand for the Father, the Son, and the Spirit.
+In **Chain** they mark the beginning, middle, and end of the chain.
+Each position carries a name in brackets. In **Product** a pair
+gets a bracketed name exactly when both positions carry that name.
+For instance, `(c,c) [c]` pairs the Spirit with the
+end of the chain, fork first.
 
-Fold the product down as far as the names and arrows allow.
-The two solid arrows survive in **Core**. One runs
-from `(a,a)` to `(b,b)`. The other forces us to keep `(a,b)` because
-it alone points to `(c,c)`. Of the 9 vertices, 4 survive. The fourth
-records two answers to the same question without adding a person to
-the creed.
+Follow the arrows into `c` back to the two vertices marked in gold.
+In the fork we reach the Father (`a`), and in the chain we reach the
+middle position (`b`). Read the gold pair in **Product** the same way.
+The arrow `(a,b) → (c,c)` records both answers to “Who points to `c`?”
+Yet there are no brackets beside `(a,b)`. Only `(a,a)`, `(b,b)`, and
+`(c,c)` carry names, and none of them points to `(c,c)`.
 
-Keep an eye on `(a,b)` as you try two ways to get down to 3 vertices.
+The two solid arrows show what survives in **Core** when we fold
+the picture down as far as the names and arrows allow. The names
+fix both ends of the arrow from `(a,a)` to `(b,b)`. They also fix
+`(c,c)`, so we must keep a vertex that points to it. Only `(a,b)`
+does. That is why the status line reads **Unnamed witness retained**.
+Of the 9 vertices, 4 survive. The fourth gives us a way to say that
+both diagrams supply a source without adding a person to the creed.
+
+Two changes can bring the count down to 3 vertices. Watch the gold
+pair `(a,b)` in **Product** and its image in **Core** to see which
+change lets us dispense with the pair itself.
 
 1. Tab to **Arrows in each input** and press Down. Reachability counts
    the chain’s two steps as a shortcut from `a` to `c` before the arrows
    are paired. Now `(a,a)` points to `(c,c)`, so `(a,b)` folds onto `(a,a)`.
+   The status line reads **Folded**. The names stayed the same, but
+   we allowed the start of the chain to count as a source too.
 2. Press Up to restore immediate arrows, then Shift+Tab to the alignment.
    Use Up or Down to choose `b, a, c`. The entries give the chain positions
    for the fork names in order. In **Chain**, `b [a]` means position `b`
    carries the name `a`. This time `(a,b)` survives as `(a,b) [a]`.
-   The sources now share a name even though neither diagram gained an arrow.
+   Look for **Fixed name a**. The two immediate sources now share a
+   name even though neither diagram gained an arrow. The witness
+   itself is now one of the three named vertices.
 
 Tab to **Trace product vertex** or click a product node. The status line
 shows both projections (the two input positions) and the core image.
 Home and End choose the first and last options in each selector.
-Below the checker, **Directed edges** lists every arrow. Pick a dashed
-product arrow and look up both endpoints in the Image column of
-**Projections and retraction**, which lists all nine assignments.
-The two images give the solid arrow it folds onto.
+
+With the alignment `b, a, c` still in place, find the dashed arrow
+from `(a,a)` to `(b,b)` in **Product**. Below the checker, **Directed
+edges** lists every arrow and marks this one as folded. To see where
+it went, look up both ends in **Projections and retraction**, which
+lists all nine assignments. The Image column sends `(a,a)` to `(a,b)`
+and `(b,b)` to `(c,c)`. The two images give the solid arrow we just
+traced. This time it is the only arrow in the core.
 
 ## Check a custom map
 

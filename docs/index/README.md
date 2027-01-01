@@ -2,20 +2,25 @@
 
 **Does “one will” contradict the two wills of Constantinople III?**
 The council distinguishes Christ’s human will from his divine will.
-“One will” contradicts that count if we mean a natural faculty.
-What if we mean the will of the person who acts?
+If we mean a natural faculty of willing, “one will” contradicts
+the council’s count of two. What if we mean the will of the person
+who acts? To cite the council for one personal will, we would need
+to show how that count follows from the passages we have selected.
 
 ## Trace a question through its readings
 
-In the [offline index](#export-and-replay), use your viewer’s Find
-command for Constantinople III. Under **Documents**, the entry for
-`681` lists the [case 07 exchange](../../sources/07-wills/dialogue.txt#L2-L14)
-under **Used in**.
+In the [offline index](#export-and-replay) (`reference.md`), use your
+viewer’s Find command for Constantinople III. Under **Documents**,
+the council’s entry (`681`) lists two cases under **Used in**.
+Follow **07** to the [case 07 exchange](../../sources/07-wills/dialogue.txt#L2-L14).
+There, **Line 3** beside `A ? one will` opens all four occurrences
+of **one will** under **Questions** (`#ref-question-one-will-17d819837a7c`).
 
-A and B deliberately share the claims the editor takes directly from
-the council (its *grants*), but choose their readings independently.
-Select **Line 3** to see all four occurrences of **one will** under
-**Questions** (`#ref-question-one-will-17d819837a7c`).
+The editor assigns a set of premises, or *grants*, to the selected
+passages of the council. A and B deliberately share those premises
+but choose their readings independently. Lines 5 and 11 show
+what the choice of reading changes when the evidence stays the same.
+On lines 11 and 14 B keeps the reading fixed and varies the evidence.
 
 | Transcript line | Reading | Evidence available | Result |
 | --- | --- | --- | --- |
@@ -24,38 +29,53 @@ Select **Line 3** to see all four occurrences of **one will** under
 | 11 | B · `will=personal` → `count(personalwills,one)` | `681` | `OPEN` |
 | 14 | B · `will=personal` → `count(personalwills,one)` | `681`, `2014` | `SUPPORTED` |
 
-B’s change of answer might suggest a change of meaning. Yet both
-`will=personal` links lead to line 10, `B read will personal`.
+Both of B’s `will=personal` links lead to line 10, `B read will personal`.
 Follow `count(personalwills,one)` from line 11 to its **Signed claims**
-entry (`#ref-claim-affirm-count-personalwills-one`). The only passage
-under **Direct grants** is [Cairo §8, natural faculties and personal will](../../sources/07-wills/case.json#L34-L39).
+entry (`#ref-claim-affirm-count-personalwills-one`).
+Under **Direct grants** the only link leads to the local mapping of
+[Cairo §8, natural faculties and personal will](../../sources/07-wills/case.json#L34-L39).
+
 Why does the index point to Cairo while B’s question is still `OPEN`?
+The claim entry lists grants across the whole index. To see which
+documents B could use at the time, follow **Asked as** back to
+**one will** and compare **Active documents**. On line 11 B has
+only `681`. With the rules in use here, the selected clauses yield
+neither the personal count nor its denial. The first passage mapped
+under `681` does give us one acting subject, but inferring one personal
+will from that premise would require a rule Casaubon lacks. On line 14
+B also has the Cairo agreement (`2014`), and §8 alone supplies the proof.
 
-The claim entry covers the whole index. Return via **Asked as** to
-**one will** and compare **Active documents**. On line 11 B has only
-`681`, whose selected clauses yield neither the personal count nor
-its denial under the rules. B adds Cairo (`2014`) on line 13 of the
-[full transcript](../../sources/07-wills/dialogue.txt). Both documents
-are available on line 14, though §8 alone supplies the proof.
-The exchange ends with two pooled questions.
+The index groups the questions together and skips the move that
+changes B’s evidence. On line 13 of the [full transcript](../../sources/07-wills/dialogue.txt),
+`B uses 2014` adds Cairo for B alone. The HTML collection shows that
+move at `collection.html#case-07-line-13`, just above the proof on
+line 14. Only at the end of the exchange do A and B pool their
+premises for two questions.
 
-For A, `will=natural` leads to line 4. On line 5 follow **opposite**,
-`!count(naturalwills,one)`. No passage grants this denial directly.
-Both the [Exposition, natural volitions and action](../../sources/07-wills/case.json#L16-L21)
-and Cairo give `count(naturalwills,two)`. The [rule](../../casaubon/corpus.py#L94-L101)
-`naturalwillsTwoExcludesOne` rules out one natural will because the
-two counts concern the same thing. It says nothing about personal wills,
-so §8 can answer B without reversing A’s answer. Inferring one personal will from one
-acting subject would require a rule Casaubon lacks.
+Does Cairo’s answer to B conflict with the council’s answer to A?
+Back in the index, `will=natural` on line 5 leads to A’s choice on
+line 4. On the same question row, follow **opposite**,
+`!count(naturalwills,one)`, to see why A gets `OPPOSED`. No passage
+grants this denial directly. Under **Possible rules**, follow
+`count(naturalwills,two)` to see who grants the premise. Both the
+[Exposition, natural volitions and action](../../sources/07-wills/case.json#L16-L21)
+and Cairo §8 give that count. The [rule](../../casaubon/corpus.py#L94-L101)
+`naturalwillsTwoExcludesOne` rules out one natural will because
+the two counts concern the same thing. The rule says nothing
+about personal wills, so §8 can answer B without reversing A’s answer.
 
-The four occurrences of “one will” belong to the English dialogue.
-The index does not search full texts or linked editions. Since neither
-document has a catalog transcription or gloss, the [study of the two readings](../studies/07-wills.md)
-relies on [local summaries](../../sources/07-wills/README.md) and mappings.
+Can we quote either witness as saying “one will”? All four occurrences
+under **Questions** belong to the English dialogue. Your viewer’s Find
+command searches the exported page, including the catalog excerpts.
+It cannot search the full texts or follow links into external editions.
+Neither `681` nor `2014` has a catalog transcription or gloss.
+The [study of the two readings](../studies/07-wills.md)
+therefore relies on [local summaries](../../sources/07-wills/README.md) and mappings.
 
 ### When a speaker changes the reading
 
-Lucian makes the change we suspected in B. In [case 02](../../sources/02-hypostasis/dialogue.txt#L2-L15)
+B keeps the meaning of “will” fixed while the evidence changes.
+Lucian does the reverse. In [case 02](../../sources/02-hypostasis/dialogue.txt#L2-L15)
 he keeps `362` throughout. Under a temporary supposition he asks about
 one *hypostasis* on line 13, counting persons. The [local mapping of the
 Tomus §§5–6](../../sources/02-hypostasis/case.json#L8-L12) gives three,
@@ -191,8 +211,8 @@ The entry for `381` links to its definition in case 03 and use in 03
 and 09. Case 10 has no documents. Case 11 reuses earlier ones.
 
 **Transcript uses** includes every selection during a fresh replay,
-even temporary ones without a question, supplements and the expansion
-of `seven`. Comments, notes, reports and local assertions add none.
+even temporary ones without a question, supplements, and the expansion
+of `seven`. Comments, notes, reports, and local assertions add none.
 **Active documents** lists the shared selection and the named speakers’
 supplements once per key in sorted order. After `pop` the previous
 selections apply again. Neither list tells us which premises a proof used.
@@ -204,14 +224,18 @@ original question with spacing folded. **Line** returns to the group.
 **Readings** lists the alternatives. Each row shows only the choice in force.
 `AMBIGUOUS` and `ILL-TYPED` give no judgment or document list.
 
-The HTML collection displays every nonblank line, including commitments,
-reports and rule requests omitted from **Questions**. Its **Claims**
-cards cover grants, single-document conclusions and questions judged
-during replay. A’s question on line 5 of case 07 therefore earns
-`count(naturalwills,one)` a card. The index reserves **Signed claims**
-for direct grants and rule conclusions, so only the denial gets a link
-on that row. All other formulas, including premises outside those
-groups, remain plain code.
+To see what happened between questions, use the HTML collection.
+It displays every nonblank transcript line, including commitments,
+reports, and rule requests omitted from **Questions**. Its **Claims**
+cards cover direct grants, single-document conclusions, and claims
+judged during replay. A’s question on line 5 of case 07 therefore
+earns `count(naturalwills,one)` a card even though A gets `OPPOSED`.
+
+In the index, **Signed claims** includes only direct grants and rule
+conclusions. No passage grants one natural will and no rule concludes
+it, so the formula on line 5 appears as plain code. Its denial gets
+a link because a rule concludes it. The same restriction applies
+to formulas that appear only as premises.
 
 **Multiple speakers** counts distinct names within a case. A **pooled**
 question combines their premises for one turn. In [case 10](../../sources/10-premises/dialogue.txt),
@@ -223,13 +247,13 @@ instead would keep only what each could reach independently.
 
 ### Fragment identifiers
 
-* Case numbers, case-sensitive document keys, excerpt IDs and signed predicate
+* Case numbers, case-sensitive document keys, excerpt IDs, and signed predicate
   heads give `#ref-case-09`, `#ref-doc-381`, `#ref-excerpt-constantinople-spirit`
   and `#ref-predicate-deny-created`, for example.
-* Claim fragments join `affirm` or `deny`, the predicate and ordered arguments
+* Claim fragments join `affirm` or `deny`, the predicate, and ordered arguments
   with hyphens, as in `#ref-claim-deny-count-naturalwills-one`. Locator edits
   leave them intact.
-* Passage fragments join `ref-passage`, the document key, a slug and the first
+* Passage fragments join `ref-passage`, the document key, a slug, and the first
   twelve hex digits of the SHA-256 digest of the exact UTF-8 registry locator.
   The slug lowercases the locator, replaces runs outside `[a-z0-9]` with
   hyphens, trims edge hyphens and takes the first 48 characters, falling back
@@ -243,7 +267,7 @@ instead would keep only what each could reach independently.
 
 Duplicate targets and unresolved links stop generation before output.
 The offline tests check links, grants, rule applicability, transcript
-selections, escaping and deterministic output.
+selections, escaping, and deterministic output.
 
 ```sh
 python3 -B -m unittest tests.test_source_index tests.test_reader_index tests.test_case_links
@@ -251,5 +275,5 @@ python3 -B -m unittest tests.test_guide_index
 ```
 
 [Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes).
-The index listings, external editions and historical attributions lie
+The index listings, external editions, and historical attributions lie
 outside that check.

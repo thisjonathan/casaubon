@@ -727,13 +727,13 @@ means this reason yields no prediction. Others remain possible.
 | Irrational animal | — | Predicts a role |
 | Plant | — | Predicts a role |
 
-Whether to expect **any subordinate work on an irrational animal**
-already [separates the explanations](../research/observations.md#what-does-a-collection-let-us-observe)
-before we specify the work. Only mortality warrants the prediction.
-Why keep the plant when it gives exactly the same answers? Philo’s
-comparison in *Creation* §72 gives us reason to consider a single
-maker of the other animals. Extending that comparison to plants would
-require a further argument.
+Of the two reasons, only mortality leads us to expect **any subordinate
+work on an irrational animal**. That [separates the explanations](../research/observations.md#what-does-a-collection-let-us-observe)
+before we specify the task. The last two rows agree in their
+predictions but differ in the evidence we can bring to bear. Philo’s
+comparison in *Creation* §72 suggests a single maker for the other
+animals. Extending that comparison to plants would require a further
+argument.
 
 ### What would rule out help with a plant?
 
@@ -1249,34 +1249,31 @@ we would need evidence that he invoked consultation in 8.9 itself.
 
 ### Why answer with the descent?
 
-What Samlai and *Sanhedrin* do share at creation is a choice of
-verse. Follow *Sanhedrin* 38b to [Babel](babel.md#which-verb-does-the-reader-choose)
-and the obvious way to repeat that choice would be to answer “let
-us descend” in Genesis 11:7 with “he scattered” in 11:8. Again the
-next verse would give God a singular verb. Why reach back instead
-to “he descended” in 11:5?
+Samlai and *Sanhedrin* 38b both answer Genesis 1:26 with 1:27.
+Can we predict which singular *Sanhedrin* cites at creation and
+[which it cites at Babel](babel.md#which-verb-does-the-reader-choose)? In answer to “let
+us descend” in Genesis 11:7, *Sanhedrin* passes over “he scattered”
+in 11:8 and reaches back to “he descended” in 11:5.
 
-A singular within two verses on either side covers both citations
-and the scattering too. To predict the choice we must accept “he
-created” in 1:27 and pass over “he scattered” in 11:8. Yet each comes
-one verse later, counts as nearby and changes the opening verb of
-the invitation in our English glosses. By the [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions),
-any decision based on those three clues alone must treat them alike.
+Yet “he created” in 1:27 and “he scattered” in 11:8 both come one verse
+after the invitation, well within our limit of two verses on either
+side. Both change the opening verb in our English glosses. If we judge
+each verse in isolation by direction, nearness, and repetition,
+[we must treat the two alike](../research/theory.md#how-much-must-accompany-the-conclusions).
 
-What distinguishes the scattering is [the alternative](../../casaubon/plurals.py).
-At Babel another singular repeats the opening verb of the invitation.
-Suppose we keep all such matches, falling back on the whole list
-where none matches. At creation nothing repeats *make*, so “he
-created” survives by default. Remove the descent and the scattering
-would survive on exactly the same terms.
+We can, however, [compare the alternatives within each story](../../casaubon/plurals.py).
+Suppose we keep every singular that repeats the opening verb and,
+if none does, keep all the candidates. At creation our only candidate,
+“he created”, survives despite the change from *make* to *create*.
+At Babel the descent repeats *descend* and displaces the scattering.
+Without the descent, the scattering too would survive by default.
 
-This [editorial preference](../../tests/test_warrant_plural_13.py)
-recovers both citations without using either to make the prediction.
-A missing citation, as for Samlai at Babel, leaves us no choice to
-check it against. Even where a reader quotes only one verse, both
-may have seemed persuasive. Losing the gloss of 11:8 instead would
-leave the choice of 11:5 clear but prevent us from deciding whether
-the descent wins outright or ties with the scattering.
+This [editorial preference predicts both citations](../../tests/test_warrant_plural_13.py)
+without telling us whether the rabbis also found the scattering
+persuasive. For Samlai at Babel we lack a citation against which
+to check the prediction. If instead we lost the gloss of 11:8,
+we would still know that *Sanhedrin* cites 11:5 but could no
+longer tell whether our preference predicts a tie.
 
 Why privilege the opening verb? The invitation continues, “let us
 confound”. [Add “he confounded” in 11:9](../../tests/test_warrant_plural_9.py)
@@ -1318,12 +1315,10 @@ In the offline text of `marcellus 1.4.54` the invitations occupy
 `[28:85]` and `[331:388]` within a single quotation `[0:441]`.
 Both precede the singular `[407:439]`, but only the second follows
 the conditional opening at character 204. In the sculptor’s workshop
-the human product distinguished Scripture from the artist’s speech.
-Here even the complete biblical wording leaves the two uses
-indistinguishable. The same [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions)
-explains both results. A report that describes two occurrences alike
-cannot tell us which belongs to the reply. For this pair it suffices
-to keep track of where the challenge begins.
+the mention of a human being distinguished Scripture from the
+artist’s speech. Here even the complete biblical wording is the
+same. To [tell the two uses apart](../research/theory.md#how-much-must-accompany-the-conclusions)
+we need only ask whether the challenge has begun.
 
 There is a good reason to hear the visitors’ question here too.
 In [§§39–40](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L525-L529)
@@ -1842,11 +1837,11 @@ Neither it nor the Greek was consulted here.
 
 ### What does the assignment tell us on its own?
 
-The uninvited helper at Babel was our invention. Where could we
-find an interpreter who actually gives someone else a task? Rav
-Huna’s angels deliberate, and the Word in *Against Marcellus*
-2.2.37 goes further still, fashioning the human alongside the
-Father. Yet neither account specifies a task entrusted to another.
+Our uninvited helper at Babel was an invention. Even where a
+writer names a second participant, what evidence do we have of
+an assignment? Rav Huna’s angels deliberate. In *Against Marcellus*
+2.2.37 the Word even fashions the human alongside the Father.
+Neither account specifies a task entrusted to another.
 
 The [local model](../../casaubon/plurals.py) records whom a speaker
 addresses on each occasion, leaving the wider audience unspecified.
@@ -1856,18 +1851,19 @@ and a maker with a product. The Word’s work alongside the Father
 requires a further entry, since two makers contributing different
 parts to one whole need never perform the same operation.
 
-Cyril denies that the maker needs outside helpers, but he also
-rejects their recruitment. To [compare](../../tests/test_warrant_agency.py)
-two reports of delegation we have to return to Philo.
+Cyril rejects both the recruitment of outside helpers and the
+claim that the maker needs them. Philo lets us [compare two
+passages in which the powers receive work](../../tests/test_warrant_agency.py).
+In *Flight* §§68–72 they make the mortal part of the soul.
+Whether God needs them remains open. In *Confusion* §175 the
+Father entrusts work to the powers even as Philo expressly denies
+that the Father needs help to make anything.
 
-In *Flight* §§68–72 the powers receive the mortal part of the soul
-to make. Whether God needs them remains open. In *Confusion* §175
-the Father entrusts work to the powers even as Philo expressly
-denies that the Father needs help to make anything.
-Omit that denial and the assignment reads exactly as before, but
-the question of need reopens. By the [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions),
-it suffices here to record whether the denial covers the assigned
-work. The calculation checks that the principal, recipient and task
+If we omit the denial from our account of §175, the assignment
+stands and the question of need reopens. [One detail distinguishes
+the two accounts](../research/theory.md#how-much-must-accompany-the-conclusions).
+Does the record include a denial of need for the assigned work?
+The calculation checks that the principal, recipient, and task
 match. The judgment that “anything” covers this task is ours.
 
 The chronology limits what these parallels can show.

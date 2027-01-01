@@ -11,9 +11,11 @@ the narrator says *παντα*, “all”?
 
 Neither Athanasius nor Gregory repeats the clause verbatim as it
 stands in the [local Westcott and Hort text of 1881](../../sources/_texts/README.md).
-Both give “him” a name, the Word or the Son. For Athanasius the
-difficulty is whether the Word himself can be one of the things
-made through him.
+Both give “him” a name, the Word or the Son. Athanasius argues
+that the Word cannot be among the things made precisely because
+they all came into being through him. We can see where that
+argument stops by trying it with the Spirit. Gregory turns to
+John’s verb to decide which things to count.
 
 ## Who stands outside “all”?
 
@@ -35,10 +37,13 @@ would have to say *διʼ ἑαυτοῦ γεγονέναι* (“to have come in
 through himself”) or find someone else through whom the Word came
 to be. Athanasius finds both answers absurd.
 
-Put the **Spirit** among the things made through the Son and the
-difficulty vanishes. The maker and the thing made are already
-distinct. An objector can therefore grant Athanasius his conclusion
-about the Word and still appeal to the same verse against the Spirit.
+If we count the **Spirit** among the things made, we can answer
+Athanasius’s question without either difficulty. The Spirit would
+have come into being through the Son. Since the Son is distinct
+from the Spirit, we need neither suppose that the Spirit came
+into being through himself nor look for a second Word.
+An objector can therefore grant Athanasius his conclusion about
+the Word and still appeal to the same verse against the Spirit.
 
 In [Oration 31 §12](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1119-L1153)
 Gregory anticipates just this use of the verse. Mason’s footnote
@@ -47,49 +52,64 @@ hearing said. After
 *πάντα διὰ τοῦ υἱοῦ* come two infinitives, *γεγονέναι λέγεσθαι*,
 so that the whole phrase reads
 “that all things are said to have come into being through the Son.”
-Only in the phrase that follows does Gregory bring the Spirit into
-the objection, as if the Holy Spirit too were one of those things.
-John’s clause leaves that step to the reader.
-We have only Gregory’s account of the objection, no independent
-record here of an opponent’s words.
 
-If “all” includes everything without exception, the Spirit must
-have come into being through the Son. But so must the Father.
-Gregory counts on his hearer to reject that consequence,
+Gregory can accept that much. Only in the next phrase does he
+mention the Holy Spirit, and there he is describing how an
+objector reads the verse, as if the Spirit too were one of those
+things. John’s clause never names the Spirit. We have only
+Gregory’s account of the objection, no independent record here
+of an opponent’s words.
+
+Could the objector justify including the Spirit simply by pointing
+to the word “all”? If it includes everything without exception,
+the Spirit must have come into being through the Son. But so must
+the Father. Gregory counts on his hearer to reject that consequence,
 *οὐδὲ γὰρ ὁ πατήρ* (“for neither is the Father [included]”).
 The hearer could grant him the exception and still count the Spirit
-among the things made. The example of the Father shows only that
-“all” alone cannot decide whom to include.
+among the things made. Once we agree that “all” has a limit, we
+still need a reason to draw it in one place rather than another.
 
 Gregory finds the limit in the verb. In the first clause of John 1:3,
 *came into being* is what the narrator says of all things. In
 Gregory’s explanation, *πάντα γὰρ ὅσα γέγονεν*
 (“for all things that have come into being”), the verb now falls
 within a relative clause that tells us which things to count.
-On this reading, John tells us **through whom** all creatures came
-into being. Before applying the verse to the Spirit, the objector
-must show **that the Spirit came into being**. That was the very
-point the verse was meant to prove.
 
-Gregory insists on this order with *δείξας οὖν ὅτι γέγονε*
-(“having shown, then, that it came into being”). Only then may
-the hearer count the Spirit among creatures. Mason’s apparatus
-records *δεῖξον* (“show”) for *δείξας* in df. The imperative would
+The objector starts by including the Spirit and infers that the
+Spirit came into being. Gregory reverses the order. On his reading,
+John tells us **through whom** all creatures came into being.
+To count the Spirit among them, the objector must first show
+**that the Spirit came into being**. An appeal to the verse for
+that proof would assume the very point at issue.
+
+We can hear that order in Gregory’s challenge to the objector.
+He begins with *δείξας οὖν ὅτι γέγονε*
+(“having shown, then, that it came into being”). Only then does
+he invite the objector to count the Spirit among creatures. Mason’s
+apparatus records *δεῖξον* (“show”) for *δείξας* in df. The imperative would
 make the challenge more direct. Either way the proof must come first.
 
-Gregory can therefore concede the Son’s agency without conceding
-that the Spirit is a creature. Nor would the failure of the objection
-prove that the Spirit is uncreated. Gregory’s closing contrast between
-a fellow servant and one who shares equal honour gives us good
-reason to think he excludes the Spirit from the ranks of creatures.
+That is why Gregory can say *if*. If the Spirit came into being,
+Gregory agrees that it was through Christ. If the Spirit never
+came into being, the Spirit falls outside the scope of the verse.
+The failure of the objection alone cannot prove that the Spirit
+is uncreated. Gregory’s closing contrast between a fellow servant
+and one who shares equal honour gives us good reason to think
+he excludes the Spirit from the ranks of creatures.
 His positive case for [the Spirit’s rank](spirit-names.md) takes us
 beyond the Gospel quotation.
 
 ## What would an editor have to supply?
 
-In Casaubon a reader can accept the objector’s conclusion that the
-Spirit was created. To see what the reader contributes, begin with
-a separate witness. In the
+Casaubon can record the claim that the Spirit was created. It cannot
+express coming into being through someone, so it cannot reproduce
+Athanasius’s dilemma or Gregory’s restriction of “all”. We can
+still ask what difference it makes to accept the objector’s
+conclusion as a premise. We begin with a separate witness, the
+creed of 381, because its clauses let us ask the same question
+about the Word and the Spirit.
+
+In the
 [mapping of Constantinople I, document `381`](../../sources/03-constantinople/case.json#L4-L19),
 the editor records a direct denial that the Word was created, so
 `created(word)` is `OPPOSED`. The Spirit clause says that the Spirit
@@ -101,13 +121,10 @@ the rules in use.
 Every [derivation](../../agda/Closure.agda#L19-L22) ends with a premise
 accepted directly or with a rule, and no
 [registered rule](../../casaubon/corpus.py#L62-L105) affirms or denies
-that anyone was created. When the reader adds `created(spirit)`
-and the answer becomes `SUPPORTED`, its sole source is therefore
-the reader’s commitment. What the objector hoped to derive from
-John now stands as a premise, precisely the one Gregory asks the
-objector to prove. Casaubon cannot express coming into being through
-someone, so it cannot reproduce Athanasius’s dilemma or Gregory’s
-restriction of “all”.
+that anyone was created. If we keep the same clauses of the creed
+and add `created(spirit)`, the answer becomes `SUPPORTED`. We can
+trace that answer to our own commitment alone. We have supplied
+as a premise precisely what Gregory asks the objector to prove.
 
 ## Reading offline
 
@@ -123,7 +140,7 @@ and the parallel establishes no borrowing.
 
 The offline reader omits the editors’ notes. Neither key supplies a
 premise. In the separate hypothetical dialogue A starts with no
-documents, commitments or chosen readings. A selects the creed
+documents, commitments, or chosen readings. A selects the creed
 and then adopts the objection. The `+` line reports the
 answer before adding the premise.
 

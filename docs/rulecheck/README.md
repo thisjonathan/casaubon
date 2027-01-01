@@ -1,10 +1,31 @@
 # Trace the rules behind one signed question
 
-Leo and Cyril both speak of the Word’s crucifixion. Must we infer
-from it that the Word suffered in the flesh?
+In Leo’s Letter 28 to Flavian (V, opening paragraph), the Son
+of God “is said to have been crucified and buried”.
+Cyril of Alexandria asks his readers to confess that
+“the Word of God suffered in the flesh and was crucified in the
+flesh” (Twelve Anathemas, 12).
+If we cite each passage separately for the Word’s suffering in the
+flesh, how much of the argument must we supply ourselves?
 
-From the repository root, compare the possible routes in [case 04](../../sources/04-ephesus/README.md#god-suffered)
-with the proof each `source` command selects.
+On the [reading in case 04](../../sources/04-ephesus/README.md#god-suffered),
+we identify the Son of God with the Word. Leo goes on to contrast
+human weakness with divinity. We use his reference to suffering
+there only to identify the respect in which the Word was crucified.
+In the [local mappings](../../sources/04-ephesus/case.json) our
+only starting claim, or *grant*, for Leo is that the Word was
+crucified in his humanity. In Cyril’s confession we take “in the flesh”
+to qualify both events in that same respect, so we grant both
+suffering and crucifixion.
+
+The rule `cross` lets us infer suffering from crucifixion. To see
+whether we need it, we first trace the possible arguments for
+`suffered(word,human)`, the claim that the Word suffered in his
+humanity. We can then ask which arguments each passage supports
+and what survives if we withhold `cross`.
+
+From the repository root, run the loop to see the rules, then the
+two `source` commands to see one proof for each passage.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -25,31 +46,44 @@ python3.12 -B -m casaubon source Leo28 'suffered(word,human)'
 python3.12 -B -m casaubon source Cyril12 'suffered(word,human)'
 ```
 
-The loop prints the conclusion to the left of `<-` and the rule,
-premises and reason to the right.
-`cross` needs only the Word’s crucifixion in his humanity. The
-alternative, `passion`, needs **both** the child’s suffering in his
-humanity and his identity with the Word. The three `leaves` are claims
-no rule supplies. Neither argument needs all three.
+The loop prints the same conclusion to the left of `<-` twice.
+To the right of each arrow are the rule, its premises, and the
+reason for the inference. The two lines offer **alternative**
+arguments. For `cross` we need only `crucified(word,human)`.
+For `passion` we need **both** the identification of Mary’s child
+with the Word and the child’s suffering in his humanity. All three
+premises appear together in `leaves` because no rule supplies them.
+Neither argument requires all three.
 
 Both `source` commands report `SUPPORTED` with all rules available.
-The sensitivity guide tests necessity by **withholding `cross` while
-keeping each passage’s starting claims fixed**. The [local mappings](../../sources/04-ephesus/case.json)
-show why the answers then diverge.
+In the proof for `Leo28`, the line beginning `suffered(word,human)  ←  cross`
+names the inference. The indented line beneath it traces the premise
+`crucified(word,human)` back to Leo’s opening paragraph. For
+`Cyril12`, the line beginning `suffered(word,human)  ←  Cyril12` takes us
+straight to the first clause of the confession. The proof stops
+there even though `cross` could also give us the same conclusion.
 
-`Leo28` (Letter 28, V, opening paragraph) grants only crucifixion.
-Without `cross`, suffering becomes `OPEN` in this fragment because
-Leo’s excerpt supplies neither premise of `passion`. Reading “is said”
-as mere report would also leave it open by withholding the grant
-even with `cross` available.
+Seeing `cross` in Leo’s proof tells us how one argument works.
+To find out whether **every** argument from Leo’s grant needs it,
+the sensitivity guide makes a separate comparison. We keep each
+passage’s grants fixed and withhold only `cross`. Leo’s sole grant,
+crucifixion, supplies neither premise of `passion`. The answer for
+`Leo28` becomes `OPEN` because neither suffering nor its denial
+follows in this fragment. For `Cyril12` the direct grant survives,
+so the answer remains `SUPPORTED`. We would get the same result
+for Leo if we counted his reference to suffering as a separate
+assertion of it.
 
-`Cyril12` (Twelve Anathemas, 12) grants both suffering and crucifixion.
-Although `cross` applies here too, the proof cites suffering directly
-from the first clause. It survives the omission.
+A reader who takes Leo’s “is said” as mere report can reach
+`OPEN` by a different route, even with `cross` available.
+We can tell the two reasons for `OPEN` apart by asking about
+crucifixion itself. Withholding the rule leaves us free to cite
+Leo for it. On the report reading we have withdrawn the very
+premise that would let us do so.
 
 ## Contract and limits
 
-* `validate_rules`, `dependencies` and `diagnose_rules` require a
+* `validate_rules`, `dependencies`, and `diagnose_rules` require a
   `collections.abc.Mapping` from labels to rule records. An iterator
   of labels or any other nonmapping raises `ValueError` with
   `rules must be a mapping` before label or query checks.
@@ -74,17 +108,29 @@ no certificate. See [provenance](../provenance/README.md) for enabled
 proofs and [Agda coverage](../../agda/README.md#what-the-check-establishes)
 for emitted contexts.
 
-For `theotokos(mary)` (Mother of God), follow `title` back to
-`born(word,mary,human)` and `god(word)`. Look up that birth as a
-conclusion in turn. From the child’s human birth and his identity
-with the Word, `birth` gives the Word’s human birth in layer 1.
-Since the Word is God, `title` gives Mary’s title in layer 2.
+For suffering, both rules lead straight back to leaves. For
+`theotokos(mary)`, the claim that Mary is Mother of God, one
+premise is itself a conclusion. In `dependencies(RULES, "theotokos(mary)").routes`,
+the entry for `theotokos(mary)` gives the two premises of `title`,
+`born(word,mary,human)` and `god(word)`. Looking up
+`born(word,mary,human)` takes us back one more step to `birth`.
+
+Read forwards, the chain begins with three claims in layer 0.
+Mary bore the child in his humanity, the Word is God, and the
+child is the Word. From the birth and the identity, `birth` gives
+the Word’s human birth in layer 1. The rule `title` combines that conclusion
+with `god(word)` from layer 0 to give Mary’s title in layer 2.
 
 ## Audit all rules without changing them
 
+Suppose a single rule required all the premises of both `birth`
+and `title`. It would ask us to supply the Word’s human birth
+even though we could already infer it from two other premises.
+The audit lets us distinguish recovering that premise from finding
+another way to reach the title.
+
 From the repository root, audit the shared rules, then a copy with
-`trial` added. This hypothetical rule requires the premises of both
-`birth` and `title` to reach Mary’s title.
+this hypothetical rule added under the label `trial`.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -112,7 +158,7 @@ Each `RuleAudit` dictionary answers a separate question.
   The 61 rules have 26 shared bodies. To identify duplicate
   implications, compare conclusions.
   In [case 13](../../sources/13-procession/README.md), `jointfather`,
-  `jointnotsole` and `jointson` deliberately draw different conclusions
+  `jointnotsole`, and `jointson` deliberately draw different conclusions
   from one premise. Repetition inside a rule still fails validation.
 * `redundant_premises[label, premise]` shows how to recover one
   premise from the rest. In `trial`, `birth` restores `born(word,mary,human)`.

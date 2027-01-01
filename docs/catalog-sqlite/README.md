@@ -1,18 +1,28 @@
 # Query a local catalog snapshot
 
-Cyril and Leo both give us grounds for saying that the Word of God
-suffered in the flesh. Can we cite both authors for saying so directly?
+Cyril asks his readers to confess that the Word of God suffered in
+the flesh and was crucified in the flesh. Leo speaks of the crucifixion.
+If crucifixion entails suffering, we can cite both passages in support
+of the claim that the Word suffered. Can we cite both for saying so
+directly?
 
-Use the live [catalog](../catalog/README.md) to search the current
-checkout without regard to accents or to see the words around a match.
-Save a SQLite snapshot to trace links both ways on a fixed copy, from
-Cyril’s words to the claims the editor accepts as premises (*grants*)
-and from Nicaea’s grants back to the words.
+The live [catalog](../catalog/README.md) lets us search the current
+checkout without regard to accents, read the words around a match,
+and compare what the editor takes as premises (*grants*) with what
+follows from them. If we want to return to the same evidence after
+the catalog or rules change, we can save a SQLite snapshot. It preserves
+the excerpts, the links to grants, and the rules together.
+
+We first follow those links from Cyril’s and Leo’s words to the grants
+to see where the inference enters. At Nicaea we follow them back from
+the grants to the words. Two wordings of the same clause lead back
+to one grant, yet another grant from that clause has no link to either
+wording.
 
 Choose a **new** filename in an existing writable directory with
 same-directory hard link support. Run from the repository root with
 Python 3.10+ and the standard `sqlite3` module. No server, network,
-SQLite shell or installation is needed.
+SQLite shell, or installation is needed.
 
 ```sh
 python3.12 -B -m casaubon.catalog_sqlite catalog.sqlite
@@ -22,22 +32,26 @@ In Python, use `from casaubon.catalog_sqlite import export` followed by
 `export("catalog.sqlite")`. Run only one export per filename. The exporter
 validates the [catalog](../../sources/catalog.json) and typed
 [registry](../../casaubon/registry.py), enables foreign keys, checks
-references and closes the database before creating the final name.
+references, and closes the database before creating the final name.
 An existing file or symlink causes an error. Choose another name to refresh.
 
-Paths for the command, `export` and `readonly` must end in a filename.
+Paths for the command, `export`, and `readonly` must end in a filename.
 All three reject `catalog.sqlite/` and `catalog.sqlite/.` before creating
 or opening a file. Pass the original string to check its spelling, since
 a Python `Path` already discards those endings.
 
 ## Does Cyril need an inference to affirm suffering?
 
-Compare παθόντα (having suffered) in [Cyril’s twelfth anathema](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
-with Leo’s *crucifixus* (crucified). `PHRASE` searches only the
-transcription for an exact, case-sensitive substring in the given
-language. An empty substring selects every excerpt in that language.
-The `source` commands question each document separately in the current
-checkout. Use the same revision for export and comparison.
+We search for παθόντα (having suffered) in [Cyril’s twelfth anathema](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+and for *crucifixus* (crucified) in Leo. Although we use different words
+to find the passages, we put the same question to each document separately
+with `source`. Does it support `suffered(word,human)`, the claim that the
+Word suffered in his humanity?
+
+`PHRASE` searches only the transcription in the snapshot for an exact,
+case-sensitive substring in the given language. An empty substring
+selects every excerpt in that language. The `source` commands below
+read the current checkout. Use the same revision for export and comparison.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -52,46 +66,61 @@ python3.12 -B -m casaubon source Cyril12 'suffered(word,human)'
 python3.12 -B -m casaubon source Leo28 'suffered(word,human)'
 ```
 
-Each row begins with the passage ID, excerpt, local gloss, editorial
-reading, excerpt locator and edition URL. Next come the document key,
-signed grant and registry locator, then the rule name, conclusion and
-reason. Each rule taking the grant as a premise gets a row, in passage,
-link and rule order. This records a possible use without checking other
-premises or choosing a derivation.
+The Python loop prints one field per line. Each row starts with the
+passage ID, excerpt, local gloss, editorial reading, excerpt locator,
+and edition URL. The next three fields identify the document key,
+signed grant, and registry locator. The last three give the rule name,
+conclusion, and reason. The position of `suffered(word,human)` tells us
+which role it plays in each row.
 
-The search for παθόντα also finds crucifixion because grants belong to
-the **whole excerpt**. The [Cyril12 reading](../../sources/04-ephesus/case.json)
+The first `cyril-cross` row gives `suffered(word,human)` immediately
+after `Cyril12`, in the grant field. No rule takes this grant as a
+premise, so the three rule fields are SQL `NULL`. Python prints
+`None` for each of them.
+
+The passage ID repeats because the search matches παθόντα but the
+grants belong to the **whole excerpt**. The [Cyril12 reading](../../sources/04-ephesus/case.json)
 takes “in flesh” with both participles, referring each event to Christ’s
-humanity.
+humanity. The second row gives `crucified(word,human)` as the grant.
+This time `suffered(word,human)` comes after `cross`, as the conclusion
+of a rule.
 
-The first `cyril-cross` row gives `suffered(word,human)` directly. Its three
-rule fields are SQL `NULL` because no rule takes that grant as a premise.
-The second gives `crucified(word,human)`, which the rule `cross` can use
-to infer suffering.
+Leo’s one row, `leo-cross`, matches Cyril’s second row in both grant
+and rule. In reading *Filius Dei crucifixus dicitur* in
+[Leo, Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
+the editor identifies the Son with the Word and draws on the following
+contrast to understand the crucifixion as an event in Christ’s humanity.
+The only direct grant for `Leo28` is `crucified(word,human)`.
 
-In `leo-cross`, the reading of *Filius Dei crucifixus dicitur* in
-[Leo, Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
-identifies the Son with the Word and supplies the human respect from
-the following contrast. Only crucifixion is granted. Both commands
-return `SUPPORTED`, but only `Leo28` needs `cross`.
+`PHRASE` gives a row for each rule taking a linked grant as a premise,
+in passage, link, and rule order. It shows possible uses without checking
+other premises or choosing a derivation. The two `source` commands show
+how each document supports the claim. Both return `SUPPORTED`. For
+`Cyril12` the answer cites the twelfth anathema directly. Only `Leo28`
+needs `cross`.
 
 Keeping only rows that feed a rule would make Cyril look like Leo.
 If we take Gregory’s wider argument to affirm that Christ suffered,
 the grant we would lose is [what Cyril and Gregory share directly](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations).
 
-With `("grc", "πρὶν γεννηθῆναι")`, the sole grant of `nicaea-before`
-also has three `NULL` rule fields. The [closing anathemas](https://www.fourthcentury.com/urkunde-24/)
+The position of the first `None` also helps us tell whether a passage
+has a linked grant at all. With `("grc", "πρὶν γεννηθῆναι")`, the sole
+grant of `nicaea-before` has three `NULL` rule fields, just like Cyril’s
+first grant. Here the sign of the grant matters. The [closing anathemas](https://www.fourthcentury.com/urkunde-24/)
 condemn the proposition they quote, so the [325 mapping](../../sources/01-nicaea/case.json)
 records a denial, `!priorabsence(word)`. The excerpt omits that framing.
-With `("la", "Deus erat")`, the blanks begin earlier. At John 1:1,
-`john-word-la` retains its local gloss but has no grant link, leaving
-all six grant and rule fields `NULL`.
+
+With `("la", "Deus erat")`, the first `None` appears in place of the document key.
+At John 1:1, `john-word-la` retains its local gloss but has no grant
+link, leaving all six grant and rule fields `NULL`.
 
 ## Compare languages and find gaps
 
-John gives us an excerpt without a linked grant. Reading in the other
-direction at Nicaea reveals grants without linked excerpts, even where
-we have the clause on the Son in both Greek and Latin.
+John gives us an excerpt without a linked grant. Can a grant likewise
+lack a linked excerpt? At Nicaea we have the clause on the Son in both
+Greek and Latin. We can start with the denial that the Word was created,
+find the two wordings linked to it, and then ask which grants of the
+same council have no links in either language.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -146,7 +175,7 @@ To keep unlinked excerpts such as `john-word-la`, start with `passages`
 and use a left join to `links`. Excerpt and registry locators can differ.
 For a repeated grant, `grants` keeps the first granting locator.
 
-Use `ORDER BY position` for documents, grants, passages and rules. Positions
+Use `ORDER BY position` for documents, grants, passages, and rules. Positions
 start at one and restart within each passage for links and within each rule
 for premises. The snapshot stores edition links without consulting them.
 
@@ -160,5 +189,5 @@ connection. Independent clients must enable `PRAGMA foreign_keys = ON`.
 
 Compare ordered rows when reproducing a result, since SQLite versions
 can produce different file bytes. The snapshot contains no dialogue
-assumptions, closure or certificates. [Agda](../../agda/README.md) checks emitted
+assumptions, closure, or certificates. [Agda](../../agda/README.md) checks emitted
 contexts separately. It does not validate a transcription or interpretation.

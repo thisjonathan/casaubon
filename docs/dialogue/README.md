@@ -1,14 +1,18 @@
 # Find an invalid document grant
 
-When a passage attributes a human mind to Christ, what goes wrong if
-an editor names his image instead? In [case 07](../../sources/07-wills/dialogue.txt),
+In [case 07](../../sources/07-wills/dialogue.txt),
 [the mapping](../../sources/07-wills/case.json) of Constantinople III
-(`681`) attributes that mind to the incarnate Word. The entry `mind(word)`
-is a **grant**, a premise available to readers who accept the document.
+(`681`) attributes a human mind to the incarnate Word. The entry
+`mind(word)` is a **grant**, a premise available to readers who accept
+the document in the dialogue.
 
-Suppose a draft substitutes `mind(icon)` at “Exposition, following the five synods”.
-From the repository root, check the loaded grants and rules first, then
-replay the dialogue once validation succeeds.
+Suppose a draft names Christ’s image instead, entering `mind(icon)` at
+“Exposition, following the five synods”. Can a check that catches this
+mistake also tell us which name belongs in the entry?
+
+From the repository root, run the first command to check the loaded
+grants and rules. Run the second to replay the dialogue only after
+validation succeeds.
 
 ```sh
 python3.12 -B -c 'from casaubon import dialogue; dialogue.validate()'
@@ -21,27 +25,39 @@ Validation succeeds silently on the original mapping. The draft error ends with
 sources/07-wills/case.json — 681 passage 'Exposition, following the five synods' has invalid literal 'mind(icon)': mind argument 1 needs Person, got icon (Image).
 ```
 
-The last few words explain the failure. Run `python3.12 -B dialogue.py --language`
-and look for `mind(Person)`. The term `icon` names an `Image`, whereas
-`word` names the person depicted. Restore `mind(word)` and rerun validation.
-The check would also accept `mind(mary)`, since Mary too is a person.
-To justify the choice of the Word we still need the passage.
+The message locates the entry in document `681` and tells us why it
+cannot serve as a premise. The argument of `mind` must name a `Person`,
+and `icon` names an `Image`. Both `mind(word)` and `mind(mary)` pass
+that check, since Mary too is a person. We choose `word`, the person
+depicted, because we want to recover the editor’s reading. To judge
+whether the passage warrants that reading, we would need the text itself.
 
-In a transcript, `A ? mind(icon)` earns a linter warning. The dialogue
-continues because the turn merely registers A and displays `ILL-TYPED`,
-adding no premise or judgment. The same error in a grant stops validation
-because the formula would become a premise.
+Restore `mind(word)` and rerun validation. Once it succeeds, run
+`python3.12 -B dialogue.py --language` to see `mind(Person)` and the
+list of names for persons. This command also validates the collection
+before printing the vocabulary, so it would stop at the same error
+in the draft.
 
-In the replay, A gets `OPPOSED` on lines 5 and 8 for different reasons.
-At “Exposition, natural volitions and action” the mapping denies opposition
-directly (`!opposition`). To deny one natural will, Casaubon applies a rule
-to the count of two. The counts conflict only if they refer to the same
-kind of will. The
-[dialogue guide](../dialogues/README.md) explains why the selected council
-clauses leave the personal count open.
+The same mistake in a speaker’s question leaves the document intact.
+Suppose we start a separate dialogue with `use 681`. If A asks
+`A ? mind(icon)`, the linter issues a warning. The interpreter registers
+A and displays `ILL-TYPED`, adding no premise or judgment. The dialogue
+can continue. When A corrects the question to `A ? mind(word)`, the
+answer is `SUPPORTED`, and the proof cites the entry we restored.
 
-[Discovery](../registry/README.md) checks structure and spelling first,
-so a lone `!` in JSON fails during loading. For documents already in
+In the recorded dialogue A asks about wills. Here the proof tells us
+whether a denial comes directly from a grant or requires an inference.
+On line 8, A asks whether the wills oppose each other. Under `OPPOSED`,
+the proof points straight to `!opposition` at
+“Exposition, natural volitions and action”. On line 5, A asks about one natural will.
+The answer is again `OPPOSED`, but the same passage supplies a count
+of two natural wills. A rule excludes one because both counts concern
+the same kind of will. The [dialogue guide](../dialogues/README.md)
+explains why the selected council clauses leave the personal count open.
+
+The draft entry `mind(icon)` gets as far as validation because it has
+the right form. [Discovery](../registry/README.md) checks structure and
+spelling first, so a lone `!` in JSON fails during loading. For documents already in
 `dialogue.DOCS`, `validate()` reports the first invalid literal as a
 `ValueError`. Its `__cause__` and `__context__` both refer to the original
 `SortError`.

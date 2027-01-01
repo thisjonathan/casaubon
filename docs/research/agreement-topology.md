@@ -1,38 +1,37 @@
 # The geometry of agreement
 
-In his Twelfth Anathema, one of his formal condemnations, Cyril of
-Alexandria asks readers to confess that the [Word of God](../glossary/theology.md#the-word),
+Why does Mary’s title enter a comparison of three accounts of
+Christ’s suffering? In his Twelfth Anathema, Cyril of Alexandria
+asks readers to confess that the [Word of God](../glossary/theology.md#the-word),
 the Son, suffered in the flesh **and** was crucified in the flesh.
-If we can infer suffering from crucifixion, a summary could begin
-at the cross. But the clause we drop may be the only ground Cyril
-shares with Gregory of Nazianzus for saying that Christ suffered.
 
-The Second Council of Constantinople gives us a way to test the
-summary. On one reading of these [three witnesses](#three-witnesses-three-grounds),
-we can cite Cyril alongside Gregory for the affirmation that the
-Word suffered and alongside the council for his crucifixion.
-Gregory and the council in turn agree on Mary’s title, Mother of
-God. These agreements form a triangle. No single argument for
-suffering or for the title serves all three.
+On one reading, Gregory of Nazianzus shares Cyril’s first premise
+and the Second Council of Constantinople shares his second. If
+crucifixion implies suffering, all three agree that the Word suffered.
+Yet Gregory and the council have no argument for suffering in
+common. Their agreement on Mary’s title, Mother of God, completes
+the [triangle](#three-witnesses-three-grounds).
 
-If we [shorten Cyril](#what-the-editor-can-change), we lose a side.
-If instead we [include the council’s own words about suffering](#what-did-the-council-itself-say),
-all three affirm the event directly and the triangle fills. Either
-edit leaves every witness’s conclusions intact.
+If we [keep only Cyril’s second clause](#what-the-editor-can-change),
+the triangle loses a side. If instead we [read Anathema 3 of the council](#what-did-the-council-itself-say)
+as attributing suffering directly to the Word, all three share a
+premise and the triangle fills. Neither edit changes what any
+witness can establish alone.
 
-To see whether the gap matters beyond these three passages, we can
-ask why [the other nineteen witnesses](#why-the-other-nineteen-witnesses-cannot-fill-the-triangle)
-leave it open and how [one further witness](#a-fourth-witness) could
-fill it. We will need to follow the particular circuit we drew.
-Both [merging records](#when-the-rank-hides-a-change-of-argument)
-and accepting [agreement on conclusions alone](#when-one-triangle-replaces-another)
-can replace one circuit with another without changing [the count](#how-the-calculation-works).
+On the initial reading, the [other nineteen witnesses](#why-the-other-nineteen-witnesses-cannot-fill-the-triangle)
+leave the gap open. [John of Damascus](#a-fourth-witness) shows how
+one more witness could fill it. Once we can tell what fills a circuit,
+we can see how [merging records](#when-the-rank-hides-a-change-of-argument)
+or [accepting agreement on conclusions alone](#when-one-triangle-replaces-another)
+can replace one circuit with another while [the count of independent loops](#how-the-calculation-works)
+stays the same.
 
 ## Three witnesses, three grounds
 
-The [Greek catalog](../../sources/catalog.json) gives the object of
-the required confession in [Cyril’s Anathema XII](../../sources/04-ephesus/case.json)
-(`Cyril12`) under `cyril-cross`, from Early Church Texts.
+The [local Greek catalog](../../sources/catalog.json) gives the object
+of the required confession in [Anathema XII](../../sources/04-ephesus/case.json)
+(`Cyril12`), the twelfth of Cyril’s formal condemnations. The entry
+`cyril-cross` credits Early Church Texts.
 
 > τὸν τοῦ Θεοῦ Λόγον παθόντα σαρκὶ, καὶ ἐσταυρωμένον σαρκὶ
 
@@ -60,11 +59,10 @@ lose crucifixion because Gregory’s record lacks it, and suffering
 itself because the council’s record gives it only as a conclusion.
 Neither starting point survives.
 
-Now ask the same pair what to call Mary. Both records give us
-*Theotokos*, Mother of God, directly. A direct affirmation counts
-as a proof in its own right. Draw a side between two witnesses
-whenever their common premises establish **either** the Passion
-**or** the title.
+Both records do, however, give Mary the title *Theotokos*, Mother
+of God. A direct affirmation counts as a proof in its own right.
+Each row below gives us a side of the triangle because the pair’s
+common premises establish **either** the Passion **or** the title.
 
 | Witnesses | What survives when each gives up premises the other lacks? |
 | --- | --- |
@@ -84,16 +82,16 @@ graph TD
 
 Cyril’s **and** lets us go from Gregory to the council without
 changing the question. We change proofs halfway, at the one
-witness who supplies both. To return to Gregory we must change
-the question as well. Calling Mary *Theotokos* tells us whom she bore.
+witness who supplies both. To return to Gregory we change the
+question as well, from what the Word endured to whom Mary bore.
 
-**Fill the triangle only if all three can use one argument for
-one of the selected claims.** Gregory and the council already lack
-a common proof of the Passion, and XII supplies no title. We could
-substitute Christ’s human mind for the title and draw exactly the
-same empty triangle. Gregory and the council affirm it and XII is
-silent. Before we [shorten Cyril’s record](#what-the-editor-can-change)
-or [read the council more fully](#what-did-the-council-itself-say),
+**The three witnesses fill their own triangle only if they share
+one argument for one of the selected claims.** Gregory and the
+council lack a common proof of the Passion, and XII supplies no
+title. Substituting Christ’s human mind for the title gives the
+same empty triangle, since Gregory and the council affirm it and
+XII is silent. Before we [shorten Cyril’s record](#what-the-editor-can-change) or
+[read the council more fully](#what-did-the-council-itself-say),
 we need to know whether other witnesses can fill the gap.
 
 ## Why the other nineteen witnesses cannot fill the triangle
@@ -144,23 +142,22 @@ in the last row shows that it accounts for all of first homology.
 
 ## What the editor can change
 
-Omit the first clause of [the Twelfth Anathema](../../sources/04-ephesus/README.md#god-suffered)
-from the summary. Apply the rule `cross` to what remains and we
-recover suffering for Cyril. If we first set aside what Gregory
-lacks, however, we have to strike out crucifixion too. There is
-nothing left in XII from which to recover suffering. Their side
-disappears in both versions of the loop.
+If we keep only the crucifixion in our summary of
+[the Twelfth Anathema](../../sources/04-ephesus/README.md#god-suffered),
+we can still infer suffering by `cross`. But Gregory’s record lacks
+crucifixion. Once we set it aside, the summary has nothing left to
+share with Gregory. Both loops lose that side.
 
-Like [a fuller reading of the council](#what-did-the-council-itself-say),
-this cut preserves every individual affirmation and denial. Other
-changes to the excerpt affect what a witness can establish alone.
+This cut and [a fuller reading of the council](#what-did-the-council-itself-say)
+preserve every individual affirmation and denial. Extending the
+excerpt beyond XII can give Cyril a new conclusion.
 
 Suppose we add just the affirmation of *Theotokos* from
 [Cyril’s First Anathema](https://www.newadvent.org/fathers/3810.htm)
-to the record for XII. Cyril gains a conclusion and all three now
-share the title, filling the triangle whenever the title counts.
-The loop on suffering and mind is untouched. We can cite the
-enlarged excerpt for the title, but we still cannot cite XII alone.
+to the intact record for XII. All three now share the title, filling
+the triangle whenever the title counts. The loop on suffering and
+mind is untouched. We can cite the enlarged excerpt for the title,
+but we still cannot cite XII alone.
 
 Even with XII intact we could lose the Gregory–Cyril side.
 In the catalog’s `gregory-passion`, from the Early Church Texts
@@ -212,10 +209,8 @@ Accepting conclusions alone would admit the council on the strength
 of crucifixion, a choice that also closes [a new circuit through
 Cyril’s Second Letter](#when-one-triangle-replaces-another).
 
-Even if we keep the original readings and require common grounds,
-a fourth witness could fill the gap by following both changes along
-the circuit, from one proof of the Passion to the other and from
-the Passion to Mary’s title.
+Could we fill the triangle on common grounds without changing
+any of the three records?
 
 ## A fourth witness
 
@@ -224,15 +219,14 @@ whether two natures hung on the cross. In [*Exposition of the Orthodox
 Faith* IV.7](https://www.newadvent.org/fathers/33044.htm) his answer
 turns on whom we name as the subject of birth and suffering. He
 applies the title to Mary and says of the incarnate Word that he
-“was crucified in the flesh, suffered in the flesh.” These three
-claims suffice for an experiment in which the old records stay intact.
+“was crucified in the flesh, suffered in the flesh.”
 
-John can join each pair on its own grounds. He shares suffering
-with Gregory and Cyril, crucifixion with Cyril and the council, and
-the title with the council and Gregory. Each edge to John occurs in
-two of these triangles, so their boundaries add up to the old rim.
-We have a filling even though the original three still lack a
-common argument for either claim.
+With these three claims John can join each pair on its own grounds.
+He shares suffering with Gregory and Cyril, crucifixion with Cyril
+and the council, and the title with the council and Gregory. Each
+edge to John occurs in two of these triangles, so their boundaries
+add up to the old rim. We have a filling even though the original
+three still lack a common argument for either claim.
 
 For the human mind we turn to [III.6](https://www.newadvent.org/fathers/33043.htm),
 where John argues that the Word took on the whole of humanity.
@@ -252,7 +246,6 @@ is whether we can cite a single witness for both the mind in III.6
 and the crucifixion in IV.7. Together the chapters give us a centre
 for the second filling just as IV.7 alone did for the first. Could
 we build it piecemeal from triangles through two separate centres?
-Start with IV.7 alone.
 
 ### When the marked edge belongs to a triangle
 
@@ -726,11 +719,10 @@ us the Word’s birth and identify him with the child, but our rule
 transfers birth only from child to Word. No third record supplies
 the child’s birth, so no triangle contains the edge 431–451.
 
-Each drawing has one independent loop. To see what the count
-conceals, follow the three sides through Gregory, XII and 553.
-All three survive the change of standard, but together they now
-bound a filled triangle. The loop through Chalcedon needs a side
-the old drawing lacked, the agreement on suffering between 431 and 553.
+Both drawings have one independent loop. Yet the three old sides
+through Gregory, XII, and 553 now bound a filled triangle, while the
+new loop through Chalcedon needs the very edge the old drawing
+lacked, 431–553.
 
 Every common proof gives a shared verdict, so the complex of
 grounds $G$ lies inside the complex of verdicts $V$. The first

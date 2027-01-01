@@ -7,43 +7,64 @@ clause about the Son with **οὐκ ἦν**, “he was not” in the local gloss
 The bishops at Nicaea use the same words. Do they agree with Arius
 that the Son did not exist before he was begotten?
 
+The Greek words for begetting fail to match, while the words that
+do match give no hint of who endorses them. The local glosses help
+us compare the two clauses. To judge who speaks for whom, we need
+the editor’s account of each passage. To find out where the bishops
+and Arius agree, we will need to read beyond both clauses.
+
 ## From wording to a question
 
 A [concordance](../concordance/README.md) locates occurrences of a word.
 Collation puts two passages side by side and pairs as many words as
-it can in their original order. Here just three match, `πρὶν` (“before”)
-and the closing `οὐκ` and `ἦν` (“he was not”).
+it can in their original order. Here the three `Match` rows pair
+`πρὶν` (“before”) and the closing `οὐκ` and `ἦν`
+(“he was not”).
 
 What comes between them? In [Arius §4, opening clause](../../sources/catalog.json#L18),
-begetting heads a list that includes creating, appointing and establishing.
+begetting heads a list that includes creating, appointing, and establishing.
 Both occurrences of `ἢ` (“or”) fall on the letter’s side. The
 [second reported proposition at Nicaea](../../sources/catalog.json#L65)
 mentions only begetting. Even that verb goes unpaired because the
 letter has γεννηθῇ and the creed γεννηθῆναι.
 
-Taking the first alternative lets us put the same claim to both
-speakers. Casaubon calls the Son the Word and writes `priorabsence(word)`
+The local glosses render both forms as “he was begotten”. If all
+four terms in Arius’s list describe a single beginning, singling
+out begetting risks losing the qualifications supplied by the other
+three. The editor judges that we can take the first alternative on
+its own and so put the same claim to both witnesses.
+Casaubon calls the Son the Word and writes `priorabsence(word)`
 for the claim that he did **not** exist before he was begotten.
-The negative sense of οὐκ is already part of the claim.
 
-The [case notes](../../sources/01-nicaea/README.md) place this clause
-at the close of the letter in Theodoret’s *Church History* I.4.
-By then Arius has finished reporting an opponent’s teaching and
-speaks for himself. That is why the [mapping](../../sources/01-nicaea/case.json)
+According to the [case notes](../../sources/01-nicaea/README.md),
+by the close of the letter in Theodoret’s *Church History* I.4
+Arius has finished reporting an opponent’s teaching and speaks
+for himself. That is why the [mapping](../../sources/01-nicaea/case.json)
 credits `Arius` with the **affirmation** `priorabsence(word)`.
 
-Crediting the bishops with the words they quote would give us a
+If the bishops quoted the claim with approval, we would have a
 second affirmation. A bare report would commit them neither way.
-What decides the reading here is the [catalog note](../../sources/catalog.json#L73)
-on the **condemnation** omitted from the excerpt. In *Closing anathemas §2*
-the bishops reject the whole claim, hence the `!` in the premise
-`!priorabsence(word)` for Nicaea (`325`). The [study of the two voices](../studies/01-nicaea.md#how-much-does-each-frame-supply)
+The [catalog note](../../sources/catalog.json#L73) places the quotation
+within a **condemnation** in *Closing anathemas §2*. The editor
+reads that act of exclusion, omitted from the excerpt, as a denial.
+In the premise `!priorabsence(word)` for Nicaea (`325`), the absence
+expresses the quoted speaker’s οὐκ, while the `!` records the
+bishops’ rejection of the whole claim.
+The [study of the two voices](../studies/01-nicaea.md#how-much-does-each-frame-supply)
 examines what remains if we withhold either attribution.
 
-In the [case 01 dialogue](../../sources/01-nicaea/dialogue.txt), the
-reader of Arius answers `SUPPORTED` on prior absence and the defender
-of the creed answers `OPPOSED`. Pooling their premises gives `BOTH`
-because each supplies one side of the dispute.
+A *grant* is a premise the editor takes directly from a passage.
+Here each excerpt has one. Since the two grants have opposite
+signs, the collation report prints `None` under `Shared signed grants`
+even though three words match.
+
+The [case 01 dialogue](../../sources/01-nicaea/dialogue.txt) takes
+us beyond the two excerpts. Each of two imagined readers accepts
+all the premises assigned to one document in this case. Asked about
+the Son’s prior absence, the reader of Arius answers `SUPPORTED`
+and the defender of the creed answers `OPPOSED`. When we pool their
+premises, the answer is `BOTH` because we can now establish the
+claim from the letter and its denial from the creed.
 
 In [the defender’s certificate](../../agda/Sessions.agda#L57-L66),
 `OPPOSED` requires both a proof of the denial and a constructive proof
@@ -55,19 +76,19 @@ backward from the question uses the same premises and rules.
 the verdicts in the emitted contexts, leaving alignment and attribution
 to the reader.
 
-To find agreement we keep only what each reader can establish
-independently. The sole common conclusion is that the Father begot
-the Son, `begotten(word,father)`. Neither clause we aligned names
-the Father. For that agreement we depend on the editor’s reading of
+To find agreement we keep the same two documents but ask what
+each reader can establish independently. The sole common conclusion
+is that the Father begot the Son, `begotten(word,father)`. Neither
+clause we aligned names the Father. The answers to the dialogue’s
+opening questions trace that agreement to two wider passages,
 the close of the letter and the creed’s profession of faith.
 
 ## What counts as a shared premise?
 
-Alongside the paired words, collation lists the premises the editor
-links directly to both excerpts. The two Greek clauses share none
-because the signs differ. The [Greek profession](../../sources/catalog.json#L33)
-and its [Latin rendering](../../sources/catalog.json#L49) share two,
-although collation pairs no words across languages. The editor takes
+In the profession we find the reverse of what we saw in the
+anathemas. The [Greek profession](../../sources/catalog.json#L33)
+and its [Latin rendering](../../sources/catalog.json#L49) share two
+grants, although collation pairs no words across languages. The editor takes
 making as creation (`!created(word)` records its denial) and the
 substance clause as shared essence (`sameessence(word,father)`).
 Both excerpts point to **`325`, Profession §1**. Counting the translation
@@ -109,16 +130,19 @@ words line up.
 
 The examples run offline from the repository root. The [catalog](../../sources/catalog.json)
 gives each transcription, local English gloss, editorial reading,
-edition and locator. Its edition links identify [Urkunde 1, Theodoret
+edition, and locator. Its edition links identify [Urkunde 1, Theodoret
 column](https://www.fourthcentury.com/urkunde-1/), [Urkunde 24, Greek
-text after Dossetti](https://www.fourthcentury.com/urkunde-24/) and
+text after Dossetti](https://www.fourthcentury.com/urkunde-24/), and
 [the Latin profession](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm).
 No external edition was consulted.
 
 The search finds the two Greek excerpts. Collation takes at least two
-distinct, exact, case-sensitive passage IDs in reading order. Switching
-to document keys lets `source` query each wider fragment. The final
-commands replay the dialogue and compare independent conclusions.
+distinct, exact, case-sensitive passage IDs in reading order. The
+`source` commands switch from passage IDs to document keys (`Arius`
+and `325`) to ask the same question of each wider fragment. The
+dialogue replay includes the pooled answer `BOTH`. The final command,
+`--common`, lists only conclusions that follow from each document
+separately, here just `begotten(word,father)`.
 
 ```sh
 python3.12 -B -m casaubon catalog 'ουκ ην'
@@ -132,7 +156,7 @@ python3.12 -B dialogue.py --common Arius 325
 ### Reporting the words before accepting a document
 
 Start a fresh [session](../dialogues/README.md) with `python3.12 -B dialogue.py`.
-Neither invented speaker has documents, commitments or phrase readings.
+Neither invented speaker has documents, commitments, or phrase readings.
 Reporting (`~`) adds no premise, so the first question returns `OPEN`.
 Neither sign follows from the available premises and rules. Only the
 last question pools the documents.
@@ -162,9 +186,9 @@ PYTHONIOENCODING=ascii python3.12 -B -m casaubon.collation arius-before nicaea-b
 
 The Python function `collate` accepts an iterable of passage ID strings,
 including a generator, and returns the same structure as `--json`.
-A bare string, a byte sequence or a noniterable such as `None` raises
+A bare string, a byte sequence, or a noniterable such as `None` raises
 `ValueError`. Within a selection, checking stops at the first non-string,
-unknown or repeated ID. Positions start at one. For example,
+unknown, or repeated ID. Positions start at one. For example,
 `collate(["nicaea-son", {"id": "nicaea-latin"}, "missing"])` reports
 `item 2: passage ID must be a string`. Passing the record’s `id` value
 instead exposes the unknown third ID.
@@ -223,7 +247,7 @@ For *k* passages in one language, the report still builds
 *k* × (*k* − 1) / 2 alignment tables, one at a time. The cell limit
 applies separately to each pair, including with `--multiplicity`.
 
-* `passages` retains the selected entries, case folders and direct grant
+* `passages` retains the selected entries, case folders, and direct grant
   locators. `shared` groups exact signed formulas linked by at least two
   selected IDs, ordered by formula, then by document in selection order.
   Each document has its own locator and IDs. Unlinked excerpts can still
@@ -233,11 +257,11 @@ applies separately to each pair, including with `--multiplicity`.
   A null marks a gap. Unmatched words and runs of separators appear on
   their own side. The text display hides whitespace-only rows. Punctuation
   never scores, even when identical on both sides.
-* Word matching ignores case, accents and final sigma while preserving
+* Word matching ignores case, accents, and final sigma while preserving
   original spellings. There is no stemming or semantic comparison.
   To display one longest common subsequence, collation pairs equal
   current words first and breaks ties between skips by skipping left.
 * For lengths m and n in words the table needs (m + 1) × (n + 1) cells.
   Above 100,000 cells for any pair the entire report fails explicitly.
-  Unknown or repeated IDs, too few IDs and an oversized table all
+  Unknown or repeated IDs, too few IDs, and an oversized table all
   raise `ValueError` in Python and cause exit status 2 on the command line.

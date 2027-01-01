@@ -1,36 +1,32 @@
 # What can we recover from a summary?
 
-Cyril of Alexandria asks his readers to confess that the Word of God
-suffered in the flesh **and** was crucified in the flesh. In the
-[Early Church Texts extract of Anathema XII](../../sources/catalog.json#L126-L139)
-(`Cyril12`), both participles carry the same qualification. Suppose
-a reader records only the crucifixion. If she takes crucifixion
-to entail suffering, she can still say what happened to the Word.
-But can she cite Cyril alongside Gregory of Nazianzus for the
-suffering on grounds they both supply?
+A reader of Cyril of Alexandria lists two conclusions. The Word
+of God suffered in the flesh and was crucified in the flesh.
+If only her list survives, can we tell whether she recorded
+the suffering as a premise or inferred it from the crucifixion?
 
-Take “in the flesh” to mean “in his humanity.” The premises an
-editor takes directly from a passage are its *grants*. On the
+Cyril requires both clauses in the confession. In the
+[Early Church Texts extract of Anathema XII](../../sources/catalog.json#L126-L139)
+(`Cyril12`), “in the flesh” qualifies both participles. We take
+it to mean “in his humanity.” If crucifixion entails suffering,
+the reader gets the same list whether she records both clauses
+or just the second.
+
+The difference matters when we cite Cyril alongside Gregory of
+Nazianzus. An editor’s *grants* are the claims she takes as
+premises on her reading of a text. On the
 [registered reading of Letter 101](../../sources/12-gregory/case.json)
 (`Gregory101`), the editor grants that the Word suffered in his
 humanity but stops short of granting that he was crucified in
-his humanity.
+his humanity. With both clauses of Cyril we can start from a
+premise the two records share, the suffering itself. With the
+second alone we need an inference whose starting point is missing
+from Gregory’s record. **Both records still support the event,
+but they no longer supply a common argument for it.**
 
-Keep both clauses and the two records share the suffering itself
-as a grant. Shorten Cyril and we have to argue from the crucifixion.
-To make that argument on behalf of both writers, we would have
-to find the crucifixion among Gregory’s grants too. **Each record
-still supports the event, but the two no longer share a premise
-from which to establish it.**
-
-Suppose all that survives of the notes is a list of everything
-the reader could conclude, with no indication of which claims
-she took directly from Cyril. Either version of her notes would
-have left us the same list. The
-[recovery criterion](../../agda/Observations.agda#L93-L125)
-explains why that list suffices for some questions and fails us
-here. Fix the admissible cases and suppose each yields one summary,
-with no further clue to the editor’s choice.
+The [recovery criterion](../../agda/Observations.agda#L93-L125)
+explains why the list fails us here. Suppose each admissible case
+yields one summary and we have no further clue to the editor’s choice.
 **An answer can be recovered exactly when every two cases with the
 same summary give the same answer.** We can then use any case
 that produced the summary. If two disagree, even a complete inventory
@@ -38,13 +34,13 @@ of the summaries that occur cannot tell us which answer to give.
 
 ## What the second clause saves
 
-If we **pool** the evidence, we may use a premise supplied by
-either writer. Gregory’s record now gives us the suffering directly
-even when we shorten Cyril. Why would the cut be just as safe
-if we pooled Cyril’s testimony with that of a witness silent
-about suffering? Wherever a proof would have used
-Cyril’s first clause, we can start from his second and infer the
-suffering by the editor’s [rule `cross`](../../casaubon/corpus.py#L70-L75).
+The list does suffice if we **pool** the evidence. We may then
+use a premise supplied by either writer, so Gregory gives us the
+suffering directly. Even if our second witness is silent about
+suffering, we can still shorten Cyril. Wherever a proof used
+Cyril’s first clause, we can start from his second and infer
+the suffering by the editor’s
+[rule `cross`](../../casaubon/corpus.py#L70-L75).
 
 Write $K$ for the Word’s crucifixion in his humanity and $P$ for
 his suffering in the same respect. Cyril’s full record is
@@ -64,8 +60,8 @@ closing twice adds nothing (idempotence). Since $C(A)=C(B)$,
 we can substitute either record for the other in any pool and
 draw conclusions afresh from the combined evidence.
 
-Return now to **common grounds**. Here we take the intersection
-of the grants *before* drawing conclusions. With Gregory’s grants
+To find **common grounds**, we take the intersection of the
+grants *before* drawing conclusions. With Gregory’s grants
 as $X$, the full record leaves us $P$ alone, so $P\in C(B\cap X)$.
 The shortened record leaves us no premise at all, so
 $P\notin C(A\cap X)$. Closing each record **before** comparing
@@ -83,24 +79,26 @@ premises always suffice to prove the conclusion, possibly by
 another rule.
 
 Gregory’s record grants the conclusion of `cross`, $P$, but
-lacks its sole premise, $K$. In general a failed test might
-distinguish records an editor would never use. Here the
-[two records](theory.md#when-is-a-particular-comparison-safe)
-already show the loss even if the only choice we allow is whether
-to retain Cyril’s first clause. How much turns on our willingness
-to credit Gregory with the event?
+lacks its sole premise, $K$. No rule gives us $P$ from an empty
+set of grants. In general a failed test might distinguish records
+an editor would never use. Here
+[Cyril’s two records show why comparison fails](theory.md#when-is-a-particular-comparison-safe)
+even if the only choice we allow is whether to retain his first
+clause.
 
 ## Would Gregory distinguish the readings?
 
-The [Early Church Texts extract](../../sources/catalog.json#L176-L189)
+What warrants crediting Gregory with the event? The
+[Early Church Texts extract](../../sources/catalog.json#L176-L189)
 says *παθητὸν σαρκί*, capable of suffering in flesh. The registered
 reading of the wider letter affirms the event and denies suffering
 in divinity. The [parallel edition](../../sources/_editions/alternative.json)
 withholds both commitments. Even the demand to worship “the crucified”
-([Apôtre, E06](../../sources/_editions/passages.json#L48-L54)) leaves the reader
-to identify the bearer and the respect of the crucifixion. These
+([Apôtre, E06](../../sources/_editions/passages.json#L48-L54)) leaves us
+to identify the crucified one as the Word and to understand
+the crucifixion as having taken place in his humanity. These
 [reversible model readings](editorial-invariance.md#two-ways-to-lose-the-same-agreement)
-carry no claim of human consensus. Only the local extracts, notes
+carry no claim of human consensus. Only the local extracts, notes,
 and mappings were consulted.
 
 Withhold $P$ in Gregory and even the full record of Cyril loses its
@@ -119,13 +117,12 @@ OPEN. A summary saying only that he distinguishes the senses would
 therefore fit two readings of the letter that disagree about whether
 we can cite him alongside Cyril for the event.
 
-If Gregory falls silent on both senses, we can still distinguish
-them elsewhere. Keep the [answers of each witness separate](observations.md#what-does-a-collection-let-us-observe).
-At Constantinople II (`553`) the [mapping](../../sources/06-one-nature/case.json)
+Does the distinction disappear from the collection when Gregory
+falls silent? We can [compare the answers witness by witness](observations.md#what-does-a-collection-let-us-observe).
+At Constantinople II (`553`) the [editorial mapping](../../sources/06-one-nature/case.json)
 identifies the crucified Christ of [Anathema 10, New Advent, E11](../../sources/_editions/passages.json#L93-L99)
 with the Word. Given $K$, the council supports human suffering and leaves
-divine suffering OPEN. Whichever reading of Gregory we adopt,
-the council distinguishes the two senses.
+divine suffering OPEN.
 
 The distinction survives across editions exactly when
 **each admissible assignment** of readings gives different answers
@@ -143,20 +140,19 @@ Anathema 3 mentions “the sufferings which he voluntarily underwent
 in the flesh” ([Papal Encyclicals, E08](../../sources/_editions/passages.json#L66-L72)).
 The context note identifies the dispute as a division of the acting
 and suffering subject. Taking “he” to be the Word lets the parallel
-editor grant $P$ directly. This reverses the move we tried with
-Cyril. Where we dropped a clause because $K$ already gave us $P$,
-we now enter $P$ beside $K$. Keep Cyril intact and Gregory on the
-wider reading. Changing just the council leaves every conclusion
-in place, yet all three witnesses can now cite the event itself.
+editor grant $P$ directly. Adding $P$ beside $K$ reverses the cut we
+tried with Cyril. Since $K$ already gives us $P$, the council’s
+conclusions stay the same. To see what happens to the grounds
+the council shares with the other two witnesses, we keep Cyril
+intact and Gregory on the wider reading.
 
-To see what held the three together before that change, return to
-the registered records. Draw a line whenever two witnesses share
-a proof of any one of three claims, $P$, the Word’s human mind or
-the child’s human birth from Mary. Gregory and XII share $P$
-directly, while XII and the council share $K$ and can infer $P$.
-Gregory and the council close the circuit on a different ground,
-the mind. To fill the triangle we need one proof that serves all
-three.
+We draw a line between two witnesses if their common grants prove any
+of three claims, $P$, the Word’s human mind, or the child’s
+human birth from Mary. In the registered records Gregory and
+Cyril’s XII share $P$ directly, while XII and the council share
+$K$ and can infer $P$. Gregory and the council close the circuit
+on a different ground, the mind. To fill the triangle we need
+one proof that serves all three witnesses.
 
 Could other witnesses fill the circuit with several smaller triangles?
 Across all 22 records
@@ -165,19 +161,20 @@ XII supplies neither mind nor birth, and only Gregory and XII grant
 $P$ directly. Even if we add triangle boundaries and cancel repeated
 edges in pairs, the Gregory–XII edge can never appear in the sum.
 Shortening XII breaks the circuit by removing that edge. Granting
-$P$ at E08 fills the circuit with the edge still in place.
+$P$ at E08 keeps the edge and fills the triangle because all
+three witnesses now grant the event itself.
 
 We can also fill the triangle while keeping all the registered
 grants fixed. Suppose we save only each witness’s closure and
 accept agreement on a conclusion by **any** proof in each text.
 Every common proof still counts, so every old face remains. The
 council’s inference from $K$ counts alongside the two direct grants
-of $P$. The same freedom to accept different proofs of $P$ brings
-in a second work by Cyril.
+of $P$.
 
-In [Cyril’s Second Letter](../../sources/04-ephesus/case.json) (`431`),
-identifying the child with the Word transfers the child’s
-suffering to him. The letter and the council thus reach $P$ by different proofs.
+The council’s argument from the cross now links it to
+[Cyril’s Second Letter](../../sources/04-ephesus/case.json) (`431`).
+The letter reaches $P$ by identifying the child with the Word
+and so transferring the child’s suffering to him.
 The new edge between them closes a circuit through
 [Chalcedon](../../sources/05-chalcedon/case.json) (`451`), which shares
 the child’s birth with the letter and the mind with the council.
@@ -194,6 +191,6 @@ bounds a triangle, while the new circuit needed an edge absent from
 the first drawing. The induced map on first homology has rank zero.
 A reader told only “one loop” could be looking at either drawing.
 She cannot tell from that count whether the three sides joining
-Gregory, Cyril and the council still enclose a gap. To cite all
+Gregory, Cyril, and the council still enclose a gap. To cite all
 three on common grounds she must go back to the clauses each
 editor retained.

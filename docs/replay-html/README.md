@@ -1,14 +1,20 @@
 # Replay a dialogue offline
 
 Constantinople III counts two natural wills in Christ, one human and
-one divine. How can the Cairo agreement affirm both and still speak of
-one personal will? In case 07 two readers share the council’s
-*Exposition* (`681`). A counts the faculties of Christ’s two natures.
-When B asks “one will” on lines 11 and 14, the question concerns
-the will of the person who acts.
+one divine. The Anglican–Oriental Orthodox agreement of 2014 also
+affirms both, yet §8 speaks of one personal will. Does the council’s
+own account of a single acting subject already give us grounds to
+count one personal will?
 
-To see why B’s answer changes, make the first export below. From the
-repository root, give a case number or slug and a fresh output path.
+In case 07, two readers share the council’s *Exposition* (`681`).
+For A, “one will” means that Christ has just one natural faculty
+of willing. The council’s count of two rules that out.
+B asks about the will of the person who acts. By following B’s
+question before and after B accepts the 2014 Cairo agreement, we can see
+which count Cairo adds and which the two documents share.
+
+The first command exports this exchange. From the repository root,
+give a case number or slug and a fresh output path.
 
 ```sh
 python3 -m casaubon.replay_html 07 --output wills.html
@@ -16,26 +22,32 @@ python3 -m casaubon.replay_html procession --output procession.html
 ```
 
 Open `wills.html` in a browser and append `#line-11` to its address.
-The **Line** menu gets focus. B chose the personal reading at 10,
-yet the answer is **OPEN**. Tab to **681** and press Enter to inspect
-the claims assigned to each passage. The council counts one acting
-subject, but no rule here turns that count into one personal will.
-Neither that claim nor its denial follows.
+The **Line** menu gets focus. B chose the personal reading at line 10,
+so we know what B means by “one will” at 11. Why is the answer
+**OPEN**? Tab to **681** and press Enter to see the premises the
+editors assign to each passage. One of these premises gives us a
+single acting subject, but no rule here takes us from one subject
+to one personal will. Neither the personal count nor its denial
+follows from these premises and rules.
 
-Return to **Line**, tab to **Speaker** and choose B. Press Shift+Tab
-and step down twice, past the comment at 12 to `B uses 2014` at 13.
-Open **Evidence changed** with Enter. Under **After only**, look for
-`count(personalwills,one)`. Its source is §8 of the Cairo agreement
-(`2014`). B keeps the same reading and gains a direct answer a line
-before asking again.
+B asks “one will” again at line 14. To see what changes the answer,
+stop one line earlier. Return to **Line**, tab to **Speaker**,
+and choose B. Press Shift+Tab and step down twice, past the comment
+at 12 to `B uses 2014` at 13. Tab to **Evidence changed** and press
+Enter. Under **After only**, the proof of `count(personalwills,one)`
+cites §8 of the Cairo agreement (`2014`) directly. B keeps the same
+reading and gains a premise that answers the question.
 
-Compare lines 14 and 15. Both say **SUPPORTED**, but only the personal
-count cites Cairo. For two natural wills the proof cites `681`. Expand
-**2014** under B’s supplementary documents and you’ll find that count
-there too. The viewer shows the first proof it finds, so the shared
-source can hide a point of agreement.
+If Cairo also affirms two natural wills, why is that count missing
+from **Evidence changed**? Compare the replies to B at lines 14 and 15.
+Both say **SUPPORTED**. The proof for one personal will cites Cairo,
+while the proof for two natural wills still cites `681`. The viewer
+compares the first proof it finds for each claim. Since the proof
+from the council stays the same, the list of changes gives no hint
+that Cairo agrees on this point. Expand **2014** under B’s
+**Supplementary documents** to see both counts together under §8.
 
-The UTF-8 file works offline with all data, styles and controls included.
+The UTF-8 file works offline with all data, styles, and controls included.
 Without scripts you can still scroll through the complete annotated
 transcript and expand disclosures.
 

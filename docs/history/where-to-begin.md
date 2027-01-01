@@ -1,30 +1,26 @@
 # Where should a quotation begin?
 
-“That is the reason why” opens the paragraph on Mary’s titles in the
-[Catholic–Assyrian declaration of 1994](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html).
-A collector of titles could begin there. But a reader who wants
-to quote the reason as well has to follow “that” back across the
-paragraph break. How far back?
+If we want to list the titles given to Mary in the
+[Catholic–Assyrian declaration of 1994](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html),
+we could begin with the paragraph that names them. The local
+account gives its opening words as “That is the reason why”.
+To quote the reason too, we have to follow “that” back across
+the paragraph break.
 
-The preceding paragraph says that Mary bore the Word as a human
-being and that the Word is God. That much gives us a reason to
-call Mary *Theotokos*, “Mother of God”. If the reason must also
-explain how divinity and humanity belong to the same child, we
-have to begin earlier still, where the declaration speaks of
-their union in one person.
-
-The choice matters if we want to cite the churches alongside
-earlier writers. As we extend the quotation, a loop of agreement
-disappears and then returns by another route.
+How far back? On the editors’ reading, the preceding paragraph
+gives us an argument for calling Mary *Theotokos*, “Mother of God”.
+To explain how divinity and humanity belong to the same child,
+we might begin earlier still, with their union in one person.
+As we extend the quotation, a loop of agreement with earlier
+writers disappears and then returns by another route.
 
 ## Two ways back to Nestorius
 
 Casaubon’s editors credit the declaration with both *Theotokos*
 and the title Nestorius prefers, *Christotokos*, “Mother of Christ”.
-Starting from this agreement on *Christotokos*, we can follow the
-[selected passages](../../sources/04-ephesus/README.md) and
-[Gregory’s Letter 101](../studies/12-gregory.md) along two routes
-from Nestorius back to the declaration.
+That shared title takes us from the declaration to Nestorius.
+The [letters of Cyril and Nestorius](../../sources/04-ephesus/README.md) and
+[Gregory’s Letter 101](../studies/12-gregory.md) give us two ways back.
 
 | By way of | What this writer shares with Nestorius | What this writer shares with the declaration |
 | --- | --- | --- |
@@ -33,22 +29,22 @@ from Nestorius back to the declaration.
 
 Each row closes a triangle with *Christotokos*. To fill its interior
 we need one answer shared by all three witnesses. We ask only about
-the two titles, divine suffering, birth in divinity and union.
+the two titles, divine suffering, birth in divinity, and union.
 If the conjunction Nestorius accepts amounts to union,
-all three in the second row affirm union. We keep [Cyril’s distinction](README.md#what-counts-as-a-witness)
-between the two, so each triangle records three pairwise agreements.
+all three in the second row affirm union. We follow
+[Cyril’s distinction between conjunction and union](README.md#what-counts-as-a-witness),
+so each triangle records three pairwise agreements.
 
 ## What the longer quotation costs
 
-Which routes can we trace on shared grounds? Wherever we begin
-the quotation, we keep all six [recorded premises](../../sources/04-ephesus/case.json#L37-L50)
-of the declaration. Whatever precedes the quotation forms a separate
+To see which agreements rest on shared grounds, we vary where the
+quotation begins. We keep all six [premises recorded for the declaration](../../sources/04-ephesus/case.json#L37-L50)
+and treat whatever precedes the quotation as a separate
 passage. We place the Word’s divinity with the account of his birth,
 though a reader might hear it again in “Mother of Christ our God
 and Saviour”.
 
-For each division we try to make the argument of each passage
-as economical as possible. We set aside any premise that follows
+Within each passage we set aside any premise that follows
 from the others under Casaubon’s rules. Two passages remain linked
 if we can prove an answer from the premises they still have in common.
 
@@ -80,9 +76,9 @@ We compare all three divisions with one fixed picture of what the
 22 documents conclude. Each passage goes back to its parent document,
 where agreement on a conclusion suffices even if the proofs differ.
 
-Cyril, Gregory and Nestorius all deny divine suffering. Since
+Cyril, Gregory, and Nestorius all deny divine suffering. Since
 their triangle fills, we can replace the side from Nestorius to
-Gregory with a detour through Cyril. Now Cyril, Gregory and the
+Gregory with a detour through Cyril. Now Cyril, Gregory, and the
 declaration all affirm *Theotokos*. Across this second filled
 triangle we can go straight from Cyril to the declaration,
 bypassing Gregory.
@@ -94,36 +90,36 @@ contains the Nestorius–1994 side, so no sum of triangle boundaries
 can erase it. Both circuits represent the same nonzero class in
 first homology, the only independent loop for these five questions.
 
+The table counts the independent document loops we can trace from
+passage agreements (the rank of the map on first homology). If we
+keep every recorded premise, Gregory’s route stays open throughout
+because we can always cite the explicit title.
+
 | Context kept with the titles | From indispensable premises | From all recorded premises |
 | --- | ---: | ---: |
 | Titles alone | 1 | 1 |
 | Birth and divinity | 0 | 1 |
 | Full registered passage | 1 | 1 |
 
-Each entry counts how many independent document loops we can trace
-from passage agreements (the rank of the map on first homology).
-With only indispensable premises, the first and last rows give
-the same result by different routes, through Gregory and Cyril
-respectively. Keeping every recorded premise lets us go through
-Gregory in all three rows.
-
-Even when we keep only indispensable premises, the middle row
-still has a loop among the passages. We get zero because that loop vanishes
-when we group the passages into documents. The [offline test](../../tests/test_passage_scale.py)
+The zero in the middle row can be misleading. Even when we keep
+only indispensable premises, a loop remains among the passages.
+It vanishes when we group them into documents.
+The [test of the three quotation boundaries](../../tests/test_passage_scale.py)
 checks the routes and computes the ranks in two ways.
 
-Could we keep the middle boundary and ask more questions?
-Of the remaining 60, none added alone recovers the loop. The only
-pair that works asks whether Mary bore the Word in his humanity
-and whether her child is the Word. If we count the
+If we keep that middle boundary, can a wider choice of questions
+recover the document loop? Of the remaining 60, none added alone
+suffices. The only pair that works asks whether Mary bore the Word
+in his humanity and whether her child is the Word. If we count the
 [earlier use of *Theotokos* at Constantinople II](../research/catalog-sufficiency.md#what-can-gregory-and-the-council-prove-on-the-same-grounds),
-the [same search](../../tests/test_occurrences.py) needs only the
+the [search for additional questions](../../tests/test_occurrences.py) needs only the
 birth. The council then supplies the title in the very passage
 that affirms the birth.
 
-If all we wanted were a link to Gregory, we could simply quote
-the titles alone. Yet the shortest quotation leaves “That is the reason why”
-unexplained. The birth supplies a reason on either of two readings.
+In the declaration, whose use of the title are we counting?
+Quoting the titles alone preserves the link to Gregory but
+leaves “That is the reason why” unexplained. The birth supplies
+a reason on either of two readings.
 The churches might be explaining why both call Mary *Theotokos*,
 or why each can accept the other’s usage.
 On the latter reading we could reconstruct an argument for the
@@ -135,5 +131,5 @@ The local account preserves the connective but lacks that detail.
 For a reader citing the argument for *Theotokos*, the account of
 the birth and the Word’s divinity suffices under the editor’s rule.
 To cite the agreement with Cyril on union in the same quotation,
-begin further back. The connective invites us to cross the paragraph
-break without telling us where to stop.
+we need to begin further back. The connective invites us to cross
+the paragraph break without telling us where to stop.

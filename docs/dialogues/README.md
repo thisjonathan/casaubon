@@ -4,11 +4,17 @@ Christ’s human will follows his divine will. If the two agree,
 can we say that Christ has “one will”?
 
 In the [wills dialogue](../studies/07-wills.md), two imaginary
-readers ask the same council for an answer. A counts two wills,
-one for Christ’s human nature and one for his divine nature.
-B asks whether Christ, the one person who acts, has one personal
-will. Only when B brings in the Cairo agreement does the answer
-become yes.
+readers put those words to Constantinople III. A asks whether
+Christ has only one faculty of willing. B asks whether Christ,
+the one person who acts, has one personal will. The council’s
+count of two settles A’s question. Can B cite the same passage
+for an answer?
+
+To see what B owes to a second witness, we follow the argument
+first with the council alone and then with the Cairo agreement
+of 2014 alongside it. In a second dialogue, about Mary’s title,
+the readers themselves supply the premises. We can then ask what
+each contributes to an argument neither can make alone.
 
 [Runnable sessions](#a-first-session) · [Commands](#commands) ·
 [Judgments](#what-the-results-mean) · [Documents](#choosing-the-documents) ·
@@ -16,15 +22,17 @@ become yes.
 
 ## What does “one” count?
 
-A and B share Constantinople III (`681`) so the evidence stays fixed
-while their readings differ. In the [local account](../../sources/07-wills/README.md)
-of the *Exposition of faith*, agreement presupposes two wills.
+A and B begin with the same clauses of Constantinople III (`681`).
+In the [local account](../../sources/07-wills/README.md) of the
+*Exposition of faith*, agreement presupposes two wills, one for
+Christ’s human nature and one for his divine nature.
 The [editorial mapping of natural volitions and action](../../sources/07-wills/case.json#L16-L21)
 records both `concord` and `count(naturalwills,two)`.
 
 When A first asks about “one will”, Casaubon replies `AMBIGUOUS`.
-A **reading** selects a meaning for a speaker’s future uses of the
-phrase. A chooses the natural reading, `count(naturalwills,one)`.
+We still need to know what A wants to count. A chooses the natural
+**reading**. From then on, Casaubon understands A’s “one will”
+as `count(naturalwills,one)`.
 By the [exact count rule](../../casaubon/corpus.py#L94-L101), two
 natural wills exclude one. That gives A a denial (`OPPOSED`).
 
@@ -73,15 +81,16 @@ so the pooled title returns to `OPEN`. Earlier judgments stay on record.
 
 Start in the [repository root](../../README.md) with Python 3.10 or
 newer. Only proof verification requires Agda. For each dialogue,
-start `python3 dialogue.py` with no documents, readings or commitments.
+start `python3 dialogue.py` with no documents, readings, or commitments.
 Enter the lines at the prompt or save them for `python3 dialogue.py my-dialogue.txt`.
 The language is restricted. `#` begins a comment.
 
 ### Two readings of “one will”
 
 In this shortened [case 07](../../sources/07-wills/dialogue.txt),
-`?` marks a question. Compare choosing a reading (`read`) with adding
-a document (`uses`). The last line pools both readers’ evidence (`A&B`).
+`use 681` gives both readers the council. The `read` lines tell
+us what each reader counts. B asks the same question (`?`) twice, once
+with the council alone and once after adding Cairo (`B uses 2014`).
 
 ```text
 use 681
@@ -95,17 +104,32 @@ B ? one will
 A&B ? count(naturalwills,two)
 ```
 
-The last answer is `SUPPORTED`. Either document alone grants two
-natural wills. The next exchange needs contributions from both readers.
+Both of B’s answers display `count(personalwills,one)`. The first
+says `OPEN`. Under `SUPPORTED` in the second, the arrow points to
+`2014`, §8. That citation tells us why B can now affirm one personal
+will even though the reading has stayed the same.
+
+The last line pools the readers’ evidence for one question (`A&B`).
+The readers keep their own readings, so a joint question needs
+an explicit formula. Here they ask about **two natural wills**.
+The answer is `SUPPORTED`, and the proof cites only `681`. Either
+document alone grants that count, but Casaubon displays just the
+first proof it finds for each sign. How would we recognize an
+argument that needs both readers?
 
 ### A temporary identity premise
 
-This shorter [case 10](../../sources/10-premises/dialogue.txt) keeps
-all four pooled questions about Mary’s title. Each **commitment**
-(`+` to affirm, `-` to deny) displays the status of the signed claim
-**before** adding it. A report (`~`) would merely mention it.
-`push` saves the speakers’ documents, readings and commitments.
-`pop` restores them.
+In this shorter [case 10](../../sources/10-premises/dialogue.txt),
+A affirms that Mary bore the child in his humanity, and B affirms
+that the Word is divine. They ask four times whether their combined
+premises justify calling Mary *Theotokos*. For the two middle
+questions, B identifies the child with the Word. Before the third,
+A also denies the title.
+
+Each **commitment** (`+` to affirm, `-` to deny) displays the status
+of the signed claim **before** adding it. A report (`~`) would merely
+mention it. `push` saves the speakers’ documents, readings, and
+commitments. `pop` restores them.
 
 ```text
 A + born(child,mary,human)
@@ -120,6 +144,15 @@ pop
 A&B ? theotokos(mary)        # OPEN
 ```
 
+In the second joint answer (`SUPPORTED`), the two lines under
+`birth` cite B’s identification and A’s account of the birth.
+Neither reader alone has both premises. That explains why the
+very next turn can display `BEFORE COMMITMENT  OPEN`. Casaubon
+checks A’s proposed denial against A’s own premises, which
+establish neither the title nor its denial. Once A commits to
+the denial, the next joint answer shows it alongside the proof
+of the title (`BOTH`).
+
 **What if B keeps the identification?** Move `B + sameperson(child,word)`
 immediately before `push`. The first three answers stay the same,
 but now `pop` removes only A’s denial. The last answer is `SUPPORTED`
@@ -127,7 +160,7 @@ because B keeps the premise needed for `birth`.
 
 **What if both readers start with the council?** Put `use 681` before
 the block as printed. The four answers become `SUPPORTED`, `SUPPORTED`,
-`BOTH` and `SUPPORTED`. This time the title survives even though B’s
+`BOTH`, and `SUPPORTED`. This time the title survives even though B’s
 identification lapses. The [first passage of the Exposition](../../sources/07-wills/case.json#L8-L15)
 already grants both divinity and the title. Even A alone can prove
 the title, so A’s denial creates a clash in A’s own account until `pop`

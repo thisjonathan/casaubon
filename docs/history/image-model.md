@@ -7,37 +7,50 @@ calls the Son the image. If we follow the word “image” from one
 scene to the next, the Son seems to be the very one in need of
 repair.
 
+If we follow the sitter instead, we can see how much the portrait
+explains about the Son’s coming and where Athanasius has to tell
+us more. Gregory of Nazianzus gives us a reason to draw that line
+with care. In his comparison of a spring and a river, the point
+at which we stop can make the difference between counting one
+divine nature and counting one person.
+
 In [*On the Incarnation* §14.1](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L269-L271)
 the sitter returns so that the likeness can be renewed
 *ἐν τῇ αὐτῇ ὕλῃ* (“in the same material”). For the sake of his
-portrait the wood is kept. The local text breaks off at *ἀνατυ*,
-but one distinction is already clear. Athanasius has told us
-whose presence the work requires without saying who will do it.
+portrait the wood is kept. Athanasius has told us whose presence
+the work requires. The local text breaks off at *ἀνατυ* without
+telling us who will do the work.
 
 In [§14.2](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L272-L273)
-*εἰκὼν ὦν τοῦ Πατρός* (“being the image of the Father”) describes
-the subject of the verb, the Son who came. The purpose clause
-that follows tells us what he came to renew,
+the Son comes in person. Athanasius describes him as
+*εἰκὼν ὦν τοῦ Πατρός* (“being the image of the Father”).
+The change comes in the purpose clause. In the first scene the
+likeness was to be renewed. Here the Son comes so that he himself
+may renew
 *τὸν κατ’ αὐτὸν πεποιημένον ἄνθρωπον* (“the human being made after him”).
-Here Athanasius is still speaking in his own voice. The two
+Athanasius is still speaking in his own voice. The two
 sayings he attributes to Christ follow later in the paragraph.
 
-The Son bears the Father’s likeness. Whose likeness, then, should
-we recognise in the restored human being? I take “him” in “made
-after him” to refer to the Son. In relation to us he takes the
-sitter’s place, since it is his likeness that has grown
-indistinct in us. That explains why he must come. To learn that
-he himself does the work of renewal we need the purpose clause
-in §14.2. Nothing in the local text of §14.1 requires the sitter
-to wield the brush.
+Whose likeness, then, should we recognise in the restored human
+being? I take “him” in “made after him” to refer to the Son.
+The Son bears the Father’s likeness, but in relation to us he
+takes the sitter’s place. Just as the sitter must return because
+the dirt obscures his likeness on the wood, so the Son must
+come because it is his likeness that has grown indistinct in us.
 
-The separate question of [where honour paid to a portrait goes](../studies/08-images.md)
-requires a further argument about how people treat an image.
+Here the comparison reaches its limit. Nothing in §14.1 requires
+the sitter to wield the brush. It is the purpose clause in §14.2
+that makes the Son himself responsible for restoring the likeness.
+We can follow that argument without settling the separate question
+of [where honour paid to a portrait goes](../studies/08-images.md).
+That would require an argument about how people treat an image.
 
 ## What can one keep from a comparison?
 
-At the close of [*Oration 31* §33](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L3232-L3244)
-Gregory of Nazianzus judges it best to take leave of images and
+We have had to decide for ourselves where to stop following the
+sitter. Gregory of Nazianzus tells us how much of an image he
+thinks we can keep. At the close of [*Oration 31* §33](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L3232-L3244)
+he judges it best to take leave of images and
 shadows. If that farewell rules out every analogy, what becomes
 of his earlier argument about the Holy Spirit?
 
@@ -52,35 +65,43 @@ might learn one thing from them. His own argument in
 [§11](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1000-L1012)
 shows how little he needs to keep.
 
-Gregory brings Adam, Eve and Seth before us *ὡς ἐπὶ σκηνῆς*
+As Gregory presents the objection, the Holy Spirit must be begotten
+to share the divine essence. To challenge that necessity, Gregory
+brings Adam, Eve, and Seth before us *ὡς ἐπὶ σκηνῆς*
 (“as on a stage”). In the story Eve comes from a part of Adam’s
 body, whereas Adam begets Seth. Yet [both are human](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1055-L1062).
-They can come from the same source in different ways and still
-share a nature, or essence. That possibility is enough to challenge
-the demand that the Spirit must be begotten to share the divine
-essence. Gregory expressly leaves behind *τὴν πλάσιν, ἢ τὴν τομήν*
-(“the fashioning or the cutting”). His argument needs no bodily
-account of how the Spirit proceeds.
+Eve and Seth come from the same source in different ways and
+still share a nature. Gregory asks his opponent to allow that
+much for the Son and the Spirit. The Spirit could share the
+Son’s divine essence without being begotten as the Son is.
+Gregory expressly leaves behind
+*τὴν πλάσιν, ἢ τὴν τομήν* (“the fashioning or the cutting”).
+His argument needs no bodily account of how the Spirit proceeds.
 
 What if the very feature worth keeping also misleads us? In
 [§31](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2933-L3019)
-Gregory tries matching Father, Son and Spirit in turn to the spring’s
-opening, the spring and the river. I follow the edition’s
+Gregory tries matching Father, Son, and Spirit in turn to the spring’s
+opening, the spring, and the river. I follow the edition’s
 [footnote](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2991-L3008)
 in taking *ὀφθαλμόν* (“eye”) as the opening. No interval of time
 or break in continuity divides the three. Yet the water that
-connects them never stands still. And what distinguishes the
-three besides the shape the water takes? Gregory worries that
-the water *ἕν ἐστιν ἀριθμῷ* (“is one in number”).
+connects them never stands still. Gregory fears that we will
+imagine the Godhead itself in constant flux. Even if we set
+motion aside, what distinguishes the three besides the shape
+the water takes? Gregory’s second worry is that the water
+*ἕν ἐστιν ἀριθμῷ* (“is one in number”).
 
 In [§32](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L3022-L3081)
-the sun, its ray and its light risk suggesting a whole made up
-of parts. They also threaten to leave the Father alone with
-substantial being. The Son and Spirit would be mere powers of
-the Father, *οὐχ ὑφεστώσας* (“without subsistence”). Yet sunlight
-can still illustrate [how a cause need be no older than its effect](generation.md).
-That argument asks when the light appears, leaving aside what
-sort of being it has.
+Gregory finds a similar difficulty in distinguishing the sun,
+its ray, and its light. We might take the three together to form
+a whole made up of parts. Or we might take the ray and the light
+to be mere properties of the sun. On that analogy the Father
+alone would have substantial being and the Son and Spirit would
+be powers of the Father, *οὐχ ὑφεστώσας* (“without subsistence”).
+Yet in *Oration 29* Gregory himself uses sunlight to illustrate
+[how a cause need be no older than its effect](generation.md).
+The sun has light as soon as there is a sun. That argument asks
+when the light appears, leaving aside what sort of being it has.
 
 With *ἤκουσα δέ τινος* (“I heard someone”) Gregory introduces
 another person’s example. Moving water makes sunlight tremble on
@@ -93,29 +114,43 @@ No increase in speed removes the dependence on moving water.
 
 ## One of what?
 
-If Gregory confesses one Godhead at the end of §33, why should
-it trouble him that the water is one? The stream might illustrate
-just what Father, Son and Spirit share. The danger comes when we
-also take it to show how they differ. To conclude that the three
-are one person, we would have to show that they differ only as
-the water differs from spring to river, by changing shape.
+The flicker defeats our attempts to count the flashes. With the
+stream in §31 we can count readily enough. The difficulty is
+saying what we have counted. Gregory himself confesses one Godhead
+at the end of §33. Why, then, should it trouble him that the water
+is one?
 
-The bishops in the [Alexandrian exchange](../studies/02-hypostasis.md)
-asked each party what it counted. Casaubon records the editor’s
+We might take the one stream to illustrate what Father, Son, and
+Spirit share. The danger comes when we also take it to show how
+they differ. If the three names pick out only different shapes
+of the same water, we might suppose that the three divine names
+likewise pick out a single person under different forms. That
+last step is ours. How much turns on taking it?
+
+We can see the difference in the [Alexandrian exchange](../studies/02-hypostasis.md)
+of 362. One party spoke of one *hypostasis*, the other of three.
+The bishops asked each party what it counted. Casaubon records the editor’s
 reading of the [*Tomus ad Antiochenos* §§5–6](../../sources/02-hypostasis/case.json#L4-L13)
-under the key `362`. One party counted a single divine essence.
-The other counted the three persons who share it. These are the
-personal subsistences that Casaubon calls `hypostases`.
+under the key `362`. The first party counted a single divine
+essence. The second counted the three persons who share it,
+the personal subsistences that Casaubon calls `hypostases`.
+Each party accepted the other’s explanation.
 
-On this reading `count(essences,one)` is `SUPPORTED`, while the
-claim of **one personal subsistence**, `count(hypostases,one)`,
-is `OPPOSED` because the count of three rules it out. A reader
-who sees one essence in the stream leaves that denial intact.
-If the reader affirms one person instead, the answer becomes
-`BOTH`. The reader supplies the affirmation while the denial
-still follows from the count of three.
+We can hold that agreement fixed and vary what our reader takes
+from the stream. On the Alexandrian reading `count(essences,one)`
+is `SUPPORTED`. The claim of **one personal subsistence**,
+`count(hypostases,one)`, is `OPPOSED` because the count of three
+rules it out. Three persons can share one essence, but the same
+count of persons cannot be both three and one.
 
-Gregory sees a danger in the step the reader has just taken.
+A reader who sees one essence in the stream simply repeats a claim
+the parties already accept. If the reader affirms one person
+instead, the answer to the question about one personal subsistence
+becomes `BOTH`. The reader supplies the affirmation while the denial
+still follows from the agreed count of three.
+
+The disagreement arises only when the reader lets the shape of
+the stream decide what distinguishes Father, Son, and Spirit.
 The water can help us imagine unbroken unity without telling us
 how many persons share it, just as the portrait can show why the
 Son must come without making him the one who needs repair.

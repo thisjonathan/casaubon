@@ -4,7 +4,7 @@ Constantinople II speaks of “the sufferings which he voluntarily
 underwent in the flesh” (Anathema 3, Papal Encyclicals). Yet a
 reader following the links in the Greek and Latin catalog can
 trace only one side of the [triangle of agreements](agreement-topology.md#three-witnesses-three-grounds)
-between the council of 553, Cyril of Alexandria and Gregory of
+between the council of 553, Cyril of Alexandria, and Gregory of
 Nazianzus. The catalog links both writers to the claim that the
 Word suffered in the flesh.
 
@@ -26,22 +26,19 @@ we can infer the suffering from the crucifixion, though the
 suffering itself is missing from the council’s premises. Neither
 omission means that the bishops denied the suffering.
 
-Five links from the reference edition let us recover the two
-sides that involve the council. **The third side still depends
-on how we read Gregory.** None of the five supplies evidence that
-he meant to affirm the event.
+Five links from the reference edition restore the two sides
+that involve the council. **The third side still depends on how
+we read Gregory.** To see why, we can trace each link to its
+passage and ask what the witnesses can now prove together.
 
 ## A parallel edition with five links restored
 
-For now, keep the catalog’s wider reading of Gregory as a witness
-to the Passion. To find what else he shares with the council,
-we can follow the
-[local excerpts and their editorial context notes](../../sources/_editions/README.md)
-back to the reference edition. Each link we restore assigns a
-premise, or **grant**, directly to a document. We can withdraw
-each independently in this parallel comparison. The excerpts
-come from the editions named in the packet. No external text was
-recollated.
+Each link assigns a premise, or **grant**, directly to a document.
+We can withdraw each independently. For now we retain the catalog’s
+reading of Gregory as a witness to Christ’s suffering, the Passion.
+For the five additions we rely on the
+[local excerpts and their editorial context notes](../../sources/_editions/README.md).
+We did not consult the external editions credited there.
 
 Two conditions in the Greek of Letter 101 at Apôtre begin with
 someone else’s views. One imagines a reader who fails to acknowledge
@@ -76,40 +73,37 @@ is true God” ([E11](../../sources/_editions/passages.json#L92-L100)).
 Where Cyril names the Word, the council names the Lord Jesus
 Christ. Following the council mapping, we identify this Lord with
 the incarnate Word and take flesh in both passages as the human
-respect. On that reading the same inference is available to
-both witnesses. Since the Word was crucified in his humanity,
-he suffered in his humanity.
+respect.
 
-The fifth link records where that argument begins. We enter
-`crucified(word,human)` at `553` and let the [rule `cross`](../../casaubon/corpus.py#L72-L73)
-give us the Passion (`suffered(word,human)`, **P**). We can
-therefore cite Cyril’s second participle alongside the council’s
-confession of crucifixion without deciding whom the pronoun in
-Anathema 3 refers to.
+The fifth link records `crucified(word,human)` at `553`, the
+same premise we took from Cyril’s second participle. From it
+the [rule `cross`](../../casaubon/corpus.py#L72-L73) lets us infer that
+the Word suffered in his humanity (`suffered(word,human)`, **P**).
+We can cite both witnesses for the Passion without deciding whom
+the pronoun in Anathema 3 refers to.
 
 ## Which pairs could we have tested?
 
-On the wider reading, Cyril’s first participle gives him common
-ground with Gregory as well. Both supply the suffering itself.
-All three witnesses can thus establish P, but can Gregory and the
-council make either of Cyril’s arguments together?
+Cyril’s two participles now give us two sides of the triangle.
+He shares the suffering itself with Gregory and the crucifixion
+with the council. Can Gregory and the council also establish P
+on [grounds they share](theory.md#which-distinctions-between-presentations-matter-under-which-operations)?
 
-To [compare grounds](theory.md#which-distinctions-between-presentations-matter-under-which-operations),
-keep only the grants the two witnesses share **before** drawing
-conclusions. That excludes crucifixion in the flesh because
-Gregory’s record lacks that premise. It also excludes the suffering
-itself because it enters the council’s record only as a conclusion.
-The two grants left in common, Mary’s title and a human mind in
-the Word, cannot establish the Passion even together. Pooling
-would keep both routes to P and conceal the difference.
+Pooling their premises gives us both routes to P. Keeping only
+the grants they share **before** drawing conclusions costs us
+both. Gregory lacks the premise of crucifixion, and suffering
+enters the council’s record only as a conclusion. The first
+four links give them just two grants in common, Mary’s title
+and a human mind in the Word. Even together these grants cannot
+establish the Passion.
 
-Take P and T as our pair of claims. Draw an edge wherever two
-witnesses can establish either claim from their common grants.
-Fill a triangle only where all three witnesses can establish one
-and the same claim from grants common to all three. Cyril’s XII
-supplies no title, so the side we drew on the strength of T closes
-the circuit without filling it. Substituting M for T traces the
-same three sides.
+When we pair P with T, however, the title gives Gregory and the
+council the third side. We draw an edge wherever two witnesses
+can establish either claim from their common grants. To fill
+the triangle, the grants common to all three must establish at
+least one of the two claims. We have seen why P fails, and
+Cyril’s XII supplies no title. Substituting M for T traces the
+same three sides and leaves the same gap.
 
 Other witnesses might still account for that perimeter. When we
 add the boundaries of filled triangles, edges that occur twice
@@ -127,16 +121,13 @@ supplies neither.
 | Catalog plus the five links | 37 | 32 | 2 / 496 | 1 | 1 |
 | All [registered mappings](../../sources/README.md#historical-catalog) | 114 | 65 | 2 / 2,080 | 1 | 1 |
 
-The catalog alone lets us ask about P, but neither M nor T is
-reachable anywhere in it. **Both questions fall outside the census.**
-The zero in the first row concerns only the pairs we could still
-form. Restoring M and T adds sixty comparisons with the earlier
-signs and one with each other. Only their respective pairings with
-P leave a loop. Even with all the reference grants the calculation
-finds no further independent loop in either pair and no other pair
-of positive rank. The last two rows agree in part because both
-inherit the same reading of Gregory. They give us no independent
-confirmation of it.
+**Neither Passion pair enters the count in the first row.**
+The catalog makes P reachable, but no document there establishes
+M or T. Restoring those two signs adds sixty comparisons with
+the earlier signs and one with each other.
+Only the two comparisons with P leave a loop. Including all
+the registered grants adds no further independent loop in
+either pair and reveals no other pair of positive rank.
 
 The [marked-edge argument](agreement-topology.md#why-the-other-nineteen-witnesses-cannot-fill-the-triangle)
 explains why the perimeter survives the extra evidence. Mark the
@@ -154,24 +145,23 @@ the very words in which the council speaks of sufferings?
 
 ## What if the Passion is only implicit?
 
-For Gregory, [E12](../../sources/_editions/passages.json#L101-L109)
-repeats the catalog’s contrast between capacity for suffering in
-flesh and impassibility in divinity. It gives no independent
-evidence for the event. The letter does demand worship of “the
+Both larger inventories inherit the catalog’s reading of Gregory.
+There is no independent confirmation in [E12](../../sources/_editions/passages.json#L101-L109),
+which repeats the catalog’s contrast between capacity for suffering
+in flesh and impassibility in divinity. The letter does demand worship of “the
 crucified” ([E06](../../sources/_editions/passages.json#L47-L55), Apôtre).
-To grant crucifixion in the flesh on that evidence we would have
-to identify the crucified one as the Word and carry “in flesh”
-over from the adjective. Neither inventory takes that step.
+Even if he means the Word, we would still have to supply “in flesh”
+from the adjective. Neither inventory credits Gregory with
+crucifixion in the flesh.
 
 If we withhold just P from Gregory, keeping the denial about
 divinity intact, the human Passion is OPEN for this fragment.
 Neither the event nor its denial follows under these rules.
-Cyril still supplies P, but he has lost the witness who could
-cite it alongside him. The marked side disappears.
+The marked side joining Gregory to Cyril disappears.
 
-Restore Gregory’s wider reading and return to the council’s words
-in Anathema 3, “the sufferings which he voluntarily underwent in
-the flesh” ([E08](../../sources/_editions/passages.json#L65-L73), Papal Encyclicals).
+If we keep the wider reading of Gregory instead, what turns on
+Anathema 3, “the sufferings which he voluntarily underwent in
+the flesh” ([E08](../../sources/_editions/passages.json#L65-L73), Papal Encyclicals)?
 According to the context note, the canon rejects a division between
 the worker of miracles and the sufferer. If that unity of subject
 warrants taking “he” to be the Word, we can credit the bishops
@@ -180,11 +170,10 @@ already infer P from crucifixion. But now all three can cite the
 event itself. The marked side survives as part of a filled triangle.
 
 Either change alone gives rank zero for both pairs in each larger
-inventory. The perimeter tells us what the count conceals. One
-reading breaks it and the other gives all three witnesses common
-ground. In both trials P, M and T remain available for comparison.
-The catalog alone left us unable to make either comparison, even
-though the bishops’ words were there to read.
+inventory. One reading breaks the triangle and the other fills
+it. In both trials Cyril still supplies P, and the first four
+links still supply M and T. The catalog alone never let us
+make either comparison.
 
 ## Check the comparison
 
@@ -192,7 +181,7 @@ The [census test](../../tests/test_v1_census.py) compares the
 [minimal supports](../../casaubon/theory.py#L196-L217) and their
 [suppliers](../../casaubon/agreement.py#L552-L558) with a separate
 [calculation on intersections](../../tests/test_agreement_topology.py#L20-L57)
-for every singleton, pair and triple of documents. These suffice for
+for every singleton, pair, and triple of documents. These suffice for
 [first homology](agreement-topology.md#how-the-calculation-works).
 From the repository root run
 

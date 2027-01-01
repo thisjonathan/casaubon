@@ -29,21 +29,18 @@ the argument from another.
 
 In [Genesis 11:5–9](https://mechon-mamre.org/p/pt/pt0111.htm) the
 narrator says וַיֵּרֶד (“he descended”, v. 5) before God proposes
-נֵרְדָה (“let us descend”, v. 7). The scattering in v. 8 would
-give us the same sequence as at creation, a plural followed by a
-singular with a different verb. By reaching back to v. 5 the rabbis
-can set two forms of *descend* side by side.
+נֵרְדָה (“let us descend”, v. 7). The local paraphrase of the
+Babylonian Talmud, [*Sanhedrin* 38b](https://sugya.org/sanhedrin/38b),
+pairs these two forms of *descend*. The first two rows below give
+the replies the paraphrase records. In the third we substitute the
+scattering in v. 8 for the descent.
 
-The first two rows give the replies recorded in the local paraphrase
-of the Babylonian Talmud, [*Sanhedrin* 38b](https://sugya.org/sanhedrin/38b).
-In the third we substitute the scattering. God proposes two actions
-at Babel, descending and confusing the builders’ speech. For now we
-follow the [local record](../../casaubon/plurals.py) and compare the
-singular actions listed below with just the **first** verb of each
-invitation. We judge whether the verbs match by the English renderings
-here and in the [creation note](divine-plurals.md). We chose a limit
-of two verses in either direction for “nearby” to include both
-recorded replies.
+God proposes both to descend and to confuse the builders’ speech.
+For now we follow the [record of verse choices](../../casaubon/plurals.py)
+and compare each singular with the **first** verb of the invitation,
+using the English glosses here and in the [account of creation](divine-plurals.md).
+We count a singular within two verses on either side as “nearby”
+so that both recorded replies qualify.
 
 | Reply to the plural | Singular selected | Later | Nearby | Same verb |
 | --- | --- | --- | --- | --- |
@@ -51,12 +48,10 @@ recorded replies.
 | *Sanhedrin* 38b on 11:7, descend | 11:5, descend | No | Yes | Yes |
 | Editorial alternative on 11:7, descend | 11:8, scatter | Yes | Yes | No |
 
-The first and last rows agree on all three questions. Any rule
-that judged each verse by those answers alone would have to accept
-the scattering if it accepted the creation reply. A reader looking
-for a later singular could thus find one in each story while passing
-over the very verse the rabbis cite at Babel. Requiring the same
-verb would pick out the descent at the cost of excluding the move
+The scattering agrees with the creation reply on all three counts.
+Any rule based on those answers alone must admit the scattering
+if it admits the creation reply. Requiring the same verb would
+pick out the descent at Babel, but it would also exclude the move
 from *make* to *create* in [Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm).
 
 That change of verb recurs in a separate discussion. When visitors
@@ -67,37 +62,32 @@ singular possessive, the word that tells us whose image the human
 bears. Only the verb enters our comparison. The note records no
 choice by Samlai at Babel.
 
-Our measure of nearness would soon fail if we applied it to every
-plural in *Sanhedrin*. The next example after Babel reaches
+Our measure of nearness is too narrow to cover every plural in
+*Sanhedrin*. The next example after Babel reaches
 back four verses from Genesis 35:7 to 35:3, pairing revelation with
 an answer to distress. There the narrator reports what happened.
 Extending a rule for divine invitations to the narrator’s own words
 would need an argument.
 
-Suppose all we knew of the reply at Babel was that the rabbis
-cited a nearby singular. We could substitute the scattering for
-the descent without changing a word of that report. This is a
-simple instance of the [test for what a report preserves](../research/theory.md#how-much-must-accompany-the-conclusions).
-Of the two Babel verses in the table, only the descent precedes
-the invitation. Knowing that the rabbis looked back would therefore
-identify the verse. With two candidates on the same side we would
-need more.
+At Babel the same measure is too broad to tell us which verse
+the rabbis cited. Both the descent and the scattering count as
+nearby. Here we can [recover the citation](../research/theory.md#how-much-must-accompany-the-conclusions)
+if we also know that the rabbis looked back. Only the descent
+precedes the invitation. With two candidates on the same side
+we would need more.
 
-The [offline comparison](../../tests/test_warrant_verse_order.py)
-shows why it matters whether we lose the citation or the translation.
-Given the reference to 11:5 we could still tell that the rabbis
-looked back even if we lost the English rendering of the verb and
-could no longer check the match. Given both renderings but no
-reference, we could spot the echo of *descend*. We would still
-need evidence that the rabbis chose it.
+The reference to 11:5 in turn tells us that the rabbis looked
+back [even without a translation of the verb](../../tests/test_warrant_verse_order.py).
+We need the English glosses to check the echo of *descend* in
+our comparison. With the glosses alone we could hear the echo
+but could only guess whether the rabbis cited it.
 
-There is a second echo. In [verse 7](https://mechon-mamre.org/p/pt/pt0111.htm)
+The invitation has a second echo, just as close. In [verse 7](https://mechon-mamre.org/p/pt/pt0111.htm)
 God continues וְנָבְלָה (“let us confound”). Two verses **later**
-the narrator says בָּלַל (“he confounded”, v. 9). Add verse 9 to
-the candidates in the table and *descend* still picks out verse 5
-alone. Allow a match with either verb of the invitation and each
-has a singular exactly two verses away, one before the speech and
-one after it.
+the narrator says בָּלַל (“he confounded”, v. 9). Even with verse 9
+among the candidates, only verse 5 repeats *descend*. If we allow
+either verb, we have a match two verses before the invitation and
+another two verses after it.
 
 According to the local paraphrase, [*Sanhedrin* 38b](https://sugya.org/sanhedrin/38b)
 quotes both verbs of the invitation and answers with the earlier
@@ -144,7 +134,7 @@ maker assigns work in Julian’s exposition of Plato’s *Timaeus*.
 [Cyril, *Against Julian* IV.15](https://sophiascriptura.com/fathers/cyril-alexandria-contra-iulianum/4-13/)
 returns to creation to explain whom God addresses at Babel. In both
 speeches, on Cyril’s reading, the Trinity addresses itself. Father,
-Son and Spirit are one God. Cyril challenges the inference that God
+Son, and Spirit are one God. Cyril challenges the inference that God
 speaks to other gods of equal honour. The resemblance Julian describes,
 however, could leave room for a difference of rank.
 
@@ -156,8 +146,8 @@ without explaining moral corruption. How far this answers Julian
 depends on whether the differences of character he has in mind
 amount to a change for the worse.
 
-In the same passage Cyril attributes a sequence of Good, Mind and Soul
-to Plato before giving his account of Father, Son and Spirit. The
+In the same passage Cyril attributes a sequence of Good, Mind, and Soul
+to Plato before giving his account of Father, Son, and Spirit. The
 comparison belongs first to Cyril’s argument. It gives us no independent
 transcript of Plato or Plotinus. The linked English version identifies
 itself as machine-assisted. A claim turning on a particular Greek term

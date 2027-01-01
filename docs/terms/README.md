@@ -1,20 +1,28 @@
 # When does a phrase need a definition?
 
-In which nature did the Word, the Son of God, suffer? The two
-readings of “God suffered” in the [language guide](../language.md#what-a-document-can-settle)
-differ by just one term.
+Does Leo’s account of the crucifixion support the claim that
+“God suffered”? Both readings in the [language guide](../language.md#what-a-document-can-settle)
+name the Word, the Son of God, as the one who suffered. The answer
+depends on which nature we mean, human or divine.
 
 **Look up the predicate, then the names.** In the [vocabulary](../../casaubon/corpus.py#L12-L50),
-find `suffered` under `PREDS`. Its entry lists the kinds of terms
-(*sorts*) the two arguments require. The first names the sufferer
-(`Person`), the second the nature in which he suffered (`Nature`).
-Under `SORTS`, `word` names the Son. Keeping that name fixed gives
-`suffered(word,human)` for suffering in the flesh or
-`suffered(word,divine)` for suffering in the divinity.
+the entry for `suffered` under `PREDS` gives the kinds of terms
+(*sorts*) its arguments require, in order. The first argument names
+the sufferer (`Person`), and the second names the nature (`Nature`).
+In `SORTS`, the list for `Person` includes `word`. The list for
+`Nature` gives us two choices, `human` and `divine`.
+
+To ask whether the Word suffered in the flesh, speaker A can write
+`A ? suffered(word,human)` directly. The command `A read suffering flesh`
+lets A ask the same question in English with `A ? God suffered`.
+Here `flesh` names the reading and `human` fills the second place
+in the claim. Switching the reading to `divinity` makes the same
+English words ask about `suffered(word,divine)`. Neither choice
+adds a premise.
 
 In this [dialogue](../dialogues/README.md#a-first-session), A starts
-with Leo’s passage alone, no local claims and no reading. Each `?`
-asks a question. The answer follows `#`.
+with Leo’s passage alone, no local claims, and no reading. Each `?`
+asks a question. The comment after `#` gives the result.
 
 ```text
 use Leo28
@@ -26,31 +34,40 @@ A read suffering divinity
 A ? God suffered           # OPEN
 ```
 
-An `AMBIGUOUS` phrase needs a definition to choose between readings.
-For `ILL-TYPED`, check the argument position. In `suffered(icon,human)`,
-[the parser](../../casaubon/terms.py) stops at the first name and
-records the mismatch in `SortError`.
+The first question is `AMBIGUOUS` because A has yet to choose between
+the two natures. The second specifies `human`, but it is `ILL-TYPED`.
+In `suffered(icon,human)`, [the parser](../../casaubon/terms.py) stops
+at the first name. The `SortError` fields below tell us which entry
+to look up in `PREDS` (`head`), which argument to check (`position`),
+and where to look in `SORTS` for a suitable name (`expected`).
 
 | Failure | Where | Required and supplied | Offending name |
 | --- | --- | --- | --- |
 | `code='wrong_sort'` | `head='suffered'`, `position=1` | `expected='Person'`, `actual='Image'` | `value='icon'` |
 
-As an `Image`, `icon` fits the first place in `represents(icon,word)`.
-It gets no spelling hint in `suffered` because replacing an image
-with the person it depicts changes the subject.
+The parser recognizes `icon` as an `Image`, so it offers no spelling
+hint for this mismatch. In `represents(icon,word)`, the image comes
+first because we are asking whether it depicts the Word.
+If we mean to ask whether the Word suffered in the flesh, we need
+`suffered(word,human)`. Replacing `icon` with `word` changes the subject.
 
 For `suffered(wrod,human)`, the name is unknown. A spelling suggestion
 offers `word` for review.
 
 ## What does Leo’s fragment settle?
 
-Only the last two questions reach the evidence. For *Letter 28 to
-Flavian*, V, opening paragraph (`Leo28`), the [editorial mapping](../../sources/04-ephesus/case.json#L61-L69)
+Only the last two questions in the dialogue reach the evidence.
+For *Letter 28 to Flavian*, V, opening paragraph (`Leo28`), the
+[editorial mapping](../../sources/04-ephesus/case.json#L61-L69)
 takes “in His weak human nature” to locate the crucifixion and grants
 only `crucified(word,human)`. The [`cross` rule](../../casaubon/corpus.py#L72-L73)
-infers suffering from crucifixion while keeping `human` in the second
-place. That supports `suffered(word,human)` on the `flesh` reading.
-The `divinity` reading gives `OPEN` because neither `suffered(word,divine)`
+infers suffering from crucifixion and keeps both arguments in place.
+Its conclusion, `suffered(word,human)`, is exactly the claim A asks
+about on the `flesh` reading. That is why A gets `SUPPORTED`.
+
+When A switches to `divinity`, the second argument in the question
+changes to `divine`. The conclusion from the cross still has `human`
+in that place. A gets `OPEN` because neither `suffered(word,divine)`
 nor its denial follows from this fragment and the rules.
 
 The [source note](../../sources/04-ephesus/README.md#god-suffered)
