@@ -1,9 +1,15 @@
 # How readers made arguments out of texts
 
 “Let us make a human being,” God says in [Genesis 1:26–27](divine-plurals.md).
-The next verse says “and he created.” A reader satisfied
-that one God did the work might still wonder why he said “us”.
-Does an invitation give everyone addressed a share in the making?
+The next verse says “and he created.” Even a reader satisfied that
+one God did the work might wonder why he spoke in the plural.
+
+The history of that question gives us a way into these essays.
+Some readers asked whom God was addressing. Others wanted to know
+whether anyone he addressed took part in the work. A third question
+arises when we read an actual exchange between a teacher and his
+visitors. How much does an answer explain if it disposes of the
+visitors’ objection but leaves the teacher’s students puzzled?
 
 ## Why would one maker say “let us”?
 
@@ -14,18 +20,24 @@ another craftsman, the workshop has two makers after all. But
 already at work in his calculations.
 
 In the [Greek of Eusebius’s *Against Marcellus* 2.2.38](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788),
-*ποιήσωμεν* (“let us make”) occurs twice. First the sculptor speaks
-of a statue. Then the marks » « pick out the words of Genesis,
-*ποιήσωμεν ἄνθρωπον* (“let us make a human being”). The Greek
-*logos* can mean both “reason” and “word”. As the sculptor addresses
-his reason, so God addresses his own Word, through whom he creates.
-The plural alone cannot tell us how many workers there are.
+*ποιήσωμεν* (“let us make”) occurs twice. The sculptor uses it of
+his statue before the writer quotes the words of Genesis,
+*ποιήσωμεν ἄνθρωπον* (“let us make a human being”), set off by the
+marks » «. What connects the two uses is the range of the Greek
+*logos*, which can mean both “reason” and “word.” As the sculptor
+addresses his reason, so God addresses his own Word, through whom
+he creates. The analogy explains how one maker might speak in the
+plural.
 
-[Philo divides the work](divine-plurals.md#why-would-a-creator-employ-help)
-to account for our capacity to choose wrongly. Would mortality alone
-give a creator reason to employ help? [An irrational animal](divine-plurals.md#who-made-the-animals)
-separates the two explanations. Like us, it dies, yet it can bear no blame.
+[Philo](divine-plurals.md#why-would-a-creator-employ-help) allows
+other makers a share in the work. He has a particular reason for
+doing so in the case of human beings, who can choose to do wrong.
+If mortality alone called for help, we would expect to find the
+same division of labour in the making of [an irrational animal](divine-plurals.md#who-made-the-animals).
+Like us, it dies, yet it can bear no blame. The two explanations
+therefore lead us to ask different questions of the same passage.
 
+How much of this does an answer to an objection have to explain?
 In the local paraphrase of *Genesis Rabbah* 8.9,
 [Rabbi Samlai’s visitors](divine-plurals.md#what-did-the-visitors-hear)
 ask whether “let us make” implies several gods. Samlai points to
@@ -35,7 +47,7 @@ but it would fit “I will make” just as well.
 After the visitors leave, Samlai’s students ask what he would tell
 *them*. Perhaps they want to know why God chose the plural. Samlai
 distinguishes the creation of Adam and Eve from later births, in
-which a man, a woman and the divine presence take part. Those three
+which a man, a woman, and the divine presence take part. Those three
 can explain “let us make” only if the invitation looks ahead to
 the couple’s descendants.
 

@@ -4,60 +4,82 @@
 
 ## Which distinctions matter when we compare arguments?
 
-Gregory calls Christ *capable of suffering* in the flesh. Can we cite
-him alongside Cyril, who says that the Word *suffered* in the flesh?
-The reference edition takes Gregory’s wider letter to affirm the event.
-In the [parallel reading of Letter 101](editorial-invariance.md),
-[the verdict](../../sources/12-gregory/dialogue.txt#L18) changes from
-SUPPORTED to OPEN. Neither the event nor its denial follows from that
-fragment under the rules.
+If two writers affirm the same doctrine, could we make the same
+argument on behalf of both? The answer depends in part on what we
+are willing to take each writer to have said. A particularly revealing
+example turns on the difference between a capacity and an event.
 
-This is the **only change in 150 dialogue judgments**, yet it breaks
-two triangles. In the reference edition Cyril shares suffering with
-Gregory and crucifixion with Constantinople II (553). Gregory and the
-council close the triangle through Mary’s title or Christ’s human mind.
-Both triangles lose the side joining Gregory to Cyril.
+Gregory of Nazianzus calls Christ *capable of suffering* in the flesh.
+The reference edition takes his wider letter to affirm that Christ
+*did* suffer. That reading gives us grounds for citing Gregory alongside
+Cyril of Alexandria, who expressly affirms the suffering of the Word.
+In the [parallel reading of Letter 101](editorial-invariance.md)
+we withhold the inference to the event. Since the fragment on its own
+also gives us no grounds for denying that Christ suffered,
+[the answer about Gregory](../../sources/12-gregory/dialogue.txt#L18)
+changes from SUPPORTED to OPEN.
+
+This is the **only change in 150 dialogue judgments**. We get a
+different sense of its importance when we ask who can still cite
+whom. Cyril shares the suffering itself with Gregory and the
+crucifixion with the council of Constantinople in 553. Gregory and
+the council in turn agree about both Mary’s title and Christ’s human
+mind. Each of these last two agreements completes a triangle, so
+losing the one link between Gregory and Cyril breaks both.
+
+Three comparisons help explain why a small change in the evidence
+can matter so much. The first concerns the grounds for agreement,
+the second the choice of witnesses, and the third the consequences
+of reading them together.
 
 * [A shared proof or a shared conclusion?](agreement-topology.md#when-one-triangle-replaces-another)
-  Compare suffering, the mind and the child’s birth in the reference
-  edition. Allowing different proofs of the same conclusion replaces
-  one loop with another. The count alone conceals the change.
+  When we consider suffering, the mind, and the child’s birth together,
+  allowing different proofs of the same conclusion replaces one loop
+  with another. A count of loops alone conceals the change.
 * [Which witnesses distinguish readings?](witnesses.md#why-two-become-five)
-  Pair 553 with Constantinople III (681) or Cairo (2014) to distinguish
-  all eleven pairs of readings within seven phrases. Only the Cairo
-  pair still works in the parallel edition. To withstand one deletion,
-  the minimum rises from five documents to six.
+  In the reference edition, the council of 553 together with either
+  Constantinople III (681) or Cairo (2014) distinguishes all eleven
+  pairs of readings of seven phrases. Only the pairing with Cairo
+  still works in the parallel edition. If we also require the
+  distinctions to survive the loss of any one document, the minimum
+  rises from five documents to six.
 * [What can we prove by pooling whole documents?](hidden-bridges.md#what-the-singletons-establish)
   In either complete edition, every affirmation or denial the pool
   establishes already follows from one document. It can still take
   two witnesses to reveal a disagreement.
 
-The [triangle controls](triangle-evidence.md#what-if-the-passion-is-only-implicit)
-show why a loop can disappear even as agreement grows. Keep the wider
-reading of [Gregory’s worship formula and adjective](../../sources/_editions/gregory.md)
-(E06, E12) and grant the suffering [presupposed in Anathema 3](../../sources/_editions/council.md)
-(E08, compare E11). All three now share the event directly.
+The [comparison of the two triangles](triangle-evidence.md#what-if-the-passion-is-only-implicit)
+also gives us a reason to reread the council. Even if we accept the
+wider reading of [Gregory’s worship formula and adjective](../../sources/_editions/gregory.md)
+(E06, E12), we can lose both loops by crediting the council directly
+with the suffering [presupposed in Anathema 3](../../sources/_editions/council.md)
+(E08, compare E11). This time the loops disappear because all three
+witnesses share the premise.
 
 The [reference cases](../../sources/README.md) retain all 114 direct
 associations between documents and premises. The [parallel edition](../../sources/_editions/alternative.json)
-lets us replace or restore four documents independently. Follow the
-[passage index](../../sources/_editions/index.md) from [excerpts and context paraphrases](../../sources/_editions/passages.json)
+lets us replace or restore four documents independently. The
+[passage index](../../sources/_editions/index.md) leads from [excerpts and context paraphrases](../../sources/_editions/passages.json)
 to [editorial decisions](../../sources/_editions/comparison.md).
 The [edition credits](../../sources/_editions/README.md) identify external
 sources. Only the local packet was consulted. The masked readings are
 model reconstructions and cannot establish human consensus.
 
-Follow [four adverbs](../../sources/_editions/parallel.md) from Chalcedon
-to Constantinople III and the declaration of 1994 (E01–E03). The
-[parallel passages](parallel-passages.md#sharing-an-argument-and-completing-one)
-show why carrying over just “without division” makes Vincent indispensable
-to a proof the council can give alone with all four.
+The case of Constantinople III shows why the choice of premises
+matters even when the wording looks familiar. The [four adverbs](../../sources/_editions/parallel.md)
+used at Chalcedon appear again in the council’s definition of 681,
+and the declaration of 1994 contains the same four qualifications
+(E01–E03). If we credit the council of 681 with “without division”
+alone, a proof of union still needs Vincent’s testimony against
+fusion. If we credit it with all four, the council can supply
+[the whole argument](parallel-passages.md#sharing-an-argument-and-completing-one).
 
-For the disputes see the [historical studies](../studies/README.md),
-[chronology](../history.md) and [type system](../language.md).
-A *grant* is a premise an editor accepts directly. A verdict reports
-whether the *closure* (grants and consequences) contains an affirmation,
-its denial, both or neither.
+The [historical studies](../studies/README.md) and [chronology](../history.md)
+place these disputes in context. The [type system](../language.md)
+specifies what a claim can mean. In the table below, a *grant* is a
+premise an editor accepts directly. The grants together with their
+consequences form the *closure*. A verdict tells us whether that set
+contains an affirmation, its denial, both, or neither.
 
 ## Investigations
 
@@ -206,11 +228,14 @@ with “he created” (1:27), yet reaches back from “let us descend”
 keeps a nearby singular but loses the echo. If the verb matters,
 an [adequate index](theory.md#how-much-must-accompany-the-conclusions) must distinguish the two.
 
-Keep track of audiences too. In [*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear)
-Samlai answers visitors with the singular and tells students about
-parents and the divine presence at later births. Only together,
-and only if “let us make” anticipates those births, do the replies
-both rebut the objection and explain the plural.
+We can also lose a distinction by omitting the audience. In
+[*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
+Samlai draws his visitors’ attention to the singular verb. Only his
+students receive the account of the parents and the divine presence
+at later births. If “let us make” anticipates those births, the
+replies together rebut the objection and explain the plural. A
+summary that credits Samlai with both achievements can thus obscure
+what he left unexplained for the visitors.
 
 In Philo’s [Babel](../history/babel.md#who-takes-responsibility) others
 punish so God remains the source of good (*Confusion* §§180–182),
@@ -219,18 +244,27 @@ hears the Trinity addressing itself in both invitations. Even granting
 Julian his companions, confused speech could halt work without corrupting
 the builders.
 
-Animal mortality warrants subordinate makers in [Julian’s Plato, Wright pp. 339–341](../history/divine-plurals.md#who-made-the-animals).
-Philo’s culpable choice (*Creation* §73) gives no such prediction.
-Compare [*Flight* §§68–72](../history/divine-plurals.md#why-would-a-creator-employ-help)
-with [Domaradzki’s account of Proclus](../history/divine-plurals.md#who-made-the-animals)
-(*In Timaeum* III.233.13–234.5 and 236.31–237.14). At formation God
-and the Demiurge supply the rational part. Philo’s powers supply the
-mortal part of the soul, Proclus’s young gods the perishable constituents.
-Philo’s passage has no counterpart to the Demiurge’s first vehicle.
-Matching roles neither identifies the groups nor settles address,
-delegation or responsibility. We infer no reading of Genesis by Proclus.
-These are local paraphrases. The linked editions and Domaradzki’s
-study remain unconsulted.
+These explanations of why a creator might employ others come apart
+in the case of animals. In [Julian’s reading of Plato, Wright pp. 339–341](../history/divine-plurals.md#who-made-the-animals),
+mortality alone gives us reason to expect subordinate makers.
+If, with Philo, we appeal to the possibility of culpable choice
+(*Creation* §73), we have no such reason in the case of an animal.
+
+The resemblance between the accounts becomes clearer when we turn
+from the reason for dividing the work to the division itself. In
+Philo’s [*Flight* §§68–72](../history/divine-plurals.md#why-would-a-creator-employ-help),
+God supplies the rational part and the powers supply the mortal part
+of the soul. In [Domaradzki’s account of Proclus](../history/divine-plurals.md#who-made-the-animals)
+(*In Timaeum* III.233.13–234.5 and 236.31–237.14), the Demiurge
+supplies the rational part and the young gods supply the perishable
+constituents. Here the parallel has a limit. Philo’s passage gives
+us no counterpart to the Demiurge’s first vehicle.
+
+The comparison concerns the roles these agents play. It leaves open
+who addresses whom, who delegates the work, and who bears responsibility.
+It gives us no reason to identify the agents or to attribute a reading
+of Genesis to Proclus. This account relies on local paraphrases. The
+linked editions and Domaradzki’s study remain unconsulted.
 
 </details>
 

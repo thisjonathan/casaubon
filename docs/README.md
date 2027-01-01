@@ -1,25 +1,32 @@
 # A guide to Casaubon
 
-Cyril of Alexandria says that the Word of God suffered in the flesh
-and was crucified in the flesh. If we take crucifixion to imply
-suffering, a summary can omit the first clause. What grounds would
-Cyril and Gregory of Nazianzus then share for saying that Christ
-suffered in the flesh?
+A historian reading two accounts of the same dispute may find that
+the authors agree on a conclusion for quite different reasons.
+How could we tell whether the difference mattered to them? One
+place to look is the use a later reader makes of their words.
 
-The [five investigations](research/first-reading.md) begin with what
-we lose by shortening Cyril. For a test of when a summary preserves
-the answer to your question, follow [the mathematical argument](research/what-survives.md).
-The [passage guide](../sources/_editions/evidence.md) shows where the
-quoted words end and the editor’s account of their context begins.
+The [five introductory studies](research/first-reading.md) begin with
+a sentence we might be tempted to shorten. Cyril of Alexandria says
+that the Word of God suffered in the flesh and was crucified in the
+flesh. Anyone who infers suffering from crucifixion can recover the
+first claim from the second. A reader looking for a clause that Cyril
+and Gregory of Nazianzus have in common may need the very words we
+left out. The [mathematical argument](research/what-survives.md)
+explains how a summary that serves one purpose can fail us in another.
 
-The [historical essays](history/README.md) ask how earlier readers
-understood a passage. If you want to try out a reading, the dialogues
-in the [case studies](studies/README.md) show what changes when a
-speaker accepts it. To find out which assumptions a particular
-conclusion needs, work back through the argument with the
-[proof guides](laws/README.md). Below, you can follow
+The choice of where to begin depends on which part of an argument
+is in doubt. If the difficulty lies in the text, the [passage guide](../sources/_editions/evidence.md)
+distinguishes the wording of an excerpt from the context an editor
+supplies. The [historical essays](history/README.md) ask how earlier
+readers understood such passages. Where several readings remain
+plausible, the [case studies](studies/README.md) let us follow each
+one through a dialogue and the [proof guides](laws/README.md) explain
+which assumptions account for the differences we find.
+
 [Augustine’s account of the Spirit](README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
-from the Latin to a checked proof.
+brings these approaches together in a single example below. The
+question there is how much of an argument we can recover from two
+Latin words, *unum principium*, “one principle.”
 
 | Question | First example | Further reading |
 | --- | --- | --- |
@@ -33,22 +40,24 @@ from the Latin to a checked proof.
 | What follows from an interpretation? | [Two speakers supply one proof](studies/10-premises.md) | [Dialogue language](dialogues/README.md) · [Comparing documents](compare/README.md) |
 | How can I check an answer? | [From a passage to a certificate](crosswalk/README.md) | [Python modules](../casaubon/README.md) · [Verification](verification.md) · [Agda](../agda/README.md) |
 
-In the [reference triangle](research/agreement-topology.md), the editor
-takes Gregory’s wider letter to affirm that Christ suffered in the flesh.
-Shorten Cyril in the [interactive atlas](atlas.html) ([guide](visualize.md))
-and both writers still support that conclusion, though they lose their
-shared premise. The [parallel edition](research/editorial-invariance.md#two-ways-to-lose-the-same-agreement)
-keeps Cyril intact but takes Gregory’s adjective to express only a
-capacity to suffer. Whether Christ suffered in the flesh now remains
-open in Gregory’s fragment. The [edition comparison](research/editorial-invariance.md#what-survives-the-four-replacements)
-shows the effect of each replacement alone and of all four together.
+The [triangle of agreements](research/agreement-topology.md) shows
+why it matters *which* passage we shorten. The reference edition
+takes Gregory’s wider letter to affirm that Christ suffered in the
+flesh. When we abbreviate Cyril in the [interactive atlas](atlas.html)
+([guide](visualize.md)), both writers still support that conclusion,
+although they lose their shared premise. The [parallel edition](research/editorial-invariance.md#two-ways-to-lose-the-same-agreement)
+leaves Cyril intact and reads Gregory’s adjective as expressing only
+a capacity to suffer. On that reading, the event itself remains open
+in Gregory’s fragment. The [edition comparison](research/editorial-invariance.md#what-survives-the-four-replacements)
+traces the effects of four such decisions, separately and together.
 
 ## Tools by task
 
-To check a reading, use the **Texts** rows to find the passage and see
-which claims the editor took from it. If you accept those claims but
-doubt a later step, start with **Arguments**. The
-[command reference](cli/README.md) and `python3 -m casaubon describe --json`
+The same distinction helps us choose where to look for evidence.
+The **Texts** entries below lead to the words of a passage and the
+claims an editor takes from it. The **Arguments** entries are useful
+when we accept those claims but doubt a later inference.
+The [command reference](cli/README.md) and `python3 -m casaubon describe --json`
 give runnable examples and describe which files they affect.
 
 | Research task | Guides |
@@ -102,7 +111,7 @@ second principle, while the grant of joint origin identifies Father
 and Son together as the source. Searching for *unum principium* finds
 the record without committing a speaker to either claim.
 The [registry](../casaubon/registry.py) reads document keys,
-locators and signed grants from each case’s `case.json`, and the
+locators, and signed grants from each case’s `case.json`, and the
 [catalog loader](../casaubon/catalog.py) checks the excerpt’s links
 against those grants.
 
@@ -114,8 +123,8 @@ the Spirit proceeds from the Son, `proceeds(spirit,word)`. The
 grants until the rules yield nothing further. It reports `SUPPORTED`
 because the affirmation follows and the denial does not.
 
-To check that answer, follow the [crosswalk](crosswalk/README.md) from
-A’s question to its proof certificate,
+Which of the two premises does A need? We can trace the argument in
+the [crosswalk](crosswalk/README.md) from A’s question to its proof certificate,
 [Scope-48.answer-145](../agda/Sessions.agda#L2016).
 [Backward search](../casaubon/certify.py) starts from the claim and
 looks for its grounds using the same grants and acyclic rules.
@@ -132,7 +141,7 @@ This is constructive negation of derivability.
 
 [Agda checks](../agda/README.md#what-the-check-establishes) both parts
 of the answer in the context the generator supplies. The transcription,
-the editor’s reading and the translation of dialogue moves into that
+the editor’s reading, and the translation of dialogue moves into that
 context remain open to review.
 
 ### What changes if only the count is admitted?

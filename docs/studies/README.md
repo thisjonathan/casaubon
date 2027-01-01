@@ -2,12 +2,20 @@
 
 [Theological glossary](../glossary/theology.md) · [Historical sequence](../history.md) · [The type system](../language.md) · [Tools by task](../README.md#tools-by-task)
 
+The studies begin with a difficulty familiar to anyone who has
+tried to quote an ancient author fairly. Before we can say what a
+sentence commits its author to, we need to know who is speaking,
+what the words mean in that exchange, and how much of the exchange
+belongs in the quotation.
+
+The distinction between speakers matters even in a two-verse story.
 In [Genesis 1:26–27](../history/README.md#why-would-one-maker-say-let-us)
-God says “let us make a human being”, yet the narrator says “and he
-created”. At [Babel](../history/babel.md#which-verb-does-the-reader-choose)
+God says “let us make a human being,” yet the narrator says “and he
+created.” At [Babel](../history/babel.md#which-verb-does-the-reader-choose)
 the narrator has already said “he descended” when God says “let us
-descend” (Genesis 11:5–7). In either order, God invites and the narrator
-reports an act. Can we count those who acted by counting those invited?
+descend” (Genesis 11:5–7). In either order, the plural belongs to
+an invitation and the singular to an account of what happened.
+Can we count those who acted by counting those invited?
 
 **Whose claim is it?** In Genesis we can tell when the narrator
 speaks and when God does. In [the dispute at Nicaea](01-nicaea.md#the-voice-in-the-anathema),
@@ -20,7 +28,7 @@ themselves. What do they deny by saying “not made”?
 **What does the plural count?** At [Alexandria](02-hypostasis.md#362--athanasius-and-the-alexandrian-synod)
 the bishops could ask the speakers. According to Athanasius, those
 who spoke of “one” *hypostasis* meant the divine essence shared by
-Father, Son and Spirit. Those who spoke of “three” counted the persons
+Father, Son, and Spirit. Those who spoke of “three” counted the persons
 themselves. Had both counted essences, their answers would have
 conflicted. On this reading we need the second group’s explanation
 to learn how many persons there are.
@@ -29,7 +37,7 @@ to learn how many persons there are.
 Rabbi Samlai answers the suggestion of several gods by pointing to
 the singular verb and possessive in Genesis 1:27. Why, then, “let us
 make”? Only after the visitors leave does he tell his students that
-a man, a woman and the divine presence share in the generation of
+a man, a woman, and the divine presence share in the generation of
 Adam and Eve’s descendants. Unless the invitation looks ahead to
 those births, the plural at the creation of the first pair still
 needs explaining.
@@ -43,9 +51,10 @@ prove alone?
 
 ## Studies by question
 
-You can start with any study. Most begin with selected passages.
-In the constructed dialogues the speakers try out assumptions.
-An answer of `OPEN` means that neither the claim nor its denial
+Each study can be read on its own. Most pair selected passages with
+a constructed dialogue in which speakers try out competing readings.
+A speaker may have good reason to leave a question unanswered. We
+record the answer as `OPEN` when neither the claim nor its denial
 follows from the premises and rules in use.
 
 ### Who speaks, and what follows from the words?

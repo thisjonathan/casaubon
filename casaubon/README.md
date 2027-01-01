@@ -2,24 +2,20 @@
 
 [The type system](../docs/language.md) · [History](../docs/history.md) · [Research guides](../docs/README.md) · [Command reference](../docs/cli/README.md)
 
-The [Genesis study](../docs/history/divine-plurals.md#what-did-the-visitors-hear)
-offers a short example of how a historical question becomes a test.
-[The two replies](plurals.py) distinguish Samlai’s visitors from
-his students. [The experiment](../tests/test_warrant_adequacy.py)
-first asks what each reply explains, then combines them and asks
-what a summary of the conversation would conceal.
+When two readers give different answers to the same question, it
+helps to know whether they disagree about the evidence or about
+what the question means. The phrase **“one will”** gives us a way
+to separate the two possibilities.
 
-[Closure and observations](../docs/research/theory.md) connects the
-[rule audit, residual supports and editorial compatibility](theory.py)
-with [relative counts](counting.py). These experiments use the current
-case mappings without changing the interpreter. The [reception
-experiment](reception.py) uses the same support calculation with local
-rules to compare [four readings of Cyril](../docs/history/command-and-touch.md).
+One reader may be counting the faculties that belong to Christ’s
+natures, another the wills of the person who acts. To find out what
+turns on that choice, we can keep the text of the council of 681
+fixed while we vary the reading. Then, keeping the personal reading,
+we can ask what a different text contributes.
 
-The shortest route through the code follows one question. **What does
-“one will” count?** The [language package](language/__init__.py) exposes
-the names, types and possible readings. The [interpreter](dialogue.py)
-asks which of those claims a speaker can support.
+The [language package](language/__init__.py) gives the two readings
+distinct names. The [interpreter](dialogue.py) uses those names
+to ask which of the two claims a passage supports.
 
 ```python
 from casaubon.language import parse_claim, parse_phrase
@@ -38,10 +34,27 @@ assert status(council, str(personal)) == "open"
 assert status(close(["2014"]), str(personal)) == "supported"
 ```
 
-Both readings pass the same type check. Only the first asks about the
-faculties that the council counts. The [study of the wills](../docs/studies/07-wills.md)
-explains the historical stakes. The code above runs from the project root
-with Python 3.10 or later and the standard library.
+Both readings are well formed, but the council’s clauses count only
+natural faculties. They rule out a count of one on that reading and
+leave the personal count open. The Cairo agreement of 2014 supplies
+the personal count. The [study of the wills](../docs/studies/07-wills.md)
+explains why the distinction matters. The example runs from the project
+root with Python 3.10 or later and the standard library.
+
+Sometimes the difficulty lies in deciding which statements we can
+read together. In the [Genesis study](../docs/history/divine-plurals.md#what-did-the-visitors-hear),
+Rabbi Samlai addresses his visitors and his students in turn. By
+recording [the replies separately](plurals.py), we can [compare what
+each explains](../tests/test_warrant_adequacy.py) with what we might
+conclude from a summary of the whole conversation.
+
+[Closure and observations](../docs/research/theory.md) gives the
+mathematical account of these choices. It connects [the rules and
+the premises they require](theory.py) with the question of [what a
+count depends on](counting.py). The [reception experiment](reception.py)
+uses the same method with its own rules to compare [four readings
+of Cyril](../docs/history/command-and-touch.md). These experiments
+leave the interpreter and the reference cases unchanged.
 
 ## Where a change belongs
 
@@ -57,7 +70,7 @@ with Python 3.10 or later and the standard library.
 The type declarations and inference rules in `corpus.py` are shared by the
 forward interpreter and the certificate generator. The generator has its
 own parser. The [verification guide](../docs/verification.md) distinguishes
-checking a transcript, reproducing generated files and checking a proof.
+checking a transcript, reproducing generated files, and checking a proof.
 
 ## Interfaces to the same material
 

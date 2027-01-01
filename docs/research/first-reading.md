@@ -1,38 +1,47 @@
 # When can we cite two writers together?
 
 Cyril of Alexandria asks his readers to confess that the Word of God
-suffered in the flesh **and** was crucified in the flesh. An editor
-short of space might begin at the crucifixion. If crucifixion entails
-suffering, the reader can still tell what happened. But suppose she
-wants to cite Cyril alongside a writer who speaks of suffering without
-mentioning the cross. Which words can she underline in both accounts?
+suffered in the flesh **and** was crucified in the flesh. If crucifixion
+entails suffering, an editor short of space can omit the first clause
+and still convey what happened. But what if the editor wants to cite
+Cyril alongside a writer who speaks of suffering without mentioning
+the cross? Which words can she underline in both accounts?
 
-In Casaubon an editor records the premises a passage supplies, then
-a fixed set of rules tells us what follows. Shortening the record of
-Cyril costs us none of those conclusions. It can cost us the very
-clause that lets us cite the two writers together.
+To follow the editor’s difficulty, we need to keep track of two things.
+One is what each text gives us directly. The other is what we can
+infer from it. We begin by asking how much two authors can establish
+on grounds they share. Then we turn to the temptation to make a single
+argument out of statements that originally served different purposes.
+By the time we return to Cyril, we will have reason to look more
+closely at the witness we wanted to cite alongside him.
 
 ## 1. [The geometry of agreement](agreement-topology.md)
 
-Keep both clauses of [Anathema XII, Greek text from Early Church Texts](../../sources/catalog.json#L125-L140).
-Take Gregory of Nazianzus for the moment as a witness to the suffering
-itself. For the council of Constantinople in 553, begin with the
-crucifixion and infer the suffering. All three witnesses now agree
-that the Word suffered in his humanity.
+We have both clauses of [Cyril’s Twelfth Anathema in the Greek text
+from Early Church Texts](../../sources/catalog.json#L125-L140).
+For the moment, we will read Gregory of Nazianzus as affirming that
+Christ suffered in his humanity. In the record of the council of
+Constantinople in 553, we begin with crucifixion and infer suffering.
+All three witnesses now support the same conclusion.
 
-To see how far they can make the same argument, keep only the premises
-each pair shares. Cyril and Gregory can cite the suffering itself,
-while Cyril and the council can argue from the cross. Gregory and the
-council have no common ground for suffering, but both require the
-title *Theotokos*, Mother of God, for Mary. Draw a line for each of
-these agreements and the three lines enclose an empty triangle.
-No one argument for suffering or for Mary’s title serves all three.
+The difference emerges when we ask which premises each pair can use
+in common. Cyril and Gregory both supply the suffering itself. Cyril
+and the council can also reach it by way of the cross. Gregory and
+the council share neither ground for suffering, although both require
+the title *Theotokos*, Mother of God, for Mary.
 
-Shorten Cyril and the line to Gregory disappears. When we **compare**
-their grounds, we cannot argue from the cross because only Cyril’s
-record supplies it. When we **pool** their evidence, we keep what
-either writer supplies. Whatever we put beside the shortened record,
-we can still infer suffering from the cross.
+If we join each pair of witnesses who share an argument for either
+claim, the three lines form a triangle. Its interior remains empty
+because none of those arguments is available to all three. We can
+now see why shortening Cyril’s confession matters. The side that
+joined him to Gregory disappears. Only Cyril’s record supplies the
+crucifixion, so the two writers can no longer establish suffering
+on grounds they share.
+
+What if we **pool** the evidence instead? This time we can use any
+premise that either writer supplies, so Cyril’s mention of the cross
+is enough. Whatever other evidence we put beside the abbreviated
+record, we can still recover the missing clause by inference.
 
 Cyril gives us that conclusion on his own. In fact, under Casaubon’s
 rules, every conclusion we can draw by pooling whole records in the
@@ -42,22 +51,25 @@ neither could establish alone?
 
 ## 2. [Gregory and Vincent](../history/gregory-and-vincent.md)
 
-Consider the title Gregory shares with the council. The
-[Apôtre extract from Letter 101](../../sources/_editions/passages.json#L29-L37)
+Mary’s title gave us the third side of the triangle. What could we
+infer from it if we drew on a second writer’s account of the union
+of the Word with humanity? The [Apôtre extract from Letter 101](../../sources/_editions/passages.json#L29-L37)
 opens with a hypothetical dissenter who refuses Mary the title
 Mother of God. We credit Gregory with requiring it because the
 context note reports that he excludes the dissenter from divine
-fellowship. Put that title beside the account of union in
+fellowship. The other premise we need comes from the account of union in
 [Vincent of Lérins, Commonitorium XIV, The Latin Library](../../sources/catalog.json#L285-L301).
 In the local gloss the Word becomes human by “uniting himself to
 humanity”.
 
 Do the divine and human acts belong to one personal subject in
 Christ? Casaubon’s rules leave the count open even when we read
-these excerpts together. Try a **hypothetical rule** that lets us
-infer one subject from Mary’s title and the union. Of the 231 pairs
-of excerpts, only Gregory and Vincent gain the count. Neither
-supplies it alone, yet between them they supply both premises.
+these excerpts together. We can find out what it would take to settle
+the question by trying a **hypothetical rule**. If Mary’s title and
+the union together imply a single subject, which pairs of documents
+would let us draw that conclusion for the first time? Of the 231
+pairs, only Gregory and Vincent do. Each supplies the premise the
+other lacks.
 
 In chapter XV, known here only through the essay’s account, Vincent
 argues the other way round. He can call Mary Mother of God because
@@ -77,7 +89,7 @@ Rabbi Samlai answers visitors who hear several gods in “let us make”
 by pointing to “he created” in Genesis 1:27. The singular rebuts
 their objection but leaves the choice of a plural unexplained.
 Only after the visitors leave do we hear what might explain it.
-Samlai tells his students that a man, a woman and the divine presence
+Samlai tells his students that a man, a woman, and the divine presence
 take part in later births.
 
 The paraphrase leaves the students’ precise question open. Suppose
@@ -133,14 +145,16 @@ Gregory even demands worship of [“the crucified” in the Apôtre extract](../
 Yet to join the extracts we still have to identify the crucified
 one as the Word suffering in his humanity.
 
-Withhold that identification and we lose the line to Cyril even
-with both of Cyril’s clauses intact. This time we also lose an
-answer. The [question put to Gregory](../../sources/12-gregory/dialogue.txt#L18)
+If we withhold that identification, we lose the line to Cyril even
+with both of Cyril’s clauses intact. Earlier, shortening Cyril left
+his account of the event unchanged. Here the uncertainty extends to
+the event itself. The [question put to Gregory](../../sources/12-gregory/dialogue.txt#L18)
 goes from SUPPORTED to OPEN because neither the event nor its denial
 follows from the selected evidence under these rules.
 
-Restore the wider reading of Gregory and change only the council.
-[Anathema 3 in the Papal Encyclicals translation](../../sources/_editions/passages.json#L65-L73)
+There is a second way to lose the triangle even if we accept the
+wider reading of Gregory. It turns on a pronoun in the council’s third
+anathema. The text of [Anathema 3 in the Papal Encyclicals translation](../../sources/_editions/passages.json#L65-L73)
 mentions “the sufferings which he voluntarily underwent in the flesh”.
 If “he” is the Word, we can credit the council directly with what
 we already inferred from crucifixion. The empty triangle disappears

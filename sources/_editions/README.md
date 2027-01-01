@@ -1,21 +1,24 @@
 # The wording behind the comparison
 
-[The passage file](passages.json) gathers short extracts for comparing
-readings of the same clause. The document keys refer to the
-[reference edition](../README.md). The file supplements the catalog
-without changing its entries or the premises of a dialogue.
+Two councils describe Christ as existing in two natures and qualify
+that claim with the same four Greek adverbs. The last two appear in
+reverse order. If we give the adverbs the same force in both passages,
+what follows for our account of each council’s teaching?
 
-The two Greek definitions of Christ in two natures have the last two
-adverbs in opposite orders. The comparison concerns those clauses.
-The same vocabulary appears again in the discussion of willing and
-acting, where the question is different. The English declaration of
-1994 places the four qualifications in a sentence about union.
+The first three extracts in the [passage file](passages.json) let us
+compare these clauses with the English declaration of 1994. There
+the four qualifications describe the union of divinity and humanity
+in one person. We need to ask what the words qualify in each passage,
+especially since similar language also occurs in a discussion of
+willing and acting.
 
-Short extracts can be misleading on their own. In particular, an
-anathema may quote a view in order to reject it. Each record separates
-the wording of the excerpt from a note on the surrounding argument.
-The note is an editorial paraphrase. The locator and link identify the
-text to consult when the distinction matters.
+In the remaining extracts even the speaker’s attitude to a claim may
+depend on the context. An anathema can quote a view in order to reject
+it. Each record therefore gives the wording of the excerpt separately
+from an editor’s account of the surrounding argument. The locator and
+link let us check the distinction against the cited text. Document
+keys refer to the [reference edition](../README.md), whose catalog
+and dialogue premises remain unchanged.
 
 The Greek of E01, E02 and E10 follows the
 [collection of conciliar definitions](https://azbyka.ru/otechnik/greek/o-theologikos-dialogos-orthodoxon-kai-antichalkedonion/14).

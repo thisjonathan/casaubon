@@ -1,15 +1,24 @@
 # What does a proof establish?
 
-The [guide to the proofs](../docs/laws/README.md) starts with an
-objection to Gregory and follows it through a conversation. For a
-proof about a single passage, [Augustine’s Latin](../docs/README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
-shows how to find the premise on which a conclusion depends.
+A reader might accept every premise in an argument for calling
+Mary *Theotokos*, Mother of God, and still wonder who was in a
+position to make that argument. In [one of the dialogues](../docs/studies/10-premises.md),
+A grants that Mary gave birth to the child in his humanity. B
+identifies the child with the Word and affirms the Word’s divinity.
+Only when we bring the two accounts together can we derive the title.
 
-Two speakers can each lack a proof of *Theotokos* while their combined
-premises suffice. In [the distributed argument](../docs/studies/10-premises.md),
-A supplies the child's human birth. B identifies the child with the Word
-and calls the Word divine. The distinction between what each can prove and what
-they can prove together has a precise form in Agda.
+A proof in Agda lets us check exactly where each premise enters.
+If we want to know what a single writer contributes, we can follow
+[Augustine’s Latin](../docs/README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
+from the words of a passage to the premise on which a conclusion
+depends. If we want to know how an argument changes in the course
+of a conversation, the [guide to the proofs](../docs/laws/README.md)
+takes up an objection to Gregory and follows the speakers’ replies.
+
+The questions below lead to the formal arguments and to accounts
+of why their assumptions matter. In each case the proof begins
+with the premises as the editor has understood them. Whether the
+text warrants that reading remains a question for the reader.
 
 | Question | Formal development | Reading guide |
 | --- | --- | --- |
