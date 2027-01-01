@@ -1,38 +1,37 @@
 # Why did Christ take the girl’s hand?
 
-Christ takes a dead girl by the hand and commands her to rise.
-If his command can restore her to life, why touch her at all?
-Cyril of Alexandria has another encounter with Christ’s body in
-view, the Eucharist, where Christians receive his flesh and blood.
-To explain how that meal can give life, Cyril needs the touch itself
-to give life. In the English translation at CCEL he writes, “He shews
-that there was one kindred operation through both.”
+“He shews that there was one kindred operation through both.”
+So Cyril of Alexandria describes the raising of a dead girl in
+the English translation at CCEL. Christ takes her by the hand
+and commands her to rise. Why insist on **both**? Cyril has
+another encounter with Christ’s body in view, the Eucharist,
+where Christians receive his flesh and blood. If the command
+alone restored the girl to life, what could her story tell them
+about the flesh they receive?
 
-An *operation* here is an activity. For a later reader, Maximus the
-Confessor, the puzzle lies in **one**. The power that raises the girl
-may be divine whether Christ speaks or touches her. Yet in reaching
-for her he acts as a human being. Does Cyril name the divine activity
-alone, or does he bring both activities under one description because
-Christ exercises them together?
+For Maximus the Confessor, a later reader of Cyril, the difficulty
+lies in **one**. An *operation* here is an activity. Suppose the same
+divine power gives life through command and touch. In reaching for
+the girl Christ also acts as a human being. Does Cyril include that
+human act in the operation he calls one?
 
 On [Hans van Loon’s reading](https://doi.org/10.31802/BCA.2021.10.2.004),
-Maximus moves from the joint reading to the divine one. A rival account
-finds the divine reading from the start. All four works in the
+Maximus first takes Cyril to name the human and divine activities
+exercised together and later the divine activity alone. A rival
+account finds the divine reading from the start. The
 [local dossier](../../sources/_reception/command-and-touch.json)
-credit the touch with giving life and preserve the human action of
-the hand. Even complete agreement about what caused the girl to rise
-would leave both histories possible.
+credits Maximus in all four works with affirming both the life-giving
+touch and the human action of the hand. Even complete agreement
+about what caused the girl to rise would leave both histories possible.
 
 Maximus’s example of [iron burning in a fire](#iron-and-fire-about-640)
-helps explain how a bodily movement could give life. That very
-possibility makes his list of [acts proper to “his essential
-activity”](#the-hardest-passage-642) hard to read. Do touch and voice
-belong together because both are bodily movements or because both
-raise the dead? Even the clearest [later answer](#the-later-distinction-645-and-646648)
-comes in a debate where Maximus [may be granting his opponent’s wording
-for argument’s sake](#how-much-does-the-reply-concede).
+helps explain how the hand could convey divine power. How far does
+that explanation help us read his list of [acts proper to “his essential
+activity”](#the-hardest-passage-642)? Even the clearest [later answer](#the-later-distinction-645-and-646648)
+about Cyril’s singular comes in a debate where Maximus [may be granting
+his opponent’s wording for argument’s sake](#how-much-does-the-reply-concede).
 The [comparison of all four works](#which-inference-changes-the-comparison)
-asks where we can hear him explain Cyril’s singular in his own words.
+asks where we can hear him explain that singular in his own words.
 
 [Reception of the Fathers](reception.md) · [Reproduce the comparison](#reproducing-the-comparison)
 
@@ -84,21 +83,26 @@ one ranking the contacts, the other extending the benefit. The direct
 argument asks only that we apply the property of the flesh to the meal.
 
 To decide which argument Cyril makes, we would need his words as
-he turns from Nain back to the table. Does he appeal to the greater
-contact or to what the flesh already is? The local summary gives
-the sequence. The sentence it quotes takes us back to the girl,
-where Cyril compares two ways of reaching her. It is this comparison
-within a single miracle that interests Maximus.
+he turns from Nain back to the table. The local summary gives the
+sequence of examples but leaves us unable to tell whether Cyril
+appeals to closer contact or to what the flesh already is.
+
+The sentence we do have in translation compares two ways of
+reaching the girl. For the miracle to illuminate the meal, the
+touch must have a share in giving life. Cyril could make that point
+without deciding how to describe the human movement of the hand.
+For Maximus that very movement needs an account.
 
 ## What did Maximus take Cyril to mean?
 
-When Christ reaches for the girl, he acts as a human being.
-Maximus distinguishes this activity from what Christ does by
-virtue of being divine. These are his **two natural activities**.
-A gesture through which divine power acts could show us how closely
-the two are united. Did Cyril mean to include the gesture itself
-in the activity he called one? I use *gloss* for an account of
-what his singular expression names.
+Maximus distinguishes what Christ does by virtue of being human
+from what he does by virtue of being divine. These are his **two
+natural activities**. The movement of the hand can reveal the
+human activity even if we attribute the girl’s recovery to divine
+power. That the hand itself gives life can in turn show us how
+closely the two activities are united. How much of what the gesture
+reveals does Maximus take Cyril to have named? I use *gloss* for
+an account of what Cyril’s singular expression names.
 
 The [local dossier](../../sources/_reception/command-and-touch.json)
 supplies the English sentence quoted above, editorial summaries of
@@ -187,47 +191,54 @@ on a related question. Whose activity does the hand convey?
 ### The hardest passage, 642
 
 In [*Opusculum* 7, PG 91, 85C–88A](https://migne.app/pg/91/opuscula/),
-the flesh united to the Word gives life through “his essential
-activity.” The question Maximus is answering suggests a divine
-reading. If he means to explain how the flesh can raise the dead,
-what more natural than to name the activity by which the Word works
-miracles? The touch can still display humanity even as the command
-displays divinity.
+Maximus takes up the difficulty that made the girl’s story useful
+to Cyril. How can the flesh itself give life? On the dossier’s
+account, the flesh united to the Word does so through “his essential
+activity.” Those last words translate a phrase in Maximus’s
+explanation. Cyril’s “one kindred operation” is the expression
+he has to explain.
 
 The [longer clause in the dossier](../../sources/_reception/command-and-touch.json)
-gives me pause. Immediately after *οὐσιώδους αὐτοῦ ἐνεργείας*,
-“his essential activity,” comes *ἧς ἐστι κυρίως ἡ ἁφὴ, ἡ φωνὴ*,
-“to which touch and voice properly belong,” followed by a reference
-to other acts of that kind. The feminine relative *ἧς* picks up
-*ἐνεργείας*, activity. Even if *αὐτοῦ* identifies Christ, “his”
-fits either of his activities. The words that follow offer a better
-clue. What sort of activity has touch and voice as its proper acts?
+lets us follow the grammar a little further. I read *οὐσιώδους αὐτοῦ ἐνεργείας*
+as “his essential activity,” followed by *ἧς ἐστι κυρίως ἡ ἁφὴ, ἡ φωνὴ*,
+“to which touch and voice properly belong,” and a final invitation
+to extend the list. The feminine relative *ἧς* most naturally picks
+up *ἐνεργείας*, activity. Even if *αὐτοῦ* identifies Christ, “his”
+fits either of his activities. The best clue may be the last few
+words. What would we add to “touch and voice” to complete the
+sense of “and the like” (*καὶ ὅσα τοιαῦτα*)?
+
+The strongest case for the divine reading lies in the miracle
+itself. The voice utters the command that raises the girl. If what
+makes touch and voice a pair is their power to restore life, the
+list invites us to supply other acts through which Christ works
+miracles. On that reading the relative clause gives us a reason
+to attribute the very power of the command to the touch. Maximus
+could still point to the movement of the hand as evidence of
+humanity.
 
 In [*Opusculum* 8, PG 91, 109](https://migne.app/pg/91/opuscula/),
-Maximus again asks how the flesh can give life as a co-worker
-in Cyril’s account. He lists touching, speaking and walking among
-its natural movements, then assigns the movement of hands and feet
+Maximus again asks how the flesh can give life as a co-worker.
+This time the dossier’s summary supplies a third example. Maximus
+lists **walking** alongside touching and speaking among the flesh’s
+natural movements, then assigns the movement of hands and feet
 and the production of sound to its essential activity. Here the
-feminine *αὐτῆς* points directly to the flesh. The parallel is close
-because both passages move from the same difficulty about the
-life-giving flesh to the acts proper to it.
+feminine *αὐτῆς* points directly to the flesh. Walking belongs
+readily beside the voice **as uttered** and the hand as it moves.
+It is hard to see how a step would belong in a list of ways to
+raise the girl.
 
-Yet the voice in 7 utters the very command that raises the girl.
-Read “touch and voice” as a pair of ways to raise the dead and the
-relative clause itself strengthens the divine reading. On that
-account “and the like” (*καὶ ὅσα τοιαῦτα*) would invite us to think
-of other acts through which Christ works miracles. Read the list
-alongside 8 and we hear the voice **as uttered**, an act of the
-same order as moving a hand or taking a step. Walking fits that
-list so readily, and a list of the means of raising the girl so
-poorly, that I lean toward the bodily reading.
+What persuades me in 8 also marks the limit of the parallel. Only
+in 8 do we have both walking and a possessive pointing directly to
+the flesh. I lean toward the bodily reading, but if the continuous
+argument in 7 grouped voice with touch specifically for its efficacy,
+I would reconsider. As it stands, I would cite the list for the
+human act of uttering the command and look elsewhere for an account
+of what made the command effective.
 
-Walking occurs in 8, however, and only there does the possessive
-point directly to the flesh. I would reconsider if the continuous
-argument in 7 paired voice with touch specifically for its efficacy.
-Even readers who agree with me about the parallel may differ over
-how much work *κυρίως*, “properly,” does before Maximus goes on
-to say that touch manifests humanity at 85D–88A.
+Even readers who accept the parallel may give different weight
+to *κυρίως*, “properly,” and to the subsequent statement that
+touch manifests humanity at 85D–88A.
 
 Imagine three such readers. In this discussion of the life-giving
 flesh the first finds “his essential activity” sufficient. The second
@@ -248,11 +259,12 @@ in the transmitted wording.
 
 The comparison below calls the third reader’s choice `essential-is-human`.
 All three readers can cite the intact co-worker clause for the
-life-giving touch. What they lack is the argument available to their
-rival, who hears in the list the very power common to the command
-and the touch. The bodily reading leaves that identity open without
-denying it. The later reply shows why even the rival has a further
-step to take.
+life-giving touch. On their reading the list leaves open whether
+the same divine power works through command and touch. Their rival
+has an argument for that identity, but must still explain why
+Maximus would take the power that raised the girl to be all that
+Cyril meant by “one.” In the later debate we may have just such
+an explanation.
 
 ### The later distinction, 645 and 646–648
 
@@ -476,12 +488,12 @@ in the few words that follow “his essential activity.”
 ### Can the possessive make a difference to the gloss?
 
 Let two readers of *Opusculum* 7 (85C–88A) agree that “his” refers
-to Christ and that his hand moved humanly. One hears in “voice”
-the command that restores life, the other the bodily act of uttering
-it. Keep the dossier’s full account of both later works and suspend
-the inference from the iron. For all their disagreement about the
-list, both readers leave divine reference open early and affirm it
-later.
+to Christ and that his hand moved humanly. The first reads “voice”
+in light of the command’s efficacy, the second in light of the
+parallel with walking. Keep the dossier’s full account of both
+later works and suspend the inference from the iron. For all their
+disagreement about the list, both readers leave divine reference
+open early and affirm it later.
 
 Neither the prohibitions nor the lesson about union at 85D–88A
 separates them. Both can see union in the concurrence of command
@@ -925,15 +937,13 @@ shows what a defence of continuity costs under this convention while
 leaving van Loon’s developmental reading available.
 
 Cyril takes us from the table to the girl’s bedside to show what
-contact with Christ’s flesh can do. Maximus gives us reason to
-listen as well. If the voice belongs with the movement of hands
-and feet, we hear a human act in the utterance of the command.
-If it belongs with touch because both raise the dead, we have
-early evidence for the very kinship Maximus finds in the reply
-to Pyrrhus.
+contact with Christ’s flesh can do. Maximus makes us listen to
+the voice as well. Grant the argument from the efficacy of the
+voice in 7 and we have early evidence for the very kinship Maximus
+finds in the reply to Pyrrhus.
 
 Even then, what would favor continuity is an early explanation
-that Cyril’s “one” names that divine activity alone. Van Loon’s
+that Cyril’s “one” names the divine activity alone. Van Loon’s
 case would grow stronger if Maximus first explained why Cyril
 groups the two activities together and later confined the singular
 to divine activity in the comparison with fire. The hand can give
