@@ -43,9 +43,10 @@ prove alone?
 
 ## Studies by question
 
-Each study works with selected passages. Where a question remains
-`OPEN`, the evidence admitted in that study supplies grounds for
-neither answer.
+You can start with any study. Most begin with selected passages.
+In the constructed dialogues the speakers try out assumptions.
+An answer of `OPEN` means that neither the claim nor its denial
+follows from the premises and rules in use.
 
 ### Who speaks, and what follows from the words?
 
@@ -62,13 +63,13 @@ neither answer.
 
 ### To whom does the predicate belong?
 
-* [04 Ephesus](04-ephesus.md) · Identifying the child with the Word lets Cyril’s argument attribute human birth and suffering to the Word while denying suffering in his divinity.
+* [04 Ephesus](04-ephesus.md) · Whom did Mary bear? By identifying her child with the Word, Cyril can attribute human birth and suffering to the Word while denying that he suffered in his divinity.
 * [08 Images](08-images.md) · Honour reaches the prototype, the person depicted. Substituting the Word for the icon in the permission to venerate makes the question ill-typed because it requires an image.
 
 ### Who proceeds from whom, and how many principles are there?
 
-* [09 Florence](09-florence.md) · “From the Father” leaves “from the Father alone” open in the creed. Florence’s joint origin excludes that reading.
-* [13 Procession](13-procession.md) · John 15:26 names the Father. The Quicumque names Father and Son but leaves the count of principles open. Augustine gives one.
+* [09 Florence](09-florence.md) · “From the Father” in the creed need not mean “from the Father alone”. Florence excludes “alone” by naming Father and Son together as the Spirit’s origin.
+* [13 Procession](13-procession.md) · John 15:26 names the Father. Although the Quicumque names both Father and Son, it leaves the number of principles open. Augustine counts one.
 
 ### What is restored?
 
@@ -76,17 +77,23 @@ neither answer.
 
 ### Constructed dialogues
 
-* [10 Distributed premises](10-premises.md) · Two invented speakers can prove Mary’s title *Theotokos* only together. Neither draws on a document.
+* [10 Distributed premises](10-premises.md) · Working without documents, two invented speakers can prove Mary’s title *Theotokos* (Mother of God) only together. At which step do they first need each other?
 * [11 Counterpositions](11-counterpositions.md) · Ten trial objections produce clashes with earlier witnesses. Only Prior’s objection draws on a mapped rival letter. A clash alone cannot establish attribution.
 
 ## Three reading routes
 
-How far can a phrase take us? At Nicaea the choice of a translation
-lets the editor record a denial directly. To explain Mary’s title
-we need an inference, and dividing the evidence between two speakers
-shows just where they need each other. In the Latin accounts of the
-Spirit’s origin we can infer from Augustine what the creed says
-directly about the Son. Only Augustine settles the count of principles.
+How far can a phrase take us? In **Route 1** the editor reads
+“not made” at Nicaea as a denial that the Son was created. What
+can a proof check once we accept that reading?
+
+**Route 2** follows Cyril’s argument for calling Mary Mother of
+God. Dividing the premises between two speakers reveals the first
+step neither can take alone.
+
+**Route 3** asks how far two Latin accounts of the Spirit’s origin
+agree. On the editor’s reading we can infer from Augustine what
+the Quicumque says directly about the Son. Only Augustine gives
+the number of principles.
 
 ### Reproduction
 
@@ -151,24 +158,28 @@ python3.12 -B -m casaubon.crosswalk --case 01
 ### Route 2 Who can prove the title
 
 How can Cyril call Mary *Theotokos*, Mother of God, if he denies
-that she gave divinity its beginning? In the [Ephesus study](04-ephesus.md)
-the excerpt `cyril-birth` supplies just that denial,
-`!originates(mary,divine)`. The case for the title turns on whom
-Mary bore.
+that she gave divinity its beginning? The [Ephesus study](04-ephesus.md)
+traces the argument through Cyril’s second letter to Nestorius.
+The excerpt `cyril-birth` supplies just the denial,
+`!originates(mary,divine)`. The premises for the title come from
+the wider account of whom Mary bore.
 
-The [431 mapping, Cyril II, union and birth](../../sources/04-ephesus/case.json)
-identifies Mary’s child with the Word, the Son of God. By the rule
-`birth` we can therefore say that Mary bore the Word in his humanity.
-Since the Word is divine, the rule `title` gives `theotokos(mary)`
-(`SUPPORTED`). The selected reply attributed to Nestorius leaves the
-title `OPEN` under these rules.
+In the [431 mapping, Cyril II, union and birth](../../sources/04-ephesus/case.json)
+the editor takes Mary’s child to be the Word, the Son of God.
+Given the child’s human birth, the rule `birth` then lets us say
+that Mary bore the Word in his humanity. Since the Word is divine,
+the rule `title` gives `theotokos(mary)` (`SUPPORTED`). The selected
+reply attributed to Nestorius leaves the title `OPEN` under these
+rules.
 
-In the [constructed dialogue](10-premises.md) A grants the child’s
-human birth and B the Word’s divinity. Even together they lack a reason to say
-that Mary bore the Word. When B provisionally identifies the child
-with the Word, pooling their premises yields `SUPPORTED` for the
-title at [line 11](../../sources/10-premises/dialogue.txt). Neither can prove
-it alone, so comparing their separate conclusions misses the title.
+The [constructed dialogue](10-premises.md) asks who can make that
+argument when the premises are divided. A grants the child’s human
+birth and B the Word’s divinity. Even together they lack a reason
+to say that Mary bore the Word. When B provisionally identifies
+the child with the Word, pooling their premises yields `SUPPORTED`
+for the title at [line 11](../../sources/10-premises/dialogue.txt).
+Neither can prove it alone, so comparing their separate conclusions
+misses the title.
 
 The [supplier criterion](../research/theory.md#one-theorem-about-all-selections)
 helps locate the first step neither speaker can take alone. At
@@ -181,11 +192,11 @@ have all the premises for affirming it, they now have grounds for
 both answers. Then `pop` withdraws both the denial and the trial
 identification, leaving the pooled question `OPEN` again.
 
-It takes both speakers to prove a single claim about Mary. A reader
-of Rabbi Samlai’s replies needs both only to answer two questions.
-Samlai’s appeal to the singular answers the visitors’ objection
-about several gods. His reply to the students explains the plural
-if “let us make” looks ahead to later births.
+Here two speakers contribute to one conclusion. Rabbi Samlai’s
+two replies answer different questions. The singular answers the
+visitors’ objection about several gods, while the reply to his
+students explains the plural if “let us make” looks ahead to
+later births.
 
 ```sh
 python3.12 -B -m casaubon catalog 'τῆς θεότητος'
