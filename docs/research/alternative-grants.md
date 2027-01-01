@@ -7,29 +7,46 @@ Suppose we lost the Definition and kept a reader’s answers to a
 series of questions about it. The reader objected to “one nature”
 when it meant exactly one. Could we recover **two**?
 
-Suppose we delete the count of two from the 14 premises the
-[local mapping](../../sources/05-chalcedon/case.json) takes from
-the Definition. That count ruled out both one and three. The remaining
-13 premises rule out neither, yet they still support “one incarnate
-nature” in a different sense. Of the four adverbs in the
-[final confession, `451`](../../sources/catalog.json#L156-L174),
-*ἀσυγχύτως* and *ἀδιαιρέτως* exclude fusion and division. Together
-with union they establish the weak sense of the phrase in the
-[dialogue language](../language.md). That argument never needed
-the numeral.
+The [local mapping](../../sources/05-chalcedon/case.json) takes 14
+premises from the Definition. It records the count of two and leaves
+the reader to infer the objection to one. The inference depends on
+what we count. The rule excludes rival counts of the same thing,
+so two natures rule out both one nature and three natures. The
+confession of one Son counts subjects and settles neither question
+about natures.
 
-**The numeral is indispensable** for recovering the objection to one from
-the Definition’s own premises. An editor free to record the objection
-itself can omit the numeral even in a shortest reconstruction.
+What happens if we drop the count of two and draw the inferences
+afresh? None of the other 13 premises gives a count of natures,
+and none directly denies one or three. Under these rules we lose
+both objections. Removing more premises cannot supply a missing
+proof. So **the count of two is indispensable** if we must recover
+the objection to one from the premises the editor took from the
+Definition.
+
+The same deletion leaves another answer intact. We read two of
+the four adverbs in the
+[final confession, `451`](../../sources/catalog.json#L156-L174),
+*ἀσυγχύτως* and *ἀδιαιρέτως*, as excluding fusion and division.
+Together with union, they still establish “one incarnate
+nature” in the weak sense of the [dialogue language](../language.md).
+
+An editor summarizing the reader’s answers has another option.
+The editor can record the objection to one directly and leave out
+the numeral even in a shortest summary of those answers. We first
+look for the question that exposes the omission. Cyril’s account
+of suffering will show why even a summary that preserves every
+answer can cost us a reason for giving it. We then ask how many
+more questions would make the indispensable premises visible.
 
 ## What did the reader preserve?
 
-Call each premise a *grant*. It may be an affirmation or a denial
-(marked `!`), each requiring evidence of its own. Starting with one
-fragment’s grants D, the [rules](../../casaubon/corpus.py) add
-consequences until nothing more follows. This whole set, including
-the grants, is the *closure* C. One editor may select any subset of
-D. A second may select any subset of C, promoting inferences to grants.
+We call an affirmation or a denial (marked `!`) a *sign*. Either
+requires evidence of its own. A sign we accept as a premise is a
+*grant*. Starting with one fragment’s grants D, the
+[rules](../../casaubon/corpus.py) add consequences until nothing more
+follows. This whole set, including the grants, is the *closure* C.
+One editor may select any subset of D. A second may select any
+subset of C, promoting inferences to grants.
 
 We ask each editor to recover first the whole closure, then just the
 answers to [seven phrases](../../casaubon/dialogue.py#L34-L62).
@@ -37,13 +54,17 @@ Their 16 readings give thirteen distinct questions after repetitions.
 We check both signs of each question independently. OPEN means
 neither follows here. Since any selection from C can only lose
 consequences, it suffices to recover the signs present among the 26
-tested. Only one exact count of natures comes up in these readings,
-although the council’s dialogue also [asks about two](../../sources/05-chalcedon/dialogue.txt#L4).
+tested. Both phrases about natures ask about exactly one on their
+numerical reading. The dialogue for Chalcedon goes further and
+[asks about two](../../sources/05-chalcedon/dialogue.txt#L4) natures.
 
-Here a speaker starting empty gives the part of one shortest record
-from C that concerns Christ’s natures. The speaker affirms union
-without fusion or division (`united`), separately denies fusion and
-a count of one, then chooses the numerical reading.
+The second editor can exploit that gap. Here a speaker starting
+empty gives the part of one shortest record from C that concerns
+Christ’s natures. The speaker grants the conclusion `united` (union
+without fusion or division). The rule gives no way to recover
+its premises from that conclusion, so the speaker must still deny
+fusion separately. The speaker also denies a count of one, then
+chooses the numerical reading.
 
 ```text
 A + united
@@ -71,10 +92,18 @@ suffices on its own and is contained in every successful record.
 It is therefore uniquely shortest. Must every grant in a uniquely
 shortest record be indispensable?
 
-For exact recovery, consider the count of two again. Even if we keep
-every other sign in C, no rule gives us back that count. Call any
-such sign a *root*. No rule concluding it has all its premises in C,
-so every exact record, including D, must grant it directly.
+For exact recovery the second editor faces a harder test. Suppose
+we remove the count of two from C, keeping even the denials of one
+and three that we inferred from it. The rules let us exclude rival
+counts once we know the number. They give us no way to infer a
+number by eliminating its rivals. Even this fuller record cannot
+recover two.
+
+We call a sign in C a *root* if no rule concluding it has all its
+premises in C. The count of two is one such root. Any proof from a
+selection of C stays within C, so it cannot end in a rule giving
+that count. The same holds for every root. Every exact record,
+including D, must grant them all directly.
 
 Why do the roots R suffice? The [acyclicity of the rules](../../casaubon/rulecheck.py)
 lets us put every premise before its conclusion. Working through C
@@ -85,7 +114,12 @@ With these acyclic rules, R is the least exact basis. In either
 stock V (D or C), each remaining sign can stay or go independently,
 giving $2^{|V|-|R|}$ exact records.
 
-For partial recovery let T consist of the observed signs present in C.
+For the phrases alone, the count of two is a root we never ask
+about, while the objection to one is an answer we can infer.
+The denial of fusion is both a root and an answer. We call such
+signs *observed roots*. Let T consist of all the observed signs
+present in C, including those we infer.
+
 **When the editor can draw on all of C, a least basis exists exactly
 when the observed roots generate T.** Two records certainly work.
 The editor can grant T directly or start from R and recover everything.
@@ -120,18 +154,21 @@ including grants, and roots.
 | `681` | 10/18/10 | 1 | 256 (2) | 256 | 98304 (2, 2) |
 | `2014` | 8/17/8 | 1 | 8 (5) | 512 | 10240 (4, 5) |
 
-At Chalcedon all 512 phrase records from D need five grants,
-starting with the count of two. Union and the denials of
-fusion and division supply the only proof of `united` from D, and
-the question about divine suffering requires its own denial. Each
-of the other nine grants can stay or go.
+At Chalcedon all 512 phrase records from D contain the same five
+indispensable grants, starting with the count of two. Union and
+the denials of fusion and division supply the only proof of
+`united` from D, and the question about divine suffering requires
+its own denial. Each of the other nine grants can stay or go.
 
 From C the two four-grant records differ over whether to count two
 or simply deny one. Adding the question about two natures rules out
-the latter. Yet the editor can replace `united` with `union` and
-`!divided`, since both records already need `!fusion`. The resulting
-five-grant record cannot spare either replacement. **The shortest record
-is unique, but there is no least basis.**
+the latter. The surviving four-grant record is now **uniquely
+shortest**. Yet the editor can replace `united` with `union` and
+`!divided`, since the record already includes `!fusion`. The resulting
+five-grant record needs both replacements to prove the weak sense
+of the phrase. A least basis would have to fit inside both records.
+The grants they share no longer establish that reading, so **there
+is no least basis**.
 
 The identical last entries for [Cyril XII and Leo §V](../../sources/catalog.json#L126-L155)
 hide a difference in what the editor took from each passage. For
