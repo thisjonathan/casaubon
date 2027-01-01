@@ -4,14 +4,14 @@
 
 Cyrus of Phasis reports that he appealed to Leo’s letter to Flavian
 as openly proclaiming two activities in Christ. Yet he also tells
-us that he hesitated. If the number seemed so plain to him, what
-could have given him pause?
+us that he hesitated. The difficulty comes into focus when Sergius
+asks him to name an authority who had actually said **two**.
 
-In the exchange that followed, Sergius asked for an authority who
-had used the number. A reader might distinguish what Christ does
-as God from what he does as a human being and find grounds in Leo
-for counting two activities. That reader would still have to show
-Sergius where an authority had actually said **two**.
+Cyrus could point to the way Leo distinguishes what Christ does
+as God from what he does as a human being. Would that answer
+Sergius? A demand for a precedent might concern the wording
+alone. Sergius could also have doubted the count itself, even
+though he would later cite Leo approvingly.
 
 The [open reading exercise](../research/reading-test.md) invites
 readers to judge Leo’s paragraph independently before considering
@@ -24,111 +24,107 @@ In the English excerpt preserved in the
 [reading exercise](../research/reading-test.md#first-reading),
 [Letter 28 to Flavian, §IV](https://www.newadvent.org/fathers/3604028.htm)
 reads “For each form does what is proper to it with the co-operation
-of the other”. The clause never says “two”, but “each” and “the other”
-give Cyrus a reason to count. The two forms, as I understand them,
-are Christ’s divinity and humanity.
+of the other”. In this translation “each form” is the subject of
+*does*. What belongs to each becomes clearer as Leo distinguishes
+the works of the Word, the divine Son, from those of the flesh
+in the next sentences. I take “each” and “the other” to distinguish
+two forms, Christ’s divinity and humanity.
 
-The step from forms to activities begins with the verb *does*.
-What Leo calls proper to each form becomes clearer as he distributes
-works between the Word, the divine Son, and the flesh in the next
-sentences. Yet miracles and injuries could distinguish kinds of
-work within one undertaking. How do we get from the difference
-between the works to a count of their sources?
+The clause never says “two”. Yet the verb gives a reader reason
+to go beyond counting forms. If each does something proper to it,
+must each have a distinct source of action? Miracles and injuries
+might distinguish kinds of work within one undertaking and leave
+the number of sources undecided.
 
 For comparison with the council of 681, I take the formula of two
 activities to count **two natural principles of action**, one by
 virtue of which Christ acts as God and one by virtue of which he
 acts as a human being. To get that count from Leo’s two forms I
 must assume that each has exactly one such principle, that the
-principles are distinct and that there are no others. Whether Cyrus
+principles are distinct and that there are no others. Withholding
+that inference gives me no reason to count just one. Whether Cyrus
 counted in precisely this sense remains open.
 
-In the exchange recorded in
+In the exchange reported in
 [Pauline Allen’s edition of the dossier, pp. 163–167](https://almuslih.org/wp-content/uploads/2024/11/Allen-P-%E2%80%93-Sophronius.pdf#page=169),
-Cyrus leaves us uncertain what he came to doubt. Sergius’s first
-reply suggests two reasons to hesitate. He demands fidelity to the
-wording as well as the sense of earlier authorities and asks for an
-approved precedent for speaking of two. Even a reader persuaded
-by the argument from “each” might struggle to meet that demand.
-Sergius also invokes Cyril of Alexandria on a single life-giving
-activity. That appeal might challenge the count itself if Sergius
-took Cyril’s singular as a complete count of natural principles
-of action.
+Sergius’s first reply calls for fidelity to the wording as well
+as the sense of earlier authorities. Even if he granted every
+step of the argument from “each”, he could still ask Cyrus for
+an approved precedent for speaking of two. But Sergius also
+invokes Cyril of Alexandria on a single life-giving activity.
+If he understood Cyril to be counting all the natural principles
+of action in Christ, he had grounds to dispute the count itself.
+Cyrus leaves us uncertain what he came to doubt.
 
-The evidence here does not identify the passage Sergius had in
-mind. A passage that Maximus the Confessor discusses illustrates
-the difficulty of deciding what Cyril counts. In his commentary
-on John 6:53 Cyril describes Christ commanding a dead girl to rise
-and taking her hand. “He shews that there was
-one kindred operation through both.” For Cyril the touch makes a
-point about the Eucharist, the meal in which Christians receive
-Christ’s body and blood. If a touch can restore life, how much
-more might one expect from receiving the flesh itself?
+### What approving citation can show
 
-Maximus asks how that one operation, or activity, can be reconciled
-with two natural activities. Even if the same divine power restores
-life through command and touch, Christ reaches for the girl as a
-human being. Does the operation Cyril names include that human act?
+In his [second letter, p. 179](https://almuslih.org/wp-content/uploads/2024/11/Allen-P-%E2%80%93-Sophronius.pdf#page=185)
+Sergius invokes Leo’s cooperation clause in welcoming the
+Alexandrian agreement of 633. Read the English clause again with
+that agreement in view. Where “each” invites us to distinguish
+the forms, “the co-operation of the other” tells us how they act
+together. A reader who doubts that distinct works require distinct
+principles can welcome that cooperation as readily as one who
+accepts the count but wants a precedent for the wording.
+
+Both letters make sense without a change of policy. To show that
+wording alone stood in the way, we would need evidence that
+Sergius accepted the inference from Leo. Conversely, he might
+grant the terms and still object that the works fail to distinguish
+natural principles. The local reports establish neither position.
+
+Sergius’s appeal to Cyril leaves a further difficulty. The
+local evidence does not identify his passage, and even a singular
+like the one Maximus the Confessor discusses need not settle the
+count. In his commentary on John 6:53 Cyril describes Christ
+commanding a dead girl to rise and taking her hand. In the English
+translation Cyril writes, “He shews that there was one kindred
+operation through both.” For Cyril the question is what Christians
+can expect from receiving Christ’s body and blood in the Eucharist
+if even a touch can restore life. Maximus asks how that one
+operation can be reconciled with two natural activities.
 
 On [Hans van Loon’s interpretation of Maximus](https://doi.org/10.31802/BCA.2021.10.2.004),
 as summarized in the [local account of his argument, notes 50–70](command-and-touch.md#what-did-maximus-take-cyril-to-mean),
 Maximus first takes “one” to name both activities together and
 later the divine activity alone. **Both readings preserve the
-human action of the hand.** Neither can be assigned to Sergius
-on this evidence.
+human action of the hand.** Even if the same divine power gives life
+through command and touch, Christ reaches for the girl as a human
+being. Does Cyril include that act in what he calls one?
 
-Whether Maximus changed his mind turns in part on the iron that
-burns by union with fire in *Opusculum* 8. The analogy may explain
-only how flesh gives life by union with the Word, leaving the
-earlier meaning of “one” unsettled. If it already identifies “one”
-with divine activity alone, Maximus may agree throughout with the
-later reply in the *Disputation with Pyrrhus* (*Patrologia Graeca*
-91, 101A–D and 344A–345A respectively). The
-[study of command and touch](command-and-touch.md) also asks whether
-he accepts his opponent’s wording only for argument’s sake.
+The iron that burns by union with fire in *Opusculum* 8 may explain
+only how flesh gives life by union with the Word. If the analogy
+already identifies “one” with divine activity alone, Maximus may
+agree throughout with the later reply in the *Disputation with Pyrrhus*
+(*Patrologia Graeca* 91, 101A–D and 344A–345A respectively).
+The [study of command and touch](command-and-touch.md) also asks
+whether he grants his opponent’s wording only for argument’s sake.
 
-To distinguish an opponent’s objection from Maximus’s own reply,
-we need to know who is speaking at each turn. The
-[record](../../sources/_reception/command-and-touch.json) therefore
-lets us question the editor’s account clause by clause. For each
-of four works attributed to Maximus it gives the reader, approximate
-date, occasion and location, distinguishing the reading advanced,
-the alternative excluded and the inference drawn. All four share
-entries for Cyril’s passage, his question and the modern study.
+To distinguish objection from reply we can consult the editor’s
+[record](../../sources/_reception/command-and-touch.json) clause by clause.
+For each of four works attributed to Maximus the editor identifies
+the reader, approximate date, occasion and location, the reading
+advanced, the alternative excluded and the inference drawn. All
+four share entries for Cyril’s passage, his question and the modern study.
 Four acts of interpretation attributed to one reader do not give
-us four independent witnesses to an event.
+us four independent witnesses to an event. Neither reading of
+“one” can be assigned to Sergius on this evidence.
 
-### What approving citation can show
-
-For Sergius we have a further clue in his own use of Leo. In his
-[second letter, p. 179](https://almuslih.org/wp-content/uploads/2024/11/Allen-P-%E2%80%93-Sophronius.pdf#page=185)
-he invokes the cooperation clause in welcoming the Alexandrian
-agreement of 633. We know, then, that he could cite Leo approvingly
-despite the difficulty he raised with Cyrus. But a reader who doubts
-that the two forms imply two principles of action can appeal to
-cooperation just as readily as one who accepts the count and
-requires a precedent for its expression.
-
-A reservation confined to wording would tell us something decisive
-if Sergius also conceded that the count follows from Leo. Conversely,
-he might grant the terms and still object that the works fail to
-distinguish natural principles. The local reports of the letters
-establish neither position and require no change of policy between
-them.
-
-The [definition of Constantinople III in 681](https://www.newadvent.org/fathers/3813.htm)
-goes further than approving citation. The council itself affirms
+With the [definition of Constantinople III in 681](https://www.newadvent.org/fathers/3813.htm)
+we can say exactly who supplies the number. The council affirms
 two natural operations, or activities, while appealing to Leo.
 The [Exposition, natural volitions and action](../../sources/07-wills/case.json#L16-L21)
 shows where the editors record this count as a direct statement
 of the council, `count(operations,two)` under the document key
-`681`. The public definition settles who supplied the number.
-That decision neither puts the numeral into Leo’s sentence nor
-tells us whether the council thought inference alone sufficient.
+`681`. That decision neither puts the numeral into Leo’s sentence
+nor tells us whether the council thought inference alone sufficient.
 
-**An editor’s test.** Suppose we knew exactly when a reader could
-cite Leo and when he could teach the formula. Could we recover his
-judgment about the count? I let every reader cite the English clause
+**An editor’s test.** Suppose we knew more about a reader than
+the letters tell us about Sergius. If we knew both when he could
+cite Leo and when he could teach the formula, could we recover
+his judgment about the count?
+
+In this comparison I let every reader cite the English clause
 for cooperation and initially supply no separate precedent. The
 first column asks whether the reader accepts the inference from
 the forms to distinct natural principles. The second asks whether
@@ -146,9 +142,9 @@ It implies no prohibition.
 The first and third readers look identical if we keep only the two
 permissions. Both may cite Leo and neither has grounds to teach the
 formula. Yet the first lacks an argument for the count from Leo
-and the third lacks only a precedent for the wording. Even an
-explicit refusal to teach alongside an approving citation would
-fit both accounts.
+and the third lacks only a precedent for the wording. Even if we
+had an explicit refusal to teach alongside an approving citation,
+we could still explain the pair in either way.
 
 This is the [criterion for lossless selection](../../agda/README.md#what-makes-a-selection-lossless)
 at work. Take the last four columns as the full record. To recover
