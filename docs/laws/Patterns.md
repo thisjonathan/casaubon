@@ -4,53 +4,77 @@ The creed of 381 speaks of the Son begotten of the Father and the
 Spirit proceeding from the Father. Suppose two readers each mark
 someone whose origin the creed traces to the Father. One marks the
 Son, the other the Spirit. If an editor keeps only the first mark,
-we can still answer “Is there a recipient?” How could we tell
-whether the readers chose the same one?
+we can still answer “Is there a recipient?” But could we cite the
+shorter record as evidence that the readers chose the same one?
 
-Draw a fork from the Father (a) to the Son (b) and the Spirit (c).
-For this question we count generation and procession alike as arrows.
+The local mapping of the Son and Spirit clauses grants
+`begotten(word,father)` and `proceeds(spirit,father)`. Both put the
+recipient first. To follow the readers’ marks, we draw arrows from
+source to recipient and count generation and procession alike as
+links of origin. The arrows form a fork from the Father (a) to the
+Son (b) and the Spirit (c).
+
 An **assignment** fills the blank in a → ? with a value that makes
-the arrow true. The **product** of two copies of the fork records
-both readers’ choices in order. An arrow holds there when it holds
-in both places, so (a,a) points to both (b,b) and (b,c).
+the arrow true. To record both assignments in order, we take the
+**product** of two copies of the fork. An arrow holds in the product
+when it holds in both coordinates. Thus (a,a) → (b,c) records the
+marks our readers made, while (a,a) → (b,b) records what we would
+have seen if both had marked the Son.
 
 Keeping the first choice and repeating it sends both targets to (b,b).
 An editor can thus **merge distinct product assignments** while
-preserving an arrow. The pairs with equal entries form the **diagonal**.
-Reading either entry gives the same answer, so no choice we could
-repeat would recover (b,c). The
-[criterion for mediation](#can-the-diagonal-still-pair-the-two-assignments)
-shows when a smaller model can recover both choices.
+preserving an arrow. The shorter record gives us a recipient in
+either case. Its appearance of agreement comes from the way we
+copied the first mark.
 
 To see how far this argument goes, fix a **signature** in
 [Patterns](../../agda/Patterns.agda). It specifies the kinds of values
-(sorts), names and relations we use, including the sort required at
+(sorts), names, and relations we use, including the sort required at
 each argument place (port). A map `f : A ⇒ B`, called a homomorphism,
 assigns each value in A a value of the same sort in B. It takes each
 name to what that name denotes in B and carries every fact to a fact,
-keeping the arguments in order. For instance, if a points to b,
-the image of a must point to the image of b.
+keeping the arguments in order.
 
-A **retract** comes with two maps, an inclusion and a projection
-back that recovers every starting value. For example, include one
-fork in the product by repeating each value, then read the first
-entry to get it back. Going the other way, projecting and then
-including, is a **fold**.
+How can repeating the first choice respect the name of the Spirit?
+In the product the three names denote (a,a), (b,b), and (c,c).
+These pairs form the **diagonal**, and repeating the first entry
+fixes each of them. The mixed pair (b,c) carries no name. Its arrow
+from (a,a) survives the change to (b,b) because a points to b in
+the first fork and we use that same arrow twice.
 
-In any retract of the product, a **mediator** is an assignment
-whose included values give back both readers’ choices. As (b,c)
-shows, a fixed pair may have no mediator. Yet any mediator is
-pointwise unique. The pair determines each included value, and
-projecting back recovers it.
+The single fork is a **retract** of the product. We have two maps,
+an inclusion that repeats each value and a projection that reads the
+first entry. Starting in the fork, we recover every value we include.
+Starting in the product, we project and then include. This composite
+is the **fold** that changed (b,c) to (b,b).
 
-When the starting model is a pattern Q, its values act as blanks.
-One map fills them consistently wherever they occur. The
+For a question with several blanks, we collect its requirements in
+a model called a pattern Q. Its values act as blanks, and a map
+from Q fills each one consistently wherever it occurs. The
 [two-recipient example](#do-two-recipient-variables-require-two-recipients)
 asks whether a list of facts and equalities can still be satisfied
 together after a merger. Such a question of existence is an
 *existential conjunction*.
 
-Write `f ≈ f′` when two maps agree at every value of every sort.
+If both readers can fill the blanks, we can pair their answers and
+project to any retract of the product. The projection preserves the
+facts, so we still have a solution. To recover **the readers’ own
+choices**, we need a solution whose inclusion gives back their pair
+at every blank. Such a solution is a **mediator**. As (b,c) shows,
+a fixed pair may have no mediator. Yet any mediator is pointwise
+unique. The readers determine each included pair, and projecting
+it back determines the value in the retract.
+
+We first prove what returns unchanged when we start in the smaller
+model. Comparing the fork with a chain will then show how a smaller
+record can preserve the source of an arrow while losing its target.
+The [criterion for mediation](#can-the-diagonal-still-pair-the-two-assignments)
+will let us decide which assignments survive when we start in the
+product.
+
+To say that an assignment returns unchanged, we need to compare
+the original map with the result of composing it with two more maps.
+We write `f ≈ f′` when two maps agree at every value of every sort.
 Their proofs of preservation may differ.
 
 For `f f′ : A ⇒ B` and `g g′ : B ⇒ C`, `∘ᵐ-cong` gives
@@ -75,13 +99,20 @@ to C. For any pattern Q over the same signature,
 (f : Q ⇒ C) → CoreOf.compress k (CoreOf.expand k f) ≈ f
 ```
 
-The trip starts in C. At each value chosen by f, reducing after
-embedding agrees with doing nothing. The composition law applies
-that agreement to the unchanged f (reflexivity), since both ways of
-grouping the maps compute the same assignment. Neither finiteness
-nor the certificate’s minimality field enters the proof. Starting
-in M reverses the order and can change a choice, as it did for the
-second reader.
+The trip starts in C. If f assigns a blank x the value f(x), expansion
+sends it to its image in M. Compression returns that image to f(x)
+by the retraction law. In `∘ᵐ-cong` the outer maps are reduction
+after embedding and the identity on C. The inner map on both sides
+is f, which agrees with itself by reflexivity. Both ways of grouping
+the maps compute the same assignment. Neither finiteness nor the
+certificate’s minimality field enters the proof.
+
+Starting in M reverses the order. In the readers’ product, the
+second mark changed even though the arrow survived. Agda checks
+what follows from the facts and maps we supply. We still have to
+justify our choice of facts from the text. Here the two readers
+could supply the same kind of arrow only because we chose to count
+generation and procession alike.
 
 ## Check the fourth witness
 
@@ -527,9 +558,11 @@ the same predicate.
 
 ### When can a retract recover whole assignments?
 
-In the fork and chain table, the fold fixes w → (c,c) but sends
-w → (b,c) to that same arrow. Could another arrow in the smaller
-model restore both the source w = (a,b) and the target (b,c)?
+In the last row of the fork and chain table, the fork supplies
+a → b and the chain supplies b → c. Together they give w → (b,c),
+where w = (a,b). The fold sends this arrow to w → (c,c), which
+still records the chain’s choice but now attributes a → c to the
+fork. Could another arrow in the smaller model restore both choices?
 
 Let f and g fill the blanks of a pattern Q in A and B respectively.
 Their pairing (f,g) fills each blank x with (f(x),g(x)) in A ⊗ B.
@@ -539,12 +572,16 @@ because p preserves names and facts. Conversely, including a solution
 in the product and reading its coordinates gives a solution in each
 factor. This settles **existence** for shared existential conjunctions.
 
-These two ways of reading a solution are the inherited projections.
-A map h from Q to C is a **mediator** if they recover **the given
-choices** f and g at every blank.
+To recover **the given choices** f and g, we must read them both
+from one solution h in C. The two maps from C that apply i and
+then take the first or second coordinate are the **inherited
+projections**. A map h from Q to C is a **mediator** if these
+projections recover f and g respectively at every blank.
 
-Since the coordinates determine each pair, i ∘ h must agree pointwise
-with (f,g) by the product law `unique`. Apply p to both sides. On the
+Why does it suffice to test the solution we obtained by projection?
+If h is a mediator, the two coordinates determine each pair, so
+i ∘ h must agree pointwise with (f,g) by the product law `unique`.
+Applying p to both sides tells us what h must be. On the
 left we recover h because p ∘ i fixes every value in C. On the right
 we get p ∘ (f,g), the solution we already found. Thus any two mediators
 agree pointwise (`mediator-unique` in [`ProductRetract.Inherited`](../../agda/Patterns.agda)).
@@ -557,9 +594,10 @@ return unchanged, reading their coordinates recovers f and g
 (`mediate-fixed`). In the table, changing (b,c) to (c,c) therefore
 rules out every mediator for the last row.
 
-The **universal mapping property** requires a mediator for every
-pair of assignments from every model Q of this signature. Take Q
-to be the product itself and f and g its projections. Every product
+The **universal mapping property** for C with these inherited
+projections requires a mediator for every pair of assignments from
+every model Q of this signature. In particular, Q can be the product
+itself and f and g its projections. Every product
 value now serves as a blank, and pairing its coordinates gives that
 very value back. So the fold must fix the entire product pointwise
 (`universal→identity`). Conversely, such a fold fixes every pair
