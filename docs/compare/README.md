@@ -8,10 +8,11 @@ one principle or source. Can we cite both for the claim that the Spirit
 proceeds from the Son? The answer depends on how far back we read in
 Augustine.
 
-On the reading adopted here we can cite both, yet **the two passages
-have no premise in common**.
-
-[The Latin evidence](../studies/13-procession.md) · [Common ground across the collection](../research/common-ground.md) · [Offline examples](#reproduction-and-reference)
+On the reading adopted here, we can cite both for that conclusion.
+But could we also cite them for the same argument? We can see the
+difference by tracing each answer back to the [Latin evidence](../studies/13-procession.md).
+Then we can ask what a reader who combines the two accounts might
+mistake for agreement.
 
 ## Read the comparison
 
@@ -24,7 +25,7 @@ records two **grants**, premises the editor takes directly from the
 passage. One says the Spirit proceeds from the Father, the other
 from the Son. In the second, `proceeds(spirit,word)`, the Word is the Son.
 
-Now try to find the Son in the words quoted from
+The Son goes unnamed in the few words quoted here from
 [Augustine, *De Trinitate* V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm).
 The catalog renders *sic relative ad Spiritum Sanctum unum principium*
 as “So in relation to the Holy Spirit, one principle.”
@@ -36,44 +37,58 @@ The editor therefore grants `Augustine5` a second premise,
 
 From joint origin alone, the rules
 [`jointfather` and `jointson`](../../casaubon/corpus.py#L78-L81)
-let us name each participant separately. That is how Augustine’s
-argument yields both relations that `Quicumque` grants outright.
+let us name each participant separately. Augustine’s argument thus
+yields both relations that `Quicumque` grants outright.
 
 A passage’s **closure** includes its grants and everything the rules
-let us infer from them. The first two answers in each row come from
-the passages’ separate closures. For **Shared grants** we start again
-with only the premises both passages grant. For **Pooled grants**
-we start with every premise either grants. In each case we apply the
-same rules.
+let us infer from them. The comparison lists claims that occur in
+both closures under **Common**. There we find both relations of
+procession. For `proceeds(spirit,word)` the report cites the creed’s
+Spirit clause on one side and the inference by `jointson` on the other.
+
+Those two proofs differ, but there could still be another argument
+available to both. The study of [common ground across the collection](../research/common-ground.md)
+asks how to tell. Here we can settle the question by comparing the
+full lists of grants.
+
+The creed’s third and final grant is a denial that the Spirit was
+created. Augustine’s two grants are the count and the joint origin.
+Neither occurs on the creed’s list. **The two passages have no
+premise in common** on this reading. That is why the first row
+below gives two SUPPORTED answers yet leaves the question OPEN
+under **Shared grants**. Starting with only what both grant, we
+can establish neither procession from the Son nor its denial.
+The [offline examples](#reproduction-and-reference) show how to
+recover this column from the grants.
+
+For **Pooled grants** we start with everything *either* passage
+grants. We apply the same rules in all four columns. The second
+row asks whether naming two persons gives us reason to count two
+principles.
 
 | Question | Quicumque | Augustine5 | Shared grants | Pooled grants |
 | --- | --- | --- | --- | --- |
 | `proceeds(spirit,word)` | SUPPORTED | SUPPORTED | OPEN | SUPPORTED |
 | `count(principles,two)` | OPEN | OPPOSED | OPEN | OPPOSED |
 
-Although the pooled column matches Augustine’s in both rows, only
-the first records agreement. Each passage supports procession from
-the Son. On the second question, naming two persons leaves the creed
-silent about the number of principles (OPEN), whereas Augustine’s
-exact count of one excludes two (OPPOSED).
-
-Why does even the first question remain OPEN on shared grants?
-Neither of the creed’s two relations appears among Augustine’s
-premises, and his list contains no counterpart to the creed’s remaining
-grant, a denial that the Spirit was created. Comparing conclusions
-keeps both relations. **Comparing premises first leaves nothing from
-which to infer either.** We need the full lists to see this, since two
-different proofs on display could hide a third argument available to both.
+The creed leaves the number of principles OPEN. Augustine’s exact
+count of one excludes two, so his answer is OPPOSED. The pool
+inherits that answer from Augustine alone. The pooled column thus
+matches Augustine’s in both rows, though the two passages agree
+only on the first.
 
 The [alternative readings](../../sources/13-procession/README.md#three-readings)
-show how much the pooled answers conceal. Read *a Patre et Filio*
-collectively, replacing the two relations with joint origin, and both
-passages now support procession from the Son on the same grounds.
-Keep the original creed reading but quote Augustine only for the count,
-and his answer about the Son becomes OPEN. He still excludes two
-principles. In all three comparisons the creed can supply procession
-from the Son and Augustine can supply the count, so neither pooled
-answer changes.
+show how much the pooled answers conceal. If we read *a Patre et Filio*
+collectively, we replace the creed’s two relations with joint origin.
+Now both passages supply the very premise that `jointson` needs.
+The first row changes under **Shared grants** from OPEN to SUPPORTED.
+
+If instead we keep the distributive reading of the creed and quote
+Augustine only for the count, we lose the premise that `jointson`
+needs. His answer to the first question becomes OPEN, though he still
+excludes two principles. In all three comparisons the creed can
+supply procession from the Son and Augustine can supply the count,
+so neither pooled answer changes.
 
 ### Where silence ends
 
@@ -86,7 +101,7 @@ divide the premises of a single argument between them?
 In [Who can prove the title?](../studies/10-premises.md) the title
 at issue is *Theotokos*, Mother of God. The speakers in the
 [hypothetical case 10 dialogue](../../sources/10-premises/dialogue.txt#L1-L16)
-begin without documents, commitments or readings. A says that Mary
+begin without documents, commitments, or readings. A says that Mary
 bore the child in his humanity, `born(child,mary,human)`. B affirms
 the Word’s divinity, `god(word)`. Even together they lack a reason
 to identify the child with the Word.
@@ -156,7 +171,7 @@ no answer either way, even in the pool. The
 ## Reproduction and reference
 
 The commands run offline from the repository root. Transcriptions,
-glosses and mappings here come from local records. External links
+glosses, and mappings here come from local records. External links
 identify recorded editions. None was consulted for this comparison.
 
 ```sh
@@ -195,10 +210,12 @@ produce a diagnostic on stderr and exit status 2.
   already present on one side. The independent results show where each
   sign arose. A conflict need add no new claim.
 
-For the creed and Augustine, **Common** gives the two relations of
-procession. To recover the table’s **Shared grants** column, compare
-the direct grants before drawing inferences. The keys below match
-signed claims even when the passage labels differ.
+In the first comparison, **Common** lists both relations of
+procession. The three query verdicts for the Son are all SUPPORTED.
+The table’s **Shared grants** column requires a separate calculation.
+With `direct_origins=True` we can match grants by signed claim even
+when their passage labels differ. Here the two indexes have no key
+in common, so we apply the rules to an empty set of grants.
 
 ```python
 from casaubon.compare import compare
