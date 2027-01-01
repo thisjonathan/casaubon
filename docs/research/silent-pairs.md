@@ -6,27 +6,40 @@ Cyril of Alexandria affirms that Christ’s divinity and humanity
 are united. Does that give us grounds to speak of “one nature”?
 On one reading we must also rule out fusing divinity and humanity
 into a single substance and dividing Christ into two subjects.
+
 The [mapping of Cyril’s second letter](../../sources/04-ephesus/case.json)
-(`431`, “Cyril II, union and birth”) gives us the affirmation
-(`union`) but neither denial. So the full claim (`united`) remains
-open, just as it does in the [fragment of Gregory of Nazianzus](../../sources/12-gregory/case.json),
-where even the affirmation is missing.
+(`431`) gives us the affirmation in “Cyril II, union and birth”.
+The entry “Cyril II, one Son” might seem to settle the question
+of division too. The editor takes it to count one subject. Under
+our rules this excludes a count of two subjects, but we need a
+separate premise to deny division. Cyril’s fragment supplies
+neither that denial nor the denial of fusion.
 
-The Cairo agreement supplies both denials. Read alongside Cyril,
-it completes his argument. But it also affirms union, so a reader
-starting with Gregory can reach the same conclusion. **Borrow just
-the two denials from Cairo and only Cyril’s side can complete the
-argument.**
+The [fragment of Gregory of Nazianzus](../../sources/12-gregory/case.json)
+lacks even the affirmation of union. Yet if we ask whether divinity
+and humanity are united without fusion or division, both letters
+leave the question open. How could we tell from the answers what
+Cyril contributes?
 
-The two letters agree on every question in our table, but the
-agreement about suffering depends on how we read one adjective.
+Suppose we read each letter in turn alongside the Cairo agreement.
+On the reference edition’s reading, Cairo supplies both denials
+and affirms union. We could leave out either letter and still
+have the entire argument. **If we borrow just the two denials
+from Cairo, the letter has to supply the affirmation.** Only
+Cyril’s letter supplies it. We will write `union` for the affirmation
+and `united` for the conclusion that requires all three premises.
+
+Could another question in our table distinguish the letters
+without any help from Cairo? On the reference reading the letters
+agree on every answer. But their agreement about suffering turns
+on how we read one adjective in Gregory.
 For `Gregory101`, Letter 101, “Contrast of flesh and divinity”, the
 [catalog](../../sources/catalog.json#L175-L190) transcribes
 *παθητὸν σαρκί, ἀπαθῆ θεότητι*. Its gloss reads “Capable
 of suffering in flesh, impassible in divinity.” To say that the Word
 could suffer in the flesh leaves open whether he did. Alongside
-the denial `!suffered(word,divine)`, the editorial reading of the
-letter grants the event itself, `suffered(word,human)`.
+the denial `!suffered(word,divine)`, the editor grants the event
+itself, `suffered(word,human)`, on the strength of the wider letter.
 
 In [Cyril II, suffering](../../sources/04-ephesus/README.md), the child
 suffers in the flesh. Since Cyril identifies the child with the Word,
@@ -51,13 +64,15 @@ the editor assigns to it (its *grants*) and no extra commitments.
 
 For each question we record what follows under the [ground rules](../../casaubon/corpus.py).
 A `+` means only the affirmation follows (SUPPORTED), a `-` only the
-denial (OPPOSED), a `B` both (BOTH) and a dot (`.`) neither (OPEN).
+denial (OPPOSED), a `B` both (BOTH), and a dot (`.`) neither (OPEN).
 A denial is itself a claim, so proving it does not establish that
 the affirmation is impossible to derive.
 
-**One different verdict anywhere in the row distinguishes two
-witnesses.** OPEN against SUPPORTED suffices, while different
-proofs of the same verdict leave a tie. The 16 positions follow
+**One different verdict on the same question distinguishes two
+witnesses.** OPEN against SUPPORTED suffices. If every verdict
+agrees, the witnesses tie even when they reach an answer by
+different proofs, as Cyril and Gregory do for suffering in the
+flesh. The 16 positions follow
 [registry order](../../casaubon/dialogue.py#L33-L59).
 
 * one hypostasis, three hypostases (essence then person each time)
@@ -84,8 +99,9 @@ of its own.
 | `....-.+...-..-..` | 681 |
 | `....-++-+-.+-...` | 2014 |
 
-Read the last two positions together. Cyril’s second letter and
-Gregory’s fragment end in `+-`, while Cyril’s Twelfth Anathema
+The last two positions show why it matters to specify the respect
+in which the Word suffered. Cyril’s second letter and Gregory’s
+fragment end in `+-`, while Cyril’s Twelfth Anathema
 (`Cyril12`) and Leo’s Letter 28 (`Leo28`) end in `+.`. All four
 affirm suffering in the flesh, but only the first pair denies
 suffering in divinity. On union without fusion or division all
@@ -105,12 +121,21 @@ observed already followed from at least one member alone.
 
 ## Why the ties survive
 
-For a pool to yield a new affirmation or denial, some step would
-have to draw on both documents. A direct grant comes from one.
-A rule with a single premise can also be applied within the
-fragment that supplies it. For instance, `cross` infers suffering
-from crucifixion, and an exact count excludes a different count
-of the same thing.
+What would it take to complete Cyril’s argument with a whole
+fragment? Any such fragment would have to deny division. Only
+three do, and each already supplies the other two premises.
+So even if we use Cyril’s affirmation in the proof, we could
+replace it with the third witness’s own affirmation. The proof
+would work just as well alongside Gregory.
+
+To see why the same difficulty arises across the table, suppose
+we could derive an affirmation or denial that no member of a pool
+could establish alone. Consider the first step in the proof that
+goes beyond what any one member can establish. A direct grant
+comes from one member. If the step uses just one premise, some
+member already supplies that premise and can take the step alone.
+For instance, `cross` infers suffering from crucifixion, and an
+exact count excludes a different count of the same thing.
 
 Only two rules contributing to our answers need several premises.
 No rule produces any of those premises, so we can look directly
@@ -119,27 +144,30 @@ at which passages supply them.
 * For `passion`, only `431` grants the child’s suffering in the flesh,
   `suffered(child,human)`. It also supplies the identity
   `sameperson(child,word)` needed to attribute the suffering to the Word.
-* For `united`, only `451`, `553` and `2014` deny division (`!divided`).
+* For `united`, only `451`, `553`, and `2014` deny division (`!divided`).
   Each also affirms union (`union`) and denies fusion (`!fusion`).
 
-For each rule we have found a premise with a special property.
-Every whole fragment that supplies it can already establish the
-conclusion. The [closure theorem for whole documents](theory.md#one-theorem-about-all-selections)
-therefore applies to these questions. However many fragments we
-pool, we keep all the affirmations and denials available from
-individual members and gain no others. Adding the same fragments
-to two tied witnesses adds the same signs to both.
+Neither rule can give us the first such step. In each case,
+every whole fragment that supplies one particular premise can
+already establish the conclusion. This is the hypothesis of the
+[closure theorem for whole documents](theory.md#one-theorem-about-all-selections)
+applied to the rules behind our questions. However many whole
+fragments we pool, each affirmation or denial in the table follows
+exactly when some member can establish it alone. Adding the same
+fragments to two tied witnesses therefore preserves the tie.
 
-Asking about `union` itself would distinguish the letters at once.
-To see Cyril’s contribution while still asking about `united`, we
-need a source that denies division without also supplying `union`.
+We could distinguish Cyril from Gregory at once by asking about
+`union` itself. If we keep the question fixed at `united`, we can
+instead vary how much of the third fragment we take. We need both
+denials, since neither letter supplies either one, and we must
+leave it to the letter to supply `union`.
 
 ## A smaller intervention that does split the pair
 
 In the [Cairo](../../sources/07-wills/case.json) agreement
-(`2014`, §§4–5, union and distinction), those commitments come
-together. A takes Cyril’s letter, B takes Gregory’s and C takes
-Cairo. We ask about the union reading of “one nature” (`united`)
+(`2014`, §§4–5, union and distinction), the editor records both
+denials alongside `union`. A takes Cyril’s letter, B takes Gregory’s,
+and C takes Cairo. We ask about the union reading of “one nature” (`united`)
 first with C alone, then with C and Cyril (`A&C`), then with C
 and Gregory (`B&C`).
 
@@ -190,13 +218,13 @@ while Anathemas 7–8 supply `!fusion`. Setting aside the whole of
 We left both letters intact and withheld one direct grant at a time
 from a fresh copy of each mapping. The 37 trials cover all 14 grants
 of [Chalcedon](../../sources/05-chalcedon/case.json) (`451`, including the
-Definition’s final confession), 15 of Constantinople II (`553`) and
+Definition’s final confession), 15 of Constantinople II (`553`), and
 8 of Cairo (`2014`). These hypothetical omissions test the argument
 without revising our readings of the texts.
 
 Only withholding `union` split the pair in each mapping. Each intact
 fragment supports `united` on its own. With the affirmation removed,
-the verdict is OPEN for the fragment alone, SUPPORTED with Cyril
+the verdict is OPEN for the fragment alone, SUPPORTED with Cyril,
 and OPEN with Gregory. Only one of the 13 formulas distinguishes
 the pools, though it appears under both “one nature” and “one incarnate nature”.
 
@@ -236,7 +264,7 @@ python3.12 -B -m unittest tests.test_research_silent_pairs
 ```
 
 The [test](../../tests/test_research_silent_pairs.py) checks the table,
-recomputes all two-document pools and compares them for every
+recomputes all two-document pools, and compares them for every
 eligible third key. For each fragment and whole-document pool it
 also searches backwards from each sign using the same grants and
 rules as the forward calculation.
