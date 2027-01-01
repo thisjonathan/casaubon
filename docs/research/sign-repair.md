@@ -10,12 +10,21 @@ Suppose a reader takes the clause to name every source of the Holy
 Spirit’s eternal origin and records only “from the Father alone”.
 
 A reader of Augustine takes Father and Son together to be the source.
-Both readers can say “from the Father”, though they disagree about
-the Son. John’s reader can settle the dispute by withdrawing a single
-claim. **That concession erases the agreement** because it strikes out
-the reader’s only entry. Keeping the weaker claim separately would
-let the reader give up exclusivity and still cite *a Patre*. Does
-Augustine’s reader have the same freedom?
+If “from” means that each has a part in the Spirit’s origin, both
+readers can say “from the Father”. They disagree about the Son.
+
+What happens to their agreement if John’s reader withdraws the claim
+that the Father alone is the source? In this comparison we can strike
+out a whole entry, but we cannot edit it word by word. John’s reader
+has just one entry. Withdrawing it ends the dispute. On the evidence
+that remains, **only Augustine’s reader** can say “from the Father”.
+
+It might seem wasteful to record “from the Father” separately when
+“from the Father alone” already implies it. Yet that second entry
+would let John’s reader give up exclusivity and still cite *a Patre*.
+We will compare the concessions available to each reader to see why
+it matters who yields. Then we will ask how keeping the weaker claim
+can raise the cost of ending a dispute when other speakers join in.
 
 ## What does each reader grant?
 
@@ -24,7 +33,7 @@ A **grant** is a claim a reader accepts directly. The
 [`John1526`, Nova Vulgata, 15:26](https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html)
 grants procession from the Father (**F**, `proceeds(spirit,father)`)
 and leaves exclusivity open. In the trial called **exclusive
-replacement** I substitute the Father alone (**E**,
+replacement** we substitute the Father alone (**E**,
 `soleorigin(spirit,father)`) for F. The [source note](../../sources/13-procession/README.md)
 suggests adding E to F instead. Neither trial takes “alone” from the Latin.
 
@@ -36,33 +45,43 @@ created.
 
 For [`Augustine5`, *De Trinitate* V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm),
 *unum principium* gives us a count of one principle, or source.
-The catalog relies on the preceding argument to identify Father and
-Son together as that source (**J**, `jointorigin(spirit,father,word)`).
+The excerpt names neither the Father nor the Son. We rely on the
+catalog editor’s account of the preceding argument to identify
+Father and Son together as that source (**J**, `jointorigin(spirit,father,word)`).
 With the count alone we could identify neither participant and would
 have neither agreement nor dispute with John’s reader.
+
 [`1439`, Florence, *Laetentur caeli*, §1300, concluding clause](https://www.clerus.org/bibliaclerusonline/en/dvr.htm)
 says both *ex utroque* (from both) and *ab uno principio* (from one
 principle). Its [mapping](../../sources/09-florence/case.json) likewise
-grants J and the count. I used the local excerpts and notes. The
+grants J and the count. We used the local excerpts and notes. The
 external editions remain unconsulted.
 
-Under the [rules](../../casaubon/corpus.py#L78-L89), both E and J
-give us F. But E denies S and J, while J affirms S and denies E.
-Pooling the two accounts therefore gives us three **clashes**.
-For each of S, E and J we can prove both signs, the affirmation and
-the denial. A denial supplies no proof that the affirmation is
-underivable.
+The [rules](../../casaubon/corpus.py#L78-L89) give the readers of
+John and Augustine different grounds for F. If the Father is the
+sole source (E), he is a source. If Father and Son are the source
+together (J), we take each to participate in the Spirit’s origin.
+That step lets us infer both F and S from J without assuming that
+either acts separately.
+
+The same step brings the readers into conflict over S, since E
+excludes the Son’s participation. And each account rules out the
+other’s starting point. E denies J, and J denies E. Pooling the two
+accounts therefore gives us three **clashes**. For each of S, E,
+and J we can prove both signs, the affirmation and the denial.
+A denial supplies no proof that the affirmation is underivable.
 
 ## Which agreements survive?
 
-Each speaker has one passage. A **repair** clears every clash by
-withdrawing direct grants. Each withdrawal costs one per speaker,
-even for identical grants. We count all ties at the least cost.
-Weakening E to F in one move would change the experiment.
+We compare the documents in pairs, one per speaker. A **repair**
+clears every clash by withdrawing direct grants. Each withdrawal
+costs one per speaker, even for identical grants. We count all ties
+at the least cost. Weakening E to F in one move would change the
+experiment.
 
-To check for clashes I pool the surviving grants and apply the rules
+To check for clashes we pool the surviving grants and apply the rules
 until nothing more follows. This gives the **closure** of the pool.
-To measure agreement I take each speaker’s closure separately and
+To measure agreement we take each speaker’s closure separately and
 keep only the signs common to both.
 
 With the registered readings only [Nicaea and Arius](../../sources/01-nicaea/case.json)
@@ -74,10 +93,12 @@ did not exist (**P**, `priorabsence(word)`). It reads the council’s
 condemnation as **−P**. Treating the quotation as mere mention would
 remove the dispute.
 
-With exclusive replacement the list of clashing pairs grows to four.
+When we replace F with E in John’s record and leave the other
+readings fixed, four pairs clash. Each pair has two ways to end
+the dispute at the cost of one grant. The last column counts how many
+of those two repairs preserve everything the speakers agreed on.
 Each arrow leads from a single withdrawal to the entire agreement
-left afterwards (∅ means none). The last column counts how many of
-the two repairs preserve the original agreement.
+left afterwards (∅ means none).
 
 | Speakers | Clashes | Shared before | First withdrawal → shared after | Second withdrawal → shared after | Preserve |
 | --- | --- | --- | --- | --- | ---: |
@@ -86,22 +107,30 @@ the two repairs preserve the original agreement.
 | John1526 / Augustine5 | S, E, J | F | John1526 E → ∅ | Augustine5 J → ∅ | 0 |
 | John1526 / 1439 | S, E, J | F | John1526 E → ∅ | 1439 J → ∅ | 0 |
 
-Nicaea and Arius can each surrender the disputed claim without
-touching begetting. Only the creed enjoys that freedom in the next
-row. Its reader can give up “from the Son” and keep “from the Father”.
-Augustine’s reader would lose both by withdrawing J. So would the
-reader of Florence, since even *ex utroque* enters the record as a
-single joint claim. Whichever speaker yields in the last two rows,
-the other still proves F. The pool conceals the loss.
+Nicaea and Arius can each surrender the disputed claim and still
+affirm that the Father begets the Son. In the second row only the
+reader of the creed has that freedom. Since we recorded a separate
+grant for each name in *a Patre et Filio*, the reader can give up
+“from the Son” and keep “from the Father”.
+
+Why does neither withdrawal preserve the agreement in the third row?
+We have seen what John’s reader loses by withdrawing E. If Augustine’s
+reader yields instead, withdrawing J leaves a count of one principle
+but no way to identify the Father as a participant. John’s reader can
+still prove F from E. Either way, **the pool still gives us F**.
+Only when we ask each reader separately do we discover that we can
+no longer cite both. The same holds for Florence because we recorded
+*ex utroque* as a single joint claim.
 
 ## Why can an apparently redundant grant matter?
 
 The [procession study](../studies/13-procession.md#can-q-accept-an-open-claim-without-a-clash)
 explains why the creed gives one clash and the joint reading three.
-Yet one withdrawal clears all three. For the Son’s participation,
-J supplies the affirmation and E the denial. The other two disputes
-lead back to the same pair of grants, E and J. Either withdrawal
-also costs one reader the only proof of F.
+Yet one withdrawal clears all three. To prove both signs of S we
+need J for the affirmation and E for the denial. To prove both signs
+of E we need E itself and J for its denial. For J the roles reverse.
+The same two entries thus appear in every dispute. What would we
+have to check if a reader had more than one way to prove a sign?
 
 The whole-document [union theorem](theory.md#one-theorem-about-all-selections)
 does not cover cuts within a passage. We can instead use the
@@ -112,19 +141,22 @@ any entry leaves too little to prove the sign.
 [GrantSupports](../../agda/GrantSupports.agda#L128-L163) relates such
 minimal contexts to the premises used at the leaves of a proof.
 
-For each clash, combine every minimal support for the affirmation
+For each clash we combine every minimal support for the affirmation
 with each minimal support for the denial. **A repair must remove
 at least one entry from every combined list.** An untouched list
 would let us repeat both proofs. This condition also suffices.
 If a clash survived, we could trim each of its two finite supports
 until it was minimal, giving us an untouched list.
 
-When one withdrawal suffices, the smallest repairs are exactly
-the entries common to all the lists. To keep every agreement as well,
-exclude any entry that either speaker needs in every proof of some
-shared sign. Each speaker must have at least one surviving proof of
-each sign. Recording F alongside E gives John’s reader just such a
-second proof. Could that extra entry also prevent a repair?
+When the least cost is one, the smallest repairs are exactly
+the entries common to all the lists.
+To keep every agreement as well, we must spare any entry that either
+speaker needs in every proof of some shared sign.
+
+In the third row both E and J occur on every combined list, yet
+each is indispensable to its owner’s proof of F. Recording F
+alongside E gives John’s reader a second proof. Could that extra
+entry also prevent a repair?
 
 ## Which repairs survive a separate record of the conclusion?
 
@@ -135,7 +167,7 @@ stays fixed, and **the new minimum is k or k + 1**.
 
 At least k old grants must go, since adding a premise preserves any
 clash among the old grants. At cost k we must therefore keep the new
-grant. Try each old minimum repair with s restored and draw all the
+grant. For each old minimum repair we restore s and draw all the
 conclusions again. The repairs that leave no clash are precisely the
 repairs of cost k. If none succeeds, withdrawing the new grant along
 with any old minimum repair works at cost k + 1.
@@ -155,17 +187,22 @@ under the rules, so the right side adds nothing. Applying the rules
 again matters because a consequence of s may conflict with a surviving
 claim even when the denial of s is absent.
 
-If s still follows after withdrawal, restoring it changes nothing.
-Whenever more than k speakers independently prove s, at least one
-escapes any k withdrawals, so **every minimum repair survives**.
-Two speakers who agree suffice when one withdrawal clears the dispute.
+If s still follows after withdrawal, restoring it changes nothing
+in the pool. Suppose more than k speakers can each prove s from
+their own grants. Since each withdrawal affects only one speaker,
+at least one proof remains intact after any k withdrawals. Hence
+**every minimum repair survives**.
 
-With **E and F** in John’s record, all initial answers and all the
-smallest repairs in the table stay the same. Yet the counts of
-repairs preserving agreement become **2, 2, 1, 1** in table order.
-John’s reader can now give up E in all three encounters and keep F.
-Augustine’s reader still loses F by giving up J. Can a repair
-take both readers’ proofs at once?
+In each of John’s three encounters in the table, two speakers can
+prove F and one withdrawal suffices. So when we record **E and F**
+for John, all the smallest repairs stay the same, as do the initial
+answers. Yet the counts of repairs preserving agreement become
+**2, 2, 1, 1** in table order. In the third row, for instance,
+John’s reader can now withdraw E and still cite F directly while
+Augustine’s reader infers F from J. If Augustine’s reader withdraws
+J instead, the extra entry in John’s record is of no help to the
+reader left with just the count. What if a repair can take both
+readers’ proofs at once?
 
 ## When both proofs of procession can be withdrawn
 
@@ -176,7 +213,7 @@ the very claim X and Y share.
 
 Every pair clashes. E and J disagree about the Son, and each gives
 us F against D. Since any one grant can stand alone, the smallest
-repairs withdraw {E, J}, {E, D} or {J, D}. The first lets Z keep
+repairs withdraw {E, J}, {E, D}, or {J, D}. The first lets Z keep
 the denial by removing both grounds for the affirmation.
 
 Once X records F separately, withdrawing {E, J} leaves X affirming
@@ -191,7 +228,7 @@ Now the only two-grant repair withdraws {E, J}. Keeping either
 would require removing both denials, and removing both would leave
 E at odds with J. Once X also records F,
 even {E, J} fails. The three cheapest choices are now {E, J, F},
-{E, D, D′} and {J, D, D′}. Counting the denials as one would hide
+{E, D, D′}, and {J, D, D′}. Counting the denials as one would hide
 the increase.
 
 Agda, the proof checker, verifies verdicts in the contexts it receives
@@ -204,7 +241,7 @@ retracting the words that prompted it.
 
 ## A replay of the loss
 
-Each dialogue starts afresh without books, commitments or chosen
+Each dialogue starts afresh without books, commitments, or chosen
 readings. A `+` records a grant for X (John’s reader) or Y (Augustine’s).
 The first two `?` lines ask each reader about the Father. Only the
 last question pools their premises, asking about the Son.
@@ -219,7 +256,7 @@ X&Y ? proceeds(spirit,word)
 ```
 
 Deleting the count gives the smallest premises for the same three
-answers, SUPPORTED, SUPPORTED and BOTH.
+answers, SUPPORTED, SUPPORTED, and BOTH.
 
 ```text
 X + soleorigin(spirit,father)
@@ -240,7 +277,7 @@ restore the lost proof.
 The [offline test](../../tests/test_inquiry_sign_repair.py) checks all
 231 unordered pairs of distinct keys under each of the three assignments.
 For every clashing pair it tries every single withdrawal, always
-finding a repair (8 trials at baseline, 18 under replacement and 21
+finding a repair (8 trials at baseline, 18 under replacement, and 21
 under addition). It also reconstructs proof supports backwards and
 checks the two dialogues against the certificate generator.
 
