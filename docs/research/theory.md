@@ -14,9 +14,10 @@ In the Early Church Texts extract Gregory calls Christ “capable of
 suffering in flesh.” The adjective alone gives us no second witness
 to the event. Our [reading of the wider letter](../../sources/12-gregory/case.json)
 takes Gregory to affirm that Christ **did** suffer. Even on that
-reading, to [compare the authors’ grounds](#when-is-a-particular-comparison-safe)
-we need Cyril’s first clause. Once we omit it, the two passages
-offer no common premise from which to establish that Christ suffered.
+reading, our record of Gregory’s passage gives us no premise about
+crucifixion. If we omit Cyril’s first clause and
+[compare the authors’ grounds](#when-is-a-particular-comparison-safe),
+we lose the only premise they share for Christ’s suffering.
 
 If we [pool the evidence](#which-distinctions-between-presentations-matter-under-which-operations),
 the cut costs us no conclusion under the editor’s rules. We can
@@ -1113,17 +1114,16 @@ of another.
 
 ## When a convention must travel between texts
 
-Return to the three readers of Maximus. They agreed on the later
-gloss of Cyril’s “one kindred operation through both.” In the
+The three readers of Maximus agreed on his later gloss of Cyril’s
+“one kindred operation through both.” In the
 [*Disputation with Pyrrhus*, PG 91, 344A–345A](https://migne.app/pg/91/disputatio/),
 the reply identifies the activity with that which the Word shares
 with the Father, while the movement of the hand still attests human
 activity. [Hans van Loon](https://doi.org/10.31802/BCA.2021.10.2.004)
 finds a change from two activities in union in the early gloss to
 divine activity alone in the later one. A uniform divine reading
-also allows the human gesture. To distinguish the accounts we need
-to know what licenses the move from the power at work to the
-referent of the singular.
+also allows the human gesture. Can we defend that reading in both
+early works on the same terms?
 
 In [Cyril’s commentary on John 6:53, IV, pp. 418–419](https://www.ccel.org/ccel/pearse/morefathers/files/cyril_on_john_04_book4.htm),
 Cyril argues from the life-giving touch to the power of the flesh
@@ -1161,12 +1161,9 @@ were independently consulted here.
 ### When do shared permissions force a clash?
 
 Pooling the clauses would let a later gloss answer for both early
-works. Keep each work’s evidence separate and ask what a reader
-must add to establish the same reading throughout. This is the
-[residual supports](#constructing-the-classes-without-a-table-of-partners)
-calculation with permissions as the partner’s only contribution.
-The new demand is that **one choice of permissions** must work
-in every text.
+works. Instead we [find what each proof still needs](#constructing-the-classes-without-a-table-of-partners)
+from a reader who can contribute only permissions. Each work keeps
+its own evidence. **One choice of permissions** must work throughout.
 
 For each work list the minimal permissions that establish the
 claim and, separately, those that establish its denial. Take a
@@ -1215,14 +1212,14 @@ reading alone. Every joint proof forces a clash in the first.
 
 ### What would settle the early readings?
 
-In the [four records](../../casaubon/reception.py), the least common
-requirement for divine efficacy is to read the essential activity
-in *Opusculum* 7 as divine. Reference requires that permission and
-the step from power to referent. Either early restriction, read
-broadly, then supplies a denial. The fourth permission, identifying
-the lesson about union with the referent, supplies no such denial.
-The experiment gives rival glosses separate questions and imposes
-no rule of mutual exclusion.
+In the [pilot comparison of four works](../../casaubon/reception.py),
+only *Opusculum* 7 needs a further permission to establish common
+efficacy. We must read the essential activity as divine. To establish
+divine reference throughout we must also let efficacy settle what
+Cyril’s singular names. Of the two remaining permissions, only a
+broad reading of the objections supplies a denial. Taking the
+singular to name the activities in union can support a rival gloss
+without excluding divine reference.
 
 | Question and policy | Choices | Proof in every work | Unopposed in every work |
 | --- | ---: | ---: | ---: |
@@ -1230,81 +1227,88 @@ no rule of mutual exclusion.
 | Divine reference | 16 | 4 | 2 |
 | Divine reference with broad exclusion required | 8 | 2 | 0 |
 
-Of the eight choices that establish common efficacy, only four
-also license the step from power to reference. The last row
-isolates the two of these four that give the objections broad
-scope. Each produces a denial in both early works while leaving
-the later glosses unopposed.
+In the last row, each choice that establishes divine reference
+throughout also yields a denial in both early works. Deciding scope
+separately lets us locate the clash. Reading only the objection in
+*Opusculum* 7 broadly leaves the defence unopposed in 8. Reversing
+the decisions moves the clash to 8. Neither objection supplies a
+positive argument for the joint reading, and the later glosses
+remain unopposed.
 
-Separating the two decisions about scope locates the opposition.
-Reading only the objection in *Opusculum* 7 broadly leaves the
-defence unopposed in 8, and reversing the decisions moves the
-clash to 8. Limiting both objections removes both clashes. Yet
-withdrawing the corresponding clauses gives identical answers on
-all six questions. To tell whether a reader limited an objection
-or never saw it, a historian needs a record of the clauses considered.
-
-Even a broad objection to divine reference supplies no positive
-argument for the joint reading. The [finite checks](../../tests/test_reception_supports.py)
-keep these permissions local to the experiment.
+The [comparison with shortened excerpts](../../tests/test_reception_supports.py)
+reveals a limit of all six questions. Wherever we narrow an
+objection, we get the same answers as if we had omitted the clause
+altogether. To tell whether a reader limited an objection or never
+saw it, a historian needs a record of the clauses considered.
+These permissions remain local to the experiment.
 
 ### Can efficacy single out the later glosses?
 
-The [historical comparison](../history/command-and-touch.md#what-would-count-as-a-change-of-gloss)
-brings out the difficulty for van Loon’s account. If the fire in
+The difficulty for [van Loon’s account of a change of gloss](../history/command-and-touch.md#what-would-count-as-a-change-of-gloss)
+is that the two analogies point the same way. If constancy of
+power establishes divine reference, the fire in
 [*Opusculum* 9, PG 91, 124C–125C](../../sources/_reception/command-and-touch.json#L136-L160)
-establishes divine reference by constancy of power alone, the iron
-in [*Opusculum* 8, 101A–D](../../sources/_reception/command-and-touch.json#L23-L51)
-already does as much. Perhaps several observations taken together
-could single out the later glosses.
+and the iron in
+[*Opusculum* 8, 101A–D](../../sources/_reception/command-and-touch.json#L23-L51)
+would both establish it. Could several observations together
+distinguish the later glosses?
 
-To give that proposal its strongest case, keep all the clauses
-and allow both analogies to establish a single divine efficacy.
-Extend the earlier experiment in [*Opusculum* 7, 85C–88A](../../sources/_reception/command-and-touch.json#L67-L95)
-by allowing an [inference from cooperation](../history/command-and-touch.md#can-cooperation-establish-identity-of-power).
-Even on the bodily reading the united flesh can convey the power
-displayed in the command. In both early works take the singular to
-name the activities in union and limit the objections so they leave
-divine reference open. In the [reply to Pyrrhus, 344A–D](../../sources/_reception/command-and-touch.json#L105-L133)
-grant the same efficacy even if Maximus concedes the gloss for
+The pilot already grants both later identifications of Cyril’s
+singular with the divine activity. To see whether we can recover
+them, we keep all the clauses but vary what we grant in two trials.
+
+In the trial of the *Opuscula*, we let both analogies establish a
+single divine efficacy. In [*Opusculum* 7, 85C–88A](../../sources/_reception/command-and-touch.json#L67-L95)
+we now allow an [argument from cooperation](../history/command-and-touch.md#can-cooperation-establish-identity-of-power).
+Even on the bodily reading, the united flesh can convey the power
+displayed in the command. In both early works we take the singular
+to name the activities in union and read the objections narrowly.
+
+In a separate trial of the [reply to Pyrrhus, 344A–D](../../sources/_reception/command-and-touch.json#L105-L133)
+we grant the same efficacy even if Maximus concedes the gloss for
 argument’s sake. We can now withhold either later identification
-independently while preserving the explanation of the miracle.
+independently while keeping the same account of what gives life
+through command and touch.
 
-The [calculation](../../tests/test_guide_theory_routes.py) closes each
-work separately under these experimental permissions. To avoid assuming
-the answer, set aside divine reference and compare only questions asked
-in both trials. The particular attribution of essential activity to
-the flesh has no counterpart in the trial of the reply. With both
-endorsements withheld, the reply and 9 each support exactly the same
-three observations. Touch gives life (`life-by-touch`), the divine
-power works through both means (`divine-both`), and human activity
-persists (`human-activity`). Each early work supports all three and
-goes further. On our reading the singular both teaches union
+We [compare the four closures](../../tests/test_guide_theory_routes.py)
+on five questions common to both trials. We set aside divine
+reference, the answer we want to recover, and the attribution of
+essential activity to the flesh, which has no counterpart in the
+trial of the reply.
+
+The reply and 9 each support just three observations, all shared
+by both early works. Touch gives life (`life-by-touch`),
+command and touch display one divine power (`divine-both`), and
+human activity persists (`human-activity`). Only the early works
+support the other two. On our reading, the singular teaches union
 (`shows-union`) and names the activities together (`union-referent`).
-Divine reference remains open in all four works. Restoring either
-endorsement supplies it just there, so restoring both gives precisely
-the later pair. None of the five observations changes. Allowing power
-alone to determine reference gives all four works the divine gloss
-under every choice, leaving the early joint gloss in place.
 
-The [shared permissions criterion](#when-do-shared-permissions-force-a-clash)
-starts with a given stock of inferences. Could **any uniform
-monotone inference** from these observations recover the later
-glosses alone? Once such an inference succeeds it must keep working
-when evidence is added. To distinguish two works, the one requiring
-the gloss must therefore supply some observation missing from the
-other.
+With both later endorsements withheld and no inference from power
+to reference, divine reference remains open throughout. Each
+endorsement restores the gloss in its own work alone, leaving all
+five observations unchanged. If power alone settles reference, all
+four works support the divine gloss regardless of either endorsement,
+and the early works still support the joint gloss.
 
-This necessary condition suffices. Let $R$ collect the sets of
-positive observations requiring the conclusion and $F$ those where
+The [test for shared permissions](#when-do-shared-permissions-force-a-clash)
+starts with a given stock of inferences. Here we can rule out
+**any uniform monotone inference** from the five positive observations
+to divine reference in the later works alone. Whatever combination
+suffices in a later work is also present in each early one.
+Monotonicity means that adding the two observations about union
+cannot undo the inference.
+
+In general, each work requiring the gloss must supply some observation
+missing from each work where we withhold it. The observation can
+vary with the pair. This condition also suffices. Let $R$ collect
+the sets of positive observations requiring the conclusion and $F$ those where
 we withhold it. Provided no $r\in R$ is contained in any $f\in F$
 (equality included), accept $X$ exactly when it contains some
 $r\in R$. This rule accepts every required set and all its extensions,
 as any solution must, and accepts no forbidden set.
 
-Here even **one** missing later gloss defeats recovery. Its three
-observations occur in each early work, so any such inference supplies
-both early rivals. A reader might instead appeal to the absence of
+Even if we accept one later gloss independently, the same obstacle
+remains for the other. A reader might appeal to the absence of
 the joint gloss in the later records. But adding evidence for union
 could then undo the inference. Counting an `OPEN` answer as a positive
 exclusion would manufacture a distinguishing premise from silence
@@ -1325,14 +1329,12 @@ that Maximus endorsed the inference.
 
 ### Can two readings coincide in each text but differ under every common policy?
 
-A summary can also hide a change of convention between texts,
-even when neither passage supplies a denial.
-In the [procession study](../studies/13-procession.md) two
-propositions about the Spirit’s origin are easily run together.
-One counts a single principle, or source, relative to the Spirit.
-The other identifies Father and Son together as that origin.
-Can a reader make the two propositions receive the same answer
-in each text?
+The [study of procession](../studies/13-procession.md) distinguishes
+two claims about the Spirit’s origin. One counts a single principle,
+or source, relative to the Spirit. The other identifies Father and
+Son together as that origin. Neither Augustine nor the Quicumque
+denies either claim in the passages we consider. Can we give the
+two claims the same verdict in each text under a single policy?
 
 A narrow reading of Augustine keeps the count while withholding
 the identification drawn from the surrounding argument. In the
@@ -1350,13 +1352,9 @@ the seven registered phrases.
 | Augustine, *unum principium* | Count supported, joint origin open | Both supported |
 | Quicumque, *a Patre et Filio* | Both open | Joint origin supported, count open |
 
-Each row permits a tie, but the ties have opposite grounds. Augustine
-supports both propositions on the collective reading, whereas the
-creed leaves both open on the narrow reading. An editor free to
-switch policies between texts can thus make the propositions
-indistinguishable on each text. No column permits both ties. If we
-read both passages under the narrow policy, Augustine distinguishes
-the propositions. Under the collective policy the creed does.
+The two claims coincide in Augustine only if we read him collectively
+and in the creed only if we read it narrowly. An editor can make
+them indistinguishable in both texts only by switching policies.
 
 Requiring one policy is itself an editorial hypothesis. The passages
 need share neither author nor genre. The comparison instantiates the
