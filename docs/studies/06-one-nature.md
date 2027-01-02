@@ -1,26 +1,26 @@
 # Constantinople II · What does “one” rule out?
 
-In the local account of Anathema 8, a speaker starts from
-“one incarnate nature” and concludes that Christ’s divinity and
-humanity form a compound substance. Does the Second Council of
-Constantinople (553) condemn the formula itself? A speaker might
-use those words simply to rule out a division of Christ into two
+In the local account of the Second Council of Constantinople (553),
+a speaker in Anathema 8 starts from “one incarnate nature” and
+concludes that Christ’s divinity and humanity form a compound
+substance. Does the council condemn the formula itself? A speaker
+might use those words simply to rule out a division of Christ into two
 individuals, one who acts as God and another who acts as man,
 while still distinguishing Christ’s divinity from his humanity.
 
-In [two successive exchanges](../../sources/06-one-nature/dialogue.txt#L4-L7)
-A and B put the same words to the council. A hears in “one” a
-union without division or loss of distinction. B hears
-[fusion](../glossary/theology.md#fusion), a blending that effaces
-the distinction. On the editors’ reading, the council’s rejection
-of fusion answers B’s question outright. It gives A only part of
-an argument.
+Two readers in a modern dialogue, A and B, put the same words
+to the council in [two successive exchanges](../../sources/06-one-nature/dialogue.txt#L4-L7).
+A hears in “one” a union without division or loss of
+distinction. B hears [fusion](../glossary/theology.md#fusion), a
+blending that effaces the distinction. On the editors’ reading,
+the council rules out fusion. That answers B’s question outright.
+A still needs evidence that the council affirms the union and
+rules out division.
 
-Even if A can establish that union, a third reader, C, could
-accept the whole argument and still object to the wording.
-If *one* tells us how many natures we can distinguish in Christ,
-**one nature excludes two**. To answer C we need to know what
-the council counts.
+A third reader, C, could grant A all three premises and still
+object to the wording. If *one* tells us how many natures we can
+distinguish in Christ, **one nature excludes two**. To answer C
+we need to know what the council counts.
 
 <a id="start-with-the-evidence"></a>
 
@@ -28,10 +28,12 @@ the council counts.
 
 The [local account of Constantinople II, 553](../../sources/06-one-nature/README.md#L3-L11)
 pairs two condemnations, [anathemas 7 and 8](https://www.papalencyclicals.net/councils/ecum05.htm).
-Where the speaker in **8** appeals to “one incarnate nature” to
-justify compounding divinity and humanity, the speaker in **7**
-uses the distinction of natures to divide Christ into separate
-subsistences. If the council objects in each case to the inference,
+Do they tell us whether we may speak of one nature in Christ or
+of two? The speaker in **8** appeals to “one incarnate nature” to
+justify compounding Christ’s divinity and humanity. The speaker
+in **7** uses the distinction of natures to divide Christ into
+separate subsistences, each a subject in its own right.
+If the council objects in each case to the inference,
 we can stop short of both conclusions. We can distinguish the
 natures without dividing Christ and affirm their union without
 compounding them.
@@ -42,14 +44,14 @@ To cite 8 as the council’s own affirmation of union we would
 need to see how it introduces and qualifies the formula. For 7–8
 we have only the summary. The [catalog](../../sources/catalog.json)
 gives neither transcription nor gloss for Constantinople II, called
-`553` in the dialogue. The English questions belong to the dialogue.
-The external links identify editions cited in the local records,
-which alone were consulted here.
+`553` in the dialogue. The English questions belong to the
+modern readers. We consulted only the local records. The external
+links identify the editions they cite.
 
-At Chalcedon we can see both dangers addressed in the very
-clause that tells us how many natures to distinguish.
-The catalog entry [chalcedon-natures](../../sources/catalog.json#L156-L174)
-records **451**, Chalcedon, Definition, **Final confession, four adverbs**
+For comparison, the earlier Council of Chalcedon addresses both
+dangers in the very clause that tells us how many natures to
+distinguish. The catalog entry [chalcedon-natures](../../sources/catalog.json#L156-L174)
+gives the Greek of Chalcedon’s Definition (**451**), **Final confession, four adverbs**
 ([Early Church Texts · Greek text](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml)).
 
 > ἐν δύο φύσεσιν ἀσυγχύτως ἀτρέπτως, ἀδιαιρέτως, ἀχωρίστως γνωριζόμενον
@@ -74,8 +76,8 @@ either blending them or dividing Christ. Since the dialogue leaves
 In Casaubon a *direct grant* is a claim the editors take from a
 passage before drawing any further conclusions. The
 [editorial mapping](../../sources/06-one-nature/case.json#L4-L34)
-of `553` puts the two exclusions in different groups of anathemas.
-Each group also supplies a count.
+of `553` assigns the denial of division and the denial of fusion
+to different groups of anathemas. Each group also supplies a count.
 
 | Locator | Direct grants used here |
 | --- | --- |
@@ -145,9 +147,10 @@ command starts a [dialogue](../dialogues/README.md). Each block
 begins without documents, commitments, or readings. Comments give
 the expected results.
 
-The first ten moves reproduce lines 2–11 of case 06. Keeping `553`
-available to everyone, the last four vary the wording and ask
-directly about division.
+The first ten moves reproduce lines 2–11 of case 06. The last
+four ask whether adding or dropping *incarnate* changes any
+answer and whether the council rules out division. All three
+readers keep `553` throughout.
 
 ```text
 use 553
@@ -176,8 +179,9 @@ free to reject the claim it tests. B has yet to assert fusion.
 ### What changes if B’s question becomes a commitment?
 
 In the [counterpositions study](11-counterpositions.md#index-by-signed-objection)
-a hypothetical speaker called Mixture asserts what B merely asks about.
-The first three moves retain [line 8](../../sources/11-counterpositions/dialogue.txt#L8)
+a hypothetical speaker called Mixture asserts the fusion that
+B merely asks about. The speaker called Second takes the council’s
+premises from `553`. The first three moves retain [line 8](../../sources/11-counterpositions/dialogue.txt#L8)
 and [lines 33 and 35](../../sources/11-counterpositions/dialogue.txt#L33-L35)
 of case 11. A fourth move asks whether A’s proof survives when the
 pool contains both the assertion and the denial of fusion.
@@ -198,9 +202,11 @@ to use. We cannot infer that the two speakers independently agree.
 
 ### What changes when T denies fusion?
 
-Since `553` would supply the denial at once, T begins a fresh
-session without the document. Three hypothetical local commitments
-let T ask all three questions before adding `!fusion`.
+To see which answers depend on the denial of fusion, we give a
+new reader, T, just three commitments. T affirms union, denies
+division, and counts two natures. We leave out `553`, which would
+supply the denial of fusion at once. T asks each reader’s question
+before and after adding `!fusion`.
 
 ```dialogue
 T + union
@@ -225,19 +231,21 @@ while the affirmation it qualifies comes from 4–5.
 
 ## Which argument can the council share?
 
-How much of the council must A cite to make that argument?
-[Chalcedon, final confession](../../sources/05-chalcedon/case.json)
-(`451`) and [Cairo, §§4–5](../../sources/07-wills/case.json) (`2014`)
-each supply all three premises in one place. If we require the
-same of `553`, neither comparison yields agreement on `united`.
-Only by combining 4–5 with 7–8 can A give the same proof from
-the council as from each partner.
+Can A cite a single passage of Constantinople II for union
+without fusion or division? The [final confession at Chalcedon](../../sources/05-chalcedon/case.json)
+(`451`) and the Anglican–Oriental Orthodox statement at
+[Cairo, §§4–5](../../sources/07-wills/case.json) (`2014`)
+each supply all three premises in one place. If we require
+the same of `553`, neither comparison yields agreement on `united`. Only by combining 4–5 with 7–8 can A give
+the same proof from the council as from each partner.
 
 The [supplier theorem](../research/theory.md#one-theorem-about-all-selections)
-explains why the unit of reading matters. If we treat each passage
-as a witness, every premise of A’s rule has a witness that supplies
-it yet cannot establish the conclusion. Together those witnesses
-supply everything the rule requires.
+explains why the unit of reading matters. For each rule we look
+for a premise such that every witness supplying it can also
+establish the conclusion. A’s rule fails this test when we take each passage
+as a witness. Anathemas 4–5 supply union and the denial of division,
+and 7–8 supply the denial of fusion. Neither passage establishes
+`united` alone.
 
 But if the [account of 7](../../sources/06-one-nature/README.md)
 describes the council rejecting division, why look elsewhere for
@@ -275,18 +283,18 @@ the Word, the Son of God, in his humanity. Taking the Word’s
 divinity from 10, A can use the [rule for the title](../../casaubon/corpus.py#L76-L77)
 to explain the name by identifying the person Mary bore.
 
-The [Catholic–Assyrian declaration of 1994, “Union and Marian titles”](../../sources/04-ephesus/case.json#L37-L49)
+Two witnesses agree on the title if each reaches it independently.
+They share a proof if the same minimal set of direct grants
+suffices in each. The [Catholic–Assyrian declaration of 1994, “Union and Marian titles”](../../sources/04-ephesus/case.json#L37-L49)
 supplies both reasons as well as the title itself. A list of the
 [largest groups sharing a proof](../research/agreement-topology.md#which-proofs-travel-together)
-would hide this second argument because the pair already belongs
-to a larger group that grants the title directly.
+would hide the argument from birth and divinity because the pair
+already belongs to a larger group that grants the title directly.
 
 The [comparison of passages](../../tests/test_warrant_scope_553.py) keeps the
-other 21 documents separate. Two witnesses agree if each reaches
-the conclusion independently. They share a proof if the same
-minimal set of direct grants suffices in each. Each row shows what
-combining the passages of `553` adds to reading them singly.
-In the second row both readings omit 6.
+other 21 documents separate. We first read each of the six passages
+of `553` on its own, then ask what we gain by reading them together.
+In the second row we omit 6 from both readings.
 
 | Passages of 553 | New agreements on the title | Partners sharing a new proof |
 | --- | --- | --- |
@@ -296,9 +304,10 @@ In the second row both readings omit 6.
 Without 6 the council needs both 2–3 and 10 to establish the
 title. Of the five witnesses who agree on the title, only `1994`
 grants both premises directly. [Ephesus](../../sources/04-ephesus/case.json)
-and Chalcedon, for instance, must first identify Mary’s child
-with the Word to establish his birth. They reach the same last
-step from different starting points.
+(`431`) and Chalcedon, for instance, start from the birth of
+Mary’s child. To infer that Mary bore the Word, they must first
+identify her child with the Word. They reach the same last step
+from different starting points.
 
 With the passages together, we can now ask which witnesses lose
 a shared proof when we withdraw the title at 6. Of the
@@ -308,7 +317,9 @@ every affirmation and denial derivable as before. All 21 comparisons
 of conclusions therefore stay fixed. To see who loses a shared
 argument, the [test for a fixed witness](../research/theory.md#when-is-a-particular-comparison-safe)
 directs us to the three witnesses that grant the title directly.
-Can they recover it from the premises they still share with `553`?
+Can Gregory of Nazianzus’s Letter 101 (`Gregory101`), Constantinople III
+(`681`), and the declaration of 1994 recover it from the
+premises they still share with `553`?
 
 | Witness | Mary bore the Word in his humanity | The Word is God | Title from remaining common premises |
 | --- | --- | --- | --- |
@@ -345,13 +356,18 @@ passage still establish the suffering?
 
 ## Does the minimum depend on crucifixion?
 
-The answer matters when we choose witnesses to distinguish rival
-readings. Across seven disputed phrases there are eleven pairs of
-senses to tell apart. For each pair we need at least one witness
-that gives different answers when read on its own. Only two pairs
-of witnesses suffice on the registered readings. Both depend on
-`553` for the distinction between suffering in Christ’s humanity
-and suffering in his divinity.
+One reason to look for independent evidence of suffering comes
+from the two readings of *God suffered*. The crucifixion in the
+flesh gives us grounds to affirm that the Word suffered in his
+humanity. The council’s fragment leaves open whether he suffered
+in his divinity.
+
+How few witnesses would let us tell all the rival readings apart?
+Across seven disputed phrases there are eleven pairs of senses.
+For each pair we need at least one witness that gives different
+answers to the two readings when we consult it on its own. Only
+two pairs of witnesses suffice on the registered readings. Both
+rely on `553` to distinguish the two readings of suffering.
 
 When we [withhold one grant at a time](../research/observations.md#the-clause-that-changes-the-minimum)
 from `553`, only the loss of the crucifixion costs us that distinction
@@ -364,9 +380,11 @@ leaving divine suffering open.
 
 For [Constantinople II, anathema 10](https://www.papalencyclicals.net/councils/ecum05.htm),
 the [case file](../../sources/06-one-nature/case.json#L31-L34) assigns
-`crucified(word,human)` and `god(word)`. In the parallel edition’s
-English extract E11, the relative clause places the crucifixion
-in the flesh and the main clause calls Jesus Christ true God.
+the Word both crucifixion in the flesh (`crucified(word,human)`)
+and divinity (`god(word)`). In the parallel edition’s English
+extract E11 from New Advent, the relative clause places the
+crucifixion in the flesh and the main clause calls Jesus Christ
+true God.
 To credit the council with both claims about the Word, we must
 identify Jesus Christ with the Word and take the confession as
 the council’s own. The accompanying note says that the council
@@ -391,12 +409,14 @@ The extract from 10 gives us only part of the canon. None of the
 24 [catalog records](../../sources/catalog.json) belongs to `553`,
 and neither the [two texts of John](../../sources/_texts/README.md)
 nor the 13 [First1KGreek editions](../../sources/_texts/first1k/editions.json)
-supply an edition of the council. Cyril offers a comparison where
-we can inspect the grammar of both claims together.
+supply an edition of the council.
 
 ### A separate control from Cyril
 
-The entry [cyril-cross](../../sources/catalog.json#L125-L140)
+What would independent evidence for suffering look like?
+In the confession Cyril of Alexandria requires, we can inspect
+the grammar of the claims about suffering and crucifixion side
+by side. The entry [cyril-cross](../../sources/catalog.json#L125-L140)
 belongs to `Cyril12`, Cyril of Alexandria, *Twelve Anathemas*,
 Anathema 12, object of the required confession
 ([Early Church Texts · Greek text](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)).
@@ -427,10 +447,12 @@ turns on whom we take to have endured the sufferings.
 
 ### Which difference must a witness preserve?
 
-In the [original exchange](../../sources/06-one-nature/dialogue.txt#L2-L15)
-the proof of suffering depends on crucifixion. Lines 12–14 give
-SUPPORTED for the Word’s crucifixion and hence, by `cross`, SUPPORTED
-for his suffering, while the Father’s suffering remains OPEN.
+To distinguish suffering in humanity from suffering in divinity
+we must keep the Word as subject. The [original exchange](../../sources/06-one-nature/dialogue.txt#L2-L15)
+changes the subject instead. In lines 12–14 A asks about the
+Word’s crucifixion in the flesh (SUPPORTED), infers his suffering
+in the flesh by `cross` (SUPPORTED), and asks whether the Father
+suffered in the flesh (OPEN).
 The middle result survives a reduction to lines 2 and 13. Starting
 with no grants or readings, A needs only the shared document with
 all 15 grants. A’s private reading of nature plays no part.
@@ -481,7 +503,8 @@ reader chose as two affirmations do. Either tie costs us both
 The only partners for `553` are `681` and `2014`. Neither can
 distinguish the readings of suffering. Since no witness gains a distinction,
 no new pair can take their place. Three witnesses still suffice,
-as the selection `362`, `451`, `681` shows.
+as we see from the Alexandrian synod (`362`), Chalcedon (`451`),
+and Constantinople III (`681`).
 
 Narrow and Child preserve the distinction by different routes,
 one directly and one through the identity of the child. In both,
@@ -499,8 +522,8 @@ This counting consequence of [coverage](../../agda/Observations.agda)
 is independent of the [theorem on pooled closure](../research/theory.md#one-theorem-about-all-selections).
 We never combine the witnesses’ premises here.
 
-The 33 successful triples in each tied row need work only for
-that row. The single omissions study asks more of its 28 triples.
+We counted the 33 successful triples for each tied row separately.
+The earlier study of single omissions asks more of its 28 triples.
 Each must work for the registered mapping and for every single
 omission from `553`.
 
@@ -522,11 +545,14 @@ python3.12 -B -m unittest tests.test_foundations_cross
 
 ## What does Athanasius count?
 
-Knowing whom a writer is speaking about matters just as much
-when we return to C’s objection. In *Against the Arians* III we
-have the wording both of a saying Athanasius quotes and of his
-own explanation. We can follow *one* from the saying to an
-explicit count of one nature. Whose nature is it?
+In our dialogue about Constantinople II, the reader C takes
+*one nature* to count the natures distinguishable in the incarnate
+Christ. On that reading one excludes two. What evidence would
+justify attributing such a count to a writer?
+
+In *Against the Arians* III we can follow *one* from a saying
+Athanasius quotes to an explicit count of one nature in his own
+explanation. The question is whose nature he counts.
 
 In [`arians-3` §3](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L211-L214)
 the Son speaks in a quotation marked John 10:30 in the margin.
@@ -554,16 +580,19 @@ the sun shining in the radiance is one. The one nature, then, is
 the divine nature Father and Son share. C would need a count of
 the distinguishable natures of the incarnate Christ.
 
-Nor can A or B infer from the relation of begetter to begotten
-how divinity and humanity are related, whether united without loss
-of distinction (`union`) or mixed (`fusion`). All three readings
-belong to the modern dialogue about `553`. The analogy establishes
-no historical influence on the council.
+The other two readers in the dialogue, A and B, ask how Christ’s
+divinity and humanity are related. The relation of begetter to
+begotten tells us neither that the natures are united without loss
+of distinction (A’s reading, `union`) nor that they are mixed
+(B’s reading, `fusion`). All three readings belong to the modern
+dialogue about `553`. The analogy establishes no historical influence
+on the council.
 
 ### Which extra premise would exclude two?
 
-To isolate the step C would have to take, a trial reader R
-tentatively renders the relation in §3 as `sameessence(word,father)`.
+To see whether sharing an essence excludes two natures in Christ,
+a trial reader R takes the Son to be the Word and tentatively
+renders the relation in §3 as `sameessence(word,father)`.
 The rendering retains both names while leaving the manner of
 generation unspecified. R begins a fresh [dialogue](../dialogues/README.md)
 without documents, commitments, or readings. The
@@ -642,8 +671,9 @@ python3.12 -B -m casaubon.patristics arians-3 4
 
 ## What the certificates establish
 
-Once we return to `553` alone, B and C again receive the same
-answer. The [certificates for Answers 52–54](../../agda/Sessions.agda#L691-L732)
+With Constantinople II (`553`) as their only source, B and C
+both receive OPPOSED. B asks about fusion, C about a count of
+one nature. The [certificates for Answers 52–54](../../agda/Sessions.agda#L691-L732)
 let us see which of the two objections depends on the very
 evidence A needs. In Answer 52, `proof-2` supplies the denial of
 fusion needed to derive `united`. In Answer 53 it directly opposes
