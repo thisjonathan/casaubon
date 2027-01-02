@@ -5,22 +5,26 @@ The second time it names the Son alongside him. If we were making an
 index of the Spirit’s origins, should we enter both names?
 
 The creed names the Father as the one from whom the Spirit proceeds.
-It names Father and Son together in speaking of worship. But even
-an accurate index of names can hide a parallel. A reader looking
-under the Father might miss an account in which the last member
-of a triad takes its origin from the middle one.
+It names Father and Son together in speaking of worship. Yet even
+an accurate index of names can hide a parallel. If we list Father,
+Son, and Spirit in that order, the last takes its origin from the
+first. In an imaginary triad the last might take its origin from
+the middle one.
 
-We’ll compare the creed with just such an imaginary triad. Each
-gives the last member an immediate source, though the source differs.
-We’ll first see how to record that relationship without losing
-either answer. Then we’ll ask how far we can shorten the record
-and still find our way back to the clause a reader marked.
+Both accounts give the last member an immediate source. How can
+we record that parallel without losing the difference between them?
+We’ll see why we need a fourth place for the pair of answers if
+we keep the three names fixed. Then we’ll ask how far we can
+shorten the record and still find our way back to the clause a
+reader marked.
 
 [Studies and tools](../studies/README.md) · [Reproduction](#reproduce-the-fourth-witness) · [Verification and scope](#verification-and-scope)
 
 ## From a clause to an arrow
 
-The local catalog attributes this passage to the creed of Constantinople I
+Whom does the creed of 381 name as the source of the Spirit’s
+procession? The local catalog attributes the passage to the creed
+of Constantinople I
 (`381`, [constantinople-spirit](../../sources/catalog.json#L79-L94), 381 column, Spirit clause).
 
 > τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον, τὸ σὺν πατρὶ καὶ υἱῷ συμπροσκυνούμενον
@@ -59,29 +63,33 @@ both links in the creed, is ours.
 
 ## Who can fill the blank?
 
-In $E(x,c)$ the letter $x$ marks a blank in “___ points directly to $c$.”
-A **witness** is a value that fills the blank truthfully. The fork
-offers $a$ (the Father), the chain $b$ (articulation). Keeping only
-shared named arrows leaves $a\to b$ and loses the fact that each
-diagram gives $c$ a source. Pooling the arrows gives $c$ two named
-sources. Neither diagram does that. The absence of an arrow from
-the Son to the Spirit in our fork supplies no signed denial in
-the dialogue.
+In our comparison of the creed of 381 with an imaginary chain,
+$c$ names the last member of each triad, the Spirit in the fork
+and enactment in the chain. What is the immediate source of $c$?
+
+We write $E(x,c)$ for “___ points directly to $c$.” A **witness**
+is a value of $x$ that fills the blank truthfully. The fork offers
+$a$ (the Father), the chain $b$ (articulation). The only named arrow
+they share is $a\to b$, from Father to Son in the fork and from
+source to articulation in the chain. Keeping only that arrow loses
+the fact that each diagram gives $c$ a source. Pooling the arrows
+gives $c$ two named sources. Neither diagram does that. The absence
+of an arrow from the Son to the Spirit in our fork gives us no
+grounds to say that the creed denies procession from the Son.
 
 We can keep both answers by pairing each vertex of the fork with
 each vertex of the chain, in that order. In this **product** each
-name $i$ stands for $(i,i)$. In particular, $c$ stands for $(c,c)$,
-the Spirit paired with enactment. An arrow must work in both
-coordinates, so only $w=(a,b)$ points to $(c,c)$. This fourth vertex
-alongside the three named pairs records both answers without adding
-a person to the creed.
+name $i$ stands for $(i,i)$. An arrow between pairs must work in
+both coordinates, so only $w=(a,b)$ points to $(c,c)$. This fourth
+vertex alongside the three named pairs records both answers without
+adding a person to the creed.
 
 Now suppose a reader marks the Spirit’s procession as a parallel to
 the chain’s **first** step. Can we shorten the index and still tell
 which clause to cite? This time we know the source and want the
-recipient. The question “Where does $a$ point?” has only one answer
-in the chain, articulation. In the creed we could cite either the
-generation of the Son or the procession of the Spirit.
+recipient. To ask “Where does $a$ point?” we leave $y$ blank in $E(a,y)$.
+In the chain the only answer is articulation. In the creed we
+could cite either the generation of the Son or the procession of the Spirit.
 
 To shorten the index we use a **retraction**. It folds vertices
 together, sending arrows to arrows while fixing the names and every
@@ -118,8 +126,9 @@ even for the identity map on the product.
 
 ## Reproduce the fourth witness
 
-The two queries below use `381` alone to check whether the evidence
-for procession from the Father also establishes exclusivity.
+The first two queries check what follows from the creed of
+Constantinople I (`381`) alone. Does the clause on the Spirit’s
+procession name the Father as its sole source?
 
 Run the examples from the [repository root](../../README.md) with
 Python 3.10 or newer and the standard library. Replace `python3.12`
@@ -135,21 +144,33 @@ The second prints `OPEN`. Its `BLOCKED` line explains that `jointnotsole`
 could establish a denial of exclusivity given a premise of joint origin,
 which the clause lacks.
 
-Once we have drawn the arrows, how many pairs do we need to keep?
-The command `explore` computes a core for each of five comparisons.
-It uses diagrams defined in the program, so changing a source query
-leaves the diagrams untouched.
+To compare origins we draw a fork from the Father to the Son and
+the Spirit ($a\to b,a\to c$) and an imaginary chain from source
+through articulation to enactment ($a\to b\to c$). We pair each
+fork position with each chain position and draw an arrow between
+pairs exactly when both coordinates have one.
+
+How many of the nine pairs must we keep? For each of five comparisons,
+the command `explore` finds a smallest diagram we can fold onto
+while preserving the required relations and names (a core). The
+program defines the diagrams independently of the source queries.
 
 ```sh
 python3 -m casaubon explore
 ```
 
 Look for `Immediate, named` among the five cores. This run counts
-only direct arrows and fixes all three names. Of the nine pairs,
-four remain on the `V` line. On the `E` line, read `(a,b)→(c,c)`
+only direct arrows and fixes the three pairs $(a,a)$, $(b,b)$, and
+$(c,c)$ named $a$, $b$, and $c$. The `V` line also lists a fourth
+vertex $w=(a,b)$. On the `E` line, read `(a,b)→(c,c)`
 one coordinate at a time. The first entries give `a→c`, from the
 Father to the Spirit. The second give `b→c`, from articulation to
 enactment.
+
+The first two runs differ only in whether the names must stay fixed.
+The last three leave the names free but require pairs that differ
+in both positions to stay apart. In the last run an inward fork
+$a\to c\leftarrow b$ replaces the chain.
 
 | Arrow relation | Fixed names | Explicit apartness | Core size | Remaining pattern |
 | --- | --- | --- | --- | --- |
@@ -159,13 +180,10 @@ enactment.
 | Nonempty path | None | Yes | 3 | Outward fork |
 | Nonempty path, inward fork control | None | Yes | 9 | Full product |
 
-The first two runs differ only in whether the names must stay fixed.
-The last three leave the names free but require pairs that differ
-in both positions to stay apart.
-
-The printed core shows which arrows remain. To follow the reader’s
-mark we also need the map `retract` returned by `core(p)`. The example
-reproduces the [counts of sources and recipients](#who-can-fill-the-blank)
+Suppose a reader marks the Spirit’s procession as a parallel to
+the first step of the chain. The marked arrow ends at $(c,b)$.
+To see where that pair went, we need the map `retract` returned
+by `core(p)`. The example reproduces the [counts of sources and recipients](#who-can-fill-the-blank)
 by counting arrows into $c$ and out of $a$ with names fixed. The
 final assertion checks that the fold sent $(c,b)$ to $(b,b)$.
 
@@ -209,7 +227,8 @@ to any retained vertex. This gives a retraction onto $a\to b$ and
 $w\to c$.
 
 **Why four are necessary.** Merging two names would add an equality
-absent from both inputs. Yet $\exists x\,E(x,c)$ (“someone points to
+absent from both inputs. Yet with $E$ denoting a direct arrow,
+$\exists x\,E(x,c)$ (“someone points to
 $c$”) must hold, and each named answer adds an arrow missing from
 at least one input. To record exactly the shared patterns we need
 a fourth vertex.
@@ -220,9 +239,10 @@ to the diagrams gives $a$ in the fork and $b$ in the chain.
 
 ## Which logic does the comparison preserve?
 
-So far each question about an arrow has had one blank. If we ask
-for several arrows at once, can we still trust the shorter index
-to tell us whether both diagrams have an answer?
+Does the same source point to both $b$ and $c$? In the fork it
+does, while in the chain the two arrows start at different vertices.
+When we ask for several arrows at once, can we trust the core of
+the product to tell us whether both diagrams have an answer?
 
 A finite **pattern** $Q$ asks us to satisfy a list of facts and
 equalities, giving the same answer wherever a blank recurs. Asking
@@ -238,7 +258,9 @@ while respecting sorts, names, and facts.
 
 ### The product remembers assignments
 
-Suppose $f$ and $g$ solve $Q$ in models $A$ and $B$ of the same
+Can we recover the values chosen for every blank in a pattern $Q$?
+Suppose $f$ and $g$ are two assignments satisfying all its facts and
+equalities, one in each of two models $A$ and $B$ with the same
 signature. The product $A\times B$ pairs values of like sort and
 corresponding constants. A fact holds exactly when both entries
 give facts, so $x\mapsto(f(x),g(x))$ solves $Q$ in the product.
@@ -259,12 +281,12 @@ of facts was proved.
 
 ### The core remembers existence
 
-A fold can change those choices, as it did for the reader who marked
-procession. But if we apply the same fold at every blank, repeated
-values stay equal and every fact still holds. So a solution in the
-finite product gives a solution in its core $K$. Conversely, every
-solution in $K$ already works in the product. Reading $Q\to K$ as
-“there is a solution in $K$,” we get
+Folding the finite product $A\times B$ onto its core $K$ can change
+which values fill the blanks in a pattern $Q$. But if we apply the
+same fold at every blank, repeated values stay equal and every fact
+still holds. So a solution in the product gives a solution in $K$.
+Conversely, every solution in $K$ already works in the product.
+Reading $Q\to K$ as “there is a solution in $K$,” we get
 
 $$
 Q\to K \quad\Longleftrightarrow\quad (Q\to A)\ \land\ (Q\to B),
@@ -322,10 +344,11 @@ model vertices. All rows must match the declared or inferred length.
 Declared arities must be nonnegative integers (booleans are rejected).
 The optional `names` dictionary maps constants to vertices.
 
-In the example below, `E` has no arrows in `a`, while `Ready` has
-no rows in `b`. The assertions check that the product and its core
-still distinguish a two-place relation from a zero-place one even
-when both tables are empty.
+A zero-place relation like `Ready` has just one possible row, the
+empty tuple `()`. In the example below, `E` has no arrows in `a`,
+while `Ready` has no rows in `b`. The assertions check that the
+product and its core still distinguish a two-place relation from a
+zero-place one even when both tables are empty.
 
 ```python
 from casaubon.explore import Model, core, product
@@ -338,8 +361,7 @@ assert p.arities == k.arities == {"E": 2, "Ready": 0}
 assert k.relations == {"E": set(), "Ready": set()}
 ```
 
-The only possible row of the nullary relation `Ready` is the empty
-tuple `()`. Its presence makes `Ready` true in `a`. The row is absent
+The presence of `()` makes `Ready` true in `a`. The row is absent
 in `b`, so `Ready` is false in the product. Its arity stays zero.
 
 An undeclared empty table has **unknown** arity and its key is
@@ -351,9 +373,11 @@ you need a fully specified signature.
 
 ## A disjunction breaks the construction
 
-The fourth witness lets us say that $c$ has a source without
+In the fork, $a$ points to $c$. In the chain, $b$ points to $c$.
+Pairing the two answers lets us say that $c$ has a source without
 naming one. Could our index also say that the source of $c$ is
-**either** $a$ **or** $b$? Both diagrams satisfy $E(a,c)\lor E(b,c)$.
+**either** $a$ **or** $b$? Writing $E$ for a direct arrow, we see
+that both diagrams satisfy $E(a,c)\lor E(b,c)$.
 But any ordinary model that says yes must include at least one of
 the two named arrows. Whichever it includes, it gains a fact missing
 from one diagram. Even for the two individual claims and their
@@ -367,11 +391,22 @@ without assuming a rule for gluing local observations.
 
 ## Change one assumption at a time
 
-How much of the four-vertex count depends on the names we chose?
-Without names or apartness, we can project onto the fork and fold
-its leaves together. The surviving arrow embeds back into the
-product as $(a,a)\to(b,b)$. It cannot shrink further since neither
-input has a loop.
+How much does fixing names cost us? We pair each vertex of the
+outward fork $a\to b,a\to c$ with each vertex of the chain
+$a\to b\to c$. In this product one pair points to another exactly
+when the first entries follow an arrow in the fork and the second
+entries follow an arrow in the chain.
+
+A fold sends arrows to arrows and fixes every vertex we keep.
+When the names require us to keep $(a,a)$, $(b,b)$, and $(c,c)$,
+the smallest diagram we can fold onto, the core, has four vertices.
+
+If we drop the names and require no vertices to stay apart, we
+can keep just the first entry of each pair. This projection
+preserves arrows and leaves us with the fork. Folding its two
+leaves together gives a single arrow, which embeds back
+into the product as $(a,a)\to(b,b)$. It cannot shrink further
+since neither input has a loop.
 
 We can also keep all three names and vary which positions they
 pair. The six alignments at the end of `explore` use `named=True`.
@@ -382,8 +417,10 @@ three, and four respectively. Exchanging the leaves repeats each
 result.
 
 The two fours hide a difference. Matching the root to the start
-requires two arrows. Matching it to the end isolates $(a,c)$, since
-the root has no incoming arrow and the end has no outgoing arrow.
+requires two arrows. In `abc`, $(a,a)$ points to $(b,b)$, but
+only $(a,b)$ points to the named pair $(c,c)$. Matching the
+root to the end isolates $(a,c)$, since the root has no incoming
+arrow and the end has no outgoing arrow.
 Pairing a leaf with the start reverses the difficulty. The leaf
 has no outgoing arrow and the start has no incoming arrow. We must
 keep both isolated names alongside one arrow. In the middle
@@ -421,8 +458,11 @@ assert edge in paths.relations["E"]
 assert edge not in closure(direct.relations["E"])
 ```
 
-The first assertion checks the last three sizes in the output.
-The next two show why **order matters**. With `reach=True` we count
+The first assertion checks the last three core sizes in `explore`.
+Allowing paths reduces nine vertices to three for the chain, but
+leaves all nine in the comparison with the inward fork.
+
+The next two assertions show why **order matters**. With `reach=True` we count
 nonempty paths before pairing arrows, so the fork’s one step from
 $a$ to $c$ can match two in the chain. In the product each step
 uses one arrow from each diagram. Closing the product afterwards
@@ -431,24 +471,28 @@ two-step walk.
 
 ### Why nine becomes three
 
-Why does adding one arrow to the chain let us discard six vertices?
-The new arrow lets us match the fork’s two branches to two arrows
-from the same source. With apartness and no names, the following
-criterion explains why that match suffices.
+The product of the fork $a\to b,a\to c$ and the chain
+$a\to b\to c$ has nine vertices, one for each pair of positions.
+One pair points to another exactly when both coordinates follow arrows.
+We fix no names, but require pairs that differ in both coordinates
+to stay apart. Why does counting the path from $a$ to $c$ in the
+chain as an arrow let us fold the product onto just three vertices?
 
 **Proposition.** Let $A,B$ be directed graphs with $n\ge 2$ vertices
-each, at least one edge each, no constants, and full apartness. The
-product core has size $n$ if a bijective edge-preserving map exists
-in either direction. Otherwise it has size $n^2$.
+each, at least one edge each, no constants, and full apartness
+(every two distinct vertices in each graph are apart). The smallest
+retract of their product, its core, has size $n$ if a bijective
+edge-preserving map exists in either direction. Otherwise it has size $n^2$.
 
 **Proof.** We arrange the pairs on an $n\times n$ board with a row
 for each vertex of $A$ and a column for each vertex of $B$. We’ll
 use apartness to determine how a map can move the cells, then use
 the edges to decide whether it can merge any of them.
 
-For an endomorphism of the product, each output coordinate colors
-the board with $n$ available colors. Cells in different rows and
-different columns must have different colors. A color class lies in
+Consider an endomorphism, a map of the product to itself preserving
+edges and apartness. Each output coordinate colors the board with
+$n$ available colors. Cells in different rows and different columns
+are apart, so they must have different colors. A color class lies in
 a single row or column. Indeed, if two cells of a color occupy
 different columns, they share a row, and every other cell of that
 color must lie in that row. Each class has at most $n$ cells. To
@@ -472,18 +516,25 @@ their images apart. All distinct vertices of the graph are apart,
 so none of its $n$ vertices can merge. The other direction is
 symmetric. $\square$
 
-The immediate chain has no branching vertex and the fork has no
-two-step walk, ruling out both bijections. After path closure the
-chain gains $a\to c$, so matching like letters carries both fork
-arrows into the chain. The inward fork still has no branching source,
-and the outward fork has no recipient with two sources. This explains
-why the control stays at nine.
+The fork and chain each have three vertices, two immediate arrows,
+full apartness, and no fixed names. The chain has no branching
+vertex and the fork has no two-step walk, ruling out both bijections.
+So we need all nine pairs. After path closure the chain gains
+$a\to c$, so matching like letters carries both fork arrows into
+the chain. The core now has three vertices.
+
+Replacing the chain with the inward fork $a\to c\leftarrow b$
+keeps the same hypotheses. Neither fork gains arrows from paths.
+The inward fork has no branching source, and the outward fork has
+no recipient with two sources. This explains why the control stays
+at nine.
 
 ## What did we forget about the source?
 
-The fourth vertex pairs two answers to a question about origin.
-Our arrows say nothing about essence. What would rule out a fourth
-**person** sharing the divine essence?
+The fourth vertex pairs the Father in the creed with articulation
+in the imaginary chain. Each gives the last member of its triad
+an origin. Our arrows say nothing about essence. What would rule
+out a fourth **person** sharing the divine essence?
 
 In [Trinity.agda](../../agda/Trinity.agda) a weak system assigns
 each person in $P$ a divine essence in $O$ by a map
@@ -512,16 +563,20 @@ category, since its unit would supply precisely that map.
 
 ### A source can have two participant positions
 
-Even if we fix the three persons, how many of them can take part
-in a single principle of procession? Florence speaks of Father and
-Son together as one principle. We can record both participants
-while counting the source once.
+How many persons can take part in a single principle of the Spirit’s
+procession? In *Laetentur caeli* (1439), the Council of Florence
+speaks of Father and Son together as one principle. We can record
+both participants while counting the source once.
 
-The closed profiles distinguish generation, procession, and making.
-For persons $F,S,H$ (Father, Son, Spirit), a source in
-$D(P)=P+(P\times P)$ can be single $s(x)$ or joint $j(x,y)$.
-The latter is one expression with two ordered places. Each profile
-admits exactly the facts of origin in its row.
+Let $P$ consist of the Father ($F$), the Son ($S$), and the Spirit
+($H$). We write $s(x)$ for a single source and $j(x,y)$ for a joint
+source, one expression with two ordered places. The set of possible
+sources is thus $D(P)=P+(P\times P)$.
+
+We distinguish generation, procession, and making. In the table
+we put the source first and the recipient second. Each profile is
+closed in the sense that it admits exactly the facts of origin in
+its row.
 
 | Profile | Generation | Procession |
 | --- | --- | --- |
@@ -530,14 +585,15 @@ admits exactly the facts of origin in its row.
 
 Both profiles exclude making the Son. Only the source of procession
 changes. Treating either row as exhaustive goes beyond the reading
-of `381` in the [Florence dialogue](../../sources/09-florence/README.md),
+of the creed of 381 (`381`) in the [Florence dialogue](../../sources/09-florence/README.md),
 where exclusivity remains open.
 
 #### Reproduce the profile check
 
-Agda checks whether a proof fits the claim written above it.
-Will the same proof work if we change only the model? First check
-the `sole` row against its own model. Put this in a fresh
+The `sole` profile gives the Father alone as the source of the
+Spirit’s procession. Will Agda accept the same proof if we change
+only the model to one with a joint source? First check the `sole`
+row against its own model. Put this in a fresh
 `agda/Trial.agda` and run `(cd agda && agda --no-libraries Trial.agda)`
 from the repository root.
 
@@ -558,12 +614,14 @@ model uses a joint one.
 
 #### A mixed witness
 
-The two rows disagree about who takes part in procession. Do they
-still agree that the Spirit has **some** source? As with the fork
-and chain, we can pair the answers. We give persons and sources
+One profile gives the Father alone, $s(F)$, as the source of the
+Spirit’s procession. The other gives Father and Son jointly,
+$j(F,S)$. How can we record their agreement that the Spirit has
+**some** source? To pair the answers we give persons and sources
 separate sorts and use relations to record how each source is
-constructed. Each row supplies just one source for the Spirit, so
-the product gives us exactly one pair.
+constructed. For a set of persons $P$, let $D(P)$ be the set of
+source expressions formed from them. Each profile supplies just
+one source for the Spirit, so the product gives us exactly one pair.
 
 $$
 u=(s(F),j(F,S))\in D(P)\times D(P).
@@ -588,8 +646,9 @@ attributing a will to the person who acts.
 
 The incarnational record fixes the Son as the one subject. It tags
 each will and operation with its nature, divine $d$ or human $h$.
-The first entries of $(d,u)$ and $(h,v)$ distinguish the two
-occurrences because the natures differ. For each kind of faculty
+For example, a divine will $u$ and a human will $v$ give us
+$(d,u)$ and $(h,v)$. The tags distinguish the two occurrences
+even before we compare the wills. For each kind of faculty
 we can map this dependent sum to a set of bearers. The identity keeps the
 two occurrences distinct, while a constant map to a singleton
 merges them. [Independence.agda](../../agda/Independence.agda)
@@ -606,12 +665,19 @@ one personal will to Christ while retaining both natural wills.
 
 ## Does the fourth witness yield a fourfold?
 
-In the core of the named fork and chain, four vertices survived.
-Do they play four different roles? We can apply the two tests from
-§7 of *Constructed Theophany* by counting an outgoing arrow as
-producing and an incoming one as receiving. With all vertices in
-view, the arrows $a\to b$ and $w\to c$ give us producers
-$Q_{10}=\{a,w\}$ and recipients $Q_{01}=\{b,c\}$.
+When we pair the fork $a\to b,a\to c$ with the chain $a\to b\to c$,
+we name each pair of like letters after the letter they share.
+An arrow between pairs must follow an arrow in each diagram.
+Folding the product as far as these names allow leaves four vertices.
+Alongside $a$, $b$, and $c$, this core keeps $w=(a,b)$, the pair of
+sources for $c$. Do these vertices play four different roles?
+
+We apply the two tests from §7 of *Constructed Theophany*. Does
+the vertex produce (an outgoing arrow) and does it receive (an
+incoming arrow)? The two digits in a role’s subscript record the
+answers in that order, with 1 for yes and 0 for no. With all
+vertices in view, the arrows $a\to b$ and $w\to c$ give us only
+two roles, producers $Q_{10}=\{a,w\}$ and recipients $Q_{01}=\{b,c\}$.
 
 Could the fold have hidden someone who does both? Such a vertex
 would sit in the middle of a two-step walk. Projecting the product
@@ -642,17 +708,21 @@ cover the rectangular boundary and the missing middle role.
 
 ## A different universal question
 
-Our shorter index could tell us that the Father had a recipient
-even after we lost the reader’s choice. Suppose instead that we
-want to reproduce **every response** of one system. Which origins
-can we then afford to treat as the same?
+An index of the creed of 381 can tell us that someone takes their
+origin from the Father even after we lose the reader’s choice
+between the Son and the Spirit. Suppose instead that we want to
+reproduce **every response** of one system. If the response depends
+on both an origin and a context, which origins can we afford to
+treat as the same?
 
 In the $\Lambda$-system of §8 of *Constructed Theophany*, fixing the
-ground gives the manifestation map $\mu\colon O\times C\to R$. It
-takes an origin and a context to a response state. For each origin
+ground fixes the sets of origins $O$, contexts $C$, and response
+states $R$. The manifestation map $\mu\colon O\times C\to R$ gives
+the response to each origin in each context. For each origin
 $o$ we can collect its responses in all contexts into a single
-function $\ell(o)$. Evaluating that function at $c$ gives the
-response in that context. These two steps form a processional chain.
+function $\ell(o)$ in the set $R^C$ of functions from $C$ to $R$.
+Evaluating that function at a context $c$ gives the response there.
+These two steps form a processional chain.
 
 $$
 O\xrightarrow{\ell}R^C\xrightarrow{\operatorname{ev}_c}R,
@@ -661,13 +731,15 @@ $$
 
 The intermediate role is the response law $\ell(o)$, obtained by
 currying $\mu$. A response state can in turn supply a list of
-vessels via $\sigma\colon R\to V^\ast$. Interpretation
-$\iota\colon R\times V^\ast\to R$ takes a state and such a list
-to a state. Neither map updates the origin. In a stochastic model
+vessels via $\sigma\colon R\to V^\ast$, where $V$ is the set of
+vessels. Interpretation $\iota\colon R\times V^\ast\to R$ takes a
+state and such a list to a state. Neither map updates the origin.
+In a stochastic model
 a law can return distributions, with sampling data needed to
 obtain a trajectory.
 
-For example, suppose $O=\{0,1\}^2$, $C=R=\{0,1\}$, and
+How much can we learn about an origin from its responses alone?
+Suppose $O=\{0,1\}^2$, $C=R=\{0,1\}$, and
 $\mu((x,y),c)=xc$. The response at $c=1$ reveals $x$, while
 $c=0$ always gives zero. Even the entire law hides $y$. An
 observer with access to the origin can inspect both coordinates.
@@ -679,7 +751,8 @@ with the image of $\ell$, since each class corresponds to one
 response law and every law in the image comes from an origin.
 
 Suppose we encode each origin by $e(o)$ and use a decoder $d$ to
-recover its response in any context. Every exact factorization
+recover its response in any context. Can two origins with different
+response laws share a code? Every exact factorization
 $\mu(o,c)=d(e(o),c)$ gives a unique surjection satisfying
 
 $$
@@ -700,7 +773,9 @@ cannot recover two different values of $y$.
 
 ## Verification and scope
 
-Agda checks the proposed maps and proofs for the models we supplied.
+Which parts of the comparison can we check by machine? Python
+searches for folds of the paired diagrams. Agda independently
+checks the proposed maps and proofs for the models we supplied.
 To check the formal proofs together, run the following from the
 repository root with Agda 2.6.4.3 and its built-ins.
 
@@ -708,7 +783,10 @@ repository root with Agda 2.6.4.3 and its built-ins.
 (cd agda && agda --no-libraries All.agda)
 ```
 
-[Comparisons.agda](../../agda/Comparisons.agda) supplies `Plain.two`,
+For the outward fork $a\to b,a\to c$ paired with the chain
+$a\to b\to c$, [Comparisons.agda](../../agda/Comparisons.agda)
+certifies the four core sizes under different requirements on
+names, apartness, and paths. It supplies `Plain.two`,
 `Named.four`, `Separated.nine`, and `Reachable.three` along with the
 disjunction and path-order counterexamples.
 [Nine.agda](../../agda/Nine.agda) proves injectivity in the nine-cell
@@ -717,20 +795,22 @@ example. [Patterns.agda](../../agda/Patterns.agda) supplies
 has room for the certified core on each sort.
 
 The general square-or-diagonal argument, disjunctions by supports,
-and the quotient in sets are paper proofs. Python searches
-independently of Agda.
+and the quotient in sets are paper proofs.
 
-Allowing paths let us reduce the comparison with the chain to
-three vertices. With the same apartness requirement, the inward
-fork still needed nine. And if we interpret a middle role as both
-producing and receiving, the outward fork rules it out even before
-we fold the product. To test a proposed common Form we therefore
-have to say which relations count and which interpretations we
-allow. The tests leave metaphysical priority undecided.
+When pairs differing in both coordinates must stay apart and names
+are free, counting paths in place of immediate arrows lets us reduce
+the comparison with the chain from nine vertices to three. Replacing
+the chain with the inward fork $a\to c\leftarrow b$ still requires
+nine. And if a middle role requires both an incoming and an outgoing
+arrow, the outward fork rules it out even before we fold the product.
+To test a proposed common Form we therefore have to say which
+relations count and which interpretations we allow. The tests leave
+metaphysical priority undecided.
 
-Back in the creed, the Son’s place beside the Father still belongs
+In the creed of 381, the Son’s place beside the Father still belongs
 to worship. A pair of answers can preserve a link of origin across
-diagrams. It cannot move the Son’s name into the preceding clause.
+diagrams. It cannot move the Son’s name into the preceding clause
+about the Spirit’s procession.
 
 ## Further reading
 
