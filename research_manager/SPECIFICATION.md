@@ -2,6 +2,10 @@
 
 Implementation brief for Codex · v1 · local macOS and Linux · Python 3.10+
 
+This document preserves the original assignment. The counts in §1 describe the
+starting checkout, and the milestones in §10 explain how the work was to be
+tested. The operator README describes the manager as it runs today.
+
 ## Assignment
 
 Build the manager in this repository. Start by reading the checkout, comparing it with §1 and running the existing tests. Record material differences. Implement the milestones in §10 in order, exercising each before continuing. Deliver working code, migrations, examples, tests and an operator README. Keep the existing mathematical and historical content unchanged. Do not start a paid or live research campaign during implementation. Use the fake worker for the complete demonstration.

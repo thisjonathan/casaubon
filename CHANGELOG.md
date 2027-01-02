@@ -1,9 +1,10 @@
 # Changelog
 
-This log records changes that affect how a reader interprets a case, reproduces
-a result or works with the repository. Entries under **Unreleased** describe
-the current branch. A new study or a stronger test need not change any of
-the canonical judgments.
+The entries under **Unreleased** describe changes on the current branch. They
+distinguish changes to the readings themselves from changes to the way we study
+and check them. For example, a new comparison may reveal that a judgment
+depends on an editorial choice even when all the reference judgments stay the
+same.
 
 ## Unreleased
 

@@ -1,11 +1,14 @@
 # John in Greek and Latin
 
-Gregory quotes the procession clause in [Oration 31, section 8](first1k/README.md).
-His argument gives a second context for reading John 15:26.
+What can we learn by reading a quotation in its original setting? In John 15:26
+the clause about procession occurs in a verse that also speaks of sending.
+Gregory quotes the clause in [Oration 31, section 8](first1k/README.md), where
+he asks whether the Spirit is a creature. The two contexts give a reader
+different reasons to look closely at the same words.
 
-Read the two local texts directly or search them from the repository root.
-Each file has one numbered record per line, including the Greek marker at 5:4.
-No server, download, database or installation is needed.
+Both local texts of John can be read directly or searched from the repository
+root without a server, download, database, or installation. Each file has one
+numbered record per line, including the Greek marker at 5:4.
 
 | Local text | Digital source and attribution | Presentation |
 | --- | --- | --- |

@@ -7,15 +7,17 @@ helps to know whether they disagree about the evidence or about
 what the question means. The phrase **“one will”** gives us a way
 to separate the two possibilities.
 
-One reader may be counting the faculties that belong to Christ’s
-natures, another the wills of the person who acts. To find out what
-turns on that choice, we can keep the text of the council of 681
-fixed while we vary the reading. Then, keeping the personal reading,
-we can ask what a different text contributes.
+For example, one reader may be counting natural faculties while another asks
+how many wills belong to the person who acts. We can isolate the effect of this
+choice by asking both readers to interpret the same text from the council of
+681. Once we know how far the council’s words take us, we can keep the personal
+reading and ask what a later text adds.
 
-The [language package](language/__init__.py) gives the two readings
-distinct names. The [interpreter](dialogue.py) uses those names
-to ask which of the two claims a passage supports.
+Here is how that comparison works in Python. The [language
+package](language/__init__.py) gives the two readings distinct names. The
+[interpreter](dialogue.py) uses those names to ask which claims a passage
+supports. The example runs from the project root with Python 3.10 or later and
+the standard library.
 
 ```python
 from casaubon.language import parse_claim, parse_phrase
@@ -34,12 +36,11 @@ assert status(council, str(personal)) == "open"
 assert status(close(["2014"]), str(personal)) == "supported"
 ```
 
-Both readings are well formed, but the council’s clauses count only
-natural faculties. They rule out a count of one on that reading and
-leave the personal count open. The Cairo agreement of 2014 supplies
-the personal count. The [study of the wills](../docs/studies/07-wills.md)
-explains why the distinction matters. The example runs from the project
-root with Python 3.10 or later and the standard library.
+Both readings are well formed, but the council’s clauses count only natural
+faculties. They rule out a count of one on that reading and leave the personal
+count open. The Cairo agreement of 2014 supplies the personal count. The [study
+of the wills](../docs/studies/07-wills.md) explains why the distinction
+matters.
 
 Sometimes the difficulty lies in deciding which statements we can
 read together. In the [Genesis study](../docs/history/divine-plurals.md#what-did-the-visitors-hear),

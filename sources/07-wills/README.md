@@ -2,9 +2,9 @@
 
 [Source index](../README.md) · [Source mapping](case.json) · [Transcript](dialogue.txt)
 
-At [Constantinople III (680–681)](https://www.papalencyclicals.net/councils/ecum06.htm), read the *Exposition of faith* immediately after its summary of the five previous synods. The council distinguishes two natural wills and two natural principles of activity. The human will follows the divine. Their agreement preserves their distinction.
+The *Exposition of faith* at [Constantinople III (680–681)](https://www.papalencyclicals.net/councils/ecum06.htm) distinguishes two natural wills and two natural principles of activity just after its summary of the five previous synods. The council says that Christ’s human will follows his divine will. The two wills remain distinct even where they agree.
 
-Now read the [Anglican–Oriental Orthodox Agreed Statement on Christology, Cairo revision (2014), §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5). Each nature has its own will and energy. The single acting subject has one personal will. The second source introduces a distinction that the selected council clauses leave open.
+How many wills would we attribute to the person who acts? The [Anglican–Oriental Orthodox Agreed Statement on Christology, Cairo revision (2014), §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5) gives each nature its own will and energy while attributing one personal will to the single acting subject. We can now ask two questions where the selected council clauses answer only one.
 
 | Reading | Formula | Evidence |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ statement.
 
 From this directory run `python3 ../../dialogue.py dialogue.txt`. From the repository root run `python3 -m casaubon run 07`.
 
-Watch the same question, `one will`. It starts **AMBIGUOUS**. A chooses the natural reading and gets **OPPOSED**. B chooses the personal reading and gets **OPEN**. Once B adds the 2014 text, B gets **SUPPORTED**. Importing the modern vocabulary into the council itself would obscure the change of evidence.
+The question `one will` starts out **AMBIGUOUS**. A asks about a natural will and gets **OPPOSED** because the council counts two. B asks about a personal will and gets **OPEN**. When B adds the 2014 text, the answer becomes **SUPPORTED**. Treating the modern distinction as part of the council’s own vocabulary would conceal which text supplied the answer.
 
 ## Try removing one witness
 

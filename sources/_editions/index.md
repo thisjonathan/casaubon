@@ -5,14 +5,16 @@ recounting a birth. Only later does it defend the title. A reader
 following a proof to the first passage could easily miss the reason
 the council gives in the second.
 
-The document key opens the local source note. The next link opens the
-group of premises in the [parallel reading](alternative.json), or the
-unchanged reference group for Chalcedon. A **grant** is a premise the
-editor accepts. Five grants already in the reference cases have a
-supplementary **warrant** explaining how the editor got from the words
-to the formula. Each E number opens the excerpt, its edition URL and
-a separate editorial paraphrase of the context. The [edition credits](README.md)
-identify the texts used in the packet. I consulted only the local records.
+The table lets us trace each premise, or **grant**, back to the words the
+editor took to warrant it. The document key opens the local source note. The
+next link locates the group of premises in the [parallel
+reading](alternative.json), or the unchanged reference group for Chalcedon. For
+five grants already in the reference cases a supplementary **warrant** explains
+how the editor got from the words to the formula.
+
+Each E number opens the excerpt, its edition URL, and a separate editorial
+paraphrase of the context. The [edition credits](README.md) identify the texts
+used in the packet. I consulted only the local records.
 
 | Source note | Passage group | Editorial decision | Excerpt and edition |
 | --- | --- | --- | --- |

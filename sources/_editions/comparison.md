@@ -6,14 +6,16 @@ it gives a reason for calling her that. If we cite only the argument,
 we lose a place where the council expects its hearers to recognize the
 title. If we cite the two passages interchangeably, we lose the argument.
 
-In this [parallel edition of v1](alternative.json) I count both uses,
-and I count the sufferings the council takes for granted when it asks
-who suffered. The same attention to what the words qualify leads me
-to withhold two judgments about suffering in Gregory and to record
-four exclusions in each of two later confessions. The [reference
-cases](../README.md) remain the control. Each entry here replaces one
-whole document for comparison only. Omitting an entry restores the
-reference reading. Chalcedon needs no replacement.
+In this [parallel edition of v1](alternative.json) I count both occurrences of
+the title. The distinction between what the council assumes and what it argues
+for also affects how I read its account of suffering. When the council asks
+*who* suffered, I take it to grant that someone did.
+
+Two further comparisons turn on how much the wording warrants. I withhold two
+judgments about suffering in Gregory and record four exclusions in each of two
+later confessions. The [reference cases](../README.md) remain the control. Each
+replacement covers a whole document, so we can recover the reference reading by
+omitting that entry. Chalcedon needs no replacement.
 
 Casaubon calls a claim we accept as a starting premise a *grant*.
 Recording how a phrase occurs and deciding whether it warrants a

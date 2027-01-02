@@ -14,15 +14,17 @@ stops before the following punctuation. The English glosses here are editorial.
 
 ## What can be compared
 
-The clauses in chapter 1 offer two ways to follow the subject across Greek and Latin.
-Compare the term for the Word in both clauses and the two different verbs. Identifying
-that subject with the term used in a council's argument is a separate editorial decision.
+In John 1:1 the Word *was* God. In 1:14 the Word *became* flesh. Following the
+subject through the two clauses lets us compare the change of verb in Greek and
+Latin. Identifying that subject with the term used in a council’s argument
+would require a further editorial decision.
 
-For 15:26, compare the existing Latin passage `john-spirit`. Keep the Greek passage
-separate from `John1526`, the key for a specific Latin reading in
-[case 13](../../sources/13-procession/README.md). The relative clause and the
-earlier statement about sending raise different questions. The selected words
-leave the proposed exclusivity and the number of principles to the interpreter.
+John 15:26 presents a different problem. The relative clause about procession
+and the earlier statement about sending raise different questions. We can
+compare the Greek clause with the existing Latin passage `john-spirit` while
+keeping it separate from `John1526`, the key for a specific Latin reading in
+[case 13](../../sources/13-procession/README.md). The selected words leave the
+proposed exclusivity and the number of principles to the interpreter.
 
 All five passages are for the catalog alone. No new signed grants, rules or
 document keys accompany these readings. A comparison of two editions cannot

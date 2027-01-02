@@ -2,7 +2,7 @@
 
 [Source index](../README.md) · [Source mapping](case.json) · [Transcript](dialogue.txt) · [Checked proof](../../agda/Conversation.agda)
 
-This is a constructed exercise. It isolates the argument for *Theotokos* in [Cyril’s second letter](https://www.papalencyclicals.net/councils/ecum03.htm), particularly the closing passage about the title. [Case 04](../04-ephesus/README.md) reads the historical documents. Here we distribute three premises between two speakers and give neither an authoritative text.
+The closing passage of [Cyril’s second letter](https://www.papalencyclicals.net/councils/ecum03.htm) gives an argument for calling Mary *Theotokos*. [Case 04](../04-ephesus/README.md) examines the historical documents. Here we ask what becomes of the argument if one speaker knows who gave birth to the child and the other knows who the child is. We distribute three premises between two invented speakers, giving neither an authoritative text.
 
 | Speaker | Grant | Role in the proof |
 | --- | --- | --- |
@@ -14,16 +14,18 @@ This is a constructed exercise. It isolates the argument for *Theotokos* in [Cyr
 
 From this directory run `python3 ../../dialogue.py dialogue.txt`. From the repository root run `python3 -m casaubon run 10`.
 
-Inside the supposition, both speakers individually get **OPEN** for the title. The pooled context gets **SUPPORTED**. A then denies the title. The pooled context now gets **BOTH** while the question about Mary bringing divinity into existence remains **OPEN**. After `pop`, the identity premise and the denial both disappear.
+A grants that Mary gave birth to the child in his humanity. B affirms the Word’s divinity. Neither speaker can establish the title until someone connects the child with the Word.
+
+Inside the supposition B supplies that identity. Each speaker still gets **OPEN** alone, but together they can now prove the title (**SUPPORTED**). When A denies the title, the pooled account supports both the title and its denial (**BOTH**). Whether Mary brought divinity into existence remains **OPEN**. After `pop`, the identity premise and the denial both disappear.
 
 ## Why this matters to the first study
 
-Write $C(G)$ for closure under the rules. Taking the intersection of two closures finds already shared claims. Pooling grants and *then* taking closure may even exceed their union.
+We write $C(G)$ for everything that follows from a set of premises $G$. If we compare the conclusions the two speakers reach separately, their intersection gives us the claims they already share. In this example even the union of their conclusions misses a claim they can establish by pooling their premises first.
 
 $$
 C(G_A) \cup C(G_B) \subsetneq C(G_A \cup G_B).
 $$
 
-The witness here is `theotokos(mary)`. The Agda terms `pooled` and `neither` prove the two sides of this example. The [product and core](../../docs/patterns/README.md) address a different problem, finding patterns that already have a realization in every input.
+One claim in the right-hand set alone is `theotokos(mary)`. The Agda terms `pooled` and `neither` prove the two sides of this example. The [product and core](../../docs/patterns/README.md) address a different problem, finding patterns that already have a realization in every input.
 
 **Try a variation.** Move B’s identity premise outside the supposition by inserting it just before `push`. The final pooled query now succeeds.

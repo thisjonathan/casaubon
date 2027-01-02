@@ -2,7 +2,7 @@
 
 [Source index](../README.md) · [Source mapping](case.json) · [Transcript](dialogue.txt)
 
-Compare the Spirit clause in [Constantinople I, *Exposition of the 150 fathers*](https://www.papalencyclicals.net/councils/ecum02.htm) with [Florence, *Laetentur caeli*, session 6, 6 July 1439](https://www.papalencyclicals.net/councils/ecum17.htm). In the latter, locate the discussion of the Greek and Latin accounts immediately before the definition of procession. The decree presents Father and Son as a single principle of the Spirit’s procession. It also discusses the formulation *through the Son*.
+The Spirit clause in [Constantinople I, *Exposition of the 150 fathers*](https://www.papalencyclicals.net/councils/ecum02.htm) names the Father. Does that wording exclude the Son? The question becomes more pressing when we read [Florence, *Laetentur caeli*, session 6, 6 July 1439](https://www.papalencyclicals.net/councils/ecum17.htm). Immediately before defining procession, the decree discusses the Greek and Latin accounts, including the formulation *through the Son*. It presents Father and Son as a single principle of the Spirit’s procession.
 
 | Expression | Formula | Origin |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Compare the Spirit clause in [Constantinople I, *Exposition of the 150 fathers*]
 | One principle | `count(principles,one)` | A separate premise of 1439 |
 | From the Father to the exclusion of the Son | `soleorigin(spirit,father)` | Temporary assumption in the transcript |
 
-The code uses an inclusive sense of *from*. This is a translation choice. The exercise leaves aside the full semantics of *through*, the authority to amend a creed and the later reception of the decree. The two speaker names designate readings of documents.
+For this comparison we translate *from* inclusively. This leaves us free to test what would change if a speaker added *alone*. Each speaker represents a reading of a document. The exercise leaves aside the full semantics of *through*, the authority to amend a creed, and the later reception of the decree.
 
 ## Run
 

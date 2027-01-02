@@ -1,6 +1,6 @@
 # Does naming two sources of procession count two principles?
 
-Read the three Latin excerpts together with their working glosses.
+The three Latin excerpts and their working glosses let us separate three questions. Whom does a text name? Does it describe Father and Son as acting together? How many principles of procession does it count?
 
 ```sh
 python3 -m casaubon catalog --case 13
@@ -18,11 +18,11 @@ From this directory run `python3 ../../dialogue.py dialogue.txt`.
 ## Check the difference
 
 Compare `python3 -m casaubon source Quicumque 'proceeds(spirit,word)'` with
-`python3 -m casaubon source Augustine5 'proceeds(spirit,word)'`.
-The creed supplies the claim directly. Augustine's mapping supplies the premise
-for a rule. Try asking both about `count(principles,two)`. The answers are
-**OPEN** and **OPPOSED**. The trial count inside the supposition belongs to
-speaker Q alone. Pooling produces **BOTH** until the supposition ends.
+`python3 -m casaubon source Augustine5 'proceeds(spirit,word)'`. The creed supplies the claim
+directly. In Augustine’s case we reach it by applying `jointson` to the premise about joint origin. Do
+both texts also rule out two principles? Asking about `count(principles,two)` gives **OPEN** for the
+creed and **OPPOSED** for Augustine. In the transcript, only speaker Q adopts the trial count of
+two. Pooling that premise with Augustine’s account produces **BOTH** until the supposition ends.
 
 [Case 09](../09-florence/README.md) offers another collective reading. Matching
 formal consequences leave questions of textual dependence and reception open.

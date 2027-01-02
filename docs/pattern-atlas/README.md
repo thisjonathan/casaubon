@@ -1,15 +1,15 @@
 # Trace the fourth witness
 
-The creed of 381 says that the Spirit proceeds from the Father and
-that the Son is begotten of the Father. If we draw an arrow from
-the Father to each, we get a fork. We have chosen to use the same
-kind of arrow for procession and generation.
+The creed of 381 says that the Spirit proceeds from the Father and that the Son
+is begotten of the Father. For this comparison we set aside the difference
+between procession and generation. We draw one arrow from the Father to the
+Spirit and another from the Father to the Son. The two arrows form a fork.
 
-Suppose we want to compare the Spirit’s origin with the last step
-of an imagined chain. We give both destinations the name `c`. Does
-the parallel extend to the source? In the atlas we can trace both
-arrows in one picture and see what it would take for the two
-sources to share a name.
+What does that fork have in common with a chain of three positions? We can
+begin by matching the Spirit with the end of the chain and giving both the name
+`c`. Each has an arrow pointing to it. If we follow the arrows back one step,
+can we still match the positions by name? The atlas lets us trace the two
+arrows together.
 
 Choose a new filename in an existing directory on a filesystem that
 supports hard links. From the repository root, run

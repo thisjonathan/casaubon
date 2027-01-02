@@ -2,19 +2,28 @@
 
 ## M1 · Offline vertical slice
 
-Read the brief, root, source, dialogue, pattern and Agda guides, Makefile, packaging allowlist,
-case transcripts and existing tests. At 95f1893 there are 12 cases, 137 answer declarations in
-Sessions.agda and 23 Python test methods. The checkout lacks the casaubon/ Python package.
-Both python3 -m unittest -v and python3.12 -m unittest -v fail importing three modules.
-make test and python3 -m casaubon run all --quiet fail with No module named casaubon.
-Those declaration counts are not a successful replay. No baseline files have been replaced.
-The brief is untracked and remains outside the implementation commits.
+This journal records what each milestone established at the time. The initial
+review covered the brief, the root, source, dialogue, pattern, and Agda guides,
+the Makefile, the packaging allowlist, the case transcripts, and the existing
+tests.
 
-The default Python is 3.9.6. Python 3.12 is available. codex --version reports 0.172.0.
-Inspected codex exec --help and codex --help locally. tmux is installed, Agda absent.
-No manager harness existed. Built isolated Git fixtures, a fake process, private WAL state,
-campaign validation, worktree creation, packets and terminal decisions. Reproduce with
-python3 -m unittest discover -s research_manager/tests -v (2 passed). No live inference.
+At `95f1893` the checkout contained 12 cases, 137 answer declarations in
+`Sessions.agda`, and 23 Python test methods. Those counts alone could not
+establish a successful replay. The checkout lacked the `casaubon/` Python
+package. Both `python3 -m unittest -v` and `python3.12 -m unittest -v` failed
+to import three modules. `make test` and `python3 -m casaubon run all --quiet`
+failed with `No module named casaubon`. The implementation left those baseline
+files in place and the untracked brief outside the commits.
+
+The default Python was 3.9.6, with Python 3.12 also available. `codex
+--version` reported 0.172.0. The initial checks included `codex exec --help`
+and `codex --help`. The machine had tmux and lacked Agda.
+
+With no existing manager harness, the first milestone used isolated Git
+fixtures and a fake process to exercise private WAL state, campaign validation,
+worktree creation, packets, and terminal decisions. Both tests passed with
+`python3 -m unittest discover -s research_manager/tests -v` without live
+inference.
 
 ## M2 · Scheduling and recovery
 

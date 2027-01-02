@@ -2,6 +2,11 @@
 
 [Original implementation brief](SPECIFICATION.md) · [Synthesis and historical criticism](#synthesis-and-historical-criticism)
 
+The research manager divides an investigation into tasks and gives each result
+to an independent critic. If one task needs a decision, unrelated work can
+continue. The commands below show how to follow a campaign called
+`catalog-continuation`. For another campaign, substitute its ID.
+
 | Question | Where to look |
 | --- | --- |
 | What is running now? | `./rmgr monitor catalog-continuation --once` shows active jobs, local checks and the remaining budget. |
@@ -9,14 +14,18 @@
 | What has landed? | `./rmgr summary catalog-continuation` lists integrations, new findings and outstanding reviews from the latest run. |
 | How do longer inquiries fit in? | [Open research questions](#open-research-questions) explains how new studies share the campaign budget. |
 
-This local review queue supports trusted Git repositories on macOS and Linux. Use Python 3.10+
-and Git with worktree support. Only [browser tests](#offline-browser-tests) need an
-extra Python package. Run from the repository root with
-`python3 -m research_manager` or `./rmgr`. The launcher checks for a compatible
-Python and tries versioned executables if the system Python is too old.
-Use `export RMGR_PYTHON=python3.12` to pin an interpreter. An incompatible override
-stops before verification can change any packet. Starting a new campaign without
-selecting a worker uses the **offline fake**. The selected worker stays pinned on subsequent runs.
+The manager runs locally on macOS and Linux in a trusted Git repository. It
+requires Python 3.10+ and Git with worktree support. Only [browser
+tests](#offline-browser-tests) need an extra Python package.
+
+From the repository root, `python3 -m research_manager` and `./rmgr` run the
+same program. The launcher tries versioned Python executables if the system
+Python is too old. To pin an interpreter, use `export RMGR_PYTHON=python3.12`.
+An incompatible override stops before verification can change any packet.
+
+The first run also determines which worker the campaign will use on subsequent
+runs. If you make no selection, the manager uses the **offline fake**. That
+makes it possible to try the entire process in a disposable repository.
 
 ## Five minutes, entirely offline
 
@@ -599,13 +608,17 @@ run command again to dispatch work. Fresh independent assignments with
 
 ## How a search advances
 
-The critic always records the strongest plausible objection. That commentary and
-`qualifications` describe the limits of a finding. For example, a change to global
-turn numbers can qualify a finding about solo verdicts without contradicting it.
-An untested sequence **inside** the declared search goes in `unresolved` and blocks
-acceptance even on a pass. A `challenge` or `inconclusive` verdict also blocks acceptance.
-Use `refuted` for a counterexample to the finding within its scope. This differs from
-an author refuting a hypothesis, which can itself be a reproducible finding.
+A critic can raise a serious question about the limits of a finding and still
+confirm the finding itself. The critic always records the strongest plausible
+objection. Together with `qualifications`, this explains where the finding
+might cease to apply. For instance, a change to global turn numbers may matter
+to a reader even when the finding concerns only one speaker’s verdicts.
+
+An untested sequence **inside** the declared search belongs in `unresolved` and
+blocks acceptance even on a pass. A `challenge` or `inconclusive` verdict also
+blocks acceptance. A critic uses `refuted` for a counterexample to the finding
+within its scope. An author who refutes a hypothesis, on the other hand, may
+have produced a reproducible finding.
 
 Automatic acceptance requires a research or experiment task, a pass, independent
 reproduction over the stated scope, observations covering the criteria, and no
@@ -892,12 +905,14 @@ These browser controls provide no OS-level network isolation.
 
 ## Morning review
 
-The human-readable `./rmgr inbox` groups implementation patches awaiting their
-initial checks by campaign. The group includes the IDs and a read-only preview
-command for those exact tasks. The monitor lists the count separately so that
-objections remain visible. A deferral, failed check or blocked merge keeps the
-individual task in view. Use `./rmgr inbox --json` or `./rmgr status` for the
-full task list. Grouping changes no packets or decisions.
+The first question in a morning review is which tasks need your judgment. The
+human-readable `./rmgr inbox` groups patches awaiting their initial checks by
+campaign. Each group lists the task IDs and a read-only preview command. The
+monitor counts these patches separately so objections remain visible.
+
+A deferral, failed check, or blocked merge keeps the individual task in view.
+Grouping changes no packets or decisions. For the full task list, use `./rmgr
+inbox --json` or `./rmgr status`.
 
 ```sh
 ./rmgr report wills

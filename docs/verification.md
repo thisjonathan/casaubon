@@ -1,19 +1,28 @@
 # Which check should I run?
 
-Start at the repository root or the unpacked `Casaubon/` directory. The
-Python checks use the standard library on Python 3.10+ (examples use 3.12).
+A replay can tell us whether a dialogue still gives the expected answers. To
+find out *why* an answer changed, we also need to know which reading supplied
+its premises. The comparison below illustrates the difference. For a change to
+the software or a particular case, the table of focused checks gives the
+relevant commands.
+
+The commands run from the repository root or the unpacked `Casaubon/`
+directory. The Python checks use the standard library on Python 3.10+ (examples
+use 3.12).
 
 ## Which edition am I checking?
 
-Gregory calls Christ *capable of suffering* in the flesh. Can we cite
-him alongside Cyril for the claim that Christ *did suffer*? The
-[registered reading](../sources/12-gregory/case.json) takes the wider
-letter to warrant it. Ordinary replay uses the 13 registered cases,
-with their language, rules, 114 document–premise associations and
-150 judgments. In the [parallel edition](../sources/_editions/alternative.json),
-the adjective alone leaves the event open. Of those 150 answers, only
-[the Author’s question](../sources/12-gregory/dialogue.txt#L18) changes
-from `SUPPORTED` to `OPEN`. Neither sign follows here.
+Gregory calls Christ *capable of suffering* in the flesh. Can we cite him
+alongside Cyril for the claim that Christ *did suffer*? The [registered
+reading](../sources/12-gregory/case.json) takes the wider letter to warrant it.
+In the [parallel edition](../sources/_editions/alternative.json), the adjective
+alone leaves the event open.
+
+Ordinary replay uses the 13 registered cases, with their language, rules, 114
+document–premise associations, and 150 judgments. Of those 150 answers, only
+[the Author’s question](../sources/12-gregory/dialogue.txt#L18) changes when we
+substitute the parallel edition. The verdict goes from `SUPPORTED` to `OPEN`
+because neither sign now follows.
 
 The first check below [compares the editions](research/editorial-invariance.md)
 by substituting `Gregory101`, `553`, `681` and `1994` in memory. Restore

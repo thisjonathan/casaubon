@@ -9,11 +9,11 @@ Clementine Vulgate repeats *a Patre*. In both texts the first
 (*πεμψω*, *mittam*). By the second, the subject has changed.
 It is the Spirit who “proceeds” (*εκπορευεται*, *procedit*).
 
-Suppose we want to know whether the Spirit proceeds from the Father
-alone. We have only one “from the Father” to go on, the one that
-goes with “proceeds”. The last row of the table shows where the
-description of the Spirit begins in each language, just after the
-promise of sending.
+Suppose we want to know whether the Spirit proceeds from the Father alone. Only
+the second occurrence bears directly on that question. To check where the
+subject changes, we can compare the full verses with the shorter passages in
+the catalog. The last row of the table gives the description of the Spirit that
+follows the promise of sending in each language.
 
 The [catalog](../../sources/catalog.json) quotes [Westcott and Hort 1881, via Bible Hub](https://biblehub.com/wht/john/1.htm)
 for chapter 1 and the [Westcott and Hort 1881 row](https://biblehub.com/texts/john/15-26.htm)
@@ -23,9 +23,10 @@ in the Clementine verse, but the two Latin editions are distinct.
 The parallels establish neither a manuscript genealogy nor the Greek
 exemplar of the Latin translation.
 
-The catalog transcriptions preserve case and accents in NFC and stop
-before the next punctuation mark. The English glosses and readings
-are editorial.
+There is a further difference between what we can quote and what we can infer.
+The catalog transcriptions preserve case and accents in NFC and stop before the
+next punctuation mark. The English glosses and the readings they suggest are
+editorial choices.
 
 | Passage | Greek | Latin |
 | --- | --- | --- |

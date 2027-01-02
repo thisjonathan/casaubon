@@ -4,12 +4,12 @@ John 15:26 and the [creed attributed to Constantinople I](../../sources/catalog.
 both speak of the Spirit proceeding from the Father. Why does a
 search for the Greek verb find only John?
 
-The catalog concordance finds the whole word `εκπορευεται` once.
-The reference `john-spirit-grc[41:52]` gives its position in the
-[Greek excerpt from John](../../sources/catalog.json#L354-L365).
-Beside it we see the word as it appears there, *ἐκπορεύεται*
-(“proceeds”). The search ignores accents but keeps word endings.
-The creed uses a participle, *ἐκπορευόμενον*.
+The answer depends on how much of the verb we ask the concordance to match. A
+search for the whole word `εκπορευεται` finds one occurrence. The reference
+`john-spirit-grc[41:52]` locates it in the [Greek excerpt from
+John](../../sources/catalog.json#L354-L365), where it appears as *ἐκπορεύεται*
+(“proceeds”). The search ignores accents but keeps word endings, so it misses
+the participle *ἐκπορευόμενον* in the creed.
 
 A search for the shorter string `εκπορευ` returns both catalog
 entries. Since this search also covers glosses and editorial readings,

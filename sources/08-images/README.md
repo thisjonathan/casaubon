@@ -2,9 +2,9 @@
 
 [Source index](../README.md) · [Source mapping](case.json) · [Transcript](dialogue.txt)
 
-Read the [Definition of Nicaea II (787)](https://www.papalencyclicals.net/councils/ecum07.htm) from its list of figures that may be depicted through its discussion of honor. Then read the first of the *Anathemas concerning holy images*. The first anathema concerns Christ’s depictability in his humanity. The Definition explains where honor directed toward an image goes and reserves *latria* for the divine nature.
+When a person venerates an image of Christ, whom does that person honor? The [Definition of Nicaea II (787)](https://www.papalencyclicals.net/councils/ecum07.htm) answers this question in the passage that begins by listing the figures that may be depicted. It traces honor to the person represented and reserves *latria*, or adoration, for the divine nature. The first of the *Anathemas concerning holy images* addresses the prior question of whether Christ can be depicted in his humanity.
 
-We instantiate the example with one image of Christ. The term `icon` has sort `Image`. Its prototype `word` has sort `Person`.
+If honor passes from an image to the person it depicts, can a claim about the person pass back to the image? To ask which claims make sense, we need a way to distinguish the two subjects. In this example `icon` has sort `Image`, and its prototype `word` has sort `Person`.
 
 | Claim | Formula | Role |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ We instantiate the example with one image of Christ. The term `icon` has sort `I
 
 From this directory run `python3 ../../dialogue.py dialogue.txt`. From the repository root run `python3 -m casaubon run 08`.
 
-Compare three diagnostics. Adoration of this icon is **OPPOSED**. Asking whether the icon suffered in the flesh is **ILL-TYPED** because the predicate needs a person. Whether the honor reaches the Father is **OPEN** in this fragment. Nothing in the rule licenses arbitrary substitution of image for prototype.
+The three questions fail in different ways. The council rules out adoration of this icon, so the answer is **OPPOSED**. Asking whether the icon suffered in the flesh is **ILL-TYPED** because only a person can be the subject of that predicate. Asking whether the honor reaches the Father makes sense, but the fragment supplies no answer either way. That question remains **OPEN**.
 
 ## Try isolating the rule
 
