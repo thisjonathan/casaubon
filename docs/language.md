@@ -48,19 +48,17 @@ phrase, “one nature”, as an exact count.
 
 Could A and B both settle their questions by citing anathemas
 7–8? The editors take these passages to rule out fusion, which
-answers B directly. For A, it matters whether the council itself
-affirms the union or merely reports the formula
-“one incarnate nature” to reject an inference drawn from it.
-The editors look to anathemas 4–5 for both the affirmation of
-union and the denial of division. On this reading A needs both
-groups of anathemas.
+answers B directly. Even if we also read them as ruling out
+division, A still needs an affirmation of union. Does the council
+itself affirm the union here, or does it merely report the formula
+“one incarnate nature” to reject an inference drawn from it?
 
-The difference between `union` and `united` records that step.
-The editors take `union` and `!divided` from 4–5, using `!` to
-mark a denial. Adding `!fusion` from 7–8 gives Casaubon all
-three premises for A’s conclusion, `united`. The same denial
-that completes A’s argument directly opposes B’s claim, `fusion`.
-Neither argument needs a count.
+The editors look to anathemas 4–5 for the affirmation of union
+(`union`) and the denial of division (`!divided`). Here `!` marks
+a denial. The denial in 7–8 (`!fusion`) both opposes B’s reading
+(`fusion`) and completes A’s argument. The distinction between
+`union` and `united` matters here. The first names a single
+premise, while A’s conclusion, `united`, requires all three.
 
 At Chalcedon the editors find all three premises in the final
 confession, alongside the count of two natures. Each column
@@ -134,39 +132,43 @@ entitles us to say that the Word suffered in the flesh?
 
 ## What a document can settle
 
-In the [Ephesus comparison](studies/04-ephesus.md) we take two
-premises from Cyril’s second letter. The child suffered *in the
-flesh*, and the child is the Word. We write the first claim as
-`suffered(child,human)` and the claim of identity as
-`sameperson(child,word)`. With that identification the rule
-`passion` lets us change the name of the sufferer from `child`
-to `word` while keeping `human` in the second place.
+In the [study of Ephesus](studies/04-ephesus.md) the editors take
+both premises from Cyril’s second letter. Because Mary’s child is
+the Word (`sameperson(child,word)`), the rule `passion` allows us
+to replace `child` with `word` in `suffered(child,human)`. The
+qualification *in the flesh* (`human`) stays the same.
 
-The two readings of “God suffered” agree on the name of the
-sufferer, the Word. They differ precisely where Cyril’s argument
-kept the qualification fixed. Both `human` and `divine` fit the
-second place. We can test each reading against Cyril’s letter
-and Leo’s in turn.
+The two readings of “God suffered” vary just that qualification.
+Both name the Word as the sufferer, and both `human` and `divine`
+fit the second place. We can test each reading against Cyril’s
+letter and then, separately, against Leo’s Letter 28 to Flavian.
 
 | Reading | Claim | Cyril (`431`) | Leo (`Leo28`) |
 | --- | --- | --- | --- |
 | In the flesh | `suffered(word,human)` | SUPPORTED | SUPPORTED |
 | In the divinity | `suffered(word,divine)` | OPPOSED | OPEN |
 
-Of the two SUPPORTED answers, only Cyril’s depends on the change
-of name. In Leo’s letter the editor takes the Word to be the one
-crucified in the flesh. Since crucifixion entails suffering, the
-rule `cross` gives us the same conclusion while keeping the name
-of the sufferer throughout.
+The editors read Leo as attributing crucifixion in the flesh to
+the Word. By the rule `cross`, that entails suffering in the flesh.
+Neither argument tells us whether the Word suffered in the divinity.
 
-Neither argument settles the second row. For Cyril the editor
-records a separate denial of suffering in the divinity. In Leo’s
-letter the editor takes the contrast with divinity only to specify
-that the crucifixion took place in Christ’s humanity. On this
-reading neither divine suffering nor its denial follows from the
-selected passage and rules. If we treated every unproved claim
-as false, we would lose the difference between Cyril’s denial
-and the `OPEN` answer for Leo.
+For Cyril the editors record a separate denial. They take Leo’s
+contrast with divinity only to locate the crucifixion in Christ’s
+humanity. On that reading neither divine suffering nor its denial
+follows from the selected passage and rules. Treating an unproved
+claim as false would turn Leo’s `OPEN` into apparent agreement
+with Cyril.
+
+Unlike A’s `AMBIGUOUS` question about “one nature”, the question
+that remains `OPEN` for Leo already has a definite meaning. We can
+keep that meaning fixed and reconsider Leo’s contrast. If we take
+him also to exclude suffering in the divinity, the second row
+becomes OPPOSED for both letters.
+
+The same two checks that yield `OPEN` when neither the claim
+nor its denial follows can also yield `BOTH`. In the
+[trial objections](studies/11-counterpositions.md), pooling the
+speakers’ premises can supply grounds for each side of a dispute.
 
 **Reproduction**
 
@@ -174,19 +176,7 @@ and the `OPEN` answer for Leo.
 python3 -m casaubon.readings 'God suffered' 431 Leo28
 ```
 
-Casaubon checks separately whether the claim follows and whether
-its denial follows. When neither does, the answer is `OPEN`.
-When both do, as in the [trial objections](studies/11-counterpositions.md),
-the answer is `BOTH`.
-
-The `AMBIGUOUS` answer to A’s first question meant that A still
-had to choose a reading. With `OPEN` we already have a definite,
-well-typed question. We can keep it fixed and
-reconsider the force of Leo’s contrast. If he also means to exclude
-suffering in the divinity, the second row becomes OPPOSED for both
-letters.
-
-The [historical sequence](history.md) follows these distinctions
-through the studies. The [Python example](../casaubon/README.md)
-shows how Casaubon turns a phrase into a question before testing
+The [historical sequence from Nicaea to Cairo](history.md) follows
+the disputes over what to count. The [Python example](../casaubon/README.md)
+shows how Casaubon turns “one will” into a question before testing
 it against a document.
