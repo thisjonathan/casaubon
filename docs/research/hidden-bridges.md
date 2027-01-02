@@ -2,19 +2,18 @@
 
 [Investigations](README.md) · [Signed supports](../supports/README.md) · [The type system](../language.md)
 
-Cyril of Alexandria calls Mary *Theotokos*, Mother of God, yet
-denies that the divinity of the Word, God’s Son, began with her.
-If the title tells us where divinity came from, the denial seems
-to undo it. If the title identifies the person Mary bore, the
-difficulty shifts. What connects the human birth of a child
-to the claim that the Word is God?
+How many witnesses would it take to justify calling Mary
+*Theotokos*, Mother of God, as Cyril of Alexandria does?
+Suppose we cite Cyril’s second letter to Nestorius for the
+claim that Mary bore a child in his humanity. We turn to
+Chalcedon to identify that child with the Word, God’s Son,
+and to Nicaea for the claim that the Word is God.
 
-Suppose one witness tells us that Mary bore a child and another
-that the Word is God. Even together they leave a gap. A third
-witness who identifies the child with the Word would give us
-reason to call Mary Mother of God. In our reading, Cyril’s second
-letter to Nestorius supplies all three premises. Might other
-documents divide the work among them?
+We could drop both councils and still make the whole argument.
+On the editor’s reading, Cyril’s letter also identifies the
+child with the Word and affirms the Word’s divinity. Could
+three documents divide the work so that losing any one of
+them would cost us the conclusion?
 
 We compared 22 documents, taking each with all the premises
 the editor assigns to its selected passages. Under Casaubon’s
@@ -22,25 +21,24 @@ registered rules, **for each affirmation or denial a group can
 establish, some member of that group can establish it alone**.
 The witness can vary with the claim.
 
-Mary’s title shows how to trace a conclusion drawn from several
-documents back to a single witness. We then try adding one rule.
-If the Holy Spirit receives worship with the Father and the Son
-and is uncreated, may we infer that the Spirit shares the Father’s
-divine nature? Allowing that step lets two witnesses complete an
-argument neither can make alone. Requiring a further premise
-about the unity of the divine nature shows when we need a third.
-Finally, we return to Cyril and keep the registered rules fixed
-while letting speakers offer the premises of his argument separately.
+We can see why one witness suffices for Mary’s title by tracing
+the argument back to the account of the birth. We then ask what
+would let several witnesses establish something new together.
+For the claim that the Holy Spirit shares the Father’s divine
+nature, we try two different rules and find that a third witness
+can be indispensable under the stricter one. Finally, we return
+to the registered rules and let speakers offer the premises of
+Cyril’s argument separately.
 
 ## Three premises in one fragment
 
-How much of the argument can we recover from Cyril’s denial?
-In the [local catalog,
-closing explanation of the title Theotokos](../../sources/catalog.json#L95-L109)
-for the fragment labelled `431`, the phrase *τὴν ἀρχὴν τοῦ εἶναι*
-occurs in a negative clause which the editor renders
+How much of Cyril’s letter do we need? In the
+[closing explanation of the title Theotokos](../../sources/catalog.json#L95-L109)
+the phrase *τὴν ἀρχὴν τοῦ εἶναι* occurs in a negative clause.
+In the local catalog entry for `431`, the editor renders it as
 “Not as though the nature of the Word, that is, his divinity, took its
 beginning from the holy Virgin.”
+
 The editor records just one premise from this excerpt,
 `!originates(mary,divine)`. The exclamation mark indicates an
 explicit denial. Our evidence here is the local record. Neither the
@@ -48,25 +46,21 @@ explicit denial. Our evidence here is the local record. Neither the
 nor the [collection](https://www.papalencyclicals.net/councils/ecum03.htm)
 was consulted separately.
 
-Although Cyril discusses the title, the editor leaves it out of
-the starting premises so we can ask whether it follows. We call
-the assignment of premises to a fragment its *mapping* and each
+If the title meant that Mary gave divinity its beginning, Cyril’s
+denial would count against it. On the editor’s reading the title
+identifies the person Mary bore. To see whether it follows, the
+editor leaves the title itself out of the premises assigned to
+the letter. We call such an assignment a *mapping* and each
 premise it supplies directly a *grant*.
 
-The denial tells us what did not begin with Mary. To establish
-the title we need to know whom she bore. On the editor’s reading,
-Mary bore a child in his humanity, and that child was the Word
-himself. We can therefore attribute the birth to the Word while
-still describing it as human. If we also grant that the Word
-is God, the title Mother of God identifies the person Mary bore.
-None of these three premises comes from the quoted denial.
-
-All three appear in the [wider mapping,
-Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
-The editor’s rule `birth` combines `born(child,mary,human)` with
-`sameperson(child,word)` to give `born(word,mary,human)`. Only
-the name in the first position changes. The rule `title` combines
-that conclusion with `god(word)` to give `theotokos(mary)`.
+The [wider mapping of Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15)
+supplies all three premises. If the child is the Word himself,
+we can attribute the birth to the Word while still describing it
+as human. The rule `birth` expresses this step by combining
+`born(child,mary,human)` with `sameperson(child,word)` to give
+`born(word,mary,human)`. The rule `title` combines that conclusion
+with `god(word)` to give `theotokos(mary)`. The quoted denial
+plays no part in either step.
 
 If we withhold just the identification of the child, we can still
 affirm the Word’s divinity and deny that it began with Mary. We
@@ -77,8 +71,7 @@ the affirmation nor the denial of the title. These are the two
 the affirmation alone. Removing the sole document leaves the
 question OPEN again.
 
-Could one witness supply the account of the child’s birth and
-leave us dependent on another for the identification? Only
+What if we kept Chalcedon alone? In the whole collection only
 `431` and the definition of Chalcedon (`451`) grant the child’s
 human birth. Both identify the child with the Word and affirm
 the Word’s divinity. Whichever we cite for the birth, we can
@@ -196,7 +189,7 @@ and the Python checker lie outside that formal proof.
 
 The registered rules have no cycles. A separate example with a
 cycle shows why a scan alone could let us invent a proof. Suppose
-$p\to q$, $q\to p$ and $q,!p\to r$. A grants $p$ and B grants
+$p\to q$, $q\to p$, and $q,!p\to r$. A grants $p$ and B grants
 $!p$. A can derive $q$, but B cannot start the cycle, so only
 together can they prove $r$. Adding $p,q,r$ to B’s row would
 conceal that failure. The row passes the scan, yet replay cannot
@@ -214,11 +207,11 @@ Suppose the sole rule has a fresh, ungranted head and each of its
 $k\ge 2$ distinct premises has a different sole supplier. Only
 a pool containing all $k$ can apply it.
 
-With $n$ documents, $a$ possible signs (signed atoms), $m$ rules
+With $n$ documents, $a$ possible signs (signed atoms), $m$ rules,
 and $b$ premise occurrences in total, each row needs at most $a$
 rule references. Sharing rows across rules gives a bound of $na$
 references and $m$ premise choices for a positive certificate.
-A failure uses a rule identifier, $k$ keys and at most
+A failure uses a rule identifier, $k$ keys, and at most
 $\min(n,k)a$ references. These counts assume indices
 with row boundaries understood.
 
@@ -274,14 +267,14 @@ we put the *Quicumque* in the letter’s place.
 In the [Spirit clause following *Filius a Patre solo*](../../sources/catalog.json#L222-L237),
 *nec creatus* denies creation of the Spirit. The [mapping of that
 clause](../../sources/13-procession/case.json#L13-L22) supplies no
-count of essences, and the creed of 381 supplies none either.
+count of essences. Neither does the mapping of the creed of 381.
 The shorter rule gives this pair SUPPORTED, while the stricter
 rule leaves the question OPEN. Within each pair we vary only
 the editor’s proposed inference, keeping the wording and the
 assigned premises fixed.
 
-How could we tell whether a third witness was indispensable?
-For worship, denial of creation, and the count of essences, the
+Three premises need not mean three witnesses. For worship,
+denial of creation, and the count of essences, the
 [supplier audit](../../casaubon/theory.py) takes the first eligible
 document in registration order for each premise. It returns
 `381`, `382`, and `362`. The [*Tomus ad Antiochenos*
@@ -309,7 +302,7 @@ supply the Latin fragment with a count its mapping lacks. An
 explicit count in the selected passage would remove this distinction.
 We used local mappings and catalog excerpts. The [parallel creeds](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/),
 [council collection](https://www.papalencyclicals.net/councils/ecum02.htm),
-[Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp)
+[Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp),
 and [*Tomus*](https://www.newadvent.org/fathers/2818.htm) were not
 consulted separately.
 
@@ -364,7 +357,7 @@ only by the shorter route.
 
 Even the letter’s count raises a [question about whom it
 includes](../studies/03-constantinople.md#does-shared-worship-establish-unity-of-essence). If the confession
-already attributes one and the same essence to Father, Son and
+already attributes one and the same essence to Father, Son, and
 Spirit, a reader might take the letter alone as sufficient.
 Conversely, counting one divine essence without settling whether
 the Spirit belongs within that count leaves the inference in need
@@ -415,7 +408,7 @@ document that supplies `god(word)` without establishing the title.
 We have one in [`325`, Profession §1](../../sources/01-nicaea/case.json#L8-L14)
 ([council link](https://www.papalencyclicals.net/councils/ecum01.htm),
 unconsulted). The complete failure certificate gives the rule name,
-the document keys in premise order and the traces for each document.
+the document keys in premise order, and the traces for each document.
 
 ~~~json
 ["title", ["Vincent14", "325"], {"Vincent14": ["incarnation"], "325": []}]
@@ -449,8 +442,8 @@ In the [Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
 the mapping of `381` assigns shared worship to the Spirit clause
 and the Word’s divinity to the clause on the Son. The same creed can
 therefore take the place of Nicaea in the argument about Mary while
-retaining its role in the argument about the Spirit. Keep `381`,
-`Quicumque` and `362`, bring in `Vincent14` as the fourth witness,
+retaining its role in the argument about the Spirit. We keep `381`,
+`Quicumque`, and `362`, bring in `Vincent14` as the fourth witness,
 and allow both the strict Spirit inference and the inference from
 union to human birth. Both remain editorial experiments.
 
@@ -495,22 +488,21 @@ might require.
 
 ## What the search covers
 
-Cyril can prove Mary’s title alone. Why count either of Vincent’s
-trial pairs? Within each pair, removing the creed costs us the
-proof. Bringing in Cyril would change the witnesses. To find out
-whether any argument requires three documents, we must likewise
-keep every minimal support, even where a shorter proof exists
-elsewhere.
+Across the whole collection, a single document such as Cyril’s
+letter suffices for Mary’s title. A search for the fewest witnesses
+would miss both of Vincent’s trial pairs. Yet within each pair,
+removing the creed costs us the proof. To find out whether any
+three documents need each other in this way under the registered
+rules, we must keep every minimal support.
 
-[Witnesses](witnesses.md) compares readings within documents and
-[Silent pairs](silent-pairs.md) asks whether substituting one fragment
-for another changes a verdict. Here we return to the registered rules
-to ask how many documents a proof can require. We extend the
+We can [compare readings within documents](witnesses.md) or ask
+[whether substituting one fragment for another changes a verdict](silent-pairs.md).
+Here we vary which documents we take together. We extend the
 [support search](../../casaubon/supports.py) from a single query and a
 bounded pool to both signs of all 436 ground atoms in the
 [typed signature](../../casaubon/corpus.py). These atoms are the
 claims we can form by filling each place in a predicate with a
-name of the right kind, as when we specify a person, a mother
+name of the right kind, as when we specify a person, a mother,
 and a nature for a birth. Each of the 22
 [document keys](../../sources/README.md) contributes its entire mapping
 or nothing. We close the union of those grants without introducing
@@ -546,7 +538,7 @@ leaves for `birth` and the one for `god(word)` allow three for
 Cyril’s letter supplies several leaves, but every document in a
 minimal support must supply at least one. Otherwise we could
 remove it and keep the proof. The leaf count thus limits the
-search to the empty pool, 22 singletons, 231 pairs and 1,540 triples.
+search to the empty pool, 22 singletons, 231 pairs, and 1,540 triples.
 
 For every pool up to that bound the pooled closure equalled the
 union of the individual closures. A second check works from the
@@ -558,9 +550,9 @@ these largest possible pools recovered the missing sign.
 ## What the singletons establish
 
 **The largest inclusion-minimal support has one document.**
-Each such support, a *singleton*, tells us who can establish a
-sign. To see how the witness does it, we count each document–sign
-pair once, giving a direct grant precedence if a rule also applies.
+We count each document–sign pair once. If a document grants a
+sign directly, we count it in the first row even when the document
+also supplies grounds for inferring it.
 
 | Route | Affirmations | Denials | Total |
 | --- | ---: | ---: | ---: |
@@ -568,11 +560,9 @@ pair once, giving a direct grant precedence if a rule also applies.
 | Inferred only | 15 | 48 | 63 |
 
 Mary’s title falls in the first row for `553` and in the second
-for Cyril. In all 63 cases like Cyril’s, the witness needs an
-inference and has the means to make it. Together with the 114
-direct grants these give 177 supports for 65 distinct signs.
-Of these, 46 are granted somewhere and 19 arise only by inference.
-The remaining 807 signs never follow.
+for Cyril. The 177 supports establish 65 distinct signs. Of these,
+46 are granted somewhere and 19 arise only by inference. The
+remaining 807 signs never follow.
 
 Two witnesses can still be indispensable to a *verdict*.
 In the [Nicaea mapping](../../sources/01-nicaea/case.json),
@@ -591,29 +581,24 @@ or division as sufficient for one sense of the claim that Christ
 has one incarnate nature. Every fragment denying division
 (`!divided`) also affirms union (`union`) and denies fusion
 (`!fusion`). The denial of division therefore guards the rule, and
-each of `451`, `553` and `2014` can complete the inference unaided.
+each of `451`, `553`, and `2014` can complete the inference unaided.
 The [general criterion for pooling](theory.md#one-theorem-about-all-selections)
 covers both routes, even in a calculus that allows cycles.
 
 ## Split the argument instead
 
-What happens if we let speakers offer just the premises they
-choose? We can then separate the claims that travel together in
-`431` without changing a single rule. In the
-[original case 10 transcript](../../sources/10-premises/dialogue.txt),
-A supplies the child’s birth and B the Word’s divinity. Their pooled
-answer is OPEN until B temporarily identifies the child with the Word.
-The speakers can now attribute the birth described by A to the very
-person B calls divine, and the title becomes SUPPORTED. When A denies
-the title, the pool yields BOTH. Ending the temporary discussion
-removes the identity premise along with the denial, leaving the
-title OPEN again.
+In the [original case 10 dialogue](../../sources/10-premises/dialogue.txt)
+two speakers divide the work that `431` does alone.
+A grants the child’s human birth and B the Word’s divinity.
+Their pooled answer about Mary’s title changes from OPEN to
+SUPPORTED when B temporarily identifies the child with the Word.
+A’s denial of the title then gives BOTH. Ending the discussion
+removes both temporary commitments and restores OPEN.
 
-Here B does double duty. We can withdraw the identity premise while
-B still supplies divinity, but could a speaker be indispensable solely
-for identifying the child? In the following hypothetical variant a
-third speaker undertakes just that part of the argument. Both sessions
-begin without documents, commitments or phrase readings.
+B supplies two premises. Could a third speaker be indispensable
+solely for identifying the child? In this variant we give that
+premise to C and keep the registered rules. Both sessions begin
+without documents, commitments, or phrase readings.
 
 ```text
 use none
@@ -629,16 +614,16 @@ cannot attribute the human birth to the Word. With A and C we can
 make that attribution, but without B we still lack the divinity
 premise for the title.
 
-The Spirit trial changed what a reader could infer. Here the rules
-stay fixed and each speaker supplies just one leaf of the proof
-that Cyril’s letter supplies in full. To draw a historical conclusion
-about whether the authors reasoned independently, we would have to
-defend both the inferences we allow and our decision to treat each
-fragment as an indivisible unit of evidence.
-
-The three speakers can now call Mary *Theotokos* on the strength
+The three speakers can call Mary *Theotokos* on the strength
 of whom she bore. They never needed Cyril’s denial about the
 origin of divinity, and nothing in their proof contradicts it.
+
+In the Spirit trial we changed the inference. Here we separated
+premises we had taken together in Cyril’s letter. To draw a
+historical conclusion about whether the authors reasoned
+independently, we would have to defend both the inferences we
+allow and our decision to treat each fragment as an indivisible
+unit of evidence.
 
 ## Reproduce offline
 
@@ -652,7 +637,7 @@ The [certificate test](../../tests/test_structure_criterion.py) checks
 22 registered rows with 63 rule applications and 61 guards. It reads
 the printed JSON above and rejects copies that omit the certificate
 or its birth inference. It also rejects a missing guard, a circular
-derivation and an incomplete row.
+derivation, and an incomplete row.
 
 The [labelled examples](../../tests/test_warrant_support_sets.py)
 call `first_supplier_failure` with the whole trial program. They check
@@ -670,7 +655,7 @@ ties at different heads and a step requiring a pooled premise.
 The [independent census](../../tests/test_research_hidden_bridges.py)
 exhausts the bounds above without early stopping. To keep the pooled
 question legal even when a speaker contributes nothing, the deletion
-trials declare the voices with `A uses none`, `B uses none` and
+trials declare the voices with `A uses none`, `B uses none`, and
 `C uses none` before adding the retained grants. To check both
 readings of the Spirit argument, run
 `python3.12 -B -m unittest tests.test_structure_bridge`.
