@@ -103,12 +103,12 @@ settle either will question, yet tells us nothing about the senses
 of “one hypostasis”.
 
 In the [study of fixed lists](witnesses.md), the examiner chooses
-one list for all seven phrases before hearing any answers. Only
-the reader who interprets the answers knows which phrase the
-speaker used. The shortest lists pair `553` with either `681` or
-`2014`. The numeral still matters to the reader. At `553`, SUPPORTED
+one list for all seven phrases without knowing which phrase the
+respondent chose. The reader gets the phrase along with the answers
+and so knows which row to use. At `553`, for instance, SUPPORTED
 identifies one essence in the first row and three personal
-subsistences in the second.
+subsistences in the second. The shortest lists that work across
+all seven rows pair `553` with either `681` or `2014`.
 
 ## When only the family is known
 
@@ -195,15 +195,17 @@ that answer.
 Suppose the record reads SUPPORTED at `553` and OPEN at `Tert25`,
 `681`, and `2014`. With *hypostasis* on the slip, the reader can identify
 three personal subsistences. With *suffering*, the same record
-means suffering in humanity. Lose the family name and we have to
-distinguish those claims from each other too.
+means suffering in humanity. If neither the examiner nor the reader
+knows the family, we have to distinguish those claims from each
+other too.
 
 Even all 22 witnesses cannot recover the 16 combinations of phrase
 and sense. The two nature expressions give the same claim whenever
 the sense is the same. That leaves **13 distinct claims** to identify.
 
-What can we learn from that first SUPPORTED at Constantinople II
-(`553`) alone? Suffering in humanity shares this verdict
+How would we proceed if we could choose the witnesses as we go?
+Suppose we have consulted only Constantinople II (`553`) and heard
+SUPPORTED. Suffering in humanity shares this verdict
 with the two claims on the Alexandrian slip. The editor takes
 anathema 10 to affirm that the Word was crucified in the flesh.
 Under our rules, crucifixion in the flesh entails suffering in
@@ -288,17 +290,19 @@ Tertullian’s words while leaving his intention unsettled.
 
 ## One wrong verdict
 
-Even if we accept the count, OPEN at `Tert25` could be a faithful
-copy for three personal subsistences or a miscopy of SUPPORTED
-for one essence. Since the other 21 entries agree, the examiner
-would follow the same path on either account.
+Suppose we accept the editor’s count at `Tert25` but have to rely
+on a copy of the verdicts. The respondent has fixed one of the 13
+claims. The examiner knows neither the phrase nor its family and
+sees only the entries requested, one document at a time. The copyist
+may have replaced at most one entry by any other verdict, including
+BOTH, without marking the change. Consulting the same copy again
+would repeat its mistake, so no path asks the same key twice.
+Fresh answers on each visit would pose a different problem.
 
-The respondent still holds one of the 13 claims throughout.
-We now consult a copy of the verdicts for that claim, one per
-document, with at most one entry replaced by any other verdict,
-including BOTH. Consulting the same copy again would repeat its
-mistake, so no path asks the same key twice. Fresh answers on each
-visit would pose a different problem.
+Now OPEN at `Tert25` could be a faithful copy for three personal
+subsistences or a miscopy of SUPPORTED for one essence. Since the
+other 21 entries agree, the examiner would follow the same path
+on either account.
 
 The [distance argument for one copying error](error-correction.md#how-far-apart-are-the-readings)
 applies even to claims from different phrases. If two records
@@ -328,45 +332,61 @@ personal count in §8 and the other through its account of union in
 open. A copy reporting SUPPORTED at one and OPEN at the other fits
 either claim, depending on which entry we take to be wrong. Knowing
 that the question concerned will would have dismissed union at
-once. Without that knowledge, even consulting both witnesses cannot
-guarantee a choice between them.
+once. Without that knowledge, the tie can survive even if we read
+all 22 entries.
 
 ### How much can a seventh question settle?
 
-With all 13 claims in play we can still insist that no robust
-pair survive together. **Seven adaptive questions or eight fixed
-preserve all 69 robust pairs.** Only the last question needs to
-depend on earlier answers.
+How many entries must we see to keep every distinction that a
+complete copy guarantees? With all 13 claims in play, the examiner
+can stop as soon as every pair of claims still possible appears
+in the table above. By then at least one member of each robust
+pair has been ruled out.
+**Seven adaptive questions or eight fixed preserve all 69 robust pairs.**
 
-The first six keys are `362`, `431`, `451`, `Vincent14`, `553`, `2014`,
-in that order. With OPEN written as `.`, OPPOSED as `-`, SUPPORTED as
-`+`, and BOTH as `*`, the four prefixes
+We can wait until the last question to choose between the synodal
+letter of `382` and the council of `681`. The first six keys are
+`362`, `431`, `451`, `Vincent14`, `553`, `2014`, in that order.
+We write OPEN as `.`, OPPOSED as `-`, SUPPORTED as `+`, and BOTH as `*`.
+
+Suppose we see `....+.`. The copy gives SUPPORTED at `553` and
+OPEN everywhere else so far. Just three claims agree with at least
+five of these six entries. For either claim on the Alexandrian slip,
+we would expect SUPPORTED at `362` as well. For suffering in humanity,
+we would expect it at `431` instead. **We know there was a mistake
+even though we cannot tell where it was.** Whichever claim the
+respondent chose, we can trust the seventh entry.
+
+The council of `681` leaves all three claims open. The letter of
+`382` supports both counts and leaves suffering in humanity open.
+So we ask for `382`. OPEN identifies suffering in humanity, while
+SUPPORTED leaves us with the two counts. In this last case we could
+go on to `Tert25` and trust its verdict too. We can stop because the
+two counts form one of the nine vulnerable pairs.
+
+Suppose instead that fusion and one nature by number both fit the
+first six entries. Only Vincent and Cairo distinguish them among
+these six, so each account must put the mistake at one of those
+two witnesses. Again we can trust the seventh entry. This time
+we need `681`. The council’s count of two natures rules out one,
+while the selected grants leave fusion open.
+
+The full plan uses the six entries as a prefix. The four prefixes
 `....+.`, `-...+.`, `++..+.`, `+...-.` lead to `382`. Every other
 prefix leads to `681`. The reader retains each claim agreeing with at
-least six of the seven entries.
-
-Consider `....+.`. Only `553` reports SUPPORTED. Either claim on
-the Alexandrian slip fits if the entry at `362` is wrong, and
-suffering in humanity fits if the entry at `431` is wrong. On
-each account the copyist has already made the one allowed error.
-We can trust the seventh entry.
-
-Asking `681` would waste that certainty because it leaves all
-three claims open. At `382`, SUPPORTED leaves the opening pair
-together, whereas OPEN identifies suffering in humanity. That
-is all we can hope to settle, since even a complete copy can
-leave the opening pair tied. Across 871 records, counting each
+least six of the seven entries. Across 871 records, counting each
 original with its clean copy and 66 possible changes, the tree
 reaches 226 paths and leaves exactly the nine vulnerable pairs
 tied somewhere. The search rules out every six-question tree.
 
 A fixed list has to provide for both kinds of ending. Whenever a
 pair differs in exactly three places, omitting even one would let
-a single error obscure the distinction. One versus three personal
-subsistences therefore forces `362`, `382`, and `553`. Fusion versus
-one nature by number forces `Vincent14`, `681`, and `2014`, while
-fusion versus two personal wills also requires `451`. Of those seven
-keys only `362` and `382` distinguish three personal subsistences
+a single error obscure the distinction. That forces us to include
+all three witnesses for fusion against one nature by number,
+`Vincent14`, `681`, and `2014`. One versus three personal subsistences
+requires `362`, `382`, and `553`, while fusion versus two personal
+wills also requires `451`. Of those seven keys only `362` and
+`382` distinguish three personal subsistences
 from suffering in humanity. We need an eighth, and only `431` and
 `Gregory101` complete the list for all 69 pairs.
 
@@ -377,8 +397,9 @@ because the same tree separates every other pair.
 How many claims can we keep? A set is maximal if adding any
 further claim would spoil the guarantee. Since fusion, one nature
 by number, and both readings of suffering occur in no collision,
-every maximal set includes all four. It also contains one claim from each of the two `Tert25` pairs
-and exactly one of the four will claims, since any two will claims
+every maximal set includes all four. It also contains one claim
+from each of the two `Tert25` pairs and exactly one of the four
+will claims, since any two will claims
 can collide. Only the choice of one personal will excludes `united`,
 which we must otherwise include for maximality.
 
