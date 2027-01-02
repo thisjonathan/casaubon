@@ -3,16 +3,16 @@
 Cyril of Alexandria’s twelfth anathema requires readers to confess
 that the Word, God’s Son, suffered in the flesh and was crucified in
 the flesh. Suppose an editor quotes only the clause about crucifixion.
-We can still infer that the Word suffered. Set aside the whole passage
-and we lose the very words that let us recover the omitted claim.
+If crucifixion entails suffering, we can still recover the omitted
+claim. What if we set aside the whole passage?
 
-How much evidence would we have to give up to lose the conclusion
-itself? We begin with what a reader can still infer from a single
-clause. Leo’s letter lets us try the same inference on another text,
-while Cyril’s second letter gives us an argument that makes no appeal
-to the cross. Once we know which premises we would have to
-withdraw, we can ask what else we would lose by setting aside the
-passages that supply them.
+On one reading of Leo’s letter we can still argue from the cross.
+Cyril’s second letter gives us a way to establish suffering without
+mentioning the cross at all. How much of the two letters would we
+also have to give up to lose that conclusion? The answer depends on
+whether we can withdraw a single claim or must set aside the passage
+that supplies it. In Cyril’s letter that choice can cost us his
+grounds for denying that the Word suffered in his divinity.
 
 ## What survives the loss of one grant?
 
@@ -48,11 +48,10 @@ named fragment and withholds one grant from the
 | `Cyril12` | `suffered(word,human)` | SUPPORTED | Crucifixion entails suffering by `cross`. |
 | `Leo28` | `crucified(word,human)` | OPEN | Neither sign follows. |
 
-Although both withdrawals from Cyril leave suffering SUPPORTED, only
-the second answer depends on the [inference from crucifixion](../../casaubon/corpus.py#L70-L73).
-With both clauses in place, the [dialogue trace](../../casaubon/dialogue.py#L112-L134)
-keeps the direct proof it finds first. Withholding the suffering clause
-reveals how Cyril’s reader can reason from exactly what Leo supplies.
+Why withdraw a grant if the answer stays the same? The
+[inference from crucifixion](../../casaubon/corpus.py#L70-L73) is easy
+to miss. With both clauses in place, the [dialogue trace](../../casaubon/dialogue.py#L112-L134)
+shows only Cyril’s direct assertion of suffering.
 
 The [Agda argument](../../agda/KnowledgeOrder.agda#L1228-L1254) shows
 that every derivation from the intact anathema carries over to Leo’s
@@ -67,46 +66,37 @@ fragment under these rules.
 
 ## How much would the three witnesses have to lose?
 
-Cyril’s [second letter](https://www.papalencyclicals.net/councils/ecum03.htm)
-offers an argument independent of either crucifixion grant. In `431`,
-“Cyril II, union and birth” identifies Mary’s child with the Word
-(`sameperson(child,word)`), while “Cyril II, suffering” attributes
-suffering in the flesh to the child (`suffered(child,human)`). The rule
-`passion` lets us change the name of the sufferer without changing the
-respect in which he suffered.
+Even if we withdraw all three grants in the table, we can still
+argue from Cyril’s [second letter](https://www.papalencyclicals.net/councils/ecum03.htm)
+(`431`). The two premises we need come first in the report for the
+pooled evidence. Grant **1**, from “Cyril II, union and birth”, identifies
+Mary’s child with the Word (`sameperson(child,word)`).
+Grant **2**, from “Cyril II, suffering”, says that the child suffered
+in the flesh (`suffered(child,human)`). Together they let us attribute
+that suffering to the Word by `passion`.
 
-We now have four proofs that the Word suffered in the flesh. The
-anathema gives us two, and each letter gives us one. If we can set
-aside only [whole documents](../supports/README.md#which-documents-suffice-for-each-sign),
-**all three must go**. Each would suffice on its own. Cyril counts
-twice here because we can keep one of his texts without the other.
+We have four proofs in three documents, counting the inference
+from crucifixion once for each witness to it. Since
+[each document suffices on its own](../supports/README.md#which-documents-suffice-for-each-sign),
+**all three must go** if we can withdraw only whole witnesses.
 
-How much of the second letter can we keep if we pool the evidence
-and withdraw individual grants? In the pooled report, grant **1**
-identifies the child with the Word and grant **2** attributes
-suffering to the child. The grants in the table above follow as
-**3**, **4**, and **5** in row order.
+If we can withdraw individual grants, the three in the table
+(**3**, **4**, and **5** in row order) must still go. Each alone
+establishes suffering, either directly or by `cross`. But `passion`
+needs **both** premises from Cyril’s letter, so we can keep one.
 
-We must withdraw the direct assertion of suffering in the anathema
-(**4**). We must also withdraw crucifixion from both Cyril (**3**)
-and Leo (**5**), since either attribution alone lets us infer
-suffering by `cross`. That leaves the proof from the second letter.
-Here `passion` needs **both** premises, so we can keep either one
-as long as we give up the other.
-
-The report gives the two ways to make that choice. If we withdraw
-**1, 3, 4, 5**, we can still say that Mary’s child suffered, but we
-can no longer identify him with the Word. If we withdraw **2, 3, 4, 5**,
-we retain the identification but lose the premise that the child
-suffered. All other grants stay in the pool. These are the only
-*minimal* withdrawals that leave the Word’s suffering in the flesh
-OPEN. Restoring any one of the four grants brings back a proof.
+Withdrawing **1, 3, 4, 5** leaves us able to say that Mary’s child
+suffered but unable to identify him with the Word. Withdrawing
+**2, 3, 4, 5** preserves the identification but removes the premise
+that the child suffered. All other grants stay in the pool.
+These are the only *minimal* withdrawals that leave the Word’s
+suffering in the flesh OPEN.
+Restoring any one of the four grants brings back a proof.
 
 If *dicitur* merely reports another’s words, **5** drops out of both
 lists from the outset. The pool still answers SUPPORTED on Cyril’s
-authority. A [comparison](../dialogues/README.md#choosing-the-documents)
-loses the shared conclusion because it asks what each witness can
-establish separately, and Leo can no longer establish it.
+authority. If we [compare the witnesses separately](../dialogues/README.md#choosing-the-documents),
+we can no longer cite both authors for that conclusion.
 
 ## What else goes with the passage?
 
@@ -116,13 +106,12 @@ groups under the same document key and exact locator. For `Cyril12`
 alone, one passage trial takes SUPPORTED to OPEN. The three grant
 trials test each clause separately and then both together.
 
-On the editor’s reading of *dicitur*, Leo still supplies crucifixion
-even after we set aside the anathema. So we must also withdraw Leo’s
-opening paragraph in V. That leaves the two passages in Cyril’s
-second letter on which `passion` depends. We can withdraw either
-passage if we ask only about suffering in
-the flesh. Suppose we also want to keep Cyril’s grounds for denying
-that the Word suffered **in his divinity**.
+On the editor’s reading of *dicitur*, withdrawing the anathema and
+Leo’s opening paragraph in V removes grants **3**, **4**, and **5**
+from the pool. In Cyril’s second letter the two premises of `passion`
+come from different passages. Withdrawing either passage breaks the
+proof. Which can we withdraw if we also want to keep Cyril’s denial
+that the Word suffered **in his divinity**?
 
 The [case mapping](../../sources/04-ephesus/case.json) places the pool’s
 only explicit denial of divine suffering, `!suffered(word,divine)`,
@@ -234,8 +223,8 @@ explicit denial would give OPPOSED. The [local reading](../../sources/04-ephesus
 uses it only to locate the crucifixion in the flesh.
 
 The searches below recover the excerpts and test the fragments
-separately before pooling them. Neither single withdrawal from
-`Cyril12` appears among the solutions because neither changes the verdict.
+separately before pooling them. For `Cyril12` alone, only the
+withdrawal of both grants appears among the solutions.
 
 ```sh
 python3.12 -B -m casaubon catalog cyril-cross
@@ -262,9 +251,9 @@ python3.12 -B -m casaubon catalog leo-cross
 
 Matching by document key and exact signed grant keeps Cyril’s
 `cyril-cross (grc)` distinct from Leo’s excerpt even in the pool.
-Both eligible grants from `431` show `[]` (“no linked excerpt”).
-They still supply `passion`. Excerpt links affect neither trials nor
-budget.
+For both eligible grants from `431`, JSON gives `[]` where the text
+report says “no linked excerpt”. Both grants still supply `passion`.
+Excerpt links affect neither trials nor budget.
 
 With `--excerpts --json` or `analyze(..., excerpts=True)`, grants in
 `eligible` and `remove` gain an `excerpts` list, omitted by default.
@@ -359,7 +348,7 @@ Each eligible grant or passage can stay or go. The unchanged baseline
 is free, so a complete search takes 2^n − 1 checks for n eligible units.
 Time, memory, and output can grow exponentially. Of the **31 nonempty
 withdrawals** from the five pooled grants, the first 25 cover all
-singles, pairs and triples. An empty report then misses both solutions.
+singles, pairs, and triples. An empty report then misses both solutions.
 
 The search proceeds by size, then by document key and claim or, for
 passages, document key and locator. Even at cutoff, every reported
@@ -372,7 +361,7 @@ checked every such restoration.
 
 The command requires one or more case-sensitive `--doc` keys. Duplicates
 count once and Python also accepts an empty list. Neither interface
-supplies implicit grants, readings or aliases.
+supplies implicit grants, readings, or aliases.
 
 The nonnegative integer `max_checks` defaults to 4096. TRUNCATED
 (`truncated: true` in JSON) means trials remain. Both complete and
