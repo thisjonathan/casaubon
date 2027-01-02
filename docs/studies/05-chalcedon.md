@@ -1,9 +1,10 @@
 # Chalcedon · How far does “without confusion” take us?
 
-Gregory of Nazianzus says that Christ is nailed to a tree, yet by
-the tree of life he restores. Suppose we call the suffering human
-and the act of restoration divine. What would we lose if we gave
-the suffering to one subject and the restoring to another?
+In his twenty-ninth oration Gregory of Nazianzus says that Christ
+is nailed to a tree, yet by the tree of life he restores. Suppose
+we call the suffering human and the act of restoration divine. What
+would we lose if we gave the suffering to one subject and the
+restoring to another?
 
 We would still distinguish humanity from divinity. We would have
 avoided **fusion**, the blending of the two that erases the
@@ -18,9 +19,9 @@ deny that he suffered in his divinity.
 
 What entitles us to call the sufferings of the flesh the Word’s
 own? Vincent of Lérins says that the Word united himself to humanity
-“without confusion”. The Definition of Chalcedon also rejects
-confusion and adds *ἀδιαιρέτως*, without division. Does Vincent
-already say as much in his verb for uniting?
+“without confusion”. In their Definition of 451 the bishops at
+Chalcedon also reject confusion and add *ἀδιαιρέτως*, without
+division. Does Vincent already say as much in his verb for uniting?
 
 On a more modest reading of Vincent’s verb, even lending him
 Chalcedon’s count of two natures leaves division open. Gregory’s
@@ -44,7 +45,7 @@ Twice the English gloss says *himself*. In *uniendo se homini*,
 *se* points back to the Word. The very one who became human
 (*factus est homo*) united himself to humanity. If that union
 makes the sufferings of the flesh the Word’s own, we cannot give
-the nailing in Gregory’s sentence to someone else.
+the crucifixion that Gregory describes to someone else.
 
 On this stronger reading the argument against division turns on
 *uniendo se homini*. The qualification *non confundendo* rules out
@@ -102,8 +103,9 @@ Son. The [wider mapping](../../sources/05-chalcedon/case.json#L4-L25)
 draws `union` and `count(subjects,one)` from that account and records
 them alongside the five grants in the table under **Definition, final confession**.
 
-Gregory’s two verbs help us see why the first and third adverbs
-have separate entries. On our reading, *ἀσυγχύτως*, like Vincent’s
+Why distinguish the first adverb from the third? In Gregory’s
+account of the crucifixion, the one nailed to the tree also
+restores by the tree of life. On our reading, *ἀσυγχύτως*, like Vincent’s
 *non confundendo*, guards the distinction between the natures.
 Someone who assigned the suffering to one subject and the restoring
 to another could still insist on that distinction. It is
@@ -126,10 +128,12 @@ letter under `431` we derive `suffered(word,human)` alongside
 the direct denial `!suffered(word,divine)`. The Word suffered
 in his humanity, and the denial concerns his divinity. With `changed`
 we have to recover both the subject and the respect from the text.
-How much can the bishops’ own distinction between one Son and
-two natures tell us about the union?
 
 ### How much agreement depends on the count?
+
+The Definition of Chalcedon counts one subject, the Son, and two
+natures, human and divine. How much of what the bishops say about
+the union follows from those numbers alone?
 
 The [counting rules](../../casaubon/corpus.py#L94-L101)
 exclude rival numbers for the same thing. One subject rules out
@@ -137,19 +141,20 @@ two subjects, and two natures rule out one nature. With just those
 counts, we can neither affirm nor deny union, fusion, change,
 division, or separation. A reader who takes the one Son to guarantee
 indivisibility supplies a further inference where the council gives
-us *ἀδιαιρέτως*.
+us *ἀδιαιρέτως*, without division.
 
 Suppose we read “one nature” weakly, as a claim about how the
 natures are united without specifying their number. For this
 reading, called `united`, the editor requires union without fusion
 or division. Even if we grant union and rule out fusion, neither
-count supplies the missing denial.
+count rules out division.
 
 Counts do carry considerable weight if we measure agreement by
 the number of conclusions two witnesses share. To see why, we
-can withhold each of the Definition’s fourteen direct grants in
-turn, including the exclusion about suffering. No registered rule
-has any of the fourteen as its conclusion. Chalcedon therefore
+withhold in turn each of the fourteen premises the editor draws
+directly from the Definition. These *grants* include the denial
+that the Son suffered in his divinity. None of the rules yields
+any of the fourteen as its conclusion. Chalcedon therefore
 always loses at least the grant itself, a simple instance of the
 [least basis argument](../research/alternative-grants.md#when-is-a-shortest-record-unavoidable).
 
@@ -162,10 +167,10 @@ witness to supply a premise. Before any withdrawal the two comparisons
 give 67 and 61 agreements respectively, counting each affirmation or
 denial once per partner.
 
-Withholding the Word’s divinity affects the most partners, eight on
-separate proofs and seven on shared premises. But the largest loss of
-signed conclusions comes from withholding **one subject**. With each
-of five partners, Chalcedon loses three agreements. It can no longer
+Withholding the claim that the Son is God affects the most
+partners, eight on separate proofs and seven on shared premises.
+But the largest loss of signed conclusions comes from withholding
+**one subject**. With each of five partners, Chalcedon loses three agreements. It can no longer
 affirm one subject, deny two, or deny three. That gives fifteen losses
 by either test. Withholding **two natures** costs three agreements
 with each of two partners, giving six losses.
@@ -175,12 +180,19 @@ union.
 
 ### When can the proof change while the answer stands?
 
-For the counts, both comparisons gave the same losses. Withholding
-the human birth of Mary’s child costs Chalcedon agreements with
-five partners on separate proofs. Why do we lose agreements on
-shared premises only in the comparison with Ephesus (`431`)?
+For the counts at Chalcedon we lost the same agreements whether
+each witness argued independently or both had to reason from
+shared premises. The two comparisons come apart over Mary’s title.
+Two witnesses may call her Mother of God. Can they give the same
+reason for doing so?
 
-In [Cyril II, union and birth](../../sources/04-ephesus/case.json#L7-L14)
+When we withhold the human birth of Mary’s child from Chalcedon,
+we lose agreements with five partners on independent proofs.
+On shared premises we lose agreements only with Ephesus (`431`).
+What makes Ephesus different?
+
+The record for Ephesus draws on Cyril of Alexandria’s second letter
+to Nestorius. In [Cyril II, union and birth](../../sources/04-ephesus/case.json#L7-L14)
 as in Chalcedon, Mary bore the child, and that child is the Word.
 Both witnesses can therefore attribute human birth to the Word.
 Since both also call him divine, the
@@ -189,14 +201,15 @@ Since both also call him divine, the
 from Chalcedon, we lose three agreements with Ephesus, the two birth
 claims and the title.
 
-The [1994 declaration, Union and Marian titles](../../sources/04-ephesus/case.json#L37-L49)
+By contrast, the Catholic–Assyrian [1994 declaration, Union and Marian titles](../../sources/04-ephesus/case.json#L37-L49)
 grants the Word’s human birth and the title directly. The local
 record lacks the premises about Mary’s child from which Chalcedon
 derives the Word’s birth. Could we give the two witnesses a
 common argument for the title without changing either answer?
 
-Suppose we add the Word’s human birth to Chalcedon’s record as a
-direct grant too. Now Chalcedon and `1994` can start from that birth
+We restore the premise about Mary’s child and add the Word’s
+human birth to Chalcedon’s record as a direct grant. Now
+Chalcedon and `1994` can start from that birth
 and the Word’s divinity to establish the title on shared grounds.
 If we erase the extra entry, they still share the Word’s divinity,
 which by itself establishes neither his birth nor the title.
@@ -211,20 +224,21 @@ qualification survives the change of name from Mary’s child to the
 Word, just as *in the flesh* survives when Cyril attributes the
 child’s suffering to the Word.
 
-Can we be as sure that Vincent and Chalcedon agree about change?
-Their common denial `!changed` leaves out even the name of the
-one said to be unchanged.
+Vincent and Chalcedon pose a harder question. Can we tell whether
+they agree about change when the claim leaves out even the name
+of the one said to be unchanged?
 
 ## Can one denial answer both questions?
 
-To compare the denials we need to say what would count as a
-change in each passage.
+We use `!changed` for two denials of change in the union of
+humanity and divinity. Vincent of Lérins and the bishops at
+Chalcedon may be answering different questions.
 
 * **W** asks whether the Word himself undergoes conversion in becoming
-  human. The force of *sui* survives the affirmation in *factus est homo*
-  that he became human.
+  human. In Vincent’s Latin, *sui* limits the denial to the Word
+  himself, the very one who became human (*factus est homo*).
 * **N** asks whether either nature loses its own properties in the union.
-  On this reading *ἀτρέπτως* bears the sense given in the
+  We read Chalcedon’s *ἀτρέπτως*, without change, in the sense given in the
   [case note on retention](../../sources/05-chalcedon/README.md#L3-L12).
   The excerpt describes how the one confessed is recognized in two
   natures, with no separate grammatical subject “each nature” for the
@@ -268,10 +282,12 @@ a registered rule.
 
 ### What survives the loss of scope?
 
-On the reading in the table, suppose all we know is that the
-merged verdict is `OPPOSED`. How should we answer W? Vincent’s
-answer is `OPPOSED` and Chalcedon’s is `OPEN`. A document key or
-a gloss could distinguish the two cases.
+Suppose a report tells us only that a passage denies change
+(`OPPOSED`). Does it deny conversion of the Word himself (W), or
+loss of a nature’s properties in the union (N)? On the reading
+in the table, Vincent denies conversion (`OPPOSED`), while
+Chalcedon leaves that question `OPEN`. A document key or a gloss
+could distinguish the two cases.
 
 This is an instance of the [exact presentation bound](../../agda/Manifestation.agda#L28-L42).
 Here each assignment of grants is an origin, and each question
@@ -284,9 +300,9 @@ assignment giving it and use that assignment’s answers to decode
 the report.
 
 A single verdict answers both questions **verbatim** exactly when
-their sign sets agree in every admissible assignment. Even if we
-allow a decoder to answer W and N differently, the first two rows
-require different answers to W alone for the same report.
+the same signs follow for both in every admissible assignment.
+Even if we allow a decoder to answer W and N differently, the
+first two rows require different answers to W alone for the same report.
 
 The same omission can make a clash appear where there was none.
 In the third row the reader denies conversion of the Word
@@ -323,11 +339,11 @@ The argument explains both the [unchanged phrase answers](../research/error-corr
 and why the denial of separation makes no difference to the union
 test below, even with arbitrary common additions.
 
-The denial of division does enter a rule. If we remove only
-`!divided` from `451`, the record still affirms union, rejects
-fusion, and counts two natures, yet `united` falls from
-`SUPPORTED` to `OPEN`. The rule for this reading needs the very
-denial we removed. Which distinctions we must preserve depends
+The rule for `united` requires union without fusion or division.
+If we remove only `!divided` from Chalcedon’s grants (`451`),
+the record still affirms union, rejects fusion, and counts two
+natures, yet `united` falls from `SUPPORTED` to `OPEN`.
+Which distinctions we must preserve depends
 on the rules and the questions asked. The Agda bound gives a
 necessary condition for exact reporting without deciding how
 to read either passage.
@@ -350,7 +366,7 @@ then “ἀλλὰ τῷ ξύλῳ τῆς ζωῆς ἀποκαθίστησι
 he restores). Gregory changes from the passive to the active without
 changing the subject.
 
-We began by calling the suffering human and the act of restoration
+We might call the suffering human and the act of restoration
 divine. How does Gregory himself distinguish what is said of the
 Son? In [`oration-29` §18](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L2047-L2049)
 he answers the objections he has invited his interlocutor to list,
@@ -368,6 +384,7 @@ with “καὶ θεῷ παθητῷ κατὰ τῆς ἁμαρτίας” (a
 against sin). The adjective *παθητῷ* agrees with *θεῷ*. Does naming
 God as the one capable of suffering also tell us in what respect he suffers?
 
+Arthur James Mason, the editor of the Greek text, offers an answer.
 [Mason’s note](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L152-L157)
 distinguishes the bearer from the respect. On Mason’s account the
 divine person suffered by virtue of the nature he assumed, and Gregory
@@ -394,9 +411,13 @@ together. The comparison establishes no borrowing.
 
 ### What would the stronger reading change?
 
-A hypothetical reader P takes the nailing as human crucifixion
-of the Word and the restoring act as divine, with one subject for
-both verbs. The [vocabulary](../../casaubon/corpus.py#L22-L50) has no
+Would a reader of Gregory’s account of the crucifixion in Oration
+29 §20 have grounds to count two natures without the argument
+from the twofold Son in Oration 30 §8?
+
+A hypothetical reader P takes the nailing to the tree as human
+crucifixion of the Word and the act of restoration as divine,
+with one subject for both verbs. The [vocabulary](../../casaubon/corpus.py#L22-L50) has no
 predicate for restoring, so `god(word)` records only P’s judgment
 about the agent.
 
@@ -435,16 +456,25 @@ of the canonical exchange.
 
 ### Does the Word suffer in the divine respect?
 
-With `god(word)` and `suffered(word,human)`, P can go as far as Mason
-in identifying the sufferer as God and locating the suffering in his
-humanity. But a reader might take
-*παθητῷ*, the adjective attached to *θεῷ*, to specify the respect
-as well as the bearer. P has yet to exclude suffering in the
-divine respect, whereas C has a direct denial from
-[`451`, Definition, exclusions](../../sources/05-chalcedon/case.json#L8-L10).
+In Oration 30 §1 Gregory of Nazianzus describes the Word, the
+divine Son, as God capable of suffering. Does the adjective
+*παθητῷ* (capable of suffering) tell us only who can suffer,
+or does its agreement with *θεῷ* (God) mean that the Son can
+suffer in his divinity?
 
-P now tries that rival reading of the suffering on the tree while
-C retains `451` privately.
+Gregory’s editor, Arthur James Mason, holds that the divine person
+suffered in his humanity alone. Reading Gregory’s account of the
+crucifixion in Oration 29 §20, our hypothetical reader P identifies
+the sufferer as God (`god(word)`) and attributes the suffering to
+his humanity (`suffered(word,human)`). P has yet to adopt
+Mason’s exclusion. C, reading Chalcedon privately, has a direct
+denial from [`451`, Definition, exclusions](../../sources/05-chalcedon/case.json#L8-L10).
+
+To try the rival reading, P supposes between `push` and `pop` that
+the Son actually suffered in his divinity on the tree. Would that
+give P grounds to count two natures? On divine suffering we ask
+both what each reader can establish alone and what follows if we
+pool their premises (`P&C`).
 
 ```dialogue
 P ? suffered(word,divine)    # OPEN
@@ -459,15 +489,16 @@ P ? suffered(word,divine)    # OPEN
 P&C ? suffered(word,divine)  # OPPOSED
 ```
 
-Even attributing suffering in both respects leaves P’s count open.
-Only the pooled question (`P&C`) yields `BOTH` on divine suffering.
+Even attributing suffering in both respects leaves the number of
+natures open for P. Only the pooled question yields `BOTH` on divine suffering.
 P supplies the affirmation and C the denial, so a comparison of
 their separate conclusions finds neither sign in common. Once
 `pop` withdraws the affirmation, P’s question is open again and
 C’s denial determines the pooled answer.
 
-The checked-in certificates cover the canonical exchange. For these
-two blocks the [dialogue emitter](../dialogues/README.md#produce-and-verify-proofs)
+The certificates in the repository cover the original Chalcedon
+exchange. For the two parts of the dialogue about Gregory, the
+[dialogue emitter](../dialogues/README.md#produce-and-verify-proofs)
 produces 19 judgments for a separate Agda check. The pooled proofs
 cite P’s local premise and C’s document. For P’s final `OPEN` the
 certificate rules out both signs in P’s restored context. Could the
@@ -498,9 +529,14 @@ python3.12 -B -m casaubon.patristics oration-30 8
 
 ## Mason control · Who holds both signs?
 
-Would the pooled answer change if P already shared C’s denial?
-We keep P’s three starting grants and C’s private use of `451`.
-This time P also adopts the exclusion in
+When one reader affirms that the Son suffered in his divinity
+and another denies it, their pooled answer is `BOTH`. Would it
+change if the first reader also held the denial?
+
+As before, P reads Gregory’s account of the crucifixion as giving
+one subject, God the Word, who was crucified in his humanity.
+C reads the Definition of Chalcedon (`451`) privately and denies
+suffering in the Godhead. This time P also adopts the exclusion in
 [Mason’s commentary](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L152-L157)
 on `oration-30` §1. Where Gregory names the sufferer, the added denial
 expresses Mason’s judgment that the Son did not suffer in the Godhead.
@@ -586,17 +622,25 @@ argument from the Latin itself.
 
 ## Ask the same question twice
 
-Suppose we keep Vincent’s words for union and confusion but omit
-*absque ulla sui conversione*. A reader called Trial grants
-just `union` and `!fusion`. Whether we ask Trial about `changed` or
-its denial `!changed`, the answer is `OPEN`. With the full editorial
-grants, V reading Vincent and C reading Chalcedon can each deny
-change, though they may mean different things by it.
+Vincent of Lérins says that the Word united himself to humanity
+without confusion. Would those words alone rule out change?
+Suppose a reader called Trial sets aside *absque ulla sui conversione*,
+without any change of himself. Trial affirms union (`union`) and
+denies a blending of humanity and divinity (`!fusion`).
 
-Does division need words of its own too? On the weak reading of
-“one nature” the [rule for `united`](../../casaubon/corpus.py#L74-L75)
+Whether we ask Trial about change (`changed`) or its denial
+(`!changed`), the answer is `OPEN`. Neither follows from those
+two premises. With the full editorial records, V reads Vincent
+and C reads the Definition of Chalcedon. Each can deny change,
+though they may mean different things by it.
+
+Does division need words of its own too? Suppose we take
+“one nature” to describe how humanity and divinity are united
+without saying how many natures there are. For this weak reading,
+the [rule for `united`](../../casaubon/corpus.py#L74-L75)
 requires union without fusion or division. V and C both affirm union
-and reject fusion. Only C can point to *ἀδιαιρέτως* for `!divided`.
+and reject fusion. Only C can point to *ἀδιαιρέτως*, without
+division, for `!divided`.
 
 C can therefore establish `united` where V cannot. But V also
 lacks the council’s count of two natures. To find out which
@@ -606,9 +650,10 @@ of division alone** added to the original grants, V can establish
 `united` while the count stays open. Neither `!changed` nor
 `!separated` is required.
 
-The second trial shows what a reader gains by taking
-*uniendo se homini* to exclude division. Since we supplied the
-denial ourselves, the result cannot tell us whether Vincent meant
+The second trial shows what a reader gains by taking Vincent’s
+words for uniting himself to humanity, *uniendo se homini*, to
+exclude division. Since we supplied the denial ourselves,
+the result cannot tell us whether Vincent meant
 so much by the phrase. Once we withdraw the denial, the excerpt
 as read here gives us grounds neither to attribute division to
 Vincent nor to credit him with denying it.
@@ -703,10 +748,10 @@ because C’s denial of division is available to the joint argument.
 
 ## Return to the canonical exchange
 
-V and C chose their documents privately so we could tell what
-each could establish alone. In the [original transcript](../../sources/05-chalcedon/dialogue.txt)
-A and B deliberately share `451`. Does A need any of the earlier
-questions to deny change or division?
+V read Vincent and C read Chalcedon privately so we could tell
+what each could establish alone. In the [original transcript](../../sources/05-chalcedon/dialogue.txt)
+both speakers, A and B, deliberately share the Definition (`451`).
+Does A need any of the earlier questions to deny change or division?
 
 By the time A asks `A ? changed` on line 6, the count and fusion
 have already come up. We can omit both topics. Starting without
