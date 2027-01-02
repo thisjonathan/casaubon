@@ -25,25 +25,26 @@ because Christ could heal the human mind only if he took one on.
 The Greek title *Theotokos* (Θεοτόκος) means “God-bearer” and is
 often translated **Mother of God**. For Cyril of Alexandria,
 the title identifies the child Mary bore as the eternal Son himself.
-As [Cyril’s letter](https://www.newadvent.org/fathers/3810.htm) to Nestorius
-explains, his human life began with her, while his divinity had no
-beginning. That distinction lies at the heart of the
-[dispute at Ephesus](../studies/04-ephesus.md).
+In [his letter to Nestorius](https://www.newadvent.org/fathers/3810.htm),
+Cyril explains that the Son’s human life began with Mary, while
+his divinity had no beginning. In the [dispute at Ephesus](../studies/04-ephesus.md),
+Nestorius preferred the title *Mother of Christ*.
 
 ### The Passion
 
-The **Passion** is the suffering and death of Jesus. For Cyril,
-the child Mary bore and the man who suffered on the cross are
-the same person, the Word. Yet Cyril also holds that God in his
-divinity cannot suffer. He reconciles this teaching of divine
-**impassibility** with the reality of Christ’s suffering by saying
-that the Word suffered *in the flesh*, as a human being.
+The **Passion** is the suffering and death of Jesus. For Cyril of
+Alexandria, the child Mary bore and the man who suffered on the
+cross are the same person, the Word of God. Yet Cyril also holds
+that God in his divinity cannot suffer. He reconciles this teaching
+of divine **impassibility** with the reality of Christ’s suffering
+by saying that the Word suffered *in the flesh*, as a human being.
 
-Gregory calls Christ *capable* of suffering in the flesh. That
-alone leaves open whether he *did suffer*. One side of the
+In Letter 101, Gregory of Nazianzus calls Christ *capable* of
+suffering in the flesh. The adjective alone leaves open whether
+Christ *did suffer*. Can we cite Gregory’s wider argument alongside
+Cyril’s Twelfth Anathema for the event itself? One side of the
 [triangle of agreements](../research/agreement-topology.md)
-depends on whether Gregory’s wider argument lets us cite him
-alongside Cyril for the event itself.
+depends on our answer.
 
 ## What do “one” and “three” count?
 
@@ -59,13 +60,17 @@ means that they have the same divine essence.
 
 ### Hypostasis
 
-At Alexandria in 362 the bishops asked each party what it counted
-when it used the word *hypostasis* (ὑπόστασις, plural *hypostases*).
-According to the local summary
-of [Athanasius’s account, §§5–6](https://www.newadvent.org/fathers/2818.htm),
-those who said “three hypostases” counted distinct persons, or
-**personal subsistences**, and denied that they meant three gods.
-Those who said “one hypostasis” meant the one divine essence.
+At Alexandria in 362, one party spoke of “three hypostases” and
+the other of “one hypostasis”. The bishops asked each party what
+it counted when it used the Greek word *hypostasis* (ὑπόστασις,
+plural *hypostases*).
+
+According to the local summary of
+[Athanasius’s account, §§5–6](https://www.newadvent.org/fathers/2818.htm),
+those who said *three* counted the Father, the Son, and the Holy
+Spirit as distinct persons, or **personal subsistences**. They
+denied that they meant three gods. Those who said *one* counted
+the divine essence all three share.
 
 If we translate *hypostasis* as *person* both times, we make the
 parties contradict each other. The [technical glossary](README.md)
@@ -85,10 +90,11 @@ makes. They called the Son’s origin from the Father **begetting**
 and expressly denied that the Father created him.
 
 **Procession** names the Holy Spirit’s eternal origin. A **principle**
-here means a source. The creed known as the *Quicumque* says
-the Spirit proceeds from Father and Son. Could the two together
-be one source? [The debate over procession](../studies/13-procession.md)
-shows why counting the persons alone cannot settle the question.
+here means a source of that procession. The creed known as the
+*Quicumque* says the Spirit proceeds from the Father and the Son.
+Could the two persons together be one source? As the
+[debate over procession](../studies/13-procession.md) shows, the
+number of persons alone cannot tell us how many principles to count.
 
 ## How can one Christ have two natures?
 
@@ -102,19 +108,23 @@ union in one person is called the **hypostatic union**.
 
 ### Fusion
 
-Chalcedon says that Christ’s two natures are united **without confusion**.
-Each retains its own features. Casaubon calls a blending that
-erases the distinction **fusion**. The council’s words **without
-division** guard against splitting Christ into two persons, as
-though one did the divine things and someone else did the human things.
+The Council of Chalcedon says that Christ’s divine and human
+natures are united **without confusion**. Each retains its own
+features. Casaubon calls a blending that erases this distinction
+**fusion**. The council’s words **without division** guard against
+splitting Christ into two persons, one who acts as God and another
+who acts as man.
 
-A writer who says “one incarnate nature” might be stressing
-that Christ is one or counting exactly one nature. Neither reading
-by itself says that humanity and divinity have blended. The
-[study of “one nature”](../studies/06-one-nature.md) compares all
-three readings. In [Constantinople II, anathemas 7–8](https://www.papalencyclicals.net/councils/ecum05.htm),
-the council warns both against using the distinction to divide
-Christ and against using his unity to justify a mixture.
+Does “one incarnate nature” imply fusion? A writer might use
+*one* to insist that Christ is one person or to count exactly
+one nature. Neither claim by itself implies that divinity and
+humanity have blended. The [study of “one nature”](../studies/06-one-nature.md)
+compares these two readings with a third, on which divinity and
+humanity form a single compound substance.
+
+In [anathemas 7–8 of Constantinople II](https://www.papalencyclicals.net/councils/ecum05.htm),
+the council warns against using the distinction between natures
+to divide Christ and against using his unity to justify a mixture.
 
 ### Will and operation
 
@@ -125,21 +135,27 @@ of a power to act.
 
 At Constantinople III the bishops say that Christ’s human will
 follows his divine will. The word *follows* distinguishes two
-wills even as it describes their agreement. Of the passages
-compared in [Constantinople III and Cairo](../studies/07-wills.md),
-only the Cairo agreement also counts one **personal will**, the
-will of the person who acts.
+natural wills even as it describes their agreement.
+
+A **personal will** is the will of the person who exercises those
+capacities. Of the two passages compared in
+[Constantinople III and Cairo](../studies/07-wills.md), only the
+Cairo agreement of 2014 explicitly attributes one personal will
+to Christ alongside his two natural wills.
 
 ## Councils and creeds
 
 A **council** is an assembly of bishops. A **creed** is a statement
 of what a community believes. An **anathema** is a formal condemnation.
+
 The words “he was not” appear in both [Arius’s letter and the text of Nicaea](../studies/01-nicaea.md).
-Arius says that before the Father begot the Son, the Son did
-not exist. The bishops repeat the claim in an anathema to reject it.
+Near the close of his letter, Arius says that before the Father
+begot the Son, the Son did not exist. The bishops at Nicaea repeat
+the claim in an anathema to reject it.
 
 In Casaubon a **witness** is a selected text or passage. The name
-“Cyril” in a diagram may stand for just one of his twelve anathemas.
-What he leaves unsaid there he may say explicitly in another.
+“Cyril” in a diagram may stand for just one of Cyril of Alexandria’s
+twelve anathemas. What he leaves unsaid there he may say
+explicitly in another.
 
 [Studies by question](../studies/README.md) · [Historical sequence](../history.md)
