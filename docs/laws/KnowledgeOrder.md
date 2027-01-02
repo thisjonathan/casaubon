@@ -14,15 +14,16 @@ Suppose a reader accepts all three premises and, for the sake of
 argument, denies the title. Has the reader found a flaw in Cyril’s
 argument? We can still take every step that led to the title. What
 we can no longer say is that the evidence speaks **only for** it.
-The reader has supplied the denial that was missing from our account
-of the letter.
+The reader’s objection concerns Mary’s title. Cyril’s denial concerns
+the origin of divinity.
 
 Casaubon records affirmation and denial as separate *signs*. Either
 can be a premise or a conclusion. Asking which signs we can derive
-gives us a way to compare answers, the **knowledge order**. We write
-`v ⊑ w` if w retains every sign in v. The change from **SUPPORTED**
-to **BOTH** goes up in this order because we gain a denial and keep
-the affirmation. A change to **OPPOSED** would cost us the affirmation.
+gives us a way to compare answers, the **knowledge order**. For two
+verdicts v and w, we write `v ⊑ w` if w retains every sign in v.
+The change from **SUPPORTED** to **BOTH** goes up in this order
+because we gain a denial and keep the affirmation. In **OPPOSED**
+we would have the denial alone.
 Neither one-sided verdict includes the other. Both stand above **OPEN**,
 where neither sign follows from the selected premises and rules.
 
@@ -79,15 +80,19 @@ supported-to-both = status-monotone-inclusion question supported both keep befor
 
 ## Try a derived claim
 
-For Mary’s title we have to recover two inferences. The
+Can a reader deny Mary the title *Theotokos*, Mother of God, and
+still derive it from Cyril’s second letter to Nestorius? In the
 [local mapping](../../sources/04-ephesus/case.json) for `431`,
-“Cyril II, union and birth”, gives us the three premises of the
-opening argument. From the child’s identity and his human birth,
-`birth` attributes that birth to the Word. The rule `title` combines
-this conclusion with the Word’s divinity to yield *Theotokos*.
-In `Example.transport-title` Agda checks by reduction that carrying
-this proof forward gives exactly the proof we would build by using
-the retained book grant at all three leaves.
+“Cyril II, union and birth”, Mary gives birth to the child in his
+humanity, the child is the Word, and the Word is God. The rule
+`birth` uses the first two premises to attribute the human birth to
+the Word. The rule `title` combines that conclusion with the third
+premise to yield *Theotokos*.
+
+As long as the reader retains the letter, the same proof works with
+any additional grants. In `Example.transport-title` Agda checks by
+reduction that carrying the proof forward gives exactly the proof
+we would build by citing the letter again at all three leaves.
 
 In this hypothetical exchange, A asks about the title (`?`) before
 and after committing to its denial (`-`).
@@ -101,8 +106,7 @@ A - theotokos(mary)
 A ? theotokos(mary)
 ```
 
-We can now compare A’s two questions about the title. The first
-answer is **SUPPORTED** because neither the mapped letter nor any
+The first answer is **SUPPORTED** because neither the mapped letter nor any
 rule supplies a denial. The intervening **OPPOSED** answers a
 different question. The dialogue evaluates A’s proposed *denial*
 **before** adding it, when Cyril’s argument already counts against
@@ -133,9 +137,10 @@ and `agda --no-libraries All.agda` from the Agda directory for the proofs.
 When two readers ask whether Christ has “one will”, one may be counting
 natural faculties and the other the will of the acting subject.
 [Case 07](../../sources/07-wills/dialogue.txt) deliberately gives both
-speakers the same council clauses so that we can first vary the question,
-then hold it fixed while B adds the Cairo agreement. These eight moves
-retain the four questions in order, starting without grants or readings.
+speakers the same clauses from Constantinople III (`681`). We first
+vary the reading of *will*, then hold B’s reading fixed while B adds
+the Cairo agreement (`2014`). These eight moves retain the four
+questions about one will in order, starting without grants or readings.
 
 ```text
 use 681
@@ -172,8 +177,10 @@ could already ask about the personal count.
 
 ### Could an objection reverse B’s answer?
 
-In this continuation B grants two personal wills for argument’s
-sake, first keeping Cairo and then withdrawing it.
+B asks whether Christ has one personal will. The Cairo agreement
+supports that claim. In this continuation B grants two
+personal wills for argument’s sake, first keeping Cairo and then
+withdrawing it.
 
 ```text
 B + count(personalwills,two)
@@ -201,7 +208,7 @@ choice therefore controls one sign.
 For any pair in the order, `realize` selects the grants for the signs
 at each end and certifies both verdicts. In this construction, keeping
 each sign keeps its grant. There are four choices from **OPEN**,
-two from each one-sided answer and only one from
+two from each one-sided answer, and only one from
 **BOTH**, including unchanged answers. Conversely, `impossible` uses
 `status-monotone-inclusion` to exclude every loss of a sign for
 *any* fixed signed question. In the [checked instance](../../agda/All.agda)
@@ -209,7 +216,7 @@ two from each one-sided answer and only one from
 from **SUPPORTED** to **OPPOSED**.
 
 Asking for the denial swaps **SUPPORTED** and **OPPOSED** at both
-ends while preserving **OPEN**, **BOTH** and the inclusion of grants
+ends while preserving **OPEN**, **BOTH**, and the inclusion of grants
 (`oppositeChange`). Since swapping twice restores the original verdict,
 `realizeOpposite` gives all nine pairs for the denial too. The
 [finite check](../../tests/test_theorem_sign_transitions.py) tests
@@ -244,7 +251,7 @@ number one would then require a missing grant of one natural will
 We need only bring back proofs that answer old questions.
 [Interpretations.Extension](../../agda/Interpretations.agda) checks
 how each such proof could end. The two `Ground` presentations share
-sorts, predicates, argument sorts and signs. The map $i$ translates
+sorts, predicates, argument sorts, and signs. The map $i$ translates
 each argument within its sort, axis to axis and number to number.
 An embedding keeps distinct terms of each sort apart. The proof
 also works for maps that merge terms if we check **every preimage**,
@@ -257,7 +264,7 @@ each old claim that gives the same translation.
 3. For each rule concluding $i(p)$, an old rule must conclude $p$
    using only premises whose translations occur among that rule’s
    premises (`oldRule`). A `Cover` supplies the old rule and locates
-   each translated premise. Extra premises, reordering and reuse are
+   each translated premise. Extra premises, reordering, and reuse are
    harmless. A rule with no premises requires an old one with none.
    Conclusions outside the image of $i$ face no such restriction.
 
@@ -279,15 +286,16 @@ each use of that grant can be replaced by its original proof.
 
 ### Where would a rival reading enter?
 
-Suppose we also allow a rule that uses **both** counts to deny one
-natural will. It passes the test because its second premise, two
+Suppose we use **both** counts from Cairo §8, one personal will and
+two natural wills, to deny one natural will. This hypothetical rule
+passes the test for old conclusions because its second premise, two
 natural wills, already suffices under the old rule. We recover the
 denial without translating the personal count, and the answer
 remains **OPPOSED**.
 
 A rival interpretation might let the unity of personal willing in §8
 settle the number of natural faculties. Adding just the hypothetical
-rule “one personal implies one natural” keeps the embedding, grants and
+rule “one personal implies one natural” keeps the embedding, grants, and
 old rules intact. No old rule concludes that affirmation. Now the old
 denial survives alongside a new affirmation, giving **BOTH**
 (`failsReflection`). Neither this bridge nor the redundant two-premise
@@ -310,34 +318,42 @@ python3.12 -B -m unittest tests.test_foundations_conservative
 
 ## Which valuations count as models?
 
-Cyril asks for a confession of two events where Leo’s reader can
-infer one from the other. If we replace Cyril’s passage with Leo’s,
-we lose a grant. Do we lose any conclusions? The
-[local catalog](../../sources/catalog.json#L126-L155) lets us follow
-the two arguments for human suffering.
+Cyril of Alexandria asks readers to confess that the Word suffered
+in the flesh and was crucified in the flesh. In Leo’s letter to
+Flavian we can infer suffering from crucifixion. If we replace
+Cyril’s passage with Leo’s, we lose a grant. Do we lose any
+conclusions? The [local catalog](../../sources/catalog.json#L126-L155)
+lets us distinguish the wording of each passage from the premises
+we take it to supply.
 
 * In [Anathema 12](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
   (`Cyril12`, `cyril-cross`), the required confession includes both
   *παθόντα σαρκὶ* and *ἐσταυρωμένον σαρκὶ*. The mapping takes both events
   directly, with flesh specifying the human respect.
 * In [Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
-  (`Leo28`, `leo-cross`), *Filius Dei crucifixus dicitur* supplies the
-  attribution on the catalog reading. The [source notes](../../sources/04-ephesus/README.md#god-suffered)
+  (`Leo28`, `leo-cross`), the catalog takes *Filius Dei crucifixus dicitur*
+  to attribute crucifixion to the Son of God, whom it identifies
+  with the Word. The [source notes](../../sources/04-ephesus/README.md#god-suffered)
   draw the human respect from the ensuing contrast. The [mapping](../../sources/04-ephesus/case.json)
   supplies crucifixion alone. The rule `cross` supplies suffering.
 
-On these readings **the two books have the same models for every
-signed question**. To see why, consider what any reader accepting the
-premises and rules must allow. The evidence for the readings comes
-from the catalog and local notes. The linked editions were not consulted.
+We rely here on the catalog and local notes. The linked editions
+were not consulted. On these readings, any account that accepts the
+premises of one book and follows the rules must also accept the
+premises of the other. In the language of the proof, **the two books
+have the same models for every signed question**.
 
 ### From one step to all consequences
 
 A *valuation* V specifies what counts as evidence for each signed
 claim. It gives the affirmation and denial separate entries, so both
-can have evidence or both can lack it. For any grant predicate Γ,
-[Semantics](../../agda/KnowledgeOrder.agda) calls V a *model* if it
-can supply evidence for the result of every permitted step.
+can have evidence or both can lack it. For a signed claim s, `V s`
+is the type of evidence V assigns to s.
+
+Let Γ specify which books and local assumptions a reader grants.
+`Step Γ V s` describes a single permitted step with conclusion s.
+[Semantics](../../agda/KnowledgeOrder.agda) calls V a *model* of Γ
+if it supplies evidence for the conclusion of every such step.
 
 ```agda
 Model Γ V = ∀ {s} → Step Γ V s → V s
@@ -347,15 +363,16 @@ Entails Γ s = (V : Valuation) → Model Γ V → V s
 A grant licenses a step through `Fact`, which connects a local grant
 to its sign and each book to its mapped clauses. For a rule, `Enabled`
 asks whether V supplies its premises. A model may contain more than
-we can derive. Even a reader who accepts crucifixion on independent
-grounds must accept suffering by `cross`. The second line asks what
-holds in **every** model, including one that accepts only what the
-grants and rules require.
+we can derive. For example, even if no grant mentions the Word’s
+crucifixion, a model that admits it must also admit his suffering
+by the rule `cross`. Does what holds in **every** model (`Entails`)
+coincide with what we can derive from Γ?
 
 * **Soundness.** `least` interprets every [Derive](../../agda/Councils.agda)
   constructor. A leaf gives a grant step. At a rule the induction
-  hypotheses supply its premises in V. Applying the model function gives
-  its head. Thus `sound` sends a derivation to evidence in every model.
+  hypotheses supply its premises in V. The model then supplies evidence
+  for the rule’s conclusion. Thus `sound` sends a derivation to
+  evidence in every model.
 * **Completeness.** For every Γ, `canonical` makes `Derive Γ` itself a
   model. Each grant step yields the corresponding leaf and each enabled
   rule builds the corresponding derivation. By soundness this model is
@@ -372,24 +389,36 @@ covers the actual generated judgment.
 
 ### When can one book replace another?
 
-`Transport Γ Δ` holds exactly when every model of Δ is a model of Γ.
-For `restrict`, a Γ grant yields a derivation that transports to Δ and
-therefore holds in its models. Rule steps are unchanged. Conversely,
-`preserve` interprets Γ proofs in the canonical Δ model. Grant inclusion
-is one sufficient condition, recovering `transport` above. The same
+When we replace a book, let Γ describe the grants before the change
+and Δ the grants afterwards. Can we turn every proof from Γ into a
+proof of the same signed claim from Δ? This is what `Transport Γ Δ`
+requires. A model accepts the claims its grants supply and follows
+every rule. Transport holds exactly when every model of Δ is a model
+of Γ.
+
+Why do the models go the other way? Given transport, `restrict` starts
+with a model of Δ. Each clause granted in Γ has a proof there, hence
+also in Δ, so the model accepts it. The rules are unchanged. Conversely,
+if every model of Δ satisfies Γ, so does the model whose evidence is
+precisely the proofs from Δ. Interpreting Γ proofs in this model gives
+`preserve`. Keeping every grant suffices, as `transport` shows. The same
 criterion applies to [substitution](../../agda/Attribution.agda) even
 when a local premise is replaced by a proof.
 
-Cyril already supplies Leo’s crucifixion (`Letters.leo-model`), while
-Leo supplies Cyril’s other clause by `cross` (`Letters.cyril-model`).
+On the local readings, Cyril’s Anathema 12 and Leo’s Letter 28, V,
+both attribute crucifixion to the Word in his humanity. That is all
+Leo’s mapping requires (`Letters.leo-model`). Cyril also requires
+suffering, which follows from Leo’s premise by `cross`
+(`Letters.cyril-model`).
 Neither reader needs the other’s book key. The two books therefore
 have the same *closure*, the full set of signed conclusions. The proof
 still records the route. In `Letters.changed-proof` Agda checks by
 reduction that replacing Cyril with Leo turns the direct suffering
 claim into an inference.
 
-That equivalence depends on *dicitur*. Taking it as report alone would
-remove Leo’s only premise. With no other grants the empty valuation
+That equivalence depends on whether Leo’s *dicitur* licenses the
+attribution to the Son. If Leo merely reports what others say, we
+lose his only premise. With no other grants the empty valuation
 would satisfy every rule, since every rule requires at least one
 premise. It would fail Cyril’s requirements, and human suffering would
 be **OPEN** for Leo in this fragment. Counting Leo’s suffering phrase
@@ -429,9 +458,9 @@ It lacks both divine signs, as `ChallengedLeo.unrelated` rules out
 both derivations in this fragment.
 
 The [offline test](../../tests/test_foundations_models.py) compares the
-one-step types against one local schema, 114 book clauses and 61 rules.
+one-step types against one local schema, 114 book clauses, and 61 rules.
 It also checks all 64 subsets of the six signs for human crucifixion,
-human suffering and divine suffering, holding all other signs absent.
+human suffering, and divine suffering, holding all other signs absent.
 For either book 16 valuations satisfy the rules and grants, falling to
 8 with the objection. Requiring consistency reduces these counts to
 3 and 0. These finite counts check a slice of the semantics. The general
@@ -445,8 +474,9 @@ In a disposable copy of the [Agda directory](../../agda/README.md),
 
 ## When does a verdict certificate exist?
 
-To certify **OPEN** on divine suffering we had to exclude proofs of
-both signs. Could Leo’s contrast itself supply a denial? The
+Does Leo deny that the Word suffered in his divinity when he locates
+the crucifixion in Christ’s humanity? To certify **OPEN** on divine
+suffering we have to exclude proofs of both signs. The
 [local notes on `Leo28`](../../sources/04-ephesus/README.md#god-suffered)
 read [Letter 28 to Flavian, V, opening paragraph](https://www.newadvent.org/fathers/3604028.htm)
 as locating the crucifixion in the human nature. The
@@ -472,9 +502,10 @@ questions **OPEN** in this fragment.
 ### What must a caller supply?
 
 In [StatusLaws.VerdictDecisions](../../agda/StatusLaws.agda), fix any
-`Γ : Grant → Set` and `s : Signed`. A `Certificate Γ s` packages a verdict
-`v` with a witness of `Status Γ s v`. Such a package exists exactly when
-both `Derive Γ s` and `Derive Γ (opposite s)` admit constructive decisions.
+grant predicate `Γ : Grant → Set` and signed question `s : Signed`.
+A `Certificate Γ s` packages a verdict `v` with a witness of
+`Status Γ s v`. Such a package exists exactly when both `Derive Γ s`
+and `Derive Γ (opposite s)` admit constructive decisions.
 For each type `P`, a decision supplies either evidence of `P` or a
 function `P → ⊥` showing that any such evidence would lead to a
 contradiction. A proof of the opposite sign can coexist with a proof
@@ -496,9 +527,10 @@ with no claim that the proof terms are equal.
 
 ### Could one decision always suffice?
 
-For A’s question about divine suffering, the first column stays
-at no while the second changes from no to yes. The Agda example
-`Trial P` isolates A’s move by omitting **all** books.
+When A denies that the Word suffered in his divinity, the affirmation
+remains unprovable, but the denial becomes provable. How could a
+decision about the affirmation alone tell us which verdict to give?
+The Agda example `Trial P` isolates A’s move by omitting **all** books.
 Its only grant is the local denial, available exactly given a term of
 an arbitrary `P : Set`. The affirmation is impossible (`noAffirmation`).
 Every proof of the denial must use the grant, since the four possible
@@ -558,7 +590,7 @@ the proof of s forward, but must bring any proposed proof of its
 opposite **back** to Γ where the certificate excludes it. A new
 denial of suffering would defeat this step, giving **BOTH** even
 though every earlier proof survives. **OPPOSED** reverses the roles
-of the signs, **OPEN** needs both return maps and **BOTH** only the
+of the signs, **OPEN** needs both return maps, and **BOTH** only the
 forward ones. Transferring from Δ to Γ reverses the directions.
 
 `GrantEquivalence.transfer` specializes
@@ -595,18 +627,20 @@ crucifixion itself, a choice the theorem leaves open.
 
 The [independent check](../../tests/test_theorem_grant_equivalence.py)
 compares all 64 ordered pairs of local selections from crucifixion,
-suffering and the denial of suffering. Of the 20 pairs that agree on
+suffering, and the denial of suffering. Of the 20 pairs that agree on
 suffering, eight still differ over crucifixion. The check runs with
 `python3.12 -B -m unittest tests.test_theorem_grant_equivalence`.
 
 ### What would B learn by accepting Leo’s letter?
 
-This time B keeps the concession and takes up the letter. If
+Suppose B already concedes that the Word suffered in his humanity.
+What does Leo add to that concession? If
 *dicitur* in [Letter 28, V, opening paragraph](../../sources/catalog.json#L141-L155)
 merely reports what others say, crucifixion will remain **OPEN**.
 On the [local reading of `Leo28`](../../sources/04-ephesus/case.json),
-which of B’s answers will reveal the difference? B starts without
-books, commitments or readings and ends by trying a personal objection.
+Leo attributes crucifixion to the Word. We ask B about both events
+before and after adding the letter. B starts without books, commitments,
+or readings and ends by trying a personal objection.
 
 ```text
 B + suffered(word,human)
@@ -634,7 +668,7 @@ other question.
 
 In the [proof](../../agda/KnowledgeOrder.agda),
 `VisibleExtension.forward` finds the sign of an earlier proof in v,
-uses the order to locate it in w and takes the later proof from w’s
+uses the order to locate it in w, and takes the later proof from w’s
 certificate. This supplies the forward half of the agreement theorem
 even without grant inclusion. Reflection supplies the rest, and equal
 certified answers in turn recover the maps
@@ -664,6 +698,8 @@ Neither premise reports an act of veneration. Only the repository mapping
 and [source notes](../../sources/08-images/README.md) were consulted here.
 
 Starting without books or readings, A and B each grant one premise.
+Their joint question (`A&B`) draws on the pool of all grants available
+to either reader.
 
 ```text
 use none
@@ -681,8 +717,9 @@ individual questions still declare the speakers, so the pool remains legal.
 
 ### What information survives in the two answers?
 
-Neither **OPEN** answer tells us which premise the speaker can supply.
-What can the two verdicts alone guarantee about the pool?
+An **OPEN** answer about honour could come from a reader who grants
+only that the icon depicts the Word or one who grants only permission
+to venerate it. What can the two verdicts alone guarantee about the pool?
 For a fixed signed question, their *join* (`VerdictJoin.join`) keeps
 every sign present in **either**. A proof of impossibility contributes
 no sign.
@@ -729,7 +766,7 @@ reverses the question, and replays the split trial and its deletions.
 The icon readers could prove more by pooling. Suppose instead that
 two readers can each prove that the Word suffered in his humanity.
 How much could they establish from premises they share? We use the
-local [catalog](../../sources/catalog.json), glosses and mappings.
+local [catalog](../../sources/catalog.json), glosses, and mappings.
 The linked editions and translations were not consulted.
 
 * **Gregory101.** In Letter 101 to Cledonius, the contrast of flesh and
@@ -753,8 +790,10 @@ The linked editions and translations were not consulted.
   and leave the question **OPEN**. Granting suffering directly as well
   would preserve the answer but give the letters a common premise.
 
-We start without commitments or readings and give C only the grants
-A and B share. Their books differ, so C receives none.
+A reads Gregory and B reads Leo. To see how far their common grounds
+will take them, we give a third reader, C, only the grants A and B
+share. We start without commitments or readings. Their books differ,
+so C receives none.
 
 ```text
 use none
@@ -811,9 +850,10 @@ candidate lower bounds for each of the 16 ordered verdict pairs.
 
 ### Can both signs survive comparison?
 
-A and B agree that the Word suffered in his humanity, though C
-cannot establish it from their common grants. Could the readers
-share grounds for **denying** the very claim they affirm?
+A can cite Gregory’s Letter 101 for the Word’s human suffering and B
+can infer it from the crucifixion in Leo’s Letter 28. A third reader,
+C, has access only to their common grants and so lacks both letters.
+Could the readers share grounds for **denying** the very claim they affirm?
 Neither letter supplies that denial. Gregory’s mapped denial
 concerns **divinity**.
 
@@ -891,7 +931,12 @@ book grants would still have different keys. The three trials run with
 
 ### Can different books grant the same event directly?
 
-What changes if B keeps the objection but reads Cyril instead of Leo?
+Suppose A and B both deny for argument’s sake that the Word suffered
+in his humanity. A reads Gregory’s Letter 101, which we take to affirm
+that very event. B could infer it from crucifixion in Leo’s Letter 28.
+If B reads Cyril instead, can both readers cite the event directly
+despite their objections?
+
 In [Anathema 12](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml),
 the [catalog entry `cyril-cross`](../../sources/catalog.json#L126-L139)
 places both *παθόντα σαρκὶ* and *ἐσταυρωμένον σαρκὶ* in the required
@@ -900,7 +945,9 @@ takes flesh as the human respect in each phrase. Thus `Cyril12` grants
 suffering directly, even though its crucifixion grant would also suffice
 by `cross`. The linked edition was not consulted.
 
-We repeat the trial with both objections, starting without grants or readings.
+We start without grants or readings. To see what the readers share,
+we compare their books, the claims each grants directly, and the
+conclusions each can draw.
 
 ```text
 use none
@@ -919,11 +966,11 @@ A&B ? suffered(word,human)
 | Mapped direct claims and local commitments | Human suffering and its denial | **BOTH** |
 | Consequences after each reader reasons separately | Both signs | **BOTH** |
 
-The last two rows agree for a reason that would fail with Leo.
-Of Cyril’s two direct claims, `suffered(word,human)` occurs among
-Gregory’s five. Crucifixion has no match, and Gregory’s own denial
-concerns divinity. The readers therefore share the event even before
-either makes an inference.
+Why do the last two rows agree? Of Cyril’s two direct claims,
+`suffered(word,human)` occurs among Gregory’s five. Crucifixion has
+no match, and Gregory’s mapped denial concerns divinity. The readers
+therefore share the event before either makes an inference. With Leo
+they shared it only after B applied `cross`.
 
 `VerdictMeet.Passion.gregory-both` and `VerdictMeet.Passion.cyril-both`
 certify the individual answers. At the level of book keys,
@@ -933,7 +980,7 @@ both sides. Only the objection qualifies
 `VerdictMeet.Passion.cyril-opposed` derives it and excludes the event.
 
 For the second row, `VerdictMeet.Passion.Expanded` replaces each book
-with its direct claims, adds the reader’s objection and pairs matching
+with its direct claims, adds the reader’s objection, and pairs matching
 local grants. `VerdictMeet.Passion.only-signs` maps every pair into
 `Example.Extended`, which contains just the human event and its denial.
 Conversely, `VerdictMeet.Passion.both-signs` pairs the two attributions
@@ -952,21 +999,25 @@ leaves the first row **OPEN** in this fragment and the next two
 
 The result depends on two editorial choices. A reading of flesh as
 bodily tissue alone could withhold both Cyril grants because the language
-lacks that distinction. Or Gregory’s capacity reading below could withhold
-the event. Either change removes the shared direct claim, leaving just
+lacks that distinction. Or we could read Gregory as speaking only of the capacity
+to suffer and withhold the event. Either change removes the shared direct claim, leaving just
 the readers’ denial in the second row with both objections present.
 
 ### Does capacity alone establish that the Word suffered?
 
-The catalog gloss of *παθητὸν σαρκί* concerns what the Word could
-undergo. To withhold the event alone, `VerdictMeet.Passion.Capacity`
-keeps four [Gregory101 grants](../../sources/12-gregory/case.json).
-The human mind and the maxim come from the argument against a Christ
-without a human mind. The Marian title remains, as does the denial of
-divine suffering, a separate editorial choice.
+In Gregory’s Letter 101 the catalog gloss of *παθητὸν σαρκί* concerns
+what the Word could undergo. Can we still establish that he actually
+suffered if we withhold the editor’s attribution of the event?
+`VerdictMeet.Passion.Capacity` keeps four [Gregory101 grants](../../sources/12-gregory/case.json).
+Against the view that Christ lacked a human mind, Gregory affirms
+that the Word assumed one. We apply Gregory’s maxim to the intellect.
+If the Word did not assume it, he did not heal it. The Marian title remains,
+as does the denial of divine suffering, a separate editorial choice.
 
 Starting without grants or readings, A enters the four premises
-separately because choosing the whole letter would restore the disputed event.
+separately because choosing the whole letter would restore the disputed
+event. B keeps Leo’s Letter 28 so we can compare A’s answer with the
+inference from crucifixion.
 
 ```text
 use none
@@ -997,11 +1048,13 @@ readers share a conclusion beyond their common premises.
 ### Does impassibility supply a denial of the event?
 
 The [catalog entry for Gregory101](../../sources/catalog.json) treats
-*ἀπαθῆ θεότητι* too as a description of capacity. The preceding trial
-took it to warrant a denial of divine suffering. To withhold both
-judgments about the event, `VerdictMeet.Passion.WithoutPassion` drops
-only `A - suffered(word,divine)` from that trial. Again the session
-starts without grants or readings.
+*ἀπαθῆ θεότητι* as a description of the Word’s impassibility in
+divinity. Does this description of capacity warrant a denial that
+the Word suffered in his divinity? The preceding trial assumed it did.
+To withhold both judgments about the event,
+`VerdictMeet.Passion.WithoutPassion` drops only the move
+`A - suffered(word,divine)` from that trial. Again the session starts
+without grants or readings.
 
 ```text
 use none
@@ -1074,7 +1127,7 @@ membership may differ.
 
 Here inclusion means a map of access witnesses for each grant.
 Minimality requires the reverse inclusion for every sufficient
-subcontext. No decision procedure, unique proof or
+subcontext. No decision procedure, unique proof, or
 [additivity of whole documents](../research/theory.md) is assumed.
 The registered rules all have premises, so even the first leaf of
 a proof witnesses that a successful singleton is minimal. This last
@@ -1086,7 +1139,9 @@ that an affirmation is impossible.
 
 For `suffered(word,human)`, the [Ephesus mapping](../../sources/04-ephesus/case.json)
 and [Chalcedon mapping](../../sources/05-chalcedon/case.json) give five
-ways through the four selected books.
+ways to prove that the Word suffered in his humanity from the four
+selected books. Could we still prove the event if we withdrew one
+of the books a proof cites?
 
 | Last step | Book occurrences in premise order | Minimal set? |
 | --- | --- | --- |
@@ -1124,10 +1179,10 @@ no crucifixion premise for `cross`, every proof requires both grants.
 Agda checks this necessity for arbitrary subcontexts. Of the four
 subsets only the pair succeeds.
 
-The [local catalog](../../sources/catalog.json#L126-L155) reads both
-events in the required confession as human. Withholding Cyril’s direct
-suffering claim alone would remove the first row and leave the singleton
-intact. Reading *dicitur* in [Leo28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
+What about the first three rows? The [local catalog](../../sources/catalog.json#L126-L155)
+reads both events in Cyril’s required confession as human. Withholding
+Cyril’s direct suffering claim alone would remove the first row and
+leave the singleton intact. Reading *dicitur* in [Leo28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum)
 as mere report would instead remove Leo’s crucifixion grant and his
 singleton. Both trials leave the full pool **SUPPORTED**. This observation
 cannot choose between the [editorial readings](../../sources/04-ephesus/README.md#god-suffered).
@@ -1178,8 +1233,10 @@ would wrongly certify the pair as minimal for that observation.
 
 ### Which support survives a single pass?
 
-In the mixed proof, withdrawing `431` first leaves Chalcedon without
-a premise for the child’s suffering. We need never retry that
+In the proof that draws on two books, Chalcedon (`451`) identifies
+Mary’s child with the Word and Cyril (`431`) supplies the child’s
+suffering. Withdrawing `431` first leaves Chalcedon without a premise
+for the child’s suffering. We need never retry that
 failed deletion. If we could prove the event without either book,
 transport would give us a proof with Chalcedon alone, the very
 possibility we just ruled out (`staysFailed`). We can safely drop
@@ -1218,7 +1275,7 @@ inclusion minimality, with no comparison of the sizes of incomparable
 supports.
 
 Applied to the mixed proof, `onProof` can recover only minima among
-its leaves. With all four books available, whichever of `431`, `Cyril12`
+its leaves. With all four books available, whichever of `431`, `Cyril12`,
 and `Leo28` comes last survives, giving eight of the 24 orders to each.
 The [whole-document theorem](../research/theory.md) explains why these
 book minima are singletons. Deletion also handles the two separate
@@ -1227,8 +1284,9 @@ support, while the subset search below checks all the book supports.
 
 ### What can a reader check in the dialogue?
 
-In three trials we keep the explicit question fixed and vary A’s
-books. Each starts without grants or readings.
+Which books can A give up and still prove that the Word suffered in
+his humanity? We keep the question fixed across three trials, each
+starting without grants or readings.
 
 ```text
 use 431
@@ -1237,14 +1295,17 @@ A ? suffered(word,human)
 ```
 
 Deleting A’s three personal selections leaves the shared book `431`.
-It supplies both premises of `passion`, preserving **SUPPORTED**.
+Cyril identifies Mary’s child with the Word and attributes suffering
+to the child. These two premises of `passion` preserve **SUPPORTED**.
 
 ```text
 use 431
 A ? suffered(word,human)
 ```
 
-Replacing the remaining book gives **OPEN** within this fragment.
+Replacing Cyril with Chalcedon (`451`) keeps the identity but loses
+the child’s suffering. With no other route to either sign, the answer
+is **OPEN** within this fragment.
 
 ```text
 use 451
@@ -1269,17 +1330,17 @@ python3.12 -B -m casaubon.supports 'suffered(word,human)' \
 
 ### When does agreement require common grounds?
 
-Two readers identify Mary’s child with the Word. For one, that
-identity lets the child’s suffering count as the Word’s. For the
-other, the Word is already the subject of the crucifixion. How much
-can the readers prove on the ground they share?
+Two readers agree that the Word suffered in his humanity. Can they
+prove it from premises they both accept? Both identify Mary’s child
+with the Word. A uses that identity to attribute the child’s suffering
+to the Word. B can start with the Word’s crucifixion instead.
 
-In this hypothetical exchange A takes identity and the child’s
-suffering from the [mapping of `431`](../../sources/04-ephesus/case.json),
+In this hypothetical exchange the readers select individual premises.
+A takes both premises from the [mapping of `431`](../../sources/04-ephesus/case.json),
 “Cyril II, union and birth” and “Cyril II,
-suffering”. B borrows the identity and adds the
+suffering”. B accepts the identity and adds the
 [crucifixion mapped from `Leo28`, V](../../sources/catalog.json#L141-L155).
-Both start without books, commitments or readings.
+Both start without books, commitments, or readings.
 
 ```text
 use none
@@ -1292,16 +1353,19 @@ B ? suffered(word,human)
 ```
 
 Both answers are **SUPPORTED**, A’s through `passion` and B’s through
-`cross`. Yet their common premise leaves the question **OPEN** in this
-fragment. Deleting B’s concession preserves the gap even with nothing
-in common. By contrast, if B also concedes the child’s suffering, the
-two answers stay the same but the shared premises now prove the event.
-B can still argue from crucifixion. What matters is whether B *could*
-use A’s grounds.
+`cross`. Identity alone says nothing about what happened to the child,
+so their common premise leaves the question **OPEN** in this fragment.
+If B withdraws the grant of identity, the readers share no premise,
+yet each can still prove the event. If B keeps the identity and adds
+the child’s suffering, the two answers stay the same but the shared
+premises now prove the event. B can still argue from crucifixion.
+What matters is whether B *could* use A’s grounds.
 
 [EvidenceLattice.agda](../../agda/EvidenceLattice.agda) explains why
-A’s grounds decide this example. Write C(Γ) for all signed conclusions
-derivable from grants Γ. For arbitrary grant predicates, `intersection-sound`
+A’s grounds decide this example. Let Γ and Δ describe the grants
+available to the two readers. Their intersection Γ ∩ Δ consists of
+the grants available to both. Write C(Γ) for all signed conclusions
+derivable from Γ. For arbitrary grant predicates, `intersection-sound`
 gives
 
 $$
@@ -1318,12 +1382,14 @@ the [common route criterion](../research/common-ground.md#can-the-last-step-pred
 for arbitrary contexts. A book grant still counts as one key unless
 its clauses are explicitly supplied as local premises.
 
-Here A’s pair is minimal. If the intersection sufficed, it would be a
-sufficient subcontext of that pair and would therefore contain **both**
-premises. B lacks the child’s suffering. The witness `passion-gap`
-in `PassionGap` combines the two independent proofs with this
+A’s pair is a minimal support. Neither premise alone proves the
+Word’s suffering, and A lacks the crucifixion premise for `cross`.
+Since the intersection is a subset of A’s pair, it could prove the
+event only by retaining **both** premises. In the original exchange
+B lacks the child’s suffering. The witness `passion-gap` in
+`PassionGap` combines the two independent proofs with this
 impossibility argument. It supplies no signed denial. On the report-only
-reading of Leo’s *dicitur* discussed above, B would lose crucifixion
+reading of Leo’s *dicitur*, B would lose the attribution of crucifixion
 and answer **OPEN**. The gap would disappear because the readers
 ceased to share the conclusion.
 
@@ -1341,7 +1407,7 @@ Its proof therefore works in their intersection (`least-implies-exact`).
 With just Cyril’s two local premises available, the pair is least.
 Adding the option of Leo’s crucifixion leaves the pair minimal but
 takes away its claim to be least. The [independent check](../../tests/test_theorem_intersection_gap.py)
-finds six failures among the 64 ordered pairs drawn from the three
+finds six failures among the 64 ordered pairs of subsets of the three
 premises. In each, one reader has exactly Cyril’s pair and the other
 has crucifixion with at most one member of that pair.
 
@@ -1358,14 +1424,15 @@ python3.12 -B -m unittest tests.test_theorem_intersection_gap
 
 ### When must one speaker already have the pooled conclusion?
 
-Now divide Cyril’s two premises between the speakers. The
-[mapping of the second letter](../../sources/04-ephesus/case.json#L8-L19)
+What if A grants only that Mary’s child is the Word and B grants
+only that the child suffered in his humanity? The
+[mapping of Cyril’s second letter to Nestorius](../../sources/04-ephesus/case.json#L8-L19)
 stays fixed, but a reader can accept “Cyril II, union and birth”
 and “Cyril II, suffering” selectively. Taking `431` as a whole would
 give either reader both premises.
 
-The speakers begin without documents, commitments or readings.
-The formula keeps the human respect fixed.
+The speakers begin without documents, commitments, or readings.
+We ask whether the Word suffered, keeping the human respect fixed.
 
 ```text
 A + sameperson(child,word)
@@ -1412,11 +1479,14 @@ is no minimum to count.
 
 ### Why do six conclusions escape private supply?
 
-Gregory’s conditional shows why the sign matters. The
+Which conclusions can two readers prove together when neither can
+prove them alone? One of the six is a denial about the healing of
+the human intellect. In the
 [Greek excerpt from Letter 101](../../sources/catalog.json#L192-L204),
-“Τὸ γὰρ ἀπρόσληπτον, ἀθεράπευτον”, concerns what goes unhealed
-if it is unassumed. The [mapping of Ep. CI](../../sources/12-gregory/case.json)
-specializes the maxim to the intellect. Gregory affirms the assumption
+Gregory of Nazianzus gives a maxim about what goes unhealed if it
+is unassumed, “Τὸ γὰρ ἀπρόσληπτον, ἀθεράπευτον”. The
+[mapping of Ep. CI](../../sources/12-gregory/case.json) specializes
+the maxim to the intellect. Gregory affirms the assumption
 of a human mind. The denial required to apply the conditional belongs
 to a [temporary objection](../../sources/12-gregory/README.md), so the
 letter alone leaves healing **OPEN**. A reader who merely withholds
@@ -1430,8 +1500,9 @@ excerpts and mappings were consulted for these letters. The linked
 remains unconsulted.
 
 The table gives all seven minimal supports with more than one local
-grant. Each row is a separate hypothetical exchange. The entries on
-each side together specify that speaker’s entire commitment.
+grant. Mary’s title has two such supports. Each row is a separate
+hypothetical exchange. The entries on each side together specify
+that speaker’s entire commitment.
 
 | Pooled sign | A grants | B grants |
 | --- | --- | --- |
@@ -1443,7 +1514,7 @@ each side together specify that speaker’s entire commitment.
 | `theotokos(mary)` | `god(word)`, `sameperson(child,word)` | `born(child,mary,human)` |
 | `honourreaches(icon,word)` | `represents(icon,word)` | `permitted(veneration,icon)` |
 
-The first title argument already names the Word as the one born.
+In the first title argument B already names the Word as the one born.
 The second must establish that attribution before divinity can support
 the title. Withdrawing identity defeats only the second argument.
 In the same way, a reader who grants crucifixion can infer suffering
@@ -1455,9 +1526,10 @@ Agda checks a stronger counterexample than six separate failures.
 Combining all rows except the first title route, column by column,
 gives the single world `Split`. Neither speaker can establish either
 sign of any of the six questions. The pool proves exactly the indicated
-side of each (`separate`, `together`, `failure`). Including the named
-birth would spoil the example because B would already prove the Word’s
-birth. In the control world `emptyVoice` and `emptyPool` certify **OPEN**
+side of each (`separate`, `together`, `failure`). Including B’s premise
+from the first title argument would spoil the example because B would
+already prove the Word’s birth. In the control world `emptyVoice`
+and `emptyPool` certify **OPEN**
 for every question. These certificates concern the specified grants.
 
 For every other sign, `recover` follows the last inference. A local
@@ -1565,14 +1637,15 @@ minimum leaves both parts insufficient.
 | Intersection alone | 2 | One composite support each for `united` and `honourreaches(icon,word)` |
 | Neither | 3 | Competing routes including a composite for `born(word,mary,human)`, `suffered(word,human)` and `theotokos(mary)` |
 
-The two middle rows reverse the difficulty. A reader can grant
+Why do the two middle rows preserve opposite laws? A reader can grant
 procession from the Father directly while another infers it from
 joint origin. Each has a sufficient grant, yet they need share none.
 For the icon, any two successful readers must share both premises,
 even though the dialogue shows how two unsuccessful readers can
-supply them between them. This explains why the number passing both
-tests falls from 60 to 58 when the grants of the documents can be
-separated. The other loss is `united`.
+supply them between them. Among unions and intersections of the 22
+fragments, 60 signs pass both tests. Allowing readers to separate
+the icon premises costs us one of those signs. Separating the premises
+for `united` costs us the other, leaving 58.
 
 Gregory’s example marks the boundary of the stock. The 65 reachable
 signs exclude `!healed(intellect)`. Adding only the hypothetical
