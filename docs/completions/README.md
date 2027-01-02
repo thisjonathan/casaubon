@@ -12,9 +12,14 @@ The denial about his birth concerns his divinity alone. With his human
 birth unsettled, *Theotokos* remains **OPEN** under these rules.
 Neither `theotokos(mary)` nor its denial follows from the four grants.
 
-What evidence would fill the gap? The command keeps the four grants
-fixed and tries combinations of three **hypotheses**. Run it from
-the repository root with Python 3.10 or newer.
+What evidence would fill the gap? We might find a passage attributing
+the human birth directly to the Word. If a passage tells us only that
+Mary bore the child, we would also need grounds for identifying that
+child with the Word.
+
+The command keeps the four grants fixed and tries combinations
+of these three **hypotheses**. Run it from the repository root
+with Python 3.10 or newer.
 
 ```sh
 python3 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
@@ -24,20 +29,21 @@ python3 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
 
 The report gives two ways to get from `Baseline OPEN` to
 `Result SUPPORTED`. Both proofs cite Nestorius’s reply for `god(word)`.
-To see what we supplied, look at the line for the Word’s human birth.
+They differ in how they establish the Word’s human birth.
 
 * In the first proof, `born(word,mary,human)` is a `hypothetical local grant`.
   The rule `title` applies immediately.
-* In the second, the rule `birth` attributes the child’s human birth
-  to the Word. Here we supply two hypotheses, that Mary bore the child
-  (`born(child,mary,human)`) and that the child and the Word are the
-  same person (`sameperson(child,word)`).
+* In the second, we supply the child’s human birth
+  (`born(child,mary,human)`) and the identity of the child with
+  the Word (`sameperson(child,word)`). The rule `birth` lets us
+  attribute that birth to the Word.
 
+Why does the report include the pair when a single grant suffices?
 Each `Without` line shows what happens when we withdraw one addition
-from that answer. In every case the question returns to OPEN. Both
-sets are therefore **inclusion-minimal**. The pair qualifies even
-though a single grant suffices in the first proof. Neither set
-contains the other.
+from that answer. In every case the question returns to OPEN.
+Neither member of the pair can do the work of both, and the grant
+that suffices on its own lies outside the pair. Both sets are
+**inclusion-minimal**.
 
 If we have evidence for the child’s birth alone, the second proof
 gives us a precise question to put to the reply. Where, if anywhere,
@@ -47,16 +53,19 @@ Nestorius affirmed it. No grant is written back to a document or session.
 
 ## Inputs and results
 
-Put the claim to prove first. Use typed formulas throughout, prefixing
-a denial with `!`. The sign tells us which side to prove. Resolve
-phrases such as “God suffered” to a subject and respect before searching.
-Repeat `--doc` for document keys, `--local` for fixed initial grants, and
-`--candidate` for possible additions. All three lists default to empty.
-The search checks every input even if the claim already follows.
+To try the second argument alone, offer just the two premises
+for `birth` alongside Nestorius’s reply. Put the claim to prove
+first. Use typed formulas throughout, prefixing a denial with
+`!`. The sign tells us which side to prove. For “God suffered”,
+first specify who suffered and in what respect.
+
+Repeat `--doc` for document keys, `--local` for fixed initial grants,
+and `--candidate` for possible additions. All three lists default to
+empty. The search checks every input even if the claim already follows.
 It pools the selected grants, so run once per document to compare
 witnesses independently.
 
-Try the second route alone using both forms of the repeatable alias,
+This command uses both forms of the repeatable alias,
 `--c FORMULA` and `--c=FORMULA`. Even with prices, `--c` and `--ca`
 select `--candidate`, while `--co` selects `--cost`.
 
@@ -64,6 +73,12 @@ select `--candidate`, while `--co` selects `--cost`.
 python3.12 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
   --c 'born(child,mary,human)' --c='sameperson(child,word)'
 ```
+
+Does the argument about birth carry over to suffering? The first
+command below compares an argument from the child’s suffering with one
+from the Word’s crucifixion. The remaining examples show how to
+read the report when the claim already follows, when no addition
+suffices, and when the initial grants oppose the claim.
 
 ```sh
 # Two routes through cross and passion. Add --max-checks 1 to see a partial answer.
@@ -84,26 +99,35 @@ python3 -B -m casaubon.completions '!count(naturalwills,one)' \
   --candidate 'count(naturalwills,three)' --candidate 'count(personalwills,two)'
 ```
 
-With Nestorius the suffering question starts OPEN. Either crucifixion
-alone (`cross`) or the child’s suffering with the same identity as
-before (`passion`) suffices. In the last command, a personal count
-cannot affect natural wills. Either alternative natural count proves
-the requested denial while the original affirmation stands, hence
-BOTH. The report lists all clashes by unsigned atom. No unrelated
-claim follows from a clash.
+With Nestorius’s reply alone, the Word’s human suffering is OPEN.
+The rule `passion` lets us attribute the child’s suffering to the
+Word once we identify the two. If we grant that the Word was
+crucified in his humanity, `cross` establishes his suffering without
+that identification.
 
 Add `--json` to the two middle commands to see which list is empty.
 With Cyril’s letter (`431`), the only solution has `add: []`
 because the title already follows. The same holds if both signs
 follow initially. With Nestorius, the search excludes the title
-itself and the child’s birth alone falls short. Here the empty
-`solutions` list establishes failure with the offered candidates
-only because `truncated` is false.
+itself as a candidate and the child’s birth alone falls short.
+The empty `solutions` list establishes failure with the offered
+candidates only because `truncated` is false.
 
-The Python function `analyze` returns the same data as `--json`.
+In the last command we grant one natural will and ask for a proof
+of the denial, so the denial starts OPPOSED. Exact counts exclude
+one another only when they count the same thing. Two personal wills
+tell us nothing here about the number of natural wills. Either two
+or three natural wills suffice to rule out one, while the original
+affirmation stands. The verdict is BOTH. The report lists all
+clashes by unsigned atom. No unrelated claim follows from a clash.
+
 In [the dialogue about pooled premises](../../sources/10-premises/dialogue.txt)
 (case 10), A grants the child’s human birth and B grants the Word’s
-divinity. If we pool those initial grants, only identity is missing.
+divinity. Would identifying the child with the Word let either
+speaker prove Mary’s title? Even with that addition, the title
+follows only when we pool their grants. We can check the pooled
+argument with the Python function `analyze`, which returns the
+same data as `--json`.
 
 ```python
 from casaubon.completions import analyze
@@ -115,17 +139,18 @@ assert report["solutions"][0]["without"] == {"sameperson(child,word)": "open"}
 assert not report["truncated"]
 ```
 
-Here `without` shows that removing identity returns us to the OPEN
-baseline. It records the verdict for each single deletion from the
-sorted `add` list. Each trial starts afresh from `documents` and
-`local`. Alongside the `target`, the report gives normalized `candidates`
-and the `eligible` search pool. The `baseline` and each solution give
-lowercase `status`, `clashes`, and `proof` lines keyed by available sign.
+Removing identity returns the pooled question to its OPEN baseline.
+The field `without` records the verdict for each single deletion from
+the sorted `add` list. Each trial starts afresh from `documents` and
+`local`. Alongside the `target`, the report gives the normalized
+`candidates` and the `eligible` candidates the search can use.
+The `baseline` and each solution give a lowercase `status`, a list
+of `clashes`, and `proof` lines keyed by available sign.
 
 <details>
 <summary>How proof lines appear on different terminals</summary>
 
-The proof of the reply’s contribution begins
+The proof line citing Nestorius for the Word’s divinity begins
 `god(word)  ←  Nestorius · Reply` on UTF-8 stdout and
 `god(word)  <-  Nestorius * Reply` on ASCII stdout, with backslash
 escapes for other non-ASCII characters.
@@ -136,7 +161,7 @@ PYTHONIOENCODING=ascii python3.12 -B -m casaubon.completions 'god(word)' --doc N
 
 Baseline and solution proofs and document citations for opposed
 leaves use this fallback. Latin-1 can represent the middle dot but lacks
-the arrow, so the whole line uses ASCII. The priced trial
+the arrow, so the whole line uses ASCII. The priced trial below
 checks one subset. Removing the hypothetical birth leaves the title OPEN.
 
 ```sh
@@ -157,11 +182,11 @@ PYTHONIOENCODING=ascii python3.12 -B -m casaubon.completions 'theotokos(mary)' \
   --local '!sameperson(child,word)' --explain-leaves
 ```
 
-The command checks the complete text before writing it. ASCII cannot
-represent the arrow in `!sameperson(child,word)  ←  initial local grant`,
-so this example exits with status 2, reports the encoding problem on
-stderr, and leaves stdout empty. Adding `--json` preserves the arrow
-through an escape. With `PYTHONIOENCODING=utf-8` the text shows it directly.
+The command checks the complete text before writing it. Because of
+the arrow in `!sameperson(child,word)  ←  initial local grant`, this
+example exits with status 2, reports the encoding problem on stderr,
+and leaves stdout empty. Adding `--json` preserves the arrow through
+an escape. With `PYTHONIOENCODING=utf-8` the text shows it directly.
 Removing the local grant leaves the identity OPEN and the text fits ASCII.
 
 </details>
@@ -180,7 +205,7 @@ python3.12 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
 
 The baseline is OPEN, and the one trial fails. Under
 `Hypothetical pool for theotokos(mary)`, two rules each lack a
-premise, but only one claim appears under `Unreachable leaves`.
+premise. Why does only one claim appear under `Unreachable leaves`?
 
 The premise missing from `title` is `born(word,mary,human)`. We
 could infer it by `birth` if we knew that Mary’s child was the Word.
@@ -190,8 +215,11 @@ completes the pair from the opening example. The report considers
 the denial `!theotokos(mary)` separately. It too is an unreachable
 leaf because no rule concludes it.
 
-In Python we can ask for the same explanation even if we set the
-budget for trying subsets to zero.
+We can locate a gap like this without trying subsets one by one.
+Adding grants preserves every derivation. If even the full set of
+eligible additions fails to establish the title, every subset must
+fail too. In Python we can therefore ask for the same explanation
+with a budget of zero for subset trials.
 
 ```python
 from casaubon.completions import analyze
@@ -206,11 +234,11 @@ assert report["blocks"]["!" + title]["leaves"] == ["!" + title]
 ```
 
 To compute `blocks` in Python and `--json`, the search tries all
-eligible additions together for each sign. Adding grants preserves
-every derivation, so if the whole pool fails, every subset fails.
-Both signs start with the same documents, fixed locals, and candidates.
-Each excludes itself from its own `eligible` list. Fixed grants of either sign
-stand, and the answers may describe different trials.
+eligible additions together for each sign. Both signs start with
+the same documents, fixed local grants, and candidates. Each excludes
+itself from its own `eligible` list. Fixed grants of either sign
+stand, but the two lists can differ, so the answers may describe
+different trials.
 
 If `reachable` is true, `leaves` and `rules` are empty. Otherwise the
 report follows every rule for the missing sign and continues through
@@ -220,35 +248,44 @@ with its `rule` key, `conclusion`, and `missing` premises. The sorted
 Different routes may need different leaves, so the list alone
 cannot tell us which ones to grant together.
 
-This check uses at most two extra closures outside `max_checks`, even
-at zero. It leaves `checked`, `truncated`, solutions, and cost ranking
-unchanged. Reachability alone gives no minimum or price. Failure supplies
-neither a signed denial nor an Agda proof of non-derivability.
+Computing what follows from each pool takes at most two extra
+closures in all. These fall outside `max_checks`, even at zero,
+and leave `checked`, `truncated`, solutions, and cost ranking
+unchanged. Reachability alone gives no minimum or price. Failure
+supplies neither a signed denial nor an Agda proof of non-derivability.
 
 ## Is a missing premise opposed?
 
-Gregory holds that what Christ has not assumed he has not healed.
-What further premise would let us conclude that the human intellect
-went unhealed?
+When a proof stops at a missing premise, we may have evidence
+against that premise. Gregory holds that what Christ has not
+assumed he has not healed. To conclude that the human intellect
+went unhealed, [the healing rule](../../sources/12-gregory/README.md)
+requires both this maxim (`requires(intellect)`) and the claim
+that the Word did not assume a human mind (`!mind(word)`).
+
+If we offer only the maxim, what evidence bears on the missing
+claim? The option `--explain-leaves` shows whether we have grounds
+for its opposite. To see what the Third Council of Constantinople
+contributes, run the command with [681](../../sources/07-wills/case.json)
+and again without `--doc 681`.
 
 ```sh
 python3.12 -B -m casaubon.completions '!healed(intellect)' \
   --candidate 'requires(intellect)' --doc 681 --explain-leaves
 ```
 
-Run again without `--doc 681`. Both runs start with the target **OPEN**
-and check one unsuccessful subset. Given the maxim,
-[the healing rule](../../sources/12-gregory/README.md) still needs
-`!mind(word)`, the claim that the Word did not assume a human mind.
-With no documents that claim is **OPEN**. With
-[681](../../sources/07-wills/case.json) it is **OPPOSED** because
-“Exposition, following the five synods” grants `mind(word)` directly.
+Both runs start with the target **OPEN** and check one unsuccessful
+subset. The difference appears in the verdict on `!mind(word)`.
+With no documents that claim is **OPEN**. With `681` it is
+**OPPOSED** because “Exposition, following the five synods” grants
+`mind(word)` directly.
 
+Does that opposition prevent us from trying the missing premise?
 Add `--candidate '!mind(word)'` to the command with 681. Granting
 both candidates derives `!healed(intellect)` and leaves a clash on
-`mind(word)`. Gregory himself affirms that the Word assumed a human
-mind. The denial belongs to the trial. Opposing evidence neither
-prevents us from trying it nor establishes constructive impossibility.
+`mind(word)`. The opposing evidence does not establish constructive
+impossibility. Gregory himself affirms that the Word assumed a human
+mind. The denial belongs to the trial.
 
 For the gaps alone, replace `--explain-leaves` with `--explain`.
 Every prefix from `--e` through `--explain-` selects `--explain-blocks`
@@ -264,9 +301,11 @@ additional closures or subset checks beyond the block explanation.
 
 ## Which explanation costs least?
 
-Suppose we price the Word’s human birth at 5 and the child’s birth
-and personal identity at 1 each. These prices express the reader’s
-preferences. The source mapping supplies none.
+With Nestorius’s reply we need only one more grant to establish
+Mary’s title. But we might more readily accept the two premises
+of `birth` than its conclusion. To express that preference, suppose
+we price the Word’s human birth at 5 and the child’s birth and
+personal identity at 1 each. The source mapping supplies no prices.
 
 ```sh
 python3.12 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
@@ -274,10 +313,14 @@ python3.12 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
   --candidate 'sameperson(child,word)' --cost 'born(word,mary,human)=5'
 ```
 
-The baseline stays OPEN. After seven checks the pair ranks first at cost 2.
-With `--max-checks 2` only the single grant appears, at cost 5.
-That price is the best seen so far. Prices change only the ranking,
-so the search still tries smaller sets first to check each deletion.
+The baseline stays OPEN. After seven checks the pair ranks first at
+cost 2. With `--max-checks 2` only the single grant appears, at cost 5.
+Prices change only the ranking. The search still tries smaller sets
+first to check each deletion, so it has yet to try the pair at that
+cutoff. The price of 5 is only the best seen so far.
+
+In Python, `optimality_proven` distinguishes a confirmed minimum
+from a provisional result.
 
 ```python
 from casaubon.completions import analyze
@@ -290,23 +333,28 @@ assert report["optimality_proven"] and report["best_cost"] == 2
 assert [(s["cost"], s["add"]) for s in report["solutions"]] == [(2, pair), (5, [birth])]
 ```
 
-Repeat `--cost 'FORMULA=N'` or pass a Python mapping. Each key must name
-a supplied candidate with the same sign. Duplicate assignments after
-normalization are errors. Prices are nonnegative integers
-excluding booleans. The report’s `costs` covers even ineligible
-candidates, defaulting to 1 per unpriced candidate. Each distinct
-addition costs its price once however often used. Documents, initial
+To set prices, repeat `--cost 'FORMULA=N'` or pass a Python mapping.
+Each key must name a supplied candidate with the same sign. Duplicate
+assignments after normalization are errors. Prices are nonnegative
+integers excluding booleans. The report’s `costs` covers even ineligible
+candidates and assigns 1 to each unpriced candidate. We pay for each
+distinct addition once however often we use it. Documents, initial
 grants, and rule steps are free. Omit costs for the original report
 and order.
 
-All inclusion-minimal explanations found remain visible, ordered by total
-cost, then size, then the sorted list of formulas. All entries matching
-`best_cost` tie. Removing redundant grants cannot increase a nonnegative
-total, so a cheapest sufficient set has an equally cheap minimal subset.
-Redundant zero-cost supersets stay omitted. BOTH counts as sufficient.
+Could we miss a cheaper proof by keeping only inclusion-minimal
+sets? Removing a redundant grant cannot increase a nonnegative
+total. We can keep removing such grants from a cheapest sufficient
+set until we reach an equally cheap minimal subset. Redundant
+supersets that tie because the extra grants cost zero stay omitted.
+A verdict of BOTH counts as sufficient because the requested sign
+follows.
 
-`best_cost` is null when no solution was found. `optimality_proven` is true
-only for a completed search with a solution, including an already established
+The report lists every inclusion-minimal explanation found, ordered
+by total cost, then size, then the sorted list of formulas. All entries
+matching `best_cost` tie. If the search found no solution, `best_cost`
+is null. The report sets `optimality_proven` to true only for a
+completed search with a solution, including an already established
 target at cost 0. Every truncated report leaves optimality unconfirmed,
 even if a zero-cost answer appeared, since ties may remain.
 
@@ -319,46 +367,63 @@ before printing a report. Use the Python API for such totals.
 
 ## Search and limits
 
-1. Compute everything that follows from the documents and fixed locals,
-   their [closure](../../casaubon/dialogue.py). Work backwards through
-   every [rule](../../casaubon/corpus.py) for the requested sign, stopping
-   at established signs and visiting shared goals once. Only missing
-   premises on these paths can be necessary. Keep matching candidates,
-   excluding duplicates and the target itself after parsing.
-2. Try nonempty subsets by increasing size, then lexicographically.
-   Each call to `close()` adds just that subset to the original grants.
-   The trace shows one derivation per available sign. Different proofs
-   using the same additions share an answer.
-3. Keep a successful set exactly when every single deletion loses the
-   requested sign. Each deletion was checked earlier, at baseline or
-   in a smaller trial. If any smaller subset worked, we could remove
-   one grant outside it and keep its proof. Every reported set is therefore
-   inclusion-minimal even at a cutoff.
+A cutoff can hide a cheaper answer. Could it also make a redundant
+grant look necessary? The answer depends on the order of the trials.
+
+1. The search first computes everything that follows from the
+   documents and fixed local grants, their [closure](../../casaubon/dialogue.py).
+   It works backwards through every [rule](../../casaubon/corpus.py)
+   for the requested sign, stopping at established signs and
+   visiting shared goals once. Only missing premises on these paths
+   can be necessary. The search keeps matching candidates, excluding
+   duplicates and the target itself after parsing.
+2. The search tries nonempty subsets by increasing size, then
+   lexicographically. Each call to `close()` adds just that subset
+   to the original grants. The trace shows one derivation per
+   available sign. Different proofs using the same additions share
+   an answer.
+3. A successful set qualifies exactly when every single deletion
+   loses the requested sign. The verdict for each deletion comes
+   from the baseline or a smaller trial. If any proper subset worked,
+   we could remove one grant outside it and keep its proof. So every
+   reported set is inclusion-minimal even at a cutoff.
 
 For *n* eligible grants there are at most 2^*n* − 1 nonempty trials.
-`--max-checks` defaults to 4096 and accepts nonnegative integers. The baseline
-is free. `checked` counts nonempty trials, including supersets. If the next
-trial would exceed `max_checks`, the report marks `truncated` true. With zero
-budget an empty pool is still complete. Increase the limit to finish an
-incomplete search. OPEN and exhausted searches concern only the chosen
-fragment. A signed denial is a claim. Constructive impossibility would
-require a separate proof. These Python trials emit no Agda certificates.
+`--max-checks` defaults to 4096 and accepts nonnegative integers.
+The baseline is free. The field `checked` counts nonempty trials,
+including supersets of successful sets. If the next trial would
+exceed `max_checks`, the report marks `truncated` true. With zero
+budget an empty pool is still complete. Increase the limit to finish
+an incomplete search.
+
+Even an exhaustive search tells us only what the chosen grants,
+candidates, and rules allow. An OPEN verdict means that neither
+sign follows in this fragment. A signed denial is itself a claim.
+Constructive impossibility would require a separate proof. These
+Python trials emit no Agda certificates.
 
 ## Reading the example
 
-The [local account of Ephesus](../../sources/04-ephesus/README.md)
+Do Cyril and Nestorius disagree about Mary’s title? The
+[local account of Ephesus](../../sources/04-ephesus/README.md)
 identifies [the two letters](https://www.papalencyclicals.net/councils/ecum03.htm).
 The pair we tried as hypotheses for Nestorius appears among Cyril’s
 grants. In `431`, “Cyril II, union and birth” supplies the child’s
 human birth, the identity of that child with the Word, and the Word’s
-divinity. Granting the title directly would hide those steps in the trace.
+divinity. From these premises we infer the title by `birth` and
+`title`. Granting the title directly would hide those steps in the trace.
 
 Under `Nestorius`, “Reply on impassibility and the Marian title”
 grants `god(word)`, `christotokos(mary)`, `!suffered(word,divine)`, and
 `!born(word,mary,divine)`. The local mapping treats the preference
-for *Christotokos* as leaving *Theotokos* undecided. Reading it
-as an explicit denial of *Theotokos* would change OPEN to OPPOSED
-and both successful trials to BOTH.
+for *Christotokos* as leaving *Theotokos* undecided. On that reading
+we have grounds for saying that Cyril calls Mary *Theotokos*,
+but none here for saying that Nestorius denies her that title.
+
+Reading the preference as an explicit denial of *Theotokos* would
+change OPEN to OPPOSED. Both minimal completions would then yield
+BOTH, since supplying the missing premises would leave the denial
+in place.
 
 This comparison uses the local mappings and notes only. The linked
 edition was not consulted.
