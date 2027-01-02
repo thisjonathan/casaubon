@@ -75,15 +75,20 @@ glosses.
 | Gregory’s citation, §8 | Outside the citation | Τὸ πνεῦμα τὸ ἅγιον, ὃ παρὰ τοῦ πατρὸς ἐκπορεύεται |
 
 In both [Gospel volumes](../../sources/_texts/README.md) the words
-“from the Father” occur twice, first in the speaker’s promise
-“I shall send” and then in the account of the Spirit’s procession.
-To infer that the sender also contributes to procession we would need
-an argument connecting the two verbs. Gregory cites only the second
-clause. He calls its subject “the Holy Spirit” where both Gospel
-texts have “the Spirit of truth”. The comparison cannot tell us
-which copy Gregory used.
-Although the Clementine wording here agrees with the catalog
-quotation, our premise comes from the Nova Vulgata.
+“from the Father” occur twice. In the Clementine Latin, Jesus
+promises “I shall send” (*mittam*) and addresses those to whom he
+will send the Spirit (*vobis*). This future sending is what we mean
+by the Spirit’s *temporal mission*. With *procedit* the subject
+changes. The Spirit proceeds, and on our reading *a Patre* tells
+us from whom he has his eternal origin. To infer that the Spirit
+also proceeds from the Son, we would need a reason to take Jesus’
+promise to send the Spirit as evidence of his part in that origin.
+
+Gregory cites only the clause about procession. He calls its
+subject “the Holy Spirit” where both Gospel texts have
+“the Spirit of truth”. The comparison cannot tell us which copy
+Gregory used. Although the Clementine wording here agrees with
+the catalog quotation, our premise comes from the Nova Vulgata.
 
 Gregory makes his inference immediately after the citation, repeating
 the verb of procession in
@@ -286,7 +291,16 @@ from the creed.
 
 ### How much depends on exact counting?
 
-Could joint origin do the work of the numeral? The
+Could we recover the count from the participants alone? Even on
+a collective reading, the creed’s *a Patre et Filio* names the pair
+without saying what would make them one source or two. On our
+reading Augustine’s *unum principium* tells us that he counts one
+principle but leaves his reason for doing so unexplained. A reader
+who took unity to fall short of numerical identity would still
+owe us an account of what *unum* contributes.
+
+To see whether any of our readings could dispense with N, we
+vary the grants while keeping the rules fixed. The
 [offline test of all 32 subsets](../../tests/test_foundations_augustine.py)
 of N, F, S, D, and J includes the empty set and even combinations
 we would hesitate to attribute to a reader of the note, such as
@@ -297,17 +311,19 @@ the note supplies them.
 Within those bounds each of F, S, and D follows from a direct grant
 of that claim or from J. Only J itself establishes joint origin.
 The three numerical verdicts follow exactly when we grant N.
-In the [Joint trial](#withhold-one-premise-at-a-time), then, we
-can still say “from the Son” and rule out “the Father alone” while
-losing **all three** numerical verdicts. A reader who took unity
-to fall short of numerical identity would still owe us an account
-of what *unum* contributes.
+
+In the [Joint trial](#withhold-one-premise-at-a-time) we keep
+joint origin (J) and withhold the count. We lose **all three**
+numerical verdicts, yet we can still say “from the Son” and rule
+out “the Father alone”.
 
 ### Can we exclude “the Father alone” without saying “from the Son”?
 
-We can also hold the premises fixed and vary the inference.
-Suppose two readers agree on exactly one principle (N) and joint
-origin (J) but disagree about what follows from J.
+The Joint trial used different rules for those two conclusions.
+Could a reader accept one inference without the other? Suppose
+two readers grant both premises of the Context reading of Augustine,
+exactly one principle (N) and joint origin (J). This time we hold
+the premises fixed and vary the inferences each reader accepts.
 
 For the first reader, “from the Son” acknowledges the Son’s part
 in the Spirit’s origin without implying that he acts separately.
@@ -320,8 +336,9 @@ the excerpt, this reader withholds both inferences.
 The second reader still has to explain what a separate attribution
 would add if “from” means participation in any capacity. Yet even
 on this reading, the catalog’s “Father and Son together” includes
-the Son. Both readers therefore accept `jointnotsole` and exclude
-“the Father alone”, just as both exclude two principles on the
+the Son. Both readers accept `jointnotsole`, which rules out
+“the Father alone” directly from J. Neither needs to establish
+“from the Son” first. Both also exclude two principles on the
 strength of *unum*.
 
 Could another passage supply the missing words? For each row the
@@ -352,12 +369,14 @@ the creed repeats the claim of joint origin (J) in place of the
 separate attributions (F and S). Both remain OPEN for the second
 reader.
 
-In the
+Why does the second reader need another witness? In the
 [comparison of two readings of Cyril](../research/theory.md#what-if-the-inference-itself-is-in-dispute),
 a reader who declines to infer suffering from crucifixion can
 cite Cyril’s own words about suffering. Augustine’s excerpt offers
-no such alternative. In the first two rows the only route to
-“from the Son” (S) requires both J and permission to use `jointson`.
+no such alternative.
+
+In the first two rows the only route to “from the Son” (S)
+requires both J and permission to use `jointson`.
 Only the first reader accepts that step, which is why the shared
 answer is OPEN even though we can count one route. The distributive
 reading of the creed adds a second route, S alone. Each set of
