@@ -10,17 +10,20 @@ addresses and what part his hearer plays in the work.
 
 In a story about Rabbi Samlai, his visitors ask a narrower
 question about the same words in Genesis. Does “let us make”
-imply several gods? Samlai can answer them without saying whom
-God addressed or what part, if any, his hearers played in
-creation. Only after the visitors leave, in Samlai’s reply to
-his students, do we find a possible explanation of the plural.
+imply several gods? Samlai points to the singular in the next
+verse. Only after the visitors leave, in Samlai’s reply to his
+students, do we find a possible explanation of the plural.
 
-Where we end the quotation matters if we want to know what the
-visitors heard. In other disputes a few more lines can supply the
+If we quote both replies as Samlai’s answer to the visitors,
+we give them an explanation they never heard. In other disputes
+we risk quoting too little. A few more lines can supply the
 grounds for a claim or reveal that the writer who preserved it
-meant to dispute it.
+meant to dispute it. Even when we know what each reader said,
+we still need to ask whether they were answering the same question.
 
 ## Why would one maker say “let us”?
+
+Whom could God be addressing in Genesis if he made humanity alone?
 
 “Come, let us make,” says a sculptor who has already worked out the
 proportions of his statue and prepared the bronze. If “come” summons
@@ -39,14 +42,16 @@ reason has a share in the work without being a second craftsman.
 Even if we take the Word to be distinct from the Father, the
 comparison gives us no separate task to assign him.
 
-[Philo](divine-plurals.md#why-would-a-creator-employ-help) can name
-such a task. In *On Flight and Finding* he assigns the mortal part
-of the soul to God’s powers and the rational part to God. Why
-divide the work at all? In *On the Creation* Philo suggests that
+[Philo](divine-plurals.md#why-would-a-creator-employ-help) understands
+God to be speaking to his powers. In *On Flight and Finding* he
+assigns the mortal part of the soul to God’s powers and the
+rational part to God. Why divide the work at all? In
+*On the Creation* Philo suggests that
 a division of labour lets him credit God with our good choices
 without holding God responsible for the bad ones.
 
-On Julian’s reading of Plato, mortality itself calls for subordinate
+Julian reads Genesis alongside Plato’s *Timaeus*. On his reading
+of Plato, mortality itself calls for subordinate
 makers. If the first maker alone had made us, Julian reasons,
 we would be immortal. Human beings give us little help in choosing
 between these explanations, since we can both do wrong and die.
@@ -78,11 +83,11 @@ In his reply to the visitors, Samlai looks just one verse ahead.
 Does the singular answer their objection because it comes
 *after* the invitation? At [Babel](babel.md) God says
 “let us descend.” Again the next verse offers a singular verb,
-this time for the scattering of the builders. Yet the reader in
-*Sanhedrin* answers the same objection by reaching *back* to
-“he descended”. That choice puts two forms of the same verb
-side by side, even though the earlier verse cannot tell us who
-took up the invitation.
+this time for the scattering of the builders. Yet the rabbis in
+the Babylonian Talmud (*Sanhedrin*) answer the same objection
+by reaching *back* to “he descended”. That choice puts two
+forms of the same verb side by side, even though the earlier
+verse cannot tell us who took up the invitation.
 
 What in Genesis 1:26 might have led Samlai to speak to his
 students about later births? In
@@ -95,22 +100,29 @@ while leaving open whom God addressed.
 
 A [commentary on the parallel discussion](https://www.sefaria.org/Genesis.1.27?with=Quoting+Commentary)
 offers a way to identify the hearers. On the reading in
-*Ohr LaYesharim*, the couple of verse 27 already exists when God
-speaks the invitation of verse 26. Reversing the narrative order
-lets Adam and Eve answer “let us make”.
+*Ohr LaYesharim*, Adam and Eve, whose creation Genesis recounts
+in verse 27, already exist when God speaks the invitation of
+verse 26. Reversing the narrative order lets them answer “let us make”.
 
 ## What counts as a witness?
 
-We need no such reversal to read Samlai’s two replies together.
-If the invitation looks ahead to later births, the story as a
-whole gives us both an answer to the visitors’ objection and
-an explanation of the plural. But can we cite the visitors as
-witnesses to that explanation? They had gone by the time Samlai
-spoke of those births.
+In *Genesis Rabbah*, Rabbi Samlai’s visitors have a question
+about the creation of humanity. Does the plural in God’s
+invitation imply several gods? Samlai points to the singular
+verb that describes the act of creation. Only after the
+visitors leave does he tell his students that a man, a woman,
+and the divine presence take part in the births of Adam and
+Eve’s descendants.
 
-In another text, beginning a quotation at a paragraph break
-would leave out the reason for a claim.
-“That is the reason why” opens the paragraph on Mary’s titles in the
+If God already has those births in view, we can explain the
+plural without supposing that Adam and Eve were there to hear
+him. The story as a whole allows that reading. If we ask what
+the visitors heard, only the answer about the number of gods
+belongs in our account.
+
+Where we begin a quotation can matter as much as where we end it.
+In the local account, “That is the reason why” opens the paragraph
+on Mary’s titles in the
 [Catholic–Assyrian declaration of 1994](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html).
 How far back does “that” point? The [local record](../../sources/04-ephesus/case.json#L37-L50)
 keeps the titles with two claims from the preceding paragraph.
@@ -123,10 +135,11 @@ An earlier writer might accept a title without giving us the
 same reason for using it. Which agreements between the declaration
 and earlier writers can we establish on grounds they share?
 
-One title, *Christotokos* (“Mother of Christ”), links the declaration
-to Nestorius. Cyril of Alexandria completes a
+Casaubon’s editors credit the declaration with a second title,
+*Christotokos* (“Mother of Christ”), which Nestorius prefers in
+his reply to Cyril of Alexandria. Cyril’s second letter completes a
 [triangle of agreements](../research/agreement-topology.md#what-counts-as-one-witness).
-He agrees with Nestorius that Mary did not give birth to the Word
+Cyril agrees with Nestorius that Mary did not give birth to the Word
 in his divinity and with the declaration that divinity and humanity
 are united in Christ.
 
@@ -147,8 +160,9 @@ can establish from the premises they still have in common.
 titles alone, the declaration still shares *Christotokos* with
 Nestorius, but the union it shares with Cyril lies outside the
 quotation. Gregory of Nazianzus takes Cyril’s place in the
-triangle. He shares *Theotokos* with the declaration and the
-denial of divine suffering with Nestorius.
+triangle. In a single passage of his letter he calls Mary
+*Theotokos*, as the declaration does, and denies that the Word
+suffered in his divinity, as Nestorius does.
 
 One paragraph further back, we can set *Theotokos* aside in the
 declaration because we can infer it from the birth and the Word’s
@@ -160,8 +174,9 @@ and restores the loop through Cyril.
 
 So far we have asked what two passages have in common. What
 could we infer if each supplied a premise the other lacked?
-Gregory gives us Mary’s title, and Vincent of Lérins describes
-the Word’s union with humanity. Under the usual rules the two
+Gregory gives us *Theotokos*. In the excerpt from chapter XIV
+of his *Commonitorium*, Vincent of Lérins describes the Word’s
+union with humanity. Under Casaubon’s usual rules the two
 excerpts together leave the number of persons in Christ open.
 In [Why read the next chapter of Vincent?](gregory-and-vincent.md)
 we try the hypothesis that the title and the union together
@@ -170,19 +185,23 @@ Of all the pairs in the collection, only this one gains an answer
 to that question when we allow the extra step.
 
 In the next chapter of Vincent’s *Commonitorium*, as summarized
-in the essay, the argument runs the other way. A woman can become
-a bishop’s mother long after she gives birth. Vincent rules out
-that use of Mary’s title. Since Christ was one person from
-conception, he argues, it was God the Word whom she bore. Our
+in the essay, the argument runs the other way. A woman becomes
+a bishop’s mother when her son becomes a bishop, perhaps long
+after she gives birth. Could Mary likewise have become Mother of
+God only after her son was born? Vincent rules out that use of
+Mary’s title. Since Christ was one person from conception, he
+argues, it was God the Word whom she bore. Our
 proposed inference gives us a count without a date.
 
 ## How far does a quotation carry?
 
-A longer quotation can also tell us whose argument we have been
-reading. In the workshop the change from a statue to a human being
-tells us where the sculptor’s words give way to Genesis. But the
-marks around the biblical words leave a question. Whose comparison
-is it? After several extracts [Eusebius names Marcellus
+In *Against Marcellus*, Eusebius quotes a comparison between
+a sculptor’s invitation and God’s. The change from a statue
+to a human being tells us where the sculptor’s words give
+way to Genesis. But the marks around the biblical words leave a
+question. Whose comparison is it?
+
+After several extracts [Eusebius names Marcellus
 and objects to his teaching](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L797-L800).
 His charge that Marcellus has disowned the Son of God looks back over
 the whole series. It supports attributing the comparison to Marcellus
@@ -195,9 +214,12 @@ into being before the ages. The request itself leaves the claim
 unnamed.
 
 When Athanasius quotes his opponents, we have to decide where
-the quotation ends. Do the opponents themselves concede the
-consequence Athanasius draws? Even when we know who speaks, as in
-John’s Gospel, we may still disagree about whom his words include.
+the quotation ends. He reports that they denied the Son existed
+before he was begotten. Do they also concede the consequence Athanasius
+draws, that God once lacked truth? Even when we know who speaks,
+we may still disagree about whom the words include. In the
+prologue to John’s Gospel the narrator says that all things came
+into being through the Word.
 
 | A difficulty in the text | Where the argument turns |
 | --- | --- |
@@ -209,26 +231,27 @@ John’s Gospel, we may still disagree about whom his words include.
 
 ## Does a change of question change the reading?
 
-Samlai’s reply to his visitors shows how a verse can answer
-one question and leave another open. Could two readers seem
-to disagree because they ask different questions of a passage?
+Could two readers seem to disagree because they ask different
+questions of a passage?
 
 In the [reception of the Fathers](reception.md), for example,
-Cyrus of Phasis appeals to Leo’s letter to Flavian. Leo
-distinguishes what Christ does as God from what he does as a
-human being. Cyrus finds grounds here for counting two activities
-in Christ. Sergius asks him to name an authority who actually
-said **two**. Even if Sergius accepted Cyrus’s inference, he
-could still ask for a precedent for the wording.
+Cyrus of Phasis tells us how he appealed to Leo’s letter to
+Flavian. Leo distinguishes what Christ does as God from what
+he does as a human being. Cyrus finds grounds here for counting
+two activities in Christ. He reports that Sergius asked him
+to name an authority who actually said **two**. Even if
+Sergius accepted Cyrus’s inference, he could still ask for a
+precedent for the wording.
 
-Sergius may also have doubted the count itself. He appeals to
+Sergius may also have doubted the count itself. Must two kinds
+of work have distinct sources of action? Sergius appeals to
 Cyril of Alexandria on a single life-giving activity. That would
 tell against Cyrus if Sergius took Cyril to be counting all the
 natural sources of action in Christ. The local evidence does
 not tell us which passage Sergius had in mind.
 
-To see why Cyril’s count might be hard to interpret, we can
-turn to a passage that Maximus the Confessor discusses. In his
+With Maximus the Confessor we know which passage of Cyril he
+read. Can we tell what he took Cyril to be counting? In his
 commentary on John 6:53, Cyril describes Christ raising a dead girl.
 Christ takes her hand and commands her to rise. Cyril speaks of
 **one** activity through **both** command and touch. Why take
