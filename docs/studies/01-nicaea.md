@@ -2,8 +2,8 @@
 
 “Before he was begotten he was not.” A reader looking for Arius’s
 account of the Son of God will find this sentence in the creed of
-Nicaea. In his letter to Eusebius of Nicomedia, Arius adds three
-alternatives after “begotten”. A search for **οὐκ ἦν**, “he was not”,
+Nicaea. In Arius’s letter to Eusebius of Nicomedia, “begotten”
+is the first of four alternatives. A search for **οὐκ ἦν**, “he was not”,
 finds the same two words at the end of both clauses. On the very
 point at issue, the bishops appear to agree with Arius.
 
@@ -11,9 +11,9 @@ The sentence comes from the closing anathemas, the formal
 condemnations at the end of the creed. The bishops repeat a claim
 they reject. Arius too reports an opponent’s teaching, but on the
 editor’s reading he has finished that report by the time he writes
-οὐκ ἦν near the close of the letter. What the two sides agree on
-is that the Father begot the Son. They disagree over whether the
-Son lacked existence before he was begotten.
+οὐκ ἦν near the close of the letter. The two sides then agree that
+the Father begot the Son but disagree over whether the Son lacked
+existence before he was begotten.
 
 Yet just before Arius says “he was not”, he places the Son
 **before times and ages**. If the Son precedes time itself, does
@@ -27,13 +27,12 @@ identify their sources. No external edition or variant was consulted.
 
 ## Two points of reference in the letter
 
-To ask how Arius reconciles the two statements, we first have to
-be sure he makes both himself. Theodoret preserves the letter in
-his *Church History* I.4. The [case mapping](../../sources/01-nicaea/case.json#L19-L28)
+Does Arius make both statements himself? Theodoret preserves
+the letter in his *Church History* I.4. The [case mapping](../../sources/01-nicaea/case.json#L19-L28)
 groups both passages under `Arius`, but that name identifies the
 letter. We rely on the [case notes](../../sources/01-nicaea/README.md)
-to place the end of Arius’s report before the first of the two
-passages quoted below. The catalog follows
+to place the end of Arius’s report before the first excerpt.
+The catalog follows
 [Urkunde 1, Theodoret column](https://www.fourthcentury.com/urkunde-1/)
 (GCS 44, pp. 25–26).
 
@@ -115,12 +114,10 @@ the limit on “he was not” in the creed. To hear the same claim
 in the letter we had to single out one alternative. The shared
 ending cannot tell us that the bishops quoted the letter verbatim.
 
-In the letter we had to establish where Arius stopped reporting
-someone else’s teaching. In the creed we risk taking
-**πρὶν γεννηθῆναι οὐκ ἦν** for part of what the bishops profess.
-That would give us a second witness affirming the Son’s prior
-absence. Even recognizing a quotation leaves the bishops’ position
-uncertain, since they could be quoting with approval.
+Read as part of the bishops’ profession, **πρὶν γεννηθῆναι οὐκ ἦν**
+would give us a second witness affirming the Son’s prior absence.
+Even recognizing a quotation leaves the bishops’ position uncertain,
+since they could be quoting with approval.
 
 The [catalog note](../../sources/catalog.json#L73) identifies the
 proposition as the object of a condemnation whose wording the
@@ -133,29 +130,29 @@ different speakers. The absence expresses the quoted speaker’s
 
 ## How much does each frame supply?
 
-Neither excerpt identifies the speaker or pronounces condemnation,
-and the notes give us no transcription of the surrounding Greek.
 Even the full Nicene clause occurs in a [rhetorical question in Athanasius, I §12](../laws/Conversation.md#does-the-speaker-endorse-the-quotation).
-An exact match would miss the challenge.
+An exact match would miss the challenge. For the letter and the
+creed the notes supply no transcription of the surrounding Greek
+by which we could check who speaks or what the bishops condemn.
 
-If we already knew that one witness affirms prior absence and the
-other denies it, we could work out either answer from the other,
-provided each gives at most one answer, affirmation or denial.
-The [attribution study](../research/attribution.md) examines that
-situation. Here we still have to establish that there is a clash
-at all.
+The [attribution study](../research/attribution.md) asks how far
+knowing one speaker’s answer tells us the other’s. If we know
+that one affirms and the other denies, and neither gives both
+answers, either answer determines the other. Here the disagreement
+itself is in question.
 
 The **Excerpt** rows below show how far we can get without the notes.
-We supply the Son as subject, take οὐκ to negate existence and select
+We supply the Son as subject, take οὐκ to negate existence, and select
 begetting for comparison. That gives us the same question for both
 texts. Since we merely report the proposition, we begin with no grants.
 
-The **Registered** rows use all the editor’s grants. Both documents
-say that the Father begets the Son, `begotten(word,father)`. Arius
-also places the Son before the ages. The council denies that he was
-created (`!created(word)`), says he shares the Father’s essence
-(`sameessence(word,father)`) and calls him God (`god(word)`). Holding
-these grants fixed, we can vary just the reading of prior absence.
+The **Registered** rows use all the editor’s grants. To test the
+rival readings we keep everything except the judgment on prior
+absence fixed. Both documents grant that the Father begets the Son,
+`begotten(word,father)`. Arius also places the Son before the ages.
+The council denies that he was created (`!created(word)`), says
+he shares the Father’s essence (`sameessence(word,father)`), and
+calls him God (`god(word)`).
 
 * **Undivided list** accepts that Arius speaks for himself at the
   close of I.4. If the alternatives governed by πρὶν describe a single
@@ -186,27 +183,20 @@ OPEN means neither follows from the selected passages and rules.
 | `325` | Registered | OPPOSED |
 | `325` | Assent stress test | SUPPORTED |
 
-The two SUPPORTED rows recover the apparent agreement we saw
-in the search. For Arius we need only follow the editor. For
-Nicaea we have to override the catalog note and give the bishops
-the quoted speaker’s voice.
+Of these readings, only the one that overrides the catalog note
+makes the bishops affirm prior absence alongside Arius. An OPEN
+answer tells us less about how we read the passage. We can reach
+it without knowing who speaks or after accepting that Arius speaks
+for himself but declining to divide his list.
 
-The OPEN rows hide how much a reader has conceded. We can accept
-that Arius speaks for himself and still hesitate to divide his list.
-We can even acknowledge the council’s act of exclusion and decline
-to infer a doctrinal denial. Each decision gives the same verdict
-as reading the bare excerpt.
-
-The other grants cannot resolve either hesitation. No
-[ground rule](../../casaubon/corpus.py#L65-L101)
-(a rule with fully specified premises and conclusion) has either
-sign of prior absence as its conclusion. Neither sign occurs as a
-premise either, so changing the answer cannot affect which rules
-apply, even after several rounds of inference. For any claim isolated
-in both ways, only questions about that claim can change their
-answers. Moving from Undivided list or Exclusion only to the
-corresponding registered reading changes **two verdicts**, one on
-prior absence and one on its denial.
+No [ground rule](../../casaubon/corpus.py#L65-L101)
+(a rule with fully specified premises and conclusion) concludes
+either sign of prior absence, so the other grants cannot settle
+the question. Nor does any rule use either sign as a premise.
+For any claim isolated in both ways, changing its grant can affect
+only the answers about that claim. Moving from Undivided list or
+Exclusion only to the corresponding registered reading changes
+**two verdicts**, one on prior absence and one on its denial.
 
 The council’s affirmation of the Word’s divinity can do more work.
 Suppose we add to a hypothetical copy of `325` the premise that
@@ -216,20 +206,15 @@ Together with `god(word)` this allows the rule `title` to call Mary
 changes the answer to a further question, `theotokos(mary)`, from
 SUPPORTED to OPEN.
 
-In each example we can see the effect of withholding a grant
-because we have taken away the document’s only source of that sign.
-When we pool two speakers’ grants and ask what follows from them
-together, a second source can escape notice. If one speaker has
-already made a local grant by affirming a claim in the dialogue,
-the other can add the same affirmation without changing any pooled
-verdict, as the proof checker
-[Agda verifies for repeated grants](../laws/Conversation.md#does-the-speaker-endorse-the-quotation).
+Withholding a grant matters in these examples because it removes
+the only source of that sign. When we pool two speakers’ grants,
+the first may already have affirmed a claim in the dialogue.
+If the second reports it, can we tell from the pooled answers
+whether the reporter also assents? A second affirmation would
+change no pooled verdict, as [Agda verifies for repeated grants](../laws/Conversation.md#does-the-speaker-endorse-the-quotation).
 
-Suppose the second speaker is reporting what the first has said.
-The pooled answers alone cannot tell us whether the reporter also
-assents. With Arius and the bishops we had to rely on notes for the
-setting of οὐκ ἦν. In Athanasius we can follow the Greek on either
-side of those words.
+For Athanasius we can follow the Greek on either side of οὐκ ἦν
+and see where his report gives way to an argument of his own.
 
 ## What does Athanasius hear in “before”?
 
@@ -283,13 +268,10 @@ The English renderings here are tentative local glosses.
 
 ## What the profession contributes
 
-Athanasius finds more in his opponents’ words about begetting than
-a reader of Arius might concede. What can we infer when the bishops
-at Nicaea speak of begetting in their own voice? We can set aside
-the claim they quote to condemn and turn to their profession of
-faith. If the profession implies that the Son could never have
-lacked existence, we can recover the council’s denial of prior
-absence without the anathema.
+Could we recover the bishops’ denial even if we lost the anathema?
+In their profession of faith the bishops speak of begetting in
+their own voice. The question is whether what they say there
+implies that the Son could never have lacked existence.
 
 **[nicaea-son](../../sources/catalog.json#L33) · Profession, clause on the Son**
 ([Urkunde 24, Greek text after Dossetti](https://www.fourthcentury.com/urkunde-24/))
@@ -373,12 +355,11 @@ alone in the pool (OPPOSED).
 
 ## Which part of the creed agrees with Arius?
 
-Shortening the letter lets us keep either the agreement or the
-dispute. In the creed the two seem harder to prise apart, since
-the anathema in §2 mentions begetting in the very words it condemns.
-But as in the letter, the passive γεννηθῆναι leaves the begetter
-unnamed. Only the wider reading of the profession in §1 identifies
-the Father as begetter for this comparison.
+The anathema in §2 mentions begetting in the very words it
+condemns. Could we cite it for the agreement as well as the
+dispute? As in the letter, the passive γεννηθῆναι leaves the
+begetter unnamed. For the agreement we need the wider reading
+of the profession in §1.
 
 To see whether any argument needs both passages, we can
 [follow each conclusion together with its grounds](../research/agreement-topology.md#which-loops-survive-a-merger).
@@ -390,12 +371,12 @@ passages. Since even the full Nicene selection enables no rule,
 each minimal support consists of the signed claim itself. We can
 always cite a single passage for it.
 
-Counting once for each partner, conclusion and minimal support,
-the [comparison](../../tests/test_warrant_scope_325.py) finds **14 shared
+Counting once for each partner, conclusion, and minimal support,
+the [comparison of Nicene passages](../../tests/test_warrant_scope_325.py) finds **14 shared
 arguments with ten witnesses**, all available in §1. Restrict only
 Nicaea to the three catalog records and nine arguments disappear.
 Seven witnesses lose the agreement on the Son’s divinity (`381`, `431`,
-`Nestorius`, `1994`, `451`, `553` and `681`), while Arius and `381` lose
+`Nestorius`, `1994`, `451`, `553`, and `681`), while Arius and `381` lose
 the agreement on begetting. Arius drops out altogether. Constantinople
 remains one of four partners because it still shares both the denial
 of creation and the affirmation of common essence.
@@ -434,20 +415,17 @@ python3.12 -B -m unittest tests.test_warrant_scope_325
 python3.12 -B -m unittest tests.test_foundations_attribution tests.test_warrant_warrant_325 tests.test_warrant_warrant_Arius
 ```
 
-For each block below, start a fresh [session](../dialogues/README.md)
-with `python3.12 -B dialogue.py` at the root and paste the block as
-written. The invented speakers begin without documents, commitments
-or readings. A `?` asks a question, `+` affirms a claim and `-` denies
-it. Comments give the expected responses. On `+` and `-`, the first
-verdict describes the position before commitment. An answer
-of `OPEN` means that neither sign follows in the current fragment.
+Run `python3.12 -B dialogue.py` anew for each block so no documents,
+commitments, or readings carry over. The [dialogue guide](../dialogues/README.md)
+explains questions (`?`), affirmations (`+`), and denials (`-`).
+Comments on `+` and `-` give the verdict before commitment.
 
 ### Hypothetical trial of the quotation
 
-With no documents in play, Voice uses `~` to report the proposition
-without taking a position. The first question therefore stays `OPEN`.
-Each `push` saves that starting point and `pop` restores it, so we
-can test assent and denial independently.
+The question starts `OPEN` because Voice has no grants. Reporting
+the proposition with `~` leaves it `OPEN`. Each `push` saves that
+starting point and `pop` restores it, so we can try assent and
+denial separately.
 
 ```plaintext
 Voice ~ priorabsence(word)  # REPORTED
@@ -486,10 +464,9 @@ conflict arises because the letter itself supplies the affirmation.
 
 ### The two documents side by side
 
-Retain the document choices and the three questions about prior
-absence from the original dialogue. With an empty session and the
-registered readings, the questions give SUPPORTED, OPPOSED and BOTH
-in that order.
+Keeping just the document choices and the three questions about
+prior absence gives SUPPORTED for Reader, OPPOSED for Defender,
+and BOTH when they pool their grants.
 
 ```plaintext
 Reader uses Arius
@@ -499,10 +476,10 @@ Defender ? priorabsence(word)
 Reader&Defender ? priorabsence(word)
 ```
 
-The longer comparison brings both points of reference back into
-view. Of the [person names](../../casaubon/corpus.py#L12-L27), `word`
-stands for the Son and `father` for the Father. In `begotten` the
-recipient comes first.
+The longer comparison asks whether priority to the ages alone
+settles prior absence. Among the [person names](../../casaubon/corpus.py#L12-L27),
+`word` stands for the Son and `father` for the Father. In `begotten`
+the recipient comes first.
 
 ```text
 Reader uses Arius
@@ -523,19 +500,14 @@ Trial + beforeages(word)             # OPEN
 Trial ? priorabsence(word)           # OPEN
 ```
 
-The letter grants both priority to the ages and absence before
-generation directly, whereas the council opposes prior absence and
-leaves priority to the ages open. The final trial isolates the first
-of the letter’s two claims by giving a third speaker priority alone.
-Neither sign of prior absence follows. A hypothetical rule excluding
-a beginning on the strength of that priority would change the last
-answer to `OPPOSED`.
+Trial takes only the claim from §3 that the Son precedes the
+ages. Neither sign of prior absence follows. A hypothetical
+rule excluding a beginning on the strength of that priority would
+change the last answer to `OPPOSED`.
 
-The `--common` comparison retains only what follows independently
-from each document. That leaves just `begotten(word,father)`.
-Pooling temporarily combines the grants, bringing the
-letter’s affirmation of prior absence together with the council’s
-denial. Neither reader alone answers `BOTH`.
+The `--common` comparison keeps only what each document establishes
+independently, here `begotten(word,father)`. The pooled question
+uses both documents for one turn. Only together do they give `BOTH`.
 
 ### Two ways to shorten the letter
 
@@ -581,19 +553,16 @@ Reader&Defender ? created(word)  # OPPOSED
 Reader ? created(word)           # OPEN
 ```
 
-The `OPEN` on `+` describes Reader’s position before commitment.
-While the supposition holds, Reader’s affirmation stands against
-the direct denial `!created(word)` from `325`, Profession §1. Once
-`pop` removes the affirmation, only the denial remains in the pool
-and Reader again has neither sign in the Arius fragment. This Python
-computation shows what follows on the hypothetical reading. It neither
-establishes that Arius made the assertion nor extends the checked-in
-Agda certificates.
+Reader’s `OPEN` on the `+` turn precedes the commitment. The new
+affirmation conflicts with `!created(word)` from `325`, Profession §1,
+only until `pop` restores the council’s denial as the sole answer
+in the pool. This Python trial neither establishes that Arius made
+the assertion nor extends the checked-in Agda certificates.
 
 ### What the certificates check
 
 [Sessions.agda](../../agda/Sessions.agda#L8) records the canonical judgments.
-The pooled answer shows why [answer 5](../../agda/Sessions.agda#L57-L66)
+The pooled verdict shows why [Defender’s answer 5](../../agda/Sessions.agda#L57-L66)
 needs two proofs. A denial can stand alongside an affirmation. To
 establish `OPPOSED` for Defender alone, the certificate gives the
 denial from `325` and separately rules out a derivation of the
@@ -614,8 +583,6 @@ for its grounds, using the same grants and rules. The
 [Agda check](../../agda/README.md#what-the-check-establishes) covers
 the emitted contexts. The extended examples above run in Python.
 
-Both methods begin after the crucial acts of reading. In the letter
-we have to follow “before” from the ages in §3 to the Son’s own
-generation in §4. In the creed we have to read past the quoted
-οὐκ ἦν. Only the condemnation tells us why the bishops repeat
-the words we heard from Arius.
+Neither method decides whether we may take “before” in §4 with
+begetting alone. Even if we do, we still need the condemnation
+to tell us why the bishops repeat οὐκ ἦν.
