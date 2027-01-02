@@ -322,8 +322,24 @@ the historical narrative, the Nicomedia study and the language guide to
 two successive editors. The first develops the argument through the evidence.
 Once that revision has been accepted, the second reads the whole piece for
 continuity, rhythm and precision. Each pass receives an independent critique.
-Different papers can proceed in parallel. The [worker guide](guidance.md)
-also applies the same standard to new research.
+Different papers can proceed in parallel.
+
+The [worker guide](guidance.md) asks editors to read each sentence on
+its own and then in context. The editor’s report identifies one passage
+where the reader needed a connection and explains how the revision
+supplies it.
+
+A critic who has already seen that explanation may overlook a gap in
+the prose. For a dedicated writing pass the critic therefore receives
+the page assignment first. The critic reads the page in order, identifies
+what the reader knows at a transition, and looks for the words that
+connect the next sentence to it. The critic then opens the full brief,
+checks the evidence, and includes that assessment in the review.
+
+This sequence relies on the critic following the instructions. The full
+brief is available from the start in the attempt’s private scratch
+directory. The manager retains a copy as `editorial-review.txt` alongside
+the initial prompt. Both readings take place within one critic call.
 
 ```sh
 python3.12 -B -m research_manager.writing > /tmp/casaubon-writing.json

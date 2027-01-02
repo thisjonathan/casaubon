@@ -37,21 +37,29 @@ anticipate how the argument will unfold. A useful preview names the work each
 part does. A list of section titles or a succession of links seldom does.
 Keep operating instructions where someone has actually chosen to use a tool.
 
-Read each paragraph as part of a continuous argument. What did the last
-sentence establish? What can the reader now understand, and what still needs
-explaining? Carry a particular word, example, or difficulty across the join.
-If the subject changes, make the reason for the change apparent. When an
-alternative reading enters, identify whose it is and which inference it calls
-into question. A reference to a table should explain what we learn from it.
-Give a reader who enters midway enough context to follow the argument.
+Read the page in order from the perspective of a newcomer. At the start
+of each section, identify the question the reader has reason to ask and
+the facts already available to answer it. Check each sentence twice.
 
-For example, “Choose the personal reading. The count is open. Add Cairo.”
-leaves out the very distinction the reader needs. A connected account might
-read “The council counts the faculties that belong to Christ’s two natures.
-If we ask instead how many wills belong to the person who acts, the clauses
-we have selected leave that question open. We need a witness who speaks of
-the person, and the Cairo agreement supplies one.” The extra words explain
-why a second text matters. Use this as an example of reasoning, never a template.
+* Read it by itself. Can you say who did or claimed what, about which
+  object, and on what conditions? Give a question a definite subject.
+  Name what a comparison compares. Replace vague promises with the actual
+  point. A sentence should express a complete idea even when a pronoun
+  naturally carries forward a subject.
+* Read it with its neighbours. Which earlier words explain why the reader
+  needs this sentence here? A link, heading, later qualification, or the
+  assignment itself may be supplying information the reader lacks. Move
+  the missing fact forward, name the premise, or change the order. Read
+  the result from the preceding paragraph into the next.
+
+For instance, “Could the same distinction settle the later dispute?”
+makes sense only after the reader knows what the two parties distinguished.
+Explain what they counted before comparing their exchange with another.
+A short signal such as “At Alexandria, for example,” can show why an
+abstract question has given way to a particular episode. When returning
+to the general claim, say which part of the example warrants it. A word
+like “therefore” cannot take the place of that inference. Use transitions
+where they help. Do not repeat the entire setting in every sentence.
 
 Prefer familiar words and precise verbs. Use “we” when a choice or an inference
 is ours. Let a writer, a clause, or a mathematical object take the subject
@@ -77,14 +85,11 @@ inline math. Omit terminal prose punctuation from displays, preserving signs
 that belong to the notation. Respect protected blocks and quoted wording.
 Flag substantive gaps and proposed changes of meaning in the report.
 
-Authors and critics should compare the revised passage with the original,
-including the paragraphs on either side. Read it straight through, without
-the assignment or a change summary to explain the joins. If a new reader
-would have to guess why one sentence follows another, identify the missing
-connection. Repair it locally when possible. In a pass on economy, cut a
-repeated explanation only if the reader can still reconstruct the inference.
-Word counts are descriptive. A shorter passage can be a worse explanation.
-Apply these preferences where they help, without imposing a uniform voice.
+After the first reading, compare the revised passage with the original and
+the paragraphs on either side. Repair gaps locally where possible. In a pass
+on economy, cut a repeated explanation only if the reader can still reconstruct
+the inference. Word counts are descriptive. A shorter passage can be a worse
+explanation. Preserve the writer’s individual voice.
 
 Before opening or proposing an investigation, locate the nearest theorem and say
 whether the proposed result is an instance. Consider a stronger statement that

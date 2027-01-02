@@ -196,6 +196,23 @@ integrate.combine = fail
             for side in ("base-", "candidate-"):
                 for name in ("replay", "tests", "verdicts", prose.PREFIX + ARTICLE):
                     self.assertEqual(checks[side + name]["status"], "pass")
-        for attempt in range(1, 5):
-            prompt = (self.state / f"evidence/{attempt}/prompt").read_text().splitlines()[-1]
-            self.assertIn("dedicated editorial pass", parse(prompt)["objective"])
+        for attempt, seed in ((1, first), (2, first), (3, second), (4, second)):
+            folder = self.state / f"evidence/{attempt}"
+            prompt = (folder / "prompt").read_text()
+            context = parse(prompt.splitlines()[-1])
+            if attempt in (2, 4):
+                self.assertEqual(context["inputs"], [ARTICLE])
+                self.assertNotIn(seed["question"], prompt)
+                for key in ("objective", "question", "criteria", "candidate_diff", "reproduction"):
+                    self.assertNotIn(key, context)
+                name = context["review_file"]
+                self.assertFalse((Path(context["scratch_dir"]) / name).exists())
+                review = (folder / name).read_bytes()
+                receipt = parse((folder / "receipt").read_text())
+                self.assertIn(name, receipt["files"])
+                context = parse(review.decode().splitlines()[-1])
+                self.assertIn("candidate_diff", context)
+                self.assertIn("reproduction", context)
+                self.assertEqual(context["allowed_edits"], [])
+            self.assertEqual(context["question"], seed["question"])
+            self.assertIn("dedicated editorial pass", context["objective"])

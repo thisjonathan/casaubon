@@ -1,128 +1,152 @@
 # When do two counts disagree?
 
-Gold, silver, and bronze are three metals. Are the Father, the Son,
-and the Holy Spirit three in quite that way? In 362 the bishops
-meeting at Alexandria put this comparison to Christians who spoke
-of *three hypostases*. Their opponents spoke of *one*.
+When a writer speaks of three hypostases, how much can we learn
+from the number alone? The bishops who met at Alexandria in 362
+thought of a way to find out. They asked whether the Father, the
+Son, and the Holy Spirit differ in nature as gold, silver, and
+bronze do.
 
-The answer gives us a way to tell whether the two professions
-are compatible. To find out whether the speakers actually agreed,
-we will need to read a little further. We can then try the same
-approach on a dispute over the number of wills in Christ, where
-the evidence for reconciliation runs out. Finally, we will see
-how two parties can contradict each other in almost identical
-words.
+The reply helps explain how Christians who spoke of *three*
+hypostases could agree with those who spoke of *one*. We can use
+their exchange to distinguish two questions that arise whenever
+we try to reconcile rival accounts. Can we find a reading on
+which both claims could be true? What evidence do we have that
+the speakers themselves accepted that reading?
+
+The distinction will matter when we turn to a later dispute over
+the number of wills in Christ. There we can propose a reconciliation
+that the historical exchange gives us reason to doubt. Finally,
+we will look at the converse difficulty. At Nicaea we can miss a
+disagreement precisely because both parties use the same words.
 
 ## What were the bishops afraid of?
 
-In the [letter from the synod of Alexandria to Antioch, §§5–6](https://www.newadvent.org/fathers/2818.htm)
-(362), Athanasius and his fellow bishops report questioning each
-party in turn. The translators use *subsistence* for the Greek
-*hypostasis*. For the moment we can leave the word untranslated.
-What matters is what each party thinks it would lose by giving up
-its number.
+In their [letter to Antioch, §§5–6](https://www.newadvent.org/fathers/2818.htm),
+Athanasius and his fellow bishops describe what each party feared
+the other meant by *hypostasis*. The English translation uses
+*subsistence*. We can get a better sense of what the Greek word
+meant to the speakers by looking at the objections they answered.
 
-Those who say *three* want to insist that the Father, the Son, and
-the Holy Spirit each really exist. The bishops ask whether they
-mean that the three differ in their very nature, as the metals do.
-The speakers reject the comparison. They acknowledge one Godhead.
+For those who spoke of *three*, the point was that the Father,
+the Son, and the Holy Spirit each really exist. If they also
+differed in nature, as the three metals do, what would keep us
+from counting three gods? The speakers rejected the analogy
+and affirmed one Godhead.
 
-The bishops now put the converse suspicion to those who say *one*.
-Do they deny the reality of the Son or the Spirit? They too disclaim
-the view attributed to them. For them *hypostasis* means *essence*.
-The one thing they wish to affirm is the divine nature shared by
-all three.
+Those who spoke of *one* faced a different objection. Did their
+insistence on unity leave any room for the distinct existence
+of the Son and the Spirit? In reply they explained that they
+used *hypostasis* to mean *essence*. What they counted as one
+was the divine nature common to all three.
 
-What would we lose if we translated *hypostasis* as *person*
-throughout? We can find out by writing down the two counts. A
-**type** tells us what sort of thing can occupy each place in an
-expression. Here the first place tells us what we count, and the
-second takes a number. Casaubon calls the first choice the *axis*
-of the count.
+We can now give each profession a more precise form. In Casaubon
+an expression for a count has two places, as in
+`count(essences,one)`. Each place has a **type** that specifies
+what can go there. The first takes the kind of thing we count,
+which Casaubon calls the *axis*. The second takes a number.
+This lets us record both the number we heard and what we learned
+from the speaker’s explanation.
 
 | Words reported | What we take the speaker to count | What we write |
 | --- | --- | --- |
 | One hypostasis | The common divine essence | `count(essences,one)` |
 | Three hypostases | The distinct persons | `count(hypostases,three)` |
 
-There is a small trap in the notation. In the last row
-`hypostases` always names the personal sense. In the historical
-exchange the meaning of the word is precisely what was in question.
+The notation makes a choice that a translator also faces. We use
+`hypostases` for persons throughout the model, even though only
+one party uses the Greek word in that sense. What would happen
+if we translated both professions that way?
 
-An exact count of one person rules out three persons. A count of
-one essence leaves the number of persons open. So translating both
-occurrences as *person* would give us a contradiction that disappears
-on the speakers’ own explanations. We can also see why the first
-row by itself gives us no reason to accept the second. One speaker
-could have meant a single essence and still denied that there were
-three persons.
+An exact count of one person rules out three persons. On that
+translation the speakers would contradict each other. But those
+who spoke of one hypostasis explained that they were counting
+essences. Their claim leaves the number of persons open. Someone
+who affirms one essence could consistently affirm three persons
+or deny that there are three.
 
-The rest of §6 supplies the evidence we need. The letter reports
-that **each side accepted the other’s explanation**. It adds that
-both preferred to use the language of Nicaea in future. Compatibility,
-assent, and a willingness to adopt someone else’s formula are three
-different matters. Only the first follows from comparing the counts.
+To find out whether the speakers went so far as to agree, we
+need the rest of §6. The letter reports that **each side accepted
+the other’s explanation**. Both parties then expressed a preference
+for the language of Nicaea over either disputed formula. The
+speakers could endorse one another’s teaching and still prefer
+a third way of expressing it.
 
 ## Would the same solution work for Christ’s will?
 
+At Alexandria the distinction between nature and person allowed
+two different counts. Three centuries later Christians again
+disagreed over a number. This time they were asking whether Christ
+had one will or two.
+
 In [session VIII of the Third Council of Constantinople](https://ccel.org/ccel/schaff/npnf214/npnf214.xiii.vii.html)
 (680–681), the bishops under the see of Constantinople profess
-“two natural wills and two natural operations” in Christ. They go
-on to condemn the teaching of one will and one operation in his
-two natures. The emperor then calls on Macarius of Antioch to reply.
-Macarius declines to affirm two of either and professes “one will
-and one theandric operation” (*Extracts from the Acts*, NPNF,
-second series, vol. XIV, p. 342, cols. 735 and 739 of the cited acts).
+“two natural wills and two natural operations” in Christ. They
+condemn the teaching of one will and one operation in his two
+natures. When the emperor calls on Macarius of Antioch to reply,
+he declines to speak of two wills or two operations and professes
+“one will and one theandric operation” (*Extracts from the Acts*, NPNF, second series,
+vol. XIV, p. 342, cols. 735 and 739 of the cited acts).
 
-Why might anyone expect the counts to agree? A reader could ask
-**how many faculties of willing belong to Christ’s natures** or
-**how many wills belong to Christ as a person**. To speak of a natural faculty is to attribute a capacity to
-Christ in virtue of his humanity or his divinity. A single acting
-person could exercise both capacities. There is even a
-[modern statement that speaks of one personal will](../../sources/07-wills/README.md)
-alongside two natural wills.
+The word *natural* suggests a way to reconcile the two counts
+of wills. If Christ has the capacity to will by virtue of his
+humanity and also by virtue of his divinity, we can distinguish
+two natural faculties. Yet a single person exercises both. Could
+Macarius have meant to count a will belonging to that person?
 
-To see what that reconciliation asks of the interpreter, we can
-vary the sense of *one* in Macarius’s reply while keeping the
-bishops’ affirmation of two natural wills.
+We have an example of readers who make precisely this distinction.
+The [Cairo statement of 2014](../../sources/07-wills/README.md)
+speaks of one personal will alongside two natural wills. To see
+what that distinction would explain in the earlier exchange,
+we can hold the bishops’ reading fixed and try both senses of
+*will* in Macarius’s reply.
 
 | Proposed reading of “one will” | Does the reply exclude two natural wills? | What follows when we combine the two counts? |
 | --- | --- | --- |
 | One natural faculty, `count(naturalwills,one)` | Yes, by the rule for exact counts | We have grounds both for and against two natural wills. |
 | One personal will, `count(personalwills,one)` | The personal count leaves that question open. | We still have the bishops’ grounds for two natural wills. |
 
-The second reading would explain how someone could affirm both
-counts. It leaves a difficulty in the record of the hearing. Why
-does Macarius expressly decline to say *two* in answer to these
-bishops? At Alexandria we could cite both parties accepting the
-explanations. Here we would need evidence that Macarius distinguished
-a personal will from two natural faculties and allowed the latter
-count. The statement from 2014 tells us how its authors made that
-distinction. It cannot tell us that Macarius made it.
+On the personal reading, the two counts are compatible. Yet that
+reading leaves the most pointed part of the exchange unexplained.
+If Macarius allowed two natural faculties, why did he expressly
+decline to affirm two wills in reply to bishops who had just
+specified that they meant *natural* wills?
 
-There is a further limit to the trial. We have isolated the affirmative
-count in Macarius’s reply. We have neither treated his refusal to
-use a formula as a formal denial of each possible reading nor settled
-what he means by *theandric*, literally divine and human. Even a
-convincing account of the will would leave the question of activity
-to explain. [Command and touch](../history/command-and-touch.md)
-shows why it mattered whether a writer counted the power that
-restored a girl to life or the actions through which it worked.
+At Alexandria we could cite both parties accepting the distinction
+that resolved the dispute. Here the evidence for that distinction
+comes from the authors of the Cairo statement. Their example shows
+how someone could accept both counts, but we still lack evidence
+that Macarius did.
+
+There are two limits to what we have tested. First, we have
+compared only the claims the speakers affirmed. We would need
+a further argument to treat Macarius’s refusal to use a formula
+as a denial of every possible reading of it. Second, the dispute
+also concerned Christ’s activity. We have yet to explain what
+Macarius meant by *theandric*, literally divine and human.
+The [study of command and touch](../history/command-and-touch.md)
+illustrates the difficulty with a healing. Should we count the
+power that restored a girl to life or the actions through which
+Christ exercised it?
 
 ## Can the same words express a disagreement?
 
-Arius says that before the Son was begotten he did not exist.
-We encounter the same proposition in the closing anathemas of
-Nicaea. The change of speaker makes all the difference. At the
-[close of his letter](../../sources/01-nicaea/README.md) Arius
-states his own position. The council names a position it condemns.
+The case of Macarius leaves us wondering how much to infer from
+a speaker’s refusal to use certain words. A dispute at Nicaea
+in 325 illustrates the opposite risk. We can mistake a quotation
+for an endorsement.
 
-For this comparison we treat the condemnation as grounds for
-denying the proposition. We write `priorabsence(word)` for the
-claim Arius affirms and `!priorabsence(word)` for the denial.
-Here *Word* names the Son. The sign records a judgment about who
-endorses a sentence. A search for the words alone would put both
-texts on the same side.
+At the [close of his letter](../../sources/01-nicaea/README.md)
+to Eusebius, Arius says that before the Son was begotten he did
+not exist. The same proposition occurs in the closing anathemas
+of Nicaea, where the council quotes it to condemn it. A search
+for the words alone would put both texts on the same side.
+
+To record the difference we write `priorabsence(word)` for the
+claim Arius affirms. Here *Word* names the Son. We take the
+council’s condemnation as grounds for denying that claim and
+prefix it with an exclamation mark, `!priorabsence(word)`. The
+choice of sign records our judgment about who endorses the
+proposition.
 
 The qualification *before he was begotten* matters. Arius also says
 that the Son existed before the ages. We would need a further
@@ -131,47 +155,60 @@ argument to show that these two uses of *before* conflict. The
 
 ## How much disagreement do the records capture?
 
-We can ask each pair of documents whether they affirm or deny
-the same claim. We count an answer whenever the document’s premises
-or their consequences supply either sign. If we can derive neither
-one, we learn nothing about which side the author would take.
+How often do we find a claim that one document affirms and
+another denies? Casaubon’s reference edition contains
+[22 selected records](../../sources/README.md), so we have
+231 pairs to compare. For each record we count both the claims
+the editor attributes to the passage and the consequences we can
+draw under the same rules for all 22 records.
 
-Of the 231 pairs of distinct documents in the reference edition,
-152 answer no question in common. Another 78 answer at least one
-in common without giving opposite answers to any. **Only Arius
-and Nicaea give opposite answers to the same question.**
+Of the 231 pairs, 152 answer no question in common. A further
+78 answer at least one question in common without giving opposite
+answers to any. **Only Arius and Nicaea give opposite answers
+to the same question.**
 
-That is a result about [22 selected records](../../sources/README.md)
-under a shared set of rules. Macarius’s reply, for example, figures
-in our experiment here, while the registered [dialogue about wills](../studies/07-wills.md)
-compares the council’s definition with the modern statement. A
-[constructed objection](../studies/11-counterpositions.md) can
-show what would contradict a council. To attribute it to a
-particular opponent we need that opponent’s words.
+It might seem surprising that Macarius and the bishops do not
+supply a second example. The reason lies in the choice of documents.
+We brought Macarius’s reply into this essay to test a possible
+reconciliation. The [registered dialogue about wills](../studies/07-wills.md)
+pairs the council’s definition with the Cairo statement instead.
+Similarly, a [constructed objection](../studies/11-counterpositions.md)
+can show what would contradict a council. To count it as historical
+evidence of disagreement we would need an opponent who made it.
 
-The [alternative readings](editorial-invariance.md) let us vary
-four records independently. The same pair disagrees in all 16
-combinations. On the narrower reading of Gregory’s letter, the
-first two groups change to 155 and 75. In particular, two records
-can cease to answer a question in common without either one
-reversing its answer. The [comparison](../../tests/test_v1_invariance.py)
-checks each pair in each edition.
+The result also depends on what we take each passage to say.
+The [alternative edition](editorial-invariance.md) offers a second
+reading of four records, any of which we can adopt independently.
+Arius and Nicaea remain the only pair in conflict in all 16
+combinations. What changes is how often two records address a
+common question. For example, when we read Gregory of Nazianzus
+as describing a capacity to suffer without affirming the event,
+the number of pairs with no common answer rises from 152 to 155.
+The number with compatible answers falls from 78 to 75. The
+[calculation](../../tests/test_v1_invariance.py) checks every
+pair under each combination of readings.
 
 ## Trying another reading
 
-The following short dialogues let us test the interpretations
-above. Each block starts a fresh session with `python3 dialogue.py`
-from the repository root. A name identifies a reader. The word
-`read` assigns a meaning to a phrase for that reader, `+` adds a
-premise, and `?` asks a question. On a line with `+` the interpreter
-reports what followed **before** the addition. The answers we want
-here are on the question lines.
+We can try a different interpretation of each exchange without
+changing the historical records. Each example below runs in a
+fresh session of `python3 dialogue.py` from the repository root
+with Python 3.10 or later.
+
+The name at the start of a line identifies the reader. For that
+reader, `read` assigns a meaning to a phrase, `+` adds a premise,
+and `?` asks a question. The interpreter also gives an answer on
+a line with `+`. That answer tells us whether the reader could
+already establish the claim **before** adding it. To see the effect
+of the addition, we need the next question.
 
 **Alexandria.** The [registered exchange](../../sources/02-hypostasis/dialogue.txt)
 begins with the reported settlement in force. Here we start a step
-earlier, with only the two professions. The first reader’s answer
-is OPEN. The ampersand lets us use the premises of both readers,
-so the second answer is SUPPORTED.
+earlier, with only the two professions. The reader called `One`
+counts essences, so the question about three persons remains OPEN.
+The ampersand lets us use the premises of both readers. Once we
+include the personal count that `Three` supplies, the answer is
+SUPPORTED.
 
 <!-- dialogue: alexandria -->
 ```text
@@ -189,8 +226,9 @@ and we have kept the evidence on both sides.
 
 **Constantinople.** The key `681` supplies the council’s later
 [definition](../../sources/07-wills/case.json) as our evidence for
-the natural count. The reply is a local assumption. On the natural
-reading we get BOTH.
+the two natural wills. For this trial we give the reader called
+`Reply` a single premise drawn from Macarius’s answer. If we take
+him to affirm one natural will, the combined answer is BOTH.
 
 <!-- dialogue: will -->
 ```text
@@ -200,10 +238,11 @@ Reply + one will
 Bishops&Reply ? count(naturalwills,two)
 ```
 
-Changing `natural` to `personal` on the second line gives SUPPORTED.
-We can see which reader supplied the answer by asking
-`Bishops ? count(personalwills,one)`. That question remains OPEN.
-The council’s premises supply the natural count alone.
+Changing `natural` to `personal` on the second line gives SUPPORTED
+because a personal count no longer excludes two natural wills.
+Does the council itself endorse the personal count? The question
+`Bishops ? count(personalwills,one)` remains OPEN. Only the reply
+on our proposed reading supplies that premise.
 
 **Nicaea.** This time each reader has a document. The first
 answers SUPPORTED, the second OPPOSED, and together they answer

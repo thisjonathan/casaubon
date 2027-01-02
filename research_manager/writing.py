@@ -59,7 +59,7 @@ def batch():
             common, key="edit_prose_" + name, depends_on=[argument],
             question=f"Line edit the revised {path} for continuity, precision and rhythm. {focus}",
             accept=[
-                "Read the argument as a whole before editing. Vary sentence length and openings, make each referent clear, and express logical connections that a succession of short declarations leaves implicit. Cut repetitions, empty transitions and lists disguised as prose. Check the opening and closing against each other. Keep a brief sentence when it earns emphasis. Avoid padding and mechanical joining."
+                "Read each sentence in isolation for a definite claim, then in sequence for continuity. Track what a new reader knows at each change of example, speaker, or assumption. Supply the connection where it is needed. In the report identify a specific transition and what the preceding sentences let a reader infer. The critic independently checks the passage in context."
             ],
         ))
     return dict(name="scholarly-revision-v1", criteria=CRITERIA, seeds=seeds)
