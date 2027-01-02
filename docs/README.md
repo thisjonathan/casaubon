@@ -1,11 +1,17 @@
 # A guide to Casaubon
 
-A historian comparing two passages might begin with a disputed
-word. What did each writer mean by it, and would the difference
-change the argument? [When do two counts disagree?](research/first-reading.md)
-shows how to work through those questions. The three sections below
-offer ways to pursue them in the sources, in the logic of the
-arguments, and in the software.
+In a letter to Antioch, the bishops who met at Alexandria in 362
+report that some Christians spoke of one *hypostasis* and others
+of three. Did the two groups disagree? Before we can tell, we need
+to know what each group was counting. [When do two counts disagree?](research/first-reading.md)
+shows how the bishops’ questions brought out what each side meant
+by the disputed word.
+
+Casaubon lets us trace an argument from a passage to the conclusions
+we draw from it. The historical studies ask what the speakers had
+reason to accept. The mathematical studies ask how much of their
+reasoning we can recover from their conclusions. With the software
+we can change a premise and see which conclusions still follow.
 
 ## Historical interpretation
 
@@ -17,44 +23,64 @@ explains terms such as *nature*, *person*, and *union*. To follow
 the controversies over time, the [historical sequence](history.md)
 arranges the cases from Nicaea to Cairo.
 
-A different question arises when an argument reaches a new audience.
-How much of the original argument does the later reader have reason
-to accept? Two [historical essays](history/README.md) illustrate the
-problem at different scales. In the [Genesis study](history/divine-plurals.md),
-the audience changes in the course of a single conversation. A
-teacher’s visitors leave before he gives his students a fuller
-explanation. In [Command and touch](history/command-and-touch.md),
-centuries separate a writer who explains why the Eucharist gives
-life from readers who cite his explanation in a dispute about how
-Christ acts.
+How much of an argument reaches a new audience? Two
+[historical essays](history/README.md) illustrate the problem at
+different scales. In the [Genesis study](history/divine-plurals.md),
+Rabbi Samlai’s visitors ask whether *let us make* in Genesis 1:26
+implies several gods. Samlai points to *he created* in the next
+verse. The singular supports his case for one creator, but why
+did God say *us*? According to the paraphrase we have, Samlai
+offers a further explanation to his students only after the
+visitors leave.
+
+In [Command and touch](history/command-and-touch.md), Cyril of
+Alexandria explains how Christ’s flesh can give life in the
+Eucharist. He sees one activity at work in the command and the
+touch by which Christ raises a girl from the dead. Centuries
+later, Maximus the Confessor cites Cyril in a dispute about
+how Christ acts. Does that one activity include the human act
+of reaching for the girl?
 
 ## Logic and mathematics
 
-Once we have worked out a reading, we need to decide what to record
-so that another reader can follow the argument. The [type system](language.md)
-lets us specify, for example, whether a claim concerns a person or
-a nature. If we record only the conclusions, can we still tell which
-premises the speakers shared?
+What do we need to record so that another reader can follow an
+argument? Casaubon’s [type system](language.md) lets us specify,
+for example, whether a claim concerns a person or a nature. Even
+when we know exactly what two speakers affirmed, can we still
+tell from their conclusions alone which premises they shared?
 
 [What can we recover from a summary?](research/what-survives.md)
-answers that question for two readings of a letter. The
+imagines two editors reading Cyril of Alexandria’s Second Letter
+to Nestorius. Both can infer that Mary bore the Word, God’s Son,
+in his humanity. Only one also records that claim as a premise.
+The study shows how that choice affects what we can
+establish on grounds Cyril shares with another writer. The
 [research directory](research/README.md) extends the comparison to
-groups of witnesses. In the [offline atlas](atlas.html) we can see
-a proof change as we vary a premise. The [atlas guide](visualize.md)
+groups of witnesses.
+
+In the [offline atlas](atlas.html) we can see a proof change as
+we vary a premise. The [atlas guide](visualize.md)
 explains how to read and reproduce the diagrams.
 
 ## Software and verification
 
-The [dialogue interpreter](dialogues/README.md) lets readers
-try a different interpretation of a passage. The [example below](README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
-shows how to trace one of its answers back to Augustine’s Latin
-and then see what happens if we withhold a premise. For similar
-experiments, the [command reference](cli/README.md) gives examples
+In the [dialogue interpreter](dialogues/README.md) we can give
+a reader the premises we take a passage to supply and ask what
+follows. The [example below](README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
+shows how to trace an answer back to Augustine’s Latin and see
+what changes if we withhold a premise supplied by the editor.
+For similar experiments, the [command reference](cli/README.md) gives examples
 of each tool. The [verification guide](verification.md) explains
 how to check the dialogues, the [Agda proofs](../agda/README.md),
 and the offline distribution.
 
 ## Tools by task
+
+Suppose you doubt that a passage warrants a premise in an argument.
+The **Texts** guides help you compare the wording with the editor’s
+reading. The **Arguments** guides show how to trace the premise
+through a proof and see whether the conclusion survives if you
+withdraw it. Casaubon calls a premise accepted at the outset a *grant*.
 
 | Research task | Guides |
 | --- | --- |
@@ -74,6 +100,7 @@ and the offline distribution.
 ## How does evidence travel from a passage to a proof?
 
 Does Augustine say that the Holy Spirit proceeds from the Son?
+Here we take *procession* to mean the Spirit’s eternal origin.
 One place to look is *De Trinitate* V.14.15. The catalog entry
 [augustine-principle](../sources/catalog.json#L238-L253) preserves
 the following words.
@@ -82,7 +109,7 @@ the following words.
 
 The catalog translates this as “So in relation to the Holy Spirit,
 one principle.” In the [study of procession](studies/13-procession.md#augustine5--augustine-de-trinitate),
-a *principle* is a source of the Spirit’s eternal origin. Augustine
+we read *principle* as a source of that origin. Augustine
 counts one such source, yet the only person named in the excerpt is
 the Spirit himself. Where does the Son enter the argument?
 
@@ -90,27 +117,27 @@ The first word, *sic* (“so”), points back to the preceding argument.
 We lack the preceding Latin here, but the [editor’s account](../sources/13-procession/README.md#three-readings)
 identifies the Father and the Son together as the one source.
 The [record for Augustine](../sources/13-procession/case.json#L24-L33)
-lets us distinguish the count we can read in the Latin from the
-identification we owe to the editor. The distinction matters
-because only the second premise gives us a reason to speak of
-procession from the Son.
+gives us two premises. The first records the count in the Latin.
+The second records the editor’s identification of the source.
+In that premise, `word` stands for the Son, also called the Word.
 
 | Premise | What follows |
 | --- | --- |
 | `count(principles,one)` | One principle rules out two. |
 | `jointorigin(spirit,father,word)` | By the rule `jointson`, the Son participates in the Spirit’s origin. |
 
-We can follow this inference in the proof attached to the
-dialogue. At [line 16](../sources/13-procession/dialogue.txt#L16)
-a reader called A asks whether the Spirit proceeds from the Son.
-The [crosswalk](crosswalk/README.md) pairs that question with
-the certificate [Scope-48.answer-145](../agda/Sessions.agda#L2016).
+In the dialogue, a reader called A accepts both premises. At
+[line 16](../sources/13-procession/dialogue.txt#L16) A asks whether
+the Spirit proceeds from the Son. The answer is SUPPORTED. To see
+which premise does the work, we can use the [crosswalk](crosswalk/README.md)
+to find the proof certificate for that answer,
+[Scope-48.answer-145](../agda/Sessions.agda#L2016).
 In [A’s proof](../agda/Sessions.agda#L1998-L2017) the first step
 cites [the premise of joint origin](../agda/Councils.agda#L314).
 The second applies [the rule for the Son](../agda/Councils.agda#L351).
-The certificate also rules out a proof of the denial. Under these
-rules, deriving the denial would require evidence that the Father
-alone is the source.
+The certificate also rules out a proof of the denial from A’s
+premises. Under these rules, deriving the denial would require
+evidence that the Father alone is the source.
 
 A reader might accept the joint origin and still question the
 second step. Is the Son’s participation enough to speak of
@@ -119,18 +146,20 @@ act? [Agda checks](../agda/README.md#what-the-check-establishes)
 that the answer follows under the supplied rules. The meaning
 of “from” remains a question for the interpreter.
 
-We can check the part played by the editor’s identification by
-giving a new reader only the count. In a fresh session of
-`python3 dialogue.py`, the following lines ask first about the
-Son’s participation and then about the number of principles. The
-first question stays OPEN because we have no evidence either way.
-The second answer is OPPOSED because the count of one excludes two.
+What if we keep the rule but accept only the count in the excerpt?
+In a fresh session of `python3 dialogue.py`, the first line gives
+A that premise (`+`). The next two lines ask (`?`) whether the
+Spirit proceeds from the Son and whether there are two principles.
 
 ```text
 A + count(principles,one)
 A ? proceeds(spirit,word)
 A ? count(principles,two)
 ```
+
+The first question is now OPEN. From the count alone the rules
+establish neither the Son’s participation nor its denial. The
+second answer is still OPPOSED because the count of one excludes two.
 
 The [replay check](../tests/test_paper_map.py) follows the original
 certificate and runs this variation. Only the registered dialogue
