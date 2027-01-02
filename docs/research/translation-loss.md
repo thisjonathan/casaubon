@@ -47,15 +47,14 @@ the same respect. We can therefore affirm that the Word suffered
 in his humanity. Neither the grant nor the rule settles whether
 he suffered in his divinity.
 
-For `Gregory101`, [Letter 101, contrast of flesh and divinity](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml),
-the [catalog](../../sources/catalog.json#L175-L190) gives *παθητὸν σαρκί,
-ἀπαθῆ θεότητι*. The gloss reads “Capable of suffering in flesh,
-impassible in divinity.” The [case](../../sources/12-gregory/case.json)
-takes impassibility as grounds for denying suffering in divinity.
-For the flesh it goes further than the adjective alone warrants.
-On our reading of the wider letter, Gregory affirms that the Word
-*did* suffer in his humanity. So the two letters agree about what
-happened in the flesh.
+Where does our reader find a denial? For `Gregory101` we turn
+to Gregory’s [Letter 101, contrast of flesh and divinity](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml).
+The [catalog](../../sources/catalog.json#L175-L190) glosses *παθητὸν σαρκί,
+ἀπαθῆ θεότητι* as “Capable of suffering in flesh,
+impassible in divinity.” The [registered reading](../../sources/12-gregory/case.json)
+takes impassibility to exclude suffering in divinity. It credits
+the wider letter with affirming that the Word *did* suffer in his
+humanity. On that reading Gregory and Leo agree about the event.
 
 A reader who takes Leo’s contrast to exclude divine suffering
 would find that both letters deny it. On that reading the verdicts
@@ -63,20 +62,21 @@ agree even in the full record. On ours, the full record preserves
 a difference that disappears when we record only whether each
 letter *affirms* divine suffering.
 
-The distinction between a passage and its explanation matters
-even within a single edition. In [Gregory, Oration 30 §1, pp. 108–109](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L116-L160),
-Gregory distinguishes ways of speaking about Christ. The explanation
-in terms of divine person and assumed nature belongs to the edition’s
-footnote beginning at line 152. The oration is a separate work
+Another passage might seem to settle what Gregory meant. In
+[Gregory, Oration 30 §1, pp. 108–109](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L116-L160),
+Gregory distinguishes ways of speaking about Christ. But the
+explanation in terms of divine person and assumed nature belongs
+to the edition’s footnote beginning at line 152. The oration is
+a separate work
 (reader key `oration-30`, Mason 1899, [Open Greek and Latin](https://github.com/OpenGreekAndLatin/First1KGreek/blob/07e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data/tlg2022/tlg010/tlg2022.tlg010.1st1K-grc1.xml),
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 It supplies no grant here. Only local records and XML were consulted.
 
 ## Which pairs disappear?
 
-[Witnesses](witnesses.md) asks which texts distinguish readings,
-while [Silent pairs](silent-pairs.md) compares whole answer lists.
-Here we shorten each entry in a list. Casaubon looks for two
+We can ask [which texts distinguish two readings](witnesses.md)
+or [which texts give the same answers throughout](silent-pairs.md).
+What can we still tell if we shorten each answer? Casaubon looks for two
 *signs* of a claim, an affirmation and a denial. It records whether
 each follows, in that order. Writing 1 for yes and 0 for no gives
 four verdicts.
@@ -114,12 +114,11 @@ sign follows. A document missing from a row gives OPEN there.
 | `suffered(word,human)` | 431, Cyril12, Leo28, 553, Gregory101 | — |
 | `suffered(word,divine)` | — | 431, Nestorius, 451, Gregory101 |
 
-In the last row Gregory appears under OPPOSED and Leo goes unlisted.
-Keeping only the first digit makes them look alike. In the shorthand
-of the tables below, this report gives yes to `+B`, the two verdicts
-with evidence for the claim. It merges `.` with `-` and `+` with
-`B`. Only the first loss is visible so far because no fragment
-gives both signs.
+We name each report by the verdicts that receive a *yes*.
+Our reader’s report, `+B`, merges `.` with `-` and `+` with
+`B`. We see the first loss in the last row, where Leo and
+Gregory both receive a *no*. The second requires a fragment
+with grounds for both answers.
 
 The same loss can hide a change of meaning within one document. In
 [case 07](../../sources/07-wills/dialogue.txt) A and B deliberately
@@ -252,9 +251,8 @@ explanation. In the original table no document supports two
 readings of the same phrase, so when one becomes BOTH there is
 no SUPPORTED reading of that phrase left to compare it with.
 
-The argument so far relies on a denial changing at most one row.
-An assertion can reach further. Asserting one number can settle a
-question about another.
+Each denial affected at most one row. An assertion can reach
+further because asserting one count rules out others.
 
 ## What changes when A asserts two personal wills?
 
@@ -297,14 +295,12 @@ A ? count(personalwills,two)
 | One | OPEN | SUPPORTED | OPPOSED | BOTH |
 | Two | OPEN | OPPOSED | SUPPORTED | BOTH |
 
-Cairo supplies one personal will and A supplies two. By
-[exact-count exclusion](../../casaubon/corpus.py#L94-L100)
-each count rules out the other. The two entries marked BOTH
-therefore have their grounds reversed. For one, Cairo supplies
-the affirmation and A the grounds for denial. For two, A supplies
-the affirmation and Cairo the grounds for denial. The assertion
-line reports the prior verdict on two, then both new clashes at
-`2014`. The last two queries show the results after the move.
+Who supplies the affirmation in each entry marked BOTH? By
+[exact-count exclusion](../../casaubon/corpus.py#L94-L100), Cairo’s
+affirmation of one personal will rules out two, while A’s
+affirmation of two rules out one. The assertion line reports
+the prior verdict on two, then both new clashes at `2014`.
+The last two queries show the results after the move.
 
 At `681` A alone supplies a personal count, supporting two and
 ruling out one. After the move, asking whether the evidence conflicts
@@ -328,11 +324,10 @@ trial in which it arises.
 | Denial | 265 | 0 | 0 | 0 |
 | Assertion | 268 | 166 | 197 | 0 |
 
-Exact-count exclusion accounts for every further consequence.
-More of the resulting denials fall outside the comparison than
-within it. Asserting two personal wills, for instance, also
-excludes three, a count absent from the question list. Within
-that list the 13 positive tables contain 2,808 OPEN, 408 OPPOSED,
+Every further consequence is an exact-count denial, and more
+than half concern counts outside our list. Asserting two personal
+wills, for instance, also excludes three. For the questions on
+our list the 13 assertion tables contain 2,808 OPEN, 408 OPPOSED,
 471 SUPPORTED, and 31 BOTH cells.
 
 The denials already rule out every rival to `+-`, so the combined
@@ -367,14 +362,13 @@ alone and is unique up to reversal.
 
 ## Does one objection per document suffice?
 
-When A denied human suffering only in the session with Nestorius,
-the report gave the same answer for A’s denial there and Leo’s
-affirmation in the unchallenged fragment. Would the report work
-if every document faced one objection?
-In each fresh session A makes one denial and asks about suffering
-in humanity. This time A denies fusion in the first two sessions
-and human suffering in the other two. The baseline gives the verdict
-from the document alone.
+When A challenged only Nestorius, our reader recorded *yes*
+for both Leo and Nestorius because each session yielded exactly
+one sign. Would making one objection in each session
+restore the distinction? We ask about suffering in humanity
+throughout. A denies fusion in the first two sessions and human
+suffering in the other two. The baseline gives the verdict from
+the document alone.
 
 | Document | Local denial | Query | Baseline | After denial |
 | --- | --- | --- | --- | --- |
@@ -386,12 +380,10 @@ from the document alone.
 Both groups start with one SUPPORTED and one OPEN. Denying
 fusion leaves Leo’s inference by `cross` intact and supplies
 neither sign of human suffering in the
-[Exposition](../../sources/07-wills/case.json). Denying the event
-itself changes both answers in the second group.
-[Nestorius's reply](../../sources/04-ephesus/case.json) denies
-suffering in divinity but leaves human suffering open, so A alone
-supplies the denial in humanity. In Gregory’s case the same
-objection meets a direct affirmation.
+[Exposition](../../sources/07-wills/case.json). In the session with
+[Nestorius’s reply on impassibility](../../sources/04-ephesus/case.json),
+A’s denial of human suffering stands alone. In the session with
+Gregory it meets a direct affirmation.
 
 With all four verdicts present, every one of the six pairs differs.
 A report that divides the four two against two loses one pair on
@@ -404,12 +396,12 @@ question.
 
 ### Does capacity alone give the fourth verdict?
 
-The clash in Gregory’s row depends on what we take the wider
-letter to establish.
 The [catalog gloss of Letter 101](../../sources/catalog.json#L175-L190)
-describes a capacity to suffer in the flesh. What happens to the
-comparison if we accept that description but withhold the claim
-that the Word *did* suffer?
+describes a capacity to suffer in the flesh. Even if we take the
+Word as the subject, the adjective leaves open whether he *did*
+suffer. The local case notes quote no further words from the
+letter to establish the event. Can we still reach BOTH without
+granting it directly?
 
 We change only Gregory’s row. A fresh local context keeps four
 [registered grants](../../sources/12-gregory/case.json),
