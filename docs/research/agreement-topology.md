@@ -5,11 +5,16 @@ Christ’s suffering? In his Twelfth Anathema, Cyril of Alexandria
 asks readers to confess that the [Word of God](../glossary/theology.md#the-word),
 the Son, suffered in the flesh **and** was crucified in the flesh.
 
-On one reading, Gregory of Nazianzus shares Cyril’s first premise
-and the Second Council of Constantinople shares his second. If
-crucifixion implies suffering, all three agree that the Word suffered.
-Yet Gregory and the council have no argument for suffering in
-common. Their agreement on Mary’s title, Mother of God, completes
+In Letter 101 Gregory of Nazianzus calls Christ *capable* of
+suffering in the flesh. Suppose we take the wider letter to affirm
+that the Word *did* suffer in the flesh, but leave open whether
+Gregory also attributes crucifixion in the flesh to the Word.
+Of Cyril’s two premises we then credit Gregory with suffering alone
+and the Second Council of Constantinople with crucifixion alone.
+
+If crucifixion implies suffering, all three agree that the Word
+suffered. Yet Gregory and the council have no argument for suffering
+in common. Their agreement on Mary’s title, Mother of God, completes
 the [triangle](#three-witnesses-three-grounds).
 
 If we [keep only Cyril’s second clause](#what-the-editor-can-change),
@@ -43,17 +48,14 @@ to our [rules of inference](../../casaubon/corpus.py). The wording
 alone cannot tell us why Cyril included both clauses.
 
 A **witness** here is a passage or group of passages as the editor
-reads them. Gregory calls Christ *capable* of suffering. Suppose for
-now that the wider argument of [Letter 101](../studies/12-gregory.md)
-warrants saying that Christ *did* suffer in his humanity. We grant
-Gregory that event, traditionally called the *Passion*, but leave
-open whether the letter attributes crucifixion in the flesh to the
-Word. For the [anathemas of Constantinople II](../../sources/06-one-nature/case.json)
-in 553 we begin by granting crucifixion in the flesh and inferring
-the Passion.
+reads them. We treat [Letter 101](../studies/12-gregory.md) as one
+witness and the [anathemas of Constantinople II](../../sources/06-one-nature/case.json)
+in 553 as another. On our initial reading, the Word’s suffering in
+his humanity, traditionally called the *Passion*, is a grant in
+Gregory’s record and an inference from crucifixion in the council’s.
 
-Gregory and the council thus agree that the Word suffered. Could
-we cite them together for the same reason? For a **common proof**
+Can we cite Gregory and the council together for the Passion on
+the strength of the same argument? For a **common proof**
 we must first set aside every premise that only one grants. We
 lose crucifixion because Gregory’s record lacks it, and suffering
 itself because the council’s record gives it only as a conclusion.
@@ -685,18 +687,25 @@ A and predicted only the loss of BCD.
 
 ## When one triangle replaces another
 
-Keep the 22 records separate. Can we exchange one loop for another
-simply by changing what we accept as agreement? Ask about the
-child’s human birth, the Word’s human mind and his suffering.
-On common grounds the mind closes the [original loop](#three-witnesses-three-grounds).
-Adding birth cannot undo the marking proof. XII supplies neither
-birth nor mind, and no third witness grants suffering directly.
+Pooling the two hypothetical speakers’ premises gave them a proof
+neither could supply alone. Could one loop replace another even
+if we kept the 22 registered records separate? We can try counting
+agreement first on shared grounds and then on conclusions alone.
 
-Now accept a shared **verdict** even when each witness reaches it
-by a different argument. The council of 553 can use its inference
-from crucifixion twice. Its agreement with Gregory and XII on the
-Passion fills the old triangle. Its agreement with Cyril’s Second
-Letter on that same event completes a different triangle.
+We return to the [original loop](#three-witnesses-three-grounds)
+on the Word’s suffering and human mind. Gregory and 553 agree on
+the mind, and Cyril XII connects their two proofs of suffering.
+For a third question we ask about the child’s human birth from
+Mary. Cyril’s Second Letter and Chalcedon share that premise.
+The marked edge between Gregory and XII still lies in no filled
+triangle, since XII supplies neither birth nor mind, and no third
+witness grants suffering directly.
+
+Once a shared **verdict** suffices, we can cite 553 twice on the
+strength of its inference from crucifixion. The council’s agreement
+with Gregory and XII on the Passion fills the old triangle. Its
+agreement with Cyril’s Second Letter on that same event completes
+a different triangle.
 
 | Witnesses | Shared conclusion |
 | --- | --- |
@@ -719,16 +728,18 @@ us the Word’s birth and identify him with the child, but our rule
 transfers birth only from child to Word. No third record supplies
 the child’s birth, so no triangle contains the edge 431–451.
 
-Both drawings have one independent loop. Yet the three old sides
-through Gregory, XII, and 553 now bound a filled triangle, while the
-new loop through Chalcedon needs the very edge the old drawing
-lacked, 431–553.
-
 Every common proof gives a shared verdict, so the complex of
-grounds $G$ lies inside the complex of verdicts $V$. The first
-Betti numbers count independent loops in each. The **rank of the
-map** on first homology counts how many old classes remain
-independent in $V$. The [census](../../tests/test_agreement_topology.py)
+grounds $G$ lies inside the complex of verdicts $V$. The map this
+inclusion induces on first homology takes a circuit on grounds and
+follows **the same edges** on verdicts. Here it sends the loop
+through Gregory, XII, and 553 to zero because those edges now bound
+the Passion triangle. The loop through Chalcedon uses a new edge,
+431–553. Could some other circuit on the old edges represent it?
+
+Each drawing has just one independent loop. Since the old generator
+maps to zero, no old circuit can represent the new class. The
+**rank of the map** counts how many old classes remain independent
+in $V$. The [census](../../tests/test_agreement_topology.py)
 takes the union of the three complexes for each triple of the 65
 reachable signed claims, first on grounds and then on verdicts.
 It covers 43,680 triples over the field of two elements.
@@ -917,12 +928,15 @@ boundary and oddly with the original image.
 
 ### Which agreements connect birth to mind?
 
-The path through Cyril XII changes proofs of suffering, but it
-begins and ends among witnesses to the mind. Once conclusions
-suffice, Gregory and 553 can agree directly on suffering as well
-as on the mind. For a class to survive, a chain of shared proofs
-of suffering must take us from someone who affirms the mind to
-someone who affirms the child’s birth.
+Chalcedon gives us a way from birth to mind. It shares the child’s
+birth with Cyril’s Second Letter and the Word’s human mind with
+553. Can we get back to the letter by a chain of shared arguments
+for suffering? The path from 553 through XII to Gregory changes
+proofs of suffering, but both ends still lie among witnesses to
+the mind. Once conclusions suffice, the three witnesses form a
+filled triangle on suffering. For a class to survive, some chain
+of shared proofs of suffering must connect a witness to the mind
+with a witness to the child’s birth.
 
 The [component calculation](#how-the-calculation-works) explains this
 test. Write $X$ for the complex of common grounds for suffering and
@@ -998,13 +1012,15 @@ grounds where the first has one. Only the second loses a class in
 the passage to verdicts.
 
 In the [registered comparison](../../tests/test_warrant_grounds_1.py)
-the suffering complex has no internal loop. Its filled simplex on
-553, Cyril XII and Leo meets the edge from Cyril XII to Gregory
-only at Cyril XII, while 431 stands alone and meets birth. Gregory
-and 553 give the larger component two separate contacts with mind.
-Their pair dies, and the isolated birth contact has no partner.
-This accounts for both the one-dimensional kernel and the
-one-dimensional cokernel.
+we can see where the return path breaks. On suffering, the filled
+simplex on 553, Cyril XII, and Leo meets the edge from Cyril XII
+to Gregory only at XII. This component has no internal loop.
+Its two contacts, Gregory and 553, both lie on the mind side.
+The only witness to both suffering and the child’s birth is 431,
+isolated on its own proof of suffering. The two mind contacts pair
+off to give the class that dies, while the birth contact has no
+partner until we pass to verdicts. This accounts for both the
+one-dimensional kernel and the one-dimensional cokernel.
 
 Of the five witnesses on the two rims, losing 431 or 451 breaks
 the verdict loop at the birth edge. Losing any of the other three
@@ -1062,10 +1078,13 @@ On this reading either Leo or XII can supply BC, giving exactly two
 minimal selections. Keeping both would hide the difference between
 the readings, since XII already supplies the edge.
 
-Neither reading of Leo lets us follow the route from 431 through
-451 to Gregory and back on common grounds. What would close the
-last side? Return to the full registered collection and try recording
-the Word’s suffering in the flesh directly at 431. The
+Even on the fuller reading of Leo, the path through him connects
+Gregory to 553, two witnesses to the mind. It still leaves 431
+isolated on suffering. What would let us cite the Second Letter
+and Gregory for the Passion on the same grounds?
+
+We return to all 22 registered records and change only 431. Suppose
+we grant the Word’s suffering in the flesh directly there. The
 [local mapping of Cyril’s Second Letter, §2](../../sources/04-ephesus/case.json#L8-L19)
 attributes suffering to the child and draws on the union passage to
 identify him with the Word. To justify the extra grant we would need
@@ -1074,19 +1093,27 @@ the Word in that respect. The [catalogued Greek excerpt](../../sources/catalog.j
 concerns the origin of divinity in the closing discussion of Mary’s
 title. It cannot settle how §2 names the sufferer.
 
-In the trial, 431 now shares a premise with Gregory and Cyril XII.
-All three contacts lie in one component of $X$, so pairing 431 with
-Gregory adds a surviving class while the Gregory–553 pair still dies.
-The dimensions of source, target and image become $(2,1,1)$ although
-every individual conclusion stays fixed. Extending Gregory’s evidence
-to include crucifixion would change a conclusion as well.
+On that reading 431 shares a direct premise with Gregory and Cyril XII.
+All three contacts now lie in one component of $X$. We can go from
+431 to 451 on birth, from 451 to Gregory on mind, and back to 431
+on suffering, each time on common grounds. Pairing 431 with Gregory
+thus gives a class that survives, while the Gregory–553 pair still
+dies. The dimensions of source, target, and image become $(2,1,1)$
+although every individual conclusion stays fixed.
 
 ### What would we have to read differently?
 
+Even with the extra premise at 431, the return from Gregory depends
+on reading his letter as testimony to an event. His adjective alone
+gives us only the capacity to suffer. If we set aside the trial at
+431 and return to the registered readings, the same difficulty
+arises on the original side between Gregory and XII. Could Gregory
+also join 553 and Leo in arguing from Cyril’s second premise,
+the Word’s crucifixion in the flesh?
+
 In the Apôtre extract from [Letter 101](https://www.apotre.org/livres/gregoire-nazianze-lettre-cledonius/grc)
 Gregory anathematizes anyone who fails to worship *τὸν ἐσταυρωμένον*,
-“the Crucified”. The title presupposes a crucifixion. Does it give
-Gregory the premise he would need to argue alongside 553? To grant
+“the Crucified”. The title presupposes a crucifixion. To grant
 K, `crucified(word,human)`, we would have to identify the object of
 worship with the Word and carry over the distinction in
 [`gregory-passion`](../../sources/catalog.json#L176-L190),

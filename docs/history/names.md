@@ -19,61 +19,75 @@ spiritual, though Gregory does not expressly rule out bodily
 resurrection.
 
 When Gregory calls the Son [*ποιμὴν* (Shepherd) in §21](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2519-L2521),
-he lets us recognise each sheep’s plight by the care the Son gives it.
-In [the sequence of the Shepherd’s acts](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2566-L2571)
-the same word *ἐπανάγων* (bringing back) now takes
-*τὸ ἀπολωλὸς* (what was lost) as its object. Gregory continues with
+he uses *ἐπανάγων* (bringing back) again. This time, in
+[the sequence of the Shepherd’s acts](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2566-L2571),
+*τὸ ἀπολωλὸς* (what was lost) takes the place of “us”.
+The repetition invites us to recognise ourselves in the lost
+sheep, though Gregory leaves that identification to the reader.
+
+Gregory pairs each sheep’s plight with the care the Shepherd
+gives it. He continues with
 *τὸ συντετριμμένον καταδεσμῶν* (binding up what was broken).
-Under Shepherd, then, the lost sheep receives the Son’s care.
+The lost sheep, like the broken one, receives the Son’s care.
 Only in the next entry does Sheep become a title for the Son
-himself. We can read the lost sheep as the “us” of §20, but
-Gregory leaves that identification to the reader.
+himself.
 
 At the [turn into §21](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2441-L2444)
 Gregory calls the names up to and including Resurrection
 *ἔτι κοινὰ* (still common) to what is *ὑπὲρ ἡμᾶς* (above us)
 and what is [*δι’ ἡμᾶς* (for our sake)](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2503-L2506).
-The next names, Shepherd among them, are *ἰδίως ἡμέτερα*
-(peculiarly ours). Yet at the close of the list Gregory calls
-them all names of the Son. In what sense can they be ours?
+The names that follow, including Shepherd and Sheep, are
+*ἰδίως ἡμέτερα* (peculiarly ours). Yet at the close of the list
+Gregory calls them all names of the Son. In what sense can they
+be ours?
 
-Gregory links “peculiarly ours” to what the Son took from us.
-His first example is Man. In
-[his account of what the Son assumed](../studies/12-gregory.md#does-oration-30-give-the-same-argument)
-he lists body, soul and mind. What makes the name Man ours is
-the very humanity that entitles the Son to it. As Mason explains in
-[his notes on §21](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2484-L2501),
-the first group names the Son both as God and as man, the second
-specifically as God become man. On this account Shepherd belongs
-in the second group because it names the Son as incarnate. Our
-need for rescue alone could hardly distinguish the two groups,
+Our need for rescue alone could hardly distinguish the two groups,
 since Gregory makes it explicit in his account of Resurrection.
+He links “peculiarly ours” to what the Son took from us.
+The first name in this group is Man. In
+[his account of what the Son assumed](../studies/12-gregory.md#does-oration-30-give-the-same-argument)
+Gregory lists body, soul, and mind. What makes the name Man ours
+is the very humanity that entitles the Son to it.
+
+In [his notes on §21](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L2484-L2501)
+Mason takes all the names from Man onwards, including Shepherd,
+to name the Son specifically as God become man. The earlier
+names, including Resurrection, belong to the Son both as God
+and as man. On this reading, even if the Son brings back the
+same people in both passages, the titles differ in what they
+tell us about him.
 
 My choice of “what” in both phrases after “still common” follows
-Mason’s tentative suggestion that the repeated Greek article *τοῦ*
-is neuter. Mason also finds the masculine quite in keeping with
-Gregory’s usage. On that reading the earlier names are common to
-him who is above us and him who became what he is for our sake.
-Both descriptions point to the same Son. The emphasis falls on
-two ways of speaking about him, making it especially risky to infer
-from a title’s place in the list whether he acts by his divine or
-his human nature. Either way, the division falls after Resurrection
-and before Shepherd. Neither reading settles whether bringing back
-the lost sheep and raising us from sin are the same act.
+Mason’s tentative suggestion that the repeated Greek
+article *τοῦ* is neuter. He also finds the masculine quite in
+keeping with Gregory’s usage. On that reading the earlier names
+are common to him who is above us and him who became what he is
+for our sake.
+
+Both descriptions point to the same Son. With the emphasis
+on two ways of speaking about him, it would be especially risky
+to infer from a title’s place in the list whether the Son acts
+by his divine or his human nature. Either way, the division falls
+after Resurrection and before Shepherd. Neither reading settles
+whether bringing back the lost sheep and raising us from sin are
+the same act.
 
 ## What would a single type conceal?
 
-An index entry for “the Son brings back” would lead us to both passages.
-But did Gregory introduce the title among the names peculiarly ours?
-An index that kept only the action would give the same answer twice
-where we need *no* for Resurrection and *yes* for Shepherd.
+An index entry for “the Son brings back” would lead us to both
+passages. Suppose we also want to know, for each title, whether
+Gregory puts it among the names peculiarly ours. We need *no*
+for Resurrection and *yes* for Shepherd.
 
+If we record only that the Son brings someone back, the two
+entries are identical. Any rule that uses the entry alone must
+give the same answer twice.
 This is an instance of the [condition for an exact representation](../../agda/Manifestation.agda#L36-L46).
-Both entries can be of the same type, a title of the Son. Whenever
-a question requires different answers, the index must preserve
-enough information to tell the entries apart. Here it suffices to
-keep each title with its place in Gregory’s list. The proof takes
-the reader’s judgment about that division as given.
+We can give Resurrection and Shepherd the same type, a title
+of the Son, provided we can still tell the entries apart.
+Here it suffices to keep each title with its place in Gregory’s
+list. The proof takes the reader’s judgment about that division
+as given.
 
 Casaubon’s [registered vocabulary](../../casaubon/corpus.py#L12-L50)
 has no way to ask where Gregory places a title. It can ask whether

@@ -8,7 +8,7 @@ In [case 11](../../sources/11-counterpositions/README.md) an invented
 speaker called Prior says that the Son did not exist before the
 Father begot him. Another speaker, Split, counts two subjects in
 Christ where Cyril of Alexandria confesses one Son. Both objections
-produce a clash. Only one clash survives when we replace the invented
+produce a clash. Only one survives when we replace the invented
 speakers with letters. On the readings examined here, Arius’s letter
 supplies Prior’s claim, while the reply of Nestorius to Cyril leaves
 Split’s count open.
@@ -35,16 +35,14 @@ source pages that were not consulted.
 
 The [Arius mapping](../../sources/01-nicaea/case.json#L19-L28) groups
 both passages under [Church History I.4, close of letter](https://www.newadvent.org/fathers/27021.htm).
-It records the claim of §3 as `beforeages(word)`. From the alternatives
-in §4 it singles out the first, absence before generation, as
-`priorabsence(word)`. The catalog flags variant wording in the second
-Greek column.
+The editor assigns Prior the claim of §3, `beforeages(word)`, and
+the first alternative in §4, `priorabsence(word)`. The catalog
+notes variant wording in the second Greek column.
 
 If existence before the ages ruled out absence before generation,
-Arius would contradict himself. Our reading leaves the kind of
-priority undecided, and the [rules](../../casaubon/corpus.py#L62-L101)
-make no such inference. The denial of absence before generation
-comes from a passage in which the council sounds remarkably like Arius.
+Arius would contradict himself. We leave the kind of priority
+undecided, and the [rules](../../casaubon/corpus.py#L62-L101) draw
+no such inference. Which claim do the bishops reject?
 
 **Nicaea I** · [Fourth Century Christianity · Urkunde 24, Greek text after Dossetti](https://www.fourthcentury.com/urkunde-24/)
 
@@ -52,39 +50,36 @@ comes from a passage in which the council sounds remarkably like Arius.
   πρὶν γεννηθῆναι οὐκ ἦν  
   Gloss — Before he was begotten he was not.
 
-The [case notes](../../sources/01-nicaea/README.md#L5-L17) restore what
-the excerpt leaves out. The bishops quote this proposition to
-condemn it. The words “he was not” already belong to the claim
-`priorabsence(word)`. The extra sign in `!priorabsence(word)` records
-the council’s rejection of that whole claim. This is a direct grant,
-a premise the editor assigns to the passage under the document key
-`325`. Reading the quotation as an endorsement would put the bishops
-on Arius’s side.
+The [case notes on the condemnation](../../sources/01-nicaea/README.md#L5-L17)
+supply the frame missing from the excerpt. The words “he was not”
+belong to the proposition `priorabsence(word)`. The bishops condemn
+it as a whole, so the editor records `!priorabsence(word)` under
+the document key `325` as a direct grant, a premise assigned to
+this passage. Reading the quotation as an
+endorsement would put the bishops on Arius’s side.
 
-Pooling lets us use both speakers’ premises to answer one question.
-For a clash we need only Prior’s affirmation of absence before
-generation and the council’s denial. Either alone gives just one
-side. If Prior keeps only the claim about the ages, the council’s
-denial stands unchallenged. The pool still supports existence before
-the ages, entirely on Prior’s word. The selected Nicene clauses
-leave that question open.
+Of Prior’s two claims, only absence before generation is needed
+for the clash. Pooling that claim alone with the council’s premises
+gives us both an affirmation and a denial. If Prior keeps only the
+claim about the ages, the council’s denial stands unchallenged.
+We can still affirm that the Son existed before the ages, but only
+on Prior’s word. The selected Nicene clauses leave that question open.
 
 ## Index by signed objection
 
-The [original dialogue](../../sources/11-counterpositions/dialogue.txt)
-gives Prior two of the three claims assigned to `Arius`, leaving out
-`begotten(word,father)`, the claim that the Father begets the Son.
-It never loads the letter itself. Its [mapping](../../sources/11-counterpositions/case.json)
-defines no documents, so all the opposing texts come from earlier
-cases. Of ten invented objectors, only Prior draws directly on a
-mapped rival letter. The other names identify controversies. A name alone cannot tell
-us which person or community held the view.
+Of the ten invented objectors in the [original dialogue](../../sources/11-counterpositions/dialogue.txt),
+only Prior draws directly on a mapped rival letter. Even he leaves
+out one of the three grants under `Arius`, `begotten(word,father)`,
+the claim that the Father begets the Son. The dialogue never loads
+the letter itself. Its [case mapping](../../sources/11-counterpositions/case.json)
+defines no documents, so the texts that answer the objectors all
+come from earlier cases.
 
-Each row pairs a trial claim with the passage that answers it.
-Where two documents appear, each meets the objector separately.
-Every pooled question at the right yields **BOTH**, meaning that
-we can establish both an affirmation and a denial. To see whose
-words we would need to find, follow each answer back to its source.
+The other names identify controversies. To put a historical
+speaker in an objector’s place, we need evidence for the claim
+in the first column. Where two documents appear, we pool each
+separately with the objector’s claims. Every question in the last
+column yields **BOTH**, an affirmation and a denial.
 
 | Trial claim | Voice | Document, locator and direct grant | Pooled question |
 | --- | --- | --- | --- |
@@ -136,7 +131,7 @@ give us Mixture’s objection? Under [553](../../sources/06-one-nature/README.md
 it would if the speaker meant fusion. If the speaker meant union
 without confusion or division, the council’s very denial of fusion
 helps establish the claim. On this reading `united` follows from
-`union`, `!fusion` and `!divided`.
+`union`, `!fusion`, and `!divided`.
 
 Even an explicit defence of honouring an icon might leave Adorer
 without a witness. The [787 Definition](../../sources/08-images/README.md)
@@ -183,7 +178,7 @@ forth. At 2.2.39 Eusebius quotes Marcellus (Nr. 108),
 **προῆλθεν ὁ λόγος δραστικῇ ἐνεργείᾳ**, “the Word went forth in effective action.”
 The Word goes forth so that all things may come to be through him.
 What preceded this act matters because the quotation looks ahead
-to a return after judgment, the restoration of all things and the
+to a return after judgment, the restoration of all things, and the
 end of all opposing activity. The Word is then to be in God as he
 was before the world existed.
 
@@ -208,13 +203,13 @@ follows if God and the Word in him are **the same**. He begins 2.2.42
 argues that no one can be his own father. If the Word in the Father
 were the Father himself, how could he already be the Father’s Son?
 
-A reader who stops at “if” might take this for a mere supposition.
-Further on in the same sentence Eusebius describes God as alone
-and identical with his own Word. The first part has a clear basis
-in Nr. 54, where Marcellus says that nothing else existed besides
-God. Whether that rules out a distinction of persons within the
-one God is precisely what a reader of Marcellus has to decide.
-Neither 2.2.42 nor 2.2.43 contains a marked quotation.
+Before drawing his conclusion, Eusebius describes God as alone
+and identical with his own Word. That description may still fall
+within the scope of “if”. Yet Marcellus himself says in Nr. 54
+that nothing else existed besides God. Eusebius has grounds for
+speaking of God alone. Does that exclude a distinction of persons
+within the one God? Neither 2.2.42 nor 2.2.43 contains a marked
+quotation.
 
 At 2.2.43 Eusebius sums up what he takes his opponent to have said.
 It is the Son whose prior subsistence is at issue in the charge
@@ -233,11 +228,11 @@ being one’s own father loses its force. The word “in” in Nr. 54
 settles neither reading. Even on the first, Collapse’s formula
 drops the qualification “before the world existed.”
 
-The keys `flacillus` and `marcellus` locate texts for reading.
-Neither supplies a document or a grant in the dialogue.
+In the [offline Greek reader](../../sources/_texts/first1k/README.md),
+`flacillus` and `marcellus` locate texts. Neither key supplies a
+document or a grant in the dialogue.
 
-The [reader guide](../../sources/_texts/first1k/README.md) describes the
-reading view. Both XML headers credit Eusebius of Caesarea. **1906**
+Both XML headers credit Eusebius of Caesarea. **1906**
 dates Erich Klostermann’s *Eusebius Werke* 4 and **2021** the digital
 publication. Neither dates the ancient works. Greek excerpts retain
 the XML wording and punctuation with markup and labels removed. English
@@ -258,7 +253,7 @@ python3.12 -B -m casaubon.patristics marcellus 2.2.43
 
 ### Which move makes the clash?
 
-[Lines 5, 19 and 20](../../sources/11-counterpositions/dialogue.txt#L5-L20)
+[Lines 5, 19, and 20](../../sources/11-counterpositions/dialogue.txt#L5-L20)
 suffice for the original clash. Synod adopts the letter of 382 and
 Collapse affirms personal identity. Suppose instead that Collapse
 begins as a reader of Eusebius, reporting the premise of the
@@ -317,12 +312,11 @@ nor that he and the Father were then one person. Prior needs
 “beforehand” in §43 to mean “before he was begotten,” the very
 qualification Arius supplies in §4.
 
-Suppose a reader called Trial affirms `beforeages(word)`. This
-only approximates Nr. 54. “Before the ages” differs from “before
+Suppose a reader called Trial affirms `beforeages(word)` as an
+approximation to Nr. 54. “Before the ages” differs from “before
 the world”, and the formula leaves out the passage from inward
 preparation to outward action. It cannot tell us when the Word
-subsists as Son. Would even this explicit claim of priority
-yield either objection?
+subsists as Son.
 
 ```sh
 python3.12 -B dialogue.py <<'END'
@@ -337,10 +331,9 @@ Synod&Trial ? sameperson(word,father)
 END
 ```
 
-Nicaea and Synod each adopt their document before Trial speaks.
-The first three answers in each row show what Trial can establish
-alone. The last two show what follows when Trial joins each of the
-other speakers in turn.
+Only the third move varies. We ask what Trial can establish alone
+and then what follows when we pool Trial’s premises with each
+document separately.
 
 | Third move | Trial · priority | Trial · absence | Trial · identity | With 325 · absence | With 382 · identity |
 | --- | --- | --- | --- | --- | --- |
@@ -349,22 +342,16 @@ other speakers in turn.
 | Affirm `Trial + priorabsence(word)` | OPEN | SUPPORTED | OPEN | BOTH | OPPOSED |
 | Affirm `Trial + sameperson(word,father)` | OPEN | OPEN | SUPPORTED | OPPOSED | BOTH |
 
-The last two columns hide the difference between endorsing the
-claim about the ages and merely reporting it. Only when we ask
-Trial about that claim do the first two rows part company.
-Priority settles neither absence nor identity, so each document’s
-denial stands alone.
+Could we tell from the two pools whether Trial endorsed the claim
+about the ages? Only Trial’s own answer about priority distinguishes
+the first two rows. The [pooling argument](../research/theory.md#one-theorem-about-all-selections)
+turns on a feature of the [rules](../../casaubon/corpus.py#L62-L101).
+None can affirm or deny absence before generation or personal
+identity. Each document supplies its own denial, so a clash requires
+Trial to affirm the very claim that document denies.
 
-In the last two rows, affirming absence produces a clash only with
-Nicaea, while affirming identity produces one only with the letter
-of 382. The
-[pooling argument](../research/theory.md#one-theorem-about-all-selections)
-is particularly simple here. No [rule](../../casaubon/corpus.py#L62-L101)
-can establish or deny either claim. Even when we admit hypothetical
-premises, each answer must come directly from a participant.
-
-That explains why the pools can also conceal a difference of
-reading at §42. With `Trial ~ sameperson(word,father)`, Trial
+The same two denials can conceal quite different readings of §42.
+With `Trial ~ sameperson(word,father)`, Trial
 reports Eusebius’s premise on the personal identity reading.
 With `Trial + sameessence(word,father)`, Trial endorses a claim
 both documents already grant. Neither move supplies the disputed
@@ -416,9 +403,9 @@ python3.12 -B dialogue.py --common 325 Arius
 ```
 
 Begin each replay in a fresh [session](../dialogues/README.md) with
-no documents, commitments or readings. Each `uses` selects a fragment
+no documents, commitments, or readings. Each `uses` selects a fragment
 for that speaker alone. In the Collapse example the first move and
-the last two reproduce lines 5, 19 and 20, with the intervening
+the last two reproduce lines 5, 19, and 20, with the intervening
 moves testing the report in the same session. For Trial, vary only
 the third move between runs. The five questions follow the order
 of the answer columns. In both examples each commitment (`+`) prints
@@ -428,13 +415,13 @@ of the answer columns. In both examples each commitment (`+`) prints
 Three shorter exchanges isolate the contributions of Prior and
 Monothelite. Each keeps only the indicated lines of the original.
 
-* Lines 4, 13 and 15 of the original give `Nicaea uses 325`,
-  `Prior + priorabsence(word)` and `Nicaea&Prior ? priorabsence(word)`.
+* Lines 4, 13, and 15 of the original give `Nicaea uses 325`,
+  `Prior + priorabsence(word)`, and `Nicaea&Prior ? priorabsence(word)`.
   The replies are `OPEN` before commitment and `BOTH` on pooling.
-* Lines 4, 14, 15 and 16 retain only Prior’s `beforeages(word)`.
+* Lines 4, 14, 15, and 16 retain only Prior’s `beforeages(word)`.
   After `OPEN`, the pool gives `OPPOSED` for prior absence and
   `SUPPORTED` for priority before the ages.
-* Lines 9, 38, 40 and 41 give `OPEN`, then `BOTH` for two natural
+* Lines 9, 38, 40, and 41 give `OPEN`, then `BOTH` for two natural
   wills and `SUPPORTED` for two operations.
 
 To compare the two letters with the constructed objections, run
@@ -467,10 +454,9 @@ Reader ? count(subjects,two)              # OPEN
 Cyril&Reader ? count(subjects,two)        # OPPOSED
 ```
 
-**Who supplied the sign?** The first pool reproduces both verdicts
-of [lines 15–16](../../sources/11-counterpositions/dialogue.txt#L12-L16),
-with `Arius` supplying both affirmations in Prior’s place. The
-letter alone suffices for the pooled answer about the ages because
+Replacing Prior with `Arius` preserves both verdicts of
+[Prior’s exchange with Nicaea, lines 15–16](../../sources/11-counterpositions/dialogue.txt#L12-L16).
+The letter alone suffices for the pooled answer about the ages because
 `&` makes either speaker’s premises available. Agreement requires
 an independent proof on each side. Only `begotten(word,father)`
 survives that comparison, the very grant Prior left out.
@@ -478,18 +464,17 @@ survives that comparison, the very grant Prior left out.
 ## What is checked?
 
 The original dialogue records 27 judgments, including eleven checks
-before commitment, thirteen pooled clashes and three supported controls.
+before commitment, thirteen pooled clashes, and three supported controls.
 In [answers 100–101](../../agda/Sessions.agda#L1498-L1521) the questions
 about the Son’s origin share a context because the pool keeps the same
-grants. Prior supplies both affirmations. What can the council deny?
+grants. Prior supplies both affirmations.
 
-For absence before generation we can point straight to the council’s
-signed denial. For existence before the ages the proof has a different
-task. To show that Prior’s claim stands unchallenged, it must rule
-out every way of deriving a denial from these premises. The certificate
-gives a function taking any derivation of `!beforeages(word)`
-to the empty type, a collection with no members. This is
-constructive negation of derivability.
+For absence before generation the proof cites the council’s
+signed denial directly. To show that Prior’s claim about the ages
+stands unchallenged, the proof must rule out every way of deriving
+a denial from these premises. The certificate gives a function taking
+any derivation of `!beforeages(word)` to the empty type, a collection
+with no members. This is constructive negation of derivability.
 
 In [answer 110](../../agda/Sessions.agda#L1584-L1599) we can follow the
 denial of two subjects back through the exclusion rule to Cyril’s

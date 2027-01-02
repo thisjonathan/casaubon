@@ -322,23 +322,31 @@ Anyone who reaches even one conclusion therefore shares grounds
 for all three. This is an instance of the [least support theorem](../research/common-ground.md#why-do-all-the-denials-survive).
 
 Imagine instead a reader who grants only `!count(essences,three)`.
-That reader denies outright what the editor of `Tert25` infers from
+Both reader and editor rule out three essences. The reader grants
+the denial directly, while the editor of `Tert25` infers it from
 one essence. Withhold the count and we lose a common conclusion.
 There was never a common premise to lose.
 
-The [original exchange](../../sources/02-hypostasis/dialogue.txt),
-replayed by `python3.12 -B -m casaubon run 02`, holds the evidence
-fixed instead. Both invented speakers use `362` and take the
-explanations in reverse order. Lucian’s first question is
-`AMBIGUOUS` until he says what he counts. He commits to one essence
-and Eusebius to three personal subsistences, both already supported
-by their shared source.
+At Alexandria those who counted three persons could hear an
+affirmation of divine unity in the other party’s answer. In their
+own sense of *hypostasis*, the same words would deny the distinction
+between the three.
 
-Lucian then borrows Eusebius’s sense of the word but keeps his
-own number. At line 13 “one hypostasis” is `OPPOSED` because it
-now means one person. At line 15 the same words again mean one
-essence and return `SUPPORTED`. The change of reading never alters
-Lucian’s earlier commitment.
+The [original exchange](../../sources/02-hypostasis/dialogue.txt),
+replayed by `python3.12 -B -m casaubon run 02`, gives both invented
+speakers `362` from the start and reverses the order of the two
+explanations in §§5–6. Lucian’s first question is `AMBIGUOUS` until
+he says what he counts. He commits to one essence and Eusebius to
+three personal subsistences. When they pool their premises at
+lines 8 and 9, their shared document already supplies both answers.
+The editor has assumed the very agreement we would like to
+establish for the synod.
+
+Lucian keeps his number but borrows Eusebius’s sense of the word.
+At line 13 he asks whether there is “one hypostasis”, now meaning
+one person. The answer is `OPPOSED` because their source gives
+three. Lucian remains committed to one essence throughout. When he
+returns to his own usage at line 15, the answer is `SUPPORTED`.
 
 Why does line 13 require two proofs? In the [generated answers](../../agda/Sessions.agda#L195),
 `proof-4` derives the denial of one person from the count of three.
@@ -358,22 +366,25 @@ how far the parties went in accepting one another’s language.
 
 ## Whose essence is one?
 
-A count can tell us how many without telling us who. Someone
-reading §§5–6 together may well identify Father, Son, and Spirit
-as the three who share the one essence. On that reading the Word
-shares the Father’s essence. But neither count names a bearer, so
-we still need grounds for identifying the three and attributing
-the one essence to them. The editor supplies the relation directly.
-The [rules for exact counts](../../casaubon/corpus.py#L94-L101)
-can exclude rival totals but cannot supply names.
+Suppose we grant that both parties affirmed one essence and three
+persons. Can we now cite them together for the claim that the Word
+shares the Father’s essence?
 
-The difference shows up in a comparison with the [creed of 381
-and the letter of 382](../../sources/03-constantinople/case.json).
-In the clause about the Son, `381` shares just that relation with
-Alexandria. The letter’s confession of the Trinity shares both
-counts as well. Withhold the relation from `362` and the first
-agreement disappears altogether, while six conclusions remain in
-common with the letter.
+We may well read §6 as describing what the three persons of §5
+share. If we identify those three as the Father, the Son, and the
+Spirit, the Word as Son shares the Father’s essence. But neither
+count names anyone. The [rules for exact counts](../../casaubon/corpus.py#L94-L101)
+can exclude rival totals but cannot supply names. The editor
+records the relation between the Word and the Father separately.
+
+How much depends on that premise? We can compare Alexandria with
+the [creed of 381 and the letter of 382](../../sources/03-constantinople/case.json).
+Of the three Alexandrian grants, only the relation appears in
+the clause about the Son in `381`.
+The letter’s confession of the Trinity shares both counts as well.
+Withhold the relation from `362` and we lose our only agreement
+with the creed. Six conclusions remain in common with the letter,
+the two counts and the four denials they imply.
 
 The [comparison](../../tests/test_warrant_warrant_362.py) removes
 one Alexandrian premise at a time and leaves all 21 partners intact.

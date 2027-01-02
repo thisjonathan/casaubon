@@ -272,23 +272,29 @@ do so while appealing to the movement of the hand as evidence of
 human activity.
 
 [*Opusculum* 9, PG 91, 124C–125C](https://migne.app/pg/91/opuscula/)
-makes the comparison with fire again. This time the variable is the
-medium. Fire shows the same burning power directly and through matter.
-The earlier analogy explained why the iron could be said to burn. The
-later one explains why a change of medium need not multiply powers.
-This shift gives us reason to take van Loon’s proposal seriously
-even if we think Maximus always attributed the miracle to the same
-power. Neither analogy by itself explains how those who receive
-Christ’s flesh at the table come to share in his life.
+returns to fire. In 8 we asked why we could say that the iron
+burns. Here we follow the fire itself as it burns
+directly and through matter. Its power to burn remains the same.
+On the dossier’s reading, this is how Maximus explains Cyril’s
+singular. The same divine power gives life through command and touch.
+The touch still shows what Christ does as a human being.
+
+That shift gives van Loon’s proposal some force. Maximus could
+have explained all along how the flesh gives life and only later
+used the constancy of the power to explain Cyril’s singular.
+Neither analogy by itself explains how those who receive Christ’s
+flesh at the table come to share in his life.
 
 ## Which inference changes the comparison?
 
-Reading the two fires side by side, we might hear in the earlier
-account of two things that burn the later argument about two ways
-of burning. The original [experiment](../../casaubon/reception.py)
-takes that step in 8, combining the iron with the assertion of
-sameness. In 7 it leaves the choice between the two readings of
-“his essential activity” to us.
+How much of the later argument can we already find in 8? Alongside
+the iron that burns by union with fire we have Maximus’s statement
+that command and touch show the same activity. The original
+[experiment](../../casaubon/reception.py) takes that activity to be
+the divine working of miracles illustrated by the iron. It leaves
+us to decide whether Cyril’s singular names that power alone.
+In 7 even the identification of the power awaits our choice between
+the two readings of “his essential activity”.
 
 Each column shows what follows from one work’s selected clauses
 on those terms. Only an editor’s *permission* to draw a further
@@ -391,23 +397,26 @@ include the permissions for one proof in each work. Any compatible
 union of those permissions suffices. Subtract what the reader
 already accepts and discard supersets to get the smallest additions.
 
-To defend divine reference throughout from the second row we need
-one further step from cause to meaning. That is where the objection
-at 108C–109A can tell against the gloss. Grant the step but withhold
-the inference from the iron and the broad objection in 8 stands
-alone where previously it met a positive argument. How much of that
-argument really belongs to the later fire analogy?
+Once we have made both additions in the second row, a defence of
+divine reference throughout still needs the step from cause to
+meaning. That is where the objection at 108C–109A can tell against
+the gloss. If we grant that step but withhold the inference from
+the iron, the broad objection in 8 stands alone where previously
+it met a positive argument.
+
+In 9 we have so far taken Maximus himself to tell us what Cyril
+means. What warrants that confidence?
 
 ### Does fire acting through matter explain the singular?
 
 In 8 the iron too can be said to burn. In [*Opusculum* 9, PG 91, 124C–125C](https://migne.app/pg/91/opuscula/),
 *δι᾿ ὕλης*, “through matter,” gives us no reason on its own to
-predicate burning of the medium. Both analogies can explain how
-the hand conveys life. Does the change of medium also explain
-Cyril’s “one kindred operation”?
+say that the matter itself burns. Both analogies can explain how
+the hand conveys life. The question is how Maximus connects the
+constancy of fire’s power to Cyril’s “one kindred operation”.
 
-The [dossier](../../sources/_reception/command-and-touch.json) gives
-a strong answer. Its single entry for the analogy in 9 identifies
+In a single entry for the analogy in 9 the
+[dossier](../../sources/_reception/command-and-touch.json) identifies
 the same divine power in command and touch and takes that power to be
 what Cyril calls one. Deleting the entry would lose even the evidence
 that life comes through touch. To test the argument, suppose we keep
@@ -569,13 +578,14 @@ they are two ways of giving life. Reading the list in 7 for the
 efficacy of voice and touch would give that later emphasis an
 early precedent.
 
-Suppose we keep the bodily reading. Cooperation in 7 can explain
-the miracle as well as the two comparisons with fire (101A–D and
-124C–125C). With the inference from the iron in 8 and the dossier’s
-later identifications in place, all four works agree about divine
-power and human action. One further step gives us van Loon’s early
-gloss. We take the lesson about union to explain why Cyril **groups
-the two activities under one expression**.
+Suppose we keep the bodily reading and grant that in 7 the hand
+conveys the very power of the command. If we also accept the
+inference from the iron in 8 (101A–D) and the dossier’s reading
+of both the reply and the fire in 9 (124C–125C), all four works
+agree about divine power and human action. In each early work the
+two acts together show the union of the activities. To reach van
+Loon’s early gloss we take that lesson about union to explain why
+Cyril **groups the two activities under one expression**.
 
 Does that leave room for the divine gloss too? By the
 [shared permissions argument](../research/theory.md#when-do-shared-permissions-force-a-clash),
@@ -597,11 +607,16 @@ Neither later record denies the joint gloss. An objection to one
 activity natural to both natures at 344A–345C still leaves room
 for two activities exercised together.
 
-Reversing the order of 8 and 7 leaves the same three steps necessary
-and sufficient for the early contrast with the later works. A finer
-chronology fares worse. Suppose we read the prohibitions narrowly
-and infer meaning from power. To leave divine reference open in the
-first work and find unopposed support in the second, we must relax
+On the bodily reading, the same three steps suffice whichever
+early work we put first. We need the iron in 8 and cooperation in 7
+to establish common power, and the inference from the lesson about
+union to establish the joint gloss in both. We leave the inference
+from power to meaning aside to keep the contrast with the later works.
+
+Could the divine gloss first appear in the second of the two early
+works? Suppose we read the prohibitions narrowly and infer meaning
+from power. To leave divine reference open in the first work and
+find unopposed support in the second, we must relax
 our demand for common efficacy and grant only the second work’s
 argument for it, cooperation if 7 comes second, iron if 8 does.
 No single reading survives the swap. To establish one divine power
@@ -628,33 +643,40 @@ must explain why Cyril calls the operation one. The local summaries
 and search cues are all I have checked. *δι᾿ ὕλης* (“through matter”)
 would fit an account of how the power reaches the girl just as well.
 
-If the reply is secure, accepting the dossier’s full reading of 9
-is the only addition needed to the three early steps, since it
-establishes both efficacy and reference. If both later readings are
-in question, the only minimal solution adds both identifications.
-Without either one, we can still explain how the girl rose while
-leaving open what Maximus thought Cyril meant in that passage.
+If the reply is secure, the dossier’s full reading of 9 supplies
+all we still need beyond the three early steps. It establishes both
+efficacy and reference. If we question both later readings, we need
+independent grounds for each identification. Even if just one is
+missing, inferring the divine gloss from the power that raised
+the girl would put that gloss in both early works as well.
 
 ### Would the disagreement survive the loss of either early work?
 
-If we accept the later identifications, only the early works can
-reveal a disagreement over how to reach the divine gloss. Suppose
-one reader infers reference from power (`power-as-referent`) and
-another starts with no permissions. With both early arguments for
-common power suspended, they agree on divine reference everywhere,
-leaving it open early and affirming it later. How many passages
-could bring out their difference?
+Two readers can disagree about that inference and still cite
+both later works for the divine gloss. Suppose they agree that
+in each work Maximus expressly identifies the activity Cyril
+names as divine. Only the first reader thinks that evidence of
+one divine power in command and touch would by itself settle
+what Cyril names (`power-as-referent`).
+Which early passages would bring out their disagreement?
 
-Grant the inference from the burning iron at 101A–D to both readers
-and only the first can now affirm divine reference in 8. Reading
+We set aside our earlier choices in 8 and 7, including the bodily
+reading of the list. The first reader starts with just the inference
+from power to meaning, the second with no permissions. Neither yet
+has grounds in either early work for identifying the power common
+to command and touch, so both leave the divine gloss open.
+
+If both accept the inference from the burning iron at 101A–D,
+only the first can affirm divine reference in 8. Reading
 “his essential activity” at 85C–88A as divine instead separates their
 answers in 7 alone. Either concession suffices to reveal a disagreement,
 but losing the work that supplied it would hide the disagreement again.
-By the [one-loss argument](../research/witnesses.md), the same concessions
-must yield different answers in at least two distinct works. With both
-concessions the first reader can affirm divine reference in each early
-work where the second still has no answer. No third work can distinguish
-them, since the later glosses already settle the question.
+By the [one-loss argument](../research/witnesses.md), we need
+different answers in at least two distinct works under the same
+concessions. With both concessions the first reader can affirm
+divine reference in each early work where the second still has no
+answer. No third work can distinguish them, since the later glosses
+already settle the question.
 
 There are just two minimal solutions once we allow the argument
 from cooperation. Both need the iron. In 7 we can either read the

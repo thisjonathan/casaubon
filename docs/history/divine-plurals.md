@@ -26,8 +26,8 @@ the rabbis in *Sanhedrin* answer the same objection with “he
 descended”. Coming *before* “let us descend”, that singular cannot
 tell us who took up the invitation.
 
-If “let us make” concerns only the first human being, who else need be there?
-[Philo](#why-would-a-creator-employ-help) can name a task for those God addresses.
+If “let us make” concerns only the first human being, do the words
+imply a second worker? [Philo](#why-would-a-creator-employ-help) gives those God addresses a task.
 Yet [a sculptor](#the-sculptors-self-address) can say the same words alone in his workshop.
 
 ## The sculptor’s self-address
@@ -702,8 +702,9 @@ builders’ punishment would favour the second reader on scope. We
 would still want a report of their reform and wording that assigns
 its good to God or reserves it to the executors.
 
-At creation too, Philo divides the work with an eye to blame.
-Why share the making of a creature that could never do wrong?
+At Babel Philo explains why God entrusts punishment to others.
+At creation the risk of wrongdoing itself explains why God shares
+the work. Why share the making of an animal that could never do wrong?
 
 ## Who made the animals?
 
@@ -716,10 +717,9 @@ they would be immortal. Hence the role of the subordinate makers,
 who receive their productive power from him. Julian’s account of
 Plato’s three mortal kinds is distinct from his criticism of Moses’ silence.
 
-A human being is both mortal and capable of choosing badly. To see
-where the explanations diverge, we can take each feature in turn as
-sufficient grounds to predict a role for subordinate makers. A dash
-means this reason yields no prediction. Others remain possible.
+Humans can choose badly and must die. We take each feature in turn
+as sufficient to predict a role for subordinate makers. A dash means
+that this reason yields no prediction. Others remain possible.
 
 | Subject | Culpable choice | Mortality |
 | --- | --- | --- |
@@ -1022,22 +1022,22 @@ editorial choice. It gives us no warrant to identify the heart
 with the Word.
 
 Cyril’s [Trinity addressing itself](#what-can-a-comparison-carry-across)
-likewise gives us no consultation to count, and neither reading
-of the heart assigns anyone work or
-identifies a maker. As at [Babel](babel.md), deliberation alone leaves
-execution undecided. Even where the advisers clearly differ from God,
-as the angels do in 8.4–5, much depends on when they spoke.
+likewise gives us no evidence of consultation. Neither
+reading of the heart tells us who did the work or who received a task.
+As at [Babel](babel.md), deliberation alone leaves execution undecided.
+In 8.4–5 the angels clearly differ from the God who consults them.
+Here the question is whether God waited for their advice.
 
 ### Could an angel have assented in time?
 
-If the angels are still debating, how much of their advice can God
-already have heard? In the local paraphrase of Rav Huna’s account,
-the announcement comes after the making is complete. Any assent
-that **closes the debate** would come later still. What rules out
-waiting for that assent is the force of “already”. Set aside for a
-moment what God announces and keep only the fact that he speaks
-during the debate. The angels could then reach agreement after he
-speaks and God could finish the work after they agree.
+In the local paraphrase of Rav Huna’s account, the angels are still
+debating when God announces that he has already made the human.
+God cannot have waited for an assent that **closes the debate**.
+Such an assent would come after the announcement, and the work was
+complete before it. The force of “already” matters here. Suppose
+we knew only that God spoke during the debate. The angels could
+then reach agreement after he speaks and God could finish the
+work after they agree.
 
 But one angel might have spoken in favour while others continued
 to argue. Suppose the debate began, an angel agreed, God finished
@@ -1132,9 +1132,9 @@ Samlai directs his visitors to the narrator’s account in Genesis
 in “his image”. Both weigh against the visitors’ inference. We
 cannot tell whether the visitors went away persuaded.
 
-When the students ask what Samlai would tell them, his answer
-takes them beyond the two verses. He distinguishes the formation
-of Adam and Eve from later births, in which a man, a woman and
+After the visitors leave, the students ask what Samlai would tell
+them. He distinguishes the formation of Adam and Eve from the
+births of their descendants, in which a man, a woman, and
 the divine presence take part. Why draw that distinction here?
 Suppose the students want to know why God chose the plural. If
 God already has the generations to come in view, the three
@@ -1166,18 +1166,20 @@ both discussions rebut the inference to several gods. If God speaks
 only of the first pair, *Sanhedrin* alone also explains the plural.
 Allow anticipation and Samlai too can explain the plural.
 
-**No individual reply does both.** On this reading Samlai gives
-his students the explanation and his visitors the rebuttal.
-Only by **pooling** the two replies can we say that the exchange
-meets both demands. That is the one conclusion the pool adds.
+**No individual reply does both.** Even if we grant anticipation,
+the visitors get only the rebuttal. The explanation comes in
+Samlai’s reply to his students. Only by **pooling** the two replies
+can we say that the exchange meets both demands. That is the one
+conclusion the pool adds.
 The [theorem on pooling](../research/theory.md#one-theorem-about-all-selections)
 shows how much depends on who heard what. Had Samlai also told
 the visitors what he told the students, one reply would have
 sufficed without adding a reason to the discussion.
 
-Even an index with a separate entry for each audience could mislead
-us if it filed the visitors under Adam and the students under later
-births. The students hear about **both** occasions.
+Suppose we index the verse Samlai cites to the visitors under the
+making of Adam. If we file his reply to the students under later
+births alone, we lose the very distinction on which the explanation
+depends. The students hear about **both** occasions.
 [Omit either reference](../../tests/test_warrant_greek_7.py) and one
 entry per audience would suffice, at the cost of the contrast that
 makes the second answer intelligible.
@@ -1224,24 +1226,28 @@ to both. By the [fixed selection criterion](../research/theory.md#a-criterion-fo
 that choice is impossible here. Neither paraphrase imposes the restriction.
 
 What would we lose if we lent Samlai the appeal to consultation?
-First vary who hears his own explanation. In an
-[editorial trial](../../tests/test_warrant_plural_8.py) we move the
-distinction concerning the first pair into the reply to the visitors,
-leaving the students the account of the three. Every premise survives,
-but now **both replies** are needed just to explain the plural by
-generation. Give the students the appeal to consultation as well
-and their reply alone explains “us”.
+In the paraphrase his reply to the students supplies both facts
+we need if we accept anticipation. To see how a second explanation
+could obscure the part each reply plays, suppose we divide those
+facts between the two audiences.
 
-A reader content with that one explanation could easily miss why
-the reply to the visitors still matters. Following the
+In this [editorial trial](../../tests/test_warrant_plural_8.py) Samlai
+draws the distinction concerning the first pair for the visitors.
+He tells the students only who takes part in later births. Every
+premise survives, but now **both replies** are needed just to explain
+the plural by generation. If we also give the students the appeal
+to consultation, their reply alone once again explains “us”.
+
+Which reply could we now spare? Following the
 [supplier argument](../research/theory.md#a-rule-invisible-on-every-individual-document),
-we ask which replies we can spare for each reason. Drop the visitors’
+we ask about each reason separately. Drop the visitors’
 reply and we lose the explanation by generation, just as we would
 if we withheld anticipation. Consultation survives either change.
 Drop the students’ reply and we lose both reasons.
 
-We could even replace Samlai’s entire answer to the students with
-consultation. Both discussions would still rebut the objection and
+Suppose instead we leave the visitors’ reply as we found it and
+replace Samlai’s entire answer to the students with consultation.
+Both discussions would still rebut the objection and
 explain the plural, this time by the same arguments and without
 anticipation. The lesson for rulers might make that substitution
 tempting, but it belongs to 8.8. To credit Samlai with the argument
@@ -1843,13 +1849,19 @@ an assignment? Rav Huna’s angels deliberate. In *Against Marcellus*
 2.2.37 the Word even fashions the human alongside the Father.
 Neither account specifies a task entrusted to another.
 
+With Samlai we have to go back a step. We can identify the people
+he addresses. He cites the singular verb to his visitors and
+contrasts the first pair with later generations for his students.
+Even if the three participants in each birth explain the plural,
+we still cannot say from his replies whom God addresses in the
+verse or what task he entrusts to anyone.
+
 The [local model](../../casaubon/plurals.py) records whom a speaker
 addresses on each occasion, leaving the wider audience unspecified.
-We can say whom Samlai addresses without deciding whom God addresses
-in the verse. The model also pairs a seeker of advice with an adviser
-and a maker with a product. The Word’s work alongside the Father
-requires a further entry, since two makers contributing different
-parts to one whole need never perform the same operation.
+It also pairs a seeker of advice with an adviser and a maker with
+a product. The Word’s work alongside the Father requires a further
+entry, since two makers contributing different parts to one whole
+need never perform the same operation.
 
 Cyril rejects both the recruitment of outside helpers and the
 claim that the maker needs them. Philo lets us [compare two

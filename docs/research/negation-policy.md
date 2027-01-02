@@ -14,17 +14,22 @@ On this reading we need grounds for **both exclusions**. The
 [mapping of *Commonitorium* XIV,
 analogy of soul and flesh](../../sources/05-chalcedon/case.json#L28-L37)
 credits Vincent with affirming the union and takes *non confundendo*
-to exclude fusion. The third claim we draw from the passage is
-that the Word himself did not change. That leaves division open.
+to exclude fusion. We also take him to say that the Word himself
+did not change. None of these claims settles the question of division.
 
 Suppose an editor writes “no” beside every unanswered question.
-Does the union divide Christ? The editor’s “no” completes the
-argument for union without fusion or division. Yet the same editor
-could also have denied the very claim we can now prove.
-**With the passage unchanged, the argument now turns on when
-the editor fills the blanks.** We can see why in Vincent’s
-case, then ask how often this happens across the collection and
-what a printed answer can hide about the argument behind it.
+Does the union divide Christ into two subjects? The editor’s
+“no” supplies the missing premise for union without fusion or
+division. Yet the fuller claim itself was open at the outset.
+If the editor fills both blanks at once, the second denial
+contradicts the conclusion the first helps us prove.
+
+**With the passage unchanged, the result depends on when the
+editor fills the blanks.** Vincent’s example lets us compare
+what happens if we fill them before drawing inferences and if
+we wait until afterwards. Across the collection we can then ask
+how often an added denial helps us prove a claim and whether
+editors who print the same answer have the same grounds for it.
 
 Only the local excerpt and notes were consulted. Catalog entry
 `vincent-union` credits [The Latin Library](https://thelatinlibrary.com/vicentius.html)
@@ -47,10 +52,10 @@ For `united` we have neither. The answer is OPEN on this fragment.
 
 Two hypothetical editors start with the same three grants. The
 **late** editor waits until we have drawn all the consequences.
-Division and `united` are still open, so the editor prints
-`!divided` and `!united`. We stop there. The answer to `united`
-is OPPOSED because the printed denial of division never enters
-the argument.
+Both `divided` and `united` are still open, so the editor prints
+`!divided` and `!united`. We stop there. The printed denial of
+division never enters the argument, so we have only the denial
+of `united`. The answer is OPPOSED.
 
 The **early** editor finds the same two blanks among the direct
 grants and fills them **both at once**. Now `!divided` supplies
@@ -59,10 +64,11 @@ the third premise alongside `union` and `!fusion`, so we infer
 already entered `!united`. We keep both signs, giving BOTH.
 
 In the dialogue below, A reads Vincent alone and asks the same
-question twice. The two minus signs record the early editor’s
-decisions on separate lines. If we drew the inference after the
-first addition and only then looked for blanks, there would be
-no blank left beside `united`.
+question before and after adding the early editor’s two denials.
+The minus signs appear on separate lines, but the editor chose
+both denials from the original blanks. If we drew the inference
+after the first addition and only then looked for blanks, there
+would be no blank left beside `united`.
 
 ```text
 use none
@@ -82,19 +88,23 @@ One denial suffices because we took Vincent’s words to exclude
 fusion. A reader who accepts the gloss but
 [hesitates to give *non confundendo* that force](fragile-readings.md)
 withholds `!fusion`. Denying division alone then leaves `united`
-OPEN. An editor who fills every blank supplies both exclusions
-on this reading, so the final verdict conceals how much of the
-argument we credited to Vincent.
+OPEN. If the early editor fills every blank, however, the answer
+is BOTH on either reading. We can no longer tell from the verdict
+whether the editor supplied one exclusion or both.
 
 ## How often does a denial produce an affirmation?
 
-For the comparison across the collection we return to the registered
-readings, so we again credit Vincent with denying fusion. We take
-each fragment separately, without pooling documents or adding
-speaker premises. Each cell pairs one of 22 fragments with one of
-65 questions drawn from the grants, rule premises, and conclusions.
-We count a claim and its denial as one question. Both editors fill
-every blank.
+To tell whether the early editor helped establish a claim, we
+need to know whether it followed without the editor’s help.
+We return to the registered readings, so we again credit Vincent
+with denying fusion. We take each fragment separately, without
+pooling documents or adding speaker premises.
+
+Each cell pairs one of 22 fragments with one of 65 questions drawn
+from the grants, rule premises, and conclusions. We count a claim
+and its denial as one question. For each pair we compare the
+ordinary answer with the answers of the late and early editors
+when both fill every blank.
 
 | Ordinary | Late | Early | Cells |
 | --- | --- | --- | ---: |
@@ -106,8 +116,9 @@ every blank.
 
 The two rows ending in BOTH differ in what the editor contributes
 to the argument. Of the 1,253 ordinary OPEN answers, four gain an
-affirmation, always `united`. Vincent needs one exclusion from the
-editor, while `431`, `1994`, and `681` each need both.
+affirmation, always `united`. The argument from Vincent needs one
+exclusion from the editor, while those from `431`, `1994`, and
+`681` each need both.
 
 At Chalcedon (`451`), as at `553` and `2014`, union already comes
 with both exclusions. The blank beside `united` lasts only until
@@ -119,95 +130,121 @@ Of the 15 premature denials, three thus concern `united`. The
 other twelve concern the Word’s human birth and Mary’s title
 *Theotokos* at `431` and `451`, suffering in the flesh at `431`,
 `553`, and `Leo28`, honour reaching the prototype at `787`, and
-the Spirit’s procession from each of Father and Son at `1439`
-and `Augustine5`. Every ordinary proof survives.
+the Spirit’s procession from the Father and from the Son at
+`1439` and `Augustine5`. Every ordinary proof survives.
 
-Even agreement can obscure the evidence. Both editors print
-OPPOSED for suffering in divinity at `Leo28`, making Leo’s silence
-in this fragment indistinguishable from [Cyril’s express denial](../language.md#what-a-document-can-settle).
+The editors can also make two writers appear to agree. Did the
+Word suffer in his divinity? Our reading of Leo’s Letter 28
+(`Leo28`) leaves that question open, whereas we record
+[Cyril’s express denial](../language.md#what-a-document-can-settle)
+at `431`. Both editors print OPPOSED for both writers. From those
+answers alone we cannot tell which denial the editor supplied.
 
 ## Can agreement hide a rule effect?
 
-Could one editor have an argument for a denial that the other
-simply prints? The [supplier theorem](theory.md#one-theorem-about-all-selections)
-covers pooling fixed document premises. Here the additions depend
-on gaps in each record, and the [single objection experiment](translation-loss.md#one-hypothetical-denial-at-a-time)
-misses exclusions that work only together. We can settle the question
-for **any selection** of blanks by tracing which rules use denials.
+Both editors fill the same blank in Leo’s case. Could the early
+editor also have an argument for a denial that the late editor
+simply prints?
 
-Suppose we let the late editor’s printed denials enter the argument
-after all. For Vincent we can now use `!divided` to infer
-`united`. At Chalcedon we already have `united`, and nothing prompts us to
-deny it. To see why a second application of the rules recovers
-the early editor’s new inferences while avoiding premature denials,
-we need to know which denials the late editor omits and whether
-any rule needs them.
+The [supplier theorem](theory.md#one-theorem-about-all-selections)
+concerns what follows when we pool fixed document premises. Here
+the premises an editor adds depend on which questions remain open.
+Trying [one objection at a time](translation-loss.md#one-hypothetical-denial-at-a-time)
+would miss denials that work only together. At `431`, for instance,
+neither the denial of fusion nor the denial of division alone gives
+us `united`.
 
-Write C(G) for the ordinary closure of grants G, the record after
-all inferences. For a fixed selection of questions, N(X) supplies
-a denial wherever a selected question has neither sign in record X.
-Each editor fills blanks just once. The late record C(G) ∪ N(C(G))
-adds denials to the finished argument. The early record C(G ∪ N(G))
-lets them enter it.
+To see which inferences depend on timing, suppose we let the
+late editor use the printed denials as premises after all. With
+Vincent we can now use `!divided` to infer `united`. At Chalcedon
+we already have `united`, so the late editor never adds `!united`.
+Will this second round recover the early editor’s new inferences
+for **any selection** of questions? We need to know which denials
+the late editor omits and whether any rule needs them.
 
-Every late sign survives early. Adding premises preserves ordinary
-proofs, and a question still open after inference was blank at the
-outset. Conversely, consider a blank the early editor fills. If
-ordinary inference yields a denial, the late record already contains
-it. If the question stays open, the late editor adds it. So the
-denial is missing from the late record exactly when ordinary
-inference makes the question SUPPORTED.
+Both editors start with the same grants G and choose the same
+questions. We write C(G) for the ordinary closure of G, the record
+after all inferences. For any record X, N(X) gives the denials of
+those selected claims for which X contains neither sign. Each
+editor fills blanks just once. The late editor adds denials to
+the finished argument, giving C(G) ∪ N(C(G)). The early editor
+adds them to the grants before applying the rules, giving C(G ∪ N(G)).
 
-Could one of these missing denials serve as a premise? In any
-early proof, consider the first conclusion outside ordinary
-closure and the early defaults, if there is one. Its premises
-cannot all belong to ordinary closure, since then the conclusion
-would belong to it too. At least one premise must therefore be
-a new denial. Only two rules use denials.
+Every sign in the late record appears in the early record.
+Adding premises preserves ordinary proofs, and any question still
+open after inference was blank at the outset. So the early editor
+also supplies every denial the late editor adds.
+
+Conversely, suppose the early editor fills a blank. If ordinary
+inference yields a denial, the late record already contains it.
+If the question stays open, the late editor adds it. An early
+default is therefore missing from the late record exactly when
+ordinary inference yields the affirmation alone (SUPPORTED).
+
+To see whether a rule needs a premature denial, we can follow an
+early proof up to the first conclusion outside both the ordinary
+closure and the denials the editor added, if there is such a step.
+Its premises cannot all belong to the ordinary closure, since then
+the conclusion would belong to it too. At least one premise must
+therefore be a new denial. Only two rules use denials.
 
 * `united` needs union and the denials of fusion and division.
-* `healing` needs the maxim `requires(intellect)` and `!mind(word)`
-  to conclude `!healed(intellect)`.
+* `healing` needs the maxim that what Christ has not assumed he
+  has not healed, applied to the intellect (`requires(intellect)`).
+  Given the denial that Christ took a human mind (`!mind(word)`),
+  the rule concludes that the intellect is unhealed (`!healed(intellect)`).
 
 Neither conclusion feeds another rule, so every new inference
-has this same form. To lose a needed denial by waiting, we would
-have to infer the corresponding affirmation from the original
-grants. But no rule infers `fusion`, `divided`, or `mind(word)`.
-Thus **running the rules again on the late record recovers every
-new inference**. With every blank selected in the 22 fragments,
-a second pass would recover all four new affirmations without
-the fifteen premature denials.
+must use an added denial directly. For that denial to be premature,
+the corresponding affirmation would have to follow by inference
+from the original grants. No rule infers `fusion`, `divided`, or
+`mind(word)`. The late record therefore contains every premise
+needed for these inferences. **Running the rules again on the late
+record recovers every new inference**. With every blank selected
+in the 22 fragments, a second pass would recover all four new
+affirmations without the fifteen premature denials.
 
-A new affirmation always distinguishes the editors because they
-fill blanks only with denials. A new denial can escape notice.
-In [Gregory’s Letter 101](../../sources/12-gregory/README.md),
-Ep. CI, the argument against a Christ without a human mind rests on
-the maxim that what Christ has not assumed he has not healed
+What can we tell from the answers *before* that second pass?
+An affirmation newly inferred by the early editor always stands
+out, since the late editor adds only denials. But the conclusion
+of the `healing` rule is itself a denial. The late editor could
+print it just by filling a blank.
+
+The maxim comes from [Gregory’s Letter 101](../../sources/12-gregory/README.md),
+Ep. CI, where Gregory argues against a Christ without a human mind
 ([edition link](https://www.newadvent.org/fathers/3103a.htm), unconsulted).
+Gregory himself [expressly affirms the human mind](../../sources/12-gregory/case.json).
+In the full fragment `Gregory101` neither editor can supply the
+denial the rule needs.
 
-Suppose a reader takes just the maxim as it applies to the human
-intellect. If the editors fill only the blank about whether Christ
-took a human mind, the early editor infers that the intellect is
-unhealed. Healing is OPPOSED early and OPEN late. If they fill the
-healing blank too, both print OPPOSED. Only the early editor can
-give the argument.
+Suppose instead that a reader takes from the letter only the maxim
+as it applies to the human intellect. If the editors fill only the
+blank about whether Christ took a human mind, the early editor can
+use the denial to infer that the intellect is unhealed. The late
+editor stops after denying that Christ took a human mind. Healing
+is OPPOSED early and OPEN late.
 
-The maxim and one default suffice, the smallest possible inputs.
-Each of the two rules needs a positive grant that no rule supplies,
-and at least one denial must be new.
+The maxim and one default suffice for a new inference. We cannot
+do with less, since each of the two rules needs a positive grant
+that no rule supplies, and at least one denial must be new.
+
+A second default can hide this inference. If the editors fill
+the healing blank too, both print OPPOSED. Only the early editor
+can give the argument.
 
 If the reader also grants healing, as in
-[case 12](../../sources/12-gregory/dialogue.txt), the early denial
-of mind makes healing BOTH while the late answer remains SUPPORTED.
-Gregory himself [expressly affirms the human mind](../../sources/12-gregory/case.json).
-In the full fragment `Gregory101` neither editor can supply that denial.
+[case 12](../../sources/12-gregory/dialogue.txt), there is no
+healing blank to fill. The early editor can still infer the denial
+of healing from the maxim and the denial of a human mind. Healing
+is now BOTH early and SUPPORTED late.
 
-[Healing.agda](../../agda/Healing.agda) distinguishes the explicit
-objection in `Reports.conflict` from constructive negation, a function
-into the empty type. Neither a blank nor a proof that a sign lacks
-a derivation supplies its signed opposite. The timing argument here
-is a paper proof about the current rules. The hypothetical records
-have no new Agda certification.
+In case 12 the reader raises the objection about Christ’s mind
+explicitly. [Healing.agda](../../agda/Healing.agda) distinguishes
+that signed objection in `Reports.conflict` from constructive
+negation, a function into the empty type. Neither a blank nor a
+proof that a sign lacks a derivation supplies its signed opposite.
+The timing argument here is a paper proof about the current rules.
+The hypothetical records have no new Agda certification.
 
 To credit Vincent with the whole argument for `united`, we would
 still need grounds in the text for excluding division. The editor’s
@@ -220,14 +257,18 @@ python3.12 -B -m unittest tests.test_inquiry_negation_policy
 ```
 
 The [companion](../../tests/test_inquiry_negation_policy.py) checks
-the table by forward closure and independent backward search.
-It varies the selection in the 22 fragments, the alternative Vincent
-mapping, and all four subsets of the reader’s two grants. In each
-context it tries every subset of the three questions whose denials
-feed rules, healing (which can mask a result), and all affirmations
-inferred beyond direct grants. Other choices neither supply a rule
-nor contradict an inferred affirmation, so any denial they add
-appears on both sides. The search ends after 848 selections across
-those 27 contexts. The findings concern these mappings and the
-registered rules, leaving the authors’ commitments beyond the
-excerpts undecided.
+the table by forward closure and independent backward search using
+the same grants and rules. It then varies which questions the
+editors select in the 22 fragments, the alternative Vincent mapping,
+and all four subsets of the reader’s two grants, the maxim and
+healing.
+
+Three questions have denials that feed rules, and a fourth,
+about healing, can hide an inference. In each context the check
+adds to these four questions every claim affirmed by inference
+beyond the direct grants and tries every subset of the resulting
+list. Other choices neither supply a rule premise nor contradict
+an inferred affirmation, so any denial they add appears on both
+sides. The search ends after 848 selections across those 27 contexts.
+The findings concern these mappings and the registered rules, leaving
+the authors’ commitments beyond the excerpts undecided.

@@ -3,17 +3,19 @@
 In Leo’s letter the Son of God “is said to have been crucified and
 buried.” Can we cite Leo for the claim that the Son suffered? On
 the reading adopted here, we take *is said* to express Leo’s own
-view and infer suffering from crucifixion. Cyril of Alexandria asks his
-readers to confess both events. For a reader who disputes the
-inference, it matters which passage we cite.
+view and infer suffering from crucifixion. In his twelfth anathema,
+Cyril of Alexandria asks his readers to confess that the Word of God
+suffered in the flesh and was crucified in the flesh. We take Cyril’s
+Word and Leo’s Son to name the same person. Even a reader who disputes
+the inference can cite Cyril for suffering.
 
-How much evidence should we cite if we don’t yet know which part
-of the argument a reader will dispute? We begin with what Cyril’s
-anathema and Leo’s letter each establish on their own. Cyril’s second
-letter offers a different argument. Together the two letters can
-answer objections that neither can meet alone. Once we see why,
-we can ask how much of each text we need to keep, down to the
-choice between two verbs in a single passage.
+How much evidence should we cite before we know which inference a
+reader will dispute? A third text, Cyril’s second letter to Nestorius,
+gives us an argument for suffering that turns on the identity of
+Mary’s child. Together Cyril’s letter and Leo’s can meet objections
+that neither can answer alone. Once we see why, we can ask how much
+of each text we need to keep, down to the choice between two verbs
+in a single passage.
 
 In [Anathema 12](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
 the qualification σαρκὶ occurs twice, once with παθόντα and again with
@@ -43,7 +45,7 @@ that he suffered. Burial has no predicate in this vocabulary.
 | [cyril-cross](../../sources/catalog.json#L125-L140) · [Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm), Twelve Anathemas, 12 | `suffered(word,human)` and `crucified(word,human)` | SUPPORTED directly and by `cross` |
 | [leo-cross](../../sources/catalog.json#L141-L155) · [Leo28](https://www.newadvent.org/fathers/3604028.htm), Letter 28 to Flavian, V, opening paragraph | `crucified(word,human)` | SUPPORTED only by `cross` |
 
-Why do both rows say `SUPPORTED`? The [rule `cross`](../../casaubon/corpus.py#L70-L73)
+The [rule `cross`](../../casaubon/corpus.py#L70-L73)
 takes crucifixion in the flesh to entail suffering in that same respect.
 We could strike Cyril’s first grant and still argue exactly as we do
 from Leo. But [withholding the rule](../sensitivity/README.md) leaves
@@ -66,9 +68,9 @@ The linked editions and translations are references.
 
 ## Which documents suffice for each sign?
 
-Cyril’s [second letter](../studies/04-ephesus.md) gives us a third
-way to argue that the Word suffered. This argument turns on the
-identity of Mary’s child. In [`431`](https://www.papalencyclicals.net/councils/ecum03.htm),
+In Cyril’s [second letter](../studies/04-ephesus.md) we need two
+passages to establish that the Word suffered. In the mapping for
+[`431`](https://www.papalencyclicals.net/councils/ecum03.htm),
 “Cyril II, suffering” grants the human suffering of Mary’s child,
 `suffered(child,human)`. “Cyril II, union
 and birth” identifies that child with the Word, `sameperson(child,word)`.
@@ -76,19 +78,19 @@ Together they allow the rule `passion` to change the name of the sufferer
 while preserving the human respect. Neither premise depends on a
 claim about crucifixion.
 
-With both rules available, we now have four proofs of
-`suffered(word,human)` but only three documents to cite. The
-anathema (`Cyril12`) gives us two proofs. Cyril’s second letter
-(`431`) and Leo’s letter (`Leo28`) give us one apiece. Of the eight subsets
-of these documents, only the empty set fails to establish the
-affirmation. Even all three together yield no denial of suffering
-in the flesh. Cyril’s second letter denies that the Word suffered
-in his divinity, which answers a different question.
+With both rules available, we have four proofs of `suffered(word,human)`
+but only three documents to cite. Two proofs cite the same anathema
+(`Cyril12`), while Cyril’s second letter (`431`) and Leo’s letter
+(`Leo28`) supply one proof apiece. Of the eight subsets of these
+documents, only the empty set fails to establish the affirmation.
 
 A **minimal support** for a sign is a set of documents that establishes
 it and would cease to do so if we removed any member. Here each
-document by itself is a minimal support for the affirmation. The
-two proofs in the anathema give us just one such set.
+document by itself is a minimal support for the affirmation.
+
+Even all three together yield no denial of suffering in the flesh.
+Cyril’s second letter denies that the Word suffered in his divinity,
+which answers a different question.
 
 The [theorem on pooling whole documents](../research/theory.md#one-theorem-about-all-selections)
 explains why we can stop at individual witnesses here. With the
@@ -100,12 +102,11 @@ us which proof would survive a change in the reading of *dicitur*.
 
 ## When do two letters suffice where neither alone will do?
 
-Suppose we must choose our texts before we learn which inference
-a reader will dispute. The reader accepts the grants and may reject
-either `cross` or `passion`, one at a time. In the
-[argument about permissions](../studies/04-ephesus.md), each choice
-of available rules defines a trial. **The documents stay fixed while
-the proof may change.**
+A reader accepts the grants but may reject either `cross` or
+`passion`, one at a time. As in the [Ephesus study](../studies/04-ephesus.md),
+we vary which inferences the reader permits. Each choice of rules
+defines a trial. We have to choose our texts before we hear the
+objection, so **the documents stay fixed while the proof may change.**
 
 If we want the **smallest** selection that succeeds in both trials,
 we need only the twelfth anathema. Cyril’s direct confession would
@@ -129,13 +130,10 @@ single objection to `passion` defeats the pair if *dicitur* merely
 reports what others say. On that reading the anathema is the only
 minimal support among the three that survives either objection.
 
-On the original reading we can recover both minimal sets by
-considering the trials separately. Without `cross` we can cite the
-anathema or Cyril’s letter. Without `passion` we can cite the anathema
-or Leo’s letter. Choosing the anathema twice leaves us with one
-document. Choosing a letter each time gives us the pair. If we choose
-the anathema for one trial and a letter for the other, we can spare
-the letter.
+To find both minimal sets on the original reading, we can choose a
+witness for each trial and put the choices together. Choosing the
+anathema twice gives us one document. Choosing a letter each time
+gives us the pair. Any mixed choice leaves the letter dispensable.
 
 The same method works for any finite number of trials on a finite
 collection. We choose one minimal support for the same sign in each
@@ -213,9 +211,16 @@ The earlier bound of two counted only the two rule trials.
 
 ## What if an editor keeps only one of Cyril’s two claims?
 
-An editor can accept a passage while disputing one of the claims
-we draw from it. What if we allow the loss of any one grant across
-the three texts, keeping both rules available?
+Losing the anathema costs us both clauses. An editor who accepts the
+text may still dispute what we draw from just one of them. Suppose
+we keep both rules and allow the editor to withdraw any one grant
+from any one of the three documents.
+
+In these three texts the mapping records each grant just once in
+its document. Omitting Cyril’s first clause therefore removes his
+direct testimony to suffering in the anathema. If two passages in
+a document supplied the same grant, omitting one passage would leave
+the other available. Withdrawing the grant would remove both occurrences.
 
 An editor who keeps only crucifixion can still infer suffering by
 `cross`, while one who keeps only suffering needs no inference.
@@ -241,8 +246,12 @@ sufficient under individual grant withdrawal.
 
 ## What would it take to lose every proof?
 
+So far we have chosen documents to withstand a limited loss. If we
+cite all three, which combinations of objections would defeat every
+argument for the Word’s suffering in the flesh?
+
 Suppose we read Leo’s *dicitur* as mere report, withhold the inference
-`passion` and omit Cyril’s direct assertion of suffering from our account
+`passion`, and omit Cyril’s direct assertion of suffering from our account
 of Anathema 12. The Word’s suffering still follows. Cyril’s own
 crucifixion clause supplies exactly what we declined to take from Leo.
 If instead the whole anathema drops out, that last proof disappears too.
@@ -277,14 +286,15 @@ including proofs that draw on different documents.
 
 ## When would a reader notice the shorter confession?
 
-Suppose one account of Anathema 12 records both clauses and another
-keeps only crucifixion. We now want to defeat every proof in the
-shorter account while sparing a proof in the fuller one. The same
-withdrawals must apply to **both**.
+Suppose one editor records both clauses of Anathema 12 and another
+keeps only crucifixion. Every cut we found at passage scale removes
+the whole anathema, leaving the two accounts identical. To see when
+the first clause matters, we need to defeat every proof in the shorter
+account while sparing a proof in the fuller one. The same withdrawals
+must apply to **both**.
 
-With the rules fixed, no loss of whole passages can do this. As long
-as the anathema survives, its crucifixion clause suffices by `cross`.
-Once it goes, the two accounts have exactly the same evidence left.
+With the rules fixed, keeping the anathema also gives the same answer
+in both accounts. Its crucifixion clause suffices by `cross`.
 An editor who can withdraw individual grants has more freedom. Both
 Cyril’s and Leo’s crucifixion grants must go, leaving Cyril’s direct
 affirmation of suffering intact. To block the remaining argument in
@@ -490,11 +500,6 @@ listing the documents each surviving proof needs.** A pool succeeds
 in that trial exactly when it contains one such list. As before,
 combine trials by taking unions and discarding strict supersets.
 
-The difference between losing a grant and losing a passage brings
-us back to Cyril’s two verbs. If we leave out his testimony to
-suffering, we can still argue from crucifixion as we did with Leo.
-If we lose the whole anathema, we need another witness.
-
 ## Reproducing the comparison
 
 The examples use Python from the repository root. The command line
@@ -591,8 +596,9 @@ the three documents together.
 
 Can the second clause of the anathema still do its work if an editor
 drops the first? `survive_grant_loss` changes the unit of loss to one
-`(document, signed claim)`. Other claims at the same locator, the same
-claim elsewhere, and independent inferences remain available.
+`(document, signed claim)`. The loss covers every direct occurrence
+of that claim in the document. Other claims at the same locator, the
+same claim in other documents, and independent inferences remain available.
 
 ```python
 from casaubon.supports import analyze
@@ -662,12 +668,21 @@ during minimization. Time and space can grow exponentially.
 
 ### Compare two accounts under the same withdrawals
 
-Which losses would make us notice the omission of Cyril’s direct
-assertion of suffering?
+Why didn’t the previous search list the withdrawal of `cross` and
+`passion` alone? With both rules gone, Cyril’s direct assertion of
+suffering still stands. In an account that omits just that assertion,
+the same two losses defeat every proof. The pair distinguishes the
+accounts, and we need both losses. Restoring either rule gives the
+shorter account a proof from one of the letters.
+
 `distinguishing_withdrawals` first omits one direct grant, a
 `(document, signed claim)` in the pool, from the shorter account
-alone. This happens before grouping grants by passage. Leo’s reading
-stays fixed and every subsequent withdrawal applies to both accounts.
+alone. At passage scale the order matters. In the fuller account the
+anathema alone suffices, so a list of minimal requirements drops the
+proof that also needs `cross`. By making the omission before grouping
+grants by passage, we retain that proof in the shorter account.
+Leo’s reading stays fixed and every subsequent withdrawal applies to
+both accounts.
 
 ```python
 from casaubon.supports import distinguishing_withdrawals
@@ -996,9 +1011,11 @@ python3.12 -B -m casaubon catalog --phrase 'crucifixus dicitur' --question 'suff
 
 For Cyril the direct grants already include suffering. For Leo the
 change from `OPEN` under `Direct excerpt grants` to `SUPPORTED` under
-`Document` might suggest that we needed another passage. The proof
-identifies just one premise, crucifixion, which the editor took from
-the very phrase we found. What we needed was the inference `cross`.
+`Document` might suggest that the proof draws on a second grant.
+It uses only the crucifixion grant linked to the phrase we found.
+The editor relies on Leo’s subsequent contrast with divinity to place
+the crucifixion in the flesh. The rule `cross` supplies the step from
+crucifixion to suffering.
 
 The next search uses just the Latin word. The identifiers retrieve
 the transcription, local gloss, and editorial reading for each record.
@@ -1070,37 +1087,45 @@ A ? God suffered
 ```
 
 The answer stays `SUPPORTED` through `cross`. Removing the document leaves
-the resolved question `OPEN` within this fragment. The support search
-pools all direct grants of each selected subset before inference. A
-[comparison](../dialogues/README.md#choosing-the-documents) intersects
-the consequences derived separately.
+the resolved question `OPEN` within this fragment.
+
+A joint question pools the speakers’ premises before inference.
+The support search likewise pools the grants of each subset of
+documents. The [`--common` comparison](../dialogues/README.md#choosing-the-documents)
+keeps only the signs that each document establishes on its own.
 
 ### Opposing evidence and JSON
 
-What would the report look like if one witness supplied the very sign
-another denied? At Nicaea the closing anathemas deny what the mapping
-of Arius’s letter affirms about the Son’s prior absence.
+On our reading of his letter, Arius affirms that the Son did not
+exist before he was begotten. Nicaea condemns that claim. Neither
+sign is common to both documents. Do we need both witnesses to
+establish either sign, or only to show the disagreement?
 
 ```sh
 python3.12 -B -m casaubon.supports '!priorabsence(word)' \
   --doc Arius --doc 325 --max-checks 4 --json
 ```
 
-The full pool yields BOTH. [325](https://www.papalencyclicals.net/councils/ecum01.htm),
-Closing anathemas §2, suffices for the denial.
+Under `supports`, the queried sign comes first. Here the denial
+`!priorabsence(word)` needs only [325](https://www.papalencyclicals.net/councils/ecum01.htm),
+Closing anathemas §2. The affirmation needs only
 [Arius](https://www.newadvent.org/fathers/27021.htm), Church History I.4,
-close of letter, suffices for the affirmation. The [Nicene mapping](../../sources/01-nicaea/case.json)
-keeps existence before the ages separate from prior absence. Hypothetically
-inferring a denial from the former would make Arius alone yield BOTH.
-The two signs can coexist because a signed denial records evidence
-against a claim. It gives no constructive proof that the claim cannot
-be derived.
+close of letter. On this reading, **only the verdict BOTH requires
+the pair.**
 
-Forward closure and backward certificate search share grants and rules.
-[Agda](../../agda/README.md#what-the-check-establishes) checks proofs
-in the emitted contexts. The support searches emit no certificates.
+Arius also places the Son before the ages. The [Nicene mapping](../../sources/01-nicaea/case.json)
+leaves open how that priority relates to generation. If we took
+existence before the ages to deny prior absence, Arius alone would
+yield BOTH.
 
-The Python API returns the same report as JSON.
+A signed denial is evidence against a claim. It gives no constructive
+proof that the claim cannot be derived. Forward closure and backward
+certificate search share grants and rules. [Agda](../../agda/README.md#what-the-check-establishes)
+checks proofs in the emitted contexts. The support searches emit no
+certificates.
+
+The Python API returns the same report as the JSON output. We can
+follow the first row for the denial to its locator.
 
 ```python
 from casaubon.supports import analyze
@@ -1112,14 +1137,13 @@ assert [s["documents"] for s in r["supports"][q]] == [["325"]]
 assert r["supports"][q][0]["graph"][q][0]["locator"] == "Closing anathemas §2"
 ```
 
-Each key under `supports` is a signed formula, query first. Each row gives
-one minimal document set and its [provenance graph](../provenance/README.md).
-The steps listed under a sign are alternatives. A document step ends
-at its locator and URL in the mapping, whereas a [rule](../../casaubon/corpus.py)
-requires a proof of every premise in order. When two proofs depend on
-the same premise, its key stores the alternatives once. This lets the
-graph retain every route without expanding their combinations into
-trees. The text report prints premises first.
+Each row under a signed formula gives one minimal document set and
+its [provenance graph](../provenance/README.md). The steps under a
+sign are alternatives. A document step ends at its locator and URL
+in the mapping. A [rule](../../casaubon/corpus.py) requires a proof
+of every premise in order. The graph stores the alternatives for a
+shared premise once, without expanding every combination into a tree.
+The text report prints premises first.
 
 ### Bounds and completeness
 
@@ -1144,8 +1168,8 @@ visited, so even at cutoff each reported set has nothing dispensable.
 Completeness costs one check per subset, 2^n for n distinct keys.
 Time and output can grow exponentially. At limit 2 the Nicene search
 has checked only the empty set and `325`, so `truncated` is true and
-`full_status` null. An empty list for the affirmation tells us nothing
-about Arius until all four checks finish in this mode.
+`full_status` null. The third check finds Arius’s affirmation. Only
+the fourth completes the search and reports the verdict for the pool.
 
 ### Which documents can a proof use?
 

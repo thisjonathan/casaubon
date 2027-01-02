@@ -3,9 +3,9 @@
 At the end of *Against the Arians* II §44, Athanasius tells us
 what Wisdom did **not** say before he repeats her words. She did
 not say *κτίσμα εἰμὶ* (“I am a creature”). She said
-*Κύριος ἔκτισέ με* (“the Lord created me”). Even if we agree
-with Athanasius about the wording, why couldn’t the first sentence
-give the sense of the second?
+*Κύριος ἔκτισέ με* (“the Lord created me”). We can agree with
+Athanasius about the wording and still wonder whether “I am a creature”
+gives the sense of what Wisdom said.
 
 ## What follows “me”?
 
@@ -15,37 +15,43 @@ and asks us to [identify the speaker](countervoice.md). An angel,
 he allows, could say “he created me” as one of the things God made.
 But he takes the speaker to be God’s Wisdom, through whom God made
 all things. To speak as the angel could, Wisdom would have to count
-herself among her own works. Athanasius therefore asks how
-“he created” could contradict *ἐγέννησε* (“he begot”).
+herself among her own works. What sense can Athanasius give the
+same words in Wisdom’s mouth?
 
-Searching the local Greek texts for *κτίσμα εἰμὶ* brings us back
-to this passage and the opening of the next chapter. Where §44 has
+At the opening of [II §45](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L1984-L1997)
+Athanasius identifies the speaker as the Word, God’s Son, speaking
+through Solomon. Where §44 has
 *οὐχ ὅτι ‘κτίσμα εἰμὶ* (“not that ‘I am a creature’”),
-[II §45](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L1984-L1997)
-names the Word speaking through Solomon and resumes *οὐκ εἶπε, ‘κτίσμα εἰμὶ*
+§45 resumes *οὐκ εἶπε, ‘κτίσμα εἰμὶ*
 (“he did not say ‘I am a creature’”).
 
-Both disclaimers concern what the speaker said. To see what
-follows from it, consider the inference Athanasius readily grants,
+What can we infer from the words Wisdom did use? Athanasius grants that
 *πάντως τὸ κτίσμα κτίζεται* (“a creature is certainly created”).
-The reader who takes “he created me” to mean “I am a creature”
-reverses that inference. In the next clause the subject changes to
+If we knew that Wisdom was a creature, we could infer that she
+was created. To infer from her words alone that she is a creature,
+we would need the converse. Anyone who can truly say “he created me”
+would have to be a creature by nature.
+
+In the next clause the subject changes from the creature to
 *ἡ δὲ τοῦ ‘ἔκτισεʼ μόνη λέξις*
 (“but the expression ‘he created’ alone”), and certainty gives way to
 *οὐ πάντως* (“not necessarily”). The verb need not tell us what
-the Word is by nature or how the Father begot him. Athanasius
-allows that something else may come into being in connection with
-the person spoken of.
+the Word is by nature or how the Father begot him. For Athanasius
+it can mean that something else came into being in connection with
+the Word. We can now see why Athanasius asks in §44 how
+“he created” could contradict *ἐγέννησε* (“he begot”).
 
-The end of the verse might seem to settle the question. In §44
-Athanasius points to the purpose that Wisdom gives,
+If the verb alone leaves room for doubt, can we tell what came
+into being from the rest of the verse? In §44 Athanasius points
+to the purpose that Wisdom gives,
 *εἰς ἔργα αὐτοῦ* (“for his works”). He expressly excludes
 *εἰς τὸ εἶναί με ἔκτισεν* (“he created me so that I might exist”).
-Yet if the Lord created **me**, surely it was I who came into
-existence. The two purposes could coincide. The Lord might have
-brought Wisdom into existence precisely to carry out his works.
+Yet a reader might object that if the Lord created **me**, surely
+it was I who came into existence. The two purposes could coincide.
+The Lord might have brought Wisdom into existence precisely to
+carry out his works.
 
-What else could have come into being? A few lines earlier Athanasius
+Athanasius finds his alternative a few lines earlier in §44. He
 reads another proverb, *Ἡ Σοφία ᾠκοδόμησεν ἑαυτῇ οἶκον* (“Wisdom
 built herself a house”), as a parallel to “he created.” Here Wisdom
 is the builder, already there when the house comes into being.
@@ -58,35 +64,39 @@ us the parallel on which it depends.
 
 ## Where would a contradiction arise?
 
-Casaubon writes `created(word)` for the claim that the Word, God’s
-Son, was created. The [predicate](../../casaubon/corpus.py#L23-L24)
+Would a reader who accepts the creed of Nicaea have to reject
+Wisdom’s words? The catalog reads *οὐ ποιηθέντα* (“not made”) in the
+[Greek profession at Nicaea, nicaea-son](../../sources/catalog.json#L33-L47)
+([Urkunde 24, Greek after Dossetti](https://www.fourthcentury.com/urkunde-24/))
+as a direct denial that the Word was created, `!created(word)`.
+
+The corresponding affirmation in Casaubon, `created(word)`, says
+that the Word himself was created. The [predicate](../../casaubon/corpus.py#L23-L24)
 takes only a person. It cannot specify “with respect to the body”
 or describe the range of a Greek verb. A reader who takes the verse
 to describe Wisdom’s own origin can affirm `created(word)`. Following
 the parallel with the house gives us reason to withhold that claim
 but supplies no denial.
 
-The catalog reads *οὐ ποιηθέντα* (“not made”) in the
-[Greek profession at Nicaea, nicaea-son](../../sources/catalog.json#L33-L47)
-([Urkunde 24, Greek after Dossetti](https://www.fourthcentury.com/urkunde-24/))
-as a direct denial of creation, `!created(word)`. The
+If we accept the creed, we can report `created(word)` without
+changing the [council’s certified answer](../../agda/Sessions.agda#L68-L76),
+`OPPOSED`. If we go on to endorse “I am a creature” as the sense of
+Wisdom’s words, we add an affirmation alongside the denial (`BOTH`).
+
+Does that clash extend to begetting? The
 [wider profession, `325`, §1](../../sources/01-nicaea/case.json#L8-L13)
 separately affirms that the Father begot the Son, `begotten(word,father)`.
-
-A reader who accepts the creed can report `created(word)` without
-changing the [council’s certified answer](../../agda/Sessions.agda#L68-L76),
-`OPPOSED`. Endorsing the report adds an affirmation alongside the
-denial (`BOTH`). Begetting stays `SUPPORTED` because, as in the
+That claim stays `SUPPORTED` because, as in the
 [case 01 argument about isolated claims](../studies/01-nicaea.md#how-much-does-each-frame-supply),
 no [rule](../../casaubon/corpus.py#L63-L101) uses or yields either
-sign of `created(word)`. The clash arises only when the reader
-accepts “I am a creature” as the sense of Wisdom’s words.
+sign of `created(word)`.
 
 ## Reading offline
 
-From the repository root the first two commands open the chapters.
-The edition key `arians-2` supplies no grants. The search returns both
-passages across the local collection without reaching its limit.
+From the repository root, the first two commands open the chapters.
+The edition key `arians-2` supplies no grants. The search for
+*κτίσμα εἰμὶ* across the local collection returns both passages
+without reaching its limit.
 The last command opens a fresh dialogue with no initial grants or
 readings. The hypothetical exchange below has no certificate here.
 
@@ -97,7 +107,7 @@ python3.12 -B -m casaubon.patristics --concordance 'κτίσμα εἰμὶ' --w
 python3.12 -B dialogue.py
 ```
 
-Here `~` reports, `?` asks and `+` shows the prior verdict before
+Here `~` reports, `?` asks, and `+` shows the prior verdict before
 adding the claim.
 
 ```text
@@ -116,4 +126,4 @@ Wording is unchanged, with line breaks joined and surrounding punctuation
 omitted. The reader omits the marginal notes. English renderings are my
 tentative local glosses. I consulted the local XML and catalog only
 for the Greek, without checking the printed pages, manuscripts, external
-editions or an independent biblical text.
+editions, or an independent biblical text.

@@ -369,11 +369,15 @@ Recovery for *every* A and H is [equivalent to double-negation elimination](../.
 For any A we can then choose the unit type as H. Its single element
 supplies h, so the preceding argument takes us from ¬¬A to A.
 
-Why can’t Reader use this argument? Try taking A to mean that
-**Reader can prove** the mind claim from the initial grants, and H
-that Reader can prove healing from them. Now `undecided` gives us a
-refutation of A, while Reader’s own grant proves H. A constructive
-maxim would refute H at once, before anyone raised the objection.
+Could Reader’s two starting grants supply the constructive argument?
+The question now concerns what **Reader can prove** before anyone
+raises the objection. Let A mean that Reader can derive the affirmation
+of a human mind and H that Reader can derive the affirmation of healing.
+We can refute A because `undecided` rules out a derivation of either
+sign of the mind claim. In particular, Reader has no denial of
+assumption to offer the healing rule. A constructive maxim, however,
+would take our refutation of A straight to a refutation of H, even
+though Reader’s own grant proves H.
 So no such function exists ([`noConstructiveMaxim`](../../agda/Healing.agda#L120-L124)).
 
 In fact A is stable here. Any proof of ¬¬A would contradict our
@@ -389,6 +393,10 @@ reading of Letter 101, the maxim explains what we would lose if the
 Word had left the mind out. Our power of thought would remain unhealed.
 
 ## Replay the argument
+
+In the dialogue we return to signed affirmations and denials.
+Reader begins by affirming healing and has no answer about the mind.
+How do the answers change when we take our premises from the letter?
 
 Run the commands from the repository root. The catalog search
 identifies the grant attached to the maxim. For the wider letter the
@@ -502,22 +510,21 @@ healing.
 
 ## Who suffered?
 
-The reader supplied the hope of healing. Who supplied the claim in
-[line 18](../../sources/12-gregory/dialogue.txt#L18) that the Word
-suffered in the flesh? This time the editor counts the event among
-the premises of Letter 101. On that reading Gregory agrees with
-Cyril of Alexandria about the Passion, Christ’s suffering on the
-cross. Here too we need to ask how much the quoted words establish.
+On [line 18](../../sources/12-gregory/dialogue.txt#L18) Author can
+affirm that the Word suffered in the flesh. Nothing in the argument
+about the human mind and its healing establishes that the Word
+suffered. The registered reading of Letter 101 gives Author the
+event as a separate premise. What evidence entitles us to cite
+Gregory alongside Cyril of Alexandria as a witness to the Passion,
+Christ’s suffering on the cross?
 
 For `Gregory101`, [gregory-passion](../../sources/catalog.json#L175-L190),
 “Contrast of flesh and divinity”, the catalog transcribes *παθητὸν σαρκί, ἀπαθῆ θεότητι*.
 Its gloss is “Capable of suffering in flesh, impassible in divinity.”
-Both adjectives describe a capacity or its absence. Neither names
-the one described. The editor supplies the Word as the subject and
-understands flesh to mean his humanity. Even if our reader accepts
-both decisions, the question of what happened remains. To answer it
-we would need to see how the wider letter attributes suffering to
-the Word. The [case notes](../../sources/12-gregory/README.md)
+Neither adjective names the one described. Suppose we follow the
+editor in taking the Word as the subject and flesh as his humanity.
+We can now say in what respect the Word could suffer. We still need
+grounds for saying that he did. The [case notes](../../sources/12-gregory/README.md)
 refer to an earlier discussion of the passion but supply no further
 wording for it. The linked letter and extract remain unconsulted.
 
@@ -530,13 +537,20 @@ takes the content of the confession Cyril requires as a premise of
 his argument. That is an editorial decision, but the event is
 already there in the confession.
 
-The two halves of Gregory’s phrase have unequal force. If impassible
-means incapable of suffering, we can retain `!suffered(word,divine)`
-while reserving judgment about the event in the flesh. Being able
-to suffer gives no assurance that he suffered. A reader
-who wishes to record only capacities would withhold both claims
-about events, since the vocabulary has no predicate for capacity to
-suffer. Either choice leaves Mary’s title Mother of God intact.
+The parallel edition takes Gregory’s adjectives as evidence only
+of capacity in one respect and incapacity in the other. It records
+the contrast in prose because the vocabulary has no predicate for
+capacity to suffer. With both judgments about the event withheld, Author’s
+answer on line 18 becomes OPEN. We can no longer cite the two
+excerpts together for the event, but we have no evidence here
+that Gregory disagrees with Cyril.
+
+There is a reason to treat the two halves of Gregory’s phrase
+differently. A capacity may go unexercised, but if the Word was
+incapable of suffering in his divinity at the time of the Passion,
+we can exclude suffering in that respect. We could therefore retain
+`!suffered(word,divine)` alone and still leave the event in the flesh
+open. Both readings preserve Mary’s title Mother of God.
 
 Can Gregory’s other writings help us separate the identity of the
 sufferer from the question of what happened? Return to the new Adam

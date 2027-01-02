@@ -14,10 +14,11 @@ they clarify the question and what changes only when one of them
 brings in Cairo.
 
 In a [dispute over natural wills](#where-the-disagreement-survives),
-the speakers agree on what to count. We can then ask how far their
-disagreement extends. [Cyril and Leo](#trace-a-grant-to-an-excerpt)
-present the converse difficulty. When two writers give us grounds
-for the same answer, can we credit them with the same argument?
+a hypothetical speaker grants just one where the council counts
+two. Does their disagreement extend to Christ’s activities?
+[Cyril and Leo](#trace-a-grant-to-an-excerpt) present the converse
+difficulty. When two writers give us grounds for the same answer,
+can we credit them with the same argument?
 
 ## Read the results
 
@@ -255,16 +256,18 @@ supplies a claim whose verdict is `open`. Changing the document to
 add a document as B does in case 07.
 
 The last call returns **two different claims with the same verdict**.
-On the local reading of [553, anathemas 7–8](../../sources/06-one-nature/case.json),
+On the local reading of [Constantinople II, 553, anathemas 7–8](../../sources/06-one-nature/case.json),
 the council rules out fusion directly (`!fusion`). Its count of two
 natures rules out `count(natures,one)` by inference. Both claims are
 **OPPOSED**. The proof trees in `reading_table` show how the grounds
-for the two denials differ.
+for the two denials differ. If the phrase occurs twice in our list,
+both positions matter. At each we have changed the claim even though
+the verdict remains **OPPOSED**.
 
 Both `reading_delta` and `--batch` use one document’s closure
 without local commitments or pooling. The JSON-ready list keeps
-changed occurrences in order, including repetitions, original
-`question` spelling, and one-based `position`. Each side records
+every changed occurrence in order, with its original `question`
+spelling and one-based `position`. Each side records
 `claim`, `verdict`, and `ambiguous`. An empty list means all three agree
 for every question asked. Neither interface produces proof trees
 or Agda certificates.
@@ -403,9 +406,10 @@ table with document keys. Combining `--cost` with `--reading`,
 
 #### Does the council deny both readings directly?
 
-We needed `681` to distinguish fusion from a count of one. Would
-`681` still be necessary if we knew which denial in `553` required
-an inference?
+When we compared the two councils by their conclusions alone, we
+needed `681` to distinguish fusion from a count of one. Could we
+make that distinction within `553` by recording what the editor
+grants alongside what follows from those grants?
 
 The [mapping of anathemas 7–8](../../sources/06-one-nature/case.json)
 denies fusion directly (`!fusion`). It also grants two natures, but
@@ -422,10 +426,11 @@ python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost --paired --a
 With `--paired` the direct answer comes first. Fusion and number
 now differ, **(OPPOSED, OPPOSED)** against **(OPEN, OPPOSED)**.
 Why keep the second answer? On the grants alone, number would tie
-with union. Only by combining the premises from anathemas 4–5 and
-7–8 do we get `united`, giving **(OPEN, SUPPORTED)**. Together the
-answers separate all three readings in `553` alone. Adding Cairo
-gives two equally small choices, `["553"]` and `["2014"]`.
+with union. Anathemas 4–5 supply union and exclude division. With
+the denial of fusion from 7–8 we can infer `united`, giving
+**(OPEN, SUPPORTED)**. The paired answers separate all three
+readings in `553` alone. Adding Cairo gives two equally small
+choices, `["553"]` and `["2014"]`.
 
 In Python, `reading_cost("one nature", ["553", "681"], paired=True)`
 returns the same paired vectors as the first command with `--json`.
@@ -438,15 +443,15 @@ remains incompatible with `--cost`, and `--paired` requires `--cost`.
 
 #### Which distinctions survive the loss of a document?
 
-To preserve every distinction after **any one loss** using conclusions
-alone, we need all three documents. Losing Cairo leaves the two councils,
-each of which breaks a tie the other cannot. Losing either council
-leaves Cairo.
+If we keep both `553` and `2014` with their paired answers, we can
+lose either document and still distinguish all three readings.
+Would those same two witnesses suffice if we kept only their
+conclusions?
 
-With paired answers we can keep just `553` and `2014`. Either can
-stand alone because we can now tell which denial in anathemas 7–8
-depends on the rule for exact counts. The interpretation of the
-passage stays fixed.
+Without Cairo, fusion and a count of one would tie again. We
+need `681` to break that tie. With all three documents we can
+withstand **any one loss** on conclusions alone. The two councils
+together can replace Cairo, and Cairo alone can replace either council.
 
 ```sh
 python3.12 -B -m casaubon.readings 'one nature' 553 681 2014 --cost --survive-loss --all-minima
@@ -633,13 +638,21 @@ registry and batch format unchanged.
 
 #### Does one citation suffice for both arguments?
 
-Two readers cite [Cyril’s Twelfth Anathema](../../sources/04-ephesus/case.json#L51)
-to show that the Word suffered in the flesh. One quotes the clause
-on suffering while the other infers it from crucifixion by `cross`.
+In our trial with Constantinople II, the argument from the identity
+of child and Word depended on our supposition that the child
+suffered in his humanity. Two readers of
+[Cyril’s Twelfth Anathema](../../sources/04-ephesus/case.json#L51)
+can agree that the Word suffered in the flesh without adding that
+premise. One quotes the clause on suffering while the other infers
+it from crucifixion by `cross`. Can we tell from a citation of the
+anathema which argument a reader used?
 
-`requirements` pairs evidence with permission to use disputed rules,
-here just `cross`. It keeps each combination that suffices and would
-fail if we dropped any part.
+We keep the claim fixed and ask what evidence would suffice if
+we could choose individual grants or had to take whole passages.
+For each choice, `requirements` lists the evidence together with
+any permission needed to use disputed rules, here just `cross`.
+It keeps only combinations that suffice and would fail if we
+dropped any part.
 
 ```python
 from casaubon.readings import reading_table
@@ -659,23 +672,32 @@ for edit in ([], [("Cyril12", event)]):
 # 1 ('Cyril12', 'Twelve Anathemas, 12') ('cross',)
 ```
 
-The list of **grants** keeps both arguments because each needs a clause
-the other can do without. Both arguments cite the same
-**passage** (document, case locator). Since the full passage explicitly
-affirms suffering, the citation alone suffices. The passage list drops
-the alternative that also requires `cross`.
+The first line of output counts two alternatives at the level of
+**grants**. Each reader needs a clause the other can do without.
+At the level of a **passage** (document, case locator), both cite
+the same anathema. On the editor’s reading the passage already
+affirms suffering, so the citation alone suffices. The passage
+list drops the alternative that also requires `cross`.
 
-Cut the first clause and the argument missing from that list becomes
-the only one left. Casaubon therefore removes arguments using omitted
-grants or withheld rules **before** replacing claims by locators and
-minimizing again. The same citation now requires `cross`.
+The second line shows what happens when the editor omits the grant
+of suffering. The verdict and citation stay the same, but now the
+only argument left requires `cross`. We would have lost that argument
+had we started with the shorter list. Casaubon removes arguments
+using omitted grants or withheld rules **before** replacing claims
+by locators and minimizing again.
 
 Why can we trust the shorter list for choices among whole passages
 and permissions? By [grant replay](../../agda/GrantSupports.agda) with
 [disputed permissions](../research/theory.md#what-if-the-inference-itself-is-in-dispute),
 any withdrawal that blocks a minimal argument also blocks every
 argument that needs all the same grants and permissions plus others.
-Replacing grants by locators preserves that inclusion.
+
+What if the editor records the same grant at two places in a
+document? The verdict stays the same, but either passage could
+supply the grant if we lost the other. We therefore consider
+every choice of a locator for each grant. Whatever locators we
+choose for the larger argument, we can reuse them for the grants
+in the smaller one. Its citations and permissions still form a subset.
 
 The list cannot recover proof counts, a writer’s intention, or the
 effect of cutting another clause. In the

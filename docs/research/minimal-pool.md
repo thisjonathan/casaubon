@@ -123,9 +123,12 @@ Every pair of distinct sets differs on at least one of these
 three questions.
 
 With only seven messages, at least two of A’s eight sets would
-have to share one. Either speaker can play B’s part, so each needs
-eight choices. Sending the set itself attains that minimum. The
-listener simply checks whether the two sets together contain CID.
+have to share one. For that pair we can choose B’s grants as above.
+The listener would then hear the same two messages in both exchanges,
+although only one pool supports the title. Since we can reverse the
+roles, each speaker needs at least eight messages. Eight also
+suffice. Each speaker sends the set itself, and the listener checks
+whether the two sets together contain CID.
 
 This argument is an instance of the [contextual equivalence theorem](theory.md#the-smallest-report-for-arbitrary-pooling).
 Imagine a table with a row for each of A’s positions, a column for
@@ -144,12 +147,12 @@ includes both W and the title. Our hypothetical trial adds only W
 to the list of possible grants. Importing the whole declaration
 would settle the very question the listener is trying to answer.
 
-Whether A grants W or CI, B faces the same question, “Is the Word
-divine?” With D the title follows in either case, and without D
-nothing else B can add will help. Even if A adds C or I to W, B’s
-task stays the same. So although W doubles the private sets from
-eight to sixteen, for each choice about D there are only four things
-to report about the birth.
+Suppose A grants CI and leaves B to answer “Is the Word
+divine?” If A replaces CI with W, he still needs just D from B.
+Adding C or I to W makes no difference. If A himself grants D,
+he can already prove the title in all these cases. So although W
+doubles the private sets from eight to sixteen, for each choice
+about D there are only four things to report about the birth.
 
 | Report | Private grants among C, I and W |
 | --- | --- |
@@ -159,9 +162,11 @@ to report about the birth.
 | CI | CI, W, CW, IW, CIW |
 
 The label CI in the last row means that the Word’s human birth is
-settled. It licenses no inference from W back to C or I. With two
-possibilities for D we still have eight messages, all necessary
-because the partners who forced the original eight can withhold W.
+settled. It licenses no inference from W back to C or I. Each speaker
+sends the label and says whether they grant D. The listener can
+still check for CID across the two reports. These eight messages
+remain necessary because the partners who forced the original
+eight can withhold W.
 
 A denial of the title, N, cannot be absorbed into any of those
 reports. Give B the whole argument CID without N. Whatever else A
@@ -508,9 +513,10 @@ of divinity.
 
 Suppose two accounts agree that Mary bore the Word, but only one
 argues from the child’s identity. A reader wants to know what they
-share **before** bringing in the Word’s divinity. Would a report
-that answers every question about pooling and every question about
-restricting the evidence separately still serve for the two together?
+share **before** bringing in the Word’s divinity. If a report lets
+us predict the title verdict under pooling alone and under
+restriction alone, will it still serve when we first restrict
+the evidence and then pool it?
 
 Consider CI and CIW as rival records of the first account. They
 have the same closure because `birth` gives W from CI, so pooling
@@ -533,13 +539,16 @@ the distinction would disappear.
 
 ### A criterion for any sequence of comparisons
 
-The [pooling theorem](theory.md#the-smallest-report-for-arbitrary-pooling)
-lets a partner add grants. The [restriction test](theory.md#how-much-must-accompany-the-conclusions)
-lets a reader keep only shared grants. However long the sequence,
-we can describe its effect by saying **what we keep from the
-original and what we add**.
+Could a longer sequence expose a difference that every two-step
+comparison like the one above misses? For now the reader may
+[pool with any partner](theory.md#the-smallest-report-for-arbitrary-pooling)
+or [retain any selection of grants](theory.md#how-much-must-accompany-the-conclusions).
+However often the reader alternates the two operations, we need
+only keep track of **what survives from the original record and
+what survives from later additions**.
 
-Allow every subset of a fixed inventory as direct grants. Write
+Allow every subset of a fixed inventory as direct grants. We now
+compare two possible records of the same speaker. Write
 $A\cap X$ for the grants in $A$ that survive comparison with $X$,
 and $\cup Y$ for adding what $Y$ supplies. Let $v$ give the
 observations we want, taking closure only at the end. A summary
@@ -577,46 +586,60 @@ This loses no distinction between closures, since closing the retained
 consequences again recovers the full closure. The observation can
 still ask about the title, which lies outside CIDW.
 
-There is a sharper way to see what the reader must remember. Call
-a grant essential if adding it to some set changes $v$. Retaining
-just that grant and pooling with the set that exposed it detects its
-presence in any record. Conversely, union and intersection preserve
-agreement on every essential grant. On a finite inventory we can
-remove any remaining differences one grant at a time without affecting
-the answer. Hence full closure fails precisely when an essential
-grant can be derived in its absence. This last
-argument needs the freedom to isolate a grant. A collection of whole
-passages need not offer such a witness.
+Which grants must the speaker report? Call a grant essential if
+adding it to some set changes $v$. For example, adding W to D
+changes the title verdict from OPEN to SUPPORTED. We can therefore
+tell whether **any** record grants W directly. We retain only W,
+discarding even the premises from which we could infer it, and add D.
 
-For the title, D exposes W, W exposes D, and ID and CD expose C and I
-respectively. All four grants therefore matter, requiring sixteen
-messages even though pooling alone took eight. Only W can already
-follow in its absence. The [finite check](../../tests/test_warrant_contexts.py)
-finds just CI and CID as the shorter records in such a pair. A reader
-asking only whether the Word is divine can ignore W throughout,
-since only D matters to that question. In Cyril’s argument for the
-title, however, D is available from the outset.
+The same test works for every essential grant. We retain that
+grant alone and add the set that made it decisive. Conversely,
+if two records agree on every essential grant, they still agree
+on those grants after any sequence of unions and intersections.
+On a finite inventory we can remove any remaining differences one
+grant at a time without affecting the answer. Thus full closure
+fails as a summary precisely when an essential grant can be derived
+in its absence. Entering that grant directly leaves the closure
+unchanged but changes the answer to the test that isolates it.
+
+Among our four grants only W can follow in its absence. The
+[finite check](../../tests/test_warrant_contexts.py) finds just CI
+and CID as the shorter records in pairs that differ only by a
+derivable grant. If we ask whether the Word is divine, we can
+ignore this difference. Only D matters, and Cyril’s argument
+supplies it from the outset.
+
+For the title, all four grants are essential. Once we have retained
+just the grant in question, D tests for W and W tests for D.
+Supplying ID tests for C, and supplying CD tests for I. Any two
+distinct records therefore give different answers to at least one test.
+Where pooling alone took eight messages, the speaker now needs
+sixteen and can simply send the whole record.
 
 ### What can a whole passage test?
 
+Suppose A goes from granting nothing to identifying the child with
+the Word (I). The last test lets us detect the change because we
+can supply the child’s birth and the Word’s divinity (CD) while
+leaving the identification to A. Can we do that with a citation?
+
 In [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15)
-the editor records the child’s birth together with the identification
-of the child as the Word. A reader who can cite the passage only as
-a whole cannot use it to supply a missing birth while asking whether
-another witness supplies the identity. Does any other passage let
-the reader make that distinction?
+the editor records all three premises together. If we cite the
+whole passage, Cyril supplies the identification even when A says
+nothing. Perhaps a sequence of citations could do what this one
+passage cannot.
 
-Keep all sixteen possible starting records. At each step the reader
-may pool with one registered passage or retain what the record shares
-with it. For this count we take all the passage’s direct grants in
-CIDW together, ignoring everything outside those four letters, even
-a direct affirmation of the title. The observation is whether the
-title follows from the resulting grounds. The unrestricted theorem
-still gives a sufficient test, but its necessity argument assumes
-that we can choose $X$ and $Y$ independently.
+A can still choose any of the sixteen starting records. We now
+limit the reader’s choices. At each step the reader may pool
+with one registered passage or retain what the current record shares
+with it. We take all the passage’s direct grants in CIDW together,
+ignoring everything outside those four letters, even a direct
+affirmation of the title. We ask only whether the title follows
+from the grounds left at the end.
 
-A passage can supply several grants at once, so we must track
-which pairs $X,Y$ a reader can actually reach. Start with the
+Agreement for every choice of $X$ and $Y$ still suffices. To show
+that two records **need** different messages, however, we must
+find a pair $X,Y$ the reader can actually reach. Start with the
 whole inventory and the empty set, then update the pair as above
 using only permitted passages. Records can share a message **exactly
 when they agree on every reachable pair**. Every legal sequence acts
@@ -633,24 +656,30 @@ answers after at most zero, one, two, and three moves gives respectively
 permitted first move takes them to different classes of the preceding
 round. A fourth round leaves every class intact, so no continuation
 can distinguish the records still grouped together.
-The only mergers pair a record lacking both C and I with the same
-record plus I, one pair for each choice of D and W.
 
-To see why those four pairs survive, follow the difference in I
-until it disappears. While C is absent, I cannot affect the title.
-An intersection cannot introduce C, and the first passage that
+A’s silence and his identification alone still give the same
+answers. While C is absent, I cannot affect the title. An
+intersection cannot introduce C, and the first passage that
 supplies C also supplies I, erasing the difference. Both Cyril and
 [Chalcedon’s final confession](../../sources/05-chalcedon/case.json#L10-L24)
 couple the two grants this way. They are the only registered sources
-of C.
+of C. The argument holds for each fixed choice of D and W. That
+gives four pairs of records that can share a message.
 
-Three passages suffice to distinguish everything else. Chalcedon
-(`451`) gives CID, while [Constantinople II](../../sources/06-one-nature/case.json#L12-L35)
+So A can send one of twelve messages. He reports which of D and W
+he grants and adds one of three details about the child. He lacks C,
+grants C without I, or grants both. To see why no shorter report
+will do, we can recover each part of that message from the reader’s
+answers about the title.
+
+Three passages suffice. Chalcedon (`451`) gives CID, while
+[Constantinople II](../../sources/06-one-nature/case.json#L12-L35)
 (`553`) gives IW in Anathemas 2–3 and D in Anathema 10. Retaining
 D and then adding IW tests D. Retaining IW and then adding D
 tests W, since the restriction removes C. Retaining CID and adding D
-tests whether C and I were both present. That leaves the speaker
-who grants the child’s birth but says nothing about his identity.
+tests whether C and I were both present, since CID excludes W.
+We still need to distinguish a speaker who grants C without I
+from one who says nothing about the child’s birth.
 
 ### Why does the birth alone take three moves?
 
@@ -665,9 +694,14 @@ can introduce D. We need a third move.
 Supply Anathemas 2–3 and the records become IW and CIW. Retaining
 what each shares with Chalcedon’s final confession leaves I and CI.
 Now supply Anathema 10. On ID the title remains OPEN, whereas on
-CID it is SUPPORTED. The order of the three moves need not be
-unique. We could have supplied D at the outset because Chalcedon
-would have preserved it.
+CID it is SUPPORTED. We could also have supplied D at the outset
+because Chalcedon would have preserved it.
+
+From any starting record these moves supply I and D, remove W,
+and preserve C if present. The title therefore follows exactly
+when A granted C. Together with the test for CI this distinguishes
+all three answers about the child. Since the reader can also test
+D and W separately, all twelve messages are necessary.
 
 Three moves exhaust what four grants can require. On an inventory
 of $n>0$ grants, **at most $n-1$ moves suffice to distinguish any

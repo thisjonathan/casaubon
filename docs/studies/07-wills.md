@@ -8,13 +8,13 @@ for one personal will in Christ? He has told us whose
 will the Son **is**. To ask how many wills the Son **has** is already
 to change his place in the sentence.
 
-We have a stronger reason to speak of “one will” when we turn to
-Constantinople III. On the reading adopted here, Christ’s human
-will follows his divine will. To say that one *follows* the other
-is already to distinguish two capacities to will, one belonging
-to Christ’s human nature and one to his divine nature. Given their
-agreement, might we ascribe one will to the person who exercises
-both?
+At Constantinople III we do hear about Christ’s own wills. On
+the reading adopted here, the council identifies one acting
+subject and says that Christ’s human will follows his divine will.
+To say that one *follows* the other is already to distinguish
+two capacities to will, one belonging to each nature. If the
+same person exercises both and they agree, can we credit the
+council with affirming “one will”?
 
 In Casaubon’s dialogue “one will” is **AMBIGUOUS** until we say
 **what bears the will**. A and B put those words to the same
@@ -44,11 +44,12 @@ Its local gloss reads
 
 > Recognized in two natures without confusion, change, division or separation.
 
-In *ἐν δύο φύσεσιν* the numeral counts natures. The editor records
-`count(natures,two)` and reads each adverb as a constraint on the
-union. These five premises, called *grants*, say nothing about wills
-or the later distinction between natural and personal will. Even
-the wider fragment `451` in the [Chalcedon study](05-chalcedon.md),
+In *ἐν δύο φύσεσιν* the numeral counts natures. The four adverbs
+qualify how we recognize Christ in those natures. The editor
+records `count(natures,two)` and reads each adverb as a constraint
+on the union. These five premises, called *grants*, say nothing
+about wills or the later distinction between natural and personal
+will. Even the wider fragment `451` in the [Chalcedon study](05-chalcedon.md),
 which adds one subject and union among other grants, leaves both
 `count(naturalwills,two)` and `count(personalwills,one)` **OPEN**.
 Neither claim nor its denial follows here.
@@ -59,20 +60,25 @@ shows what would rule that out. If we could tell from a will alone
 which nature it belongs to, a shared will would have to give us two
 different answers. The wills would therefore have to be distinct.
 Even with this extra premise we have counted only natural faculties.
-For a personal count it might seem more promising to start with a
-passage in which the word “will” itself designates a person.
+
+For B’s question the letter to Nicomedia looks more promising.
+There the singular “will” seems to pick out the very person
+whose wills B wants to count.
 
 ## Whose will at Nicomedia?
 
-Both XML headers name Athanasius of Alexandria as the author of
-*De decretis Nicaenae synodi (Chapters 41 and 42)*. The
-[salutations](../history/nicomedia.md) identify the speaker in the
-letter quoted there. Constantine writes to the church at Nicomedia.
-To cite the opening words of this study as Athanasius’s own
-confession we would need evidence of his assent.
+Who calls the Son the Father’s will? The Greek text and its Latin
+translation both name Athanasius of Alexandria in their XML headers
+as the author of *De decretis Nicaenae synodi (Chapters 41 and 42)*.
+But the words come from a letter quoted in that work. The Greek
+and Latin [salutations](../history/nicomedia.md) agree that
+Constantine writes to the church at Nicomedia. To cite his words
+as Athanasius’s own confession we would need evidence of
+Athanasius’s assent.
 
-The [Greek XML](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml)
-(`decrees-grc` 1.1) runs from “υἱὸν δέ, τοῦτ᾿” straight to
+The force of the identification is harder to see in the
+[Greek XML](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml)
+(`decrees-grc` 1.1). The text runs from “υἱὸν δέ, τοῦτ᾿” straight to
 “τὴν τοῦ πατρὸς βούλησιν”. At the right edge of
 [page 193, line 1](../history/facsimiles/gelasius-1918-193.jpg)
 I read *ἔστι*. With it, *τοῦτ᾿ ἔστι* introduces the phrase on line 2
@@ -81,14 +87,14 @@ as an explanation of “Son”. The [Latin translation](../../sources/_texts/fir
 “filium autem, hoc est voluntatem patris”.
 
 Restoring “that is” in the Greek makes the identification clearer.
-It leaves *τοῦ πατρὸς* intact. In both languages the Father is
-the one to whom the will belongs. Even if we take the singular
-“will” to designate the Son himself, we still need a reason to
-turn that designation into a count of his own wills.
+It leaves *τοῦ πατρὸς* intact. In both languages the “will” belongs
+to the Father. Even if the singular designates the Son himself,
+it tells B how Constantine names the Son, leaving the number of
+the Son’s own wills undecided.
 
 Suppose B takes “the Son is the Father’s will” to warrant “the Son
 has one personal will”. We can see who supplies the count by letting
-B first report the claim (`~`), then accept it (`+`). In this
+B first report the second claim (`~`), then accept it (`+`). In this
 hypothetical dialogue the readers share only the council fragment
 `681`. The Greek and Latin supply no premises. The question (`?`)
 stays **OPEN** after the report and becomes **SUPPORTED** solely on
@@ -109,8 +115,9 @@ END
 
 ## Does one agent imply one operation?
 
-By 1.2 the will itself has become the grammatical subject of two
-verbs. If they describe a single agent at work, could we count one
+Constantine gives the will a new role in 1.2. Having used it to
+name the Son, he makes it the grammatical subject of two verbs.
+If they describe a single agent at work, could we count one
 operation? In the council comparison an operation means a natural
 principle of action, the power by which the agent acts.
 
@@ -119,7 +126,7 @@ principle of action, the power by which the agent acts.
 | [`decrees-grc` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L141-L148) | “ἀμερίστῳ προελεύσει” | “ἡ γὰρ βούλησις” | “πράττει τε καὶ διοικεῖ” |
 | [`decrees-lat` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L125-L132) | “individua proeessione” | “Voluntas enim” | “et agit et administrat” |
 
-I read the phrases as “by an undivided coming forth”, “for the will”
+I read the phrases as “by an undivided coming forth”, “for the will”,
 and “both acts and governs”. The Latin keeps the same subject for
 both verbs across a description of the different kinds of care
 each thing needs. We might take governing to explain how the
@@ -308,11 +315,19 @@ I have not consulted the editions linked below.
 **`681` · [Constantinople III (680–681)](https://www.papalencyclicals.net/councils/ecum06.htm).**
 The local summary directs us to the *Exposition of faith* just
 after the review of the five synods (earlier councils). The editor
-draws the count of one subject from the confession there. The
-later clauses distinguish two natural wills and describe how
-they agree. Reading agreement as identity would contradict that
-count. Each grant carries a sign, affirmation or denial. The
-`!` in `!opposition` denies that the wills conflict.
+draws the count of one subject from the confession there. In the
+local Greek excerpt from that confession (E02), four adverbs
+qualify the recognition of Christ in two natures, as at Chalcedon.
+The note accompanying the parallel excerpts reports that this
+vocabulary recurs when the council turns to willing and acting.
+
+Which passage answers A? We could accept all four qualifications
+of the union and still have to ask whether each nature has a will
+of its own. The editor takes the count of two natural wills from
+the later clauses. They also describe how the wills agree. Reading
+agreement as identity would contradict that count. Each grant
+carries a sign, affirmation or denial. The `!` in `!opposition`
+denies that the wills conflict.
 
 | Local locator | Relevant direct signed grants |
 | --- | --- |
@@ -417,7 +432,7 @@ personal count or either denial it yields.
 
 The [withdrawal test](../../tests/test_warrant_warrant_2014.py)
 gives a different result for the subject of that same clause.
-Five witnesses (`431`, `451`, `553`, `681` and `1994`) agree with
+Five witnesses (`431`, `451`, `553`, `681`, and `1994`) agree with
 Cairo on one subject. Each comparison loses three signs when we
 omit that count from Cairo, since we also lose the grounds for denying
 two and three subjects. That makes 15 losses across five comparisons.
@@ -453,30 +468,37 @@ which nothing can be dropped. By the [least support argument](../research/common
 any two records drawn from those 46 that establish the conclusion
 must share the whole set. Even a shortened Cairo can therefore
 prove every point of agreement from grounds it shares with the
-other witness. Whether a single passage will suffice for several
-such points is a different matter.
+other witness.
 
 ### How much of the *Exposition* must we cite?
 
-Cairo §8 gives us one acting subject and two natural wills in a
-single passage. Where in the *Exposition* can we point to both?
-On the editor’s reading we need two citations. The confession
+Even if we withhold the personal will from §8, Cairo and the
+council still agree on one acting subject and two natural wills.
+We can point to shared grounds for each count taken separately.
+Can we cite a single passage from each witness for both counts?
+
+In Cairo we need only §8. In the *Exposition* the confession
 following the five synods names the subject and the later clauses
 on natural volitions count the wills. The local mapping preserves
 no wording of the transition to tell us how much of the earlier
 confession the later clauses take for granted.
 
-Under the [registered rules](../../casaubon/corpus.py) we change
-citations **between answers**. The earlier passage yields ten
-affirmations and denials, the later eight, with none in common.
-Together they yield exactly those eighteen. Even a familiar answer
-might gain a second proof requiring both passages, but here each
-answer has just one minimal set of premises, a single grant.
+Does any one answer require both citations? Under the
+[registered rules](../../casaubon/corpus.py) the earlier passage
+yields ten affirmations and denials, the later eight, with none in
+common. Together they yield exactly those eighteen. In principle
+an old answer could gain a new proof requiring both passages.
+Here each answer has just one minimal set of premises, a single
+grant. We change citations **between answers**, never in the
+course of proving one.
 
 What difference can it make, then, to count the whole council as
-one witness? Trace a [three-way comparison with Chalcedon](../research/agreement-topology.md#what-survives-every-exact-presentation).
-[Chalcedon’s final confession](../../sources/catalog.json#L156-L173)
-and Cairo §§4–5 both reject division. Staying with Cairo, we can
+one witness? In a [three-way comparison with Chalcedon](../research/agreement-topology.md#what-survives-every-exact-presentation)
+we keep all the registered grants, including Cairo’s personal count.
+Both councils use the four adverbs, but the editor records them
+as four separate denials only for Chalcedon.
+On that reading we can cite [Chalcedon’s final confession](../../sources/catalog.json#L156-L173)
+and Cairo §§4–5 together against division. Staying with Cairo, we can
 turn to §8 for the two natural wills it shares with the later
 passage of the *Exposition*. To return to Chalcedon we need the
 earlier passage. Like Chalcedon it counts two natures and so

@@ -1,6 +1,6 @@
 # Study 14 · What is restored in the universal return?
 
-[Studies](README.md) · [Closure and pooling](../research/theory.md) · [Executable comparison](../../tests/test_restoration.py)
+[Studies by question](README.md) · [Closure and pooling](../research/theory.md) · [Tests of the premises for universal enjoyment](../../tests/test_restoration.py)
 
 How old shall we be when we rise from the dead? In Gregory of
 Nyssa’s dialogue the teacher answers by describing the return of
@@ -9,12 +9,10 @@ If I regain the ability to choose the good, could I still resent it?
 
 I compare three short passages in English translation with a
 position I construct to test what follows if everyone rises.
-Even if restoring our nature heals every will, we still need to
-explain why everyone will share in God’s goodness and why those
-who receive it with healed wills will delight in it. The comparison
-also brings out a difficulty about time.
-Even if each person is eventually healed for good, there may be
-no day from which all remain healed.
+Even if everyone shares in God’s goodness, what reason have we
+to think that everyone will delight in it? A further difficulty
+concerns time. Each of us might eventually welcome the good
+forever, yet there might be no day from which we all do.
 
 ## Three different subjects of predication
 
@@ -41,25 +39,23 @@ In William Moore and Henry Austin Wilson’s translation of
 [*On the Soul and the Resurrection*](https://www.newadvent.org/fathers/2915.htm),
 the teacher answers the question about bodily age by defining
 resurrection as “the reconstitution of our nature in its original
-form.” What returns to its original form here is *our nature*.
-If we grant that everyone rises, I take the definition to tell us
-that the nature we share is restored.
+form.” If we grant that everyone rises, I take the teacher’s
+definition to tell us that the nature we share is restored.
 
 The force of that answer depends on what belongs to the original
 form of human nature. Suppose it includes the ability to choose the
 good. I could then count on recovering that ability and still wonder
-how I would use it. A reader who takes our original condition to
-include always choosing the good has an answer to my question.
-On that reading, restoring our nature would itself heal each will.
+how I would use it. But suppose our original condition includes
+always choosing the good. On that reading, restoring our nature
+would itself heal each will. Even then I might ask whether I
+would delight in what I chose.
 
 Later in the dialogue the analogy of the grain helps us picture
 how a nature common to all can be restored to many. In the same
-translation the grain yields “countless myriads of ears”. With so
-many ears it is hard to picture humanity returning to its original
-form by becoming a single individual. Yet people
-who remain distinct might be reconciled to one another or still
-estranged. The image suggests how many there are without telling
-us what they want.
+translation the grain yields “countless myriads of ears”. So many
+ears hardly suggest that humanity becomes a single individual.
+Yet people who remain distinct might be reconciled to one another
+or still estranged.
 
 I therefore leave open how each of us will choose. The reply about
 bodily age gives no explicit reason to settle that question, though
@@ -84,36 +80,32 @@ further argument to draw any conclusion about duration. On a
 temporal reading, *eternal* tells us how long the punishment lasts.
 To infer that the sufferer resists the good forever we would need
 to know whether punishment could outlast resistance. Someone
-might impose a penalty from without.
-But suppose the very good in which everyone shares is painful to
-someone who resents it.
+might impose a penalty from without. What if the pain comes
+from resistance itself?
 
 ## A constructed position
 
 Imagine two people who rise and share in the same good, one gladly
-and the other with resentment. Suppose the second suffers precisely
-because of that resistance. This would explain pain for as long as
-resistance lasts while leaving open whether anyone actually resists,
-let alone forever.
+and the other with resentment. The second suffers precisely because
+of that resistance. The example suggests an explanation of pain
+for as long as resistance lasts. We can accept that explanation
+while leaving open whether anyone actually resists, let alone
+forever. I attribute this position to no historical witness or
+living author.
 
-I attribute this position to no historical witness or living author.
-I want to see how close we come to showing that everyone consciously
-enjoys the good (**J**) if we grant that even the reluctant
-recipient shares in it.
+How much closer does a share in the good bring us to showing that
+everyone consciously enjoys it (**J**)? In the first of
+[two trials](../../tests/test_restoration.py) I grant only that all
+human persons rise (**R**). In the second I grant the whole
+constructed position, abbreviated **R and P** below. Everyone rises
+and remains distinct, everyone participates in divine goodness
+(**P**), and resistance to that good causes pain. Whether participation
+amounts to deification, or becoming divine, remains open throughout.
 
-In the first trial of the [offline calculation](../../tests/test_restoration.py)
-I grant only that all human persons rise (**R**). In the second
-I grant the whole constructed position. Everyone rises and remains
-distinct, everyone participates in divine goodness (**P**), and
-resistance to that good causes pain. Whether participation amounts
-to deification, or becoming divine, remains open throughout.
-
-In both trials a reader can accept Definition, the step from
-everyone rising to the restoration of human nature (**N**), while
-withholding judgment about how anyone will use a restored capacity
-to choose. The stronger reading of Gregory’s reply supplies a reason
-to take the further step I call Healing. From the restoration of
-our nature we then infer that every individual will is healed (**W**).
+In either trial I can accept Gregory’s definition and infer that
+our common nature is restored (**N**). To infer in turn that every
+individual will is healed (**W**), I need the stronger reading of
+our original condition or some other reason to accept Healing.
 
 I try every combination of the four editorial premises below.
 Each licenses a positive inference and none is a quotation.
@@ -127,17 +119,10 @@ registered dialogues and their certificates unchanged.
 | Healing | N suffices for W |
 | Reception | P together with W suffices for J |
 
-To see why we need all four premises when we start with R alone,
-work back from enjoyment. Reception requires both a share in the
-good and a healed will. The only way to establish either in this
-trial is to start from restored nature, which in turn depends on
-applying the definition to everyone’s resurrection.
-
-In the second trial **the participation premise becomes dispensable**
-because we already grant P. We still need the definition because
-restored nature remains our only ground for healing. In the table
-**R and P** stands for the whole constructed position, including the
-distinctness of persons and the explanation of pain.
+Starting with R alone, we need all four premises to reach J.
+Reception requires both P and W, and the only route to either
+starts with Definition. Granting P at the outset saves us the
+step from N to P. We still need N to establish W.
 
 | Starting commitments | Additional assumptions | Universal enjoyment |
 | --- | --- | --- |
@@ -146,14 +131,14 @@ distinctness of persons and the explanation of pain.
 | R and P, with endless punishment for some | Same three | Supported |
 | Same commitments | Same three, plus incompatibility of endless punishment and universal enjoyment | Both |
 
-Everyone shares in the good in the first two rows, by inference
-in the first and by assumption in the second. Only the second
-gives us reason to say that every will is healed. If we withhold
-Healing there too, we have grounds neither to affirm nor to deny
-that every will is healed. We can no longer apply Reception,
-so universal enjoyment stays open. Even if we
-grant Healing, it takes Reception to conclude that those who
-share in the good with healed wills delight in it.
+In the first row we infer that everyone shares in the good. In
+the second we grant it. What changes the answer about enjoyment
+is the addition of Healing. If we withhold it in the second row,
+we have grounds neither to affirm nor to deny that every will is
+healed. We cannot apply Reception, so universal enjoyment stays
+open. If instead we withhold Reception alone, we can say that
+everyone shares in the good with a healed will and still lack a
+reason to say that everyone delights in it.
 
 The third row takes up the difficulty raised by Augustine’s reading
 of Matthew. Adding endless punishment for at least one person
@@ -163,12 +148,6 @@ stipulate that endless punishment excludes universal enjoyment.
 We then have support both for enjoyment for all and for its denial
 (**BOTH**). The clash depends on the exclusion I added, so it cannot
 by itself establish a disagreement between the authors.
-
-The question about the sufferer’s will remains. In my example,
-resistance explains the reluctant recipient’s pain. Before we
-could infer that someone punished forever must resist forever,
-we would need to know whether the punishment could continue
-once that person welcomed the good.
 
 ## Does “one end” require one time?
 
@@ -181,23 +160,19 @@ say as much of each person, would there come a day when no one
 still resists?
 
 Suppose one person recovers on Monday and another on Thursday.
-If each recovery lasts, Thursday will do for both because every
-date after Monday also works for the first person.
+Any date from which someone remains healed is a *witness* to
+that person’s lasting recovery. If both recoveries last, Thursday
+will do for both because every date after Monday also works for
+the first person.
 
-A date from which someone remains healed is a *witness* to that
-person’s lasting recovery. Collecting such dates is an instance
-of the [local theorem about witnesses](../research/observations.md#when-do-local-ties-combine)
-proved in [Observations.agda](../../agda/Observations.agda).
-Given a witness for each person, **Independent.combine** assembles
-a function assigning each person a date. It could assign Monday
-to the first person and Thursday to the second.
-
-If those were the only acceptable choices, no single choice
-would serve both. **Correlated.impossible** illustrates this
-difficulty. What made Thursday work in our example was the
-freedom to use a later date for the first person. Two readers
-who agree on every conclusion in the table might still disagree
-over whether we can find a date late enough for everyone.
+The [theorem about independent choices](../research/observations.md#when-do-local-ties-combine)
+in [Observations.agda](../../agda/Observations.agda) explains what
+we get from the individual witnesses. **Independent.combine**
+assembles them into a function assigning each person a date.
+If Monday alone were acceptable for the first person and Thursday
+alone for the second, no single date would serve both, as in
+**Correlated.impossible**. Lasting recovery lets us use later
+dates. Can we always find one late enough for everyone?
 
 Suppose a fixed nonempty population $X$ shares a time scale
 $\mathbb N=\{0,1,\ldots\}$. Let $H(x,t)$ mean that the will of $x$ is
@@ -210,7 +185,7 @@ I = \forall x\in X\;\exists t\in\mathbb N,\ D(x,t)
 U = \exists t\in\mathbb N\;\forall x\in X,\ D(x,t).
 $$
 
-Read I by starting with a person. Whoever we pick, we can find a
+In I we start with a person. Whoever we pick, we can find a
 date from which that person stays healed. U asks us to give the
 date first. From then on everyone must remain healed, though some
 may have recovered much earlier.
@@ -285,7 +260,7 @@ recoveries, however often earlier recoveries may have lapsed.
 
 In **Origen, I.6.1**, “one end” might name a good common to all who
 reach it. Suppose we turned the tentative recall into an assertion,
-took it to include every human person and understood subjection as
+took it to include every human person, and understood subjection as
 lasting healing of the will. Even after all those steps we could
 conclude only I. To read the end as a stage from which all wills
 remain healed would require U. A bound on the dates of lasting
@@ -316,13 +291,11 @@ Whether endless punishment rules out universal enjoyment J is the
 separate question we answered by stipulation in the final row of
 the trial.
 
-Even if Gregory’s teacher could tell me the very day on which our
-nature will be restored, I would still want to know whether I could
-rise resenting the good. A promise of lasting healing to each of us
-would settle our individual prospects. None of the excerpts supplies
-a common bound on the dates of recovery. Even with such a bound
-we would still have to explain why those who share in the good
-with healed wills delight in it.
+None of the excerpts supplies a common bound on the dates of
+recovery. Yet even if Gregory’s teacher could promise that every
+will would be healed for good on the day we rise, I would still
+have a question about my own will. If I share in God’s goodness
+and always choose the good, why must I also delight in it?
 
 The comparison rests on short English selections from the linked
 editions as reproduced by New Advent. The argument and tests run

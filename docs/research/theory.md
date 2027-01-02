@@ -772,24 +772,27 @@ reach the same conclusion could do so on common grounds.
 
 ### When can a single grant predict every pooled and shared answer?
 
-Suppose a reader wants to use the same lists to find out what
-the witnesses can prove on [common ground](common-ground.md).
-The mapping of Gregory’s Letter 101 grants the Marian title without
-supplying the Word’s human birth. Cyril’s second letter supplies
-that birth but leaves the title to inference. Both lists include
-the title, yet keeping only the grants the two witnesses share
-removes both ways of establishing it.
+If a pool establishes the Marian title, the supplier theorem
+guarantees a witness who can establish it alone. What if we find
+two such witnesses? Our mapping of Gregory’s Letter 101 grants
+the title without supplying the Word’s human birth. Cyril’s second
+letter supplies that birth but leaves the title to inference.
+On [common ground](common-ground.md) we lose both routes. Cyril’s
+grants omit the title itself, and Gregory’s omit the premises
+from which we infer the birth in Cyril.
 
-For which claims can the reader safely alternate pooling and
-keeping common grants, drawing conclusions only at the end?
-She would like to predict success from the individual answers
-alone, requiring either input to succeed for a pool (OR) and
-both for a comparison (AND).
+Suppose we alternate pooling and taking common grants, drawing
+conclusions only at the end. Can we predict the answer for a
+particular sign from the individual answers alone? We predict
+success for a pool if either input succeeds (OR) and for a
+comparison if both succeed (AND).
 
-For a finite collection it suffices to try the weakest common
-ground among supporters and the strongest pool among everyone
-else. For a sign $q$ write $W$ for its suppliers, $L$ for their
-common grants and $U$ for the pooled grants of all nonsuppliers.
+The danger for AND is greatest when we keep only what **all**
+suppliers grant. For OR it is greatest when we let **all**
+nonsuppliers contribute to a pool, since each may supply a
+premise another lacks. For a sign $q$ in a finite collection,
+write $W$ for its suppliers, $L$ for their common grants, and
+$U$ for the pooled grants of all nonsuppliers.
 
 $$
 L=\bigcap_{d\in W} D_d,\qquad U=\bigcup_{d\notin W}D_d.
@@ -859,8 +862,12 @@ in $L\setminus U$ for each supplied sign. An
 [independent check](../../tests/test_structures.py) took small
 collections of pairs, each consisting of an input set and an answer
 bit, and closed them under both operations until no new values
-appeared. Both calculations hold the rules fixed. How much could we
-tell about a change of rule from the individual closures alone?
+appeared.
+
+We could rule out a failure of OR because we checked every rule
+against the individual lists. Suppose two readers agree on every
+entry in those lists but one allows a further inference. Must
+they still agree on what a pool can prove?
 
 ### A rule invisible on every individual document
 
@@ -881,52 +888,64 @@ denial of creaturehood while asking for a further premise about the
 unity of divine essence. None of the three fragments supplies the rule
 as a quotation.
 
-To see which pools would gain the new conclusion, use the supplier
-theorem **on the old rules**. The experimental rule alone produces
-the new head, which no rule uses as a premise. Its addition thus
-leaves every proof of its premises untouched. By the theorem’s first
-condition each premise follows in a pool exactly when some member supplies
-it. The minimal successful selections for the new head are therefore
-the minimal groups meeting every premise’s supplier set.
-
 Only 381 supplies shared worship, while only 382 and Quicumque
-supply the denial of creation. Thus **all 22 individual closures
-stay unchanged**. Neither premise passes the inclusion test for
-the new head, and every successful pool must contain **381 with
-382** or **381 with Quicumque**. Each pair suffices. The independent
-check of all 231 pairs confirms just these two changes. It supplies
-no further evidence that a reader of the creed would accept the
-inference.
+supply the denial of creation. No document supplies both, so
+**all 22 individual closures stay unchanged**. No document by
+itself establishes that the Spirit shares the Father’s essence.
+Yet the pool of all nonsuppliers now proves it. OR fails.
 
-We can also break the supplier hypothesis while keeping every
-registered rule. Let speakers offer separate parts of Cyril’s
-argument. A speaker who supplies the child’s birth may now lack
-the identification that travelled with it in both 431 and 451.
-What must a listener learn from each speaker to recover the
-pooled answer?
+How small a pool would reveal the difference? Neither premise
+passes the inclusion test for the new head, since each has a
+supplier and the head has none. But the experimental rule alone
+produces that head, and no rule uses it as a premise. Adding the
+rule leaves the proofs of both premises untouched.
+
+We can thus apply the supplier theorem **on the old rules** to
+each premise. A pool proves both exactly when it includes a
+supplier of each. The only minimal choices are **381 with 382**
+and **381 with Quicumque**. The independent check of all 231 pairs
+confirms just these two changes. It supplies no further evidence
+that a reader of the creed would accept the inference.
+
+Once we know which inference the reader accepts, the individual
+lists still suffice. We can combine them and apply the rules
+again. A report confined to the claim about shared essence would
+omit the very premises that let us do so.
+
+Even under the registered rules, OR can fail if we change what
+the speakers may offer. In both 431 and 451 the child’s birth
+comes with his identification as the Word. If speakers can offer
+these grants separately, each may hold a premise the other needs.
 
 ## The smallest report for arbitrary pooling
 
-Suppose one speaker grants only the human birth of Mary’s child
-and another only that the Word is divine. A report confined to
-whether Mary is *Theotokos*, Mother of God, leaves them
-[indistinguishable](silent-pairs.md). Neither can establish or
-deny the title. Yet a partner who identifies the child with the
-Word and grants the Word’s divinity needs the first speaker’s
-premise to [complete the proof](minimal-pool.md). The second can
-only repeat what the partner already grants.
+How much must a speaker tell us if we want to know whether she
+and a partner can establish Mary’s title *Theotokos*, Mother of
+God? Suppose she grants only the human birth of Mary’s child in
+one exchange and only the Word’s divinity in another. Her own
+verdict leaves the two records [indistinguishable](silent-pairs.md).
+In each case the title remains OPEN.
 
-Adding a question about the child’s birth separates these speakers.
-The choice of [witnesses](witnesses.md) and [questions](minimal-questions.md)
+In both exchanges her partner identifies the child with the Word
+and grants the Word’s divinity. In the first she supplies the birth
+he needs to [complete the proof](minimal-pool.md). In the second
+she merely repeats one of his grants and the pooled verdict stays
+OPEN.
+
+Asking about the child’s birth separates the two records. The
+choice of [witnesses](witnesses.md) and [questions](minimal-questions.md)
 turns on which answers coincide, and [error correction](error-correction.md)
-also depends on how many differ. Suppose, though, that the listener
-wants only the verdict on the title. The partner’s contribution has
-already shown why the speaker may need to say more.
+also depends on how many differ. Here the listener wants
+only the pooled verdict on the title. Since each speaker must
+send a message before hearing the other, the message must work
+for every possible contribution from the partner.
 
-For a fixed verdict or list of verdicts $v$, give each private
-record a row with one column per possible partner. Enter the
-verdict after pooling in each column. Two records $A$ and $B$
-can share a report exactly when their rows agree.
+Suppose either speaker can offer any subset of a fixed stock of
+grants. For a verdict or list of verdicts $v$ chosen in advance,
+we give each private record a row with one column per possible
+partner. Each entry gives the verdict after pooling with that
+partner. Two records $A$ and $B$ can share a report exactly when
+their rows agree.
 
 $$
 A \sim B \quad\Longleftrightarrow\quad
@@ -937,9 +956,12 @@ A partner who grants nothing gives us the present verdict. If we add
 the same grants $Y$ to both records, their rows still agree, since
 we could have asked about the partner $Y\cup X$ from the start.
 Because the order of pooling makes no difference, we can replace
-either partner by any record with the same row. So we can pool
+either partner by any record with the same row. We can thus pool
 the classes of equivalent records themselves, writing
 $[A]\vee[B]=[A\cup B]$. Each speaker need report only a class.
+The argument still works if we restrict both speakers to the
+same family of records containing the empty record and closed
+under union.
 
 This is the smallest possible report when each speaker sends one
 deterministic message simultaneously. If two rows differ, fix a
@@ -947,9 +969,9 @@ partner in a column where they disagree. Giving both rows the same
 message would leave the listener with identical messages for two
 different verdicts. Each speaker must therefore distinguish all
 the classes, even if the two use different codes. [Agda](../../agda/Contextual.agda)
-checks equivalence, replacement and this lower bound using laws on
-observations. Interaction and restricted partner choices change
-the problem.
+checks equivalence, replacement, and this lower bound using laws on
+observations. Interaction and restrictions on the choice of partner
+can change the problem.
 
 ### When can a partner complete a proof?
 
@@ -1084,8 +1106,8 @@ For the [Marian title](minimal-pool.md) we allow five private grants.
 In this example C denotes the child’s human birth (earlier $H$),
 I the child’s identity with the Word, D the Word’s divinity, W his
 human birth and N a denial of the title. The minimal positive supports
-are CID and WD, the negative support N. The opening example of the
-two speakers now reduces to a difference in what remains to be proved.
+are CID and WD, the negative support N. The speaker’s two possible
+records now differ in what remains to be proved.
 A partner offering ID completes CID for the holder of C but leaves
 the holder of D without either route to the title.
 

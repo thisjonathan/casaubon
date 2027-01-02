@@ -8,64 +8,75 @@ the prayer comes just as Gregory is describing how often we
 struggle against what God wills. For a moment it sounds as though
 Christ is about to give us an example.
 
-At *Father* Gregory begins to quote Christ. The Son asks that
-the cup pass from him, then speaks of “ὃ ἐγὼ θέλω” (*what I will*).
-Here *I* is the subject of *will* and *what* its object. I take
-*what* to refer back to the prospect of being spared. Why then
-does the Son put a *not* before *what I will*?
+At *Father* Gregory begins to quote Christ’s prayer in the Garden.
+The Son asks that the cup pass from him *if possible*, then speaks
+of “ὃ ἐγὼ θέλω” (*what I will*). Here *I* is the subject of
+*will* and *what* its object. I take *what* to refer back to
+the prospect of being spared. Why then does the Son put a *not*
+before *what I will*?
 
-We have to wait for the last verb to hear what he rules out.
+We have to wait for the last verb to hear what the Son rules out.
 At “τὸ σὸν” (*your*) the Son is still addressing the Father.
 Only at the end of “ἰσχυέτω θέλημα” (*let the will prevail*) do
 we hear the noun that goes with *your*. The Father’s will is now
-the subject of *prevail*, but the Father has said nothing. The
-Son asks that his Father’s will take precedence over his own
-wish. He can do so and still wish to be spared.
+the subject of *prevail*, but the Father has said nothing.
+On this reading the Son rules out giving his own wish precedence
+over his Father’s will. He can do so and still wish to be spared.
 
 Gregory resumes speaking as soon as the prayer ends. He doubts
 that Christ would pit one will against another. Even if we hear
-the Son resisting his Father, we have still to explain how a
-disagreement between them could be a conflict *within the Son*.
+resistance in the first petition, it is his Father whom the Son
+seems to resist. How could a disagreement between them amount
+to a conflict *within the Son*?
 
-Much depends on how the Father’s will can also be the Son’s.
-In Constantine’s letter to Nicomedia, the Father’s will is
-a name for the Son. In Gregory’s account of why the Son came
-down from heaven, it is something the Son shares with his Father.
-The difference helps us see where a reader who hears resistance
-in the prayer would disagree with the council of Constantinople
-in 681.
+We would need some reason to attribute the Father’s will to
+the Son as well. In his letter to Nicomedia, Constantine goes
+so far as to call the Son himself the Father’s will. But does
+naming the Son in this way tell us what he wills? In explaining
+why the Son came down from heaven, Gregory speaks of a will
+the Son shares with his Father. The difference between naming
+the Son and attributing a will to him will help us see where a
+reader who hears resistance in the prayer would disagree with
+the council of Constantinople in 681.
 
 ## When the will acts
 
-In the prayer the Son asks that his Father’s will prevail.
-In the [letter to Nicomedia](nicomedia.md) the Father’s will
-itself acts and governs. Who gives it that role?
+Why attribute the [letter to Nicomedia](nicomedia.md) to Constantine?
 Both the Greek text and its Latin translation are catalogued under
 Athanasius, *De decretis Nicaenae synodi* (Chapters 41 and 42),
 but the salutations at
 [Greek 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L117-L119)
 and [Latin 1.1](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L114-L116)
-identify Constantine as the speaker. Having
+identify Constantine as the speaker.
+
+Having
 [called the Son the Father’s will](../studies/07-wills.md#whose-will-at-nicomedia),
-Constantine describes how the Son comes forth and remains in the Father.
+Constantine describes how the Son comes forth to order creation
+while remaining in the Father. How can he do both?
 
 In [Greek 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L141-L148)
 “ἡ γὰρ βούλησις” (*for the will*) supplies the subject of
 “πράττει τε καὶ διοικεῖ” (*both acts and governs*). The
 [Latin translation, 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L125-L132)
-helps us follow the subject across a description of the things
-that need care. “Voluntas enim” (*for the will*) remains the subject
-of both verbs, “et agit et administrat” (*both acts and governs*).
+tells us that the will stays fixed in its own dwelling. Even
+after a description of the care each thing needs, “Voluntas enim”
+(*for the will*) remains the subject of both verbs,
+“et agit et administrat” (*both acts and governs*).
+As I understand the comparison, the will can govern things beyond
+its dwelling without leaving it, just as the Son can order creation
+while remaining in the Father.
 
 On this reading the will can govern because it names the Son.
 Constantine tells us whose will the Son *is*. To ask how many
-wills he *has* we must first put him in the place of the person
-who wills. We find him there in the saying that led Gregory to
-quote the prayer.
+wills he *has*, we need to consider the Son as the one who wills.
+In the prayer we have already heard him say what he wants.
+What does Gregory make of the difference between *what I will*
+and *your* will?
 
 ## Which saying is Gregory explaining?
 
-Gregory [opens §12](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1289-L1294)
+Gregory first draws the contrast in another saying. He
+[opens §12](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1289-L1294)
 with the Son’s explanation of why he came down from heaven.
 In “ποιῇ τὸ θέλημα” (*he should do the will*) the Son is the
 implied subject and the will is the object. He came to do the
@@ -74,13 +85,17 @@ doing his own will unless the two could differ?
 
 In the mouth of an ordinary human being the contrast would be
 easy to explain. We know from experience how often we resist
-what God wills. But Gregory expressly sets aside the man as
-conceived in the Saviour, by which I understand Christ considered
-in his humanity. In “τὸ γὰρ ἐκείνου θέλειν” (*for his willing*)
-the Greek article makes the infinitive *to will* the subject of
-Gregory’s next judgment. I take *his* to refer back to that man
-in the Saviour. Gregory describes his willing as wholly deified
-(made divine) and in no way opposed to God.
+what God wills. Could Christ be speaking here as a man who
+knows that struggle? Gregory expressly sets aside the man
+as conceived in the Saviour, by which I understand Christ
+considered in his humanity.
+
+In “τὸ γὰρ ἐκείνου θέλειν” (*for his willing*) I take *his* to
+refer back to that man in the Saviour. The Greek article makes
+the infinitive *to will* the subject of Gregory’s next judgment.
+Here Gregory gives his reason for making an exception for Christ.
+He describes Christ’s willing as wholly deified (made divine) and
+in no way opposed to God.
 
 If Christ’s willing is in no way opposed to God, why does Gregory
 quote Christ just when he has been describing our resistance?
@@ -102,18 +117,19 @@ last words make explicit a consent already present in the first
 petition. The order of the words alone cannot tell us when
 Christ consented.
 
-When we next hear the Son speak in the first person, it is easy
-to think we are still in the Garden. We can tell which saying
-Gregory is explaining because he identifies the speaker as the
-one who came down from heaven, the Son who took on humanity. The
+When Gregory next has the Son speak in the first person, the
+Son again addresses his Father. It is easy to think we are still
+in the Garden. But Gregory has just identified the speaker as
+the one who came down from heaven, the Son who took on humanity.
+That description takes us back to the opening of the section. The
 [edition’s footnote on line 9](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1410-L1414)
 identifies the saying Gregory now takes up again as John vi 38
 (John 6:38) and distinguishes it from “the cry in the Garden.”
 
 How can the Son himself speak of doing the Father’s will instead
-of his own? Gregory reads the contrast as denying that the Son
-has a separate will to set aside. To bring out what he thinks
-the saying means, Gregory has the Son speak of
+of his own? We might think he has a separate will and sets it
+aside. Gregory takes the Son to deny that he has any such will
+to set aside. In Gregory’s paraphrase the Son speaks of
 “τὸ κοινὸν ἐμοῦ τε καὶ σοῦ” (*what is common to me and you*).
 Just as Father and Son share “μία θεότης” (*one Godhead*), the same
 divinity, so they share “βούλησις” (*will*).
@@ -124,16 +140,21 @@ nor shows that one writer drew on the other.
 
 ## What would resistance change?
 
-If we carry Gregory’s account of what Father and Son share back
-to the Garden, *your* can refer to a divine will that belongs
-to the Son as well. That brings one side of the apparent conflict
-within Christ. On the other side, *what I will* tells us what
-the Son wants. To find two faculties in the prayer we would have
-to take his wish to be spared as an exercise of a distinct human
-capacity to will. Even then, the two would conflict only if
-asking to be spared meant resisting what the Father willed.
+If we carry Gregory’s account of the shared will back to the Garden,
+*your* can refer to a divine will that belongs to the Son as
+well as to the Father. On that reading, resistance to the
+Father’s will would bring the Son into conflict with a will
+he himself shares.
 
-The count comes from elsewhere. In the
+Does *what I will* give us a second will in Christ? I have
+taken *what* to refer to the prospect of being spared. That
+identifies the object of the Son’s wish. To count two faculties
+in the prayer we would also have to take his wish as an exercise
+of a human capacity to will distinct from the divine will he
+shares with his Father. Even then, the two would conflict only
+if asking to be spared meant resisting what the Father willed.
+
+Where, then, do we get the count of two? In the
 [local account of Constantinople III](../../sources/07-wills/README.md),
 the council attributes two natural wills to Christ, one capacity
 to will belonging to his human nature and the other to his divine
@@ -143,30 +164,37 @@ something further about how Christ exercises them. In the
 the editor accordingly records the count of two and a separate
 denial of conflict between the wills.
 
-The [Agda example of two choices](../../agda/README.md#must-two-wills-agree)
-shows what the numbers alone leave undecided. One person exercises
-both capacities. The divine will chooses left. The human will can
-choose left or right without changing the number of persons or
-capacities. Even when both choose left, agreement cannot tell us
-which follows which. The example assumes one person throughout,
-so it cannot identify the speaker for us.
+Why record the denial separately? In the
+[Agda example of two choices](../../agda/README.md#must-two-wills-agree),
+one person exercises both capacities, and the divine will always
+chooses left. If the human will chooses left, the two agree.
+If it chooses right, they disagree. The number of persons and
+the number of capacities stay the same. Even when both choose
+left, agreement cannot tell us which follows which. The example
+assumes one person throughout, so it cannot identify the speaker
+for us.
 
-Suppose we accept the council’s count and hear Christ resist
-and then yield. In a hypothetical Casaubon dialogue, B first
-asks whether the two wills conflict (`opposition`) on the
-evidence of the selected council clauses alone. The answer is
-OPPOSED because the editor has recorded the council’s denial.
+Since the count alone allows either choice, a reader could
+agree with the council that Christ has two natural wills and
+still hear him resist and then yield. Where would that reader
+disagree with the council?
+In a hypothetical Casaubon dialogue, a reader called B first
+asks whether the two wills conflict (`opposition`). With only
+the selected council clauses to go on, B gets the answer OPPOSED
+because the editor has recorded the council’s denial.
+
 B now takes the first petition to express resistance of the
 human will to the divine and accepts that the two conflict.
-The answer becomes BOTH. B supplies the affirmation while the
-council’s denial still stands. Even a moment’s resistance would
-suffice here because the question makes no distinction between
-that and lasting conflict.
+When B asks again, the answer is BOTH. B supplies the affirmation
+while the council’s denial still stands. Even a moment’s resistance
+would suffice here because the question makes no distinction
+between that and lasting conflict.
 
-One natural will remains OPPOSED for a different reason. The
-council’s count of exactly two rules out exactly one of the same
-kind. As for one *personal* will, a will attributed to Christ as
-the person who acts, the answer stays OPEN. Although the selected
+Before and after accepting that claim, B also asks about one
+natural will and one *personal* will, a will attributed to Christ
+as the person who acts. One natural will remains OPPOSED because
+the council’s count of exactly two rules out exactly one of the
+same kind. One personal will stays OPEN. Although the selected
 clauses identify one acting subject, neither the personal count
 nor its denial follows from these premises and rules.
 

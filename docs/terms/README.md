@@ -1,24 +1,22 @@
 # When does a phrase need a definition?
 
 Does Leo’s account of the crucifixion support the claim that
-“God suffered”? Both readings in the [language guide](../language.md#what-a-document-can-settle)
-name the Word, the Son of God, as the one who suffered. The answer
-depends on which nature we mean, human or divine.
+“God suffered”? The [comparison of Cyril and Leo](../language.md#what-a-document-can-settle)
+distinguishes two readings of the phrase. Both name the Word, the
+Son of God, as the one who suffered. They differ over the nature
+in which he suffered, human or divine.
 
-**Look up the predicate, then the names.** In the [vocabulary](../../casaubon/corpus.py#L12-L50),
-the entry for `suffered` under `PREDS` gives the kinds of terms
-(*sorts*) its arguments require, in order. The first argument names
-the sufferer (`Person`), and the second names the nature (`Nature`).
-In `SORTS`, the list for `Person` includes `word`. The list for
-`Nature` gives us two choices, `human` and `divine`.
+In the [vocabulary](../../casaubon/corpus.py#L12-L50), look up the
+predicate `suffered` in `PREDS`. Its entry gives the required kinds
+of terms (*sorts*) in order. The first argument names the sufferer
+(`Person`), the second the nature (`Nature`). In `SORTS`, we find `word`
+under `Person` and both `human` and `divine` under `Nature`.
 
 To ask whether the Word suffered in the flesh, speaker A can write
 `A ? suffered(word,human)` directly. The command `A read suffering flesh`
 lets A ask the same question in English with `A ? God suffered`.
 Here `flesh` names the reading and `human` fills the second place
-in the claim. Switching the reading to `divinity` makes the same
-English words ask about `suffered(word,divine)`. Neither choice
-adds a premise.
+in the claim. Choosing a reading adds no premise.
 
 In this [dialogue](../dialogues/README.md#a-first-session), A starts
 with Leo’s passage alone, no local claims, and no reading. Each `?`
@@ -34,10 +32,10 @@ A read suffering divinity
 A ? God suffered           # OPEN
 ```
 
-The first question is `AMBIGUOUS` because A has yet to choose between
-the two natures. The second specifies `human`, but it is `ILL-TYPED`.
+A can resolve `AMBIGUOUS` by choosing a reading. Why is the second
+question `ILL-TYPED` even though A has specified `human`?
 In `suffered(icon,human)`, [the parser](../../casaubon/terms.py) stops
-at the first name. The `SortError` fields below tell us which entry
+at the first argument. The `SortError` fields tell us which entry
 to look up in `PREDS` (`head`), which argument to check (`position`),
 and where to look in `SORTS` for a suitable name (`expected`).
 
@@ -45,30 +43,27 @@ and where to look in `SORTS` for a suitable name (`expected`).
 | --- | --- | --- | --- |
 | `code='wrong_sort'` | `head='suffered'`, `position=1` | `expected='Person'`, `actual='Image'` | `value='icon'` |
 
-The parser recognizes `icon` as an `Image`, so it offers no spelling
-hint for this mismatch. In `represents(icon,word)`, the image comes
-first because we are asking whether it depicts the Word.
-If we mean to ask whether the Word suffered in the flesh, we need
-`suffered(word,human)`. Replacing `icon` with `word` changes the subject.
+The name `icon` fits the first place in `represents(icon,word)`,
+where we ask whether the image depicts the Word. Replacing `icon`
+with `word` in the question about suffering changes the subject.
+The parser offers no spelling hint for a name of the wrong sort.
 
 For `suffered(wrod,human)`, the name is unknown. A spelling suggestion
 offers `word` for review.
 
 ## What does Leo’s fragment settle?
 
-Only the last two questions in the dialogue reach the evidence.
-For *Letter 28 to Flavian*, V, opening paragraph (`Leo28`), the
+Only the last two questions reach the evidence. For *Letter 28 to
+Flavian*, V, opening paragraph (`Leo28`), the
 [editorial mapping](../../sources/04-ephesus/case.json#L61-L69)
 takes “in His weak human nature” to locate the crucifixion and grants
 only `crucified(word,human)`. The [`cross` rule](../../casaubon/corpus.py#L72-L73)
-infers suffering from crucifixion and keeps both arguments in place.
-Its conclusion, `suffered(word,human)`, is exactly the claim A asks
-about on the `flesh` reading. That is why A gets `SUPPORTED`.
+keeps both arguments when it infers `suffered(word,human)` from
+the crucifixion. That gives A `SUPPORTED` on the `flesh` reading.
 
-When A switches to `divinity`, the second argument in the question
-changes to `divine`. The conclusion from the cross still has `human`
-in that place. A gets `OPEN` because neither `suffered(word,divine)`
-nor its denial follows from this fragment and the rules.
+Choosing `divinity` changes the question to `suffered(word,divine)`.
+The grant and the rule stay the same. Neither this claim nor its
+denial follows from the fragment and the rules, so A gets `OPEN`.
 
 The [source note](../../sources/04-ephesus/README.md#god-suffered)
 considers a stronger reading of Leo’s contrast. If it excludes divine
@@ -83,9 +78,6 @@ omits `Leo28`, so its certificates do not cover this example.
 
 ## Typed claim diagnostics
 
-The Python examples and checks run from the repository root with
-Python 3.10 or newer and the standard library.
-
 [`parse_claim`](../../casaubon/terms.py) reads a string such as
 `!suffered(word, human)`. Applying `str` to the result gives the
 standard (canonical) spelling `!suffered(word,human)`. For a predicate
@@ -96,7 +88,7 @@ consequences. The [certificate generator](../../casaubon/certify.py)
 checks canonical inputs with its own parser.
 
 **Which error comes first?** The parser checks the input type, outer
-syntax, predicate and number of arguments (arity) in that order.
+syntax, predicate, and number of arguments (arity) in that order.
 So `suffered(icon)` reports a missing second argument before checking
 `icon`. With the right number of places, it checks each name and its
 sort from left to right. The empty place in `born(word,,icon)` counts
@@ -136,9 +128,13 @@ original object remains available in `value`. Rendering it again can fail.
 
 ### Suggest spellings without changing a claim
 
-In the [case 07](../../sources/07-wills/dialogue.txt) question about
-one natural will, `counnt` needs a predicate name. For `onee` the
-parser already knows that `count` requires a `Number` in place 2.
+In [case 07](../../sources/07-wills/dialogue.txt), A asks about one
+natural will. Suppose we mistype the formula `count(naturalwills,one)`.
+For `counnt` the parser needs a predicate name. For `onee` it already
+knows that `count` requires a `Number` in place 2.
+
+Run the examples and checks from the repository root. They need
+only Python 3.10 or newer and its standard library.
 
 ```python
 from casaubon.terms import SortError, parse_claim
@@ -166,11 +162,11 @@ required sort in `SORTS` at the time of the request. An isolated
 The search accepts strings and instances of `str` subclasses.
 It skips other objects before lookup, even if they advertise
 `__class__ = str` or compare equal to a registered name. Empty names,
-known names of the wrong sort and other error codes yield no hints.
+known names of the wrong sort, and other error codes yield no hints.
 
-Matches cost one or two single-character insertions, deletions or
+Matches cost one or two single-character insertions, deletions, or
 substitutions. The search respects case, skips length differences
-above two and ranks by cost, then alphabetically. Swapping adjacent distinct
+above two, and ranks by cost, then alphabetically. Swapping adjacent distinct
 letters costs two edits.
 
 `limit` caps the tuple of names and defaults to 3. It accepts
@@ -244,7 +240,7 @@ yields the denial marked by `!` in the second line.
 With `{1: "personalwills"}` we count the will of the person who acts.
 One personal will remains `OPEN` in the council fragment, whereas
 the Cairo agreement (`2014`) grants it directly in §8. `GroundAtoms`
-lists questions without choosing a reading, supplying grants or
+lists questions without choosing a reading, supplying grants, or
 checking proofs.
 
 **Choosing names.** `bindings` maps positions starting at one to exact
@@ -294,7 +290,7 @@ with patch.dict(SORTS, Person=tuple(selection)):
 ```
 
 **Changing a domain.** A runtime selection in `SORTS` may reorder,
-repeat or omit names, even all of them. `GroundAtoms` copies each
+repeat, or omit names, even all of them. `GroundAtoms` copies each
 domain at construction and checks every entry against `TERM_SORT`
 for the declared sort, even at `limit=0`. A binding cannot hide an
 invalid entry. Appending `"four"` to `Number` alone makes
@@ -308,11 +304,11 @@ a complete page of one question, just as with `bindings={1: "intellect"}`.
 **Invalid filters.** Construction checks filters even for zero results.
 A bound name must be a string or an instance of a `str` subclass.
 An object of another type that hashes and compares like `"word"`
-fails before lookup with `unknown_term`, `expected="str"` and no hints.
+fails before lookup with `unknown_term`, `expected="str"`, and no hints.
 
-`SortError` identifies unknown predicates, unknown terms, wrong sorts
+`SortError` identifies unknown predicates, unknown terms, wrong sorts,
 and invalid positions. For code `position`, `expected` gives the arity
-and `actual` the supplied index. Invalid limits, binding containers or
+and `actual` the supplied index. Invalid limits, binding containers, or
 sign selections raise `ValueError`.
 
 ### Offline checks

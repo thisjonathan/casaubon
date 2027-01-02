@@ -361,13 +361,13 @@ incompatible decisions about the same premise.
 
 ### When do local ties combine?
 
-At the council we tried to combine two ties in one fragment.
-Return now to the reader who must choose witnesses in advance.
-For **one pair of claims**, what would defeat the reader’s choice?
-An editor would have to find a single permitted reading of the
-collection on which the claims tie at every selected witness.
-The verdicts can differ from one witness to the next. What matters
-is whether the decisions that produce the ties can coexist.
+When we chose witnesses in advance, only the grants at Constantinople
+II were in doubt. Suppose the editor can vary the grants at several
+witnesses. To defeat our choice of witnesses for **one pair of
+claims**, the editor must make the claims tie at every selected
+witness under a single permitted reading of the collection. The
+verdicts can differ from one witness to the next. Can the editor
+make the decisions that produce those ties independently?
 
 Consider the claims that there is one principle of the Holy Spirit
 and that Father and Son together are the Spirit’s origin. Augustine
@@ -502,10 +502,12 @@ or certificate.
 
 ## Which local choices extend?
 
-When choices are independent we can put local answers together
-by [`Independent.combine`](../../agda/Observations.agda). Once
-an editor links decisions across texts, we need to know which
-local choices can be part of a complete reading.
+With independent choices we can preserve both verdicts on the human
+mind, OPEN for Cyril and SUPPORTED for Chalcedon. This is the same
+step as in [`Independent.combine`](../../agda/Observations.agda).
+If the editor must grant the mind in both passages or in neither,
+we can still preserve **either** verdict on its own. How can we tell
+when a choice that works for one passage extends to the whole collection?
 
 In the [procession example](theory.md#an-obstruction-that-every-pair-misses)
 we keep just one count from each passage. The Quicumque names two
@@ -539,17 +541,19 @@ two verdicts. Then we add tables for the editor’s conditions on
 which choices may coexist. We compare choices across tables while
 keeping the evidence for each verdict in its own passage.
 
-The key assumption is that whenever two tables mention the same
-variable, every table on the path between them mentions it too.
-Otherwise we could change a count along the way without any two
-neighbouring tables disagreeing.
-
 Think of a tree as a network with exactly one path between any
 two points. Each point, or vertex $i$, of our finite nonempty
 tree carries a finite table $R_i$. Its columns name the variables
 in its scope $X_i$. A row assigns a value to each of these variables
 and no others. A variable keeps its meaning and range of values
 wherever it recurs.
+
+In our line of three tables, the number of principles occurs at
+Augustine’s end and in the middle, and the number of contributors
+occurs in the middle and at the creed’s end. In a larger tree we
+likewise require every table on the path between two occurrences
+of a variable to mention it too. Otherwise a count could change
+along the way without any two neighbouring tables disagreeing.
 
 A complete assignment gives a value to every variable in the tree.
 To check it against a table, read just the columns of that table.
@@ -619,13 +623,19 @@ give $a=b=c$, contradicting $a\ne c$.
 
 ### Which choice would change the Latin comparison?
 
-Return to the two Latin passages, keeping the path of three tables
-but changing the middle condition. Instead of equating counts, we
-ask whether the editor must make the same decision about joint
-origin. The [catalog excerpts](../../sources/catalog.json#L221-L253)
-and [case notes](../../sources/13-procession/README.md) show why
-the two decisions might differ. The linked editions were not
-consulted.
+In the Latin example we asked whether two contributors could count
+as one principle. Now we hold the evidence for the count fixed.
+When does the claim that there is one principle of the Spirit receive
+the same verdict as the claim that Father and Son together are the
+Spirit’s origin?
+
+To recover a tie at each passage, we need to know whether the editor
+can grant **joint origin** in one and withhold it in the other.
+We record each decision as 1 for granting and 0 for withholding. The
+[catalog excerpts](../../sources/catalog.json#L221-L253) and
+[case notes](../../sources/13-procession/README.md) show why an
+editor might decide differently in the two passages. The linked
+editions were not consulted.
 
 * In [Augustine5, *De Trinitate* V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm),
   *relative ad Spiritum Sanctum unum principium* fixes one principle
@@ -641,14 +651,17 @@ consulted.
   *nec creatus*, and neither supplies a count. The creed’s authorship
   remains open.
 
-To recover the ties in the [earlier comparison](theory.md#when-a-convention-must-travel-between-texts),
-keep just $a=1$ for Augustine and $q=0$ for the creed. These are
-the registered readings. One principle and joint origin are both
-SUPPORTED in Augustine and both OPEN in the creed. Equating the
-digits would bind a decision about unnamed participants to a
-decision about two explicit names.
+Only $a=1$ gives Augustine two SUPPORTED answers, and only $q=0$
+gives the creed two OPEN answers. Each end table therefore contains
+just the registered reading. The middle table records
+[which combinations the editor permits](theory.md#when-a-convention-must-travel-between-texts).
+Each variable occurs in the middle and at its own end, so the
+projection theorem applies.
 
-Suppose the middle table on $aq$ allows only 00 and 11. The row
+Suppose the editor must grant joint origin in both passages or
+withhold it in both. This binds a decision about supplying names
+from context to a decision about how to read two explicit names.
+The middle table on $aq$ then allows only 00 and 11. The row
 11 fits Augustine but fails at the creed, while 00 fits the creed
 but fails at Augustine. The first round empties the middle table
 and the second empties the ends, leaving `{} — {} — {}`. Admitting
@@ -661,11 +674,12 @@ one principle with two contributors. Neither the equation of counts
 nor the uniform reading of joint origin belongs to the registered
 rules. We attribute neither convention to the authors.
 
-Even **without** requiring ties, uniformity has a cost. Keep the
-creed’s distributive reading and we must now take Augustine’s
-numeral alone. We lose the premise for `jointson`. Allowing 10
-restores it, while the creed supplies the Son’s participation
-directly either way.
+Even **without** requiring ties, uniformity affects whom we can
+cite for the Son’s participation. If we keep the creed’s distributive
+reading, a uniform policy obliges us to withhold joint origin in
+Augustine too. His numeral alone cannot supply the premise for
+`jointson`. Allowing 10 restores that premise, while the creed
+supplies the Son’s participation directly either way.
 
 In this hypothetical exchange A starts without documents, grants
 or readings. We expect OPEN on procession from the Son until A

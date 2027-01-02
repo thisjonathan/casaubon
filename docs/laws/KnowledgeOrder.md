@@ -2,11 +2,13 @@
 
 At the close of his second letter to Nestorius, Cyril of Alexandria
 denies that the Word’s divinity took its beginning from Mary. How,
-then, can he call her *Theotokos*, Mother of God? Our reading of the
-wider letter turns on whom she bore. Cyril attributes
-a human birth to Mary’s child, identifies the child with the Word,
-the Son of God, and affirms that the Word is God. He can therefore
-call Mary the mother of God without making her the source of divinity.
+then, can he call her *Theotokos*, Mother of God? The indexed excerpt
+gives us the denial. To reconstruct the argument for the title, we
+draw on the local account of the wider letter. On that reading,
+Cyril attributes a human birth to Mary’s child, identifies the child
+with the Word, the Son of God, and affirms that the Word is God.
+He can therefore call Mary the mother of God without making her
+the source of divinity.
 
 Suppose a reader accepts all three premises and, for the sake of
 argument, denies the title. Has the reader found a flaw in Cyril’s
@@ -24,11 +26,12 @@ the affirmation. A change to **OPPOSED** would cost us the affirmation.
 Neither one-sided verdict includes the other. Both stand above **OPEN**,
 where neither sign follows from the selected premises and rules.
 
-To see why adding premises under fixed rules preserves each sign,
-we first trace a single argument. The dispute over Christ’s will then
+We first trace Cyril’s argument to see why adding a premise under
+fixed rules preserves each step. The dispute over Christ’s will then
 shows how easily we can change the question while keeping its wording.
-When we come to compare letters, we will need to distinguish agreement
-on a conclusion from agreement on the premises that establish it.
+When two readers agree that the Word suffered, we ask what each can
+prove and whether they could make the same argument. To answer that
+last question we trace the proofs back to the books each reader needs.
 
 Call each document or local assumption available to a reader a *grant*.
 One document can supply several premises. In
@@ -158,11 +161,14 @@ No evidence has gone missing. The speakers are counting different things.
 B alone adds [Cairo §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5)
 (`2014`), which repeats the natural count and gives the acting subject
 one personal will. The linked editions were not consulted.
-Only B’s two questions hold the reading fixed as the evidence grows.
-The change from **OPEN** to **SUPPORTED** respects the knowledge order,
-yet adding Cairo is not *conservative* over the whole registered
-language. A conservative addition would leave every old answer intact,
-and B could already ask about the personal count.
+
+Between B’s two questions the reading and the rules stay fixed.
+The personal count is a new premise. No rule lets B infer it from
+the council’s count of natural wills. The change from **OPEN**
+to **SUPPORTED** respects the knowledge order, yet
+adding Cairo is not *conservative* over the whole registered language.
+A conservative addition would leave every old answer intact, and B
+could already ask about the personal count.
 
 ### Could an objection reverse B’s answer?
 
@@ -212,20 +218,23 @@ questions on the nine that pass. Ordered answers alone cannot show
 that readers retained their grants. The two documents alone cannot
 realize all nine pairs either, since neither supplies the objection.
 
-Cairo answered a question B could already ask. What if counting
-personal wills required a new vocabulary?
-
 ### Which rules can reach the old language?
 
-In the hypothetical `Wills` example, `count(axis, number)` records
-what we count and how many. At first we can count only natural wills.
-The grant of two lets us deny one. The extension keeps the natural
-axis and both numbers. It adds a personal axis on which the grant
-of one lets us deny two.
+Suppose the original language let us count only natural wills.
+B’s question would then be new. Would adding a way to count
+personal wills change **A’s** answer about natural wills?
 
-[Grant inclusion](../../agda/KnowledgeOrder.agda) tells us why the old
-denial survives under fixed rules. To keep **OPPOSED** when we add
-terms and rules, we must also exclude a new proof of one natural will.
+In the hypothetical `Wills` example, `count(axis, number)` records
+what we count and how many. We begin with a grant of two natural
+wills and a rule that lets us deny one on that evidence. We keep
+the natural axis, both numbers, the grant, and the rule. We then add
+a personal axis, a grant of one personal will, and a rule that lets
+us deny two personal wills on that ground.
+
+[Grant inclusion](../../agda/KnowledgeOrder.agda) tells us why proofs
+survive when only the grants grow. Here we can still derive the old
+denial because we kept the rule as well as its premise. To keep
+**OPPOSED** we must also exclude a new proof of one natural will.
 One way would be to translate the entire extension back, fixing old
 terms on the round trip ([Ground.Retract](Fourfold.md#what-has-to-move-with-a-term)).
 But the personal axis would have to map back to natural. Keeping the
@@ -270,10 +279,11 @@ each use of that grant can be replaced by its original proof.
 
 ### Where would a rival reading enter?
 
-Even a rule that uses **both** counts to deny one natural will passes
-the test. Its second premise, two natural wills, already suffices
-under the old rule. We recover the denial without translating the
-personal count, and the answer remains **OPPOSED**.
+Suppose we also allow a rule that uses **both** counts to deny one
+natural will. It passes the test because its second premise, two
+natural wills, already suffices under the old rule. We recover the
+denial without translating the personal count, and the answer
+remains **OPPOSED**.
 
 A rival interpretation might let the unity of personal willing in §8
 settle the number of natural faculties. Adding just the hypothetical
@@ -452,10 +462,12 @@ A - suffered(word,divine)
 A ? suffered(word,divine)
 ```
 
-Neither before nor after A’s move can we derive the affirmation.
-Yet the answer changes from **OPEN** to **OPPOSED** because the
-denial, itself **OPEN** before commitment, becomes available.
-Deleting the commitment leaves both questions **OPEN** in this fragment.
+Before A commits, even the proposed denial receives **OPEN**.
+Once A grants it, the denial has a proof. To certify **OPPOSED**
+we still have to rule out the affirmation with the new grant in
+place. Neither the letter nor the objection affirms divine suffering,
+and no rule concludes it. Deleting the commitment leaves both
+questions **OPEN** in this fragment.
 
 ### What must a caller supply?
 
@@ -475,9 +487,6 @@ of s. A function `Derive Γ s → ⊥` rules out that proof.
 | no | no | `unsettled` (OPEN) |
 | yes | yes | `both` |
 
-Leo’s example turns on the two middle rows. Even after ruling out
-the affirmation we still need to settle the second column.
-
 `VerdictDecisions.toCertificate` retains the witnesses for both columns,
 and `VerdictDecisions.fromCertificate` recovers both decisions.
 For any such pair and any certificate for the same Γ and s,
@@ -487,7 +496,9 @@ with no claim that the proof terms are equal.
 
 ### Could one decision always suffice?
 
-The Agda example `Trial P` isolates A’s move by omitting **all** books.
+For A’s question about divine suffering, the first column stays
+at no while the second changes from no to yes. The Agda example
+`Trial P` isolates A’s move by omitting **all** books.
 Its only grant is the local denial, available exactly given a term of
 an arbitrary `P : Set`. The affirmation is impossible (`noAffirmation`).
 Every proof of the denial must use the grant, since the four possible
@@ -779,10 +790,14 @@ lower bound in the knowledge order.
 | `VerdictMeet.swap-meet` | `swap (meet v w) ≡ meet (swap v) (swap w)` |
 
 Reversing the question exchanges the signs and preserves both inclusions.
-Applying the exchange twice gives the converse bound. For certificates
-of the same question in Γ, Δ and Ω with verdicts v, w and u,
-`VerdictMeet.common-bound` uses inclusions Ω into Γ and Ω into Δ to
-obtain `u ⊑ meet v w` by monotonicity and greatestness.
+Applying the exchange twice gives the converse bound.
+
+How does this comparison bear on what C can prove? Suppose C’s
+grants Ω are available to A in Γ and to B in Δ. Let v, w, and u
+be certified answers to the same signed question in Γ, Δ, and Ω,
+respectively. Every proof C can give travels to **each** reader,
+so u is a lower bound for v and w. Since the meet is the greatest lower bound,
+`VerdictMeet.common-bound` gives `u ⊑ meet v w`.
 
 In `VerdictMeet.Passion`, `direct` and `inferred` certify the two singleton
 book contexts. Their meet reduces to `supported`. A grant in `Common`
@@ -796,10 +811,16 @@ candidate lower bounds for each of the 16 ordered verdict pairs.
 
 ### Can both signs survive comparison?
 
-Suppose each reader objects to the attribution of human suffering while
-keeping the selected letter. The objections in this hypothetical trial
-belong to the readers. Gregory’s mapped denial concerns **divinity**.
-Neither letter supplies the denial below.
+A and B agree that the Word suffered in his humanity, though C
+cannot establish it from their common grants. Could the readers
+share grounds for **denying** the very claim they affirm?
+Neither letter supplies that denial. Gregory’s mapped denial
+concerns **divinity**.
+
+Suppose both readers grant the denial for the sake of argument.
+Each keeps the selected letter, so each can still prove the
+affirmation. If we heard only the pooled answer, could we tell
+that **both** readers had objected?
 
 ```text
 use none
@@ -812,9 +833,11 @@ B ? suffered(word,human)
 A&B ? suffered(word,human)
 ```
 
-Each denial is **OPPOSED** before commitment. Can we tell from the
-pool whether both readers objected? In each row we start without
-grants or readings, keep both book selections, and vary the objections.
+Each denial is **OPPOSED** before commitment. In each row we start
+without grants or readings, keep both book selections, and vary the
+objections. The comparison takes the meet of A’s and B’s answers.
+In the next column we calculate what C could prove from their
+common grants. Only A and B speak in this exchange.
 
 | Local objections | A | B | Comparison | Common grants closed | Pool |
 | --- | --- | --- | --- | --- | --- |
@@ -823,12 +846,13 @@ grants or readings, keep both book selections, and vary the objections.
 | Delete B’s | BOTH | SUPPORTED | SUPPORTED | OPEN | BOTH |
 
 One objection suffices for the pool, but it takes **two** to make
-the denial common. The affirmation stays common even when the readers
-share no grants. Each can still prove the event from a different letter.
+the denial common. Even then C can repeat only the denial. Each
+reader’s proof of the event still depends on a letter C lacks.
 
-For arbitrary grant predicates Γ and Δ, the only inputs beyond a fixed
-signed question s and verdicts v and w are `Status Γ s v` and
-`Status Δ s w`. Each row gives implications in both directions.
+For arbitrary grant predicates Γ and Δ, fix a signed question s
+and verdicts v and w. Given `Status Γ s v` and `Status Δ s w`,
+a sign in the meet is equivalent to a pair of proofs, one from
+each reader’s grants.
 
 | Theorem | Sign present | Independent evidence |
 | --- | --- | --- |
@@ -842,7 +866,7 @@ row. In `VerdictMeet.Passion`, `shared-event` recovers the different
 event proofs and `shared-objection` turns the local denials into the
 second shared sign. Neither requires identical grounds.
 
-Which grants do the readers share when both object?
+Why can C recover only the denial?
 `VerdictMeet.Passion.CommonChallenge` requires the same grant in
 `Challenged Gregory` and `Challenged Leo`. The book keys differ,
 leaving only the readers’ denial (`VerdictMeet.Passion.only-objection`).
@@ -1005,9 +1029,10 @@ Gregory’s adjectives to the reader.
 
 ## How many books does a proof need?
 
-[Cyril’s Anathema 12](#can-different-books-grant-the-same-event-directly)
-gives two proofs of suffering. How many independent grounds does that
-leave a reader? Withdrawing the book defeats both proofs at once.
+How many independent grounds for suffering do we have in
+[Cyril’s Anathema 12](#can-different-books-grant-the-same-event-directly)?
+We can cite the event directly or infer it from crucifixion. If we
+count books, withdrawing Cyril’s book defeats both proofs at once.
 If we can withdraw its claims separately, either suffering or
 crucifixion alone suffices. Each then forms a *minimal support*, a
 collection of grants from which we can remove nothing and still prove
@@ -1021,10 +1046,15 @@ containing the leaf set of some finite derivation**. Thus their
 inclusion-minimal elements coincide with the inclusion-minimal realized
 leaf sets. Several incomparable minima may exist.
 
-`transport` lets us replay an argument with more grants. To see how
-few it needs, the [one-step model theorem](#from-one-step-to-all-consequences)
-lets us collect the starting points, or *leaves*, of the proof. In
-the model `collect`, a local assumption contributes its signed grant
+`transport` carries proofs from fewer grants to more. How can we
+use it when we want to **remove** books? We first build a proof
+using only the grants cited at the leaves of the original proof.
+From there we can go forward again to any collection that retains
+those grants.
+
+We apply the [one-step model theorem](#from-one-step-to-all-consequences)
+to a model that records the leaves along with the proof they support.
+In the model `collect`, a local assumption contributes its signed grant
 and a documentary clause its book key. A rule joins the premise trees
 and transports their proofs into the union. The tree records repeated
 uses of a grant, but the grants available by membership are the same
@@ -1149,9 +1179,11 @@ would wrongly certify the pair as minimal for that observation.
 ### Which support survives a single pass?
 
 In the mixed proof, withdrawing `431` first leaves Chalcedon without
-a premise for the child’s suffering. We need never retry that failed
-deletion. Any proof available after both withdrawals would have worked
-at the first attempt by transport (`staysFailed`). In either order only
+a premise for the child’s suffering. We need never retry that
+failed deletion. If we could prove the event without either book,
+transport would give us a proof with Chalcedon alone, the very
+possibility we just ruled out (`staysFailed`). We can safely drop
+Chalcedon because Cyril’s letter supplies both premises. In either order only
 `431` survives.
 
 Where `rebuild` and `exhausts` characterize a minimal support, `Deletion`

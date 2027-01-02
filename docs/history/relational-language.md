@@ -5,16 +5,20 @@ about his child, but we know he has one. For Gregory of
 Nazianzus, to call God Father is already to bring the Son to mind.
 But how much have we learned about the Son?
 
-In one sentence Gregory denies that “Father” names what God is,
-his essence. In the next he says the names Father and Son signify
-sameness of nature. How can a name that tells us whose father
-someone is also tell us what the two have in common?
+Gregory invites us to think of our own families. When we call
+two people father and son, we say how each stands to the other.
+For Gregory their kinship also tells us what the two have in
+common. A human father begets a human child.
 
-Gregory finds an answer in the way we speak of our own families.
-To see how much of his argument depends on that analogy, we can
-compare him with Eusebius of Caesarea. Eusebius too insists that
-God truly is a father. Could we cite both writers for the claim
-that the Son shares the Father’s essence?
+How far does the analogy carry us when we speak of God? In one
+sentence Gregory denies that “Father” names what God is, his
+essence. In the next he says the names Father and Son signify
+sameness of nature.
+
+Eusebius of Caesarea also insists that God truly is a father.
+Could we cite both writers for the claim that the Son shares
+the Father’s essence? Much depends on whether Eusebius draws
+the same inference from kinship.
 
 ## The third answer
 
@@ -26,18 +30,17 @@ divine essence, they assume that the Father has already claimed it
 for himself. That would leave the Son with a different essence.
 If “Father” names an activity, they can ask what that activity
 produces. On their account the Son would be something the Father
-made.
+made. How, they ask, could what he made be the same as its maker?
 
 Gregory replies *οὔτε οὐσίας ὄνομα ὁ πατήρ* (“Father is no name of
 essence”) and rejects activity too. His third answer, *σχέσεως*
-(“of relation”), still goes with “name.” It tells us how the Father
-stands to the Son and, in turn, the Son to the Father. Yet a maker
-also stands in a relation to what he makes. What difference does
-it make that the relation here is one of kinship?
+(“of relation”), still goes with “name.” The title tells us how
+the Father stands to the Son and, in turn, the Son to the Father.
+Yet a maker also stands in a relation to what he makes. What
+difference does it make that the relation here is one of kinship?
 
-A human father begets a human child. Gregory appeals to the way
-we speak of that kinship in our own families. Among us,
-he says, *αἱ κλήσεις αὗται* (“these appellations”) make genuine
+Gregory’s next sentence turns on the two names together. Among
+us, he says, *αἱ κλήσεις αὗται* (“these appellations”) make genuine
 kinship known. The same plural subject carries over to the divine
 case, where the names *ὁμοφυίαν σημαίνουσιν* (“signify sameness
 of nature”) between the one who begets and the one begotten.
@@ -70,10 +73,12 @@ clause, *ὁ υἱὸς ἀληθῶς υἱός* (“the Son truly Son”).
 Eusebius’s singular “designation” corresponds to Gregory’s plural
 “appellations.” Both words pick out titles, whereas Gregory’s
 “of relation” explains what a title signifies. For Eusebius the
-test here is whether there really is a Son. A few lines later
-he objects to an account that makes Father and Son one. Does
-he think that even to say they share a substance would deprive
-the Father of a real Son?
+test here is whether there really is a Son.
+
+A few lines later Eusebius objects to an account that makes
+Father and Son one. If the two names belong to the same person,
+the Father would be his own Son. Would Eusebius raise the same
+objection if we said only that Father and Son share a substance?
 
 In [*Against Marcellus* 1.1.17](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L197-L198)
 Eusebius asks what would follow if *ἐπισκόπων τις* (“some bishop”)
@@ -84,14 +89,14 @@ the bishop’s position, Father and Son bear
 The bishop is hypothetical. We have no direct confession by
 [Marcellus](../studies/11-counterpositions.md#does-marcellus-supply-collapses-premise) here.
 
-We might take Eusebius’s objection to mean that he denies
-that Father and Son are one in substance. But the same word
+We might hear in Eusebius’s objection a denial that Father
+and Son are one in substance. But the same word
 “one” covers subsistence as well. Later in the section
 Eusebius warns against taking the Father for the Son or the Son
 for the Father. If being one in subsistence here means being
 the same person, that warning gives him reason enough to reject
-the combination. He could reject it on those grounds even if
-he had no objection to unity of substance on its own.
+the combination, even if he had no objection to unity of
+substance on its own.
 
 ## What would settle the question?
 
@@ -105,11 +110,14 @@ counterexample to the inference that distinct persons must differ
 in substance. It tells us nothing about whether Eusebius would
 have accepted the letter.
 
-How far can we get without the letter? In 1.1.17 Eusebius
-also says that the Father begot the Son. Suppose
-we grant this and take his warning to distinguish two persons.
-We can now ask whether the Son (`word`) shares the Father’s
-essence, `sameessence(word,father)`.
+To see how far Eusebius’s own words take us, we can set the
+letter aside. In 1.1.17 Eusebius also says that the Father begot
+the Son. If we grant this and take his warning to distinguish
+two persons, does it follow that the Son shares the Father’s
+essence, or that he does not?
+
+In Casaubon we write `word` for the Son and `sameessence(word,father)`
+for the claim that he shares the Father’s essence.
 As in the [argument about isolated claims](../studies/01-nicaea.md#how-much-does-each-frame-supply),
 neither the claim nor its denial figures in Casaubon’s
 [rules](../../casaubon/corpus.py#L65-L101). Since our two premises
@@ -121,12 +129,14 @@ the answer becomes `OPPOSED`.
 What warrants an affirmation in Gregory’s case? A human father
 and child might illustrate only likeness in kind. If we keep
 the same two premises and take only that much from the family
-analogy, the answer remains `OPEN`. But at the end of §16 Gregory
-returns to the second answer his opponents offered him. They had
-counted on his agreeing that what a maker produces could hardly
-be the same as its maker. Gregory grants for the sake of argument
-that “Father” names an activity. The very thing that activity
-would produce, he replies, is
+analogy, the answer remains `OPEN`.
+
+At the end of §16 Gregory returns to the second answer his
+opponents offered him. He grants for the sake of argument that
+“Father” names an activity. His opponents had counted on his
+agreeing that what a maker produces could hardly be the same as
+its maker. Yet the very thing that activity would produce,
+Gregory replies, is
 *τὸ ὁμοούσιον* (“what is of the same substance”).
 
 Even on his opponents’ terms, then, Gregory insists on sameness
@@ -137,18 +147,19 @@ identity remains `OPPOSED`.
 
 We can cite both writers for the claim that to call God Father
 is to speak of a true Son. Gregory also tells us what he believes
-the Son shares with the Father. To cite Eusebius alongside him
-on that point, we would need to hear him speak of unity of
-substance apart from the claim that Father and Son are one in
-subsistence.
+the Son shares with the Father. To establish either agreement
+or disagreement with Gregory on that point, we would need to
+hear Eusebius speak of unity of substance apart from the claim
+that Father and Son are one in subsistence.
 
 ## Reading offline
 
 The first three commands reopen the passages from the repository
 root. The last starts a hypothetical trial with no documents, prior
 commitments, or assigned readings. Neither reader key supplies a grant.
-The final addition tests the stronger reading independently of
-whether the first two concessions warrant it.
+After the first question, R adds shared essence as a premise.
+The last two questions show what follows if we accept that reading,
+leaving us to judge whether the first two concessions warrant it.
 
 ```sh
 python3.12 -B -m casaubon.patristics oration-29 16

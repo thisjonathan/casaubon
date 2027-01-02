@@ -3,31 +3,34 @@
 Who has ever prayed to the Spirit? Gregory of Nazianzus voices an
 objection in [Oration 31 §12](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1065-L1078)
 and answers it by considering what it means to pray *through* the Spirit.
-In [John 15:26](../../sources/_texts/john-wh.txt#L681)
-Jesus promises that the Spirit will bear witness “about me”. How did
-that “me” find its way into a discussion of prayer?
+A search for echoes of [John 15:26](../../sources/_texts/john-wh.txt#L681)
+leads us to this exchange. In that verse Jesus promises that the
+Spirit will bear witness “about me”.
+
+The search looks for at least three distinct words from the verse
+anywhere in a section, including its notes. Even after we set aside
+common words, §12 supplies *πνεῦμα* (Spirit), *περί* (about), and
+*ἐμοῦ* (me). How did that “me” find its way into a discussion of prayer?
 
 In John, *περί* and *ἐμοῦ* stand side by side. In §12 Gregory uses
 *περί* when he promises to discuss what is unwritten. To find *ἐμοῦ*
 we have to turn to [note 17](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L1164-L1165),
 counting the notes in §12 in the order they appear in the XML.
-Mason directs us back to [§4](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L388-L390),
+The editor, Arthur James Mason, directs us back to [§4](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L388-L390),
 where Gregory considers what it would mean to rank the Spirit “with me”.
-Mason’s cross-reference gives us no reason to think Gregory quotes
-Jesus’ promise in §12.
+Gregory is speaking of himself. Mason’s cross-reference gives us
+no reason to think Gregory quotes Jesus’ promise in §12.
 
-Yet §12 turns up if we look for at least three distinct words from
-the verse anywhere in a section, including its notes. Once we set
-aside common words, Gregory’s text supplies *περί* and *πνεῦμα*.
-The notes repeat *πνεῦμα*, which we count only once, and add
-*ἐμοῦ*. Each part supplies two words and together they supply three.
-Searching the notes alone would miss the editor’s part in this match.
+Gregory’s text supplies *περί* and *πνεῦμα*. The notes repeat
+*πνεῦμα* and add *ἐμοῦ*. Each part supplies two distinct words,
+and only together do they supply three. Searching the notes alone
+would miss the editor’s part in this match.
 
-How often does a match depend on combining the two? We can see
-how much turns on where we put a note and how we spell a word
-by following a second apparent echo, this time of John 1:1. Then
-we can ask whether requiring more words would help us pick out
-a passage where Gregory expressly cites the Gospel.
+How often does a match depend on combining the two? A second apparent
+echo, this time of John 1:1, will show how much the answer depends
+on where we put a note and how we spell a word. Then we can ask
+whether requiring more words would help us pick out a passage
+where Gregory expressly cites the Gospel.
 
 ## What counts as a match?
 
@@ -46,52 +49,61 @@ We call the paragraph prose together with any marked
 quotations (`q` or `quote`) the **reading**. We exclude headings and
 count notes inside or beside paragraphs wherever the XML places
 them, even if they explain an earlier section. These boundaries
-record markup, leaving authorship open. Words can occur in any order
-and at any distance within the section.
+record markup, leaving authorship open.
 
-In the baseline search we omit common words and drop the iota
-subscript. Removing the notes then costs us three matches for John
-15:26 and eight for John 1:1. Of these eleven verse–section pairs,
-two involve *Oration* 31 §5, which drops out for both verses.
-**Nine of the eleven losses are mixed**, like §12, where neither
-the reading nor the notes alone reach three.
-Only in the other two would a search of the notes alone recover
-the match.
+We count whole words in any order and at any distance within the
+section. In the baseline search we omit common words and drop the
+iota subscript. Removing the notes then costs us three matches for
+John 15:26 and eight for John 1:1. We count each verse–section pair
+separately, so *Oration* 31 §5 figures twice in these eleven losses.
 
-Let R and N be the sets of distinct whole words the reading and notes
-respectively share with the verse. The reading scores |R|, the number
-of words in R. Only words in N ∖ R raise that score, since we have
-already counted the rest. In §12 this gives two plus one. Removing the
-notes therefore costs us a match at threshold k exactly when
-**|R| < k ≤ |R| + |N ∖ R|**. The same reasoning applies when we add
-marked quotations to prose.
+**Nine of the eleven losses are mixed**. As in §12, neither the
+reading nor the notes alone reach three. Only in the other two
+would a search of the notes alone recover the match.
 
 The [pooling theorem](theory.md#one-theorem-about-all-selections)
 asks when separate conclusions suffice to tell us what follows from
-combined premises. Here two reports of “below three” leave us
-guessing even if we know that each part scored two. If the notes
-repeated both words from the reading, we would still have only two.
-In §12 they repeat just one. The cutoff measures
-word overlap outside Casaubon’s rules of inference.
+combined premises. Our cutoff lies outside Casaubon’s rules of
+inference, but we can ask a similar question. Could we recover the
+match in §12 from two reports of “below three”? Even knowing that
+each part scored two would leave us guessing. If the notes repeated
+both words from the reading, the combined score would still be two.
+
+What matters is how many words the notes add. Let R and N be the
+sets of distinct whole words the reading and notes respectively
+share with the verse. The reading scores |R|, the number of words
+in R. Only words in N ∖ R raise that score, since we have already
+counted the rest. Removing the notes therefore costs us a match
+at threshold k exactly when **|R| < k ≤ |R| + |N ∖ R|**.
+The same reasoning applies when we add marked quotations to prose.
 
 ## How stable are the losses?
 
-The baseline (“omit” under **Stops**) excludes
+How many sections would still need their notes to qualify if we
+kept common words or changed how we treated the iota subscript?
+
+Under **Stops**, the baseline (“omit”) excludes
 `ο η το οι αι τα του της των τω τη τοις ταις τον την τους τας και δε`,
 including any other words spelled alike after normalization. “Keep”
-retains every word. “Drop”, the baseline, removes the iota subscript
-under the last letter of *ἀρχῇ* along with the other combining marks
-after Unicode decomposition, giving *αρχη*
-as in John 1:1. “Write” first converts it to an ordinary iota by case
-folding, giving *αρχηι*. All searches ignore case and accents, treat
-both sigmas alike, and take a word to begin with a letter and continue
-through letters and marks. None repairs line breaks or inflections.
+retains every word.
 
-The first five counts in each row give the number of sections out
-of 395 that qualify in each search, with no cap on matches. Comparing
-**All** (the reading with notes) with **Reading** gives the number
-of losses. **Lost** identifies them by oration and section, and
-**Mixed** counts those that also fall short in **Notes**.
+In John 1:1 the local Greek file has *αρχη*. Should *ἀρχῇ*, with
+an iota beneath the last letter, count as the same word?
+“Drop”, the baseline, removes the iota subscript along with the
+other combining marks after Unicode decomposition, giving *αρχη*.
+“Write” first converts the subscript to an ordinary iota by case
+folding, giving *αρχηι*.
+
+All searches ignore case and accents, treat both sigmas alike, and
+take a word to begin with a letter and continue through letters and
+marks. None repairs line breaks or inflections.
+
+In each row the counts from **Prose** through **All** give the
+number of sections out of 395 that reach three words in each
+search, with no cap on matches. **Lost** lists by oration and
+section the matches in **All** (the reading with notes) that
+disappear in **Reading**. **Mixed** counts those that also fall
+short in **Notes**.
 
 | John | Stops | Iota | Prose | Quotes | Notes | Reading | All | Mixed | Lost |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -105,11 +117,15 @@ of losses. **Lost** identifies them by oration and section, and
 | 1:1 | keep | write | 282 | 12 | 36 | 292 | 293 | 0 | 28.25 |
 
 Keeping common words lets so many readings qualify on their own that
-only one loss remains, at 28.25, a section absent from both baseline
-lists. With common words omitted, the two spellings give the same
-three losses for 15:26 even though the number of qualifying readings
-falls from 20 to 19. For 1:1 the spelling changes the list itself.
-Why does 31.27 disappear?
+only one loss remains, for John 1:1 at *Oration* 28 §25 (28.25).
+That section appears on neither baseline list. With common words
+omitted, writing the iota reduces the number of qualifying readings
+for 15:26 from 20 to 19 but leaves the same three losses. For 1:1
+it changes the list itself. Why does 31.27 disappear?
+
+In the baseline search the reading in *Oration* 31 §27 shares only
+*εν* and *ην* with John 1:1. The third word, *αρχη*, comes from a
+note. Which passage does the note explain?
 
 In [Oration 31 §26](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L2415-L2417)
 Gregory describes how the Spirit comes to the disciples by degrees, at the
@@ -120,49 +136,60 @@ the Spirit. That correspondence gives us reason to read the note
 with §26 even though the XML places it in §27.
 
 Suppose we move just that note to §26 and keep the baseline spelling.
-The reading in §27 supplies *εν* and *ην*, leaving the note to supply
-*αρχη*. Since §26 already has all three, moving the note costs §27
-its lead without creating another. For John 1:1 that brings losses
-from eight to seven and mixed losses from seven to six. John 15:26
-is unchanged, giving ten losses across both verses, eight of them mixed.
+Section 27 no longer qualifies even with its remaining notes,
+and §26 already has all three words in the reading alone. For
+John 1:1 that brings losses from eight to seven and mixed losses
+from seven to six. John 15:26 is unchanged, giving ten losses
+across both verses, eight of them mixed.
 
-Writing the iota produces the same shorter list for a different reason.
-It breaks the match with *αρχη* in both the note and Gregory’s own
-words. Only this change costs us the lead in the reading of §26.
+If we leave the note in §27 and write the iota instead, we get the
+same shorter list of losses for a different reason. In both the note
+and Gregory’s own words, *ἀρχῇ* now gives *αρχηι*, which no longer
+matches John’s *αρχη*. Only the change of spelling costs us the
+match in the reading of §26.
 
 ## Can a higher threshold isolate the citation?
+
+How many words does Gregory share with John 15:26 in a section
+where we know he cites the Gospel?
 
 At [Oration 31 §8](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L739-L744)
 Gregory appeals to the Gospel, cites the clause about the Spirit
 proceeding from the Father, and argues from it that the Spirit is no
-creature. At [Oration 28 §28](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L3097-L3100)
-the same verb serves to ask where ice comes from. Against 15:26 both
-sections score four with common words omitted and eight with them
-kept, with either spelling and with or without notes.
-With common words omitted, a threshold of four keeps both passages.
-Raising it to five excludes both.
+creature. The section shares four distinct words with the verse
+when we omit common words. One of them is the verb for proceeding.
+
+Gregory uses the same verb at [Oration 28 §28](../../sources/_texts/first1k/tlg2022.tlg008.1st1K-grc1.xml#L3097-L3100)
+to ask where ice comes from. That section also scores four, so a
+threshold of four keeps both passages and five excludes both.
+Keeping common words raises both scores to eight. These scores
+hold with either spelling and with or without notes.
 No cutoff on that score can separate them.
 
 Restricting the search to marked quotations would lose Gregory’s
 citation altogether. Yet under the baseline settings it would retain
 an apparent echo of John 1:1 in
 [*On the Incarnation* 3.1](../../sources/_texts/first1k/tlg2035.tlg002.1st1K-grc1.xml#L113).
-We learn from the surrounding sentence that Athanasius attributes
-the opening to Moses. A quotation mark cannot identify the source.
+The words that introduce the quotation tell us that Athanasius
+attributes the opening to Moses. A quotation mark cannot identify
+the source.
 
 Only the orations have notes in these files, and only Athanasius has
-marked quotations. Their totals cannot separate editorial practice
+marked quotations. The totals cannot separate editorial practice
 from differences between writers, measure influence, or tell us how
 many allusions we missed.
 
-Gregory uses the clause to argue about the Spirit’s status. Whether
-the clause names the Father as the sole source is a different question.
+Even where we can identify the source, we still have to ask what
+the quotation establishes. Gregory’s argument in *Oration* 31 §8
+concerns the Spirit’s status. Does the clause he cites also name
+the Father as the sole source of the Spirit’s procession?
+
 The [case 13 mapping](../../sources/13-procession/case.json#L4-L12)
 takes `proceeds(spirit,father)` from the Nova Vulgata relative clause
 under `John1526`. An exclusive reading would add `soleorigin(spirit,father)`.
-The question remains OPEN because neither answer follows from this
-Latin fragment under the current rules. The Greek file and the three reader
-keys supply no premises.
+The question remains OPEN because neither that claim nor its denial
+follows from this Latin fragment under the current rules.
+The Greek file and the three reader keys supply no premises.
 
 The short forms above follow the local [Open Greek and Latin editions](../../sources/_texts/first1k/README.md)
 from [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/tree/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data)
