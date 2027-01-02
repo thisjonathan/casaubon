@@ -451,7 +451,7 @@ questions. No triangle through another witness can cover that side.
 
 But did both editors include the description of the soul? Consider
 just the [four adverbs of the final confession](../../sources/catalog.json#L156-L174).
-As the [counterpositions study](../studies/11-counterpositions.md#L122-L136)
+As the [counterpositions study](../studies/11-counterpositions.md#index-by-signed-objection)
 observes, this shorter excerpt of `451` still excludes fusion but
 leaves the mind OPEN. A reader can affirm the mind on the wider
 confession without changing her understanding of a rational soul.

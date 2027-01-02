@@ -22,7 +22,7 @@ The three questions fail in different ways. The council rules out adoration of t
 
 ## Try isolating the rule
 
-Run these lines in a fresh session.
+If an icon depicts the Word, does that alone tell us where honour paid to it goes? A fresh session lets us try the rule before and after we grant permission to venerate the icon.
 
 ```text
 use none

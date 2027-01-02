@@ -136,7 +136,7 @@ against the edition or decide whether the reading is justified.
 
 ## Where the interpretation enters
 
-[Case 04’s mapping](04-ephesus/case.json) records `sameperson(child,word)` and `born(child,mary,human)` under Cyril’s discussion of union and birth. It records `god(word)` as well. We deliberately leave the title out of those grants so we can reconstruct the argument for it, even though the letter itself discusses the title. This choice makes the inference testable.
+Cyril of Alexandria’s Second Letter to Nestorius explains why Christians call Mary *Theotokos*, Mother of God. What would we need to infer the title from Cyril’s account of the birth? [Case 04’s mapping](04-ephesus/case.json) records `sameperson(child,word)` and `born(child,mary,human)` under Cyril’s discussion of union and birth. It records `god(word)` as well. Leaving the title itself out of the premises lets us test whether the argument succeeds.
 
 | Step | Inputs | Output |
 | --- | --- | --- |

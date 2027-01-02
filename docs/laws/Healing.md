@@ -1,32 +1,34 @@
 # What can a denial of healing tell us?
 
-Gregory’s [Letter 101](../../sources/12-gregory/README.md) says that
-whatever the Word, God’s Son, did not assume remains unhealed.
-For a reader who hopes that the human intellect is healed, much
-depends on whether the maxim applies to this faculty. If it does,
-then denying that the Word took a human mind when he became human
-gives the reader grounds to deny that the intellect is healed.
+Gregory of Nazianzus says in [Letter 101](../../sources/12-gregory/README.md)
+that whatever the Word, God’s Son, did not assume remains unhealed.
+Suppose a reader hopes that the human intellect is healed and takes
+Gregory’s maxim to apply to that faculty. If the reader grants that
+the Word became human without taking a human mind, the maxim gives
+the reader grounds to deny that the intellect is healed.
 
-Suppose an account of a debate records grounds both for affirming
-and for denying that the intellect is healed. Can we tell whether
-anyone raised the objection about the mind? A direct challenge to
-the reader’s hope would explain the clash just as well.
+Could we retrace the argument from a report that the reader had
+grounds both to affirm and to deny healing? Someone might have
+challenged the reader’s hope directly without ever raising the
+objection about the mind.
 
 In Casaubon’s dialogue we can trace the affirmation to the reader.
-To recover the objection we need to know more about the denial.
-Even when two speakers divide the argument between them, their
-separate replies can sometimes rule out a direct denial. We then ask
-what the reader’s hope can establish if denying a claim means
-refuting it.
+To recover the objection we need more evidence. When two speakers
+divide the argument between them, their separate replies can
+sometimes rule out a direct denial. We then ask whether the reader
+could prove that the Word took a human mind by refuting the objection.
 
 ## Two ways to get the same clash
 
 The reader grants the maxim for the intellect (`requires(intellect)`)
-and affirms its healing. A `+` records an affirmation and a `-` a
-denial. Between `push` and `pop` the reader admits the objection
-about the mind. Once `pop` restores the two starting grants, the
-reader denies healing directly. We ask the same questions (`?`)
-in both trials.
+and affirms its healing (`healed(intellect)`). We vary what the reader
+denies. If the replies about healing agree, can we tell the trials
+apart by asking whether the Word took a human mind (`mind(word)`)?
+
+A `+` records an affirmation, a `-` a denial, and a `?` a question.
+Between `push` and `pop` the reader admits the objection about the
+mind. Once `pop` restores the two starting grants, the reader denies
+healing directly. The table marks a denial with `!`.
 
 ```text
 Reader + requires(intellect)
@@ -47,14 +49,16 @@ Reader ? mind(word)
 | `!mind(word)` | BOTH | OPPOSED | `healing` applied to the maxim and objection |
 | `!healed(intellect)` | BOTH | OPEN | Local grant |
 
-If only the replies survive, we can still distinguish the two
-**BOTH** rows by asking about the mind. In the trial with a direct
-denial of healing, that question stays **OPEN** because the premises
-and rules warrant neither answer.
+Even if only the replies survive, the mind question distinguishes
+the two **BOTH** rows. In the first trial the objection gives us
+**OPPOSED** on the mind. In the second, denying healing directly
+leaves the mind question **OPEN** because the premises and rules
+of this fragment warrant neither answer.
 
-The direct denial itself appears as **OPPOSED** just before the
-reader commits to it. At that point the reader already affirms
-healing. **BOTH** records the evidence after the commitment.
+The dialogue checks the proposed denial *before* adding it. That
+is why the direct denial of healing appears as **OPPOSED** while
+the reader still has only the affirmation. **BOTH** records the
+evidence after the commitment.
 
 To replay these hypothetical trials, start `python3.12 -B dialogue.py`
 from the repository root with no books, commitments, or readings.
@@ -64,15 +68,16 @@ the mind question before `pop`.
 
 ## Where did the affirmation come from?
 
+Could the reader have drawn the affirmation from Gregory’s letter?
 Even pooling all 22 books without local grants leaves healing
 **OPEN** in the [Python check](../../tests/test_theorem_positive_healing.py).
 Inferring healing from the maxim and the Word’s assumption of a
 human mind would treat a necessary condition as sufficient.
 
 The [general account of a single sufficient grant](../../agda/GrantSupports.agda#L642-L655)
-asks when one grant suffices on its own and occurs in every successful
-context. No book affirms healing and the rule named `healing`
-concludes only its denial.
+asks when one grant suffices on its own and occurs in every context
+in which the claim follows. No book affirms healing, and the rule
+named `healing` concludes only its denial.
 **For any collection Γ of grants, even conflicting ones, healing follows
 exactly when someone grants it locally**, meaning directly in the dialogue.
 
@@ -83,47 +88,48 @@ Conversely, `given` turns any such witness into a proof, and `rebuild`
 shows that reconstructing a proof from its extracted witness returns
 the original proof. We need never identify different witnesses.
 
-Withhold every witness of that one grant and keep all others.
-A direct denial survives because it is a separate grant. An inferred
-denial also survives because it needs only a local objection to
-assumption and a maxim supplied locally or by `Gregory101`.
-So `retainDenial` preserves every denial. Since no affirmation of
-healing survives, `withoutHope` takes any **BOTH** verdict on healing
-to **OPPOSED**. The proof `trial` applies this result to the original
-clash, `Reports.conflict`.
+What becomes of the clash if we withhold every witness of that
+one grant and keep all others? A direct denial survives because it
+is a separate grant. An inferred denial also survives because it
+needs only a local denial that the Word took a human mind and a
+maxim supplied locally or by `Gregory101`. These two cases explain
+why `retainDenial` preserves every denial of healing. Since no
+affirmation of healing survives, `withoutHope` takes any **BOTH**
+verdict on healing to **OPPOSED**. The proof `trial` applies this
+result to the original clash, `Reports.conflict`.
 
 ## The exact extra premise
 
 If the record preserves the premises but omits the argument for
 denying healing, can we still recover the objection about the mind?
-The [healing rule](../../agda/Councils.agda#L317-L319) requires it.
-Only a direct denial of healing calls for independent grounds for
-the objection in the same context.
+Any proof by the [healing rule](../../agda/Councils.agda#L317-L319)
+contains a proof of the objection. Only a direct denial of healing
+leaves us to find independent grounds for the objection.
 
-Fix any grant predicate Γ in [Healing.Inversion](../../agda/Healing.agda).
-It specifies which books and local premises we admit. Write N for
-the signed denial of healing and M for the signed denial that the
-Word assumed a human mind. D(s) means we can derive s (`Derive Γ s`),
-while G(s) means someone grants it locally (`Γ (local s)`).
+In [Healing.Inversion](../../agda/Healing.agda) we fix a grant
+predicate Γ specifying which books and local premises we admit.
+N stands for the signed denial of healing and M for the signed
+denial that the Word assumed a human mind. D(s) means we can
+derive s (`Derive Γ s`), while G(s) means someone grants it
+locally (`Γ (local s)`).
 
 * `Reverse Γ` means D(N) → D(M).
 * `LocalCase Γ` means G(N) → D(M).
 
 The first arrow asks us to produce a proof of M from *any* proof
 of N in the same context. The second asks us to do so only when
-someone grants N directly. Why does it suffice to settle this one
-case? Under the current rules every proof of N ends in one of two
-ways. If it ends in the healing rule, `invert` returns the proof
-of M used in that step. If it ends in `given`, `invert` applies
-the function supplied by our hypothesis `LocalCase Γ` to the
-local grant of N.
+someone grants N directly. To see why the second suffices, we look
+at the last step of a proof of N. Under the current rules there
+are only two possibilities. If the proof ends in the healing rule,
+`invert` returns the proof of M used in that step. If it ends in
+`given`, `invert` applies the function supplied by our hypothesis
+`LocalCase Γ` to the local grant of N.
 
-Conversely, any solution to the first problem must solve the
-second. From a local grant of N, `given` builds a proof of N, to
-which `necessary` applies the function supplied by `Reverse Γ`.
-Thus every sufficient condition for `Reverse Γ` implies
-`LocalCase Γ`. Neither an affirmation of healing nor the maxim
-is a separate premise of this equivalence.
+Conversely, `necessary` takes a local grant of N and turns it into
+a proof of N with `given`. The function supplied by `Reverse Γ` then
+yields a proof of M. Thus every sufficient condition for `Reverse Γ`
+implies `LocalCase Γ`. Neither an affirmation of healing nor the
+maxim is a separate premise of this equivalence.
 
 In the first trial no one grants N directly, so `trialDenial` can
 recover M from the only possible argument for N. In the second
@@ -139,10 +145,15 @@ the reader used.**
 
 ## Who supplies the objection when neither speaker denies healing?
 
-We can learn more if the denial first appears when we pool two
-speakers’ premises. In a fresh session without books, grants, or
-readings, A takes the reader’s premises from lines 3–4 of case 12,
-and B raises the hypothetical objection from line 8.
+Anyone who denies healing directly can already derive that denial
+alone. If it first appears when we pool two speakers’ premises,
+we know it must come from the healing rule. Which speaker supplies
+which premise?
+
+In a fresh session without books, grants, or readings, A takes the
+reader’s premises from lines 3–4 of case 12, and B raises the
+hypothetical objection from line 8. We ask about healing first
+separately and then with their premises pooled (`A&B`).
 
 ```text
 A + requires(intellect)
@@ -153,12 +164,16 @@ B ? healed(intellect)
 A&B ? healed(intellect)
 ```
 
-Collecting A’s **SUPPORTED** and B’s **OPEN** would give only
-**SUPPORTED**. Pooling their premises lets A’s maxim apply to B’s
-objection, so the pool answers **BOTH**. Without A’s affirmation
-of healing both speakers answer **OPEN** while the pool answers
-**OPPOSED**. Remove either remaining premise and all three answers
-become **OPEN**.
+A can affirm healing but lacks the objection needed to deny it.
+B raises that objection but lacks the maxim. Collecting A’s
+**SUPPORTED** and B’s **OPEN** would give only **SUPPORTED**.
+Pooling their premises lets A’s maxim apply to B’s objection, so
+the pool answers **BOTH**.
+
+We can isolate what each speaker contributes by withholding A’s
+affirmation of healing. Both speakers now answer **OPEN** while
+the pool answers **OPPOSED**. If we remove either remaining premise,
+all three answers become **OPEN**.
 
 The [general pooling criterion](../research/theory.md#one-theorem-about-all-selections)
 explains how a rule can add a conclusion when speakers pool their grants.
@@ -169,16 +184,17 @@ one speaker derives the maxim and the other locally grants the denial
 of assumption**. In the trial above, `separate` excludes each individual
 denial of healing and `joint` witnesses the pooled clash.
 
-The proof `recover` excludes a direct denial of healing because
-its supplier would already have it alone. That leaves the rule.
-Only a local grant can supply `!mind(word)`, and the maxim comes
-from one speaker’s grant or book. If the same speaker supplied
-both, that speaker could apply the rule alone.
+Once `recover` rules out a direct denial, the pooled proof must
+end in the healing rule. Only a local grant can supply `!mind(word)`,
+and the maxim comes from one speaker’s grant or book. If the same
+speaker supplied both, that speaker could apply the rule alone,
+contrary to our hypothesis.
 
 Conversely, `combine` brings the premises together regardless of
 what either speaker can prove alone. The [dialogue check](../../tests/test_theorem_joint_clash.py)
-shows why recovery needs the restriction. With just `B - healed(intellect)`,
-B and the pool both answer **OPPOSED** without any objection to assumption.
+replays the exchange and shows why `recover` needs the restriction.
+With just `B - healed(intellect)`, B and the pool both answer
+**OPPOSED** without any objection about the mind.
 
 ```sh
 python3.12 -B -m unittest tests.test_theorem_joint_clash
@@ -186,10 +202,11 @@ python3.12 -B -m unittest tests.test_theorem_joint_clash
 
 ## Where the reading matters
 
-In the trial without the reader’s hope, replacing A’s lone maxim
-with `A uses Gregory101` leaves healing **OPPOSED** in the pool.
-Yet A now affirms that the Word took a human mind, the very claim
-B denies.
+In the trial without the reader’s hope, A has only the maxim.
+What changes if A accepts the wider passage of Gregory’s letter?
+With B’s objection still in place, replacing A’s lone maxim with
+`A uses Gregory101` leaves healing **OPPOSED** in the pool. Yet A
+now affirms that the Word took a human mind, the very claim B denies.
 
 The [catalog entry for Gregory101, Letter 101](../../sources/catalog.json#L191-L205),
 “Maxim following the objection about a mindless human”, gives
@@ -202,62 +219,75 @@ applies the maxim to the intellect (`requires(intellect)`). The
 [Early Church Texts edition](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml)
 and [letter at New Advent](https://www.newadvent.org/fathers/3103a.htm) were unconsulted.
 
-A’s affirmation leaves B’s objection available to the rule. If A
-instead takes the maxim to concern humanity only as a whole, A can
-still affirm that the Word took a human mind. Without the application
-to the intellect, however, B’s objection no longer warrants denying
-its healing.
+A’s affirmation puts the speakers at odds over the mind but leaves
+B’s objection available to the rule. Suppose A keeps the affirmation
+but takes the maxim to concern humanity only as a whole. The speakers
+still disagree about the mind, but without the application to the
+intellect B’s objection no longer warrants denying its healing.
 
-Could the reader’s hope in turn establish assumption? On a constructive
-reading, A now means that the Word assumed a human intellect and H
-that the intellect is healed. To refute a proposition P is to show
-how any proof of it would lead to an impossibility, written ⊥.
-Thus ¬P means P → ⊥ and the maxim takes the form ¬A → ¬H.
+Could the reader’s hope establish that the Word took a human mind
+without the wider passage? So far a denial can stand alongside the
+claim it challenges. On a constructive reading, to deny a proposition
+P is to refute it by showing how any proof of it would lead to an
+impossibility, written ⊥. Thus ¬P means P → ⊥. We now use A for the
+proposition that the Word assumed a human intellect and H for the
+proposition that the intellect is healed. The maxim becomes ¬A → ¬H.
 
-Try taking A and H to mean that the original `Reader` can derive the
-respective affirmations. Even before either objection we can rule out
-every proof of the mind claim, yet the reader can prove healing.
-The proposed maxim would turn the first result into a refutation of
-the second. So `noConstructiveMaxim` rules out this instance even though
+To see the difference, suppose A and H mean that the original
+`Reader` can derive the respective affirmations. Before either
+objection the reader has only the maxim and the affirmation of
+healing. Neither supplies a proof of the mind claim, and no rule
+concludes it. We can therefore refute A, yet the reader’s grant
+proves H. A constructive maxim would turn our refutation of A
+into a refutation of H, contradicting that proof.
+So `noConstructiveMaxim` rules out this instance even though
 `given premise` supplies the signed maxim. Neither reading commits
 Gregory to a particular logic.
 
 ## Does one assumption require a general classical principle?
 
-Given a constructive maxim m and a proof h of healing, any proposed
-refutation n of assumption yields a refutation m n of healing.
-Applying it to h gives the impossibility m n h. We have refuted
-every refutation of A. This is the double negation ¬¬A proved by
-`cannotOmit`.
+Suppose now that we do have a constructive maxim m of type ¬A → ¬H
+and a proof h of healing. How close do they bring us to a proof
+of assumption? Any proposed refutation n of A yields a refutation
+m n of H. Applying it to h gives the impossibility m n h. We have
+refuted every refutation of A. This is the double negation ¬¬A
+proved by `cannotOmit`.
 
-The step from ¬¬A to A is called stability. Fix A in Agda’s `Set`
-and let H vary. [Healing.StableAssumption](../../agda/Healing.agda)
-compares two requirements on this one A.
+To conclude A we still need the step from ¬¬A to A, called
+*stability* of A. Do we need that step for every proposition
+or just for the one we want to prove? In
+[Healing.StableAssumption](../../agda/Healing.agda) we first fix
+A in Agda’s `Set` and let H vary over the same universe. We compare
+stability with the ability to recover A for every choice of H.
 
 * `Stable A` means ¬¬A → A.
 * `Recovery A` means that for every H in `Set`, (¬A → ¬H) → H → A.
 
 Stability suffices because `stableImpliesRecovery` can apply it
 directly to the result of `cannotOmit`. To see why it is necessary,
-choose for H the unit type, which has a single witness `tt`.
-Given a proof d of ¬¬A, we can supply a maxim that takes n and
-any unit witness and returns d n. Recovery with this maxim and
+we start with a proof d of ¬¬A and use recovery to obtain A.
+We can choose for H the unit type, which has a single witness
+`tt`. Given a refutation n of A and any unit witness, our maxim
+returns the impossibility d n. Recovery with this maxim and
 `tt` gives A. This is `recoveryImpliesStable`. Only if we require
 recovery uniformly in A as well do we obtain the general law of
 double-negation elimination, `DNE`.
 
-Take A = ¬P. Given ¬¬¬P, suppose someone offers a proof p of P.
-Applying any refutation of P to p would give an impossibility,
-so p refutes ¬P, contradicting ¬¬¬P. This proves `stableNegation`,
-so `recoverNegation` works without deciding P. If B means assumption
-and P = ¬B, the conclusion is ¬¬B. Recovering B still requires
-stability of B.
+A negation, for example, is stable without that general law.
+When A = ¬P, stability asks us to derive ¬P from ¬¬¬P. Suppose
+someone offers a proof p of P. Applying any refutation of P to p
+would give an impossibility, so p lets us refute ¬P, contradicting
+¬¬¬P. This proves `stableNegation`, so `recoverNegation` works
+without deciding P. If B means assumption and P = ¬B, the conclusion
+is ¬¬B. Recovering B still requires stability of B.
 
 ### What if healing means just the healing of the intellect?
 
-Fixing H as well removes our freedom to choose the unit type.
-Now `FixedRecovery`, (¬A → ¬H) → H → A, requires exactly
-`H → Stable A`. We need stability only when we have healing.
+If H stands for the healing of the intellect throughout, we
+lose the freedom to choose the unit type. For fixed A and H,
+`FixedRecovery`, (¬A → ¬H) → H → A, is equivalent to
+`H → Stable A`. We need stability only when we have a proof of
+healing. The same proof h of H lets us pass in either direction.
 
 * Given h of type H, `conditionalStableImpliesFixedRecovery` uses h
   twice. It obtains stability at A from the condition and ¬¬A from
@@ -273,44 +303,51 @@ because no one can supply h.
 
 ### What if the reader's target is already stable?
 
-Return to the reader before either objection. Here A is
-`Derive Reader mind`. Since `noAffirmation` refutes A, any proof of
-¬¬A would give an impossibility, from which A follows. That proves
-`readerStable` even though the mind question is **OPEN**. A signed
-denial would require separate evidence.
+For the original reader before either objection, we can prove
+stability. Here A is `Derive Reader mind`. Since `noAffirmation`
+refutes A, applying any proof of ¬¬A to `noAffirmation` would give
+an impossibility, from which A follows. That proves `readerStable`
+even though the mind question is **OPEN**. Ruling out a derivation
+of the affirmation supplies no signed denial.
 
-Any `SignedRecovery` that promised the affirmation in every context
-given stability, the signed maxim, and healing would now contradict
-`noAffirmation`. This is `noSignedRecovery`.
+If `SignedRecovery` promised an affirmation in every context given
+stability, the signed maxim, and a proof of healing, the reader
+could supply all three. The resulting proof of A would contradict
+`noAffirmation`. This is `noSignedRecovery`. The missing premise
+here is the constructive maxim.
 
 An independent [Python check](../../tests/test_theorem_stable_assumption.py)
-illustrates what can go wrong even *with* a constructive maxim
-when stability fails. Consider two stages of knowledge. A proposition
-holds nowhere (0), only later (1), or everywhere (2).
-At A = 1 and H = 2 the maxim and healing hold everywhere,
-yet assumption holds only later. Change H to 1 and healing becomes
-available only where A already holds.
+illustrates the other difficulty. Even *with* a constructive
+maxim, recovery can fail when the target is unstable. In a model
+with two stages of knowledge, a proposition holds nowhere (0),
+only later (1), or everywhere (2). At A = 1 and H = 2, the maxim
+and healing hold everywhere, yet assumption holds only later.
+If we change H to 1, healing becomes available only where A
+already holds. That is why the same unstable A poses no obstacle
+in the second example.
 
 The check computes implication x → y as the greatest z with
-min(x, z) ≤ y. Across all nine assignments fixed recovery agrees
-with `H → Stable A`. At A = 1, stability has value 1 and recovery
-takes values 2, 2, 1 as H ranges over 0, 1, 2. For each A the
-minimum over all three H agrees with stability and with recovery
-at H = 2.
+min(x, z) ≤ y. For example, at A = 1, ¬A has value 0 and ¬¬A
+has value 2, so stability has value 1. Recovery takes values
+2, 2, and 1 as H ranges over 0, 1, and 2. Across all nine
+assignments fixed recovery agrees with `H → Stable A`. For each
+A the minimum over all three H agrees with stability and with
+recovery at H = 2.
 
-For the original reader the obstacle was the missing constructive
-maxim. In the separate dialogue check the wider letter settles the
-mind question by affirming assumption directly, while healing remains
-**OPEN** for the author alone.
+The command below also checks the two speakers’ answers in the
+original dialogue. The reader’s two grants leave the mind question
+**OPEN**. For the author the wider letter settles it by affirming
+assumption directly, while healing remains **OPEN**.
 
 ```sh
 python3.12 -B -m unittest tests.test_theorem_stable_assumption
 ```
 
-Run `python3.12 -B -m unittest tests.test_law_healing` for the transcript
-and all 16 subsets of the two starting grants and two denials, without
-documents. Run `agda --no-libraries All.agda` in a clean Agda copy for
-the proof.
+To check the two routes to a denial, run
+`python3.12 -B -m unittest tests.test_law_healing`. It replays
+the first transcript and checks all 16 subsets of the two starting
+grants and two denials without documents. To check the general
+proofs, run `agda --no-libraries All.agda` in a clean Agda copy.
 
 Forward closure in Python and backward search for certificates use
 the same premises and rules. Agda checks each registered verdict

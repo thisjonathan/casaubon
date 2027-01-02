@@ -4,7 +4,7 @@ Arius places the Son before the ages, yet he also says that the Son had a beginn
 
 ## Read the witnesses
 
-In the letter preserved by [Theodoret, *Church History* I.4](https://www.newadvent.org/fathers/27021.htm), Arius first reports his opponent’s teaching. We find Arius’s own answer in the final two paragraphs of his letter to Eusebius of Nicomedia.
+Did the Son exist before he was begotten? The first answer in Arius’s letter to Eusebius of Nicomedia belongs to his opponent. Arius gives his own answer in the final two paragraphs of the letter preserved by [Theodoret, *Church History* I.4](https://www.newadvent.org/fathers/27021.htm).
 
 The bishops address both the Son’s origin and his prior existence in [Nicaea I, Profession of the 318](https://www.papalencyclicals.net/councils/ecum01.htm). Section 1 distinguishes begetting from making. The opening exclusions of §2 address our question directly by rejecting the claim that the Son once did not exist.
 

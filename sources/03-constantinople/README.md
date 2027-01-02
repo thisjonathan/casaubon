@@ -14,7 +14,7 @@ The edition prints the creed from the acts of Chalcedon. The confession about th
 
 ## Run the comparison
 
-Run the [transcript](dialogue.txt) from this directory.
+Does the Spirit’s share in divine worship settle whether the Spirit was created? The [transcript](dialogue.txt) asks the question first of the creed of 381 and then of the creed together with the letter of 382. From this directory the command is
 
 ```sh
 python3 ../../dialogue.py dialogue.txt

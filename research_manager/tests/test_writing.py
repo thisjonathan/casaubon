@@ -5,7 +5,7 @@ from pathlib import Path
 
 from test_evidence import StubRepo
 
-from research_manager import policy, prose, verify, writing
+from research_manager import policy, prose, reading, verify, writing
 from research_manager.fake import negative
 from research_manager.store import PACKAGE, encode, parse
 
@@ -33,6 +33,52 @@ $$
 a = b
 $$
 """
+
+
+class DirectEntries(unittest.TestCase):
+    def test_linked_sections_are_found_without_the_linking_explanation(self):
+        pages = {
+            "README.md": "[Answer](docs/a.md#whos-speaking) [whole](docs/a.md)\n"
+                         "```md\n[example](docs/a.md#false)\n```",
+            "docs/note.md": "[context](a.md#old) [line](./a.md#L5-L7) [other](https://a.md)",
+            "docs/a.md": "# A\n\n<a id=\"old\"></a>\n## Who’s speaking?\n"
+                         "[again](#whos-speaking-1)\n## Who’s speaking?\n"
+                         "[missing](#unknown) [guide](../README.md)\n",
+        }
+        routes = reading.incoming(pages)
+        self.assertEqual(routes["README.md"][""], {"docs/a.md"})
+        self.assertEqual(routes["docs/a.md"][""], {"README.md"})
+        links = reading.destinations(pages["docs/a.md"], routes["docs/a.md"])
+        self.assertEqual({row["fragment"]: row["line"] for row in links}, {
+            "whos-speaking": 4, "whos-speaking-1": 6, "old": 3,
+            "L5-L7": 5, "unknown": None,
+        })
+
+    def test_plan_covers_eligible_pages_once_without_widening_permissions(self):
+        eligible = [ARTICLE, "docs/verification.md", "agda/README.md", "casaubon/README.md",
+                    "sources/_texts/first1k/README.md", "sources/_editions/index.md"]
+        excluded = ["sources/04-ephesus/README.md", "research_manager/README.md",
+                    "docs/../README.md", "casaubon/reader.py", "README.md"]
+        pages = dict.fromkeys(eligible + excluded, SAMPLE)
+        pages["README.md"] = f"[Start here]({ARTICLE})"
+        batch = writing.context_batch(pages)
+        seeds = batch["seeds"]
+        policy.validate_seeds(seeds, {"max_tasks": len(eligible)},
+                              ["docs", "sources", "agda", "casaubon"])
+        self.assertCountEqual([s["paths"][0] for s in seeds], eligible)
+        for seed in seeds:
+            path, = seed["paths"]
+            task = dict(role="implement", seed=seed["key"], scope=encode([path]))
+            self.assertEqual(prose.profile(task, [path]), prose.PREFIX + path)
+            self.assertEqual(seed["priority"] == 100, path == ARTICLE)
+            self.assertIsNone(prose.profile(task, [path, "README.md"]))
+        for path in excluded:
+            task = dict(role="implement", seed="edit_context_1", scope=encode([path]))
+            self.assertIsNone(prose.profile(task, [path]))
+
+    def test_explicit_heading_aliases_survive_the_editorial_check(self):
+        alias = '<a id="earlier-name"></a>\n'
+        self.assertNotEqual(prose.inventory(alias + SAMPLE), prose.inventory(SAMPLE))
 
 
 class Programme(unittest.TestCase):
@@ -179,6 +225,9 @@ integrate.combine = fail
 
     def test_revisions_land_in_order_after_independent_reviews(self):
         first, second = [t for t in writing.batch()["seeds"] if t["paths"] == [ARTICLE]]
+        (self.repo / "README.md").write_text(f"[Do not show this hint]({ARTICLE}#two-witnesses)")
+        self.git("add", "README.md")
+        self.git("commit", "-qm", "incoming link")
         self.add(dict(self.patch, paths=["docs"], seeds=[first, second], limits={"calls": 4}))
         middle = SAMPLE.replace("A claim", "An argument")
         final = middle.replace("An argument", "Two witnesses disagree")
@@ -200,6 +249,8 @@ integrate.combine = fail
             folder = self.state / f"evidence/{attempt}"
             prompt = (folder / "prompt").read_text()
             context = parse(prompt.splitlines()[-1])
+            self.assertEqual(context["section_links"], [{"fragment": "two-witnesses", "line": 1}])
+            self.assertNotIn("Do not show this hint", prompt)
             if attempt in (2, 4):
                 self.assertEqual(context["inputs"], [ARTICLE])
                 self.assertNotIn(seed["question"], prompt)

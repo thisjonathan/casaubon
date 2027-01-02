@@ -176,8 +176,10 @@ question or establish literary dependence.
 
 ## What did the council itself say?
 
-The [record for 553](../../sources/06-one-nature/case.json) draws
-the crucifixion from Anathema 10. It already uses Anathemas 2–3 for
+Did the Second Council of Constantinople say that the Word suffered
+in the flesh, or do we infer his suffering from his crucifixion?
+Our [record for 553](../../sources/06-one-nature/case.json) takes the
+second route, starting from Anathema 10. It uses Anathemas 2–3 for
 the Word’s human birth and his identity with the child, yet it passes
 over a clause in [Anathema 3](https://www.papalencyclicals.net/councils/ecum05.htm)
 itself. The council condemns the separation of the miracle worker
@@ -424,15 +426,20 @@ or the denial of three natures.
 
 ## Which proofs travel together?
 
-The declaration does for Mary’s title what Cyril’s **and** does
-for the Passion. Each lets us change proofs in the course of
-answering a single question. To see where such a change is possible,
-**draw a point for each proof**. Cyril XII, once a corner of the
-triangle, becomes the side joining the direct affirmation of
-suffering to the argument from crucifixion. The declaration joins
-the two proofs of the title. A witness supplying several proofs
-gives us a **simplex**, the whole group filled in along with all
-its smaller faces.
+The Catholic–Assyrian declaration of 1994 calls Mary *Theotokos*,
+Mother of God. It also gives us grounds to infer the title. The Word
+is God, and Mary gave birth to him in his humanity. Cyril’s Twelfth
+Anathema offers a similar choice of arguments for a different claim.
+It says that the Word suffered in the flesh **and** that he was
+crucified in the flesh. Either clause suffices for suffering under
+our rules.
+
+To see which arguments occur together, we can draw **a point for
+each proof**. Cyril’s anathema, previously a corner of the triangle
+of witnesses, now forms the side joining the two proofs of suffering.
+The declaration joins the two proofs of the title. A witness supplying
+several proofs gives us a **simplex**, the whole group filled in
+along with all its smaller faces.
 
 For each signed assertion $q$, a **minimal support** is a set of
 direct grants sufficient for $q$ from which no grant can be dropped.
@@ -687,14 +694,18 @@ A and predicted only the loss of BCD.
 
 ## When one triangle replaces another
 
-Pooling the two hypothetical speakers’ premises gave them a proof
-neither could supply alone. Could one loop replace another even
-if we kept the 22 registered records separate? We can try counting
-agreement first on shared grounds and then on conclusions alone.
+Two witnesses can reach the same conclusion by different arguments.
+If we count that as agreement, we gain connections between witnesses.
+Can the new connections close one hole and open another, leaving the
+number of holes unchanged? We can ask this of the 22 registered
+documents without combining any of them as we did with the two
+hypothetical speakers.
 
-We return to the [original loop](#three-witnesses-three-grounds)
-on the Word’s suffering and human mind. Gregory and 553 agree on
-the mind, and Cyril XII connects their two proofs of suffering.
+We start with the [triangle of shared grounds](#three-witnesses-three-grounds).
+Gregory of Nazianzus and the Second Council of Constantinople (553)
+agree that Christ had a human mind. Cyril’s Twelfth Anathema shares
+with Gregory a direct affirmation of the Word’s suffering and with
+the council a proof of suffering from crucifixion.
 For a third question we ask about the child’s human birth from
 Mary. Cyril’s Second Letter and Chalcedon share that premise.
 The marked edge between Gregory and XII still lies in no filled
@@ -1589,9 +1600,11 @@ on how to read the council’s account of the birth.
 
 ### What survives every exact presentation?
 
-Withholding Gregory’s title changes what his letter establishes.
-Shortening Cyril’s Anathema XII broke a circuit even though all
-his conclusions survived. Can we name a circuit that survives
+If we omit Mary’s title, *Theotokos*, from the record of Gregory’s
+Letter 101, we lose one of the letter’s conclusions. Omitting the
+Word’s suffering from Cyril’s Twelfth Anathema has a different
+effect. We can still infer suffering from crucifixion, so we keep
+all of Cyril’s conclusions, yet we break a circuit of shared proofs. Can we name a circuit that survives
 **every** way of recording the same conclusions?
 
 An exact presentation is a choice of direct grants that recovers

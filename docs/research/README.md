@@ -1,10 +1,20 @@
 # Comparing arguments
 
-Two readers may reach the same conclusion by different routes.
-If all that survives is a list of their conclusions, which
-comparisons can we still make? The [mathematical introduction](what-survives.md)
-works through one example. The [introduction to modelling disputes](first-reading.md)
-explains how we arrive at the premises in the first place.
+A reader has written “opposed” beside the phrase “one nature”
+in a list of answers from the councils. Did the reader take the
+council to deny that Christ had exactly one nature, or to deny
+that his humanity and divinity had fused? A council that rejects
+both claims gives us no way to tell. A witness who rejects fusion
+but leaves the number of natures open might settle the question.
+
+Once we know which question a writer meant to answer, we can ask
+what grounds the writer had for that answer. The [introduction to
+modelling disputes](first-reading.md) explains how we identify
+a writer’s premises. The [mathematical introduction](what-survives.md)
+asks which comparisons we can still make when all we have are the
+conclusions. After the guide to the studies below, we return to
+“one nature” to see how much we can recover from an incomplete
+list of answers.
 
 ## Investigations
 
@@ -21,26 +31,68 @@ explains how we arrive at the premises in the first place.
 * [Pooling evidence](#pooling-evidence). What follows if we can
   draw on all the speakers at once?
 
-Each row leads to the full argument and the calculation behind it.
+In the tables below, each question leads to a study. The last
+column gives the evidence or the calculation behind the finding.
 The [document index](../../sources/README.md#reading-order) identifies
-the witnesses. We call a claim accepted directly a *grant*. The
-grants together with what follows from them form their *closure*.
+the 22 witnesses in the reference edition. We call each affirmation
+or denial that we accept as a starting premise a *grant*. A document’s
+grants together with everything that follows from them under our
+rules form its *closure*.
 
 ### Evidence and interpretation
 
-What changes with the edition? The comparisons trace changes in
-[shared proofs](editorial-invariance.md#two-ways-to-lose-the-same-agreement),
-[the number of witnesses needed](editorial-invariance.md#why-the-price-of-losing-a-witness-rises),
-and [the argument linking Gregory and Vincent](editorial-invariance.md#what-can-a-pool-still-reveal).
+In his Twelfth Anathema, Cyril of Alexandria asks his readers to
+confess that the Word suffered in the flesh. The Word is the Son
+of God, whom Cyril identifies with Jesus Christ. Gregory of
+Nazianzus calls Christ *capable* of suffering in the flesh. Does
+his Letter 101 also affirm that Christ suffered?
 
-The [passage index](../../sources/_editions/index.md) links each
-disputed reading to the evidence behind it. The [comparison of
-editions](../../sources/_editions/comparison.md) separates three
-questions about [Gregory’s language](../../sources/_editions/gregory.md),
-[the council’s pronoun](../../sources/_editions/council.md), and
-[parallel clauses](../../sources/_editions/parallel.md).
-The [source notes](../../sources/_editions/evidence.md) explain
-the limits of these reconstructions.
+Elsewhere in the letter Gregory calls for worship of “the crucified”.
+To use those words as evidence for the event, we have to identify
+the crucified one as the Word and supply “in the flesh” from the
+other passage. The reference edition counts Gregory alongside
+Cyril as a witness to the Word’s suffering in the flesh. If we
+withhold that judgment, the two writers lose a shared premise.
+The study follows [shared proofs](editorial-invariance.md#two-ways-to-lose-the-same-agreement)
+through several changes of edition. It asks how those changes affect
+[the number of witnesses needed](editorial-invariance.md#why-the-price-of-losing-a-witness-rises)
+to distinguish rival readings after one witness is lost. It also
+considers a [hypothetical argument linking Gregory and Vincent](editorial-invariance.md#what-can-a-pool-still-reveal)
+of Lérins. Could Gregory’s insistence on Mary’s title as Mother of
+God and Vincent’s account of union together warrant counting one
+subject in Christ?
+
+The [passage index](../../sources/_editions/index.md) gives the local
+evidence for a [comparison of editions](../../sources/_editions/comparison.md).
+The parallel edition replaces four records. Its more cautious reading
+of [Gregory’s language](../../sources/_editions/gregory.md) withholds
+both the affirmation that the Word suffered in his humanity and
+the denial that he suffered in his divinity. In the dialogue,
+the reader who has only Gregory’s letter can no longer establish
+that Christ suffered in his humanity.
+
+At the Second Council of Constantinople (553), the event is already
+in view. Anathema 3 speaks of “the sufferings which he voluntarily
+underwent in the flesh”. If we take [the council’s pronoun](../../sources/_editions/council.md)
+to refer to the child identified as the Word in the surrounding
+account, we can credit the council with the premise that the Word
+suffered in the flesh. This adds a grant but leaves the conclusion
+unchanged. We could already infer it from the crucifixion in
+Anathema 10.
+
+The last two replacements concern [parallel clauses](../../sources/_editions/parallel.md)
+at the Third Council of Constantinople (681) and in the Catholic–Assyrian
+declaration of 1994. In each record the parallel edition adds four
+denials, excluding fusion, change, division, and separation. Both
+records already affirm union, so each now also establishes union
+without fusion or division.
+
+Counting each grant once per document, we gain nine and lose two.
+If we count everything in each document’s closure, the two later
+texts gain five conclusions apiece, Gregory loses two, and the
+council of 553 retains exactly the same conclusions. The
+[source notes](../../sources/_editions/evidence.md) explain the limits
+of these reconstructions from local excerpts and context notes.
 
 | Question | Finding | Reproduction |
 | --- | --- | --- |
@@ -54,12 +106,21 @@ the limits of these reconstructions.
 
 ### Agreement
 
-The [atlas](../atlas.html) lets us follow a [passage into a proof](../visualize.md#from-the-passage-to-a-comparison).
-A change to one premise can affect [which proofs travel together](agreement-topology.md#which-proofs-travel-together).
-That leaves two questions. [Who accepts the inference](theory.md#what-if-the-inference-itself-is-in-dispute)?
-And [when do pairwise proofs suffice](common-ground.md#when-do-pairwise-proofs-suffice)
+Could two writers make the same argument for Christ’s suffering?
+In the [atlas](../atlas.html) we can follow a [passage into a proof](../visualize.md#from-the-passage-to-a-comparison)
+and see which premises the writers share. A change to one premise
+can affect [which proofs travel together](agreement-topology.md#which-proofs-travel-together).
+Even if both attest the crucifixion, we can still ask
+[who accepts the inference](theory.md#what-if-the-inference-itself-is-in-dispute)
+from crucifixion to suffering.
+
+With three writers, each pair might share a different proof.
+So [when do pairwise proofs suffice](common-ground.md#when-do-pairwise-proofs-suffice)
 to establish agreement across the group? The answer can depend
 on whether we are comparing [affirmations or denials](common-ground.md#why-do-all-the-denials-survive).
+The 22 documents give us 231 pairs of witnesses. Across their
+closures we find 65 distinct affirmations and denials, giving
+2,080 pairs of claims to compare.
 
 | Question | Finding | Reproduction |
 | --- | --- | --- |
@@ -71,20 +132,24 @@ on whether we are comparing [affirmations or denials](common-ground.md#why-do-al
 <details>
 <summary>How five readings affect one circuit of agreement</summary>
 
-The [geometry study](agreement-topology.md) follows Cyril’s Twelfth
-Anathema, Gregory, and the council of 553 among 22 witnesses. Two witnesses share a side if their common grants
-prove human suffering, a human mind, or the child’s human birth
-from Mary. One proof common to three witnesses fills their triangle.
+The [geometry study](agreement-topology.md) follows a circuit joining
+Cyril’s Twelfth Anathema, Gregory’s Letter 101, and the council of
+553. For this comparison we draw a side between two witnesses if
+their common grants establish that the Word suffered in his humanity,
+that he had a human mind, or that Mary bore the child in his humanity.
+One proof common to three witnesses fills their triangle.
 The circuit is *absent* if a side is missing and a *boundary* if
 it bounds a sum of filled triangles. Otherwise an intact circuit
 is *nonzero*. We count independent loops over the two-element
 field, so sides shared by two triangles cancel.
 
 The first two columns of results ask about common proofs. The last
-two allow different proofs of the same conclusion. “Capacity only”
-withholds just the premise that Christ suffered in his humanity
-from Gregory’s record. The parallel edition also withholds the
-denial of suffering in divinity.
+two allow different proofs of the same conclusion. “Short XII”
+keeps Cyril’s crucifixion clause alone. Adding Anathema 3 gives
+the council a direct premise about suffering. “Both edits” combines
+those changes. “Capacity only” changes Gregory alone, withholding
+just the premise that Christ suffered in his humanity. The parallel
+edition also withholds the denial of suffering in divinity.
 
 | Record | Loops on grounds | Circuit on grounds | Loops on conclusions | Circuit on conclusions |
 | --- | ---: | --- | ---: | --- |
@@ -104,10 +169,17 @@ rows against the documents.
 
 ### Distinguishing readings
 
-The [minimum selection](witnesses.md#why-two-become-five) depends on
-what a reader might lose. The [worked comparison below](#what-can-a-reader-recover-from-a-damaged-record)
-asks how much harder it is to identify a reading when a copy omits
-both an answer and a note about the edition.
+Suppose a reader records that the council of 553 opposes
+“one nature”. On our reading, the council both rejects a fusion of
+Christ’s humanity and divinity and counts two natures. Which
+objection did the reader mean? A witness who rejects fusion but
+leaves the count open could help us tell.
+
+The [minimum selection](witnesses.md#why-two-become-five) of witnesses
+depends on which answers might go missing. In the
+[worked comparison below](#what-can-a-reader-recover-from-a-damaged-record)
+we also lose the note identifying the premise an editor withheld
+before the reader recorded any answers.
 
 | Question | Finding | Reproduction |
 | --- | --- | --- |
@@ -118,13 +190,28 @@ both an answer and a note about the edition.
 | [Which distinction is easiest to lose?](fragile-readings.md) | With shared evidence, will and fusion versus number each cost three grants. Cairo §8 supplies both will counts, so two passages suffice for will while fusion versus number takes three. Independent accounts still tie at two withdrawals on one side and one on the other. At [Cyril12](fragile-readings.md#two-proofs-in-one-confession) one passage supplies two proofs of the same answer. [Withholding crucifixion alone](fragile-readings.md#when-can-a-withdrawal-expose-a-difference) distinguishes the full reading from one that grants only crucifixion, though no whole passage can. | [Grant and passage costs](../../tests/test_inquiry_fragile_readings.py) |
 | [Can one bit preserve a disagreement?](translation-loss.md) | For a fixed question, common assertions alone pick out the same unique test as common denials. Exactly one sign must follow for a yes. [Asserting two personal wills](translation-loss.md#what-changes-when-a-asserts-two-personal-wills) makes the claim of one personal will OPPOSED at `681` and BOTH at `2014`. When the target varies, [one objection per document](translation-loss.md#does-one-objection-per-document-suffice) can yield all four verdicts on human suffering. [Withholding Gregory’s event grant](translation-loss.md#does-capacity-alone-give-the-fourth-verdict) leaves three. No bit preserves all differences between readings. | [Exhaustive check](../../tests/test_research_translation_loss.py) |
 
-The [study of shared witnesses](masked-consensus.md#what-do-the-phrase-answers-conceal)
-asks whether a change of sources would be apparent in the answers.
-The result depends on what we credit the creed with saying
+Even when we can identify the reading, can we tell where the
+grounds for agreement came from? The [study of shared witnesses](masked-consensus.md#what-do-the-phrase-answers-conceal)
+considers two readers who consult separate documents. For each
+conclusion they share, we list every document in their combined
+collection that could establish it alone. Can we replace every
+supplier of each shared conclusion while preserving exactly what
+the readers agree on? If so, would either reader or the two
+together give a different answer to any of the seven dialogue
+phrases? Those answers can conceal a change that a further
+question would reveal. Which question helps depends on what we
+credit the creed of 381 with saying
 [about worship](masked-consensus.md#what-if-the-editor-omits-shared-worship)
 and [how we read Gregory and Leo](masked-consensus.md#when-does-the-second-question-matter).
 
 ### Premises and rules
+
+In his second letter to Nestorius, Cyril of Alexandria calls Mary
+Mother of God. We can also infer the title from two premises.
+Mary bore the Word, the Son of God, in his humanity, and the Word
+is God. If we lose the premise about the Word’s divinity, can we
+still establish the title? The answer depends on whether the editor
+recorded the title itself as a grant.
 
 | Question | Finding | Reproduction |
 | --- | --- | --- |
@@ -138,6 +225,13 @@ and [how we read Gregory and Leo](masked-consensus.md#when-does-the-second-quest
 
 ### Disagreement
 
+Both Arius and the bishops at Nicaea mention the claim that the
+Son did not exist before he was begotten. Arius affirms it and the
+bishops quote it to condemn it. If we kept the affirmation and
+denial but lost the names, what would entitle us to say that two
+speakers disagreed? The studies vary who supplies each premise
+and ask which differences a joint answer can hide.
+
 | Question | Finding | Reproduction |
 | --- | --- | --- |
 | [Who endorses prior absence?](attribution.md) | Shared and pooled verdicts divide nine assignments into six classes. | [Exhaustive check](../../tests/test_research_attribution.py) |
@@ -147,11 +241,14 @@ and [how we read Gregory and Leo](masked-consensus.md#when-does-the-second-quest
 
 ### Pooling evidence
 
-The [criterion for sharing premises](theory.md#when-is-a-particular-comparison-safe)
+If one writer tells us that Mary bore the Word in his humanity
+and another that the Word is God, together they give us grounds
+to call Mary Mother of God. To show that both writers could make
+that argument, we would need both premises from each. This is why
+the [criterion for sharing premises](theory.md#when-is-a-particular-comparison-safe)
 differs from the one for [pooling whole documents](hidden-bridges.md#what-the-singletons-establish).
-When even the names differ, the last two studies compare
-[relational patterns](../patterns/README.md) that the texts have
-in common.
+The last two studies ask what [relational patterns](../patterns/README.md)
+two accounts can share even when the names differ.
 
 | Question | Finding | Reproduction |
 | --- | --- | --- |
@@ -166,36 +263,46 @@ in common.
 
 ## What can a reader recover from a damaged record?
 
-Suppose we find a copy of the answers to a question about Christ.
-The heading “one nature” survives, but the answer from the Cairo
-statement of 2014 is missing. The editor withheld one premise.
-At Vincent of Lérins and the council of 681 the copy reads OPEN.
-Can we tell whether the reader asked about fusion or about an
-exact count of one nature?
+Suppose a reader chose one meaning of “one nature” and recorded
+what followed from each of 22 documents taken separately. The
+heading survives in our copy, but we have lost the reader’s gloss.
+Did the reader ask whether Christ’s divinity and humanity fused,
+or whether Christ had exactly one nature?
 
-The distinction between a blank and OPEN gives us a place to start.
-OPEN tells us that neither the claim nor its denial follows from
-the selected fragment under our rules. A blank could stand for
-any verdict. We will first ask how many witnesses must distinguish
-the readings for one missing answer to be harmless. Then we can
-see why the answer depends on whether we know which premise the
-editor withheld.
+Beside Vincent of Lérins and the Third Council of Constantinople
+(681) we find OPEN. Each entry tells us that neither the claim
+the reader chose nor its denial follows from the selected passages
+under our rules. Beside the Cairo statement of 2014 we find a blank.
+The blank tells us only where an answer is missing. The surviving
+entries may still tell us what could have stood there.
+
+We know the editor withheld one premise before the reader began,
+but the note identifying it is lost. To see why the note matters,
+we first compare two complete lists of answers and ask what a
+copyist could obscure. Then we can ask which lists the editor’s
+choice could have produced.
 
 ## How many differences must survive?
 
-If only Cairo distinguishes two readings, losing Cairo makes them
-indistinguishable. If two witnesses do, at least one remains.
-This is the principle behind [witness selection](witnesses.md).
-We count a document once whenever the readings differ there in
-affirmation, denial, or both. Two differences per pair are necessary
-and sufficient to distinguish every pair initially and after any
-one deletion. We include the initial comparison because an empty
-list has no document to delete and would otherwise pass.
+How can we tell two readings apart if a copyist loses one answer?
+For each reading we fix the premises assigned to each document and
+list the answers. We count a document once if the answers differ in
+affirmation, denial, or both. If the 2014 Cairo statement alone
+distinguishes the readings, losing its answer makes the copies
+indistinguishable. If two witnesses
+distinguish them, at least one difference survives any single loss.
 
-A wrong answer is harder to detect than a blank. Suppose two
+This is the principle behind [witness selection](witnesses.md).
+To distinguish every pair of readings both initially and after
+any one deletion, we need at least two differences per pair,
+and two suffice. We include the initial comparison because an
+empty list has no document to delete and would otherwise pass.
+
+A wrong answer can pass for an accurate copy. Suppose exactly two
 witnesses distinguish the readings and a copy agrees with the
-first reading at one witness and the second at the other. Each
-reading fits the copy if we allow one mistake. A third difference
+first reading at one witness and the second at the other. Everywhere
+else the copy agrees with both. Each reading fits the copy if
+we allow one mistake. A third difference
 rules out this explanation, since a single mistake in each account
 can explain at most two differences.
 
@@ -205,19 +312,23 @@ deletion result when equality of document keys is decidable.
 With decidable reading equality, `uniqueReading` shows that three
 differences suffice to correct one mistake.
 
-The [error correction study](error-correction.md) extends this
-reasoning beyond those Agda results. We fix a finite selection
+What if we are unsure which premises the editor assigned to each
+document? The [error correction study](error-correction.md) extends
+the argument beyond those Agda results. We fix a finite selection
 of documents, at least two readings, and a nonempty finite family
-of admissible ways to assign premises to documents. Each rival
-account uses one assignment throughout. Both must fit the same
-reliable editorial note, but the note may allow different assignments.
+of possible assignments of premises to documents. Each account
+uses one assignment throughout. A reliable editorial note can
+restrict the choices. If it names the grant withheld, both rivals
+must omit that grant. Without the note, we can try a different
+omission for each reading.
 
-Let D be the smallest number of places where accounts of different
-readings consistent with the note disagree. We can always recover
-the reading with at most e marked erasures and t wrong entries
-elsewhere exactly when **D > e + 2t**. The blanks can hide at most
-e differences. Each account can explain away at most t others as
-mistakes, so above the bound the two cannot fit the same copy.
+Among all allowed pairs of accounts for different readings, let D
+be the smallest number of documents on which their answers differ.
+We can always recover the reading with at most e marked erasures
+and t wrong entries elsewhere exactly when **D > e + 2t**.
+The blanks can hide at most e differences. Each account can
+explain away at most t others as mistakes, so above the bound
+the two cannot fit the same copy.
 
 If the bound fails, we can construct a copy that fits both. For a
 closest pair we leave min(e, D) differences blank. At most 2t
@@ -228,15 +339,26 @@ requires corrections only on the set copied from its rival.
 
 ## What if the copy omits the editor’s decision?
 
-Only three documents distinguish fusion from an exact count of
-one nature in the reference edition. Vincent and [Cairo §§4–5](../../sources/07-wills/case.json)
-deny fusion while leaving the number open. Constantinople III
-rules out a count of one while leaving fusion open.
-If both accounts use the same assignment, withholding one grant
-can affect only one document. At least two
-differences survive, enough to withstand the loss of Cairo’s answer.
+Our copy of the answers to “one nature” has a blank beside Cairo.
+At Vincent and the council of 681 it reads OPEN, so neither the
+reader’s claim nor its denial follows from either fragment. Can
+we recover the reading if we know the editor withheld one premise
+but cannot tell which one?
 
-Why might the two accounts use different assignments? The local
+In the reference edition just three documents distinguish fusion
+from an exact count of one nature. Vincent of
+Lérins and [Cairo §§4–5](../../sources/07-wills/case.json) deny fusion
+while leaving the number open. The Third Council of Constantinople
+(681) counts two natures, ruling out exactly one, and leaves
+fusion open.
+
+If the editor tells us which premise was withheld, we remove it
+from the same document for both readings. That can cost us only
+one of the three differences. Even after we lose Cairo’s answer,
+at least one other witness still distinguishes the readings.
+
+Without the note we have to consider two ways of explaining the
+OPEN entries at Vincent and the council. The local
 gloss of [Vincent of Lérins, *Commonitorium* XIV, analogy of soul and flesh](../../sources/catalog.json#L285-L301)
 renders *non confundendo* as “without confusion”. The
 [Vincent14 mapping](../../sources/05-chalcedon/case.json#L28-L37)
@@ -244,65 +366,95 @@ takes these words to deny fusion in the technical sense (`!fusion`).
 A more cautious editor might retain Vincent’s description of union
 while withholding that identification. At [`681`, Exposition following the five synods](../../sources/07-wills/case.json#L8-L15),
 the premise `count(natures,two)` excludes an exact count of one.
-Here we omit the count to see what the record can lose. The
-comparison relies on local evidence. [The Latin Library](https://thelatinlibrary.com/vicentius.html)
+We omit that count only as a hypothetical test of what the record
+can lose. The comparison relies on local evidence.
+[The Latin Library](https://thelatinlibrary.com/vicentius.html)
 and the [council edition](https://www.papalencyclicals.net/councils/ecum06.htm)
 are listed for attribution and remain unconsulted.
 
-If the copy tells us only that the editor withheld one grant,
-either omission could explain the two surviving entries. With
-Vincent’s denial missing, both witnesses leave fusion open. With
-the council’s count missing, both leave the number open. Only
-Cairo’s answer would tell these accounts apart.
+For fusion to be OPEN at both witnesses, the editor must have
+withheld Vincent’s denial. For the number to be OPEN at both,
+the editor must have withheld the council’s count. Either choice
+uses up the one omission, leaving Cairo’s premises intact.
+Cairo denies fusion (OPPOSED) and leaves the number open (OPEN).
 
 | Explanation | Vincent14 | 681 | 2014 |
 | --- | --- | --- | --- |
 | Fusion without Vincent’s denial | OPEN | OPEN | OPPOSED |
 | Number without the council’s count | OPEN | OPEN | OPEN |
 
-The rest of the collection cannot settle the question. Both
-accounts give OPPOSED at 451 and 553 and OPEN at the other
-seventeen keys. Once we lose Cairo, the copies coincide.
+Of the 22 documents, the table accounts for three. Chalcedon (451)
+and Constantinople II (553) both deny fusion and count two natures,
+so both accounts give OPPOSED at each council. The remaining
+seventeen documents give OPEN on both readings. Only Cairo’s
+missing answer could have told the two accounts apart.
 
 A note saying whether the editor kept Vincent’s denial would
-resolve this case. But suppose the missing answer is Vincent’s
-and the account for fusion omits Cairo’s denial instead. Both
-accounts now keep Vincent’s denial, so the note tells us nothing
-that would distinguish them.
-These are the only two conflicts across all three readings,
-including union without fusion or division. In both conflicts
-only the numerical account omits the council’s count. A note
-saying whether `681` lost `count(natures,two)` resolves both.
+resolve this case. But suppose we lose Vincent’s answer instead.
+The account for fusion now omits Cairo’s denial, while the numerical
+account still omits the council’s count. Both give OPEN at Cairo
+and the council. Both keep Vincent’s denial, so a note about
+Vincent no longer helps.
 
-How many witnesses would we need to consult if we had to choose
-them before the note arrived? The [minimum lists](minimal-questions.md#how-much-must-the-editor-disclose)
+Would a note about the council’s count always suffice? We now
+include a third reading of “one nature”, union without fusion or
+division. We also allow the editor to keep all 114 grants or to
+withhold any one of them. That gives 115 assignments for each
+reading. For each of the three pairs of readings we compare all
+115 × 115 pairs of assignments across the 22 documents. Only the
+two cases just described can produce identical copies after one
+answer goes missing. In both cases only the numerical account
+omits the council’s count. A note saying whether `681` lost
+`count(natures,two)` resolves both.
+
+Suppose we must choose our witnesses before that note arrives.
+How many do we need if any one answer can go missing? The
+[minimum lists](minimal-questions.md#how-much-must-the-editor-disclose)
 contain `Vincent14`, `681`, `2014`, and either `451` or `553`.
-We need the first three because a common withdrawal and a missing
-answer could each cost us one of them. The fourth distinguishes
-union from fusion if Vincent’s denial is withheld and Cairo’s
-answer is lost. Even full disclosure cannot shorten a list chosen
-in advance.
+Only the first three distinguish fusion from number in the
+reference edition. If we chose just two of them, a common
+withdrawal could remove one difference and a blank the other.
+
+To see why we need a fourth witness, suppose both accounts omit
+Vincent’s denial and we lose Cairo’s answer. This time we compare
+fusion with union without fusion or division. Vincent and the
+council of 681 now give OPEN on both readings. Of the remaining
+witnesses, only 451 and 553 support that qualified union while
+opposing fusion. Since
+both examples use the same withdrawal for the rival readings,
+even full disclosure cannot shorten a list chosen in advance.
 
 For “one will”, even full disclosure can leave us with no way to
-recover the reading. Only the council and Cairo distinguish the
-two senses. Once 681 loses `count(naturalwills,two)`, erasing
-Cairo removes the last difference. Could we recover it by
+recover the reading. Was the reader counting natural faculties
+or asking whether Christ has one personal will? Only the council
+of 681 and Cairo distinguish the two senses. Both count two
+natural wills, but only Cairo affirms one personal will. Once
+681 loses `count(naturalwills,two)`, erasing Cairo’s answer removes
+the last difference. Could we recover it by
 [asking about two wills as well](error-correction.md#does-recording-both-will-questions-help)?
 
 <details>
 <summary>Distances for all eleven comparisons and the offline check</summary>
 
+Five of the seven phrases have two readings each. Each of the
+two nature phrases has three readings and hence three pairs to
+compare. That gives eleven comparisons in all.
+
 The [withdrawal study](error-correction.md#which-withdrawals-reduce-the-correction-radius)
 finds seven of 114 withdrawals that reduce the number of errors a
 reader can correct. Three affect both nature phrases and four affect
 suffering. For instance, Leo and Cyril both support suffering in the
-flesh, but only Cyril retains that answer without crucifixion. The
+flesh, but only Cyril states it directly and so retains that answer
+when we withhold crucifixion. The
 [ambiguous copies](error-correction.md#which-copies-fit-two-readings-after-each-withdrawal)
 in that study assume a common withdrawal. The table below shows how
 far the minimum distance can fall across all 22 documents when we
-relax that assumption. The reported column considers the baseline and
-all 114 single withdrawals in turn. The hidden column admits all
-115 × 115 ordered choices, including those where the rivals agree.
+relax that assumption. Each entry counts documents where the
+answers differ. Registered uses the reference edition. Reported
+takes the minimum over the unchanged edition and all 114 single
+withdrawals, with the same choice for both readings. Hidden takes
+the minimum over all 115 × 115 ordered choices, including those
+where the rivals agree.
 
 | Phrase | Readings | Registered | Reported | Hidden |
 | --- | --- | ---: | ---: | ---: |
@@ -320,8 +472,8 @@ all 114 single withdrawals in turn. The hidden column admits all
 
 For fusion versus number, the fall from 2 to 1 explains why losing
 Cairo can obscure the reading only when the choice is hidden.
-For “one will” both columns already show 1. Even perfect knowledge of the withdrawal
-cannot replace the last distinguishing answer.
+For “one will” both columns already show 1. Even perfect knowledge
+of the withdrawal cannot replace the last distinguishing answer.
 
 The [offline check](../../tests/test_foundations_synthesis.py) recomputes
 affirmations and denials in rounds, compares distinct records for the

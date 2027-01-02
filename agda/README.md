@@ -1395,8 +1395,6 @@ python3.12 -B -m unittest tests.test_theorem_coarsening
 
 ## What the check establishes
 
-From the repo root, `python3 -m casaubon generate` rewrites exactly `Councils.agda` and `Sessions.agda`. Review their changes alongside the [case mappings](../sources/README.md). Use `python3 -m casaubon check` for a read-only comparison.
-
 The [interpreter](../casaubon/dialogue.py) starts from the premises and applies
 rules to find their consequences. The [certificate
 generator](../casaubon/certify.py) works backwards from a judgment to the
@@ -1408,5 +1406,11 @@ attribution, selection of passages, translation into grants, parsing, and
 correspondence between a transcript and its emitted contexts remain human or
 software responsibilities. The hand-written `Script` examples establish laws
 for their own calculus. They do not verify the entire interpreter.
+
+To compare the proofs on disk with those generated from the current
+[case mappings](../sources/README.md), we can run `python3 -m casaubon check`
+from the repository root. This comparison leaves the files untouched.
+The command `python3 -m casaubon generate` rewrites exactly
+`Councils.agda` and `Sessions.agda`.
 
 The Python graph search is also independent. Agda proves the stated examples and structural laws. The [study](../docs/patterns/README.md#verification-and-scope) marks which arguments are given only in prose.

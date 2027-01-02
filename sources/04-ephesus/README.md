@@ -11,7 +11,7 @@ Cyril and Nestorius agree that the divine nature cannot suffer. Why, then, do th
 
 ## God suffered
 
-Who suffered, and in what respect? In the [dialogue language](../../docs/dialogues/README.md), “God suffered” needs a reading. Both readings keep the person `word` as subject. The choice between `flesh` and `divinity` changes the second argument of `suffered(Person,Nature)`. A nature in the first slot, as in `suffered(divine,human)`, is a type error before any search for evidence.
+When Cyril says that the Word of God suffered in the flesh, does he attribute suffering to the divine nature? In the [dialogue language](../../docs/dialogues/README.md), we can give “God suffered” two readings. In both, the subject is the Word, God’s Son (`word`). The choice between `flesh` and `divinity` changes the second argument of `suffered(Person,Nature)`. A nature in the first slot, as in `suffered(divine,human)`, is a type error before any search for evidence.
 
 Once we have identified the person who suffered, we can ask how each text warrants the attribution. Two further **excerpt-based readings** illustrate the difference between asserting suffering and inferring it from crucifixion. They rely only on the supplied English words and description of Leo’s contrast. The linked editions were not consulted. Neither key changes what `431` or `use seven` grants.
 
@@ -55,7 +55,7 @@ The transcript returns to the two letters. When Nestorius’s reader tries `N by
 
 ## Try an extra premise
 
-Append these lines to a copy of the transcript.
+The reader of Nestorius’s reply (`N`) has grounds for the Word’s divinity. What would it take to derive the title *Theotokos*, Mother of God? We can try adding the premise that Mary gave birth to the Word in his humanity. The following lines go at the end of a copy of the transcript.
 
 ```text
 push
@@ -64,6 +64,6 @@ N by title
 pop
 ```
 
-The inference now succeeds. This is a hypothesis about the argument. The [1994 Catholic–Assyrian declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html), in the paragraphs on Christ's birth and Marian titles, gives a separate historical example of both titles affirmed together.
+The rule `title` now succeeds. The additional premise belongs to our experiment and carries no attribution to Nestorius. The [1994 Catholic–Assyrian declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html), in the paragraphs on Christ's birth and Marian titles, gives a separate historical example of both titles affirmed together.
 
 [Source index](../README.md) · [Source mapping](case.json)

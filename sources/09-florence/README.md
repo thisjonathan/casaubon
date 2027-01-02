@@ -21,7 +21,7 @@ The pooled query about joint origin changes from **SUPPORTED** to **BOTH** and b
 
 ## Try denying exclusivity
 
-Append these lines to a copy of the transcript.
+If a reader denies that the Spirit proceeds from the Father alone, must that reader accept the joint origin affirmed at Florence? We can try the denial in a copy of the transcript by adding the following lines.
 
 ```text
 GreekText - soleorigin(spirit,father)

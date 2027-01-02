@@ -20,7 +20,7 @@ Inside the supposition B supplies that identity. Each speaker still gets **OPEN*
 
 ## Why this matters to the first study
 
-We write $C(G)$ for everything that follows from a set of premises $G$. If we compare the conclusions the two speakers reach separately, their intersection gives us the claims they already share. In this example even the union of their conclusions misses a claim they can establish by pooling their premises first.
+In the argument for calling Mary *Theotokos*, A identifies the mother and B identifies the child as the divine Word. Let $G_A$ and $G_B$ be their respective premises while B grants that identity, and let $C(G)$ collect everything that follows from $G$. The intersection of their conclusions tells us what they already agree on. Even the union of their conclusions misses a claim they can prove by pooling their premises first.
 
 $$
 C(G_A) \cup C(G_B) \subsetneq C(G_A \cup G_B).

@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 from . import adapter as codex
-from . import browser, evidence, policy, process, protocol, prose
+from . import browser, evidence, policy, process, protocol, prose, reading
 from .store import PACKAGE, Conflict, Store, atomic, encode, git, lock, parse, sha
 
 
@@ -159,6 +159,13 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
     guide = (PACKAGE / "guidance.md").read_text()
     editorial_pass = prose.profile(t, parse(t["scope"]))
     if editorial_pass:
+        # The critic reads the candidate. Line numbers may have changed since
+        # the editor started, so locate links afresh in each pinned checkout.
+        page, = parse(t["scope"])
+        pages = reading.pages(Path(a["worktree"]), a["base_oid"])
+        info["section_links"] = reading.destinations(
+            pages.get(page, ""), reading.incoming(pages).get(page, {})
+        )
         # The same exception is visible to both writer and independent critic.
         info["objective"] += (
             "\nFor this dedicated editorial pass, the single-paper scope and editing criteria "
@@ -169,9 +176,11 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
         info["implementation_followup_paths"] = []
         if purpose == "work":
             info["objective"] += (
-                " In your summary identify a passage by its wording. Explain what a reader "
-                "already knew there, which connection was missing, and how the revision "
-                "supplies it. Keep the editorial assessment out of the article."
+                " First read the opening and each destination in section_links as independent "
+                "entries, then read the page in sequence. In your summary identify one direct "
+                "entry and one later transition by their wording. Explain what a reader could "
+                "know at each point and how the prose supplies the next connection. Keep the "
+                "assessment out of the article."
             )
     if purpose == "replan":
         from . import replan
@@ -194,7 +203,7 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
         atomic(s.folder(a["id"]) / name, brief)
         atomic(scratch / name, brief)
         initial = {key: info[key] for key in ("role", "oid", "scratch_dir", "allowed_edits", "deadline")}
-        initial.update(inputs=parse(t["scope"]), review_file=name)
+        initial.update(inputs=[page], section_links=info["section_links"], review_file=name)
         return prose.FIRST_READING + "\n" + encode(initial)
     return brief
 

@@ -304,9 +304,10 @@ grants. Only John paired with Augustine or with
 
 ## Why do all the denials survive?
 
-In the last row of the table, both witnesses have to infer the
-conclusion. Two affirmations disappear when we keep only shared
-grants, yet all 61 denials survive. Could the witnesses have reached
+When two witnesses both infer a conclusion, how often can they
+still prove it from the premises they share? Of the ten affirmations
+that both sides infer, two disappear when we keep only shared
+grants. All 61 denials that both sides infer survive. Could the witnesses have reached
 the same denial from different premises?
 
 For an affirmative question, keeping the signs present in both

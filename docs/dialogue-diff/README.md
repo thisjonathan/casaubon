@@ -1,9 +1,15 @@
 # Can a change of wording leave all answers unchanged?
 
 In the [dialogue on Constantinople II](../../sources/06-one-nature/dialogue.txt#L2-L9),
-A and B ask about “one incarnate nature.” C asks about “one nature.”
-B and C both meet an objection. If we shortened B’s question to
-match C’s, would the same argument answer both?
+A and B both ask about “one incarnate nature.” A asks whether
+Christ’s humanity and divinity are united without losing their
+distinction. B asks whether they blend into a single substance.
+The evidence they share supports A’s claim and rules out B’s.
+
+C asks about “one nature.” For C the question is whether we can
+distinguish just one nature in Christ. C too meets an objection.
+If B dropped *incarnate*, would the same objection answer both
+B and C?
 
 **The two objections would still differ.** Suppose B first adopts
 C’s wording and then takes the words in C’s sense. B gets the
@@ -28,17 +34,19 @@ on what the speaker means by *one*.
 | B | Fusion (`fusion`) | OPPOSED | The direct denial `!fusion` |
 | C | Exactly one nature (`count(natures,one)`) | OPPOSED | The count of two excludes one on the same axis |
 
-The same denial of fusion that completes A’s proof answers B’s
-question outright. C could accept that denial and still face
-an objection, since only C takes *one* to count the natures
-we can distinguish in Christ.
+The denial of fusion does two jobs. A needs it to show that the
+union preserves the distinction between humanity and divinity.
+For B that denial is the whole objection. C could accept it and
+still ask how many natures remain distinguishable. To rule out
+C’s count of one we need the premise that there are two.
 
-All three readings are available for either phrase because the
+Why can B drop *incarnate* and still ask about fusion? The
 [interpreter](../../casaubon/dialogue.py#L43-L76) looks up both
-under `nature`. Once a speaker chooses a reading, either
-wording gives the same precise claim, or **formula**. With the
+phrases under `nature`, so all three readings are available for
+either phrase. Once a speaker chooses a reading, either wording
+gives the same precise claim, or **formula**. If we also keep the
 evidence fixed, the search for proofs for and against that claim
-therefore starts from identical inputs.
+starts from identical inputs.
 
 A reader who took *incarnate* itself to exclude fusion would bar
 B’s reading of the longer form. On that account, shortening B’s
@@ -50,12 +58,14 @@ belong to a constructed exchange. The external edition was not consulted.
 
 ## Two revisions with the same answers
 
-The first transcript keeps lines 2 and 4–9 of case 06. We leave out
-A’s first question at line 3 because A has yet to say what *one*
-means. Both transcripts start empty. All three speakers share just
-`553`, so they have the same evidence. Each `read` selects a meaning
-for that speaker without committing anyone to the claim. The `?`
-asks whether the evidence supports it.
+To vary the wording alone, we need to know each speaker’s reading.
+We keep lines 2 and 4–9 of case 06, leaving out A’s first question
+at line 3 because A has yet to say what *one* means.
+
+Each replay starts empty. In both transcripts the three speakers
+share just `553`, so they have the same evidence.
+Each `read` selects a meaning for that speaker without committing
+anyone to the claim. The `?` asks whether the evidence supports it.
 
 ```text
 use 553
@@ -80,13 +90,15 @@ C read nature number
 C ? one incarnate nature
 ```
 
-The comparison pairs B’s questions on line 5 of the two blocks
-because both have the formula `fusion`. Both draw the same objection
-from the premise `!fusion` assigned to anathemas 7–8. All three
-speakers’ rows read `typed · same verdict and grounds`. In the JSON
-for these **typed** rows, `left.text` and `right.text` preserve the
-different words, and `changes` is empty because the verdict and
-selected proofs agree.
+On line 5 of each block B asks about `fusion`. The comparison
+pairs the questions by that formula even though the words differ.
+Both draw the same objection from the premise `!fusion` assigned
+to anathemas 7–8. A and C likewise keep their respective answers
+and proofs. All three rows read `typed · same verdict and grounds`.
+
+In the JSON for these **typed** rows, `left.text` and `right.text`
+preserve the different words. The list `changes` is empty because
+the verdict and the selected proofs agree.
 
 For the second revision we change just line 4 of the block above
 to `B read nature number`. Comparing the two revisions, we now find
@@ -108,10 +120,12 @@ new one as an insertion.
 
 ## Change one reading or one source
 
-To see what a change of evidence does to an argument, we need to
-hold the formula fixed. In the [wills dialogue](../../sources/07-wills/dialogue.txt)
-of case 07, A and B share Constantinople III (`681`) and each asks
-“one will” twice. Only B has settled on a reading the first time.
+B’s change of meaning left the verdict intact. Could a speaker
+keep the same meaning and get a different verdict? In the
+[wills dialogue](../../sources/07-wills/dialogue.txt) of case 07,
+A and B share Constantinople III (`681`) and each asks “one will”
+twice. Between questions A settles what *will* means, while B
+keeps the same reading and adds a source.
 
 A’s first question is AMBIGUOUS at line 3. By line 5 A is counting
 natural faculties and gets OPPOSED. The [local mapping](../../sources/07-wills/case.json)
@@ -136,17 +150,20 @@ to OPEN. This time the question stays the same and B loses the
 proof, so the **typed** row records both `verdict` and `grounds`
 in `changes`.
 
-For A’s question about natural wills we can change the grounds
-alone. If we substitute Cairo for the council, we can still infer
-from two natural wills that there cannot be just one. A’s answer
-remains OPPOSED, but the proof now cites §8 for the count of two.
-Only `grounds` changes on that **typed** row.
+Cairo also counts two natural wills. That gives us a way to
+change A’s grounds alone. If we substitute Cairo for the council,
+we can still infer from two natural wills that there cannot be
+just one. A’s answer remains OPPOSED, but the proof now cites
+§8 for the count of two. Only `grounds` changes on that **typed** row.
 
 ## Compare two dialogue transcripts offline
 
-From the repository root, the first command compares case 07 with
-itself. The second compares two UTF-8 [dialogue files](../dialogues/README.md)
-and returns the rows as JSON.
+Even when we compare case 07 with itself, the program cannot
+pair A’s ambiguous question. Without a reading it has no formula
+to match. The first command shows the two separate diagnostics
+alongside ten typed matches. The second compares two different
+UTF-8 [dialogue files](../dialogues/README.md), cases 07 and 10,
+and returns the rows as JSON. Run both from the repository root.
 
 ```sh
 python3.12 -B -m casaubon.dialogue_diff sources/07-wills/dialogue.txt sources/07-wills/dialogue.txt
@@ -173,22 +190,25 @@ These errors leave stdout empty and exit with status 2.
 
 ### Reproducing the revisions
 
-With the two case 06 blocks saved as `left.txt` and `right.txt`,
-compare them from the repository root.
+To check whether changing the wording preserves all three
+speakers’ verdicts and grounds, save the two case 06 blocks as
+`left.txt` and `right.txt`. Compare them from the repository root.
 
 ```sh
 python3.12 -B -m casaubon.dialogue_diff left.txt right.txt
 ```
 
-To compare the two revisions, use the second block as `left.txt`
-and a copy with `B read nature number` on line 4 as `right.txt`.
-Run the same command again.
+To see what happens when B keeps the words but changes the
+reading, use the second block as `left.txt` and a copy with
+`B read nature number` on line 4 as `right.txt`. Run the same
+command again.
 
-The Python interface takes one string per physical line. This
-reduction of case 07 combines two edits in one comparison. Switching
-A to the personal reading gives a **meaning** row. Removing Cairo
-leaves both of B’s questions available for **typed** matches.
-The last check swaps sources for the natural count alone.
+In a shorter version of case 07 we can see both kinds of change
+in one comparison. The Python interface takes one string per
+physical line. Switching A to the personal reading gives a
+**meaning** row. Removing Cairo leaves both of B’s questions
+available for **typed** matches, but only the second loses its
+proof. The last check swaps sources for the natural count alone.
 
 ```python
 from casaubon.dialogue_diff import compare, render
@@ -210,9 +230,10 @@ assert compare(["use 681", question], ["use 2014", question])[0]["changes"] == [
 
 ### Where did the reading come from?
 
-Moving a reading can leave it in force. Here a comment trades
-places with A’s choice. Both questions on line 3 still count natural
-wills and, with no grants, both remain OPEN in this fragment.
+If two questions have the same formula, can we still tell where
+the speaker chose that reading? Here A’s choice trades places
+with a comment. In both copies A asks about natural wills on
+line 3. With no grants, both answers remain OPEN in this fragment.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -228,15 +249,17 @@ assert row["kind"] == "typed" and row["changes"] == []
 PY
 ```
 
-Beside **readings** the display gives **reading lines**. In JSON,
-`reading_lines` mirrors `readings` by speaker and term, locating each
-active `read` by physical line from 1. Repeating a choice updates
-its line for later questions. A `pop` restores both choice and line.
+The display puts **reading lines** beside **readings**, so we
+can trace A’s choice to line 1 on the left and line 2 on the
+right. In JSON, `reading_lines` mirrors `readings` by speaker and
+term, locating each active `read` by physical line from 1.
+Repeating a choice updates its line for later questions. A `pop`
+restores both choice and line.
 
-Diagnostics keep this snapshot too, with an empty map for a speaker
-without readings. Pools show each member’s choices even though the
-explicit formula needs none. Reading lines affect neither matching
-nor proof comparison.
+Diagnostics also record the readings in force, with an empty map
+for a speaker without readings. A pool must use an explicit formula,
+so it needs no reading. The display still shows each member’s
+choices. Reading lines affect neither matching nor proof comparison.
 
 ### When the same phrase has several readings
 
@@ -261,16 +284,21 @@ The **meaning** row pairs union with number and shows
 Why does each occurrence still say `1/1`? A asks about each formula
 once, but uses the same words twice on the left.
 
-On **meaning** rows, `wording_candidates` counts questions left for
-that actor and normalized wording after excluding diagnostics and
-first-pass matches. The totals stay fixed throughout the second pass.
-They show the alternatives without settling which pairing A intended.
+On **meaning** rows, `wording_candidates` counts questions with
+the same actor and normalized wording on each side. The program
+sets aside diagnostics and matches by formula before counting.
+The totals stay fixed throughout the second pass, when the program
+pairs questions by wording. They show the alternatives without
+settling which pairing A intended.
 
 ## How to read a row
 
-Both passes require the same actor. Names are case sensitive.
-Pool order matters. `A&B` pools premises within one replay. The two
-files stay independent.
+Why did the program pair the numerical question with the first
+of A’s two questions? In both passes it takes the left questions
+in order and gives each the earliest unused right match. Both
+passes require the same actor, whether a single speaker or a
+pool. Names are case sensitive, and pool order matters. `A&B`
+pools premises within one replay. The two files stay independent.
 
 * **typed** matches take priority. The canonical signed formula
   (the claim with its affirmation or denial) can match across reordering
@@ -279,38 +307,55 @@ files stay independent.
   comments, case, and whitespace runs. Unpaired typed questions give
   **deletion** on the left and **insertion** on the right.
 * AMBIGUOUS and ILL-TYPED questions stay in separate **diagnostic**
-  rows on each side. Comparing case 07 with itself thus gives ten
-  typed matches and two diagnostics. No reading is guessed.
+  rows on each side. The program never guesses a reading.
 
-Each pass takes the earliest unused right match for each left question.
 Rows follow left order, then unused right lines. Occurrences count
-each actor/formula group per file. Repeated matches are provisional.
-Inserting an identical question early can shift later matches and
-leave the last occurrence marked as inserted. The pairing alone
-cannot tell us where the edit occurred.
+how often each actor asks about each signed formula in that file.
+Even repeated matches by formula are provisional. Inserting an
+identical question early can shift later matches and leave the last
+occurrence marked as inserted. The pairing alone cannot tell us
+where the edit occurred.
 
-Open `push` line numbers record scope without constraining matches.
-In [case 10](../../sources/10-premises/dialogue.txt) the pool asks four
-times whether Mary is Mother of God. Lines 6, 11, 13, and 16 yield
-OPEN, SUPPORTED, BOTH, and OPEN. The last answer returns to OPEN
-because `pop` removes the trial identity and denial. Later readings
+Repeated questions can also show what depended on a temporary
+assumption. In [case 10](../../sources/10-premises/dialogue.txt)
+A says that Mary bore a child, and B says that the Word is God.
+The pool asks four times whether Mary is Mother of God. At line 6
+the answer is OPEN. Once B identifies Mary’s child with the Word,
+the pool can prove the title at line 11 (SUPPORTED). A then denies
+the title, so at line 13 the pool has both a proof and a denial
+(BOTH). At line 16 the answer returns to OPEN because `pop`
+removes the trial identity and denial.
+
+All four questions can match across files even if the suppositions
+differ. The line numbers of open `push` commands record the scope
+of each question without constraining matches. Later readings
 never rewrite saved questions.
 
 `compare(left, right, left_label="left", right_label="right")` returns the
 same list as `--json`. Labels identify errors in raised `ValueError`s.
-Each row has `kind`, `left`, `right` (null for an absent side), and `changes`.
-Only **typed** matches test verdict and grounds. Grounds compare the selected
-proof trees for both signs, including rule and document origins or local
-speaker. Local turn renumbering alone is ignored. Adding or losing a proof
-changes grounds too. Unused grants and alternative proofs do not count.
-The JSON fields `documents` and `local` give the effective context. Original
-question text, readings, and proof turn numbers are retained.
+Each row has `kind`, `left`, `right` (null for an absent side), and
+`changes`. The JSON fields `documents` and `local` give the effective
+context for a question with a formula. The program retains original
+question text, readings, and proof turn numbers.
 
-The tool keeps both question lists in memory and makes two matching passes,
-without searching for an optimal edit script or truncating results. It writes
-no certificates. In [answers 52–54](../../agda/Sessions.agda#L691-L732)
-the signed denial of fusion supplies a premise for A and an objection
-to B. A separate proof maps any derivation of fusion in that context
-to the empty type. That proof establishes constructive non-derivability.
-[Agda](../../agda/README.md#what-the-check-establishes) checks the emitted
-contexts. The revised questions and their alignment are Python checks.
+Only **typed** matches test verdict and grounds. For the grounds,
+the program compares the selected proof trees for both signs,
+including the rules used and the document or local speaker
+supplying each premise. Renumbering local turns alone has no
+effect. Gaining or losing a proof changes the grounds. Unused
+grants and alternative proofs do not count.
+
+The tool keeps both question lists in memory and makes two matching
+passes without searching for an optimal edit script or truncating
+results. It writes no certificates.
+
+What do the certificates for the original dialogue about nature
+establish? In [answers 52–54](../../agda/Sessions.agda#L691-L732)
+the signed denial of fusion supplies a premise for A and an
+objection to B. For B’s answer to be OPPOSED, we also need to
+show that fusion itself cannot be derived. A separate proof maps
+any derivation of fusion in that context to the empty type.
+That proof establishes constructive non-derivability.
+[Agda](../../agda/README.md#what-the-check-establishes) checks
+the emitted contexts. The revised questions and their alignment
+are Python checks.
