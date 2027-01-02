@@ -1,21 +1,19 @@
 # Check a source collection offline
 
-The Third Council of Constantinople counts two natural wills in Christ.
-In the local account of §8 of the Cairo agreement, we find the same
-count and a further claim that Christ has **one personal will**.
-If [case 07](../studies/07-wills.md) includes both texts, why does
-the question of one personal will remain open when B first asks it?
+In [case 07](../studies/07-wills.md), two readers take “will” in
+different senses. One of them, B, can cite §8 of the Cairo agreement
+for **one personal will** in Christ. Yet a search of Casaubon’s catalog
+turns up no words from the agreement. What can we verify about B’s
+citation without a transcription?
 
-The two readers, A and B, begin with only the selected clauses from
-the council. That lets us compare two meanings of “will” on the
-same evidence. When B adds Cairo at
-[line 13](../../sources/07-wills/dialogue.txt#L13), we can hold the
-meaning fixed and see what a second witness contributes. To tell which
-witness answers B, we need to know how the case records §8.
+We can trace the claim to the editor’s reading of a particular passage.
+To see what that reading adds to the testimony of the Third Council
+of Constantinople, we can compare the answers B receives before and
+after introducing Cairo at [line 13](../../sources/07-wills/dialogue.txt#L13).
 
 ## What belongs to the case?
 
-A **case** pairs a question with a trial dialogue. The
+A **case** pairs a question with a trial dialogue. For case 07 the
 [registry](../../casaubon/registry.py) reads the question and document
 definitions from [case.json](../../sources/07-wills/case.json).
 The **document** with the key `2014` gives a title, a source link, and
@@ -31,24 +29,21 @@ editor reads Cairo as affirming the claim and records it as a **grant**.
 The reader who selects `2014` can therefore use the personal count as
 a premise along with the other grants from both passages.
 
-The key tells us which document supplies a grant even when a reader
-selects it in another case. For instance, case 07 defines the council
-document `681` once, and [case 11](../../sources/11-counterpositions/dialogue.txt#L9)
-can select it again. To find out who actually selects each document in
-case 07, we need the moves in [dialogue.txt](../../sources/07-wills/dialogue.txt).
-When the registry discovers cases, it checks only that this file exists.
-It reads neither the historical commentary in the
-[case README](../../sources/07-wills/README.md) nor the catalog.
+The key follows the document across cases. For example,
+[a speaker in case 11](../../sources/11-counterpositions/dialogue.txt#L9)
+selects the council document `681` defined in case 07. To find out
+which documents A and B select in case 07, we need their
+[dialogue moves](../../sources/07-wills/dialogue.txt). During discovery
+the registry checks only that the transcript exists. It reads neither the
+[historical commentary](../../sources/07-wills/README.md) nor the catalog.
 
-The locator tells us where to look in the agreement. To see whether
-we have the words of §8 here, we need the catalog. The
+The locator tells us where to look for the words of §8. The
 [catalog reader](../../casaubon/catalog.py) loads transcribed excerpts
 separately from [sources/catalog.json](../../sources/catalog.json).
 Each **catalog passage** has its own identifier. A linked excerpt names
 a document key and may cite a subset of its direct grants. An unlinked
 excerpt has `document: null` and no grants. Neither document in case 07
-has a local catalog transcription. We can trace B’s answer to the
-editor’s reading of §8, but we cannot check its wording in the catalog.
+has a local catalog transcription.
 
 For comparison, [chalcedon-natures](../../sources/catalog.json#L156-L174)
 transcribes *ἐν δύο φύσεσιν* from Chalcedon’s Definition, “Final confession,
@@ -62,49 +57,50 @@ attributions distinct. The external editions were not consulted here.
 
 ## Example · One will
 
-In the [local account of the Exposition](../../sources/07-wills/README.md#L5-L14),
-the human will follows the divine. The [mapping of natural volitions and action](../../sources/07-wills/case.json#L16-L21)
-records agreement (`concord`), a direct denial of opposition
-(`!opposition`), and two natural wills. What, then, could the trial
-readers mean by “one will”?
+The two readers share only the council document `681` at first. In the
+[local account of the Exposition](../../sources/07-wills/README.md#L5-L14),
+Christ’s human will follows his divine will. The
+[editor’s mapping](../../sources/07-wills/case.json#L16-L21) records
+agreement (`concord`), a direct denial of opposition (`!opposition`),
+and two natural wills.
 
-Their English question first comes back **AMBIGUOUS**. They might
-count the faculties of Christ’s two natures or ask about the will
-of the person who acts. A chooses the first reading,
-`count(naturalwills,one)`, and gets **OPPOSED**. The council counts
-two, so the [exact count rule](../../casaubon/corpus.py#L94-L101)
-excludes one.
+A’s “one will” is **AMBIGUOUS** until A specifies what to count.
+Counting the faculties of Christ’s two natures, A gets **OPPOSED**
+for `count(naturalwills,one)`. Unlike `!opposition`, this denial
+requires an inference. The [exact count rule](../../casaubon/corpus.py#L94-L101)
+excludes one natural will given the council’s count of two.
 
-B asks about `count(personalwills,one)`. If one acting subject implied
-one personal will, the council’s `count(subjects,one)` would settle the
-question. But the rule excludes rival counts only of the same thing.
-No rule transfers the count from subjects to wills. B gets **OPEN**
-because neither the personal count nor its denial follows from this
-fragment of `681` under these rules.
+B asks about the person who exercises both faculties. If one acting
+subject whose wills agree must have one personal will, the council’s
+`count(subjects,one)` together with `concord` would settle the question.
+But the rule excludes rival counts only of the same thing. No rule
+transfers the count from subjects to wills. At line 11 B gets **OPEN**
+because neither `count(personalwills,one)` nor its denial follows
+from this fragment of `681` under these rules.
 
-B keeps the personal reading. At line 13, `B uses 2014` adds Cairo
-to B’s evidence alone. Both readers still have the council. The
-[local summary of Cairo §8, p. 5](../../sources/07-wills/README.md#L7)
-attributes one personal will to the acting subject explicitly.
-The dialogue now answers **SUPPORTED** and shows why on the next line.
+With `B uses 2014`, B alone adds Cairo to the shared council evidence.
+B repeats the personal question at line 14 and gets **SUPPORTED**.
+The [local summary of Cairo §8, p. 5](../../sources/07-wills/README.md#L7)
+explicitly attributes one personal will to the acting subject.
 
 In `count(personalwills,one) ← 2014 · §8, natural faculties and personal will`,
 the claim stands on the left. On the right, the document key and
 locator take us back to the fourth entry in the
 [Cairo mapping, §8](../../sources/07-wills/case.json#L34-L39).
-A needed a rule to exclude one natural will, whereas B can cite a
-direct grant of one personal will. When B asks about two natural wills
-at line 15, the answer still cites the council. Sharing Cairo from
-the start would have hidden what the council alone left open.
+B can cite that grant directly. Sharing Cairo from the start would
+have hidden what the council alone left open.
+
+The second entry in §8 grants two natural wills, although the reply
+at line 15 cites only the council for that count. The dialogue keeps
+one proof of each claim or denial it establishes. Here it finds the
+same grant in both documents and records the first, from `681`.
 
 ### Reproduction
 
-Run these commands from the repository root. The first search returns
-the Greek passage under `451`. The second reports `No matching excerpts.`
-for case 07. The third command replays the
-[full dialogue](../../sources/07-wills/dialogue.txt#L2-L17).
-Compare B’s answers at lines 11 and 14 to see how a document with no
-catalog excerpt can still supply a premise.
+From the repository root, compare the catalog results for Chalcedon
+(the Greek passage under `451`) and case 07 (`No matching excerpts.`).
+The third command replays the [full dialogue](../../sources/07-wills/dialogue.txt#L2-L17),
+including the citations at lines 14 and 15.
 
 ```sh
 python3.12 -B -m casaubon catalog chalcedon-natures
@@ -112,9 +108,9 @@ python3.12 -B -m casaubon catalog --case 07
 python3.12 -B -m casaubon run 07
 ```
 
-To isolate the four replies to `one will`, start `python3.12 -B dialogue.py`
-with no documents, commitments, or readings. Enter lines 2–5, 10–11,
-and 13–14 of the original dialogue.
+For just the four replies to `one will`, enter lines 2–5, 10–11,
+and 13–14 in an empty `python3.12 -B dialogue.py` session
+(no documents, commitments, or readings).
 
 ```plaintext
 use 681
@@ -144,9 +140,8 @@ print(books["681"].claims["count(naturalwills,two)"])
 ```
 
 The result, `Exposition, natural volitions and action`, locates the
-editor’s grant of two natural wills. The denial of one natural will
-comes from a rule. See the [two readings](../../sources/07-wills/README.md)
-for why that inference leaves the personal count open in `681`.
+editor’s grant of two natural wills. The [case notes](../../sources/07-wills/README.md)
+distinguish this count from the personal count in Cairo.
 
 Each call to `discover` returns fresh case and document dictionaries.
 These requirements also apply to [draft collections](#look-up-a-draft-case).
