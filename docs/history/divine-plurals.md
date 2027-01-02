@@ -1,34 +1,34 @@
 # Who is the “we” in Genesis?
 
-When [Rabbi Samlai’s visitors](#what-did-the-visitors-hear) leave,
-his students press him for an answer. What would he tell *them*?
-The visitors had asked about God’s words in
-[Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm).
-Does נַעֲשֶׂה אָדָם (“let **us** make a human being”) imply several
-gods? Samlai points to the next verse, where the narrator says
-וַיִּבְרָא (“and **he** created”).
+In [Genesis 1:26–27](https://mechon-mamre.org/p/pt/pt0101.htm), God says
+נַעֲשֶׂה אָדָם (“let **us** make a human being”). In the very next verse,
+the narrator switches to the singular, וַיִּבְרָא (“and **he** created”).
+If one God made humanity, why did he say “us”?
 
-The students could grant that one God made humanity and still
-wonder why he said “us”. “He created” would follow “I will make”
-just as naturally. This time Samlai distinguishes the making of
-Adam and Eve from the birth of their descendants, in which a man,
-a woman and the divine presence take part. His replies together
-can answer the objection and explain the plural only if God’s
-proposal to make a human being already looks ahead to those births.
+The Jewish commentary [*Genesis Rabbah* 8.9](#what-does-consultation-settle)
+describes a visit to Rabbi Samlai. His visitors ask whether “let us make”
+implies several gods. Samlai points to the singular verb in the next verse.
 
-We know the exchange here only through a paraphrase of
-[*Genesis Rabbah* 8.9](#what-does-consultation-settle), part of a
-collection of interpretations of Genesis by Jewish teachers.
-It leaves the students’ precise question open. What we can trace
-is how readers used the two forms, whatever brought them together
-as Genesis took shape. At [Babel in Genesis 11](babel.md#which-verb-does-the-reader-choose)
-the rabbis in *Sanhedrin* answer the same objection with “he
-descended”. Coming *before* “let us descend”, that singular cannot
-tell us who took up the invitation.
+After [the visitors leave](#what-did-the-visitors-hear), Samlai’s students
+ask what answer he would give *them*. We know the exchange only through
+a paraphrase that leaves their precise question open. Yet we can see
+why a reader might want a second answer. “He created” would follow
+“I will make” just as naturally. What explains the plural?
 
-If “let us make” concerns only the first human being, do the words
-imply a second worker? [Philo](#why-would-a-creator-employ-help) gives those God addresses a task.
-Yet [a sculptor](#the-sculptors-self-address) can say the same words alone in his workshop.
+Only the students hear Samlai distinguish the making of Adam and Eve
+from the birth of their descendants. A man, a woman, and the divine
+presence take part in each later birth. Those three could account for
+“us” if God’s words already look ahead to the generations to come.
+
+Whatever the origins of the shift in number, we can trace how readers
+used it to answer objections. At [Babel in Genesis 11](babel.md#which-verb-does-the-reader-choose),
+for example, the rabbis in *Sanhedrin* also appeal to a singular verb.
+This time “he descended” comes *before* “let us descend”.
+
+In the creation story, what if God has only the first human being
+in view? [Philo](#why-would-a-creator-employ-help) gives those God addresses
+a share in the work. But does “let us make” require a second worker?
+One ancient reader invites us to picture [a sculptor](#the-sculptors-self-address) working alone.
 
 ## The sculptor’s self-address
 
@@ -1125,14 +1125,14 @@ means to teach rulers how to govern.
 
 ### What did the visitors hear?
 
-The danger Moses foresees in 8.8 takes the form of a question in
-*Genesis Rabbah* 8.9. Does “let us make” imply several gods?
-Samlai directs his visitors to the narrator’s account in Genesis
-1:27. The verb in “he created” is singular, and so is the possessive
-in “his image”. Both weigh against the visitors’ inference. We
-cannot tell whether the visitors went away persuaded.
+In the Jewish commentary *Genesis Rabbah* 8.9, visitors ask Rabbi
+Samlai whether “let us make a human being” in Genesis 1:26 implies
+several gods. In the preceding story (8.8), Moses worries that readers
+might draw just this conclusion. Samlai’s reply draws on Genesis 1:27.
+Both the verb in “he created” and the possessive in “his image” are
+singular. We cannot tell whether the visitors left persuaded.
 
-After the visitors leave, the students ask what Samlai would tell
+Once the visitors have gone, Samlai’s students ask what he would tell
 them. He distinguishes the formation of Adam and Eve from the
 births of their descendants, in which a man, a woman, and
 the divine presence take part. Why draw that distinction here?
