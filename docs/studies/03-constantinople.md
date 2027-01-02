@@ -2,21 +2,23 @@
 
 In the local English gloss of the creed attributed to Constantinople
 in 381, the Holy Spirit is “worshipped together with Father and Son.”
-Could a creature receive that worship? If it belongs only to the
-uncreated, the creed has told us enough to rule out a created Spirit.
-Where does the restriction come from?
+The editor reads the creed as denying that the **Son** was created.
+In the editor’s account of the next synod’s letter of 382, the
+subject of that denial is the **Spirit**. Could the creed alone
+justify that change of subject? It could if the worship they receive
+together belongs only to the uncreated.
 
 In Casaubon’s dialogue the question whether the Spirit is created,
 `created(spirit)`, initially receives the answer `OPEN`. Neither the
 claim nor its denial follows from the selected clauses of the creed
-and the rules in use. When the reader adds the next synod’s letter
-of 382, the answer becomes `OPPOSED`. Now the denial alone follows.
+and the rules in use. When the reader adds the letter,
+the answer becomes `OPPOSED`. Now the denial alone follows.
 
 Perhaps the creed tells us who receives this worship and the letter
 tells us who can receive it. If that were all the letter contributed
 to the argument, we would still need the creed to identify the
 Spirit as a recipient. Yet **the letter alone gives the same answer**.
-To see why, we need to follow the subject of each clause.
+Where, then, does the creed bring the Son and the Spirit together?
 
 <a id="381--follow-the-two-clauses"></a>
 
@@ -59,15 +61,14 @@ He is the one described as συμπροσκυνούμενον, and the grant
 worship with Father and Son is already part of what `coworship`
 means.
 
-The editor does record a denial of creaturehood under
+In the Son’s own article,
 [Exposition of the 150, Son](../../sources/03-constantinople/case.json#L8-L14),
-where the exclamation mark in `!created(word)` denies that the Son
-was created. To extend that denial to the Spirit on the strength
-of the worship they receive together, a reader might reason that
-no creature could receive such worship. None of the
-[rules](../../casaubon/corpus.py#L65-L105) makes that inference.
-Indeed, since no rule affirms or denies that anyone was created,
-the denial we find on adding the letter must come from a grant.
+the editor records `!created(word)`. The exclamation mark denies
+that the Son was created. The Spirit clause puts the two together
+in worship. None of the [rules](../../casaubon/corpus.py#L65-L105)
+allows us on that ground to extend the denial to the Spirit.
+In fact, no rule affirms or denies that anyone was created. The
+denial we find on adding the letter must come from a grant.
 
 <a id="382--locate-the-denial"></a>
 
@@ -98,7 +99,10 @@ to *Spiritus Sanctus*. We can point to the Latin words denying that
 the Holy Spirit was created. For `382` **the denial is explicit in
 the mapping**. We have only the editorial paraphrase, with no
 original-language excerpt in the catalog against which to check
-the letter’s wording.
+the letter’s wording. We can trace the change of subject in the
+editor’s two entries. Since the selected articles of the creed
+leave the Spirit’s creaturehood open under these rules, the change
+gives us no grounds for saying that the two synods disagreed.
 
 A reader might hear the denial in the very act of confessing in
 381 that the Spirit is worshipped with Father and Son. If the editor
@@ -296,6 +300,7 @@ It still counts when we return to all the documents’ conclusions,
 since no filled triangle contains the line from the letter to the
 Quicumque.
 
+What if we extend the Latin citation beyond the Spirit clause?
 In the wider [Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp),
 Father, Son, and Spirit appear before *una est divinitas*.
 If we record one divine essence, the Quicumque agrees with both
@@ -312,8 +317,9 @@ leave just **one** marked side. Our loop has exactly one, from the
 Quicumque to 381.
 
 Does the list of names warrant saying specifically that Father and
-Son share an essence? On that reading all three witnesses affirm
-the same relation, filling the triangle at once.
+Son share an essence? If we credit the Quicumque with that relation,
+it shares a premise with both the creed of 381 and the synodal letter.
+That one premise fills the original triangle.
 
 Returning to the Spirit clause alone, we can read the two complements
 in *a Patre et Filio* separately. Both creeds then share a premise
@@ -324,28 +330,36 @@ All four witnesses still agree with 381 in conclusion, but only John
 now shares its premise. The circuit through the Quicumque survives
 only when we compare conclusions.
 
-[Which article we can cite](../../tests/test_warrant_scope_381.py)
-thus depends on both the sense of the Latin and the extent of the
-Greek citation. Even a circuit of shared premises cannot show that
-the bishops followed Gregory’s argument from procession or took
-worship to reveal what the Spirit is.
+On the distributive reading of the Latin, [the circuit of shared premises](../../tests/test_warrant_scope_381.py)
+takes us from the Spirit clause of the Greek creed to the Son article.
+Only there do we find the agreement with the letter on shared essence.
+Citing both articles together completes the circuit without telling
+us whether the bishops followed Gregory’s argument from procession
+or took worship to reveal what the Spirit is.
 
 ### Can one passage of 382 speak for the letter?
 
-Joining the articles of 381 created a loop. Joining the two passages
-of the letter can make one disappear. The difference turns on a
-claim about Christ’s humanity.
+At the letter’s corner of the same circuit, one passage suffices.
+In the confession of the Trinity the editor finds both the Son’s
+shared essence with the Father and the denial that the Spirit was
+created. The confession even supplies the count of one essence for
+the stricter trial. What would we lose by ending the citation there?
 
-Four other witnesses agree with the letter that the Son shares the
-Father’s essence, and four agree that Christ had a human mind.
-An editor abridging the letter for someone who already has the creed
-of 381 can omit the first claim without losing a conclusion. The
-creed supplies it. Yet the cut erases the only premise the two texts
-share. Omit the human mind instead and even the combined evidence
-loses that conclusion.
+The next passage concerns the humanity the Word assumed. On the
+local reading the bishops affirm there that Christ had a human mind.
+Four other witnesses agree with the letter on this point, and four
+agree that the Son shares the Father’s essence.
 
-Could the shortened letter recover the Son’s shared essence with
-the Father on its own? A [trial inference](../../tests/test_warrant_warrant_382.py)
+Suppose an editor is abridging the letter for a reader who already
+has the creed of 381. If the citation ends at the confession, the
+reader can no longer establish that Christ had a human mind. Neither
+article of the creed supplies that claim. If the editor omits the
+Son’s shared essence instead, the creed still supplies it. The reader
+keeps every conclusion but loses the only premise the two texts share.
+
+Could a reader of the shortened letter infer that the Son shares
+the Father’s essence without consulting the creed? A
+[trial inference](../../tests/test_warrant_warrant_382.py)
 takes a count of one essence to identify Father and Son as its
 bearers. Alexandria in 362 grants the count, so the shorter letter
 still shares a proof with Alexandria. Nicaea, Constantinople in 381,
@@ -355,10 +369,8 @@ relation on the strength of a count alone. Requiring three hypostases
 as well avoids that inference without settling whose essence the
 letter counts.
 
-For the Spirit circuit the confession of the Trinity alone gives us
-the Word’s shared essence with the Father and the denial that the
-Spirit was created. It even supplies the count for the stricter trial.
-Can we also cite it for everything the letter shares with
+With every grant restored and the trial rules set aside, can we
+cite just one passage for everything the letter shares with
 [Chalcedon](https://www.papalencyclicals.net/councils/ecum04.htm)?
 
 On the local reading of the [Definition, final confession](../../sources/05-chalcedon/case.json#L11-L25),
@@ -380,15 +392,17 @@ premises first and then replacing each passage name by `382` gives
 exactly the shared proofs we find with the whole letter. What changes
 is which agreements one citation can sustain at once.
 
-Follow three agreements from the confession of `382`. The shared
-essence of Word and Father takes us to `451`, the human mind to
-Constantinople II (`553`), and the count of one essence back to the
-confession. Chalcedon names two who share an essence without giving
-the count. Constantinople II gives the count without naming the pair
-in that relation.
+Why does it matter whether we can cite the confession of `382` for
+both claims? It already agrees with `451` on the Word’s shared
+essence with the Father. A third witness, Constantinople II (`553`),
+agrees with Chalcedon on the human mind and with the confession
+on the count of one essence. These agreements form a new circuit.
+Chalcedon names the pair without giving the count. Constantinople II
+gives the count without naming the pair in that relation.
 
-Here we fill a triangle when all three witnesses share a proof for
-any one of these questions. With the passages separate, even combining
+We now restrict the comparison to those three questions and
+fill a triangle when all three witnesses share a proof
+for any one of them. With the letter’s passages separate, even combining
 triangles from the entire collection cannot fill this circuit. Once
 we cite the whole letter, **382–451–553** itself fills it because all
 three now grant a human mind.
@@ -669,10 +683,10 @@ Trial + coworship(spirit)          # OPEN
 Trial ? created(spirit)            # OPEN
 ```
 
-On creation, Letter and the pool both answer `OPPOSED`. To check
-that the shared creed has not carried over from the previous
-dialogue, we need Letter’s answer about worship. With the letter
-alone that question stays `OPEN`.
+On creation, Letter and the pool both answer `OPPOSED`. Letter’s
+answer about worship lets us check whether the shared creed has
+carried over from the previous dialogue. With the letter alone that
+question stays `OPEN`.
 
 Pooling lasts one turn, so Creed’s next answer is unchanged.
 It tells us what the selected grants, commitments, and rules leave
