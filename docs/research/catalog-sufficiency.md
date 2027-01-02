@@ -13,17 +13,14 @@ count of two rules out exactly one. To accept the first reading
 by elimination we would have to assume that the council must
 endorse one of the three.
 
-The first reading makes a positive claim of its own. It says that
-the natures are united. The editor takes the denials of fusion and
-division from the adverbs but finds the affirmation of union in
-the wider confession of one Son.
-**The excerpt still singles out the first reading even when it
-gives us too little to affirm it.**
+What the first reading adds to the denials of fusion and division
+is the affirmation of union. The editor finds it in the wider
+confession of one Son.
 
 Casaubon calls each claim an editor takes directly from a passage
-a grant. The catalog entry `chalcedon-natures` links the numeral to
-an exact count and the adverbs to separate denials of fusion, change,
-division and separation. The [wider reading of the Definition](../../sources/05-chalcedon/case.json)
+a grant. The catalog entry `chalcedon-natures` supplies five grants.
+The numeral fixes the count, and the adverbs separately exclude
+fusion, change, division, and separation. The [wider reading of the Definition](../../sources/05-chalcedon/case.json)
 (document key `451`) also grants `union`. Under the [rules of the calculus](../../casaubon/corpus.py),
 that affirmation together with the denials `!fusion` and `!divided`
 establishes qualified union (`united`).
@@ -33,16 +30,13 @@ establishes qualified union (`united`).
 | Final confession and exclusions | SUPPORTED | OPPOSED | OPPOSED |
 | Excerpt links alone | OPEN | OPPOSED | OPPOSED |
 
-Suppose we kept only a record of which readings received the same
-answer. In both rows we would put fusion and the numerical reading
-together and leave qualified union on its own. In the first row it
-stands alone because the wider confession supports it. In the second
-it stands alone because the excerpt leaves it OPEN. Neither affirmation
-nor denial follows from the five grants under these rules.
-
-A reader who takes the qualifications themselves to affirm union
-could restore the first answer without changing any comparison
-among these three readings.
+In both rows fusion and the numerical reading receive the same
+answer, and qualified union stands alone. **A record of those ties
+and differences would hide the loss of the argument.** With the
+five grants alone, qualified union is OPEN because neither affirmation
+nor denial follows. A reader who takes the qualifications themselves
+to affirm union could restore the first verdict without changing
+the grouping.
 
 The Greek here follows the local transcription of the [Early Church Texts
 edition](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml).
@@ -61,19 +55,20 @@ confession of one Son to supply the union.
 
 To decide how much the extract warrants, we would need to see how
 the Greek identifies the one recognized, how the adverbs attach to
-the participle and how the construction leads into the clauses on
+the participle, and how the construction leads into the clauses on
 preserving each nature’s properties. If the council invokes those
 properties to exclude confusion, its instruction about recognition
 also tells us something about its object. If identifying the one
 recognized already commits the speaker to union, even the short
 extract supplies the affirmation missing from its five catalog links.
 
-Where could a reader find the missing affirmation? Suppose we keep
-the five links and can also consult [Constantinople II](../../sources/06-one-nature/case.json)
-(`553`). No excerpt links to that council, and no rule concludes
-`union`, so we need a passage that grants it directly. We count
-one addition whenever we take all the grants assigned to one
-passage in one document, even if we already have part of it.
+Suppose we keep the five catalog links and look beyond the excerpt
+for the affirmation of union. We can draw on the rest of Chalcedon
+and on [Constantinople II](../../sources/06-one-nature/case.json)
+(`553`), for which we have no catalog excerpt. Since no rule concludes
+`union`, we need a passage that grants it directly. We count one
+addition whenever we take all the grants assigned to one passage
+in one document, even if we already have part of it.
 
 Two passages qualify. Completing **451, Definition, final confession**
 gives us the entire argument for `united` at Chalcedon. If we choose
@@ -119,7 +114,7 @@ found the same two minima for both `union` and `united`.
 
 The tie depends on a denial that a reader of *γνωριζόμενον* might
 withhold. Suppose one reader accepts all five links, another keeps
-only the count of two natures and a third accepts none. Withholding
+only the count of two natures, and a third accepts none. Withholding
 a denial gives no support to its opposite. Which **one selection
 of wider passages** lets all three establish qualified union, even
 if they use different arguments?
@@ -201,12 +196,16 @@ title includes the other, we keep both until we know which other
 passages we need. Forward inference over all 64 subsets of the six
 passages [confirmed both results](../../tests/test_warrant_coverage.py).
 
-Two readers can also use the same selection differently. Suppose
-one withholds the direct title at Anathema 6 while the other withholds
-divinity at Anathema 10. We need all three passages to satisfy both,
-though neither uses all three. If the second reader accepts divinity,
-the indirect pair suffices for both. Keeping only that reader’s
-shortest route would still charge us for Anathema 6.
+Now suppose two readers seek **only the title**. Which passages
+must we put before them so that each can establish it? The first
+withholds the direct title at Anathema 6 and so needs Anathemas
+2–3 and 10 to infer it. The second withholds the Word’s divinity
+at Anathema 10 and so must cite Anathema 6. Between them they need
+all three passages.
+
+If the second reader accepts the Word’s divinity at Anathema 10,
+both can use the first reader’s pair. Keeping only the second
+reader’s shortest proof would still send us to Anathema 6.
 
 Inferring the title still leaves us short of a citation for the
 council’s **defence** of it. Even at Anathema 6 the mapping records
@@ -216,31 +215,28 @@ to the council.
 
 ## Can every pair share an argument that the three lack together?
 
-The difference between naming Mary and explaining the name becomes
-sharper when we read Anathema 6 alongside [Chalcedon’s Definition](https://www.papalencyclicals.net/councils/ecum04.htm).
-The [final confession at `451`](../../sources/05-chalcedon/case.json)
-gives the editor a third way to reach the title. Mary bore the child
-according to his humanity. Since the child is the same person as
-the Word, the [rule `birth`](../../casaubon/corpus.py#L68-L69) attributes
+[Chalcedon’s Definition](https://www.papalencyclicals.net/councils/ecum04.htm)
+gives the editor a third way to reach the title. On the registered
+reading of the [final confession at `451`](../../sources/05-chalcedon/case.json),
+Mary bore the child according to his humanity. Since the child is
+the same person as the Word, the [rule `birth`](../../casaubon/corpus.py#L68-L69) attributes
 that human birth to the Word. The confession also supplies his
 divinity, so `title` applies. A reader who starts instead from
 Anathemas 2–3 at `553` can take the Word’s human birth directly.
 The two readers can agree on the last inference while disagreeing
 about what warrants its first premise.
 
-Two readers share an argument if they can start from the same
-**direct premises**. Dropping any premise we can spare leaves
-exactly three arguments here. We can cite the title directly.
-The only rule that yields it, `title`, requires the Word’s human
-birth and divinity. We can take the birth directly or, by `birth`
-alone, trace it back to the child’s human birth and identity with
-the Word. Taking divinity from the confession or Anathema 10 makes
-no difference to this count.
+Two readers share an argument here if they can start from the same
+**direct premises**. Once we drop any premise we can spare, these
+three routes exhaust the possibilities. Only `title` yields the
+title by inference, and only `birth` yields the Word’s human birth
+by inference. Taking divinity from the confession or Anathema 10
+makes no difference to this count.
 
 Consider three editors who have both councils before them. Each
 suspends just one attribution in the wider mappings, leaving the
 excerpt links intact. The first withholds the title at Anathema 6,
-the second the Word’s human birth at Anathemas 2–3 and the third the
+the second the Word’s human birth at Anathemas 2–3, and the third the
 child’s human birth in the confession. None denies the claim in question.
 
 The first two editors can still start with the child. The first and
@@ -301,8 +297,7 @@ attaches to the Son identified as the Word, a reader might take
 the confession to attribute the birth directly to the Word.
 Recording that birth at `451` would give all three both premises
 of `title` in the confession alone, even with their omissions in
-force. Whether Constantinople itself **used** the title calls for
-a different kind of evidence.
+force.
 
 ## What can Gregory and the council prove on the same grounds?
 
@@ -314,36 +309,34 @@ The registered mapping directs a reader seeking a defence of
 *Theotokos* to Anathema 6. A reader collecting uses of the title
 would have reason to mark the earlier passage too.
 
-Read Anathemas 2–3 alongside Gregory of Nazianzus. In the
-[mapping of Letter 101](../../sources/12-gregory/case.json),
-“Ep. CI, attribution of the passion and the Marian title” supplies
-the title directly. If we **pool** the passages, Gregory’s testimony
-alone suffices. Now add Anathema 10. Its affirmation of the Word’s
-divinity, taken with his human birth from Mary in Anathemas 2–3,
-gives the council’s reader both premises of the editor’s rule for
-the title. Even without Anathema 6, each witness can now support
-the same conclusion independently.
+What difference would that second citation make to a reader comparing
+the council with Gregory of Nazianzus? We start with the catalog
+excerpts, which give us Gregory’s claims about suffering but lack
+the title. We can add any of six council passages (`553`) and two
+from the [mapping of Letter 101](../../sources/12-gregory/case.json)
+(`Gregory101`).
 
-Could the two readers give the same reason? To find **common grounds**
-we first keep only the premises both witnesses grant, then ask what
-follows. Gregory’s mapping supplies neither the birth nor the divinity,
-so the inference from the council’s passages cannot serve them both. The only argument
-they can share for the title is the direct attribution itself.
-If we count the name given to Mary in Anathema 2 as a direct grant,
-we can cite both witnesses for the title even before adding Anathema
-10. For the council’s defence we must still turn to Anathema 6.
+Suppose we choose Anathemas 2–3 and Gregory’s
+“Ep. CI, attribution of the passion and the Marian title”.
+On the registered reading, only Gregory’s passage supplies the
+title directly, so it suffices if we **pool** the passages.
+Adding Anathema 10 lets the council’s reader reach the same
+conclusion independently. It supplies the Word’s divinity,
+and Anathemas 2–3 supply his human birth from Mary.
 
-Starting with the catalog excerpts, we have Gregory’s claims about
-suffering but lack the title. We can add any of six council passages
-(`553`) and two from the letter (`Gregory101`). On the registered
-reading, **one addition** suffices for a pooled proof, either
+For **common grounds** we first keep only the premises both witnesses
+grant, then ask what follows. Gregory’s mapping supplies neither
+premise of the inference, so the only argument the two can share
+for the title is the direct attribution itself.
+
+For a pooled proof, **one addition** to the excerpts suffices, either
 Gregory’s passage on the title or Anathema 6. A shared proof needs
 **both**. Of the [208 selections with a pooled proof](../../tests/test_warrant_coverage.py),
 exactly 64 contain both passages, since each of the other six can
 be included or left out.
 
-Counting the earlier use as a grant raises the shared count
-**from 64 to 96** across all [256 selections](../../tests/test_occurrences.py).
+Counting the use in Anathema 2 as a direct grant raises the shared
+count **from 64 to 96** across all [256 selections](../../tests/test_occurrences.py).
 The additional selections all include Gregory’s title and Anathemas
 2–3 but lack Anathema 6. That leaves five passages free to vary.
 Anathema 10 is one of them because the earlier use of the title
@@ -501,7 +494,7 @@ from the indexed wording on the catalog reading.
 
 Returning to the two grants alone, we lose every claim in the
 [Son article](../../sources/03-constantinople/case.json) about the Word’s
-generation by the Father, existence before the ages, divinity and
+generation by the Father, existence before the ages, divinity, and
 shared essence, as well as the explicit denial that he was created.
 Only shared essence comes up among the nine questions. To see what
 the letter contributes, ask that question on either side of its
@@ -602,13 +595,14 @@ unlisted keys each require one trial with no additions.
 | 681 | 4 | 0 | 6 | 2 | 2 |
 | 2014 | 32 | 0 | 8 | 4 | 5 |
 
-At Chalcedon (`451`) the one lost distinction concerns suffering.
-The Definition’s exclusions deny that the Word suffered in his
-divinity (`!suffered(word,divine)`) while leaving suffering in the
-flesh open. Restoring that denial recovers all five distinctions.
-Only when we ask what the council affirms about union do we need
-the second grant. At Cairo the extra grant restores whichever count
-of will the cheaper record omitted.
+At Chalcedon (`451`) the excerpt leaves both readings of *God suffered*
+OPEN. The editor takes the denial of divine suffering
+(`!suffered(word,divine)`) from the Definition’s exclusions.
+Restoring it breaks the tie because suffering in the flesh remains
+OPEN. That one grant recovers all five distinctions. We need the
+second to affirm qualified union, which already stood apart from
+its rivals. At Cairo the extra grant restores whichever count of
+will the cheaper record omitted.
 
 Each document needs at least its own minimum, and since no witness
 borrows from another we can combine those minima freely.
@@ -616,12 +610,12 @@ borrows from another we can combine those minima freely.
 The choice between the two counts at
 Cairo has three counterparts. At [Alexandria](../../sources/02-hypostasis/case.json)
 (`362`), in the [synodal letter](../../sources/03-constantinople/case.json)
-(`382`) and at `553`, either one essence or three hypostases suffices to
+(`382`), and at `553`, either one essence or three hypostases suffices to
 distinguish the readings of both hypostasis phrases. These four
 independent choices disappear when the answers themselves matter.
 **Twenty-three grants** are then needed in a unique minimum.
 
-The [test](../../tests/test_inquiry_catalog_sufficiency.py) follows
+The [check of the minimum restorations](../../tests/test_inquiry_catalog_sufficiency.py) follows
 every possible last rule back to direct premises, including alternative
 proofs of direct grants. Any proof after restoration is also a proof
 in the full mapping, so an omitted grant outside these leaves cannot

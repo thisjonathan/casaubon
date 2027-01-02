@@ -11,12 +11,15 @@ gives “not made”. The word *creation* first appears in the
 write that the council denied the creation of the Word, we owe the
 reader an account of how we got from “made” to “created”.
 
-The editor takes the Son to be the Word and understands making here
-as creation. On that reading, the editor records `!created(word)` under
-[Profession §1, document 325](../../sources/01-nicaea/case.json).
-The `!` marks a denial. The export calls this a **Direct grant**
-because the proof starts from it. Since only the denial follows from
-this fragment, the answer to `created(word)` is **OPPOSED**.
+Two choices connect the gloss to the claim. The editor identifies the Son with
+the Word and understands making here as creation. That is why [Profession §1,
+document 325](../../sources/01-nicaea/case.json) records `!created(word)`,
+where `!` marks a denial.
+
+The export calls this a **Direct grant** because the proof starts from it. A
+reader can therefore question the editor’s interpretation even when the proof
+is straightforward. Since the fragment supplies only the denial, the answer to
+`created(word)` is **OPPOSED**.
 
 The cards for the
 [Greek text](https://www.fourthcentury.com/urkunde-24/) and the

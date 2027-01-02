@@ -1,6 +1,6 @@
 # When can “one nature” and “two natures” coexist?
 
-Read [Constantinople II, 553](https://www.papalencyclicals.net/councils/ecum05.htm), anathemas 7 and 8 together. The seventh examines a speaker who uses the distinction of natures to divide Christ into separate subsistences. The eighth examines a speaker who uses the language of one incarnate nature to introduce a substance compounded from divinity and humanity. The intended inference matters in each case.
+At [Constantinople II, 553](https://www.papalencyclicals.net/councils/ecum05.htm), the bishops consider two ways a speaker might go wrong. In anathema 7 the speaker uses the distinction of natures to divide Christ into separate subsistences. In anathema 8 the speaker takes “one incarnate nature” to mean a substance compounded from divinity and humanity. To see why the inference matters, we give three readers the same text. Each must explain what a speaker commits to by saying “one nature”.
 
 | Speaker's choice | Formal reading | Expected result under `553` |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ python3 ../../dialogue.py dialogue.txt
 
 From the repo root use `python3 -m casaubon run 06`.
 
-The first question returns **ambiguous**. After the speakers choose their readings, compare A's two supported claims, `united` and `count(natures,two)`. They answer different questions.
+The first question returns **ambiguous** because A has yet to explain what “one” qualifies. Once A uses the phrase to describe the union, both `united` and `count(natures,two)` are supported. The former tells us how the natures are united, and the latter tells us how many remain distinguishable.
 
 ## Try changing the subject
 

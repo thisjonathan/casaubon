@@ -2,10 +2,11 @@
 
 Gregory of Nazianzus, Letter 101 to Cledonius · `Gregory101` · Parallel edition, v1
 
-“The crucified one” sounds more decisive than “capable of suffering”.
-Yet only the second passage mentions flesh. Can we take the event from
-one and the respect in which it happened from the other? Two other
-conditions in the letter show how much turns on the missing context.
+“The crucified one” tells us that an event took place. “Capable of suffering”
+tells us only that it could take place, yet of the two passages only the second
+mentions flesh. Can we take the event from one and the respect in which it
+happened from the other? Before combining them, we can see what the surrounding
+words contribute in two other passages where Gregory states a condition.
 
 ## Passage index
 

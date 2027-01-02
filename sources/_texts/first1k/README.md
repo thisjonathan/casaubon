@@ -7,9 +7,11 @@ misses the inference Gregory makes. The [procession study](../../../docs/studies
 asks a different question. Does naming the Father settle how many
 principles there are?
 
-The [offline reader](../../../casaubon/patristics.py) lists the editions
-with no arguments. A key selects a text. The numbers select a division
-in that particular edition. Search ignores case and accents.
+To follow Gregory’s inference in context, we can use the [offline
+reader](../../../casaubon/patristics.py) to find the quotation and read the
+whole of §8. Running the reader without arguments lists the editions. A key
+selects a text, and a number selects a division within that edition. When the
+location is uncertain, a search finds the word regardless of case or accents.
 
 ```sh
 python3 -m casaubon.patristics

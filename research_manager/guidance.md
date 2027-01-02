@@ -37,9 +37,14 @@ anticipate how the argument will unfold. A useful preview names the work each
 part does. A list of section titles or a succession of links seldom does.
 Keep operating instructions where someone has actually chosen to use a tool.
 
-Read the page in order from the perspective of a newcomer. At the start
-of each section, identify the question the reader has reason to ask and
-the facts already available to answer it. Check each sentence twice.
+Read the page in order from the perspective of a newcomer. The opening of
+README.md illustrates how to prepare a comparison. The reader learns what each
+party counted at Alexandria before considering whether the same distinction
+might explain a dispute about the will. Follow the reasoning that makes the
+transition work. Each page needs its own example and its own pace.
+
+At the start of each section, identify the question the reader has reason to
+ask and the facts already available to answer it. Check each sentence twice.
 
 * Read it by itself. Can you say who did or claimed what, about which
   object, and on what conditions? Give a question a definite subject.

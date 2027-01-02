@@ -1,12 +1,12 @@
 # Did Arius think the Son existed before the ages?
 
-Yes. A better question for distinguishing these texts is whether the Son lacked existence before his generation.
+Arius places the Son before the ages, yet he also says that the Son had a beginning. To see where he and the bishops at Nicaea disagree, we have to ask what Arius says about the Son *before his generation*.
 
 ## Read the witnesses
 
-In [Theodoret, *Church History* I.4](https://www.newadvent.org/fathers/27021.htm), read the final two paragraphs of Arius’s letter to Eusebius of Nicomedia. Earlier in the letter Arius reports his opponent’s teaching. Near the close he gives his own account. He places the Son before time and still attributes a beginning to him.
+In the letter preserved by [Theodoret, *Church History* I.4](https://www.newadvent.org/fathers/27021.htm), Arius first reports his opponent’s teaching. We find Arius’s own answer in the final two paragraphs of his letter to Eusebius of Nicomedia.
 
-Compare [Nicaea I, Profession of the 318](https://www.papalencyclicals.net/councils/ecum01.htm). Section 1 distinguishes begetting from making. The opening exclusions of §2 address the claim about prior nonexistence directly.
+The bishops address both the Son’s origin and his prior existence in [Nicaea I, Profession of the 318](https://www.papalencyclicals.net/councils/ecum01.htm). Section 1 distinguishes begetting from making. The opening exclusions of §2 address our question directly by rejecting the claim that the Son once did not exist.
 
 | Witness | Proposition | Signed premise |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Compare [Nicaea I, Profession of the 318](https://www.papalencyclicals.net/counc
 | `325` | The council excludes that proposition | `!priorabsence(word)` |
 | `325` | The Son is uncreated | `!created(word)` |
 
-The predicates leave the meaning of priority unresolved. No inference rule turns the first temporal claim into a denial of the second.
+The table gives the two claims about priority separate names. A reader can therefore accept both of Arius’s statements without deciding what kind of priority he has in mind. No rule takes existence before the ages to imply existence before generation.
 
 ## Run the comparison
 
@@ -32,7 +32,7 @@ From the repository root run the same example.
 python3 -m casaubon run 01
 ```
 
-The pooled question about `priorabsence(word)` returns **BOTH**. Each proof names its witness. The question about natural wills remains **OPEN** despite that clash.
+When we pool the two accounts, the question about `priorabsence(word)` returns **BOTH**. The proof for the claim cites Arius, and the proof against it cites the council. To see how far this clash reaches, the transcript asks about Christ’s natural wills. Neither side of that further question follows, so the answer remains **OPEN**.
 
 **Try a variation.** Replace the pooled question about prior absence with `Reader&Defender ? begotten(word,father)`. Expect **SUPPORTED**. To see the independent grounds for agreement, compare the two speakers’ opening questions.
 

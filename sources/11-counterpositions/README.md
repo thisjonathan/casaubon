@@ -2,7 +2,7 @@
 
 [Source index](../README.md) · [Source mapping](case.json) · [Transcript](dialogue.txt)
 
-Each speaker called an objector in this exercise represents a minimal set of claims. Only the prior absence example draws directly on the rival author’s letter. For the other tests, the name identifies the controversy. It does not attribute every claim to a historical person or community. The transcript imports the documents defined in the linked cases.
+A council can reject a proposition without telling us who held it. To see exactly what the council opposes, we give each objector only the claims needed to put that objection to the test. The transcript imports the documents defined in the linked cases. Only the example of the Son’s prior absence draws directly on a rival author’s letter. In the other rows the name in the first column identifies the controversy. Attributing the trial proposition to a particular person or community would require further evidence.
 
 | Dispute | Trial proposition | Where to inspect the opposing evidence |
 | --- | --- | --- |

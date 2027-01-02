@@ -1,8 +1,8 @@
 # What changes when we add the letter of 382?
 
-Read three sections on the [Constantinople I source page](https://www.papalencyclicals.net/councils/ecum02.htm). The exposition of the 150 ends with a confession about the Spirit. Canon 1 names the Pneumatomachi, Sabellians and Apollinarians. The synodal letter to Damasus and the other western bishops gives more explicit claims about the Trinity and Christ’s humanity in its doctrinal paragraphs.
+The creed attributed to 381 says that the Spirit receives worship with the Father and the Son. Does that tell us whether the Spirit was created? To see what the synodal letter of 382 adds, we can compare three passages on the [Constantinople I source page](https://www.papalencyclicals.net/councils/ecum02.htm).
 
-The edition prints the creed attributed to 381 from the acts of Chalcedon. The checker gives the letter of 382 its own key. Canon 1 supplies historical context. The program never uses a party’s name as an inference rule.
+The edition prints the creed from the acts of Chalcedon. The confession about the Spirit comes at the end of the exposition of the 150. Canon 1 names the Pneumatomachi, Sabellians, and Apollinarians. Those names help us place the dispute, but no rule infers a doctrine from a party’s name. The synodal letter to Damasus and the other western bishops makes further claims about the Trinity and Christ’s humanity. We give the letter a separate key so we can ask which conclusions depend on it.
 
 | Source | Reading | Signed premise |
 | --- | --- | --- |

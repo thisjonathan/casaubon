@@ -2,11 +2,11 @@
 
 [Source index](../README.md) · [Source mapping](case.json) · [Transcript](dialogue.txt) · [Agda proof](../../agda/Healing.agda)
 
-Read [Gregory of Nazianzus, Letter 101 to Cledonius against Apollinarius](https://www.newadvent.org/fathers/3103a.htm). Find **Ep. CI** and the paragraph beginning with the objection to a man without a human mind. Follow the argument through the example of half of Adam and the distinction between a human soul and a human intellect.
+In [Gregory of Nazianzus, Letter 101 to Cledonius against Apollinarius](https://www.newadvent.org/fathers/3103a.htm), Gregory asks what would become of us if Christ lacked a human mind. In **Ep. CI** the paragraph that raises this objection leads into the example of half of Adam and the distinction between a human soul and a human intellect. The argument turns on a maxim.
 
 > For that which He has not assumed He has not healed.
 
-Gregory uses the maxim to argue for the completeness of Christ’s humanity. He also explicitly affirms the human mind. We can separate what follows from the maxim alone from what the author himself says.
+Gregory explicitly affirms that Christ had a human mind. Could a reader who knew only the maxim and believed that the human mind had been healed reach the same conclusion? The answer depends on what we take a denial to mean.
 
 ## Map the passage
 
@@ -30,9 +30,11 @@ python3 -m casaubon source Gregory101
 python3 dialogue.py --common Gregory101 431
 ```
 
-**Signed reports.** With only the maxim and healing as grants, the mind question remains **OPEN**. The rule fires on a denial of assumption. It does not infer assumption from a report of healing. Inside the temporary objection both signs of healing become derivable. The unrelated creation question stays open. With the letter loaded, the mind claim is **SUPPORTED** directly.
+**Signed reports.** In the dialogue a denial counts as a premise in its own right. The maxim tells us what follows if someone denies that Christ assumed a human mind. Granting that the mind was healed gives us no such denial, so with just those two premises the mind question remains **OPEN**.
 
-**Constructive logic.** Change the interpretation. Write $A$ for assumption of a human intellect and $H$ for its healing. Interpret negation as a map to the empty type. The maxim $m : \neg A \to \neg H$ and a witness $h:H$ give
+The temporary objection supplies the missing denial. Both signs of healing now follow, while the unrelated creation question stays open. Once we include the letter itself, Gregory’s explicit affirmation makes the mind claim **SUPPORTED** directly.
+
+**Constructive logic.** We can also read a negation as a map to the empty type. With this interpretation we can show why denying assumption would lead to a contradiction. If $A$ stands for assumption of a human intellect and $H$ for its healing, the maxim $m : \neg A \to \neg H$ and a witness $h:H$ give
 
 $$
 \lambda n.\,m(n)(h) : \neg\neg A.

@@ -1,9 +1,9 @@
 # The wording behind the comparison
 
-Two councils describe Christ as existing in two natures and qualify
-that claim with the same four Greek adverbs. The last two appear in
-reverse order. If we give the adverbs the same force in both passages,
-what follows for our account of each council’s teaching?
+Chalcedon and Constantinople III describe Christ as existing in two natures.
+Both councils qualify that claim with the same four Greek adverbs, although the
+last two appear in reverse order. If we give the adverbs the same force in both
+passages, what follows for our account of each council’s teaching?
 
 The first three extracts in the [passage file](passages.json) let us
 compare these clauses with the English declaration of 1994. There

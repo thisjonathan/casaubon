@@ -87,15 +87,18 @@ The council numbers follow the conventional sequence from Nicaea I to Nicaea II.
 
 ## Historical catalog
 
-In [Gregory's Oration 31](_texts/first1k/README.md), what argument
-surrounds the procession clause? Thirteen local editions include the five
-theological orations, the three orations against the Arians and two
-witnesses to a letter addressed to Nicomedia.
+A quotation sometimes raises a question that we can answer only by reading
+further. In [Gregory's Oration 31](_texts/first1k/README.md), for example, what
+does Gregory infer from the very clause about procession with which we began?
+The thirteen local editions include the five theological orations, the three
+orations against the Arians, and two witnesses to a letter addressed to
+Nicomedia.
 
-The [Greek and Latin texts of John](_texts/README.md) include the surrounding
-verse, available with `python3 -m casaubon.library 15:26`.
-The full Latin volume is the Clementine Vulgate. Each catalog excerpt retains
-the attribution of its own edition.
+To compare Gregory’s quotation with the verse itself, we can look up John 15:26
+in [Greek and Latin texts of John](_texts/README.md) with `python3 -m
+casaubon.library 15:26`. The full Latin volume is the Clementine Vulgate. A
+catalog excerpt of the same verse may come from another edition, so each
+excerpt retains its own attribution.
 
 The [catalog](catalog.json) contains short transcriptions from linked digital texts,
 including Latin translations. Each record gives its own edition, locator and URL.
@@ -155,7 +158,11 @@ pop
 A ? theotokos(mary)
 ```
 
-The intermediate proof depends on the identity claim. After `pop` the question is open again. The [language reference](../docs/dialogues/README.md) explains supplementary documents, denials and local readings.
+The intermediate proof works because the speaker identifies Mary’s child with
+the Word. Once `pop` removes that premise, the question about the title is open
+again. The [language reference](../docs/dialogues/README.md) explains how to
+repeat the comparison with supplementary documents, denials, and local
+readings.
 
 ## Add a case
 

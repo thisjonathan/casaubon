@@ -6,16 +6,17 @@ quote to condemn. How could a comparison of two catalog snapshots
 report a **sign reversal** for that quotation while the council’s
 answer stays the same?
 
-Both [325, closing anathemas, second reported proposition](https://www.fourthcentury.com/urkunde-24/)
-and [Arius, Letter to Eusebius §4, opening clause](https://www.fourthcentury.com/urkunde-1/)
-contain **οὐκ ἦν** (“he was not”) in the local excerpts. Reading both
-as assertions would make the bishops appear to agree with Arius.
-But the short excerpt from Nicaea leaves out the condemnation.
-The [case mapping](../../sources/01-nicaea/case.json) takes Arius to
-affirm the first of his alternatives, that the Son did not exist
-before he was begotten, and the council to deny that claim.
-The edition links identify the catalog’s sources. No external
-edition was consulted.
+The local excerpts from [325, closing anathemas, second reported
+proposition](https://www.fourthcentury.com/urkunde-24/) and [Arius, Letter to
+Eusebius §4, opening clause](https://www.fourthcentury.com/urkunde-1/) both
+contain **οὐκ ἦν** (“he was not”). The excerpt from Nicaea omits the
+condemnation. If we read the quoted words as the bishops’ own assertion, they
+appear to agree with Arius.
+
+The [case mapping](../../sources/01-nicaea/case.json) distinguishes the voices.
+It takes Arius to affirm the first of his alternatives, that the Son did not
+exist before he was begotten, and the council to deny that claim. The edition
+links identify the catalog’s sources. No external edition was consulted.
 
 The editors record each affirmation or denial they take directly
 from a passage as a premise, or *grant*, in the registry. A catalog

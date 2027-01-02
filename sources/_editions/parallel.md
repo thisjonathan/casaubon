@@ -1,13 +1,15 @@
 # What do the four exclusions qualify? · Parallel edition, v1
 
-The 1994 declaration expressly excludes confusion and division. Why
-then does the reference edition leave union without fusion or division
-open? The answer turns on which words the editor carries into an argument.
-Consider first the same four exclusions in two Greek formulas.
+The Catholic–Assyrian declaration of 1994 expressly excludes confusion and
+division. Why, then, does the reference edition leave open whether the union
+rules out fusion and division? To see what depends on the editor’s choice of
+premises, we can first compare two Greek formulas in which the same four
+qualifications appear without the verb they modify.
 
-The numbered readings below come from six separate masked model calls.
-Their agreement cannot establish human consensus. Only local extracts
-and editorial accounts were consulted. The index credits the linked editions.
+Each of the three extracts received two readings, for six separate masked
+model calls in all. Agreement between these readings cannot establish human
+consensus. Only local extracts and editorial accounts were consulted. The index
+credits the linked editions.
 
 ## Recognizing Christ in two natures
 

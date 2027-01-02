@@ -1,16 +1,18 @@
 # What can we cite together? · Parallel edition, v1
 
-Cyril says twice that something happened “in flesh”. If crucifixion
-already implies suffering, why preserve both clauses? The shorter
-quotation still lets us infer the event. What we may lose is the
-chance to cite Cyril and Gregory together for it directly.
+Cyril says that the Word suffered “in flesh” and that he was crucified “in
+flesh”. If crucifixion already implies suffering, why preserve both clauses?
+The shorter quotation still lets us infer that the Word suffered. What we may
+lose is the chance to cite Cyril and Gregory together for a direct assertion of
+it.
 
-This guide follows four [front-page arguments](../../README.md).
-The links below lead to local excerpts and glosses or, where indicated,
-to secondary accounts only. The editions credited in the records and
-essays were not consulted externally. Context notes paraphrase the
-surrounding argument. A **grant** is a premise the editor takes from
-it. All trials here can be undone by returning to the linked case files.
+The four arguments in this [guide to the evidence behind Casaubon](../../README.md) turn on choices
+about what we can cite together. The links below lead to local excerpts and
+glosses or, where indicated, to secondary accounts only. The editions credited
+in the records and essays were not consulted externally. Each context note
+paraphrases the surrounding argument. A **grant** is a premise the editor
+accepts on the strength of the text. Returning to the linked case files
+reverses the changes made in these trials.
 
 ## Two ways around one triangle
 

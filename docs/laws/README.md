@@ -12,9 +12,9 @@ Gregory distinguishes the intellect from the soul. On the strength
 of that distinction the editor applies the clause to the intellect
 in its own right. Casaubon records this reading as `requires(intellect)`.
 
-Under the same reference, the [mapping of the wider letter](../../sources/12-gregory/case.json#L8-L11)
-credits Gregory with affirming that Christ took a human mind.
-If we set that affirmation aside, how far can the maxim take us?
+The [mapping of the wider letter](../../sources/12-gregory/case.json#L8-L11)
+also credits Gregory with affirming that Christ took a human mind. Suppose we set that affirmation aside. Could a reader who accepted
+the maxim recover Gregory’s conclusion from the healing of the intellect?
 
 In the [trial dialogue](../../sources/12-gregory/dialogue.txt#L2-L13),
 a fictional speaker called Reader accepts the editor’s application

@@ -18,11 +18,11 @@ crucified in his humanity. In Cyril’s confession we take “in the flesh”
 to qualify both events in that same respect, so we grant both
 suffering and crucifixion.
 
-The rule `cross` lets us infer suffering from crucifixion. To see
-whether we need it, we first trace the possible arguments for
-`suffered(word,human)`, the claim that the Word suffered in his
-humanity. We can then ask which arguments each passage supports
-and what survives if we withhold `cross`.
+This difference gives us a way to test the rule `cross`, which lets us infer
+suffering from crucifixion. We first trace the possible arguments for
+`suffered(word,human)`, the claim that the Word suffered in his humanity. We
+then ask which premises each passage supplies. If a passage already gives us
+the conclusion, we should be able to withhold `cross` and still establish it.
 
 From the repository root, run the loop to see the rules, then the
 two `source` commands to see one proof for each passage.

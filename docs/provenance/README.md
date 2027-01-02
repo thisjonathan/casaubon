@@ -2,23 +2,22 @@
 
 # What does the first proof leave out?
 
-Cyril of Alexandria asks his readers to confess that the Word of God
-suffered in the flesh **and** was crucified in the flesh. To show that
-Cyril attributes suffering to the Word, we could stop at the first
-clause of his twelfth anathema. But suppose we want to know what
-grounds he shares with Leo, who says that the Son of God was crucified
-and buried.
+Why read past the first clause of Cyril of Alexandria’s twelfth
+anathema if it already tells us that the Word of God suffered in
+the flesh? The next clause says that the Word was crucified in the
+flesh. If crucifixion entails suffering, we have a second proof
+of the same claim.
 
-If crucifixion entails suffering, Cyril’s second clause gives us
-another proof. Can we make that argument on Leo’s authority too?
-The answer turns in part on a single Latin verb.
+That proof gives us a reason to read Cyril alongside Leo. In Leo’s
+letter the Son of God *is said* to have been crucified and buried.
+Can we cite both writers for the argument from the cross?
 
-Once we know what each passage contributes, we can see why a list
-of the minimal requirements for establishing suffering might leave
-out the very argument the two writers share. With Mary’s title we
-turn to Cyril’s second letter and a declaration from 1994. Drawing
-one premise from each, we can construct a proof that neither
-document supplies alone.
+By tracing each proof back to its witnesses, we can see why even
+a complete list of the minimal requirements for establishing
+suffering can leave out the argument the two writers may share.
+With Mary’s title we turn to Cyril’s second letter and a declaration
+from 1994. Drawing one premise from each, we can construct a proof
+that neither document supplies alone.
 
 ## Two verbs in Cyril, one inference in Leo
 
@@ -56,11 +55,16 @@ Local gloss · And again the Son of God is said to have been crucified and burie
 
 Does *dicitur*, “is said”, commit Leo to the attribution? The case
 notes take it to do so and identify the Son with the Word (`word`).
-Even then, the quoted Latin leaves unstated what Cyril specifies twice. To place
-the crucifixion in Christ’s humanity, the editor relies on Leo’s
-following contrast with divinity. Since burial has no predicate here,
-crucifixion is Leo’s only grant. His case for suffering in this
-fragment depends entirely on `cross`.
+Even on that reading, the quoted Latin leaves unstated what Cyril
+specifies twice. In what respect was the Son crucified?
+
+The catalog excerpt ends with burial. The case notes describe Leo’s
+next contrast with divinity, where he speaks of suffering in the
+Son’s weak human nature. The editor uses the phrase about suffering
+only to locate the crucifixion in Christ’s humanity.
+Since burial has no predicate here, Leo’s sole grant is crucifixion.
+Without `cross` we can still cite Cyril for suffering, but we can
+no longer infer it from Leo’s grant.
 
 Leo’s later letter serves as a comparison, separate from the proceedings
 at Ephesus. The local catalog supplies the transcriptions and glosses,
@@ -78,18 +82,11 @@ lets us change the name of the sufferer while keeping the respect
 human. The letter’s denial `!suffered(word,divine)` concerns suffering
 in the divine nature, a different question.
 
-The anathema, Leo’s letter, and Cyril’s second letter each support
-`suffered(word,human)` on the readings above. To see where their
-arguments coincide, we pool their grants in that order, using the
-keys `Cyril12 Leo28 431`. The [proof explorer](../../casaubon/provenance.py#L17-L91)
-records every available last step. Here we can cite suffering
-directly, identify the sufferer by `passion`, or infer suffering
-from crucifixion by `cross`.
-
-For a complete proof we must also say who supplies each premise.
-Following the argument back to the grants gives us a *proof tree*.
-The last two rows of the table show why the choice of a rule can
-still leave us with a choice of witness.
+Each document supports `suffered(word,human)` on its own. To see
+where the arguments coincide, we pool the grants in the order
+`Cyril12 Leo28 431`. The [proof explorer](../../casaubon/provenance.py#L17-L91)
+records every available last step. A complete *proof tree* traces
+the argument back from that step to the witness for each premise.
 
 | Proof | Last step | Grounds in the [local mapping](../../sources/04-ephesus/case.json) |
 | --- | --- | --- |
@@ -113,19 +110,25 @@ How much of this agreement survives if *dicitur* merely reports what
 others say? Withholding Leo’s only grant removes proof 3. The pool
 still supports suffering with three proofs, although Leo alone goes
 from **SUPPORTED** to **OPEN**. Neither sign follows in that reduced
-fragment. Conversely, if we count the following suffering phrase as
-a direct assertion as well as a clue to the respect, a hypothetical
-extra grant gives Leo two proofs and the pool five. The verdict alone
-would conceal both changes to the pooled argument.
+fragment.
+
+Suppose instead that we take Leo’s phrase about suffering as a
+direct assertion as well as a clue to the respect. That hypothetical
+extra grant gives Leo two proofs and the pool five. The pooled
+verdict alone would conceal both changes.
 
 ## Which of the four proofs can decide the verdict?
 
 On the registered reading, proof 2 lets us compare Cyril with Leo.
-Could we ever need it to establish that the Word suffered? Suppose we can set
-aside whole passages and decide independently whether to allow
-`cross` and `passion`. As long as we keep the anathema, we have
-Cyril’s direct affirmation in proof 0. If we set it aside, we lose
-both clauses together. So proof 2 can never be the only proof left.
+Could we ever need it to establish that the Word suffered? Suppose
+we choose whole passages and decide independently whether to allow
+`cross` and `passion`. A selection is *minimal* if it establishes
+the claim and removing any one item would cost us that claim.
+
+Proof 2 requires the anathema and permission to use `cross`. We
+can drop that permission and still cite the first clause of the
+anathema for proof 0. If we drop the anathema, we lose both clauses
+together. So proof 2 can never be the only proof left.
 
 Proof 3 can. Suppose we set aside the anathema and lack one of
 the two passages needed for `passion` in Cyril’s second letter.
@@ -133,16 +136,10 @@ If we allow `cross`, the verdict now turns on *dicitur*. Taking
 Leo to endorse the attribution gives **SUPPORTED**. Taking him
 merely to report it leaves the question **OPEN** in this selection.
 
-A set of passages and rule permissions is *minimal* if it establishes
-the claim and removing any one item would cost us that claim. Proof 2
-requires the anathema and permission to use `cross`. Since proof 0
-needs only the anathema, the requirements of proof 2 drop out of
-the list. Leo’s paragraph alone gives us no such shortcut.
-
-That leaves **three minimal sets** for the four proofs of human
-suffering. The anathema suffices alone. Leo’s opening paragraph in
-section V needs `cross`, and the identification and suffering passages
-in Cyril’s second letter together need `passion`.
+On the registered reading the four proofs of human suffering
+give us **three minimal sets**. The anathema suffices alone. Leo’s
+opening paragraph in section V needs `cross`, and the identification
+and suffering passages in Cyril’s second letter together need `passion`.
 
 The distinction between the two passages in the letter matters
 when we turn to divine suffering. Only the suffering passage
@@ -212,12 +209,11 @@ one member here. For each registered rule we can find a premise such
 that every document supplying it already establishes the conclusion.
 For `title` that premise is the Word’s human birth.
 
-The [study of minimal supports](../supports/README.md) asks which
-documents suffice if others are withdrawn. The [study of rules](../sensitivity/README.md)
-keeps the witnesses and asks what happens if we withhold an inference.
-Withholding `cross`, for instance, spares Cyril’s direct testimony but
-costs Leo his only proof of suffering. Proof 4 of the title lets us
-see how the loss of an inference can overlap with the loss of testimony.
+We can ask which [documents suffice](../supports/README.md) when
+we withdraw other witnesses, or which [rules we need](../sensitivity/README.md)
+when we keep all the witnesses. Proof 4 depends both on the rule
+`birth` and on the declaration’s grant of divinity. How many proofs
+of the title would we lose if we withdrew both?
 
 ## Where do the losses overlap?
 

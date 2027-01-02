@@ -1,6 +1,6 @@
 # Does counting two natures tell us how they are united?
 
-Read the final confession of the [Definition of Chalcedon, 451](https://www.papalencyclicals.net/councils/ecum04.htm) and the exclusions immediately before it. The confession identifies the subject of both divine and human predicates. It also places four constraints on what the union can mean.
+The final confession of the [Definition of Chalcedon, 451](https://www.papalencyclicals.net/councils/ecum04.htm) attributes both divine and human properties to one Son. In describing the union of his two natures, the bishops also rule out four ways of understanding it. The exclusions immediately before the confession help us see why a reader needs more than a number.
 
 | Clause in the Definition | Premises under `451` |
 | --- | --- |
@@ -13,10 +13,10 @@ The four exclusions enter independently. A numerical claim alone cannot express 
 
 ## Compare Vincent on union
 
-The [local catalog](../catalog.json) entry `vincent-union` gives
-[Vincent of Lérins, *Commonitorium* XIV, analogy of soul and flesh](https://thelatinlibrary.com/vicentius.html).
-This comparison uses only the supplied excerpt. The catalog credits
-The Latin Library for the Latin and supplies a local English gloss.
+How much of this account could a writer share without ever counting natures? The [local
+catalog](../catalog.json) includes [Vincent of Lérins, *Commonitorium* XIV, analogy of soul and
+flesh](https://thelatinlibrary.com/vicentius.html) under `vincent-union`. We use only the supplied
+excerpt. The catalog credits The Latin Library for the Latin and supplies a local English gloss.
 
 | Latin phrase | Proposed direct grant for `Vincent14` |
 | --- | --- |
@@ -40,10 +40,10 @@ python3 -m casaubon source Vincent14 united
 python3 -m casaubon source 451 united
 ```
 
-Each pair returns **OPEN** and **SUPPORTED**. The final confession under
-`451` grants the count and `!divided` directly. The rule for `united`
-needs `union`, `!fusion` and `!divided`. Only the first two are available
-under `Vincent14`. The missing denial leaves division undecided in this fragment.
+Each pair returns **OPEN** for `Vincent14` and **SUPPORTED** for `451`. The final confession
+at Chalcedon supplies the count and the denial of division directly. The last comparison
+shows why that denial matters. The rule for `united` requires `union`, `!fusion`, and
+`!divided`. The excerpt from Vincent supplies the first two and leaves division undecided.
 
 ## Run the exchange
 

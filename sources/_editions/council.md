@@ -2,13 +2,16 @@
 
 *Constantinople II (553) · Parallel edition alongside v1*
 
-Anathema 3 speaks of “the sufferings which he voluntarily underwent
-in the flesh.” Why would a reader have to turn to Anathema 10 to
-establish that the Word suffered? The council can take an event for
-granted while arguing about its subject. The [registered reading](../06-one-nature/case.json)
-of document `553` gives us a premise about identity at 2–3 but leaves
-the event to be inferred elsewhere. To see what that choice costs,
-consider another phrase the council can use without arguing for it.
+Anathema 3 speaks of “the sufferings which he voluntarily underwent in the
+flesh.” Why would a reader have to turn to Anathema 10 to establish that the
+Word suffered? The [registered reading](../06-one-nature/case.json) of document
+`553` takes Anathemas 2–3 to identify the subject and leaves the event to be
+inferred elsewhere.
+
+Yet in asking *who* suffered, the council may already take the event for
+granted. Its use of Mary’s title gives us a way to examine that possibility.
+There we can compare a passage in which the council assumes a claim with
+another in which it defends the very same claim.
 
 ## Passage index
 

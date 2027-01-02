@@ -5,12 +5,14 @@ In Letter 28 to Flavian, Leo writes that the Son of God
 suffering, why would the catalog reject an entry that credits Leo
 with saying the Son suffered?
 
-A historian tracing the argument needs to know where Leo’s testimony
-ends and the reader’s inference begins. In Casaubon the editors record
-the claims they take directly from a document as **grants** in the
-registry. Staging checks a proposed catalog entry against those grants.
-The preview shows which claim the catalog accepts as a premise from
-Leo. The proof shows how a reader gets from that premise to suffering.
+A historian tracing the argument needs to know where Leo’s testimony ends and
+the reader’s inference begins. Casaubon records the premises the editor takes
+directly from a document as **grants** in the registry. Staging compares a
+proposed catalog entry with those grants.
+
+In Leo’s case, the editor takes crucifixion as a premise and infers suffering
+from it. The preview lets us see what happens if we put the conclusion in the
+place reserved for a premise.
 
 ## Try a mixed batch
 

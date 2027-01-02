@@ -6,14 +6,16 @@ Alexandria speaks of one Son in his second letter to Nestorius.
 Even if we accept that count, we still need to know whom Cyril
 identifies as that Son.
 
-Does Cyril name the Word as the sufferer in §2 itself? The local
-excerpt covers the closing explanation of Mary’s title and does
-not include §2. In the [reading of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L22)
-used for Ephesus (`431`), the editor takes from §2 the claim that
-Mary’s child suffered in the flesh, `suffered(child,human)`.
-To identify the child with the Word, `sameperson(child,word)`,
-the editor turns to Cyril’s account of union and birth. Casaubon
-calls the premises the editor takes from a passage *grants*.
+One way to settle the matter would be to find Cyril naming the Word as the
+sufferer in §2 itself. Our local excerpt covers the closing explanation of
+Mary’s title and omits §2. We can, however, trace the argument in the [reading
+of Cyril’s second letter](../../sources/04-ephesus/case.json#L8-L22) used for
+Ephesus (`431`).
+
+The editor takes from §2 the claim that Mary’s child suffered in the flesh,
+`suffered(child,human)`. For the identification of the child with the Word,
+`sameperson(child,word)`, the editor turns to Cyril’s account of union and
+birth. Casaubon calls premises that an editor takes from a passage *grants*.
 
 If **both names designate the same person**, we have a reason
 to name the Word as the sufferer while keeping the qualification

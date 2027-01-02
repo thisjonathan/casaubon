@@ -15,10 +15,11 @@ depends. If we want to know how an argument changes in the course
 of a conversation, the [guide to the proofs](../docs/laws/README.md)
 takes up an objection to Gregory and follows the speakers’ replies.
 
-The questions below lead to the formal arguments and to accounts
-of why their assumptions matter. In each case the proof begins
-with the premises as the editor has understood them. Whether the
-text warrants that reading remains a question for the reader.
+The table offers two ways into the proofs. A reader interested in a particular
+dispute can start with the reading guide and follow the argument back to its
+premises. The formal development shows which steps depend on those premises. In
+either direction we eventually reach a question that the proof leaves to the
+reader. Does the text warrant the editor’s reading?
 
 | Question | Formal development | Reading guide |
 | --- | --- | --- |
@@ -476,7 +477,19 @@ python3.12 -B -m unittest tests.test_theorem_resilient_observations
 
 ### Gregory’s maxim
 
-[Healing.agda](Healing.agda) gives a short hand-written comparison. `Reports.undecided`, `Reports.conflict` and `Reports.author` distinguish a conditional, a trial objection and Gregory’s direct assertion. In `Constructive` the maxim has type $(\neg A \to \neg H)$. Given $H$ we get $\neg\neg A$. The last two definitions prove that recovering $A$ for arbitrary $A,H$ from these inputs is equivalent to double-negation elimination. [Case 12](../sources/12-gregory/README.md) explains the change of logic.
+Gregory argues that what Christ did not assume he did not heal. If we grant
+that the human intellect was healed, can we conclude that Christ assumed it?
+[Healing.agda](Healing.agda) compares two ways of reading the denial in
+Gregory’s maxim.
+
+In `Reports`, the terms `Reports.undecided`, `Reports.conflict`, and
+`Reports.author` distinguish a conditional, a trial objection, and Gregory’s
+direct assertion. In `Constructive`, $A$ stands for assumption of the intellect
+and $H$ for its healing. The maxim has type $(\neg A \to \neg H)$. Given $H$,
+any denial of $A$ would give a denial of $H$, so we obtain $\neg\neg A$. The
+last two definitions prove that recovering $A$ for arbitrary $A,H$ from these
+inputs is equivalent to double-negation elimination. [Case
+12](../sources/12-gregory/README.md) explains the change of logic.
 
 ### What forces two natural wills?
 
@@ -690,7 +703,11 @@ and adds no rule to the dialogue.
 
 ## Relational comparison
 
-The [mathematical study](../docs/patterns/README.md) works through the examples. A suggested order for reading the proofs follows.
+Two accounts can disagree about who stands in a relation and still exhibit a
+common pattern. The [mathematical study](../docs/patterns/README.md) works
+through examples. The order below takes us from the simplest diagrams, a fork
+and a chain, to the maps that let us compare them and the limits of what we can
+recover.
 
 | Module | Definitions or results |
 | --- | --- |
@@ -1380,6 +1397,16 @@ python3.12 -B -m unittest tests.test_theorem_coarsening
 
 From the repo root, `python3 -m casaubon generate` rewrites exactly `Councils.agda` and `Sessions.agda`. Review their changes alongside the [case mappings](../sources/README.md). Use `python3 -m casaubon check` for a read-only comparison.
 
-The [interpreter](../casaubon/dialogue.py) computes forward closure. The [certificate generator](../casaubon/certify.py) uses separate backward search on the same premises and rules. Agda checks the proof of each verdict against its emitted context. Historical attribution, selection of passages, translation into grants, parsing, and correspondence between a transcript and its emitted contexts remain human or software responsibilities. The hand-written `Script` examples establish laws for their own calculus. They do not verify the entire interpreter.
+The [interpreter](../casaubon/dialogue.py) starts from the premises and applies
+rules to find their consequences. The [certificate
+generator](../casaubon/certify.py) works backwards from a judgment to the
+premises that support it. The searches use the same premises and rules, so both
+could agree even if the editor had misread the source.
+
+Agda checks the proof of each verdict against its emitted context. Historical
+attribution, selection of passages, translation into grants, parsing, and
+correspondence between a transcript and its emitted contexts remain human or
+software responsibilities. The hand-written `Script` examples establish laws
+for their own calculus. They do not verify the entire interpreter.
 
 The Python graph search is also independent. Agda proves the stated examples and structural laws. The [study](../docs/patterns/README.md#verification-and-scope) marks which arguments are given only in prose.

@@ -7,13 +7,15 @@ glosses it as “Before he was begotten he was not.” Only the accompanying
 note tells us that the council condemns the claim. The excerpt omits
 the words that frame the quotation.
 
-**Could the two generated Agda files agree with each other and with
-the editor’s records even if the editor mistook the quoted voice for
-the council’s own?** Yes. We can see how by following the council’s
-denial from the catalog into a dialogue about Arius’s letter. One
-file tells us what a reader may infer from accepting the creed. The
-other shows how those inferences justify the answer to a particular
-question.
+**Could the two generated Agda files agree with each other and with the
+editor’s records even if the editor mistook the quoted voice for the council’s
+own?** They could, because both files start from the editor’s account of who
+endorses the claim.
+
+We can see where that decision enters by following the council’s denial from
+the catalog into a dialogue about Arius’s letter. One file tells us what a
+reader may infer from accepting the creed. The other shows how those inferences
+justify the answer to a particular question.
 
 ## Where does the denial enter?
 
