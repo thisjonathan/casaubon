@@ -70,9 +70,9 @@ side, Cairo still distinguished the readings unless the copy lost
 that entry. Here a third withdrawal lets us keep Cairo in the record
 with both questions OPEN.
 
-For “one will” we need two withdrawals from Cairo §8 itself. In the
-[case 07 account](../../sources/07-wills/README.md), both the council
-and Cairo count two natural faculties of willing, one for each of
+For “one will” we need two withdrawals from Cairo §8 itself.
+[The council and Cairo](../../sources/07-wills/README.md) both
+count two natural faculties of willing, one for each of
 Christ’s natures. Only Cairo also counts one personal will of the
 acting subject. A count of two natural wills excludes one natural
 will. It cannot exclude one personal will, since we have changed
@@ -98,7 +98,6 @@ tell which passage supplied each count.
 
 ## When can one withdrawal serve both readings?
 
-The first table lets us compare two ways of editing the record.
 With **independent** choices we can withhold just the two natural
 counts in one account and just the personal count in the other.
 A budget of two *per account* thus covers either side, with three
@@ -151,7 +150,7 @@ A third reading of “one nature” takes the phrase to describe how
 Christ’s divinity and humanity are united. Which rival is easier to
 confuse with this reading? With separate accounts, union and number
 can coincide on three withdrawals apiece, while fusion needs four
-on its side. Sharing evidence reverses the order. At `451`, `553`
+on its side. Sharing evidence reverses the order. At `451`, `553`,
 and `2014` each denial of fusion also helps establish
 [union without fusion or division](../../casaubon/corpus.py#L74-L75).
 Withdrawing it leaves both readings OPEN. Vincent lacks the denial
@@ -201,16 +200,16 @@ use the same passages, skipping keys where its answer was already OPEN.
 | one incarnate nature | fusion / number | 3 | 2, 1 | 2 | 3 | 3 |
 | god suffered | flesh / divinity | 7 | 5, 4 | 5 | 9 | 7 |
 
-With independent accounts both opening comparisons still cost
-two passages on one side and one on the other. The shared cost
-turns on whether the single passage is already among the two.
+In both comparisons we began with, independent editors still need
+two passages on one side and one on the other. Can the editors
+agree to withhold just the first two?
 
-For either “one will” or “two wills”, the natural reading loses its
-evidence when we set aside the council’s Exposition on natural
-volitions and action and [Cairo §8](../../sources/07-wills/case.json).
-That second withdrawal also removes the only personal count. The
-shared cost falls to two, though losing §8 costs Cairo its counts
-of subjects and operations as well.
+For either “one will” or “two wills”, the answer is yes. One
+natural count comes from the passage on natural volitions and
+action in the council’s Exposition. The other comes from
+[Cairo §8](../../sources/07-wills/case.json), which also supplies
+the only personal count. Withholding §8 costs Cairo its counts of
+subjects and operations as well.
 
 For fusion and number there is no such saving. The denials of
 fusion come from Vincent’s analogy and Cairo §§4–5, the count
@@ -226,7 +225,7 @@ much, with Vincent’s analogy in place of the passage at `681`.
 For *hypostasis* the question is whether to count the divine essence
 or the persons who share it. The
 [Alexandrian agreement (`362`, §§5–6)](../../sources/02-hypostasis/case.json),
-the [Trinitarian confession in the letter of `382`](../../sources/03-constantinople/case.json)
+the [Trinitarian confession in the letter of `382`](../../sources/03-constantinople/case.json),
 and anathema 1 of `553` each supply one essence and three hypostases.
 Withholding all three clears the personal count for either numeral.
 To clear the essence count as well we need only add Tertullian’s
@@ -253,13 +252,10 @@ distinguish the derivations while tracing both to the same document.
 Withholding anathema 12 removes both proofs at once, leaving human
 suffering OPEN. The independent cost falls from six to five.
 
-Grouping the two clauses also hides a disagreement. Suppose a second editor grants
-crucifixion alone and relies on `cross` for suffering. Keeping the
-anathema gives both editors SUPPORTED and losing it gives both OPEN.
-To tell their accounts apart we must withhold just the crucifixion.
-Only the first editor can still point to a direct assertion of
-suffering. Withholding that assertion instead would leave both
-editors able to infer suffering from the cross.
+Suppose a second editor grants crucifixion alone and relies on
+`cross` for suffering. If the two clauses must go together, we
+cannot tell the editors apart by their answers. Both get SUPPORTED
+with the anathema and OPEN without it.
 
 In [Leo’s Letter 28 to Flavian, V, opening paragraph](../../sources/04-ephesus/README.md#god-suffered)
 the decision turns on “is said”. The mapping for `Leo28` takes this
@@ -271,41 +267,43 @@ mapping is hypothetical.
 
 ### Which passage in Cyril’s letter?
 
-Cyril’s [second letter (`431`)](../../sources/04-ephesus/case.json)
-poses a different difficulty. To attribute the child’s suffering to
-the Word, the [rule `passion`](../../casaubon/corpus.py#L70) needs
-the identity of the child with the Word. Withholding *Cyril II, union
-and birth* removes that premise. Withholding *Cyril II, suffering*
-instead removes the child’s suffering itself. Either choice leaves
-the human attribution OPEN, but only the second also removes the
-explicit denial of divine suffering. As with anathemas 4–5 and 7–8
-at `553`, two equally economical choices for one reading cease to
-be interchangeable when the other reading must use the same evidence.
+In the [mapping of Cyril’s second letter (`431`)](../../sources/04-ephesus/case.json),
+one proof draws on two passages. We credit *Cyril II, suffering*
+(§2) with the child’s suffering in the flesh and the denial of
+divine suffering. The local excerpt omits §2, so we cannot tell
+from it whether Cyril names the Word as sufferer there directly.
+In our reading, *Cyril II, union and birth* identifies the child
+with the Word. Only with that premise can we use the
+[rule `passion`](../../casaubon/corpus.py#L70) to attribute the
+child’s suffering to the Word.
+
+Withholding either passage leaves the flesh reading OPEN. Only
+withholding §2 also removes the denial that makes the divinity
+reading OPPOSED. As at `553`, the second reading decides between
+two equally economical choices for the first.
 
 Two overlaps bring nine independent withdrawals down to seven shared
 ones. Both accounts can withhold the suffering passage at `431` and
 [Gregory’s attribution of the passion in Letter 101](../../sources/12-gregory/case.json).
 The flesh reading also loses Cyril’s twelfth anathema, the opening
-of [Leo’s Letter 28, V](../../sources/04-ephesus/case.json) and
+of [Leo’s Letter 28, V](../../sources/04-ephesus/case.json), and
 anathema 10 of `553`. The divinity reading loses Nestorius’s reply
 on impassibility and the Marian title and the exclusions in the
 Chalcedonian Definition.
 
 ## When can a withdrawal expose a difference?
 
-In Cyril’s second letter we chose the passage that would erase
-two answers together. The passage we passed over can show how
-they come apart. To see this, keep the human attribution
-`suffered(word,human)` and change the second question. The claim
-that the Word suffered in his divinity is OPPOSED from the start.
-Its **denial**, `!suffered(word,divine)`, is SUPPORTED, just like
-the human attribution. That denial is a claim credited to §2.
-Proving that no derivation of its opposite exists is a separate task.
+In Cyril’s letter, do the affirmation of human suffering and the
+**denial** of divine suffering stand or fall together? Both
+`suffered(word,human)` and `!suffered(word,divine)` are SUPPORTED.
+The denial is itself a premise. Proving that no derivation of its
+opposite exists is a separate task.
 
-Only *Cyril II, union and birth* separates the two answers in one
-withdrawal. Without the identity of the child and the Word, the
-human attribution becomes OPEN while the denial in §2 stands.
-Withholding *Cyril II, suffering* leaves both OPEN.
+We chose §2 above because withholding it leaves both questions
+OPEN. To separate the answers in one move we must withhold
+*Cyril II, union and birth* instead. The Word’s suffering in the
+flesh becomes OPEN for lack of the identification, while the
+denial in §2 stands.
 
 The [anathemas of 553](../../sources/06-one-nature/README.md) show
 why this works. Again one proof needs two passages and the other
@@ -316,13 +314,11 @@ suffices. Only withholding 4–5 separates the answers in one move.
 Withholding 7–8 leaves both OPEN. Neither inference equates the
 council’s language of union with a numeral.
 
-In the two accounts of Cyril’s twelfth anathema, both editors can
-infer suffering from crucifixion. As long as that proof survives,
-we cannot tell from their answers which editor also grants the
-direct assertion of suffering. To tell them apart we must keep
-that assertion and withhold crucifixion. If we can withdraw only
-whole passages, the very passage we need to keep is the one we
-need to withdraw.
+The two editors of Cyril’s twelfth anathema share a proof from
+crucifixion. As long as that proof survives, their answers agree.
+To find out which editor also grants suffering directly, we must
+keep the clause about suffering and withhold the one about
+crucifixion. No withdrawal of whole passages can do that.
 
 The [argument from minimal supports](theory.md#constructing-the-classes-without-a-table-of-partners)
 asks when accounts agree under every addition of premises. We can
@@ -354,8 +350,6 @@ proof of that sign. Trying both directions and both coordinates
 therefore gives the least cost by minimizing $|W|$, the number of
 units withheld, over **admissible** choices satisfying the test.
 Each minimizing set is a witness. For Leo the empty set suffices.
-For the two accounts of Cyril’s anathema no set of whole passages
-works.
 
 If we can retain any subset of units, agreement under all withdrawals
 is an instance of the minimal support argument. Among the sets that
@@ -374,13 +368,13 @@ proofs and an outside unit leaves both intact. Equal supports thus stand or fall
 At `431` and `553` just one passage belongs to only one of the two
 supports in each example. Disjoint supports can give several cheapest
 choices. At `553` the count of one essence needs only anathema 1,
-so withholding any one of 1, 4–5 or 7–8 separates it from `united`.
+so withholding any one of 1, 4–5, or 7–8 separates it from `united`.
 
 ## Scope and offline check
 
 For all eleven pairs of readings of the same phrase, the test
 recomputes consequences in 539 local contexts, withholding zero,
-one or two grants per document from 114 grants in all. It pairs contexts
+one, or two grants per document from 114 grants in all. It pairs contexts
 independently and also uses each in common. At every difference
 two withdrawals or fewer suffice to make both answers OPEN together.
 That bounds each independent minimum as well. A backward search
@@ -399,13 +393,13 @@ pairs drawn from the thirteen distinct questions and their thirteen
 opposites within each document. This includes pairs across phrases
 and counts a pair and its simultaneous reversal of signs separately
 when distinct. Of 572 document and sign combinations, 533 have no
-support, 37 have a single one-passage support and two have a single
+support, 37 have a single one-passage support, and two have a single
 two-passage support. Since absent signs stay absent, the simple
 test for single supports covers every initial agreement here.
 
 Of 7,150 local comparisons, 1,509 differ already and 5,571 never
 separate. In the remaining 70, one passage suffices. Six have a
-unique cheapest choice, 54 have two and ten have three. The test
+unique cheapest choice, 54 have two, and ten have three. The test
 compares every predicted separating set and all cheapest witnesses
 with fresh closure over the same 128 contexts. It checks the
 hypothetical mappings for Cyril and Leo separately.
@@ -421,7 +415,7 @@ XIV](https://thelatinlibrary.com/vicentius.html),
 [Cyril, second letter and *Twelve Anathemas*, 12](https://www.papalencyclicals.net/councils/ecum03.htm),
 [Leo, Letter 28, V](https://www.newadvent.org/fathers/3604028.htm),
 [Constantinople II](https://www.papalencyclicals.net/councils/ecum05.htm),
-[Constantinople III](https://www.papalencyclicals.net/councils/ecum06.htm)
+[Constantinople III](https://www.papalencyclicals.net/councils/ecum06.htm),
 and [Cairo](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5).
 The linked editions remain unconsulted. The cost argument goes beyond
 the Agda checks of the specified contexts.
