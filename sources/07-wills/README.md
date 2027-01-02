@@ -27,7 +27,7 @@ The question `one will` starts out **AMBIGUOUS**. A asks about a natural will an
 
 ## Try removing one witness
 
-Append these lines to a copy of the transcript.
+Which answer depends on the 2014 Cairo statement? At the end of a copy of the transcript, we can remove that statement from B’s evidence while keeping the definition of Constantinople III.
 
 ```text
 B uses none

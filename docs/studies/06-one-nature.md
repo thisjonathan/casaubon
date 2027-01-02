@@ -277,7 +277,7 @@ to explain the name by identifying the person Mary bore.
 
 The [Catholic–Assyrian declaration of 1994, “Union and Marian titles”](../../sources/04-ephesus/case.json#L37-L49)
 supplies both reasons as well as the title itself. A list of the
-[largest groups sharing a proof](../research/agreement-topology.md#L2196)
+[largest groups sharing a proof](../research/agreement-topology.md#which-proofs-travel-together)
 would hide this second argument because the pair already belongs
 to a larger group that grants the title directly.
 

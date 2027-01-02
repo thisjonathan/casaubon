@@ -1,17 +1,20 @@
 # Why did Christ take the girl’s hand?
 
-“He shews that there was one kindred operation through both.”
-So Cyril of Alexandria describes the raising of a dead girl in
-the English translation at CCEL. Christ takes her by the hand
-and commands her to rise. Why insist on **both**? Cyril has
-another encounter with Christ’s body in view, the Eucharist,
-where Christians receive his flesh and blood. If the command
-alone restored the girl to life, what could her story tell them
-about the flesh they receive?
+When Christ raises a girl from the dead, he takes her by the hand
+and commands her to rise. If his command alone could restore her
+to life, why take her hand?
 
-Cyril needs the touch for his comparison. His later reader Maximus
-the Confessor has to explain how the two acts show **one** operation,
-or activity. Does it include the human act of reaching for the girl?
+Cyril of Alexandria turns to this story in his commentary on John
+6:53 to explain how receiving Christ’s flesh and blood in the
+Eucharist can give life. The example works only if contact with
+Christ’s flesh helped restore the girl to life. Cyril therefore
+draws attention to what Christ does through his hand as well as
+his voice. As the English translation at CCEL puts it, “He shews
+that there was one kindred operation through both.”
+
+Two centuries later, Maximus the Confessor has a question about
+the word **one**. Does the operation, or activity, that Cyril names
+include the human act of reaching for the girl?
 
 On [Hans van Loon’s reading](https://doi.org/10.31802/BCA.2021.10.2.004),
 Maximus first takes Cyril to name the human and divine activities
@@ -568,10 +571,12 @@ reading of both early prohibitions.
 
 ### What would count as a change of gloss?
 
-We can now hold the explanation of the miracle fixed and ask what
-Maximus hears in the last word of Cyril’s sentence. In the English
-translation of the commentary on John 6:53 (book IV, pp. 418–419)
-Cyril writes “He shews that there was one kindred operation through both.”
+Suppose Maximus consistently attributes the girl’s return to life
+to divine power. He could still have changed his mind about what
+Cyril meant by “one kindred operation” in his commentary on John
+6:53 (book IV, pp. 418–419). Does the phrase name the power that
+gives life or the way Christ acts through both voice and touch?
+
 In *Opusculum* 7 (PG 91, 85C–88A) **both** signs matter because
 they display different activities. In the reply to Pyrrhus
 they are two ways of giving life. Reading the list in 7 for the

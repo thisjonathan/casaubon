@@ -16,7 +16,7 @@ The first two rows reconstruct the speakers’ explanations. In the third we ask
 
 ## Compare Tertullian on substance
 
-Can we also tell what an author is counting when the text says that three are one? The [local
+When Tertullian says that three are one, what does each number count? The [local
 catalog](../catalog.json) gives a Latin example under `tertullian-unity`, from [Tertullian, *Adversus Praxean* 25.1, gloss
 on John 10:30](https://www.thelatinlibrary.com/tertullian/tertullian.praxean.shtml). This comparison uses only the
 supplied excerpt. The catalog credits The Latin Library for the text, and its English gloss supplies “person” for *unus*.

@@ -138,14 +138,21 @@ also check every program on two signs against every pair of inputs.
 
 ### Which premises may a reader enter directly?
 
-Gregory’s row includes `cross`, but Cyril’s XII keeps both $K$ and
-$P$. Why does it fail? The rule `passion` reaches the same event
-by another route. In the [second letter](../../sources/04-ephesus/README.md),
+Cyril’s Twelfth Anathema gives us both the Word’s crucifixion ($K$)
+and his suffering ($P$) in the flesh. So if a reader infers suffering
+from crucifixion by the rule `cross`, Cyril shares the reader’s
+premise. How could a record of the reader’s conclusions still leave
+us unsure whether the two share grounds for suffering?
+
+A reader might have an entirely different proof. In the [second letter](../../sources/04-ephesus/README.md),
 our reading under `431` identifies Mary’s child with the Word ($I$)
 and attributes human suffering to the child ($S$). Together they
-yield $P$, yet [Anathema XII](../../sources/04-ephesus/case.json)
-grants neither premise. The failure matters only if a reader can
-offer that route.
+yield $P$ by the rule `passion`, yet [Anathema XII](../../sources/04-ephesus/case.json)
+grants neither premise. A reader who supplies only $I$ and $S$
+therefore shares no proof of $P$ with the anathema. A reader who
+also grants $P$ directly shares a proof, even though the two readers
+reach all the same conclusions. This example depends on which
+premises a reader may offer.
 
 Suppose readers may enter **any subset** of a finite stock $V$,
 though proofs may pass through signs outside it. We can test whole
@@ -427,11 +434,13 @@ every grant in a record must belong to it.
 
 ### How much must accompany the conclusions?
 
-For the comparison with `1994`, an archive that saved every
-conclusion of Cyril’s letter still owes its reader one answer.
-Did the editor record the Word’s birth directly? A single bit
-settles that question. How much would cover every comparison
-the archive offers?
+Suppose an archive preserves every conclusion we drew from Cyril’s
+Second Letter to Nestorius. Can we tell whether Cyril and the
+Catholic–Assyrian declaration of 1994 share a proof that Mary is
+Mother of God? We still need to know whether the editor recorded
+the Word’s human birth from Mary directly in Cyril’s letter.
+One extra bit settles that question. How much more information
+would cover every comparison the archive offers?
 
 Give each record a row in a table. For each comparison, start
 afresh from that record, keep only the grants the witness shares,
@@ -614,14 +623,17 @@ fixed width.
 
 ### What if the inference itself is in dispute?
 
-The three readers differ over which permissions to supply to a
-fixed set of rules. The
-[Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
-lets two constructed readers accept the very same grants while
-disagreeing over `cross`. A accepts the rule, B withholds it. The
-editor’s verdict uses the full calculus on the common premises.
-Each reader uses their own grants and accepted rules. The last
-column uses only the grants **and** the rules both accept.
+In Cyril’s Twelfth Anathema the Word of God both suffers and is
+crucified in the flesh. If we kept only the clause about crucifixion,
+would two readers who accept that clause still agree about suffering?
+
+The [Passage experiment](../visualize.md#from-the-passage-to-a-comparison)
+gives two constructed readers the same premises. Reader A accepts
+the rule `cross`, which lets us infer suffering from crucifixion.
+Reader B withholds it. The editor applies the full calculus to the
+premises in each row. Each reader applies only the rules they
+accept, and the last column uses only the grants **and** the
+rules both accept.
 
 | Direct record of XII | Editor | A | B | Common grounds |
 | --- | --- | --- | --- | --- |
@@ -1072,9 +1084,11 @@ pooling before comparison.
 
 ### Constructing the classes without a table of partners
 
-When partners may offer **any subset** of the vocabulary, we can
-describe each row by what a partner still needs to supply. For
-each way of proving a sign, cross off the grants already in hand.
+For a given conclusion, a row in the pooling table tells us which
+partners can help a speaker prove it. When partners may offer **any
+subset** of the vocabulary, we can describe the whole row by listing
+what each proof still needs. We begin by removing from each proof’s
+premises the grants the speaker already supplies.
 If one remaining request includes another, the smaller request
 suffices. Start with the family $M$ of minimal supports for a
 monotone sign. No member properly contains another, so they form
@@ -1438,10 +1452,12 @@ of the creed.
 
 #### A criterion for a fixed selection
 
-One condition of the [maximal group test](common-ground.md#a-test-on-maximal-groups)
+When we pool several witnesses’ premises, can we cite a single
+member of the group for every comparison in which the group takes
+part? The [maximal group test](common-ground.md#a-test-on-maximal-groups)
 allows a fresh choice of representatives for each comparison.
-To fix citations, keep only combinations of choices that agree
-whenever the same block of witnesses appears in two comparisons.
+A fixed selection requires those choices to agree whenever the
+same group of witnesses appears in two comparisons.
 
 Partition finitely many names into nonempty blocks and pool each
 block’s grants. Each admissible reading gives each name finitely
@@ -1551,8 +1567,10 @@ criterion we need to say what makes two eligible bearers count as one.
 
 ## What does the numeral count?
 
-In both proposed counts the eligible bearers are Father and Son.
-We count principles relative to the Spirit in eternal procession.
+When we name the Father and the Son as sources of the Spirit’s
+eternal procession, have we named one principle or two? Either
+way, the Father and the Son are the bearers eligible to be counted,
+and we count principles relative to the Spirit in that procession.
 Together these choices fix a [count frame](../../casaubon/counting.py),
 which specifies a finite set of eligible bearers of a common sort,
 the axis of the count, the person relative to whom the claim is made

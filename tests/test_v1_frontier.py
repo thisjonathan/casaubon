@@ -5,6 +5,7 @@ import unittest
 
 from casaubon.dialogue import Session
 from casaubon.registry import DOCS, ROOT, SOURCES
+from tests.test_guide_history_routes import anchors
 
 
 GUIDE = SOURCES / "_editions/evidence.md"
@@ -25,6 +26,10 @@ class FrontPageEvidence(unittest.TestCase):
             if not fragment:
                 continue
             span = re.fullmatch(r"L(\d+)-L(\d+)", fragment)
+            if target.suffix == ".md" and span is None:
+                # A heading survives prose edits that would shift the cited lines.
+                self.assertIn(fragment, set(anchors(target.read_text(encoding="utf-8"))), href)
+                continue
             self.assertIsNotNone(span, href)
             start, end = map(int, span.groups())
             lines = target.read_text(encoding="utf-8").splitlines()

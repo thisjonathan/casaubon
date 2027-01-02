@@ -78,10 +78,10 @@ becomes visible even in 553 alone, OPEN on P unless we grant it at 3.
 
 A shared proof requires common premises. Samlai’s replies instead
 invite us to **pool** what different hearers received.
-The [local essay](../../docs/history/divine-plurals.md#L3-L18)
+The [local essay](../../docs/history/divine-plurals.md)
 glosses Genesis 1:26–27 as “let us make” and “he created”.
-For [Genesis Rabbah 8.9](../../docs/history/divine-plurals.md#L1126-L1153)
-we have only a paraphrase. According to the [summary of 8.9](../../docs/history/divine-plurals.md#L949-L961),
+For [Genesis Rabbah 8.9](../../docs/history/divine-plurals.md#what-did-the-visitors-hear)
+we have only a paraphrase. According to the [summary of 8.9](../../docs/history/divine-plurals.md#what-does-consultation-settle),
 Samlai points the visitors to the singular verb and possessive.
 After they leave, he distinguishes for his students the making of
 Adam and Eve from later births involving a man, a woman and the
@@ -118,7 +118,7 @@ when he temporarily counts persons and SUPPORTED again on return.
 Only [rival totals on one axis](../../casaubon/corpus.py#L94-L101)
 exclude each other.
 
-For the [missing-premise control](../../docs/studies/02-hypostasis.md#L223-L244),
+For the [missing-premise control](../../docs/studies/02-hypostasis.md#reproduction--can-the-other-two-alexandrian-grants-recover-three),
 start empty and omit the count of three. Keep the personal
 reading fixed. Both questions are OPEN until 362 supplies three,
 after which three is SUPPORTED and one OPPOSED.
@@ -141,14 +141,14 @@ The Latin Library, *uniendo se homini* means “uniting himself to
 humanity”. [Vincent14](../05-chalcedon/case.json) grants `union`
 alongside denials of change and confusion. Combine it with Gregory’s
 title grant at E04. The registered rules still leave `count(subjects,one)` OPEN.
-By the [supplier criterion](../../docs/research/theory.md#L652-L678),
+By the [supplier criterion](../../docs/research/theory.md#one-theorem-about-all-selections),
 a trial inference from union and title to one subject needs a pool
 supplying both premises but lacking the count. [Only this pair of 231](../../tests/test_reading_probes.py)
 gains it. Withhold either the title or union and even that pool
 fails the test. Grant one subject to either author and the trial adds
 nothing.
 
-The [historical account](../../docs/history/gregory-and-vincent.md#L43-L68)
+The [historical account](../../docs/history/gregory-and-vincent.md#what-the-excerpts-leave-out)
 reports Gregory’s “one and the same” and rejection of two Sons.
 Continuity alone need not settle number. The essay reports that Vincent
 XV starts from unity **at conception** to justify the title, excluding

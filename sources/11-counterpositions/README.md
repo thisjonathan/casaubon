@@ -25,7 +25,7 @@ The first speaker explicitly grants a trial claim. Pool that speaker with someon
 
 ## Try separating the two counts
 
-In a fresh session run
+Constantinople III counts two natural wills and two natural operations in Christ. What happens if an objector disputes only the number of wills? In a fresh session we can ask about both counts.
 
 ```text
 Third uses 681

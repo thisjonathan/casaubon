@@ -271,9 +271,12 @@ reports its line.
 
 ## What the results mean
 
-Why did A get `OPPOSED` and B get `OPEN` when both had only the
-council? Casaubon looks for two proofs, one of the claim in
-question and one of its opposite.
+Two readers ask whether Christ has “one will.” Both consult
+Constantinople III, but A counts natural faculties of willing
+and B asks about the will of the person who exercises them.
+Why does A get `OPPOSED` and B get `OPEN`? For each reading
+Casaubon looks for two proofs, one of the claim in question
+and one of its opposite.
 
 | Judgment | Derivation of the query | Derivation of its opposite |
 | --- | --- | --- |

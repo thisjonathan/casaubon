@@ -18,7 +18,7 @@ Gregory explicitly affirms that Christ had a human mind. Could a reader who knew
 | The human intellect is healed | `healed(intellect)` | A premise the reader supplies to test the inference |
 | The intellect is not healed | `!healed(intellect)` | Derived from the maxim and the temporary objection |
 
-The source key `Gregory101` encodes the author’s commitment and the maxim. It also gives three points of comparison with [Cyril](../04-ephesus/README.md) from the earlier discussion of Mary and the passion. We deliberately leave the healing premise to the reader so the example can test it independently.
+Under `Gregory101` we record both Gregory’s affirmation that Christ took a human mind and his maxim that what Christ did not assume he did not heal. It also gives three points of comparison with [Cyril](../04-ephesus/README.md) from the earlier discussion of Mary and the passion. We deliberately leave the healing premise to the reader so the example can test it independently.
 
 ## Run
 

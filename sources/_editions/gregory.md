@@ -102,7 +102,7 @@ OPPOSED mean only the affirmation or only the denial follows, respectively.
 The two affirmations of human suffering conceal different grounds.
 Gregory’s registered fragment supplies the event directly, whereas
 the trial reaches it by [the rule `cross`](../../casaubon/corpus.py#L70-L73).
-As the [comparison of grounds](../../docs/research/theory.md#L211-L220)
+As the [comparison of grounds](../../docs/research/theory.md#which-premises-may-a-reader-enter-directly)
 illustrates, suffering cannot take us back to crucifixion. Nor does
 the rule settle the divine question. Restoring just the divine denial
 still leaves suffering in the flesh open.

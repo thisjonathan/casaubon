@@ -24,7 +24,7 @@ The first question returns **ambiguous** because A has yet to explain what “on
 
 ## Try changing the subject
 
-Anathemas 3 and 10 connect the passion in the flesh to the Word. Append these queries to a copy of the transcript.
+Anathemas 3 and 10 of Constantinople II connect the Passion in the flesh to the Word. Does the Father’s sharing the Word’s divine nature give us grounds to say that the Father suffered too? We can compare the two attributions at the end of a copy of the transcript.
 
 ```text
 A ? suffered(word,human)

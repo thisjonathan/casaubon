@@ -148,9 +148,11 @@ Word’s suffering. Repeating the latter proof adds no third entry.
 
 ## How the same answers can conceal different premises
 
-The triangle shows who shares an argument. To examine the grounds
-for each step, open **Proof**. At [Ephesus](studies/04-ephesus.md)
-(431) the argument for Mary’s title turns on whom she bore. Since
+The **Agreement** view shows which witnesses share an argument.
+The **Proof** view lets us follow one such argument back to its
+premises. At [Ephesus](studies/04-ephesus.md) (431), for example,
+the case for calling Mary *Theotokos*, Mother of God, turns on
+whom she bore. Since
 Mary bore the child and the child is the Word, we can infer that
 she bore the Word in his humanity. The excerpt `cyril-birth`
 warrants the denial that Mary gave divinity its beginning. The

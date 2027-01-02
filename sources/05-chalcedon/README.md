@@ -13,7 +13,7 @@ The four exclusions enter independently. A numerical claim alone cannot express 
 
 ## Compare Vincent on union
 
-How much of this account could a writer share without ever counting natures? The [local
+How far could a writer agree with Chalcedon about the union of Christ’s humanity and divinity without counting natures? The [local
 catalog](../catalog.json) includes [Vincent of Lérins, *Commonitorium* XIV, analogy of soul and
 flesh](https://thelatinlibrary.com/vicentius.html) under `vincent-union`. We use only the supplied
 excerpt. The catalog credits The Latin Library for the Latin and supplies a local English gloss.
@@ -59,7 +59,7 @@ After `B ~ fusion`, the query about fusion is **opposed**. Reporting a thesis le
 
 ## Try keeping only the counts
 
-Run a fresh transcript with these lines.
+If we know only that Chalcedon counts one subject and two natures, can we still rule out a fusion of the natures? A fresh session lets us ask what follows from those two counts alone.
 
 ```text
 use none
