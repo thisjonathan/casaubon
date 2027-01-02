@@ -7,28 +7,21 @@ premises**, the answer changes from **Follows** to **Open**.
 
 ## From the passage to a comparison
 
-In his Twelfth Anathema Cyril of Alexandria uses two participles
-to say that the Word of God, the Son, suffered in the flesh and
-was crucified in the flesh. Why keep the first clause if we can
-infer suffering from crucifixion?
+Why does only the last row change? Both columns start from the same
+Greek in Cyril of Alexandria’s Twelfth Anathema. Cyril uses two
+participles to say that the Word of God, the Son, suffered in the
+flesh and was crucified in the flesh. In **Both** the editor records
+each claim as a *premise* or *grant*. In **Short** the editor grants
+only crucifixion and infers suffering from it.
 
-The columns show two ways of recording the same Greek. Each claim
-the editor takes directly from a passage is a *premise* or *grant*.
-With both clauses we can cite suffering directly. With only the
-second we need the editor’s rule that crucifixion implies suffering.
-
-Now read Cyril alongside Gregory of Nazianzus. Gregory describes
-Christ as *capable* of suffering. The atlas takes the wider argument
-of Letter 101 to affirm that Christ *did* suffer, but records no
-crucifixion premise for Gregory.
-
-In **Pooled with Gregory** we keep whatever either witness supplies,
-so Cyril’s crucifixion premise still suffices. The last row asks
-what the two can prove after we set aside every premise that only
-one supplies. That rules out crucifixion in both columns. With
-Cyril’s first clause the two can still cite suffering directly.
-Without it the answer is **Open** because their shared premises
-and the rules establish neither the claim nor its denial.
+For Gregory of Nazianzus (Letter 101), the editor records Christ’s
+suffering directly and leaves crucifixion open.
+**Pooled with Gregory** keeps what either witness supplies, so even
+with Cyril’s short record we have both routes to suffering. **Only
+shared premises** rules out crucifixion before we can draw the
+inference. Without Cyril’s first clause the shared premises and
+rules establish neither suffering nor its denial. That is what
+**Open** means here.
 
 The first clause can also conceal a disagreement between readers
 of Cyril. Under **Who accepts the inference?** the two hypothetical
@@ -42,11 +35,14 @@ short and choose **Follow this reading into the triangle**.
 In **Topology** the Gregory–Cyril side is missing, but crucifixion
 still connects Cyril to the Second Council of Constantinople (553).
 
-We could lose the same side with both of Cyril’s clauses intact.
-[The geometry of agreement](research/agreement-topology.md) follows
-what happens if we take Gregory’s adjective to express capacity
-and withhold the event. The diagram cannot tell us whether the
-wider letter warrants that step from capacity to event.
+Could we lose the link to Gregory even with Cyril’s first clause intact?
+Gregory’s adjective describes Christ as *capable* of suffering.
+The editor takes the wider argument of Letter 101 to affirm that
+Christ *did* suffer. [The geometry of agreement](research/agreement-topology.md)
+shows what happens if we withhold that attribution. The same side
+disappears, but now we can no longer establish the event from
+Gregory’s record alone. The diagram cannot tell us whether the
+letter warrants the step from capacity to event.
 
 ## How to generate a fresh edition
 
@@ -58,7 +54,7 @@ The prepared atlas includes the whole comparison. On GitHub,
 
 Each HTML command sets a different opening view. Switching
 views preserves a comparison where the questions coincide. The footer
-identifies the edition by its data, opening view and renderer. From
+identifies the edition by its data, opening view, and renderer. From
 the same checkout, `passage` reproduces the archived edition byte for byte.
 
 ```sh
@@ -85,29 +81,21 @@ or fonts are required.
 
 ## What fills the triangle?
 
-In **Topology**, **Reset** restores Cyril’s first clause and with it
-the side leading back to Gregory. Trace the two solid sides of the
-[triangle of agreements](research/agreement-topology.md) from Gregory
-through Cyril to Constantinople II. Both concern the Passion, Christ’s
-suffering, but at Cyril we change arguments. Gregory and Cyril can
-cite suffering directly, while Cyril and the council can infer it
-from crucifixion.
+In **Topology**, select **Reset** to restore Cyril’s first clause.
+Why does the [triangle of agreements](research/agreement-topology.md)
+close but stay empty? The solid sides concern Christ’s suffering
+(the Passion). The dashed side links Gregory and the council through
+Mary’s title *Theotokos*, Mother of God. Each pair shares a proof,
+but no one proof of either claim serves all three.
 
-To get back to Gregory along the dashed side we have to change
-questions. Gregory and the council both call Mary *Theotokos*,
-Mother of God. So each pair can make an argument together, yet
-the middle stays empty because no one argument for either claim
-serves all three.
-
-The council’s own [wording](research/agreement-topology.md#what-did-the-council-itself-say)
-suggests a way to fill the gap. Anathema 3 describes what the Word
-willingly endured in the flesh. Record suffering directly at
-**553 · Anathema 3** and select 553 to see the council’s second
-proof. All three can now cite suffering directly, so the triangle
-fills. To compare the two edits, select **Reset** and withhold
-**Cyril12 · suffering**. One edit fills the triangle and the other
-erases the Gregory–Cyril side, yet both leave every individual
-verdict intact.
+The [wording of Anathema 3](research/agreement-topology.md#what-did-the-council-itself-say)
+gives us a choice. If we take the Word to be the one who willingly
+endured the sufferings in the flesh, we can record suffering directly
+at **553 · Anathema 3**. Select 553 to see the council’s second proof.
+All three can now cite suffering directly, so the triangle fills.
+For comparison, select **Reset** and withhold **Cyril12 · suffering**.
+The Gregory–Cyril side disappears. Neither edit changes what any
+witness can prove alone.
 
 After **Reset**, **Shared verdicts** fills the same triangle without
 adding anything to the council’s record. Each witness already
@@ -137,7 +125,7 @@ passages count as one witness. How much depends on that choice?
 In **Passage**, each row of **How large is a witness?** starts from
 the registered collection, whatever your edits. The last three add
 a [fourth witness](research/agreement-topology.md#a-fourth-witness).
-John of Damascus supplies Mary’s title, suffering and crucifixion
+John of Damascus supplies Mary’s title, suffering, and crucifixion
 in *Exposition* IV.7, enough to fill the loop involving Mary’s title.
 To fill the other loop we need Christ’s human mind from III.6 and
 crucifixion from IV.7 in one witness. Citing the chapters separately
@@ -198,7 +186,7 @@ of the intersections recovers it. The empty set requires that all
 documents have no grant in common.
 
 To check what follows from the premises that remain, select a node
-for its claim, grounds and Agda certificate. Only the unchanged
+for its claim, grounds, and Agda certificate. Only the unchanged
 Ephesus panel uses the whole document as a book grant. Agda checks
 the others under local assumptions so a discarded premise cannot
 slip back in. Save `Inspection.agda` alongside `Base.agda` and
@@ -238,7 +226,7 @@ boundary maps from the edge count. A test contrasts an unfilled
 three-edge cycle with a filled triangle.
 
 For witnesses missing from the diagram, turn to **History**. It shows
-direct, derived, opposed and open answers for each fragment. Dated
+direct, derived, opposed, and open answers for each fragment. Dated
 councils and agreements appear in sequence, which alone cannot establish
 influence. Other witnesses appear separately because keys such as
 `John1526` identify passages rather than dates.
@@ -247,10 +235,10 @@ influence. Other witnesses appear separately because keys such as
 
 **History** shows where two witnesses reach the same conclusion.
 It leaves open whether they can defend it from shared premises.
-For the pairs that lose an affirmation under that restriction,
-see the [common-ground study](research/common-ground.md).
-The five affirmations concern the Word’s suffering and birth,
-Mary’s title and the Spirit’s procession from the Father and
+The [common-ground study](research/common-ground.md) identifies
+which pairs lose an affirmation when we keep only what both grant.
+The losses concern five claims about the Word’s suffering and birth,
+Mary’s title, and the Spirit’s procession from the Father and
 from the Son.
 
 Choose suffering in **Lattice**. Each witness contributes only
@@ -260,13 +248,12 @@ positions that no single witness need occupy. Lines connect smaller
 sets to larger ones with no intermediate position.
 
 Which of those differences could we detect from the answers alone?
-**Quotient** lets us ask this across all five questions. Think back
-to Cyril. His **premise set** contains the two claims the editor
-grants directly, suffering and crucifixion. His **proof profile**
-lists the minimal supports he can supply. For suffering, either
-premise suffices on its own. His **answer** tells us only which
-of the five claims follow. Shorten the record and Cyril loses a
-premise and one way of proving suffering, yet gives the same answer.
+**Quotient** lets us ask this across all five questions. Cyril’s
+full **premise set** contains suffering and crucifixion. His **proof
+profile** lists the minimal supports he can supply. Either premise
+alone proves suffering. His **answer** records which of the five
+claims follow. The short record loses one proof, yet both records
+establish just one of the five claims, that the Word suffered.
 [What a summary preserves](research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
 explains why pooling cannot expose this particular difference
 and comparing grounds can.
@@ -277,21 +264,18 @@ supports share a mark, leaving 216 proof profiles. At **Starting
 point**, marks with the same answer fall into 18 groups. The largest
 contains 96 profiles affirming all five claims.
 
-The orange circle and blue square start in that largest group.
-Look under **What would separate them?** for a question and a pool
-of documents. To try another pair, select a mark and choose the
-second profile under **Compare with**.
+The orange circle and blue square pick out two profiles in that
+largest group. Look under **What would separate them?** The first
+test pools Ephesus and the Quicumque, then keeps only the premises
+each original set shares with that pool. The orange circle still
+has a proof of suffering. For the blue square the question is open.
+To try another pair, select a mark and choose the second profile
+under **Compare with**.
 
-Gregory distinguished the two readings of Cyril because he could
-share only one of the two premises. Each test here works the same
-way. Pool the named documents, then keep only the premises the
-original set shares with that pool. A proof survives exactly when
-the pool contains every premise it needs, so every set behind a
-mark gives the same result.
-
-The **Original five witnesses** sequence shows how far three such
-tests separate the profiles. Each row retains the earlier answers
-with all five questions visible.
+Every set behind a mark gives the same result because a proof
+survives exactly when the pool contains every premise it needs.
+With all five questions visible, each row of **Original five witnesses**
+retains the earlier answers.
 
 | Observations retained | Distinct records | Largest group |
 | --- | ---: | ---: |
@@ -300,15 +284,14 @@ with all five questions visible.
 | Add Constantinople II and Augustine | 144 | 2 |
 | Add Gregory’s Letter 101 | 216 | 1 |
 
-After two tests the largest group has shrunk from 96 profiles
-to just two. Gregory’s Letter 101 separates the last pairs.
-To distinguish more profiles earlier, try **Exchange**. Pairing
+Gregory’s Letter 101 separates the last pairs. To distinguish
+more profiles earlier, try **Exchange**. Pairing
 553 with the Quicumque and 431 with Augustine raises the first
 test’s count from 45 to 75 and halves the largest group from 24
 to 12. **Six witnesses** keeps that first test, then uses 451,
-Augustine and Gregory together, leaving 431 alone for the last
+Augustine, and Gregory together, leaving 431 alone for the last
 test. With all five questions visible the successive counts are
-**18, 75, 162 and 216**.
+**18, 75, 162, and 216**.
 
 Hiding a question under **Observe** can merge groups. Even the finest
 distinction recovers only the profile. The empty set and the single
