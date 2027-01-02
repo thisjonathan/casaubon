@@ -4,29 +4,29 @@
 
 Near the close of his letter to Eusebius of Nicomedia, Arius ends a
 clause about the Son with **οὐκ ἦν**, “he was not” in the local gloss.
-The bishops at Nicaea use the same words. Do they agree with Arius
-that the Son did not exist before he was begotten?
+The bishops at Nicaea use the same words. Could we cite both
+passages for the claim that the Son did not exist before he was
+begotten?
 
-The Greek words for begetting fail to match, while the words that
-do match give no hint of who endorses them. The local glosses help
-us compare the two clauses. To judge who speaks for whom, we need
-the editor’s account of each passage. To find out where the bishops
-and Arius agree, we will need to read beyond both clauses.
+Where the creed mentions only begetting, Arius gives four
+alternatives. To compare the clauses we need to decide whether
+we can take begetting on its own in the letter. To attribute the
+claim to either witness we need to know whose view each reports.
 
 ## From wording to a question
 
 A [concordance](../concordance/README.md) locates occurrences of a word.
 Collation puts two passages side by side and pairs as many words as
-it can in their original order. Here the three `Match` rows pair
-`πρὶν` (“before”) and the closing `οὐκ` and `ἦν`
-(“he was not”).
+it can in their original order. In the report for the letter and
+the creed, the three `Match` rows pair `πρὶν` (“before”) and the
+closing `οὐκ` and `ἦν` (“he was not”).
 
-What comes between them? In [Arius §4, opening clause](../../sources/catalog.json#L18),
+Between those matches in [Arius §4, opening clause](../../sources/catalog.json#L18),
 begetting heads a list that includes creating, appointing, and establishing.
-Both occurrences of `ἢ` (“or”) fall on the letter’s side. The
-[second reported proposition at Nicaea](../../sources/catalog.json#L65)
-mentions only begetting. Even that verb goes unpaired because the
-letter has γεννηθῇ and the creed γεννηθῆναι.
+Both occurrences of `ἢ` (“or”) fall on the letter’s side. In the
+[second reported proposition at Nicaea](../../sources/catalog.json#L65),
+the verb for begetting stands alone. Even that verb goes
+unpaired because the letter has γεννηθῇ and the creed γεννηθῆναι.
 
 The local glosses render both forms as “he was begotten”. If all
 four terms in Arius’s list describe a single beginning, singling
@@ -36,20 +36,25 @@ its own and so put the same claim to both witnesses.
 Casaubon calls the Son the Word and writes `priorabsence(word)`
 for the claim that he did **not** exist before he was begotten.
 
-According to the [case notes](../../sources/01-nicaea/README.md),
-by the close of the letter in Theodoret’s *Church History* I.4
-Arius has finished reporting an opponent’s teaching and speaks
-for himself. That is why the [mapping](../../sources/01-nicaea/case.json)
-credits `Arius` with the **affirmation** `priorabsence(word)`.
+Does Arius speak for himself here? According to the
+[case notes](../../sources/01-nicaea/README.md), by the close of the
+letter preserved in Theodoret’s *Church History* I.4 he has finished
+reporting an opponent’s teaching and gives his own answer.
+That is why the [mapping](../../sources/01-nicaea/case.json) credits `Arius` with the
+**affirmation** `priorabsence(word)`.
 
-If the bishops quoted the claim with approval, we would have a
-second affirmation. A bare report would commit them neither way.
-The [catalog note](../../sources/catalog.json#L73) places the quotation
-within a **condemnation** in *Closing anathemas §2*. The editor
-reads that act of exclusion, omitted from the excerpt, as a denial.
-In the premise `!priorabsence(word)` for Nicaea (`325`), the absence
-expresses the quoted speaker’s οὐκ, while the `!` records the
-bishops’ rejection of the whole claim.
+At Nicaea the bishops quote the claim. If they quoted it with
+approval, we would have a second affirmation. A bare report would
+commit them neither way. The excerpt omits the words that give
+the quotation its force. According to the
+[catalog note](../../sources/catalog.json#L73), the bishops include
+it in a **condemnation** in *Closing anathemas §2*. The editor
+reads that act of exclusion as a denial.
+
+In the premise `!priorabsence(word)` for Nicaea (`325`), the quoted
+speaker’s οὐκ is already part of the claim that the Son did **not**
+exist before he was begotten. The `!` records the bishops’ rejection
+of that whole claim.
 The [study of the two voices](../studies/01-nicaea.md#how-much-does-each-frame-supply)
 examines what remains if we withhold either attribution.
 
@@ -58,73 +63,86 @@ Here each excerpt has one. Since the two grants have opposite
 signs, the collation report prints `None` under `Shared signed grants`
 even though three words match.
 
-The [case 01 dialogue](../../sources/01-nicaea/dialogue.txt) takes
-us beyond the two excerpts. Each of two imagined readers accepts
-all the premises assigned to one document in this case. Asked about
-the Son’s prior absence, the reader of Arius answers `SUPPORTED`
-and the defender of the creed answers `OPPOSED`. When we pool their
-premises, the answer is `BOTH` because we can now establish the
-claim from the letter and its denial from the creed.
+Could either side also establish the opposite of what we have just
+attributed to it? In the [case 01 dialogue](../../sources/01-nicaea/dialogue.txt),
+each of two imagined readers accepts all the premises assigned to
+one document in this case. Asked about the Son’s prior absence,
+the reader of Arius can establish only the affirmation (`SUPPORTED`),
+and the defender of the creed only the denial (`OPPOSED`).
 
 In [the defender’s certificate](../../agda/Sessions.agda#L57-L66),
 `OPPOSED` requires both a proof of the denial and a constructive proof
-that the affirmation cannot be derived from `325` alone. The
-[pooled certificate](../../agda/Sessions.agda#L78-L91) gets the affirmation
-from Arius. The dialogue works forward from the premises. Searching
-backward from the question uses the same premises and rules.
+that the affirmation cannot be derived from `325` alone.
+When we pool the two readers’ premises, the answer changes to `BOTH`.
+The [pooled certificate](../../agda/Sessions.agda#L78-L91) draws the
+affirmation from Arius and the denial from the creed.
+
+The dialogue works forward from the premises. The search for a
+certificate works backward from the question using the same
+premises and rules.
 [Agda checks](../../agda/README.md#what-the-check-establishes)
 the verdicts in the emitted contexts, leaving alignment and attribution
 to the reader.
 
-To find agreement we keep the same two documents but ask what
-each reader can establish independently. The sole common conclusion
-is that the Father begot the Son, `begotten(word,father)`. Neither
-clause we aligned names the Father. The answers to the dialogue’s
-opening questions trace that agreement to two wider passages,
-the close of the letter and the creed’s profession of faith.
+The pool contains both answers because each reader supplies one.
+To find agreement we compare what the reader of the letter and the
+defender of the creed can each establish independently. Their sole
+common conclusion is that the Father begot the Son,
+`begotten(word,father)`. Neither clause we aligned names the Father.
+The dialogue’s opening answers trace that agreement to two wider
+passages, the close of the letter and the creed’s profession of faith.
 
 ## What counts as a shared premise?
 
-In the profession we find the reverse of what we saw in the
-anathemas. The [Greek profession](../../sources/catalog.json#L33)
-and its [Latin rendering](../../sources/catalog.json#L49) share two
-grants, although collation pairs no words across languages. The editor takes
-making as creation (`!created(word)` records its denial) and the
-substance clause as shared essence (`sameessence(word,father)`).
-Both excerpts point to **`325`, Profession §1**. Counting the translation
+The [Greek profession](../../sources/catalog.json#L33) and its
+[Latin rendering](../../sources/catalog.json#L49) share two grants,
+although collation pairs no words across languages.
+In both versions the editor takes making as creation
+(`!created(word)` records its denial) and the substance clause
+as shared essence (`sameessence(word,father)`).
+
+Do we now have two witnesses to each claim? Both excerpts point
+to **`325`, Profession §1**. Counting the translation
 as independent testimony would count the same document twice.
 
-The [Latin accounts of procession](../../sources/13-procession/README.md)
-show how a third witness can escape the list. John 15:26 (`John1526`)
-and the `Quicumque` share *a Patre*, “from the Father”, and directly
-grant that the Spirit proceeds from the Father, `proceeds(spirit,father)`.
-Augustine’s *De Trinitate* V.14.15 (`Augustine5`) supports the same
-conclusion only because the [mapping](../../sources/13-procession/case.json)
-takes Father and Son together as the origin. The rule `jointfather`
-draws the inference. Collation lists only John and the creed because
-it neither pools premises nor applies rules.
+Conversely, a list of shared grants can leave out a witness who
+supports the conclusion by inference. In the
+[Latin accounts of procession](../../sources/13-procession/README.md),
+John 15:26 (`John1526`) and the `Quicumque` share *a Patre*, “from the Father”.
+On the editor’s reading, each directly grants that the Spirit proceeds
+from the Father, `proceeds(spirit,father)`.
+
+For Augustine’s *De Trinitate* V.14.15 (`Augustine5`), the
+[mapping](../../sources/13-procession/case.json) takes Father and Son
+together as the origin of the Spirit. From that
+premise the rule `jointfather` infers that the Spirit proceeds from
+the Father. Collation neither pools premises nor applies rules, so
+only John and the creed appear under that grant.
 
 ## Which occurrence of “in flesh” matches Gregory’s?
 
-In [Cyril’s twelfth anathema](../../sources/catalog.json#L126-L139),
+Even within one language a shared phrase can leave us unsure which
+claims to compare. In [Cyril’s twelfth anathema](../../sources/catalog.json#L126-L139),
 σαρκὶ qualifies suffering and then crucifixion. In the
 [contrast of flesh and divinity in Gregory’s Letter 101](../../sources/catalog.json#L176-L189),
-σαρκί occurs once. Since no other word matches, either occurrence
-in Cyril gives the best possible score.
+σαρκί occurs once, after the adjective παθητὸν. Since no other word
+matches, either occurrence in Cyril gives the best possible score.
 
-With Cyril on the left, the display can skip his first σαρκὶ or
-Gregory’s opening adjective and still match one word. It breaks the
+With Cyril on the left, the display reaches his first σαρκὶ while
+Gregory’s opening adjective still stands on the right. Whichever
+word we skip, we can still match one word. The display breaks the
 tie by skipping the word on the left, so Gregory’s σαρκί lines up
-with crucifixion (word 9). Put Gregory on the left and his adjective
-drops out first, leaving a match beside suffering (word 6).
+with Cyril’s second occurrence, beside crucifixion (word 9). With
+Gregory on the left, his adjective drops out first, leaving a match
+beside suffering (word 6).
 
-The second pairing might suggest that Gregory too describes an event.
-Yet the catalog glosses his adjective as “capable of suffering.”
+The match beside suffering might suggest that Gregory too describes
+an event. Yet the catalog glosses his adjective as “capable of suffering.”
 The [reading of the letter](../../sources/12-gregory/case.json) credits
 `Gregory101` with the stronger claim that Christ did suffer in the flesh,
-`suffered(word,human)`. Restricting the reading to capacity removes
-this ground for direct agreement with `Cyril12` whichever way the
-words line up.
+`suffered(word,human)`. If we take Gregory to affirm only the capacity
+to suffer, we lose this ground for direct agreement with `Cyril12`
+whichever way the words line up.
 
 ## Reproduction
 
@@ -136,13 +154,16 @@ text after Dossetti](https://www.fourthcentury.com/urkunde-24/), and
 [the Latin profession](https://earlychurchtexts.com/public/creed_of_nicaea_325.htm).
 No external edition was consulted.
 
-The search finds the two Greek excerpts. Collation takes at least two
-distinct, exact, case-sensitive passage IDs in reading order. The
-`source` commands switch from passage IDs to document keys (`Arius`
-and `325`) to ask the same question of each wider fragment. The
-dialogue replay includes the pooled answer `BOTH`. The final command,
-`--common`, lists only conclusions that follow from each document
-separately, here just `begotten(word,father)`.
+To check the apparent agreement, the first two commands locate the
+two Greek excerpts and show which words match. Collation takes at
+least two distinct, exact, case-sensitive passage IDs in reading order.
+
+To check the readers’ commitments, the `source` commands switch from
+passage IDs to document keys (`Arius` and `325`). They ask about the
+Son’s prior absence in each wider fragment separately. The dialogue
+replay shows what happens when we pool the premises (`BOTH`).
+The final command, `--common`, lists only conclusions that follow
+from each document separately, here just `begotten(word,father)`.
 
 ```sh
 python3.12 -B -m casaubon catalog 'ουκ ην'
@@ -155,11 +176,13 @@ python3.12 -B dialogue.py --common Arius 325
 
 ### Reporting the words before accepting a document
 
-Start a fresh [session](../dialogues/README.md) with `python3.12 -B dialogue.py`.
+Does repeating the claim commit the reader to it? Start a fresh
+[session](../dialogues/README.md) with `python3.12 -B dialogue.py`.
 Neither invented speaker has documents, commitments, or phrase readings.
 Reporting (`~`) adds no premise, so the first question returns `OPEN`.
-Neither sign follows from the available premises and rules. Only the
-last question pools the documents.
+Neither sign follows from the available premises and rules. The two
+`uses` moves give each reader a document. Only the last question
+pools the documents.
 
 ```text
 Reader ~ priorabsence(word)           # REPORTED
@@ -173,10 +196,13 @@ Reader&Defender ? priorabsence(word)  # BOTH
 
 ### Read the rows
 
-The bilingual report shows whole excerpts without translation.
-The three Latin excerpts yield three pairwise alignments. Text and
-JSON use UTF-8 on stdout even when Python inherits an ASCII output
-encoding, so redirected output needs a UTF-8 reader.
+The first report shows where the Greek and Latin professions share
+grants. It displays both excerpts in full without translating or
+aligning them. The second command compares the three Latin excerpts
+in pairs, giving three alignments. The third prints the Greek
+words even when Python inherits an ASCII output encoding.
+Both text and JSON use UTF-8 on stdout, so redirected output needs
+a UTF-8 reader.
 
 ```sh
 python3.12 -B -m casaubon.collation nicaea-son nicaea-latin
@@ -193,6 +219,10 @@ unknown, or repeated ID. Positions start at one. For example,
 `item 2: passage ID must be a string`. Passing the record’s `id` value
 instead exposes the unknown third ID.
 
+For John and the Latin creed, the rows with two entries give us
+*a Patre*. Reading down either column of the full report restores
+the corresponding excerpt, separators and all.
+
 ```python
 from casaubon.collation import collate
 
@@ -206,10 +236,21 @@ for i, passage in enumerate(report["passages"]):
 
 ### Check whether the pairing is unique
 
+Reversing Cyril and Gregory reveals a tie. The `--multiplicity`
+option detects it in either order, labelling each same-language
+pairing `multiple` or `unique`.
+In JSON and Python it adds `multiple_optima`, true when two longest
+matches differ in at least one pair of word positions. Reordering gaps
+doesn’t count. With no matching words the empty sequence is unique,
+so the field is false. Default reports omit it.
+
 ```sh
 python3.12 -B -m casaubon.collation --multiplicity cyril-cross gregory-passion
 python3.12 -B -m casaubon.collation --multiplicity --json gregory-passion cyril-cross
 ```
+
+The Python example checks that both orders reveal the tie and that
+asking about it leaves the displayed rows for each order unchanged.
 
 ```python
 from casaubon.collation import collate
@@ -221,29 +262,31 @@ for order in (ids, ids[::-1]):
     assert pair["rows"] == collate(order)["alignments"][0]["rows"]
 ```
 
-`--multiplicity` labels each same-language pairing `multiple` or `unique`.
-In JSON and Python it adds `multiple_optima`, true when two longest
-matches differ in at least one pair of word positions. Reordering gaps
-doesn’t count. With no matching words the empty sequence is unique,
-so the field is false. Default reports omit it.
+How can we detect a tie without listing all the longest matches?
+A longest match of length *k* uses *k* pairs of word positions in
+increasing order on both sides. For any pair of matching words,
+we can join the best match strictly before the pair to the best
+match strictly after it by including the pair itself. The result
+has length *k* exactly when the two shorter matches contribute
+*k* − 1 words together.
 
-A longest match of length *k* uses *k* pairs in increasing order.
-A matching pair can belong to such a sequence exactly when the best
-matches strictly before and after it contribute *k* − 1 words together.
-If more than *k* pairs qualify, no single sequence can contain them
-all, so there must be more than one longest match.
-The check uses the existing suffix table and two rows of prefix lengths,
-taking at most one extra pass over the table without listing solutions.
+If more than *k* pairs qualify, no single longest match can contain
+them all. Conversely, two different longest matches must use more
+than *k* pairs between them, since the positions fix the order.
+The check uses the existing table of suffix lengths for the words
+after each pair and two rows of prefix lengths for the words before
+it. It takes at most one extra pass over the table.
 
 ### Report structure and limits
 
-A fourth Latin passage brings the three alignments above to six but
-adds only one word scan if its text is new. Each text or JSON report
-scans each distinct excerpt with a same-language partner once, reusing
-its words and separators. A lone Greek passage adds no scan. The next
-report starts fresh, even when it requests the same IDs.
+A fourth Latin passage pairs with each of the three above, bringing
+the number of alignments from three to six. It adds only one word
+scan if its text is new. Each text or JSON report scans each distinct
+excerpt with a same-language partner once, reusing its words and
+separators. A lone Greek passage adds no scan. The next report
+starts fresh, even when it requests the same IDs.
 
-For *k* passages in one language, the report still builds
+For *k* passages in one language, the report builds
 *k* × (*k* − 1) / 2 alignment tables, one at a time. The cell limit
 applies separately to each pair, including with `--multiplicity`.
 
@@ -261,7 +304,8 @@ applies separately to each pair, including with `--multiplicity`.
   original spellings. There is no stemming or semantic comparison.
   To display one longest common subsequence, collation pairs equal
   current words first and breaks ties between skips by skipping left.
-* For lengths m and n in words the table needs (m + 1) × (n + 1) cells.
+* For passages of m and n words, the table needs
+  (m + 1) × (n + 1) cells.
   Above 100,000 cells for any pair the entire report fails explicitly.
   Unknown or repeated IDs, too few IDs, and an oversized table all
   raise `ValueError` in Python and cause exit status 2 on the command line.
