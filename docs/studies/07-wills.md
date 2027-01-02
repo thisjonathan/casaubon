@@ -8,18 +8,20 @@ for one personal will in Christ? He has told us whose
 will the Son **is**. To ask how many wills the Son **has** is already
 to change his place in the sentence.
 
-At Constantinople III we do hear about Christ’s own wills. On
-the reading adopted here, the council identifies one acting
-subject and says that Christ’s human will follows his divine will.
+In the *Exposition of faith* of the Third Council of Constantinople
+we do hear about Christ’s own wills. On the reading adopted here,
+the council identifies one acting subject and says that Christ’s
+human will follows his divine will.
 To say that one *follows* the other is already to distinguish
 two capacities to will, one belonging to each nature. If the
 same person exercises both and they agree, can we credit the
 council with affirming “one will”?
 
 In Casaubon’s dialogue “one will” is **AMBIGUOUS** until we say
-**what bears the will**. A and B put those words to the same
-council. A asks about a single natural faculty of willing, which
-the council’s count of two rules out (**OPPOSED**). B asks about
+**what bears the will**. Two imaginary readers, A and B, put
+those words to the same council. A asks about a single natural
+faculty of willing, which the council’s count of two rules out
+(**OPPOSED**). B asks whether Christ as the person who acts has
 one personal will. The selected clauses give B grounds neither
 to affirm that count nor to deny it (**OPEN**).
 
@@ -27,13 +29,14 @@ B keeps the personal reading and admits a second witness, the
 Cairo agreement of 2014. On the local reading of §8, B can now
 affirm one personal will (**SUPPORTED**). Since §8 also assigns
 a will to each of Christ’s two natures, we can cite Cairo alone
-for both counts.
+for both counts. To see whether the two witnesses disagree, we
+need to know when a passage actually counts wills and when we
+have supplied the count ourselves.
 
 ## From a phrase to a count
 
-How much follows from the two natures alone? We can see what
-the numeral counts in this phrase from Chalcedon’s Definition,
-transcribed in the catalog
+If Christ has two natures, must he have two wills? We can begin
+with a phrase from Chalcedon’s Definition, transcribed in the catalog
 entry [chalcedon-natures](../../sources/catalog.json#L156-L174),
 key `451`, **Final confession, four adverbs**
 ([Early Church Texts · Greek text](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml)).
@@ -61,9 +64,9 @@ which nature it belongs to, a shared will would have to give us two
 different answers. The wills would therefore have to be distinct.
 Even with this extra premise we have counted only natural faculties.
 
-For B’s question the letter to Nicomedia looks more promising.
-There the singular “will” seems to pick out the very person
-whose wills B wants to count.
+For a count of personal wills, Constantine’s letter to Nicomedia
+looks more promising. There the singular “will” seems to pick out
+the very person whose wills we want to count.
 
 ## Whose will at Nicomedia?
 
@@ -89,16 +92,20 @@ as an explanation of “Son”. The [Latin translation](../../sources/_texts/fir
 Restoring “that is” in the Greek makes the identification clearer.
 It leaves *τοῦ πατρὸς* intact. In both languages the “will” belongs
 to the Father. Even if the singular designates the Son himself,
-it tells B how Constantine names the Son, leaving the number of
+it tells us how Constantine names the Son, leaving the number of
 the Son’s own wills undecided.
 
-Suppose B takes “the Son is the Father’s will” to warrant “the Son
+Suppose our reader B takes “the Son is the Father’s will” to warrant “the Son
 has one personal will”. We can see who supplies the count by letting
-B first report the second claim (`~`), then accept it (`+`). In this
-hypothetical dialogue the readers share only the council fragment
-`681`. The Greek and Latin supply no premises. The question (`?`)
-stays **OPEN** after the report and becomes **SUPPORTED** solely on
-B’s commitment. One natural will remains **OPPOSED** throughout.
+B first report the second claim (`~`), then accept it (`+`).
+In this hypothetical dialogue the readers share only the
+selected clauses of Constantinople III (`681`), which count two
+natural wills. Neither version of the letter supplies a premise.
+When B asks (`?`) about the personal count after the report,
+neither affirmation nor denial follows. The answer is **OPEN**.
+It becomes
+**SUPPORTED** solely on B’s commitment. One natural will remains
+**OPPOSED** throughout.
 
 ```sh
 python3.12 -B -m casaubon.patristics decrees-grc 1.1
@@ -115,11 +122,12 @@ END
 
 ## Does one agent imply one operation?
 
-Constantine gives the will a new role in 1.2. Having used it to
-name the Son, he makes it the grammatical subject of two verbs.
-If they describe a single agent at work, could we count one
-operation? In the council comparison an operation means a natural
-principle of action, the power by which the agent acts.
+In 1.2 of his letter to Nicomedia, Constantine gives the will a
+new role. Having used it to name the Son, he makes it the grammatical
+subject of two verbs. If they describe a single agent at work,
+could we count one operation? At Constantinople III we take an
+operation to mean a natural principle of action, the power by
+which the agent acts.
 
 | Passage | How the Son comes forth | Subject | Coordinated verbs |
 | --- | --- | --- | --- |
@@ -176,9 +184,15 @@ commitment and its consequences belong to the Python trial.
 
 ## Whose command does creation receive?
 
-In 1.2 the will acts and governs even as it stays fixed. The
+In his letter to Nicomedia, Constantine calls the Son the Father’s
+will (1.1). When he goes on to speak of the will that commands
+creation, does he still mean the Son?
+
+In 1.2 the will acts and governs even as it stays fixed. A gap
+in the transcription obscures the comparison with the Son. The
 [Greek XML, `decrees-grc` 1.2](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L146-L148)
 leaves us with a dative article followed by a possessive genitive.
+The noun they qualify is missing.
 
 ```grc
 ἡ γὰρ βούλησις ὁμοῦ καὶ τῷ
@@ -216,7 +230,9 @@ I take this to mean “for this fullness of things”.
 Creation receives the will’s command, as in
 [`decrees-lat` 1.3](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L134-L139),
 “rerum plenitudo sensu accepit voluntatis praeceptum”.
-Compare the two successive breaks in the
+To follow the distinction between the command and the will
+that issues it in Greek, we need to account for two successive
+breaks in the
 [Greek XML](../../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L150-L155).
 
 ```grc
@@ -248,8 +264,11 @@ source of the command without counting the Son’s faculties.
 
 A reader who took the single commanding will to exhaust Christ’s
 natural wills would therefore be supplying a premise. This hypothetical
-trial isolates its effect with only `681` shared and no initial readings
-or commitments.
+trial starts with only Constantinople III (`681`) shared and no
+initial readings or commitments. The council counts two natural wills.
+The reader B first reports (`~`) the proposed count of one, then
+accepts it (`+`). Each time B asks (`?`) about both natural and
+personal will.
 
 ```sh
 python3.12 -B -m casaubon.patristics decrees-grc 1.3
@@ -273,7 +292,7 @@ also retains the council’s direct grant of two from `681`, while
 `count(naturalwills,two)` is also **BOTH**. The personal question
 remains **OPEN**.
 
-Omit the `B +` line here and in the trial at 1.1. Both now end
+If we omit the `B +` line here and in the trial at 1.1, both end
 with one personal will **OPEN** and one natural will **OPPOSED**.
 At 1.1 B supplied a personal count where the council gave none.
 Here B contradicted its natural count. To find independent grounds
@@ -305,8 +324,9 @@ give us one edition. I have not collated the manuscripts.
 ## What each document contributes
 
 At Nicomedia we could check the Greek against the printed page.
-For the two witnesses in case 07 the catalog has neither a
-transcription nor a gloss. I use the [local summaries](../../sources/07-wills/README.md#L5-L14)
+For Constantinople III and the Cairo agreement, the two witnesses
+in case 07, the catalog has neither a transcription nor a gloss.
+I use the [local summaries](../../sources/07-wills/README.md#L5-L14)
 and their [editorial mapping](../../sources/07-wills/case.json).
 “One will” and “two wills” are English
 [dialogue phrases](../../casaubon/dialogue.py#L39-L57).
@@ -321,9 +341,10 @@ qualify the recognition of Christ in two natures, as at Chalcedon.
 The note accompanying the parallel excerpts reports that this
 vocabulary recurs when the council turns to willing and acting.
 
-Which passage answers A? We could accept all four qualifications
-of the union and still have to ask whether each nature has a will
-of its own. The editor takes the count of two natural wills from
+Where does the council answer A’s question about natural wills?
+We could accept all four qualifications of the union and still
+have to ask whether each nature has a will of its own.
+The editor takes the count of two natural wills from
 the later clauses. They also describe how the wills agree. Reading
 agreement as identity would contradict that count. Each grant
 carries a sign, affirmation or denial. The `!` in `!opposition`
@@ -335,12 +356,14 @@ denies that the wills conflict.
 | [Exposition, natural volitions and action](../../sources/07-wills/case.json#L16-L21) | `count(naturalwills,two)`, `count(operations,two)`, `concord`, `!opposition` |
 
 **`2014` · [Anglican–Oriental Orthodox Agreed Statement on Christology, Cairo revision, §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5).**
-The local summary of §8 reads “Each nature has its own will and
+I would put the local account of §8 in two sentences.
+“Each nature has its own will and
 energy. The single acting subject has one personal will.” The
 first sentence assigns each nature a will and an energy, or
 power to act. In the second, “single” tells us how many subjects
-act. Only “one personal will” answers B. The editor records these
-two counts separately among the four grants for §8.
+act. Only “one personal will” answers B’s question about the will
+of that person. The editor records these two counts separately
+among the four grants for §8.
 
 If the wording of §8 itself warranted counting only the subject
 here, we could keep the single agent and still have to leave
@@ -359,12 +382,13 @@ of subjects to a count of wills.
 
 ### What can the editor leave implicit?
 
-Consider another claim in the [passage following the five synods](../../sources/07-wills/case.json#L8-L15).
-Alongside the counts above, the editor credits the Word (the Son)
-with a human mind and divinity and calls Mary *Theotokos*, Mother
-of God. A reader who knows whom Mary bore might expect to infer
-the title. Could the editor leave it implicit, as some readers
-might suppose the council did with one personal will?
+Could Constantinople III have left the personal count implicit?
+We can see what it takes to recover an unstated claim by looking at
+Mary’s title in the [passage following the five synods](../../sources/07-wills/case.json#L8-L15).
+The editor credits the Word (the Son) with a human mind and
+divinity and calls Mary *Theotokos*, Mother of God. A reader who
+knows whom Mary bore might expect to infer the title even if the
+editor omitted it.
 
 To recover a missing grant we need a rule that could supply the
 last step of its proof. The [least basis argument](../research/alternative-grants.md#when-is-a-shortest-record-unavoidable)
@@ -392,7 +416,8 @@ Withholding the Word’s divinity affects more witnesses than any
 other omission by either measure. The two sevens agree because all
 seven other witnesses that affirm it grant it directly.
 Why does Mary’s title give five in one column and three in the
-other? Only `1994`, `553` and `Gregory101` grant it directly.
+other? Only the declaration of 1994 (`1994`), Constantinople II
+(`553`), and Gregory’s Letter 101 (`Gregory101`) grant it directly.
 In the mappings of [Cyril’s second letter at Ephesus (`431`)](../../sources/04-ephesus/case.json#L8-L15)
 and [Chalcedon (`451`)](../../sources/05-chalcedon/case.json#L11-L25),
 the child Mary bore in his humanity is identified with the Word.
@@ -402,8 +427,8 @@ shared that argument with `681` even before the omission. The
 only denies that the Word’s divinity began from Mary. The positive
 argument depends on the wider mapping.
 
-The last row reverses the discrepancy. Suppose the earlier
-confession identifies the Word as the one born of Mary according
+The last row reverses the discrepancy. Suppose the confession at
+Constantinople III identifies the Word as the one born of Mary according
 to his humanity. Add just that **hypothetical** premise,
 `born(word,mary,human)`, to `681` both with and without the title.
 Now the council can recover the title, so every agreement in
@@ -423,9 +448,10 @@ we would have to justify the rule itself.
 
 ### What would we miss if we omitted the personal will from §8?
 
-An editor intent on preserving every agreement could cut the very
-claim that answers B. Withhold one personal will from §8 while keeping
-the single acting subject. Cairo alone now leaves one personal will
+An editor intent on preserving every agreement with other witnesses
+could cut Cairo’s answer to the question of personal will. Suppose
+we keep the single acting subject of §8 but withhold the attribution
+of one personal will. Cairo alone now leaves one personal will
 **OPEN** and still affirms two natural wills, ruling out one. Yet
 all 21 comparisons survive because no other fragment supplies the
 personal count or either denial it yields.
@@ -457,8 +483,9 @@ the comparison on union from Vincent’s side throughout, retaining
 *non confundendo*, union and one subject tie at five witnesses each.
 Neither reading changes Cairo’s answer about personal will.
 
-Why do the two measures of agreement that diverged over Mary’s
-title coincide for Cairo? None of Cairo’s eight grants can be
+Over Mary’s title we found that two witnesses could agree without
+sharing the grounds for their answer. Why do the two measures of
+agreement coincide for Cairo? None of Cairo’s eight grants can be
 recovered after withdrawal, since none is the conclusion of a rule.
 That explains the loss to Cairo alone. To explain what happens
 in comparison, consider the 46 affirmations and denials granted
@@ -472,9 +499,10 @@ other witness.
 
 ### How much of the *Exposition* must we cite?
 
-Even if we withhold the personal will from §8, Cairo and the
-council still agree on one acting subject and two natural wills.
-We can point to shared grounds for each count taken separately.
+The *Exposition of faith* of Constantinople III and the Cairo
+agreement of 2014 both give us one acting subject and two natural
+wills in Christ. Even if we withhold the personal will from Cairo
+§8, we have shared grounds for each count taken separately.
 Can we cite a single passage from each witness for both counts?
 
 In Cairo we need only §8. In the *Exposition* the confession
@@ -495,17 +523,16 @@ course of proving one.
 What difference can it make, then, to count the whole council as
 one witness? In a [three-way comparison with Chalcedon](../research/agreement-topology.md#what-survives-every-exact-presentation)
 we keep all the registered grants, including Cairo’s personal count.
-Both councils use the four adverbs, but the editor records them
-as four separate denials only for Chalcedon.
-On that reading we can cite [Chalcedon’s final confession](../../sources/catalog.json#L156-L173)
-and Cairo §§4–5 together against division. Staying with Cairo, we can
-turn to §8 for the two natural wills it shares with the later
-passage of the *Exposition*. To return to Chalcedon we need the
-earlier passage. Like Chalcedon it counts two natures and so
-rules out exactly one.
+We ask which witnesses affirm two natural wills, which rule out
+exactly one nature, and which reject division. For the last question
+the choice of premises matters. Both councils use the four adverbs
+qualifying the union, but the editor records them as four separate
+denials only for [Chalcedon’s final confession](../../sources/catalog.json#L156-L173).
+Chalcedon thus shares a denial of division with Cairo §§4–5.
 
-The [calculation](../../tests/test_warrant_scope_681.py) draws a side
-of a triangle whenever two witnesses share the premises of a proof.
+In the [calculation](../../tests/test_warrant_scope_681.py) each
+point represents a witness. We draw a side of a triangle whenever
+two witnesses share the premises of a proof for one of our answers.
 A missing side makes the circuit **absent**. A proof common to all
 three fills the triangle. A complete circuit is a **boundary** if
 one or more such triangles can fill it, and **nonzero** if no
@@ -518,17 +545,20 @@ after we reunite the council passages (23 witnesses, then 22).
 | Three questions | absent | absent | nonzero | 0 | 1 |
 | Add one subject | boundary | absent | boundary | 0 | 0 |
 
-The two absences in the first row have opposite causes. The earlier
-passage lacks a side to Cairo, the later one a side to Chalcedon.
+The two absences in the first row have opposite causes. Only the
+later passage shares Cairo’s count of two natural wills. Only the
+earlier passage shares Chalcedon’s count of two natures, which
+rules out exactly one.
 The [merger theorem](../research/agreement-topology.md#which-loops-survive-a-merger)
-explains why reuniting them creates one loop. Draw a point for each
-proof and join two points when one witness supplies both proofs.
+explains why reuniting the passages creates one loop. This time
+the points represent proofs. We join two points when one witness
+supplies both proofs.
 Chalcedon connects the argument from two natures to the denial of
 division, and Cairo connects that denial to the count of wills.
 Only the reunited council connects the ends of this path.
 
 In “Add one subject” we ask one more question of the same passages.
-The earlier passage, Cairo §8 and Chalcedon’s
+The earlier passage, Cairo §8, and Chalcedon’s
 [full confession](../../sources/05-chalcedon/case.json#L11-L25)
 all identify one acting subject. That shared grant fills the
 triangle even before the merger. The two zeros tell us that no
@@ -575,8 +605,8 @@ to the distinction of natures, or to both?
 ## Must the unit change between witnesses?
 
 The [wider Chalcedonian confession](../../sources/05-chalcedon/case.json#L11-L25),
-Constantinople III and Cairo agree on **who acts**. Only the last
-two count wills. The council’s emphasis on nature and Cairo’s
+Constantinople III (`681`), and Cairo agree on **who acts**. Only
+the last two count wills. The council’s emphasis on nature and Cairo’s
 reference to the person invite us to set two natural wills beside
 one personal will. Have we asked both witnesses the same question?
 
@@ -632,11 +662,11 @@ independent rows and just two linked rows.
 
 ### Would unity of agency suffice?
 
-A reader might still object to the fourth row. Surely one acting
-subject whose two wills agree has one personal will? Agreement
-describes how the faculties relate. To see what further work the
-proposed personal count does, we can add it to one witness and
-withdraw it from the other.
+In the fourth row Constantinople III leaves the personal count
+open. Surely one acting subject whose two wills agree has one
+personal will? Agreement describes how the faculties relate.
+To see what further work the proposed personal count does,
+we can add it to the council’s premises and withdraw it from Cairo’s.
 
 The [test of adding and withholding the personal count](../../tests/test_foundations_faculties.py) uses
 [`assess`](../../casaubon/observations.py) to compare four readings.
@@ -660,10 +690,11 @@ choices cannot decide which wording a witness used.
 
 ## Can refinement connect the two counts?
 
-Suppose we distinguish the faculties because one is human and one
-divine, then group them together because the same person exercises
-both. We have made one group of faculties. Have we counted a
-personal will?
+Constantinople III distinguishes Christ’s human and divine wills.
+On the local reading of §8, Cairo also attributes one personal
+will to Christ. Could we reach that count ourselves by grouping
+the two faculties of willing together because the same person
+exercises both?
 
 A finer grouping **refines** a coarser one if whatever belongs
 together in the finer grouping stays together in the coarser.
@@ -678,8 +709,9 @@ coarse classes to distinct fine classes.
 
 Even the stronger comparison between powers of willing and acting in
 [FacultyMap.factor and unique](../../agda/Independence.agda) starts
-with something shared. Each nature picks out both a will and an
-activity. Can we go directly from the will to the corresponding
+with something shared. In this model each nature picks out both
+a will and an activity, and every will and activity comes from
+some nature. Can we go directly from the will to the corresponding
 activity? Exactly when any natures that share a will also share an
 activity. Otherwise the same input would require two different
 outputs. When the map exists, the pairings by nature fix all its
@@ -696,8 +728,10 @@ who exercises its power of willing, and another from his divine
 nature to that same person.
 The two ends of a line belong to different *frames*. A frame
 specifies what we count, which bearers qualify, whom the claim
-concerns and in what respect. Each proposed link between bearers
-picks out a pair of classes, one in each finite frame.
+concerns, and in what respect. We group the bearers in each
+finite frame according to which of them share a will. Each link
+then picks out a source class on the side of the natures and a
+target class on the side of the person.
 
 When do **exactly these pairs** describe a surjection, a function
 that assigns each source class one target class and reaches every
@@ -799,10 +833,12 @@ python3.12 -B -m unittest -v tests.test_structure_counts
 
 ## Replay the two readings
 
-A and B deliberately share all the grants of `681` so we can
-vary the bearer while keeping the witness fixed. When B adds
-`2014`, the evidence changes for B alone and the question stays
-the same.
+Two readers, A and B, ask whether Christ has one will. They
+deliberately share all the premises from Constantinople III
+(`681`). A counts faculties of willing by nature and B asks
+about the will of the person who acts. When B alone adds the
+Cairo agreement (`2014`), we can see what §8 contributes to
+the same personal question.
 
 | Reader and evidence | Typed question | Result |
 | --- | --- | --- |
@@ -827,10 +863,17 @@ own positive grant.
 
 ### Reproduction
 
-From the repository root, the first two queries check the wider
-Chalcedon reading outside the dialogue. The catalog search returns no
-excerpts. The remaining commands replay the [original dialogue](../../sources/07-wills/dialogue.txt#L2-L17),
-compare the documents independently and check the table and rival reading.
+On our reading of §8 of the Cairo agreement (`2014`), Christ has
+two natural wills and one personal will. The first two queries
+check whether Chalcedon (`451`) already supplies either count.
+Both answers should be **OPEN**. The catalog search for case 07,
+which compares Constantinople III (`681`) with Cairo, should
+return no excerpts.
+
+Run the commands from the repository root. The last three replay
+the [original dialogue](../../sources/07-wills/dialogue.txt#L2-L17),
+compare the two documents independently, and check what happens
+when we vary the sense of *will* or withhold Cairo’s personal count.
 
 ```sh
 python3.12 -B -m casaubon source 451 'count(naturalwills,two)'
@@ -842,9 +885,14 @@ python3.12 -B -m unittest -v tests.test_foundations_faculties
 ```
 
 For the shorter replay, start `python3.12 -B dialogue.py` with no
-documents, commitments or readings. Paste all three groups together.
-The first retains original lines 2–5, 10–11 and 13–17. The last two
-are hypothetical tests. Comments give expected replies.
+documents, commitments, or readings. Paste all three groups together.
+The first retains original lines 2–5, 10–11, and 13–17. Both
+readers start with the council. A reads *will* as natural and B
+as personal. Only B adds Cairo. The second group
+checks what each reader can say after pooling evidence for the
+joint questions (`A&B`). The third removes the shared council
+with `use none` to test Cairo alone. These last two groups are
+hypothetical. Comments give expected replies.
 
 ```text
 use 681
@@ -888,8 +936,10 @@ available from Cairo alone.
 
 ## What the certificates cover
 
-The difference between A’s **OPPOSED** and B’s **OPEN** rests on
-two kinds of proof. In [answer 61](../../agda/Sessions.agda#L806-L821),
+With Constantinople III alone, A gets **OPPOSED** for one natural
+will and B gets **OPEN** for one personal will. The certificates
+distinguish a proof of denial from a proof that no derivation exists.
+In [answer 61](../../agda/Sessions.agda#L806-L821),
 `proof-3` derives the signed denial of one natural will from the
 count of two. A separate proof, `absent-1`, shows that any derivation
 of the affirmation from these premises would lead to an impossibility.
