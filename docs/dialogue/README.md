@@ -6,68 +6,54 @@ In [case 07](../../sources/07-wills/dialogue.txt),
 `mind(word)` is a **grant**, a premise available to readers who accept
 the document in the dialogue.
 
-Suppose a draft names Christ’s image instead, entering `mind(icon)` at
-“Exposition, following the five synods”. Can a check that catches this
-mistake also tell us which name belongs in the entry?
+Suppose a draft gives `mind(icon)` at “Exposition, following the five synods”.
+That entry attributes a human mind to Christ’s image. Can the check that
+catches this mistake also tell us which name belongs in place of `icon`?
 
-From the repository root, run the first command to check the loaded
-grants and rules. Run the second to replay the dialogue only after
-validation succeeds.
+The first command checks the loaded grants and rules. The second
+replays the dialogue so we can see which grants the proofs cite.
+Run the commands from the repository root, stopping if validation fails.
 
 ```sh
 python3.12 -B -c 'from casaubon import dialogue; dialogue.validate()'
 python3.12 -B -m casaubon run 07
 ```
 
-Validation succeeds silently on the original mapping. The draft error ends with
+Validation succeeds silently on the original mapping. With the draft
+entry, the error message ends with
 
 ```text
 sources/07-wills/case.json — 681 passage 'Exposition, following the five synods' has invalid literal 'mind(icon)': mind argument 1 needs Person, got icon (Image).
 ```
 
-The message locates the entry in document `681` and tells us why it
-cannot serve as a premise. The argument of `mind` must name a `Person`,
-and `icon` names an `Image`. Both `mind(word)` and `mind(mary)` pass
-that check, since Mary too is a person. We choose `word`, the person
-depicted, because we want to recover the editor’s reading. To judge
-whether the passage warrants that reading, we would need the text itself.
+The message identifies the passage in document `681` and tells us
+what kind of name belongs in the entry. The argument of `mind` must
+name a `Person`, and `icon` names an `Image`. Both `mind(word)` and
+`mind(mary)` pass that check, since Mary too is a person. We restore
+`mind(word)` because the editor attributes the mind to the person
+depicted, the Word. To judge whether the passage warrants that reading,
+we would need the text itself.
 
-Restore `mind(word)` and rerun validation. Once it succeeds, run
-`python3.12 -B dialogue.py --language` to see `mind(Person)` and the
-list of names for persons. This command also validates the collection
-before printing the vocabulary, so it would stop at the same error
-in the draft.
+Why did Casaubon load the draft at all? [Discovery](../registry/README.md)
+checks structure and spelling. A lone `!` in JSON fails at that stage,
+but `mind(icon)` has the right form. Once the documents are in
+`dialogue.DOCS`, `validate()` checks the types and reports the first
+invalid literal as a `ValueError`. Its `__cause__` and `__context__`
+both refer to the original `SortError`.
 
-The same mistake in a speaker’s question leaves the document intact.
-Suppose we start a separate dialogue with `use 681`. If A asks
-`A ? mind(icon)`, the linter issues a warning. The interpreter registers
-A and displays `ILL-TYPED`, adding no premise or judgment. The dialogue
-can continue. When A corrects the question to `A ? mind(word)`, the
-answer is `SUPPORTED`, and the proof cites the entry we restored.
-
-In the recorded dialogue A asks about wills. Here the proof tells us
-whether a denial comes directly from a grant or requires an inference.
-On line 8, A asks whether the wills oppose each other. Under `OPPOSED`,
-the proof points straight to `!opposition` at
-“Exposition, natural volitions and action”. On line 5, A asks about one natural will.
-The answer is again `OPPOSED`, but the same passage supplies a count
-of two natural wills. A rule excludes one because both counts concern
-the same kind of will. The [dialogue guide](../dialogues/README.md)
-explains why the selected council clauses leave the personal count open.
-
-The draft entry `mind(icon)` gets as far as validation because it has
-the right form. [Discovery](../registry/README.md) checks structure and
-spelling first, so a lone `!` in JSON fails during loading. For documents already in
-`dialogue.DOCS`, `validate()` reports the first invalid literal as a
-`ValueError`. Its `__cause__` and `__context__` both refer to the original
-`SortError`.
+To check the vocabulary for yourself, restore `mind(word)` in the draft
+and rerun validation. Then run `python3.12 -B dialogue.py --language`
+to see `mind(Person)` and the list of names for persons. This command
+also validates the collection before printing the vocabulary, so it
+would stop at the same error in the draft.
 
 <details>
 <summary>How validation reports an in-memory draft</summary>
 
-The path uses the document’s case folder under the repository’s `sources/`
-even for a synthetic document with no file. Calling `discover` on another
-directory leaves the loaded collection unchanged.
+Even a synthetic document with no file gets a path in the error
+message. Casaubon uses the document’s case folder under the repository’s
+`sources/`. Calling `discover` on another directory leaves the loaded
+collection unchanged.
 
 Inference and proof generation both use the literal as a key. To check
 its spelling without changing the mapping or its keys, `validate()` reads
@@ -90,13 +76,36 @@ The parser’s original error code survives either way.
 
 </details>
 
+What if `mind(icon)` occurs only in a speaker’s question? With the
+original mapping intact, we can start a separate dialogue with `use 681`.
+If A asks `A ? mind(icon)`, the linter issues a warning. The interpreter
+registers A and displays `ILL-TYPED`, adding no premise or judgment.
+The dialogue can continue. When A corrects the question to `A ? mind(word)`,
+the answer is `SUPPORTED`, and the proof cites the entry we restored.
+
+In the recorded dialogue A asks about Christ’s wills. This time we
+can see what a denial looks like. On line 8, A asks whether the wills
+oppose each other. Under `OPPOSED`, the proof points straight to
+`!opposition` at “Exposition, natural volitions and action”.
+
+On line 5, A asks whether Christ has only one natural will. The answer
+is again `OPPOSED`, but here the proof needs an inference. The same
+passage gives a count of two natural wills. A rule excludes one
+because both counts concern the same kind of will. The
+[dialogue guide](../dialogues/README.md) explains why the selected
+council clauses and rules leave the personal count open.
+
 ## Inspect a session between turns
 
 Could B already defend “one will” before affirming it? In this variation
 on [case 07](../../sources/07-wills/dialogue.txt), B asks about one personal
-will, then adds the Cairo agreement and makes a commitment inside a supposition.
-Run the example from the repository root. Each `Session.snapshot()`
-saves a read-only view.
+will with only the council to go on. Inside a supposition, B adds the
+Cairo agreement and then affirms that Christ has one personal will.
+
+Run the example from the repository root. Each call to `Session.snapshot()`
+saves a read-only view. We can compare B’s position after the question
+with B’s position after the affirmation. The final assertion checks
+that closing the supposition restores B’s earlier position.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -123,16 +132,22 @@ PY
 
 At the first snapshot, B’s question is `OPEN`. Neither the personal count
 nor its denial follows from the selected council clauses and rules.
-The [2014 §8 mapping](../../sources/07-wills/case.json) supplies the count
-directly, so B has grounds for it before turn 6. The entry `B, turn 6`
-records a separate local commitment. To see what justified the initial
-judgment, take a snapshot **immediately before** the commitment.
-A new clash can produce another judgment on the same turn.
+On turn 5, B adds Cairo. The [2014 §8 mapping](../../sources/07-wills/case.json)
+supplies the count directly, so B already has grounds for it when
+turn 6 begins. The entry `B, turn 6` records B’s own commitment.
 
-A `SessionSnapshot` lists shared document keys in `books` and speakers
-in declaration order in `voices`. Each `SpeakerSnapshot` keeps supplementary
-keys in `books`, current readings in `lexicon` and the latest local origin
-of each signed commitment in `claims`. A later reading leaves earlier
+The timing matters because the interpreter judges an affirmation
+before adding it to the speaker’s premises. If the new commitment
+creates a clash, the interpreter can issue another judgment on the
+same turn. To see the premises for the first judgment, take a snapshot
+**immediately before** the commitment.
+
+The two lists of documents show who can cite Cairo. A `SessionSnapshot`
+lists shared document keys in `books` and speakers in declaration order
+in `voices`. Only `681` is shared. Cairo appears in `b.books` because B
+alone added it. Each `SpeakerSnapshot` keeps supplementary keys in
+`books`, current readings in `lexicon`, and the latest local origin of
+each signed commitment in `claims`. A later reading leaves earlier
 commitments in their original typed form.
 
 After `pop` restores B’s earlier position, `trial` still shows
@@ -141,16 +156,21 @@ tuples and expose fresh plain dictionaries of readings and claims through
 read-only views. Looking up a missing key such as `b.claims["fusion"]` raises
 `KeyError` without adding a premise, even for a speaker using a `defaultdict`.
 
-A snapshot declares no speaker, advances no line and records no judgment.
-A rejected command still consumes a line. While `depth` counts open
-suppositions from zero, the view covers only the active scope. It omits
-saved frames, judgment history, document contents and inferred proofs.
+Taking a snapshot declares no speaker, advances no line, and records
+no judgment. Even a rejected command consumes a line. The `depth`
+field counts open suppositions from zero, but the view covers only
+the active scope. It omits saved frames, judgment history, document
+contents, and inferred proofs.
 
 ## Select one speaker or pool several
 
-A accepts Cairo. Another speaker, AB, chooses the personal reading of
-“one will”. AB now has a precise question, but only A has the document
-that answers it.
+Suppose A accepts Cairo and a second speaker named AB chooses the
+personal reading of “one will”. Only A has the document that answers
+AB’s question. How do we ask what AB alone can defend?
+
+The example keeps the claim of one personal will fixed. It first
+selects the single speaker AB, then pools the evidence of A and B.
+Here B has yet to enter the dialogue.
 
 ```python
 from casaubon.dialogue import Session
@@ -164,20 +184,28 @@ assert s.judge(("AB",), claim)[0] == "OPEN  count(personalwills,one)"
 assert s.judge(("A", "B"), claim)[0] == "SUPPORTED  count(personalwills,one)"
 ```
 
-The comma in `("AB",)` marks a tuple with one name. Selecting `("A", "B")`
-pools two speakers in order. Undeclared B contributes nothing, so A alone
-supplies the answer. In a transcript, `A&B` requires two declared speakers.
+The comma in `("AB",)` marks a tuple with one name. AB has a reading
+but no premises, so the answer is `OPEN`. Selecting `("A", "B")` pools
+two speakers in order. Undeclared B contributes nothing, so A alone
+supplies the grounds for `SUPPORTED`. In a transcript, `A&B` requires
+two declared speakers.
 
 `Session.context` and `Session.judge` check the entire iterable of names
-before speaker lookup or claim evaluation. A bare string like `"AB"`, a
-byte sequence or any non-string member raises `TypeError`. Neither call
-advances the line. Only a successful `judge` records a judgment sample.
+before looking up speakers or evaluating a claim. A bare string like
+`"AB"`, a byte sequence, or any non-string member raises `TypeError`.
+Neither call advances the line. Only a successful `judge` records a
+judgment sample.
 
 ## Follow questions through a transcript
 
-Use `iter_history` to read [case 07](../../sources/07-wills/dialogue.txt)
-one accepted move at a time. This example selects explicit questions and
-shows the readings of each participant in transcript order.
+In [case 07](../../sources/07-wills/dialogue.txt), A and B each put
+the same question twice and get different replies. Did they change
+what they meant or the evidence they accepted?
+
+Use `iter_history` to follow the dialogue one accepted move at a time.
+The example selects explicit questions and prints each speaker’s
+reading alongside the reply. On line 16, it also checks how A would
+fare alone on the question the two speakers ask together.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -196,23 +224,33 @@ with CASES["07"].path.open(encoding="utf-8") as lines:
 PY
 ```
 
-On lines 3 and 5, A’s “one will” goes from AMBIGUOUS to OPPOSED once
-A counts natural wills. On lines 11 and 14 B keeps the personal reading.
-Adding Cairo changes OPEN to SUPPORTED. Line 16 pools the evidence for
-one explicit question. B contributes the direct 2014 §8 grant, while
-A alone still has neither sign for that count. Both keep their readings.
+On line 3, A’s “one will” is `AMBIGUOUS`. By line 5, A has chosen
+to count natural wills. The evidence is unchanged, but the question
+now has an answer, `OPPOSED`.
 
-Each `HistoryMove` keeps the input string as supplied, the operator,
-ordered actor names, reply lines, original judgment samples and a read-only
-post-move snapshot. Blank and comment-only lines count toward the one-based
-line number but yield nothing. AMBIGUOUS, ILL-TYPED, REPORTED and BLOCKED
-are displayed moves with empty samples. A successful `by` has a judgment
-even though its operator differs from `?`.
+B keeps the personal reading on lines 11 and 14. Adding Cairo changes
+the answer from `OPEN` to `SUPPORTED`. On line 16 the speakers pool
+their evidence for the explicit question about one personal will.
+B contributes the direct grant from 2014 §8. A alone still has grounds
+for neither the count nor its denial. Both speakers keep their readings.
 
-A question leaves the evidence unchanged, so its judgment agrees with
-the answer recomputed after the turn. A commitment can change it.
-Here A’s earlier affirmation opposes the denial of `fusion`. Once A
-adds the denial, both signs are present.
+Line 3 also shows why `HistoryMove` keeps replies and judgments
+separately. The interpreter displays `AMBIGUOUS` but records no
+judgment sample. The same holds for `ILL-TYPED`, `REPORTED`, and
+`BLOCKED`. A successful `by` supplies a judgment even though the
+example selects only `?`.
+
+Along with the reply lines and original judgment samples, each
+`HistoryMove` keeps the input string as supplied, the operator, ordered
+actor names, and a read-only snapshot after the move. Blank and
+comment-only lines count toward the one-based line number but yield
+no move.
+
+Why can the example check each judgment against the snapshot taken
+after the question? Asking leaves the evidence unchanged. A commitment
+can change it. Suppose A first affirms `fusion` and then denies it.
+The interpreter judges the denial against A’s earlier affirmation.
+Once it adds the denial, both signs are present.
 
 ```python
 from casaubon.dialogue import iter_history
@@ -223,14 +261,20 @@ assert deny.post_status("!fusion") == "both"
 assert deny.samples[1][2:4] == ("fusion", "both")  # new clash
 ```
 
-`post_context` returns the ordered documents and read-only local origins
-that `post_status` uses to recompute closure for a canonical signed formula.
-Both default to the move’s actors. On `use`, `push` and `pop` that group
+The first sample judges `!fusion` before the commitment. The second
+reports the new clash for `fusion`. Recomputing the answer for
+`!fusion` with `post_status` uses the later evidence and gives `both`.
+
+Whose premises enter that calculation? `post_context` returns the
+ordered documents and read-only local origins that `post_status` uses
+to recompute closure for a canonical signed formula. Both methods
+default to the move’s actors. On `use`, `push`, and `pop` that group
 is empty, so only shared documents count. An explicit empty group has
 the same effect on any move.
 
-With Cairo as B’s only document and no shared grants, selecting the
-undeclared speaker `Unknown` leaves the personal count open.
+To see what depends on the choice of speaker, we give B Cairo alone
+and leave the shared documents empty. B can now defend the personal
+count. Selecting the undeclared speaker `Unknown` leaves it open.
 
 ```python
 from casaubon.dialogue import iter_history
@@ -242,17 +286,21 @@ assert move.post_status(claim, iter(["B"])) == "supported"
 assert move.post_status(claim, ("Unknown",)) == "open"
 ```
 
-Both methods accept a one-pass iterator of names. The same selection
-checks apply here, so `("B", None)` raises `TypeError` before speaker
-lookup or claim checking. With `("B",)`, `post_status` reaches the claim
-check and `mind(icon)` raises `SortError`.
+Both methods accept a one-pass iterator of names. As in a live session,
+they check the names first. Passing `("B", None)` raises `TypeError`
+before speaker lookup or claim checking. With `("B",)`, `post_status`
+reaches the claim check and `mind(icon)` raises `SortError`.
 
-Inspecting a saved move cannot declare a speaker, authorize a pooled
-command or record a judgment. Only the original samples supply transcript
-judgments for certificates.
+We can ask what would follow for `Unknown` without making that speaker
+a participant. Inspecting a saved move cannot declare a speaker,
+authorize a pooled command, or record a judgment. Only the original
+samples supply transcript judgments for certificates.
 
-Each iteration starts with an empty session. Consume the stream fully to
-validate the transcript. As in `run`, a rejected move raises a labeled
-`ValueError` at that line and unclosed suppositions raise at exhaustion.
-Earlier moves remain available if saved. The iterator keeps active state
-and saved scopes. Retaining every move also retains a snapshot per move.
+Each call to `iter_history` starts with an empty session. To validate
+the whole transcript, consume the stream fully. As in `run`, a rejected
+move raises a labeled `ValueError` at that line, but an unclosed
+supposition raises `ValueError` only at the end of the input.
+
+The iterator keeps the active state and saved scopes. Earlier moves
+remain available if saved, even after an error. Keeping every move
+also means keeping a snapshot for each one.
