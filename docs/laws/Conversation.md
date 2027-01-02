@@ -596,8 +596,8 @@ B ? theotokos(mary)
 A&B ? theotokos(mary)
 ```
 
-Only A can establish the Word’s birth. Would the six earlier questions
-and the two personal verdicts on the title reveal that contribution?
+A can establish the Word’s birth and B cannot. Would the six earlier
+questions and the two personal verdicts on the title reveal A’s contribution?
 [WordBirthObservations.noOriginalPredictor](../../agda/Pooling.agda)
 compares this trial (`Trial.withBirth`) with B’s divinity grant
 alone (`Trial.deityOnly`). Both satisfy `WordBirthObservations.Only`
@@ -1272,15 +1272,20 @@ signs follow, leaving aside proof identities and private citations.
 Restricting the admissible worlds could change the answer. For example,
 whole books alone exclude all three added objections to this title.
 The [Python check](../../tests/test_theorem_shared_disagreement.py)
-compares the four complete sets and the pooled verdicts. The next
-exchange asks what even the private answers at the end can conceal.
+compares the four complete sets and the pooled verdicts.
 
 ## Can the final verdict tell us who spoke first?
 
-Suppose A adopts Cyril’s second letter and B affirms the Marian title.
-When could B first defend the title? This hypothetical trial starts in
-a fresh `python3.12 -B dialogue.py` session without documents, commitments
-or readings. A alone adopts [`431`, Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+In the two middle rows of the table above, the private answers tell
+us who objected. Can we also tell when a reader first had grounds
+to defend the title?
+
+We return to the two routes to agreement. A alone adopts Cyril’s
+second letter ([`431`, Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15)),
+and B affirms Mary’s title directly. We ask B about the title after
+each grant, then reverse the order of the grants. Each hypothetical
+exchange starts in a fresh `python3.12 -B dialogue.py` session without
+documents, commitments, or readings.
 
 ```text
 A uses 431
@@ -1294,14 +1299,19 @@ B ? theotokos(mary)
 | Book first | OPEN | SUPPORTED | SUPPORTED |
 | Commitment first (lines 1 and 3 exchanged) | SUPPORTED | SUPPORTED | SUPPORTED |
 
-After the book alone, B has no premises. Neither sign follows for B
-in this fragment. A can already infer the title by `birth` and `title`.
-Treating A’s book as shared (`use 431`) would give B that argument too
-and erase the difference. In [AnswerHistory.separation](../../agda/Conversation.agda)
-the two scripts put B’s question on the very same turn. Each uses the
-corresponding certificate from `ExtensionExchange` (`afterBook` or
-`afterCommit`). The difference survives even if we keep the final grants
-of **each** speaker and every signed answer they support.
+Whichever speaker goes first, the pool can already support the title
+after one grant. If A goes first, A can infer it by `birth` and
+`title`, but B has no premises for either sign in this fragment.
+Sharing the book (`use 431`) would give B that argument too and
+erase the difference.
+
+In these two exchanges B’s **first private answer** tells us who
+spoke first. In
+[AnswerHistory.separation](../../agda/Conversation.agda) the two scripts
+put that question on the same turn and give it different certificates
+from `ExtensionExchange` (`afterBook` or `afterCommit`). Why can we
+lose that information even if we keep each speaker’s final grants
+and every signed conclusion they support?
 
 The agreement at the end holds for **any** starting world Γ and
 two fixed speaker–grant pairs (s, g) and (t, h). Either grant can
@@ -1330,8 +1340,10 @@ The verdict survives even when the proof terms or the histories differ.
 
 Even B alone can produce different intermediate answers. With only
 `B + theotokos(mary)` and `B - theotokos(mary)`, the first answer is
-SUPPORTED or OPPOSED and the last is BOTH. There is a further limit in
-Python. Two successive `B uses` commands **replace** B’s list. With
+SUPPORTED or OPPOSED and the last is BOTH.
+
+The argument requires both grants to survive. In Python each
+`B uses` command **replaces** B’s supplementary list. With
 `431` followed by [`Nestorius`, reply on the Marian title](../../sources/04-ephesus/case.json#L25-L35),
 the last answer is OPEN. Reversing them gives SUPPORTED. The reply
 supplies `christotokos(mary)` and leaves the required birth unproved.
@@ -1339,17 +1351,20 @@ These trials use the local mappings. The [linked letters](https://www.papalencyc
 were not consulted.
 
 The [Python check](../../tests/test_theorem_commutation.py) compares
-endpoint grants and signed closures for A, B and the pool across all
+endpoint grants and signed closures for A, B, and the pool across all
 36 ordered pairs drawn from either voice adopting `431`, affirming the
-title or denying it. It also checks the intermediate answers and the
+title, or denying it. It also checks the intermediate answers and the
 replacement example. It runs with
 `python3.12 -B -m unittest tests.test_theorem_commutation`.
 
 ### When is the earlier answer recoverable?
 
-Even the order of the grants can stay fixed. Suppose B reports the title
-without endorsing it, then adopts Cyril’s letter. In a fresh session with
-no books, commitments or readings, the only grant is the letter.
+Would a list of the grants in order let us reconstruct B’s first
+answer? Even a list with just one entry can leave us unsure whether
+B had that premise when the question arose. This time B adopts
+Cyril’s letter and merely reports the title (`~`) on a separate turn.
+The report adds no premise. Each exchange starts without books,
+commitments, or readings.
 
 ```text
 B ~ theotokos(mary)
@@ -1358,25 +1373,31 @@ B uses 431
 B ? theotokos(mary)
 ```
 
-With the report first, B moves from OPEN to SUPPORTED. Exchanging the
-report and the adoption gives SUPPORTED at both questions. By the end
-of either exchange B can identify Mary’s child with the Word and so
-attribute human birth to the one whom the mapping identifies as God.
-The [editor’s decision](../../sources/README.md#where-the-interpretation-enters)
-to reconstruct that argument leaves the title itself out of the grants.
-Counting the report as assent would supply the title immediately and
-conceal the difference. With `Nestorius` in place of `431`, both orders
-instead give OPEN twice. The report adds nothing and the reply never
-supplies the missing birth. The [independent check](../../tests/test_theorem_same_grants_different_history.py)
+The first question still falls on turn two. With the report first,
+B has mentioned the title but has no grounds for it. The answer is
+OPEN. Exchanging the report and the adoption gives B the letter in
+time to answer SUPPORTED. B can now attribute the child’s human birth
+to the Word, whom the mapping identifies as God. The [editor’s decision](../../sources/README.md#where-the-interpretation-enters)
+to reconstruct that argument leaves the title itself out of the
+letter’s grants. Counting the report as assent would give B a direct
+proof and conceal the difference.
+
+By the last question B has the letter in either order and answers
+SUPPORTED. With `Nestorius` in place of `431`, both orders give OPEN
+twice. The reply supplies no proof of the Word’s human birth in this
+fragment. The [independent check](../../tests/test_theorem_same_grants_different_history.py)
 compares both speakers’ final grants and signed consequences in each pair.
 
-Imagine losing everything between the start of the exchange and
-its end. Fix the initial world, a reachable final world, one speaker
-and one signed question with certified answers at both ends. Allow
-any script from that start with the same final grants at each voice
-(inclusion both ways). The question must fall between two complete
-stretches of script. This excludes a question inside a supposition
-whose premises are later discharged.
+With the reply, B’s final verdict agrees with the one B would have
+given at the outset. Is that enough to settle the intervening answer
+however long the exchange?
+
+We fix one speaker and one signed question with certified answers in
+an initial world and a reachable final world. We allow any script from that
+start with the same final grants at each voice (inclusion both ways).
+The question must fall between two complete stretches of script.
+This excludes a question inside a supposition whose premises are
+later discharged.
 
 Under these conditions [AnswerHistory.criterion](../../agda/Conversation.agda)
 says **all certified intermediate answers agree exactly when the
@@ -1386,11 +1407,13 @@ The final grant inclusions let us compare that end with the specified
 one. If both endpoints agree on both signs, nothing in between can
 change this answer, though other answers may change.
 
-Conversely, put the entire script before the question or after it,
-with a report on the other side. We recover both endpoint verdicts
-in histories with identical final worlds. In a historical text the
-reader must first justify the distinction between reporting and
-endorsing that `~` settles here by stipulation.
+Conversely, if the endpoint verdicts differ, a report lets us exhibit
+both answers. With the report before the question and the entire
+script after it, the speaker answers from the initial grants. With
+the script first and the report last, the speaker answers from the
+final grants. Both histories end in the same world. In a historical
+text the reader must first justify the distinction between reporting
+and endorsing that `~` settles here by stipulation.
 
 ## Does the speaker endorse the quotation?
 
@@ -1489,9 +1512,10 @@ to A’s anathemas (`from-325-5`). Before commitment A has neither a local
 affirmation nor access to B’s letter in a private proof. These exhaust
 the ways to derive the affirmation in this fragment.
 
-The difficulty for `RepeatedGrant` is that both initial grants are books.
-Neither reader has made a local commitment to prior absence. Yet the
-letter already gives the pool a proof of precisely what A now affirms.
+When B affirmed prior absence directly, we could replace A’s new
+affirmation in any pooled proof with B’s earlier commitment
+(`RepeatedGrant`). Here both initial grants are books. Can B’s
+proof from the letter do the same work?
 
 ### When can every pooled proof go back?
 
@@ -1513,8 +1537,10 @@ is one possible substitute.
 In the letter trial [Documentary.backward](../../agda/Attribution.agda)
 takes A’s one-step proof to B’s letter proof lifted into the pool.
 [Documentary.replaceCommitment](../../agda/Attribution.agda) checks that
-the result reduces to that very proof. Two other ways of undoing the
-commitment would require different evidence.
+the result reduces to that very proof. In making the substitution
+we changed both the kind of evidence and the speaker who supplied
+it. What if we have to recover the grant itself, or show that A
+could have made the argument alone?
 
 * For **pooled grants**, [ReturnConditions.grantEquivalence](../../agda/Attribution.agda)
   shows that reverse inclusion holds exactly when some voice already
