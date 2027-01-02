@@ -1,20 +1,15 @@
 # The conciliar dialogues
 
-Christ’s human will follows his divine will. If the two agree,
-can we say that Christ has “one will”?
+In the local account of Constantinople III, Christ’s human will
+follows his divine will. Can we speak of “one will” when the two
+agree?
 
-In the [wills dialogue](../studies/07-wills.md), two imaginary
-readers put those words to Constantinople III. A asks whether
-Christ has only one faculty of willing. B asks whether Christ,
-the one person who acts, has one personal will. The council’s
-count of two settles A’s question. Can B cite the same passage
-for an answer?
-
-To see what B owes to a second witness, we follow the argument
-first with the council alone and then with the Cairo agreement
-of 2014 alongside it. In a second dialogue, about Mary’s title,
-the readers themselves supply the premises. We can then ask what
-each contributes to an argument neither can make alone.
+Two imaginary readers put those words to the council. By the end
+of the [dialogue about Christ’s will](../studies/07-wills.md), A has
+grounds to deny “one will” and B has grounds to affirm it. Do they
+disagree? We can compare what they count and whom they cite. In a
+second dialogue, about Mary’s title, we follow the citations back
+to the readers themselves. Each supplies a premise the other needs.
 
 [Runnable sessions](#a-first-session) · [Commands](#commands) ·
 [Judgments](#what-the-results-mean) · [Documents](#choosing-the-documents) ·
@@ -22,31 +17,32 @@ each contributes to an argument neither can make alone.
 
 ## What does “one” count?
 
-A and B begin with the same clauses of Constantinople III (`681`).
-In the [local account](../../sources/07-wills/README.md) of the
-*Exposition of faith*, agreement presupposes two wills, one for
-Christ’s human nature and one for his divine nature.
+A and B begin with the same clauses of the
+[*Exposition of faith* at Constantinople III](../../sources/07-wills/README.md)
+(`681`). Each nature has its own will, one human and one divine.
 The [editorial mapping of natural volitions and action](../../sources/07-wills/case.json#L16-L21)
 records both `concord` and `count(naturalwills,two)`.
 
-When A first asks about “one will”, Casaubon replies `AMBIGUOUS`.
-We still need to know what A wants to count. A chooses the natural
-**reading**. From then on, Casaubon understands A’s “one will”
-as `count(naturalwills,one)`.
+At first “one will” is `AMBIGUOUS`. A chooses the natural
+**reading** and asks whether Christ has only one faculty of
+willing (`count(naturalwills,one)`).
 By the [exact count rule](../../casaubon/corpus.py#L94-L101), two
 natural wills exclude one. That gives A a denial (`OPPOSED`).
 
-Could the council already support B’s personal reading? The
+B asks whether Christ, the person who exercises both faculties,
+has one personal will. The
 [passage following the five synods](../../sources/07-wills/case.json#L8-L15)
 counts one acting subject (`count(subjects,one)`). If one subject
-implied one personal will, that would settle B’s question. The rules
-keep the counts separate, so neither `count(personalwills,one)` nor
-its denial follows from these clauses. B gets `OPEN`.
+implied one personal will, B could cite the council too. The rules
+keep the two counts separate. With the council alone, B gets
+`OPEN` for `count(personalwills,one)`.
 
 B alone adds the Anglican–Oriental Orthodox Agreed Statement on
 Christology, Cairo revision (`2014`). The mapping of
 [§8, p. 5](../../sources/07-wills/case.json#L34-L39) grants one personal
-will directly. B now gets `SUPPORTED`. A still has only the council.
+will directly. B now gets `SUPPORTED`. A still has only the council,
+but Cairo too counts two natural wills. B can therefore cite §8
+for both the personal count and the count on which A’s denial rests.
 
 “One will” is an English [dialogue phrase](../../casaubon/dialogue.py#L39-L57).
 For both documents the local evidence consists of summaries and
@@ -71,11 +67,6 @@ say that Mary bore the Word in his humanity (`born(word,mary,human)`).
 With B’s premise about divinity, the [rule `title`](../../casaubon/corpus.py#L76-L77)
 now gives `theotokos(mary)`. Each reader alone still gets `OPEN`
 because pooling transfers no claims between them.
-
-When A denies the title, the pooled proof survives alongside the
-denial (`BOTH`). Ending the supposition removes both B’s identification
-and A’s denial. The original claims about birth and divinity survive,
-so the pooled title returns to `OPEN`. Earlier judgments stay on record.
 
 ## A first session
 
@@ -104,10 +95,9 @@ B ? one will
 A&B ? count(naturalwills,two)
 ```
 
-Both of B’s answers display `count(personalwills,one)`. The first
-says `OPEN`. Under `SUPPORTED` in the second, the arrow points to
-`2014`, §8. That citation tells us why B can now affirm one personal
-will even though the reading has stayed the same.
+Both answers to B display `count(personalwills,one)`. What changes
+is the evidence. Where the first answer says `OPEN`, the second
+says `SUPPORTED` and the arrow points to `2014`, §8.
 
 The last line pools the readers’ evidence for one question (`A&B`).
 The readers keep their own readings, so a joint question needs
@@ -119,17 +109,14 @@ argument that needs both readers?
 
 ### A temporary identity premise
 
-In this shorter [case 10](../../sources/10-premises/dialogue.txt),
-A affirms that Mary bore the child in his humanity, and B affirms
-that the Word is divine. They ask four times whether their combined
-premises justify calling Mary *Theotokos*. For the two middle
-questions, B identifies the child with the Word. Before the third,
-A also denies the title.
+The four joint questions in this abridgment of [case 10](../../sources/10-premises/dialogue.txt)
+all ask whether Mary can be called *Theotokos*.
+Between `push` and `pop`, B identifies the child with the Word and
+then A denies the very title they have just proved together.
 
 Each **commitment** (`+` to affirm, `-` to deny) displays the status
 of the signed claim **before** adding it. A report (`~`) would merely
-mention it. `push` saves the speakers’ documents, readings, and
-commitments. `pop` restores them.
+mention it.
 
 ```text
 A + born(child,mary,human)
@@ -146,12 +133,16 @@ A&B ? theotokos(mary)        # OPEN
 
 In the second joint answer (`SUPPORTED`), the two lines under
 `birth` cite B’s identification and A’s account of the birth.
-Neither reader alone has both premises. That explains why the
-very next turn can display `BEFORE COMMITMENT  OPEN`. Casaubon
-checks A’s proposed denial against A’s own premises, which
-establish neither the title nor its denial. Once A commits to
-the denial, the next joint answer shows it alongside the proof
-of the title (`BOTH`).
+Why does the very next turn display `BEFORE COMMITMENT  OPEN`?
+Casaubon checks A’s proposed denial against A’s own premises.
+A has only the claim about the birth, which establishes neither
+the title nor its denial. Once A commits to the denial, the next
+joint answer shows it alongside the proof of the title (`BOTH`).
+
+At `pop` the readers recover the documents, readings, and commitments
+they had at `push`. The claims about birth and divinity survive,
+but B’s identification and A’s denial both lapse. The joint answer
+returns to `OPEN`. Earlier judgments stay on record.
 
 **What if B keeps the identification?** Move `B + sameperson(child,word)`
 immediately before `push`. The first three answers stay the same,
@@ -233,7 +224,7 @@ A single speaker’s `ILL-TYPED` answer or a known rule’s `BLOCKED`
 answer also registers the speaker. None of these three diagnostics
 adds a premise or judgment sample. When `Session.turn` raises
 `ValueError`, only the line number advances. Documents, speakers,
-readings, commitments, saved suppositions and samples stay unchanged.
+readings, commitments, saved suppositions, and samples stay unchanged.
 The prompt lets you continue. A transcript file stops at the first
 error and reports its line.
 
@@ -246,11 +237,11 @@ error and reports its line.
 | open | no | no |
 | both | yes | yes |
 
-The last column separates A’s `OPPOSED` from B’s initial `OPEN`.
-The council fragment and rules yield a denial only for A’s question.
-The interactive engine keeps one derivation per sign.
+The last column distinguishes A’s `OPPOSED` from B’s initial `OPEN`.
+The council fragment and rules yield a denial only on the natural
+reading of “one will”.
 
-Ambiguous phrases, incorrect argument types and missing rule premises
+Ambiguous phrases, incorrect argument types, and missing rule premises
 give diagnostics before judgment. Another rule might still prove a
 blocked rule’s conclusion.
 
@@ -258,13 +249,13 @@ In the birth argument, `child` names the one Mary bore and `word`
 names the Son. Two **person** terms can name the same person.
 `sameperson(child,word)` allows the change of name in just two rules,
 for birth and suffering. `sameessence` allows neither substitution.
-There is no general equality solver. In `born`, `suffered` and
+There is no general equality solver. In `born`, `suffered`, and
 `crucified` the nature specifies in what respect the claim holds.
 `mind(word)` refers to the incarnate Word’s human mind.
 
 For `count(axis,n)`, the axis says what we count. `essences` and
 `hypostases` concern the Trinity, `principles` the Spirit’s procession,
-and `subjects`, `natures`, `naturalwills`, `personalwills` and
+and `subjects`, `natures`, `naturalwills`, `personalwills`, and
 `operations` the incarnation. An exact count excludes every other
 count on its axis. With values from one to three, denying one value
 need not tell us which of the others holds.
@@ -282,7 +273,7 @@ nothing automatically from earlier ones. The rules express editorial
 interpretations, and an open documentary question never silently
 uses a closed table from the first study.
 
-The seven council codes are 325, 381, 431, 451, 553, 681 and 787.
+The seven council codes are 325, 381, 431, 451, 553, 681, and 787.
 The last two stand for Constantinople III (680–681) and Nicaea II.
 For the exchange about Mary, 431 selects Cyril’s received second
 letter and `Nestorius` selects his reply. The reply’s silence here
@@ -291,7 +282,7 @@ about a two-person thesis cannot settle its historical attribution.
 `Arius` selects portions of his letter to Eusebius. Codes 362 and
 382 select other fourth-century synodal witnesses, 1439 a clause of
 Florence, and 1994 and 2014 modern agreements. `Gregory101` selects
-Gregory of Nazianzus on the human mind, the passion and the Marian title.
+Gregory of Nazianzus on the human mind, the passion, and the Marian title.
 
 `--common` derives the consequences of each source separately, then
 keeps the individual affirmations and denials common to all. Pooling
@@ -356,8 +347,8 @@ Use a fresh module name beginning with an uppercase letter. The emitter refuses 
 The comment above each answer gives its transcript location. Answers
 keep their original order even when certificates share lemmas.
 Each distinct context has its own type of grants. Certificates cover
-questions, judgments before commitments, new clashes and successful
-rule applications. Reports, lexical commands, blocked attempts and
+questions, judgments before commitments, new clashes, and successful
+rule applications. Reports, lexical commands, blocked attempts, and
 failed elaborations produce no signed judgment.
 
 The interpreter works forward from premises to conclusions (forward
