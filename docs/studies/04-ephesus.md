@@ -7,9 +7,8 @@ objection to the title. If the Son’s divinity took no beginning
 from Mary, in what sense is she the mother of God?
 
 Cyril calls the Son of God the Word. On the reading we examine,
-Mary’s title tells us who her child is without making her the
-source of his divinity. Her child is the Word, and **the Word
-was born of Mary as a human being**.
+Mary can be called Mother of God because her child is the Word,
+and **the Word was born of Mary as a human being**.
 
 Why take the trouble to identify the child if we can simply say
 that Mary bore the Word? The difference matters when we come to
@@ -208,20 +207,26 @@ stays `OPEN`.
 
 ## Does the same subject carry over to the passion?
 
+On our reading, both letters deny that the Word suffered in his
+divinity. Only Cyril’s letter gives us grounds to say that he
+suffered in his humanity. How much of that difference depends on
+the way we have recorded the birth?
+
 When we [withhold the child’s identity](../research/hidden-bridges.md#three-premises-in-one-fragment),
-we lose the argument for Mary’s title. An editor
-might object that the test takes away more than it should.
-We keep the name `child` at the birth, yet the
-[case notes](../../sources/04-ephesus/README.md#L3-L10)
+we lose the argument for Mary’s title. An editor might object that
+the test takes away more than it should. We keep the name `child`
+at the birth, yet the [case notes](../../sources/04-ephesus/README.md#L3-L10)
 already attribute the human birth to the Word. Why not write `word`
 in the first place of `born` from the start?
 
-If we do, we must decide afresh whom to name in §2. Does Cyril
-name the Word directly there too, or do we need the earlier
-identification to get from `child` to the Word? Neither indexed
-phrase settles this. In `cyril-birth`, τὴν ἀρχὴν τοῦ εἶναι falls
-under the denial about divinity. In `nestorius-passion`,
-πάθους σωματικοῦ δεκτικήν concerns susceptibility to bodily suffering.
+That would settle whom Mary bore. But suppose we keep the editor’s
+reading of §2, where the sufferer is `child`. If we replace the
+identification with a statement about the Word’s birth, what
+entitles us to call the sufferer the Word? Perhaps Cyril names
+the Word directly in §2 as well. Neither indexed phrase settles
+this. In `cyril-birth`, τὴν ἀρχὴν τοῦ εἶναι falls under the denial
+about divinity. In `nestorius-passion`, πάθους σωματικοῦ δεκτικήν
+concerns susceptibility to bodily suffering.
 
 To isolate the effect of naming the subject, the first four readings
 keep six grants from `431` fixed. Alongside the one catalog grant
@@ -438,12 +443,12 @@ grants, `suffered(word,human)` and `crucified(word,human)`. A narrower
 sense of bodily tissue would require a distinction the vocabulary
 lacks. Withholding both grants would leave suffering open.
 
-In the second letter we had to ask whether the child’s identity
-carried over from the birth. Here neither ground for attributing
-suffering to the Word requires that identification. We can cite
-παθόντα σαρκὶ directly or infer suffering from crucifixion by
-**cross**. Since [closure keeps the direct proof](../../casaubon/dialogue.py#L110-L132),
-the contribution of **cross** is easier to see in Leo.
+In our reading of Cyril’s second letter, we needed the birth
+passage to identify the child who suffered. Here both participles
+refer to the Word. We can cite παθόντα σαρκὶ directly or infer
+suffering from crucifixion by **cross**. Since [closure keeps the direct proof](../../casaubon/dialogue.py#L110-L132),
+we can see the inference at work more easily in a later letter
+where the editor records only the crucifixion.
 
 ### Leo28 · Leo I, Letter 28 to Flavian
 
@@ -455,76 +460,87 @@ the contribution of **cross** is easier to see in Leo.
 **Local gloss** · And again the Son of God is said to have been crucified and buried.
 
 In [Letter 28 to Flavian, V, opening paragraph](../../sources/04-ephesus/case.json#L61-L69),
-the Latin names the Son of God but leaves the respect in which he
-was crucified unstated. For this later comparison we rely on the
-[case notes on the English excerpts](../../sources/04-ephesus/README.md#L16-L21).
-They describe the contrast in [Leo’s letter](https://www.newadvent.org/fathers/3604028.htm)
-that locates the crucifixion in his humanity. The editor identifies
-the Son with `word` and takes *dicitur* to license saying of the Son
-himself that he was crucified. Burial has no predicate here.
-The sole grant is `crucified(word,human)`, so **cross** supplies
+Leo names the Son of God. The editor identifies the Son with
+`word` and takes *dicitur* to license saying of the Son himself
+that he was crucified. Burial has no predicate here.
+
+Where does the qualification *in his humanity* come from? The
+quoted Latin leaves the matter unstated. According to the
+[case notes on the English excerpts](../../sources/04-ephesus/README.md#L16-L21),
+[Leo’s letter](https://www.newadvent.org/fathers/3604028.htm) goes on
+to contrast the Son’s humanity with his divinity. The editor uses
+that account of suffering to specify in what respect the Son was
+crucified. The sole grant is `crucified(word,human)`, so **cross** supplies
 `suffered(word,human)`.
 
 If *dicitur* merely reports what others say, the grant falls away
-and suffering remains `OPEN`. Taking the following language of suffering
-as a direct assertion, on the other hand, would leave the answer
-`SUPPORTED` but change the proof. We would then see the same direct
-attribution as in the anathema. Neither excerpt key grants a denial
-of divine suffering, and both remain separate from `431`.
+and suffering remains `OPEN`. If we keep the grant and also take
+Leo’s words about suffering as a direct assertion, the verdict stays
+`SUPPORTED`, but we can now cite the suffering itself, just as we
+can in Cyril’s anathema. Neither excerpt key grants a denial of
+divine suffering, and both remain separate from `431`.
 
 ### Which clause can a summary leave to inference?
 
-If we summarized Cyril’s confession as we have summarized Leo,
-we could leave suffering to inference from crucifixion. The reverse
-edit would lose the crucifixion altogether, since no rule derives
-it. Only the first abbreviation preserves everything we can conclude
-from Cyril alone. What happens when we want to cite παθόντα σαρκὶ
-alongside another witness?
+For the comparison we keep the editor’s one premise from Leo.
+Cyril’s second clause supplies that same premise, the crucifixion
+of the Word in the flesh. If we keep just that clause of the
+anathema, we can still infer suffering from either text by **cross**.
+We lose no conclusion from the anathema itself. Keeping only the
+first clause would cost us the crucifixion, since no rule derives it.
+
+Can we still spare παθόντα σαρκὶ when the other witness gives us
+no grounds for inferring suffering from crucifixion?
 
 The [test for a shorter citation](#how-much-of-the-letter-must-we-cite-for-the-whole-comparison)
 applies even to a single clause. If the remaining common premises
 recover it, we can repeat every argument that used it. Among
 [the 21 other witnesses](../../tests/test_warrant_warrant_Cyril12.py),
-only Gregory’s Letter 101 loses a common proof when Cyril’s explicit
-affirmation of suffering drops out. Gregory supplies no crucifixion
-to take its place. Each text still supports the event independently,
-provided we read Gregory as affirming it. If we grant only the
+only Gregory’s Letter 101 loses a common proof with Cyril when we
+omit the first clause. On the wider reading, Gregory affirms the
+Word’s suffering but supplies no premise for **cross**. Each text
+still supports the event independently. If we grant only the
 capacity expressed by [παθητὸν σαρκί](../../sources/catalog.json#L175-L189),
 there was no common assertion of the event to lose.
 
-Omitting the crucifixion instead costs Cyril agreement on that event
-with Leo and [Constantinople II in 553](../../sources/06-one-nature/case.json).
-Each still agrees with Cyril that the Word suffered. Yet crucifixion
-was the only premise each shared with him, so **both conclusions**
-disappear from what each pair can prove on common grounds.
+If we keep only Cyril’s first clause, we lose agreement on the
+crucifixion with Leo and [Constantinople II in 553](../../sources/06-one-nature/case.json).
+All three still support the Word’s suffering. Cyril names it
+directly, while Leo and the council each give us grounds to infer
+it. Yet the crucifixion was the only premise the anathema shared
+with either witness. Without it **both conclusions** disappear
+from what each pair can prove on common grounds.
 
-A fuller reading of the council shows why counting shared premises
-can mislead us. Suppose the sufferings the Word willingly endured in
-the flesh in [Anathema 3](../research/agreement-topology.md#what-did-the-council-itself-say)
-count as a direct affirmation alongside the crucifixion in Anathema 10.
-Either deletion now costs two witnesses a common premise. Gregory
-and the council share suffering with Cyril, while Leo and the council
-share crucifixion. But Cyril and the council can recover suffering together
-from crucifixion, and the inference goes only one way. Counting
-partners whose conclusions on common grounds change still gives
-**one for suffering and two for crucifixion**. When Cyril retains
-suffering alone, the pair now loses only the crucifixion.
+Suppose we also credit the council with a direct affirmation of
+suffering. That requires us to identify the Word as the one who
+willingly suffered in the flesh in [Anathema 3](../research/agreement-topology.md#what-did-the-council-itself-say).
+The crucifixion in Anathema 10 remains a premise. Now either
+omission from Cyril’s confession costs us a shared premise with
+two witnesses. Gregory and the council share suffering with Cyril,
+while Leo and the council share crucifixion.
 
-Neither edit changes who was born of Mary. Even the full confession
-names the Word at the passion without identifying Mary’s child.
-Both human and divine birth of the Word from Mary remain `OPEN` in
-all three records of this excerpt. It is the [second letter](../../sources/04-ephesus/case.json#L8-L19)
+The council appears in both lists. Yet if we keep only Cyril’s
+second clause, he and the council can still establish suffering
+from crucifixion. If we keep only his first, they now lose just
+the crucifixion. Counting partners whose conclusions on common
+grounds change still gives **one for suffering and two for crucifixion**.
+
+Can we use Cyril’s confession to settle whom Mary bore? Even in
+full it names the Word at the passion without identifying Mary’s
+child. Both human and divine birth of the Word from Mary remain
+`OPEN` in all three records of this excerpt. It is the [second letter](../../sources/04-ephesus/case.json#L8-L19)
 that identifies the child with the Word, allowing us to attribute
 the human birth to him while expressly denying birth in his divinity.
 
 ## Can two readers agree on every premise and still lack a common proof?
 
-Calling παθόντα σαρκὶ dispensable assumes we may infer suffering
-from crucifixion. In the [earlier comparison](../research/theory.md#what-if-the-inference-itself-is-in-dispute),
-a reader who withholds **cross** loses the attribution of suffering
-in the abbreviated confession. A reader who also knows the second
-letter might recover it by **passion**. Would two such readers have
-any argument they could give together?
+In the [earlier comparison](../research/theory.md#what-if-the-inference-itself-is-in-dispute),
+a reader who withholds **cross** can no longer infer suffering from
+the abbreviated confession. The second letter offers that reader
+another route by **passion**. Suppose a second reader accepts the
+inference from crucifixion but doubts that we can carry the child’s
+identity over from the birth to the passion. Could the two readers
+still give a common proof?
 
 Suppose both take I and H from `431`, the identity of the child with
 the Word and the child’s human suffering. From `Cyril12` they take
