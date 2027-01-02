@@ -1,24 +1,21 @@
 # Check a proposed finite map
 
-The creed attributed to Constantinople in 381 speaks of the Son begotten
-of the Father and the Spirit proceeding from the Father. If we draw
-both links of origin as arrows from the Father, can one arrow stand
-for both?
+Can a diagram preserve a link of origin and still send a reader back
+to the wrong clause of the creed?
 
-In Casaubon’s reading of the Exposition of the 150 (`381`), the
-editors grant `begotten(word,father)` for the Son and
-`proceeds(spirit,father)` for the Spirit. We choose to treat
-generation and procession as a single relation `E`, drawing each arrow from
-source to recipient. In the resulting fork `p`, 0 stands for the
-Father, 1 for the Son, and 2 for the Spirit. Only the Father has
-a name in the model, `root`.
+For the creed attributed to Constantinople in 381 (Exposition of the
+150, `381`), Casaubon’s editors grant `begotten(word,father)` for the
+Son and `proceeds(spirit,father)` for the Spirit. Both grants put the
+recipient first. We draw arrows from source to recipient, treating
+generation and procession as one relation `E` for this comparison.
+In the fork `p`, the Father (0) points to the Son (1) and the Spirit
+(2). Only the Father has a name in the model, `root`.
 
 The smaller diagram `k` keeps just `0 → 1`. The proposed map `fold`
-keeps 0 and 1 and sends 2 to 1. **Replace both ends of each arrow
+fixes 0 and 1 and sends 2 to 1. **Replace both ends of each arrow
 and look up the result.** Both `0 → 1` and `0 → 2` become `0 → 1`,
-an arrow in `k`. The name `root` still picks out 0. We can still
-tell that an arrow leaves the Father, but a reader following it
-back to the creed can no longer tell which clause to cite.
+an arrow in `k`, and `root` still picks out 0. The surviving arrow
+points to the Son even if the reader chose the arrow to the Spirit.
 
 ```python
 from casaubon.explore import Model
@@ -44,20 +41,17 @@ function raises `WitnessError`, a subclass of `ValueError`.
 ## Check a JSON file
 
 Run `python3 -B -m casaubon.witness` from the repository root with
-Python 3.10 or newer. For each of the 17 bundled titles,
-[the search](../../casaubon/explore.py) chooses which vertices to
-keep and proposes a fold. The [verifier](../../casaubon/witness.py)
-checks the fold independently. The map from the full diagram to
-the retained part is the **projection**. Each block lists the fixed
-vertices, any names, and all nine assignments from the original product.
+Python 3.10 or newer. For each of the 17 bundled titles, the
+[search for a smaller diagram](../../casaubon/explore.py) chooses which
+vertices to keep and proposes a map to them, the **projection**.
+The [verifier](../../casaubon/witness.py) checks the retraction independently.
+Each block lists the fixed vertices, any names, and all nine assignments.
 
-Where do the nine vertices come from? In `Immediate, named` we compare
-the [fork and chain](../patterns/README.md#reproduce-the-fourth-witness).
-The letters a, b, and c take the place of 0, 1, and 2 in the fork.
-We pair each fork vertex with each position in an imagined chain
-a → b → c. These nine pairs are the vertices of the **product**.
-Here all three positions have names. The name a picks out (a,a),
-b picks out (b,b), and c picks out (c,c).
+For `Immediate, named`, we label the fork vertices a, b, and c in
+place of 0, 1, and 2. Pairing every fork vertex with all three positions
+in an imagined chain a → b → c gives the nine vertices of the
+[fork and chain product](../patterns/README.md#reproduce-the-fourth-witness).
+Here the names a, b, and c denote (a,a), (b,b), and (c,c), respectively.
 
 Each fork arrow (a → b or a → c) combines with each chain arrow
 (a → b or b → c), giving four product arrows in all. For instance,
@@ -191,7 +185,7 @@ several repairs may be possible.
 A single map has phase `homomorphism`. A retraction checks `projection`,
 then `inclusion` (each retained vertex goes back to itself in the
 original), then `fixed_point` in retained vertex order (code `not_fixed`).
-Both maps follow this order.
+The verifier checks each homomorphism in the following order.
 
 1. Check the mapping type, signatures, known arities by relation name, and
    optional sort declarations (`mapping`, `signature`, `arity`, `sort_signature`).
@@ -255,7 +249,7 @@ empty table leaves the arity unknown.
 Even a vertex that occurs in no fact can have a specified kind, or
 **sort**. Here the proposed merge sends person 2 to text 1. Only
 the sort rules it out. Both checks accept the same pair of vertex
-dictionaries as [distinguish](../explore/README.md#specify-sorts).
+dictionaries as [the pattern search in `distinguish`](../explore/README.md#specify-sorts).
 
 ```python
 from casaubon.explore import Model
@@ -285,7 +279,7 @@ to check the examples and failure order.
 
 ## What passes
 
-Use valid finite [models](../patterns/README.md) and a Python mapping.
+Use valid [finite models](../patterns/README.md) and a Python mapping.
 Match the constant and relation keys and all arities known on both sides.
 
 Every source vertex needs one hashable target vertex as its image. Extra
@@ -309,41 +303,43 @@ lies outside this singleton. This example concerns direct verification only.
 
 ## Read the certificates
 
-The five [examples](../patterns/README.md) retain 2, 4, 9, 3, and 9 vertices
-in order. Each product pairs a fork with a chain except for the inward
-fork control. Binary `E` records immediate arrows or positive-length paths
-in each factor. Where present, positive `Apart` requires differences in
-both coordinates. An alignment word lists the chain positions paired
-with fork names a, b, and c. The table gives the number of vertices
-retained under each alignment. Reading down a column keeps the names
-fixed while allowing paths to count as arrows.
+The first five [fork comparisons](../patterns/README.md) retain 2, 4, 9,
+3, and 9 vertices in order. The first four pair the fork with the chain.
+The fifth replaces the chain with an inward fork. Where present,
+positive `Apart` requires differences in both coordinates.
+
+When do three names require a fourth vertex? In the remaining twelve
+certificates, each alignment lists the chain positions paired with
+fork names a, b, and c, in that order. Each column gives the number of
+vertices retained for that alignment when binary `E` records immediate
+arrows or, in the second row, all positive-length paths in each factor.
 
 | Alignment | abc | acb | bac | bca | cab | cba |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Immediate | 4 | 4 | 3 | 3 | 4 | 4 |
 | Reachability | 3 | 3 | 3 | 3 | 4 | 4 |
 
-In the immediate abc alignment, a points to c in the fork and b
+In `Immediate, named` (the abc alignment), a points to c in the fork and b
 points to c in the chain. Only (a,b) points to the fixed (c,c),
 so the fold must keep this fourth vertex alongside the three names.
 With reachability, the chain’s path a → b → c lets the named (a,a)
 serve as predecessor too. Three vertices now suffice.
 
+If `Immediate, named` fixes all three names, how can the fold lose
+a reader’s choice of the Spirit? The name c fixes (c,c), but
+pairing a → c in the fork with a → b in the chain gives (a,a) → (c,b).
+The fold sends (c,b) to (b,b) and fixes (b,b).
+We still know that a points somewhere, but the first coordinate
+now gives the Son for either choice.
+
 Projection and inclusion carry solutions to lists of positive facts
 and equalities both ways. The retained diagram thus tells us whether
-both inputs have a solution. For example, in `Immediate, named`
-we still know that a points somewhere. Suppose we also want
-to recover a reader’s choice of a → c in the fork and a → b in
-the chain. The two possible recipients of arrows from (a,a),
-(c,b) and (b,b), both fold to (b,b). Reading back the first coordinate
-now gives the Son where the reader chose the Spirit.
-
-In the full product each prescribed pair of solutions determines
-exactly one joint solution. With the same coordinate projections,
-the retained diagram has **no** solution for that particular pair,
-since it lacks (c,b). For any pair that survives, the two coordinates
-still determine the joint solution uniquely.
-See [Patterns.agda](../../agda/Patterns.agda).
+both inputs admit a solution. The full product also gives exactly
+one joint solution for each prescribed pair of solutions. With the
+same coordinate projections, the retained diagram has **no** joint
+solution for the reader’s pair because (c,b) is missing. When a
+joint solution exists, its coordinates still determine it uniquely,
+as [Patterns.agda](../../agda/Patterns.agda) proves.
 
 ## Minimality is a separate test
 
