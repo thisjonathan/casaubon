@@ -73,11 +73,9 @@ from this fragment of the reply.
 
 ## Could the same claim rest on different premises?
 
-If we keep C’s question and change only the letter, we can reach
-`suffered(word,human)` by a different argument. The first row shows
-why Cyril’s second letter needs the identity of the child with the
-Word. In the second, Leo’s letter to Flavian supplies a single premise
-about crucifixion.
+If we put C’s question to Leo’s letter to Flavian, we can still
+establish `suffered(word,human)`. Where Cyril’s argument depends on
+identifying Mary’s child, Leo’s depends on how we read a verb.
 
 | Document | Direct premises used | Rule |
 | --- | --- | --- |
@@ -178,41 +176,39 @@ effect of the reading without attributing the hesitation to the council.
 
 ## Which other books grant the same claim?
 
-At Nicaea two excerpts point to one document. In the
-[dialogue on the wills](../../sources/07-wills/dialogue.txt), two documents
-can supply the same premise.
+In the [dialogue on the wills](../../sources/07-wills/dialogue.txt),
+why does the crosswalk list Cairo as an **Unused alternative** just
+one turn after B needed it?
 
-A and B begin with Constantinople III (`681`). Until A specifies what
-to count, “one will” is AMBIGUOUS. The [Exposition on natural volitions and action](../../sources/07-wills/case.json#L16-L21)
-counts two natural wills, excluding one, so A’s natural reading gives
-OPPOSED. B counts personal wills. That question is OPEN because the
-selected clauses establish neither sign, as the [two absence proofs](../../agda/Sessions.agda#L884-L885)
-show (`unsettled` in Agda). Answers 61 and 66 share `Scope-15` because
-the readers accept exactly the same evidence.
-
+A and B initially accept only Constantinople III (`681`), so answers
+61 and 66 share `Scope-15`. The readers differ over what “one will” counts.
+For A, the [council’s count of two natural wills](../../sources/07-wills/case.json#L16-L21)
+excludes one (OPPOSED). B asks about one **personal** will. As the
+[two absence proofs](../../agda/Sessions.agda#L884-L885) show, neither sign
+follows from these clauses (OPEN, `unsettled` in Agda).
 When B adds the [Cairo agreement of 2014, §8](../../sources/07-wills/README.md),
 its direct grant of one personal will makes answer 67 SUPPORTED.
-For **two natural wills**, compare A’s question at
-[line 6](../../sources/07-wills/dialogue.txt#L6) with B’s at
-[line 15](../../sources/07-wills/dialogue.txt#L15). Both ask
-`count(naturalwills,two)`. Only `681` is available for answer-62.
-For [answer-68](../../agda/Sessions.agda#L925), `2014` sorts first,
-yet the proof uses [`from-681-7 read-681`](../../agda/Sessions.agda#L910-L911).
 
-Although [the council’s entry](../../agda/Councils.agda#L258)
-and [Cairo’s](../../agda/Councils.agda#L276) have the same conclusion,
-only the council’s entry accepts `read-681`. The text view therefore points
-to `agda/Councils.agda:258` for “Exposition, natural volitions and action”
+B’s [next question](../../sources/07-wills/dialogue.txt#L15) concerns
+**two natural wills**, `count(naturalwills,two)`. When
+[A asked the same question](../../sources/07-wills/dialogue.txt#L6),
+only `681` was available for answer-62. For [answer-68](../../agda/Sessions.agda#L925)
+either book would suffice. Although `2014` sorts first, the proof uses
+[`from-681-7 read-681`](../../agda/Sessions.agda#L910-L911).
+
+Only [the council’s entry](../../agda/Councils.agda#L258)
+accepts `read-681`. [Cairo’s entry for the same count](../../agda/Councils.agda#L276)
+requires `read-2014`. The text view therefore cites
+`agda/Councils.agda:258` for “Exposition, natural volitions and action”
 and lists [2014, §8, natural faculties and personal will](../../sources/07-wills/case.json)
-as an **Unused alternative**. Cairo was essential to B’s personal
-count one turn earlier.
+as an alternative for this premise alone.
 
-Each starting premise drawn from a document is a *leaf* of the proof.
-Its alternatives list names the other active books directly granting
-that exact claim with the same sign, in document key order. Each entry
-gives the document, locator and local mapping path without adding lemmas,
-roots or answers. An empty list leaves other derivations possible since
-the lookup excludes inferred support, personal premises and inactive books.
+Each premise drawn directly from a document is a *leaf* of the proof.
+Its alternatives list names the other active books that grant the same
+claim directly with the same sign, in document key order. Entries give
+the document, locator, and local mapping path without adding lemmas,
+roots, or answers. An empty list leaves other derivations possible.
+The lookup excludes inferred support, personal premises, and inactive books.
 
 ## Reproduction and command reference
 
@@ -227,9 +223,9 @@ python3.12 -B -m casaubon source 431 'suffered(word,human)'
 python3.12 -B -m casaubon source Leo28 'suffered(word,human)'
 ```
 
-Starting with no books, readings or commitments, lines 2–3 and
-14–18 of the [original exchange](../../sources/04-ephesus/dialogue.txt)
-suffice in a fresh `python3.12 -B dialogue.py` session.
+In a fresh `python3.12 -B dialogue.py` session with no books, readings,
+or commitments, enter lines 2–3 and 14–18 of the
+[original exchange](../../sources/04-ephesus/dialogue.txt).
 
 ```text
 C uses 431
@@ -241,7 +237,7 @@ N read suffering divinity
 N ? God suffered
 ```
 
-The replies remain AMBIGUOUS, SUPPORTED and OPPOSED. The answer
+The replies remain AMBIGUOUS, SUPPORTED, and OPPOSED. The answer
 numbers belong to the full replay. The catalog search below finds
 `nicaea-son` even without accents.
 
@@ -254,7 +250,7 @@ python3.12 -B -m casaubon.crosswalk
 
 ### Hypothetical trial without the identification
 
-Start `python3.12 -B dialogue.py` with no books, commitments or readings.
+Start `python3.12 -B dialogue.py` with no books, commitments, or readings.
 Enter three grants from the profession and one from the [closing anathemas](../../sources/01-nicaea/case.json#L14-L16)
 as personal assumptions before testing the effect of the fifth.
 
@@ -293,14 +289,14 @@ PY
 
 This prints `01-nicaea 10 created(word) Scope-2 answer-6 !created(word)`.
 Even when a leaf has no linked excerpt, its registry locator identifies
-the mapping. The catalog holds excerpt locators, transcriptions, glosses
+the mapping. The catalog holds excerpt locators, transcriptions, glosses,
 and reading notes.
 
 ### Wills comparison and replay totals
 
-The [original case 07](../../sources/07-wills/dialogue.txt) and this
-reduction start from the same empty session. The reduction retains
-lines 2–5, 10–11 and 13–14.
+To reproduce the four replies to “one will”, start with the same empty
+session as in [the full wills dialogue](../../sources/07-wills/dialogue.txt)
+and enter lines 2–5, 10–11, and 13–14.
 
 ```text
 use 681
@@ -314,11 +310,11 @@ B ? one will
 ```
 
 In a fresh `python3.12 -B dialogue.py` session both versions give
-AMBIGUOUS, OPPOSED, OPEN and SUPPORTED for “one will”.
-The selector below returns the same rows and totals as `build("07")`.
-The Python example prints the selected leaf, declaration and alternatives
-for both questions about two natural wills in the full exchange.
-Both point to line 258. Only the later answer lists a second book.
+AMBIGUOUS, OPPOSED, OPEN, and SUPPORTED. To see which book supplies
+the count of **two** natural wills, we need lines 6 and 15, omitted
+above. Both `--case 07` and `build("07")` return the same rows and
+totals for the full exchange. The Python example prints each selected
+leaf, its declaration, and its alternatives.
 
 ```sh
 python3.12 -B -m casaubon.crosswalk --case 07
@@ -340,7 +336,7 @@ PY
 An OPEN question has a certificate. These seven `?` moves have an
 empty `answers` list because the interpreter could not form a single
 well-typed question. Its `diagnostic` gives the alternatives or failed
-argument check. Each case starts with no documents, readings or commitments.
+argument check. Each case starts with no documents, readings, or commitments.
 Line numbers include comments.
 
 | Case and line | Reason |
@@ -361,11 +357,11 @@ where an image occupies the place of a person.
 Of 127 question lines, 120 produce a judgment. Each has two *roots*,
 one for each sign. Counting repeated uses, those 240 roots comprise
 70 direct document grants, 22 rule conclusions, 20 hypothetical personal
-premises and 128 absence proofs. A single rule conclusion can depend on
+premises, and 128 absence proofs. A single rule conclusion can depend on
 several document leaves.
 
 The replay reaches 150 answers in 50 scopes by including 23 judgments
-before commitments, two new clashes after commitments and five successful
+before commitments, two new clashes after commitments, and five successful
 rule requests. [Case 05, line 16](../../sources/05-chalcedon/dialogue.txt#L16)
 produces both a prior judgment and a clash. Two blocked rule attempts
 and one report have no answer and fall outside the question count.
@@ -380,8 +376,8 @@ Comparing their separate conclusions would miss that argument.
 
 ### Scope of the index
 
-Use `--case` once with a number, slug or folder name. The selectors
-`7`, `07`, `wills` and `07-wills` are equivalent. Omit it for all 13 cases
+Use `--case` once with a number, slug, or folder name. The selectors
+`7`, `07`, `wills`, and `07-wills` are equivalent. Omit it for all 13 cases
 or run separate commands to compare Ephesus and the wills dialogue.
 Repeating `--case` reports an error on stderr and exits with status 2
 before building a report, leaving stdout empty even with `--json`.
@@ -395,14 +391,14 @@ scope, and declarations can appear out of answer order.
 An answer’s `agda_line` locates its status declaration in `Sessions.agda`.
 For each selected document lemma, even within a rule proof, the exact
 constructor name gives its one-based `constructor_line` in
-`agda/Councils.agda`. Unused alternatives, personal grants, rules and
+`agda/Councils.agda`. Unused alternatives, personal grants, rules, and
 absence proofs lack this field. After input changes,
 [regenerating the two modules together](../../sources/README.md#add-a-case)
 can change names and locations. Rerun the crosswalk for current references.
 
-Rows cover questions, rule requests, reports and commitments. The text
+Rows cover questions, rule requests, reports, and commitments. The text
 view shows both roots and expands only successful derivations. JSON adds
-supposition depth, active readings, full normalized grants and reachable
+supposition depth, active readings, full normalized grants, and reachable
 [lemma dependencies](../certify/README.md), including exclusions and
 blocked rules for absence. Excluded constructors supply no passage evidence.
 `input-N` numbers sorted personal assumptions from one. All trial premises
@@ -412,13 +408,12 @@ The index covers the complete bundled replay without truncation, following
 one emitted certificate per judgment. Forward closure and backward
 certification use the same grants and acyclic rules but may select
 different proofs. Even a requested rule can differ from the one chosen
-for its conclusion. The list of unused grants searches only for direct
-matches.
+for its conclusion.
 
 The crosswalk regenerates both modules in memory and rejects any byte
 difference from the bundled files. It does not run [Agda](../../agda/README.md),
 which checks proofs in the emitted contexts. Neither check certifies the
-historical readings, the interpreter or the translation of a transcript
+historical readings, the interpreter, or the translation of a transcript
 into those contexts.
 
 The full replay and consistency checks run from the same directory.
