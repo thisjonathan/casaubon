@@ -30,13 +30,11 @@ the four adverbs in the
 Together with union, they still establish “one incarnate
 nature” in the weak sense of the [dialogue language](../language.md).
 
-An editor summarizing the reader’s answers has another option.
-The editor can record the objection to one directly and leave out
-the numeral even in a shortest summary of those answers. We first
-look for the question that exposes the omission. Cyril’s account
-of suffering will show why even a summary that preserves every
-answer can cost us a reason for giving it. We then ask how many
-more questions would make the indispensable premises visible.
+An editor could instead record the objection itself. Which question
+would distinguish that summary from one that retains the numeral?
+Cyril’s account of suffering will show how even a summary that
+preserves every answer can cost us a reason for giving it. We then
+ask which questions would bring the indispensable premises to light.
 
 ## What did the reader preserve?
 
@@ -58,13 +56,12 @@ tested. Both phrases about natures ask about exactly one on their
 numerical reading. The dialogue for Chalcedon goes further and
 [asks about two](../../sources/05-chalcedon/dialogue.txt#L4) natures.
 
-The second editor can exploit that gap. Here a speaker starting
-empty gives the part of one shortest record from C that concerns
-Christ’s natures. The speaker grants the conclusion `united` (union
-without fusion or division). The rule gives no way to recover
-its premises from that conclusion, so the speaker must still deny
-fusion separately. The speaker also denies a count of one, then
-chooses the numerical reading.
+For the seven phrases alone, the second editor can omit the numeral
+even in a shortest record. Here a speaker starts empty and gives
+the part of one such record that concerns Christ’s natures. Granting
+`united` (union without fusion or division) saves having to prove it,
+but the rule runs only one way. To answer the question about fusion,
+the speaker must still deny it separately.
 
 ```text
 A + united
@@ -92,12 +89,10 @@ suffices on its own and is contained in every successful record.
 It is therefore uniquely shortest. Must every grant in a uniquely
 shortest record be indispensable?
 
-For exact recovery the second editor faces a harder test. Suppose
-we remove the count of two from C, keeping even the denials of one
-and three that we inferred from it. The rules let us exclude rival
-counts once we know the number. They give us no way to infer a
-number by eliminating its rivals. Even this fuller record cannot
-recover two.
+For exact recovery, even the second editor must keep the numeral.
+Suppose we remove only the count of two from C. We still have the
+denials of one and three, but the rules that exclude rival counts
+give us no way to infer a number by eliminating its rivals.
 
 We call a sign in C a *root* if no rule concluding it has all its
 premises in C. The count of two is one such root. Any proof from a
@@ -154,11 +149,11 @@ including grants, and roots.
 | `681` | 10/18/10 | 1 | 256 (2) | 256 | 98304 (2, 2) |
 | `2014` | 8/17/8 | 1 | 8 (5) | 512 | 10240 (4, 5) |
 
-At Chalcedon all 512 phrase records from D contain the same five
-indispensable grants, starting with the count of two. Union and
-the denials of fusion and division supply the only proof of
-`united` from D, and the question about divine suffering requires
-its own denial. Each of the other nine grants can stay or go.
+For the phrases, Chalcedon requires five grants from D. Besides
+the count of two and the denial of divine suffering, we need union
+and the denials of fusion and division for the only proof of
+`united` from D. Each of the other nine grants can stay or go,
+giving 512 records.
 
 From C the two four-grant records differ over whether to count two
 or simply deny one. Adding the question about two natures rules out
@@ -170,31 +165,29 @@ of the phrase. A least basis would have to fit inside both records.
 The grants they share no longer establish that reading, so **there
 is no least basis**.
 
-The identical last entries for [Cyril XII and Leo §V](../../sources/catalog.json#L126-L155)
-hide a difference in what the editor took from each passage. For
-Cyril the editor grants both suffering and crucifixion in the flesh.
-Either alone settles suffering because the rule `cross` infers it
-from crucifixion. Only Cyril XII has a tie among direct grants.
-Leo’s entry grants crucifixion alone, so the tie requires promotion.
-Without `cross`, crucifixion alone would fail for Cyril and Leo’s
-selected grant would leave suffering open.
+The tie in the last column for [Cyril XII and Leo §V](../../sources/catalog.json#L126-L155)
+depends on `cross`. Crucifixion in the flesh implies suffering in
+the flesh, so either grant alone settles the question of suffering.
+Only Cyril’s mapping grants both directly. Leo’s entry grants
+crucifixion alone, so the tie requires promotion. Without `cross`,
+crucifixion alone would fail for Cyril and Leo’s selected grant
+would leave suffering open.
 
-At [Constantinople II](../../sources/06-one-nature/case.json) the two
-choices combine. For the phrases alone, the editor can keep the count
-in anathemas 7–8 or just the objection to one, as at Chalcedon.
-Independently, anathema 10 allows a choice between crucifixion and
-its consequence. That gives four shortest records.
+At [Constantinople II](../../sources/06-one-nature/case.json) we can
+keep the count in anathemas 7–8 or just the objection to one.
+Independently, we can keep crucifixion in anathema 10 or just
+the suffering it implies. These two choices give four shortest
+records from C for the phrases.
 
 ## Can the editor still omit suffering?
 
 In [Anathema XII, `Cyril12`](../../sources/catalog.json#L126-L140),
 both participles refer to the Word of God. Cyril repeats *σαρκὶ* in
-*παθόντα σαρκὶ, καὶ ἐσταυρωμένον σαρκὶ*. That gives a reader grounds
-for attributing suffering in the flesh ($P$) to the Word even while
-setting aside crucifixion in the flesh ($K$). Can a reader of the
-shorter record still do that?
+*παθόντα σαρκὶ, καὶ ἐσταυρωμένον σαρκὶ*. We take the first clause
+as grounds for affirming that the Word suffered in the flesh ($P$)
+even if we set aside his crucifixion in the flesh ($K$).
 
-Each dialogue starts without documents, commitments or chosen readings.
+Each dialogue starts without documents, commitments, or chosen readings.
 Here `human` takes “in the flesh” to mean in his humanity.
 
 ```text
@@ -213,16 +206,16 @@ each question gives BOTH in each dialogue, since the denial leaves
 the proof by `cross` intact. The [pooling theorem](theory.md#which-distinctions-between-presentations-matter-under-which-operations)
 guarantees agreement under any common addition to equal closures.
 
-Delete the crucifixion line instead. The full record still answers
-SUPPORTED, while the summary has only the question and answers OPEN.
-This withdrawal intersects each record with a set that retains $P$
-and excludes $K$. The pair shows why `cross` fails the [comparison test](theory.md#when-is-a-particular-comparison-safe)
-for preserving agreement across all equivalent records.
+If we withdraw crucifixion instead, the full record still answers
+SUPPORTED, while the summary answers OPEN. Intersecting each record
+with a set that retains $P$ but excludes $K$ leaves only the full
+record with grounds for suffering. This is how `cross` fails the
+[comparison test](theory.md#when-is-a-particular-comparison-safe).
 
-Consider when the editor checks the warrant for cutting $P$. If the
-editor always cuts it, the two deletions commute. Either order removes
-both grants, even though after $K$ goes the cut destroys the only
-proof of suffering.
+Does it matter whether the editor shortens the record before or
+after the reader sets aside crucifixion? If the editor always cuts
+$P$, the two deletions commute. Either order removes both grants.
+Yet once $K$ is gone, the cut destroys the only proof of suffering.
 
 An editor who cuts $P$ only when $K$ is present always preserves
 the conclusions available at the time of editing. Now order matters.
@@ -231,7 +224,7 @@ first spares $P$. Asking only about crucifixion would miss the
 difference, since both orders leave it open.
 
 To state the test, write $A$ for the grants, $T$ for the edit,
-$I$ for the intervention on either record and $C$ for the operation
+$I$ for the intervention on either record, and $C$ for the operation
 of taking closure. It includes its inputs and permits substitution
 of proofs, so $X\subseteq C(Y)$ implies $C(X)\subseteq C(Y)$.
 Suppose the edit still preserves closure **after** the intervention,
@@ -254,26 +247,26 @@ grant from an inference requires more information.
 The [proof in Agda](../../agda/Sensitivity.agda) gives both directions
 in `Intervention.Law` and the failure in `Withdrawal`.
 
-A different proof can justify the same cut. In both original dialogues
-replace the crucifixion line with `A + sameperson(child,word)` and
-`A + suffered(child,human)`. The [mapping of Cyril’s second letter, `431`](../../sources/04-ephesus/case.json#L8-L18)
-takes the identity from the account of union and birth and the
-child’s suffering from §2. Since the child is the Word, `passion`
-attributes the child’s suffering to the Word. Both records yield
-exactly the two new premises and $P$. Omit the identity and only
-the full record supports $P$.
-Either replacement commutes with deleting $P$ because neither touches
-its direct grant. We borrowed these premises from the letter.
-The trial gives no evidence that the anathema mentions Mary’s child.
+Suppose we replace the crucifixion line in both dialogues with
+`A + sameperson(child,word)` and `A + suffered(child,human)`.
+We borrow these grants from [Cyril’s second letter, `431`](../../sources/04-ephesus/case.json#L8-L18),
+the identity from the account of union and birth and the child’s
+suffering from §2. Both records yield exactly those grants and,
+by `passion`, $P$. If we substitute only the child’s suffering,
+the full record alone supports $P$. Both substitutions commute
+with deleting $P$ because neither touches its direct grant. Only
+the first leaves a proof to justify the cut. Neither establishes
+that the anathema mentions Mary’s child.
 
-The trial also assumes that each clause of the required confession
-can stand alone. A reader who insists on accepting or withholding
-the confession as a whole would reject the surviving clause as
-independent evidence. An argument in which Cyril invoked the first
-clause alone would bear on that objection. The [local excerpt and mapping](../../sources/04-ephesus/README.md#god-suffered)
+The original withdrawal assumes that each clause of the required
+confession can stand alone. A reader who insists on accepting or
+withholding the confession as a whole would reject the surviving
+clause as independent evidence.
+An argument in which Cyril invoked the first clause alone would
+bear on that objection. The [local excerpt and mapping](../../sources/04-ephesus/README.md#god-suffered)
 give no such example. Nor does the resemblance of the summary to
-`Leo28` decide it. Whether Leo’s *dicitur* licenses an attribution
-or merely reports one remains a [separate question](agreement-topology.md#what-would-we-have-to-read-differently).
+`Leo28` decide it. The [question about Leo’s *dicitur*](agreement-topology.md#what-would-we-have-to-read-differently)
+is whether the verb licenses an attribution or merely reports one.
 
 ## How much more must the reader ask?
 
@@ -298,7 +291,7 @@ in every fragment. We can thus recover a least basis for the enlarged
 answers while still missing the editor’s decision to record both
 participles in Cyril XII.
 
-The [test](../../tests/test_inquiry_alternative_grants.py) groups signs
+The [enumeration of records](../../tests/test_inquiry_alternative_grants.py) groups signs
 joined by any rule applicable in C. No rule can carry information
 between groups, so independent counts multiply. It exhausts every
 subset in each group (at most seven signs), then checks the minimal
@@ -306,7 +299,7 @@ records independently by combining one [support](../../casaubon/theory.py)
 per required sign and discarding strict supersets. Inclusion-exclusion
 over their supersets checks the totals. These counts keep
 each voice separate and all rules fixed. They concern signed answers,
-without pooling, proof provenance or a claim about historical assent.
+without pooling, proof provenance, or a claim about historical assent.
 The local catalog and case notes supply the readings. The linked
 [Greek edition](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml)
 and other external editions were not consulted.
