@@ -1,12 +1,16 @@
 # A reading test for Leo’s letter to Flavian
 
-**What does Leo’s division of the work let us count?** Leo says
-what each form does, yet he also insists on their cooperation.
-We propose to ask two readers what they can infer from his words
-and whether a later account of the bishops’ discussion gives
-either reader reason to reconsider.
+In his letter to Flavian, Leo distinguishes what Christ does as
+God from what he does as a human being. He speaks of each form
+doing its own work in cooperation with the other.
+**What does Leo’s division of the work let us count?**
 
-The test awaits two independent readings. There are no submissions
+We propose to ask two readers what they can infer from Leo’s
+words. Each would record an independent judgment before reading
+a later account of the bishops’ discussion. We could then ask
+whether the exchange gave either reader reason to reconsider.
+
+The test still awaits both readings. There are no submissions
 or external verdicts here. Readers taking the test should finish
 each stage before turning to the next.
 
@@ -22,10 +26,12 @@ The next sentences distinguish what the Word does from what the
 flesh does, then speak of miracles and injuries. These examples
 help locate the paragraph in another edition.
 
-Each reader prepares a short account independently, before looking
-at an existing formalization or the other reader’s response. A reader
-may conclude that a proposed count is unwarranted or that the most
-important distinction is missing from the question.
+How much does the grammar of Leo’s sentence tell us about who
+acts? Each reader should give a short account of the passage
+before consulting an existing formalization or the other reader’s
+response. A reader may conclude that a proposed count is
+unwarranted or that our question overlooks the most important
+distinction in the passage.
 
 | Record for each reader | Evidence to preserve |
 | --- | --- |
@@ -50,36 +56,54 @@ of grammatical subject affect the reader’s judgment about who acts?
 The English wording alone cannot establish a textual variant or
 a disagreement between Leo and the bishops.
 
-Evagrius reports hesitation among bishops of Illyria and Palestine
-and an answer drawn from Cyril. The excerpt above stops before
-that exchange. Each reader should read the reported reply in II.18
-and record whether it changes the first reading, citing the phrase
-that prompts any revision.
+To learn what gave the bishops pause, we need to read beyond
+the excerpt. Evagrius reports hesitation among bishops of Illyria
+and Palestine and an answer drawn from Cyril.
+Each reader should read the reported reply in II.18 and record
+whether it changes their reading of Leo, citing the phrase that
+prompts any revision.
 
 ## Comparison after both submissions
 
 Suppose both readers take “each” and “the other” to distinguish
-Christ’s two forms, his divinity and humanity. What does each
-reader count as an *operation*? One might count kinds of work,
-the other the natural principles of action that enable Christ
-to act as God and as a human being. In that case, comparing
-the numbers cannot tell us whether the readers disagree about
-how many principles the passage warrants.
+Christ’s two forms, his divinity and humanity. If both speak of
+an *operation*, what does each count? One might count kinds of
+work, the other the natural principles of action that enable
+Christ to act as God and as a human being. Comparing those counts
+would leave us unsure whether the readers disagree about how many
+principles the passage warrants.
 
-If both mean natural principles, the editor could bring them back to
-“what is proper to it”. Does the phrase warrant assigning exactly
-one principle to each form, taking the two to be distinct, and
-excluding any others? One reader might accept all three steps
-and so infer exactly two principles. The other might argue that
-miracles and injuries distinguish kinds of work within one
-undertaking, leaving the number of principles undecided.
-Withholding the inference gives no grounds for counting just one.
+Suppose now that both readers mean natural principles. The editor
+could bring them back to “what is proper to it”. Does the phrase
+warrant assigning exactly one principle to each form, taking the
+two principles to be distinct, and excluding any others?
 
-Casaubon has no rule for inferring a count of operations from a
-count of forms. Its [registered reading of Leo, section V](../../sources/04-ephesus/case.json)
+One reader might accept all three steps and so infer exactly two
+principles. The other might argue that miracles and injuries
+distinguish kinds of work within one undertaking, leaving the
+number of principles undecided. **The readers would disagree
+about whether Leo’s words warrant the inference to two.**
+Withholding that inference gives the second reader no grounds
+for counting just one.
+
+To [compare the readers’ grounds](theory.md#what-if-the-inference-itself-is-in-dispute),
+the editor would record what each takes the text to say directly,
+what each infers, and the reasons for each choice. In our example,
+we would want to know which of the three steps the second reader
+questions and why. In other cases the difference might arise
+earlier, even in the choice of where to end the quotation.
+
+For each disputed conclusion we could vary the passage selected,
+an attribution, a direct premise, or an accepted rule, holding
+the other choices fixed. If several changes are needed to explain
+the difference, the editor would name them together.
+
+How much of that comparison could we make in Casaubon? Its
+[registered reading of Leo, section V](../../sources/04-ephesus/case.json)
 concerns crucifixion. The editors have assigned no premises to the
 section IV exchange and would keep both submissions outside the
-shared corpus.
+shared corpus. Casaubon has no rule for inferring a count of
+operations from a count of forms.
 
 We can still use Casaubon’s [type system](../language.md) to
 distinguish the number of operations from the number of acting
@@ -90,18 +114,10 @@ An open verdict applies only to a question the language can
 express. It means that the selected premises and rules support
 neither the claim nor its denial.
 
-To [compare the readers’ grounds](theory.md#what-if-the-inference-itself-is-in-dispute),
-the editor would record what each takes the text to say directly,
-what each infers, and the reasons for each choice. For each disputed
-conclusion we could then vary the passage selected, an attribution,
-a direct premise, or an accepted rule, holding the other choices
-fixed. If several changes are needed to explain the difference,
-the editor would name them together.
-
-Each reader has the last word on whether the formal record
-represents their argument fairly. The test succeeds if it shows
-what a conclusion depends on and the readers find that useful
-when they return to the text. A result already explicit in both
-readings, a rejected reconstruction, or a failure of the vocabulary
-is also worth recording. Success requires no particular doctrinal
-classification.
+Each reader would have the last word on whether the formal
+record represents their argument fairly. The test succeeds if
+it shows what a conclusion depends on and the readers find that
+useful when they return to the text. Success requires no
+particular doctrinal classification. We would also record a
+result already explicit in both readings, a reconstruction a
+reader rejects, or a distinction the vocabulary fails to capture.
