@@ -9,27 +9,27 @@ single person who acts. Suppose a reader left us notes on “one will”,
 recording how each document answered the question but omitting the
 label *natural* or *personal*. Could we tell what the reader meant?
 
-[Which witnesses distinguish the readings?](witnesses.md) found five
-documents that keep every pair of readings of the same phrase
-distinct even if one document goes missing. A gap in the notes tells
-us which answer we have lost. A wrong answer can look just as
-trustworthy as the right one beside it. Even with all 22 fragments
-we can then mistake one sense of *will* for the other.
+In [Which witnesses distinguish the readings?](witnesses.md) we
+found five documents that keep every pair of readings of the same
+phrase distinct even if one document goes missing. A blank in the
+notes tells us which answer we lost. A wrong answer can look just
+as trustworthy as the right one beside it. Even with notes on all
+22 documents, we can then mistake one sense of *will* for the other.
 
-Recording answers about “two wills” as well lets us correct one
-mistake, provided it can spoil only one entry. We will see why
-the guarantee disappears if a single slip can spoil both answers
-for the same document. Then we turn to a choice made before copying
-begins. For “one nature”, whether we can correct a single wrong
-answer depends in part on how we read two Latin words in Vincent
-of Lérins.
+If the reader kept the same sense of *will* when asking about
+“two wills”, recording both answers lets us correct one wrong
+entry. We will see why that guarantee disappears if a single slip
+can spoil both answers for the same document. For “one nature”,
+whether we can correct one mistake depends in part on a choice
+made before copying begins. How should we read two Latin words
+in Vincent of Lérins?
 
 ## Two ways to get the same record
 
 In the [case 07 summaries](../../sources/07-wills/README.md), the
 human will follows the divine. If agreement between the wills implied
 one personal will, Constantinople III would already have settled
-the personal count. The local [mapping](../../sources/07-wills/case.json)
+the personal count. The [case 07 mapping](../../sources/07-wills/case.json)
 keeps agreement and number distinct. Although both
 [Constantinople III](https://www.papalencyclicals.net/councils/ecum06.htm)
 (`681`, *Exposition*, natural volitions and action) and
@@ -40,9 +40,9 @@ the local records alone. The links identify the external editions.
 
 In the [original dialogue](../../sources/07-wills/dialogue.txt), A and B
 begin without chosen senses or local claims. They deliberately share
-the council so that we can hear the effect of changing the question
-while the evidence stays fixed. These eight moves retain the four
-questions about “one will” in order.
+the council so we can vary the sense of *will* while keeping the
+evidence fixed. These eight moves retain the four questions about
+“one will” in order.
 
 ```text
 use 681
@@ -65,12 +65,15 @@ personal will from one subject. With neither a denial nor an
 affirmation from the selected clauses, B gets OPEN. Both speakers
 keep `681`. Only B adds `2014`, bringing the answer to SUPPORTED.
 
-To reconstruct the notes we need a separate answer from each
-document. Where B could draw on both texts, the entry for Cairo must
-come from Cairo alone. In the order `681`, `2014`, a reader counting
-natural wills writes **(OPPOSED, OPPOSED)**. A reader counting personal
-wills writes **(OPEN, SUPPORTED)**. The other twenty fragments give
-the same answers on either reading.
+B could draw on both texts. What warrants writing SUPPORTED beside
+Cairo alone? The editor takes §8 itself to affirm one personal will.
+This gives us a direct premise, or *grant*, for B’s answer.
+
+We take the selected passages from each document as one *fragment*
+and apply the rules to its grants alone. In the order `681`, `2014`,
+a reader counting natural wills writes **(OPPOSED, OPPOSED)**. A
+reader counting personal wills writes **(OPEN, SUPPORTED)**. The
+other twenty fragments give the same answers on either reading.
 
 Suppose the council’s entry is blank and Cairo’s reads SUPPORTED.
 If the surviving entries are faithful, Cairo alone tells us the
@@ -86,20 +89,17 @@ roles.
 
 ## How far apart are the readings?
 
-The council’s OPEN is as informative here as Cairo’s SUPPORTED.
-Either, if copied faithfully, tells us the reader counted personal
-wills. A blank tells us nothing. To see how far this distinction
-carries, we keep one sense of each English phrase throughout the
-collection. For each fragment (the passages selected from one
-document), we start with the claims the editor attributes to it,
-called *grants*, and derive all their consequences. The notes keep
-just the verdict on the chosen claim.
+What can we learn from the council’s entry alone? A reader counting
+natural wills would have written OPPOSED. A faithfully copied OPEN
+therefore identifies the personal reading, whereas a blank leaves
+both possibilities.
 
-Affirmation alone gives SUPPORTED and denial alone gives OPPOSED.
-Each needs grounds of its own, either a grant or an inference.
-If both follow we record BOTH, and if neither follows from this
-fragment we record OPEN. All four are answers a copyist could enter.
-AMBIGUOUS arises before we have chosen which claim to test.
+We keep one sense of each phrase throughout the collection and
+record just the verdict for each fragment. Affirmation alone gives
+SUPPORTED, denial alone OPPOSED. Each needs grounds of its own,
+either a grant or an inference. If both follow we record BOTH, and
+if neither follows we record OPEN. A copyist can enter any of these
+four answers. AMBIGUOUS arises before a sense is chosen.
 
 A document is a *witness* to a distinction if it gives the two
 readings different answers. Counting these witnesses gives the
@@ -234,7 +234,7 @@ What makes one disputed grant matter more than another?
 
 In each of 114 single withdrawals we withhold one affirmation or
 denial at one document key, keeping all 22 keys, the other grants,
-the readings and the rules fixed. Since we draw conclusions from
+the readings, and the rules fixed. Since we draw conclusions from
 each fragment separately, only its answers can change. These trials
 vary our interpretation without emending any passage. Just **seven**
 withdrawals reduce the correction radius.
@@ -244,9 +244,8 @@ withdrawals reduce the correction radius.
 “One nature” and “one incarnate nature” admit a third reading,
 union without fusion or division. For both phrases the original
 distances are 4, 4, 3 in the order union–fusion, union–number,
-fusion–number. Each trial below costs a witness to the last distinction,
-so the minimum falls from 3 to 2 and the radius from 1 to 0. The first two distances
-show where else the same witness made a difference.
+fusion–number. Each withdrawal below costs a witness to the last
+distinction. The minimum falls from 3 to 2 and the radius from 1 to 0.
 
 * `Vincent14` without `!fusion` gives 3, 4, 2.
 * `681` without `count(natures,two)` gives 4, 3, 2.
@@ -317,18 +316,16 @@ answer to record.
 
 After the Leo withdrawal, a copy with OPPOSED at `431` and `Nestorius`,
 SUPPORTED at `553` and `Gregory101`, and OPEN everywhere else lies three
-errors from either reading. It differs from flesh at `431`, `Nestorius`
-and `Cyril12`, and from divinity at `451`, `553` and `Gregory101`.
+errors from either reading. It differs from flesh at `431`, `Nestorius`,
+and `Cyril12`, and from divinity at `451`, `553`, and `Gregory101`.
 
 ### Which copies fit two readings after each withdrawal?
 
-The three nature withdrawals each affect two phrases and the four
-suffering withdrawals each affect one, giving ten losses of correction
-capacity. Each row shows a copy of all 22 answers that fits two
-readings. Both readings start from the same evidence, with the
-indicated grant already withheld. The last two columns list every
-key showing opposition or support. A dash means no key.
-All other entries are OPEN.
+The three withdrawals for nature each affect two phrases and the
+four for suffering each affect one, giving ten losses of correction
+capacity. Each row shows a copy of all 22 answers. We withhold the
+indicated grant for both readings before comparing either with the
+copy. A dash means no key has that verdict. All other entries are OPEN.
 
 Withdrawn at | Grant | OPPOSED | SUPPORTED
 --- | --- | --- | ---
@@ -356,23 +353,21 @@ for both phrases.
 
 ## Can one loss be safe when no witness is certain?
 
-In the first three rows we know that an answer is wrong but cannot
-say where. Suppose instead that the copyist marks one document
-unreadable. Even if the editor may first withhold **at most one grant
-in the whole collection**, we can still distinguish fusion from a
-count of one nature. Yet **no single document** distinguishes them
-under every allowed mapping.
+In the Cairo trial, suppose the council’s entry is blank and
+we know that all the surviving entries are faithful.
+Vincent’s OPEN now identifies the numerical reading. On the
+fusion reading the copyist would have written OPPOSED there.
 
-Suppose the editor withholds Vincent’s denial of fusion. We
-can afford to lose the council’s answer because Cairo still
-distinguishes the readings. Could we rely on Cairo in advance?
-The editor could instead withhold Cairo’s denial, leaving Vincent
-and the council to distinguish them. At each of the three original
-witnesses, `Vincent14`, `681`, and `2014`, withholding the decisive
-grant makes the two readings tie at OPEN. The limit of one withdrawal
-means that at least two witnesses remain in any one table, and a
-single marked loss can remove only one of them. Two losses can
-defeat the guarantee.
+Could we count on Vincent in advance? The editor could instead
+withhold Vincent’s denial of fusion, leaving the council and Cairo
+to distinguish the readings. At each of the three witnesses,
+`Vincent14`, `681`, and `2014`, withholding the decisive grant makes
+both answers OPEN.
+
+If the editor may withhold **at most one grant in the whole
+collection**, at least two witnesses remain, though **no single
+document** distinguishes the readings under every allowed mapping.
+One marked loss still leaves a witness. Two can defeat the guarantee.
 With Vincent’s `!fusion` withheld, erasing `681` and `2014` leaves
 identical records.
 
@@ -386,11 +381,10 @@ initially and after any one deletion exactly when each pair has two
 witnesses with distinct keys. Their names can change from table to
 table.
 
-The [witness study](witnesses.md) fixes one table, while the
-[mapping study](observations.md#when-do-local-ties-combine) asks
-whether ties possible in separate fragments can occur together.
-To find how many losses we can afford, we need to know how few
-witnesses can remain under a single set of editorial choices.
+The [study of witness selection](witnesses.md) fixes one table.
+When the editor can vary the grants, we need to know [which ties
+can occur together](observations.md#when-do-local-ties-combine).
+That determines how few witnesses can remain in a single table.
 
 Fix a pair of readings and a finite selection of distinct document
 keys. An *assignment* $a$ is an allowed choice of grants for every
@@ -480,20 +474,17 @@ one incarnate nature | union–number | 4 | 2 | 3 | 2
 one incarnate nature | fusion–number | 3 | 0 | 2 | 1
 god suffered | flesh–divinity | 7 | 3 | 6 | 5
 
-For both nature phrases, union–fusion and union–number survive
-two known losses apiece. We can name two certain witnesses for
-the second pair and none for the first. What the pairs have in
-common is that each starts with four witnesses and can lose only
-one to the editor. Even fusion–number, with no certain witness,
-survives one erasure.
+For both nature phrases we can name two certain witnesses for
+union–number and none for union–fusion. Why can we afford two
+marked losses in either case? Each pair starts with four witnesses,
+and the editor can remove only one.
 
-How much protection does the editor’s limit give us? Allow the
-three decisive withdrawals for fusion and number to vary freely.
-Across the eight combinations the guaranteed distances at budgets
-zero through three are **3, 2, 1, 0**. With all three grants withheld
-the readings tie before any erasure. The limit on withdrawals is our
-own assumption. It gives us no reason to prefer either reading
-of *non confundendo*.
+For fusion and number we can see exactly how much depends on that
+limit. Across the eight combinations of the three decisive withdrawals,
+the guaranteed distances at budgets zero through three are **3, 2, 1, 0**.
+With all three grants withheld the readings tie before any erasure.
+The limit is our own assumption. It gives us no reason to prefer
+either reading of *non confundendo*.
 
 For the will questions we can name a certain witness and still
 lose the distinction in a single erasure. Either of Cairo’s counts
