@@ -22,20 +22,26 @@ What if we have to choose our witnesses **before** the editor decides
 which grants to keep? Allow the editor to withhold any one grant
 from Constantinople II (`553`) or keep them all, leaving the other
 documents unchanged. We now need **three witnesses**. To see why,
-consider what another council can supply if we lose the argument
-from crucifixion.
+we first ask what another council can supply if we lose the argument
+from crucifixion. We can then ask how much of each council’s answer
+we need to keep and what happens when an editor insists on reading
+different passages by the same standard.
 
 ## The clause that changes the minimum
 
-The [mapping of 553](../../sources/06-one-nature/case.json) records
-two grants for anathema 10. One affirms that the Word is divine.
+Both pairs of documents that distinguish the readings of all seven
+phrases include Constantinople II (`553`). What does this council
+supply that we cannot afford to lose? The
+[mapping of 553](../../sources/06-one-nature/case.json) records two
+premises, or grants, for anathema 10. One affirms that the Word
+is divine.
 From the other, `crucified(word,human)`, Casaubon’s rule `cross`
 infers suffering in the flesh. That reading is SUPPORTED. Suffering
 in divinity is OPEN because neither the claim nor its denial follows
 from the selected clauses under these rules.
 
-Withhold just the crucifixion premise. The Word’s divinity still
-stands, and anathemas 2–3 give us another possible route to his
+Suppose we withhold just the crucifixion premise. The Word’s
+divinity still stands, and anathemas 2–3 suggest another route to his
 suffering. Since the mapping identifies Mary’s child with the
 Word, we could attribute the child’s suffering in the flesh to
 the Word. But we would first need evidence that the child suffered.
@@ -50,11 +56,11 @@ One place must go to Constantinople III (`681`) or the Cairo agreement
 of 2014 (`2014`). Only they distinguish the capacities for willing
 that belong to Christ’s natures from the will of the person who acts.
 Neither helps with suffering or distinguishes the two senses of
-*hypostasis*, the divine essence shared by Father, Son and Spirit
-and the persons who share it. With one place left, we need
-a single document that distinguishes those senses **and** the two
-readings of suffering. Only `553` appeared on both lists of witnesses.
-Once it drops off the second list, no pair can work.
+*hypostasis*. Does the speaker count the divine essence shared by
+Father, Son, and Spirit or the persons who share it? With one place
+left, we need a single document that distinguishes those senses
+**and** the two readings of suffering. Only `553` did both. Once
+it ceases to distinguish the readings of suffering, no pair can work.
 
 A reader who chose `553` and `681` can keep them and add Chalcedon
 (`451`) for suffering. Why is it safe to rely on `553` for
@@ -67,8 +73,9 @@ rule out one person while the number of essences is OPEN. Either
 surviving count distinguishes the readings of “three hypostases”
 as well.
 
-Chalcedon and Constantinople III together separate the three senses
-of *one nature* even if we lose a premise about union at `553`.
+The same three readings are at issue in *one nature* and *one
+incarnate nature*. Chalcedon and Constantinople III together separate
+them even if we lose a premise about union at `553`.
 Chalcedon supports a union that keeps humanity and divinity
 distinct without dividing Christ. It opposes both a fusion that
 blends them and an exact count of one nature.
@@ -88,22 +95,23 @@ knows which premise needs defending.
 
 ## What does a collection let us observe?
 
-Chalcedon can replace `553` for a reader who wants to **distinguish**
-the two readings of suffering. Could we also cite it as positive
-evidence of suffering in the flesh? Its selected clauses leave
-that question open. They distinguish the readings by denying
-suffering in divinity.
+Chalcedon can replace Constantinople II (`553`) if we want to
+**distinguish** suffering in the flesh from suffering in divinity.
+Could we also cite Chalcedon as positive evidence of suffering in
+the flesh? Its selected clauses leave that question open. They
+distinguish the readings by denying suffering in divinity.
 
-For each document we apply the rules to its grants until no further
+For each document we apply the rules to its premises until no further
 affirmation or denial follows. This gives its *closure*. For each
 reading we observe just two things in that closure. Affirmation
-alone gives SUPPORTED, denial alone OPPOSED, both together BOTH
+alone gives SUPPORTED, denial alone OPPOSED, both together BOTH,
 and neither OPEN. Two readings tie if their verdicts agree, even
 when the arguments behind them differ.
 
-We compare readings **within** a phrase. Each of the two phrasings
-about nature gives three pairs. The two phrases about hypostasis,
-the two about will and the one about suffering give one pair apiece.
+We compare readings **within** a phrase. Both *one nature* and
+*one incarnate nature* admit three readings, so each gives us
+three pairs. The two phrases about hypostasis, the two about
+will, and the one about suffering give one pair apiece.
 Let $P$ be these eleven unordered pairs and $B_d$ the pairs that
 document $d$ distinguishes. Since a difference at any one witness
 suffices, the pairs distinguished by a selection $S$ are
@@ -148,12 +156,13 @@ a profile exactly when every selected document fits it. The proofs
 
 ### An obstruction to distributivity
 
-To see why the intersection can elude us, let $X=B(451)$, $Y=B(431)$
-and $Z=B(\{\mathrm{Vincent14},681\})$, using single keys for singleton
-selections. We are comparing Chalcedon, Ephesus (`431`) and a selection
-that pairs Vincent of Lérins with Constantinople III. Here U, F and N
-stand for union, fusion and number.
-Each comparison of nature readings applies to both phrasings.
+Can we isolate the distinctions two selections have in common?
+We compare Chalcedon ($X=B(451)$), Ephesus ($Y=B(431)$), and
+Vincent of Lérins together with Constantinople III
+($Z=B(\{\mathrm{Vincent14},681\})$). We use a single document key
+for a selection of one. For both *one nature* and *one incarnate
+nature*, U stands for union without fusion or division, F for
+fusion, and N for an exact count of one.
 
 | Selection | Nature comparisons separated | Other distinctions |
 | --- | --- | --- |
@@ -173,10 +182,15 @@ we recover only the suffering distinction from $Y$ and nothing
 from $Z$. In symbols, $Y\subsetneq X\subseteq Y\cup Z$, so
 $X\wedge(Y\vee Z)=X$, whereas $(X\wedge Y)\vee(X\wedge Z)=Y$.
 This failure of distributivity depends on which distinctions travel
-together. We can change that by keeping the same documents and
-recording less of each answer.
+together.
 
 ### Does keeping less evidence simplify the lattice?
+
+Each selection of documents distinguishes a set of pairs of readings.
+Those sets, ordered by inclusion, form the lattice. We count how
+many different sets we can obtain from the 22 documents when we
+record both affirmations and denials, then repeat the count with
+just one sign of evidence at a time.
 
 | Observation at each document | Realizable sets of distinctions | Pairs distinguished by all documents taken together |
 | --- | ---: | ---: |
@@ -193,36 +207,41 @@ ones.
 
 The middle row illustrates the same effect when we discard denials.
 With full verdicts, Alexandria (`362`) and Tertullian (`Tert25`) each
-distinguish both pairs of readings about hypostasis. Alexandria still
-distinguishes both on affirmations alone, whereas Tertullian now
-separates only the readings of “one hypostasis”. The denial of three
-essences disappears from our record, leaving us as little to report
-as we had for three persons. Across the collection only nine pairs
+distinguish essence from person in both *one hypostasis* and
+*three hypostases*. Alexandria affirms one essence and three persons,
+so both distinctions survive on affirmations alone. Our excerpt
+from Tertullian affirms one essence and so rules out three essences.
+Once we omit that denial, the record is silent about three essences
+and three persons alike. Only the readings of “one hypostasis”
+remain distinct for Tertullian.
+
+Across the collection only nine pairs
 remain distinguishable. The 30 sets realizable with affirmations
 alone are closed under intersection as well as union, so this
 lattice is distributive.
 
 Even with both signs, nine documents make no distinctions on these
-questions. Consider one of them, `Augustine5`. None of our seven
-phrases asks about the Spirit’s origin. Once we ask about it, we
-can see how much turns on the editor’s choice of excerpt.
+questions. Augustine’s account of the Spirit’s origin (`Augustine5`)
+is one of them. None of the seven phrases asks about that origin.
+Once we do, the editor’s choice of excerpt matters.
 
 ## A family of mappings for Augustine
 
-Augustine’s *unum principium* gives us one principle, a single
-source of the Holy Spirit. Does that tell us that the Spirit
-proceeds from the Son, that is, that the Son participates in the
-Spirit’s origin? The [case 13 study](../studies/13-procession.md#augustine5--augustine-de-trinitate)
+In *De Trinitate* V.14.15, Augustine’s *unum principium* gives us
+one principle, a single source of the Holy Spirit. Does that tell
+us that the Spirit proceeds from the Son, that is, that the Son
+participates in the Spirit’s origin? The [case 13 study](../studies/13-procession.md#augustine5--augustine-de-trinitate)
 distinguishes what the numeral supplies from what we learn by
 identifying the participants in context.
 
-An editor who confines the evidence to the count can rule out two
-principles while leaving the participants unnamed. An editor who
-also accepts the identification in the [source notes](../../sources/13-procession/README.md)
+Each *mapping* records the premises an editor takes the passage
+to warrant. An editor who confines the evidence to the count can
+rule out two principles while leaving the participants unnamed.
+An editor who also accepts the identification in the [source notes](../../sources/13-procession/README.md)
 takes Father and Son together as the origin. Only then can the rule
 `jointson` infer the Son’s participation. The comparison below uses
 the count alone in the first trial and the full set of premises
-recorded for Augustine in the second. In the formula, `word` again
+recorded for Augustine in the second. In the formula, `word`
 names the Son.
 
 ```python
@@ -259,16 +278,18 @@ verdicts. The reader decides which mappings to admit.
 
 Two editors can keep the same words and disagree about what they
 explain. In the [local paraphrase of *Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
-visitors hear several gods in “let us make” (Genesis 1:26).
-Rabbi Samlai counters their inference by pointing to the singular
-verb and possessive in 1:27. Yet “he created” would follow
-“I will make” just as naturally.
+visitors ask Rabbi Samlai whether “let us make” (Genesis 1:26)
+implies several gods. Samlai points to the singular verb and
+possessive in 1:27. We take that reply to answer the objection.
+It still leaves us wondering why God spoke in the plural, since
+“he created” would follow “I will make” just as naturally.
 
-After the visitors leave, Samlai tells his students how the formation
-of Adam and Eve differs from later births, in which the divine presence
-takes part alongside a man and a woman. The students’ precise question
-is uncertain. If they want to know why God used the plural, the three
-participants explain it **only if the proposal in 1:26 looks ahead
+After the visitors leave, Samlai’s students ask what he would
+tell them. He distinguishes the formation of Adam and Eve from
+later births, in which the divine presence takes part alongside
+a man and a woman. The students’ precise question is uncertain.
+If they want to know why God used the plural, the three participants
+explain it **only if the proposal in 1:26 looks ahead
 to descendants**. If God meant the first pair alone, Samlai has
 placed the three participants in the very births the proposal
 excludes. An explicit application of the verse to descendants would
@@ -276,7 +297,8 @@ favour the anticipatory reading.
 
 The [trial rules](../../casaubon/plurals.py) credit a citation of the
 singular verb with rebuttal and require both parts of the contrast for
-the explanation by generation. We apply them separately to each reply.
+the explanation by generation on the anticipatory reading. We score
+each reply separately, giving it a 1 for each task it performs.
 A zero means that the material fails to supply that answer under the
 chosen test. It says nothing about denial or the audience’s satisfaction.
 
@@ -296,8 +318,10 @@ reading. The same zero for the students must now yield zero for
 explanation on one reading and one on the other. No single procedure
 can recover both answers from that record.
 
-This gives a general test. Let $R(x)$ be the record we see for
-case $x$ and $E(x)$ the answer we want. One procedure $h$ can
+We can treat each row as a case, with the pair of rebuttal scores
+as our record and the pair of explanation scores as the answer we
+want. In general, let $R(x)$ be the record for case $x$ and $E(x)$
+the answer. One procedure $h$ can
 recover the answer from the record alone ($E=h\circ R$) exactly when
 
 $$
@@ -338,14 +362,20 @@ we rely on the linked local paraphrases. The editions were not consulted.
 
 ## A limit on the equivalence relation
 
-Whether Samlai’s replies **tie** on explanation depends on how
-we read the proposal. With three readings of a phrase, an editor’s
-choice can move a tie from one pair to another.
+Whether Rabbi Samlai’s two replies in *Genesis Rabbah* 8.9 tie
+as explanations of the plural depends on whom we take Genesis
+1:26 to include. A similar difficulty arises when we group readings
+of a phrase by the verdicts a document gives them. With the premises
+fixed, readings **tie** if their verdicts agree. Can we still form
+such groups if we count a tie whenever *some* choice of premises
+gives the same verdict?
 
-Consider *one nature* at Constantinople II. Keep anathema 10 intact
-and vary just one premise from anathemas 7–8. The exclamation mark
-in `!fusion` records a denial that does two jobs. It rules out
-fusion (F) and helps establish union without fusion or division (U).
+The three readings of *one nature* at Constantinople II let us see
+how a tie can move from one pair to another. We keep anathema 10
+intact and vary just one premise from anathemas 7–8. The exclamation
+mark in `!fusion` records a denial that does two jobs. It rules out
+fusion (F) and, with the affirmation of union and denial of division
+in anathemas 4–5, establishes union without fusion or division (U).
 The council’s count of two natures independently rules out an
 exact count of one (N).
 
@@ -361,19 +391,18 @@ incompatible decisions about the same premise.
 
 ### When do local ties combine?
 
-When we chose witnesses in advance, only the grants at Constantinople
-II were in doubt. Suppose the editor can vary the grants at several
-witnesses. To defeat our choice of witnesses for **one pair of
-claims**, the editor must make the claims tie at every selected
-witness under a single permitted reading of the collection. The
-verdicts can differ from one witness to the next. Can the editor
-make the decisions that produce those ties independently?
+Suppose that at each of several passages an editor can give **one
+pair of claims** the same verdict. Can we choose readings that
+produce all these ties at once? The verdicts can differ from one
+witness to the next. A collection distinguishes the claims under
+every permitted reading only if no such combination is allowed.
 
 Consider the claims that there is one principle of the Holy Spirit
-and that Father and Son together are the Spirit’s origin. Augustine
-gives us the count on either reading. To get a tie we must take
-the names from the surrounding argument and grant joint origin,
-so that both claims are SUPPORTED.
+and that Father and Son together are the Spirit’s origin. In
+*De Trinitate* V.14.15, Augustine’s *unum principium* gives us the
+count even if we leave the participants unnamed. To get a tie we
+must take the names from the surrounding argument and grant joint
+origin, so that both claims are SUPPORTED.
 
 The Latin creed known as the Quicumque names Father and Son but
 gives no count of principles. Here the tie requires the opposite
@@ -414,15 +443,16 @@ linked edition was checked.
 
 Why keep track of **which** witness affirms the mind? In the
 [triangle of shared conclusions](agreement-topology.md#when-one-triangle-replaces-another),
-Cyril and Chalcedon agree on the child’s human birth. Cyril and
-[Constantinople II, `553`](../../sources/06-one-nature/case.json)
-agree on the Word’s human suffering. Cyril identifies the suffering
-child with the Word, while the council gives us the crucifixion
-in Anathema 10.
-Chalcedon’s agreement with `553` (Anathemas 4–5) on the human mind
-closes the triangle. Its centre stays empty because none of these
-claims is common to all three witnesses.
-Pooling the premises would hide who supplies each side.
+Cyril and Chalcedon agree on the child’s human birth. Each shares
+a different conclusion with
+[Constantinople II, `553`](../../sources/06-one-nature/case.json).
+Cyril identifies the suffering child with the Word, while the
+council gives us the crucifixion in Anathema 10. Both thus affirm
+the Word’s human suffering. Chalcedon and the council (Anathemas
+4–5) affirm the human mind. These agreements form a loop with an
+empty centre because none of the three claims is common to all
+three witnesses. Pooling the premises would hide who supplies
+each side.
 
 Suppose both descriptions of the soul are in scope. Write 1 for
 granting the mind on that evidence and 0 for withholding it, keeping
@@ -433,11 +463,11 @@ both registered answers. Reversing them to 10 preserves the number
 of affirmations but loses Chalcedon’s agreement with `553`.
 
 Requiring the same decision at both passages is the editor’s step.
-It gives an instance of `Correlated` above and of the
+It gives an instance of correlated choices (`Correlated`) and of the
 [three-constraint test](theory.md#an-obstruction-that-every-pair-misses).
 Preserve Cyril’s answer, preserve Chalcedon’s answer, and equate the
 two choices. All three requirements together are impossible. Dropping
-each in turn admits 11, 00 and 01 respectively, proving minimality.
+each in turn admits 11, 00, and 01 respectively, proving minimality.
 If equality is fixed in advance, the two labelled demands alone
 are minimally incompatible.
 
@@ -464,9 +494,12 @@ that the editors disagreed about the wording we would need evidence
 that both included it and one declined its force. Still less can
 we infer from an omission that Cyril himself rejected the inference.
 
-In this trial R starts with no documents, grants or readings. The
-supposition supplies the disputed grant for Cyril alone. Discharging
-it before changing documents keeps the two answers independent.
+In this trial R starts with no documents, grants, or readings.
+The command `uses` selects a document, `?` asks a question, and
+`+` reports the current verdict before adding a premise. Between
+`push` and `pop`, R grants the mind for Cyril alone. Discharging
+that supposition before changing documents keeps the answers
+independent.
 
 ```dialogue
 R uses 431
@@ -479,10 +512,8 @@ R uses 451
 R ? mind(word)
 ```
 
-In this dialogue `?` asks a question and `+` adds a premise after
-reporting the current verdict. The addition therefore repeats OPEN
-before the next question returns SUPPORTED. The commands `push`
-and `pop` mark the beginning and end of the supposition.
+The addition therefore repeats OPEN before the next question
+returns SUPPORTED.
 Removing the supposition leaves just the two observations
 to be preserved, OPEN at `431` and SUPPORTED at `451`.
 
@@ -502,15 +533,17 @@ or certificate.
 
 ## Which local choices extend?
 
-With independent choices we can preserve both verdicts on the human
-mind, OPEN for Cyril and SUPPORTED for Chalcedon. This is the same
+If we decide independently whether a rational soul warrants a
+human mind, we can preserve both verdicts on Christ’s mind, OPEN
+for Cyril’s Second Letter and SUPPORTED for Chalcedon. This is the same
 step as in [`Independent.combine`](../../agda/Observations.agda).
 If the editor must grant the mind in both passages or in neither,
 we can still preserve **either** verdict on its own. How can we tell
 when a choice that works for one passage extends to the whole collection?
 
 In the [procession example](theory.md#an-obstruction-that-every-pair-misses)
-we keep just one count from each passage. The Quicumque names two
+we keep just one count from each passage about the Holy Spirit’s
+origin. The Latin creed known as the Quicumque names two
 contributors, Father and Son, while Augustine’s *unum principium*
 gives us one principle. These claims can stand together if two
 contributors can constitute one principle. Suppose instead that
@@ -518,8 +551,9 @@ an editor equates the counts, allowing one or two of each in the
 same respect. The editor’s table now has two rows, one of each
 or two of each.
 
-Picture three tables in a line, with Augustine at one end, the
-creed at the other and the editor’s table between them. To match
+Each passage supplies a table with a single row recording its
+count. The three tables form a line, with Augustine at one end,
+the creed at the other, and the editor’s table between them. To match
 Augustine’s count the editor can choose the row with one contributor.
 The row with two principles fits the creed’s two contributors.
 The passages themselves constrain different counts,
@@ -535,11 +569,12 @@ belongs to a complete reading?
 
 ### A criterion for every row
 
-We build the tables in two steps. First we keep the mappings that
-give the desired observation at each passage, such as a tie between
-two verdicts. Then we add tables for the editor’s conditions on
-which choices may coexist. We compare choices across tables while
-keeping the evidence for each verdict in its own passage.
+We want to know which choices at a single passage can form part
+of a reading of the whole collection. For each passage we make a
+table of the choices that give us the observation we want, such as
+a tie between two verdicts. Other tables record which combinations
+the editor permits. We compare choices across tables while keeping
+the evidence for each verdict in its own passage.
 
 Think of a tree as a network with exactly one path between any
 two points. Each point, or vertex $i$, of our finite nonempty
@@ -548,12 +583,13 @@ in its scope $X_i$. A row assigns a value to each of these variables
 and no others. A variable keeps its meaning and range of values
 wherever it recurs.
 
-In our line of three tables, the number of principles occurs at
-Augustine’s end and in the middle, and the number of contributors
-occurs in the middle and at the creed’s end. In a larger tree we
-likewise require every table on the path between two occurrences
-of a variable to mention it too. Otherwise a count could change
-along the way without any two neighbouring tables disagreeing.
+For example, Augustine counts principles of the Spirit’s procession
+and the creed called the Quicumque names contributors. If we put
+the editor’s table of permitted pairs of counts between the two
+passages, each count occurs in two neighbouring tables. In a larger
+tree we likewise require every table on the path between two
+occurrences of a variable to mention it too. Otherwise a count
+could change along the way without any two neighbours disagreeing.
 
 A complete assignment gives a value to every variable in the tree.
 To check it against a table, read just the columns of that table.
@@ -566,7 +602,10 @@ requires a row at the other end. A supporting row may itself lose
 support elsewhere, so we proceed in rounds. At both ends of every
 edge we discard rows that lacked support across that edge in the
 previous round. At most $\sum_i |R_i|$ rounds can delete rows.
-Write $S_i$ for the tables at stability.
+Once no more rows disappear, we write $S_i$ for the rows left at
+vertex $i$. To compare them with the complete assignments, we write
+$\pi_{X_i}(J)$ for the rows obtained by keeping only the columns
+$X_i$ of the join.
 
 **Projection theorem.** Suppose the vertices containing each variable
 form a connected subtree (running intersection). Then at every vertex
@@ -575,11 +614,9 @@ $$
 S_i = \pi_{X_i}(J).
 $$
 
-In other words, the rows left at each vertex are exactly those
-we would see there if we listed every assignment in the join and
-kept only the columns at that vertex. More generally, any agreeing
-choice of surviving rows on a nonempty connected subtree extends
-to the whole tree.
+Thus every surviving row belongs to a complete assignment.
+More generally, any agreeing choice of surviving rows on a
+nonempty connected subtree extends to the whole tree.
 
 **Proof.** A global assignment protects all its restrictions in every
 round because they support one another. Conversely, suppose we have
@@ -623,15 +660,16 @@ give $a=b=c$, contradicting $a\ne c$.
 
 ### Which choice would change the Latin comparison?
 
-In the Latin example we asked whether two contributors could count
-as one principle. Now we hold the evidence for the count fixed.
-When does the claim that there is one principle of the Spirit receive
-the same verdict as the claim that Father and Son together are the
-Spirit’s origin?
+Augustine counts one principle of the Holy Spirit’s procession.
+The Latin creed known as the Quicumque names Father and Son.
+We hold the evidence for the count fixed in each passage and vary
+whether we take Father and Son **together** as the Spirit’s origin.
+Can the claim of one principle and the claim of joint origin receive
+the same verdict in each passage?
 
-To recover a tie at each passage, we need to know whether the editor
-can grant **joint origin** in one and withhold it in the other.
-We record each decision as 1 for granting and 0 for withholding. The
+We write 1 for granting joint origin and 0 for withholding it.
+The letters $a$ and $q$ record these decisions for Augustine and
+the Quicumque respectively. The
 [catalog excerpts](../../sources/catalog.json#L221-L253) and
 [case notes](../../sources/13-procession/README.md) show why an
 editor might decide differently in the two passages. The linked
@@ -652,8 +690,9 @@ editions were not consulted.
   remains open.
 
 Only $a=1$ gives Augustine two SUPPORTED answers, and only $q=0$
-gives the creed two OPEN answers. Each end table therefore contains
-just the registered reading. The middle table records
+gives the creed two OPEN answers. To see whether we can have both
+ties at once, we put these two choices at the ends of a line of
+three tables. The middle table records
 [which combinations the editor permits](theory.md#when-a-convention-must-travel-between-texts).
 Each variable occurs in the middle and at its own end, so the
 projection theorem applies.
@@ -663,16 +702,19 @@ withhold it in both. This binds a decision about supplying names
 from context to a decision about how to read two explicit names.
 The middle table on $aq$ then allows only 00 and 11. The row
 11 fits Augustine but fails at the creed, while 00 fits the creed
-but fails at Augustine. The first round empties the middle table
-and the second empties the ends, leaving `{} — {} — {}`. Admitting
+but fails at Augustine. When we discard rows with no match in a
+neighbouring table, the first round empties the middle table and
+the second empties the ends, leaving `{} — {} — {}`. Admitting
 10 gives `{1} — {10} — {0}`. Whatever else the editor allows, 10
 is necessary and sufficient for simultaneous ties and is the only
 row that extends.
 
-In the earlier dispute over counts, the indispensable row allowed
-one principle with two contributors. Neither the equation of counts
-nor the uniform reading of joint origin belongs to the registered
-rules. We attribute neither convention to the authors.
+The earlier question about counts required us to allow two
+contributors to constitute one principle. Here we must allow
+the editor to grant joint origin in Augustine alone. Neither
+the equation of counts nor the uniform reading of joint origin
+belongs to the registered rules. We attribute neither convention
+to the authors.
 
 Even **without** requiring ties, uniformity affects whom we can
 cite for the Son’s participation. If we keep the creed’s distributive
@@ -681,7 +723,7 @@ Augustine too. His numeral alone cannot supply the premise for
 `jointson`. Allowing 10 restores that premise, while the creed
 supplies the Son’s participation directly either way.
 
-In this hypothetical exchange A starts without documents, grants
+In this hypothetical exchange A starts without documents, grants,
 or readings. We expect OPEN on procession from the Son until A
 grants joint origin, when [`jointson`](../../casaubon/corpus.py#L80)
 should give SUPPORTED. The replay gives both in order.
@@ -707,7 +749,7 @@ The [offline check](../../tests/test_structure_descent.py) compares
 the survivors with projections of the full join for all 256 binary
 table families on the path $a,aq,q$ and all 256 on a star with
 centre $a$ and leaves $a,a,b$, including empty tables. It also covers
-the failed triangle, all 16 policies on the two Latin choices and
+the failed triangle, all 16 policies on the two Latin choices, and
 both transcripts. The general projection theorem rests on the prose
 proof above. Agda covers the independent and correlated examples.
 
@@ -756,9 +798,10 @@ citation identifies neither Gregory’s exemplar nor a Latin source.
 
 ### What would make the two answers coincide?
 
-Keep two questions fixed, both outside the seven phrases. Is the
-Spirit created (`created(spirit)`)? Does the Spirit proceed from
-the Son (`proceeds(spirit,word)`)? A tie means only that the answers
+We put two questions to John 15:26 and Gregory’s reading of it.
+Both fall outside the seven phrases. Is the Holy Spirit created
+(`created(spirit)`)? Does the Spirit proceed from the Son
+(`proceeds(spirit,word)`)? A tie means only that the answers
 carry the same signs of evidence.
 
 The Gospel mapping consists solely of `proceeds(spirit,father)`.
@@ -767,7 +810,8 @@ We use it again for the relation Gregory cites, adding his conclusion
 separately. Gregory appears here as a reader of John in a trial
 mapping, with no separate registered document for this passage.
 
-Reading 0 leaves the relation unqualified. Reading 1 adds
+Reading 0 leaves procession from the Father unqualified. Reading 1
+makes the Father the sole source by adding
 `soleorigin(spirit,father)`, from which
 [`solenotson`](../../casaubon/corpus.py#L86-L87) derives a denial of
 the Son’s participation. Each cell gives creation first, then
@@ -783,24 +827,25 @@ questions. To get both ties we must switch columns, taking 0 in
 John for two OPEN answers and adding “alone” in Gregory (1) for
 two denials. If the citation must keep the force it has in John on
 the registered reading, procession from the Son stays OPEN even
-in Gregory.
-His denial of creaturehood survives intact.
+in Gregory. His denial of creaturehood survives intact.
 
 This is an instance of [`Correlated`](../../agda/Observations.agda).
-With separate variables $j,g$ the three requirements $j=0$, $j=g$,
-$g=1$ are minimally incompatible. Dropping each in turn admits 11,
-01 and 00 respectively. With equality fixed, the two passages alone
+With $j$ for the editor’s choice in John and $g$ for the choice
+in Gregory, the three requirements $j=0$, $j=g$, and $g=1$ are
+minimally incompatible. Dropping each in turn admits 11, 01,
+and 00 respectively. With equality fixed, the two passages alone
 form a minimal obstruction. Admitting just 01 repairs the policy,
 at the cost of allowing the surrounding argument to strengthen the
 quotation. Nothing in this test attributes that strengthening to Gregory.
 
 ### How far does the argument extend?
 
-The Latin and Greek comparisons differ in which sign carries the
-argument. In Augustine and the creed the count is fixed at each
-passage and choice 1 alone supplies **affirmation** of joint origin.
-In John and Gregory the evidence against creaturehood stays fixed
-and choice 1 alone supplies **denial** of the Son’s participation.
+Why does a uniform reading prevent simultaneous ties in both
+comparisons? In Augustine and the Quicumque the evidence for one
+principle stays fixed at each passage. Only the collective reading
+(1) supplies **affirmation** of joint origin. In John and Gregory
+the evidence against creaturehood stays fixed. Only the exclusive
+reading (1) supplies **denial** of the Son’s participation.
 A record of affirmations alone would preserve the Latin obstruction
 and erase the one in Gregory.
 
@@ -818,11 +863,13 @@ the fewest places where they must differ. Every minimal obstruction
 consists of one passage from each group. Such a pair defeats both
 choices, while a single group admits its own value throughout.
 
-Where we stop quoting Gregory determines which group he belongs
-to. Stop before his inference and we have two copies of the relation
-alone, so 00 works. At the other extreme, an editor might infer
-denial of creaturehood wherever procession from the Father occurs.
-Both passages would then yield the denial, so 11 works.
+In Gregory’s case we have to decide how much of his argument
+to include. If we stop before his inference, both passages say only
+that the Spirit proceeds from the Father. Neither rules out
+creaturehood. Leaving the source unqualified in both (00) then
+gives two ties. At the other extreme, an editor might infer denial
+of creaturehood wherever procession from the Father occurs. Both
+passages would then yield the denial, so 11 works.
 
 Licensing that inference only in Gregory reproduces the table
 exactly. Even his full closure cannot tell us whether the editor
@@ -832,10 +879,13 @@ throughout.
 
 ### Replaying the two ties
 
-In this hypothetical exchange R starts without documents, grants
-or chosen senses. The first supposition tests exclusivity in John.
-After discharge, R reuses the one relation to model the citation
-and adds Gregory’s conclusion. The four pairs of answers reproduce
+R asks whether the Spirit is created and whether the Spirit
+proceeds from the Son. In this hypothetical exchange R starts
+without documents, grants, or chosen senses. The first supposition
+tests whether the Father is the sole source in John 15:26.
+After discharge, R reuses the relation John reports to model
+Gregory’s citation and adds Gregory’s denial of creaturehood
+with `-`. The four pairs of answers reproduce
 the table in row order. OPEN concerns only the selected fragment
 and rules. A signed denial supplies evidence against a claim, distinct
 from a constructive proof that no derivation of the claim exists.
@@ -873,7 +923,7 @@ R ? proceeds(spirit,word)
 ```
 
 The [Python check](../../tests/test_grounds_assignment.py) covers
-both transcripts, all four local reading pairs and the four ways
+both transcripts, all four local reading pairs, and the four ways
 to accept the trial inference across two passages. Agda checks the
 abstract obstruction. These trials add no certified contexts.
 
@@ -883,10 +933,13 @@ python3.12 -B -m unittest tests.test_grounds_assignment
 
 ## Can Gregory stand alone?
 
-Suppose an editor will add “alone” in Gregory only if another
-passage bears the same exclusive reading. Requiring John himself
-to corroborate Gregory costs us one of the two ties. What if
-**either** John **or** a parallel confession will do?
+In *Oration* 31 §8, Gregory of Nazianzus quotes John 15:26 on
+the Spirit’s procession from the Father. Suppose an editor will
+add “alone” in Gregory only if another passage bears the same
+exclusive reading. Requiring John himself to corroborate Gregory
+costs us one of the two ties between the verdicts on creation
+and procession from the Son. What if **either** John **or** a
+parallel confession will do?
 
 The [tree argument](#a-criterion-for-every-row) began with local
 tables and asked which choices could coexist. Now we start with
@@ -914,9 +967,9 @@ between the witnesses matters even if a reader thinks that worship
 already implies as much. Only the local catalog and mappings were
 consulted for the creed and letter.
 
-Keep the two questions and the boundary of Gregory’s argument
-fixed. In the order John, creed, Gregory, write 1 for adding
-“alone” and 0 for leaving it out. Closing the full `381` fragment
+We keep Gregory’s inference that the Spirit is no creature. In the
+order John, creed, Gregory, we write 1 for adding “alone” and 0
+for leaving it out. Closing the full `381` fragment
 separately gives the same answers as John under both readings.
 Both need 0 for two OPEN answers. Gregory needs 1 because only
 a second denial can match his denial of creaturehood.
@@ -952,11 +1005,13 @@ to assign the letter’s premise to the creed.
 
 ### What survives restriction?
 
-Forgetting the creed in 011 leaves 01 on John and Gregory. A reader
-who demands fresh corroboration **within** that pair rejects 01
-even though the full reading was allowed. A test is *stable under
-restriction* if it never disqualifies part of a permitted reading
-this way.
+In the reading 011, the editor takes the Father to be the sole
+source in the creed and in Gregory but leaves John’s wording
+unqualified. The creed thus corroborates Gregory. Omitting it
+leaves 01 on John and Gregory. A reader who demands fresh
+corroboration **within** that pair rejects 01 even though the
+full reading was allowed. A test is *stable under restriction*
+if it never disqualifies part of a permitted reading this way.
 
 The reverse problem is to *lift* a pair to a full reading. Suppose
 John specifically must corroborate Gregory. A local test accepting
@@ -1025,10 +1080,11 @@ verdicts with bits.
 
 ### Checking the additional witness
 
-C begins with no documents, grants or readings. With the creed
-alone we expect two OPEN answers. Adding exclusivity should change
-only the second to OPPOSED by `solenotson`. The replay gives that
-sequence.
+C begins with no documents, grants, or readings and puts two
+questions to the creed of 381. Is the Spirit created? Does the
+Spirit proceed from the Son? We expect two OPEN answers. Making
+the Father the sole source should change only the second to
+OPPOSED by `solenotson`. The replay gives that sequence.
 
 ```dialogue
 C uses 381
@@ -1059,22 +1115,27 @@ python3.12 -B -m unittest tests.test_grounds_descent
 
 ## What wording would distinguish all three readings for Vincent?
 
-At Constantinople II we chose witnesses before learning which
-premise an editor might withhold. Now keep **one witness** and
-choose in advance what additional evidence would distinguish all
-three readings of “one nature”. Vincent of Lérins makes the choice
-difficult. The [Chalcedon study](../studies/05-chalcedon.md#ask-the-same-question-twice)
-finds that a denial of division would complete the weak union
-reading for `Vincent14`. Would that still suffice if we hesitated
-over *non confundendo*?
-
-Vincent uses the analogy of soul and flesh in *Commonitorium* XIV.
+Can **one witness** distinguish three readings of “one nature”
+whatever an editor decides about a disputed clause? The alternatives
+are union without fusion or division, fusion, and an exact count
+of one nature. The [Chalcedon study](../studies/05-chalcedon.md#ask-the-same-question-twice)
+considers Vincent of Lérins (`Vincent14`). In *Commonitorium* XIV
+he compares the union of divinity and humanity with that of soul
+and flesh.
 The [local excerpt](../../sources/catalog.json#L285-L301) credited to
 [The Latin Library](https://thelatinlibrary.com/vicentius.html) reads
 *uniendo se homini, non confundendo*. The catalog gloss gives “uniting
-himself to humanity, without confusion”. All four trial mappings take
-the first part to warrant `union`. They differ over two decisions
-that we allow the editor to make independently.
+himself to humanity, without confusion”.
+
+The study finds that a denial of division would complete the weak
+union reading if we already take *non confundendo* to exclude
+fusion. Would that addition still suffice if we hesitated over the
+force of Vincent’s words?
+
+We want to choose the additional evidence before we know how
+the editor will read the passage. All four trial mappings take
+*uniendo se homini* to warrant `union`. They differ over two
+decisions that we allow the editor to make independently.
 
 * Does “without confusion” warrant the technical denial `!fusion`?
   The [error-correction study](error-correction.md#what-does-one-latin-clause-contribute)
@@ -1086,15 +1147,18 @@ that we allow the editor to make independently.
 
 Keeping both grants gives the [registered mapping](../../sources/05-chalcedon/case.json#L28-L37).
 Of the two decisions, only the first affects the initial answers to
-“One nature”. In the order U (`united`), F (`fusion`) and N
-(`count(natures,one)`), retaining `!fusion` gives OPEN, OPPOSED, OPEN.
+“One nature”. We write U for union without fusion or division
+(`united`), F for fusion (`fusion`), and N for the count of one
+(`count(natures,one)`). In that order, retaining `!fusion` gives
+OPEN, OPPOSED, OPEN.
 Withholding it leaves all three OPEN. Neither sequence changes if
 we vary `!changed`. OPEN describes only this fragment under the
 current rules.
 
 ### What could an additional clause supply?
 
-Chalcedon lets us consider a count and four qualifications separately.
+What further evidence might we look for in Vincent? Chalcedon
+lets us consider a count and four qualifications separately.
 The five candidates are exactly the grants linked to
 [`chalcedon-natures`](../../sources/catalog.json#L156-L174) for `451`,
 Definition, final confession, four adverbs
@@ -1110,7 +1174,7 @@ only the local catalog and studies.
 | c | ἀτρέπτως | `!changed` |
 | s | ἀχωρίστως | `!separated` |
 
-Choose one set of additions that **all four editors** would accept.
+We seek one set of additions that **all four editors** would accept.
 A grant costs one place even if some editors already accept it.
 For them repetition leaves the verdict unchanged. We close each
 mapping separately without importing `451` or pooling the editors’
@@ -1133,14 +1197,16 @@ inclusion-minimal alternatives.
 
 ### Why are two grants necessary?
 
-The first and third rows have the same smallest addition, f, yet
-twice as many subsets distinguish U from F as distinguish F from N.
+A denial of fusion (f) is the smallest addition in both the first
+and third rows. Yet twice as many subsets distinguish union (U)
+from fusion (F) as distinguish fusion from a count of one nature (N).
 For U and F, everything turns on f. Without it, the editor who
 retains only `union` leaves both readings OPEN whatever else we
 offer. With it, F is OPPOSED while U is OPEN or SUPPORTED. All 16
 subsets containing f therefore succeed on this comparison.
 
-Of those 16 subsets, the eight that also include t fail on F and N.
+Of those 16 subsets, the eight that also include a count of two
+natures (t) fail on F and N.
 Under the registered mapping F is already OPPOSED, so adding t
 always brings N to the same verdict. Without t, N stays OPEN and
 f is both necessary and sufficient to separate F from N across
@@ -1150,9 +1216,10 @@ For U and N alone, t suffices because U never receives a denial
 here. Once we exclude t to keep F and N apart, however, N remains
 OPEN and we can distinguish U from it only by supporting U. The
 sole [rule for U](../../casaubon/corpus.py#L74-L75) requires `union`,
-`!fusion` and `!divided`. An editor starting with `union` alone
-therefore needs both f and d. Neither c nor s supplies either
-missing premise.
+`!fusion`, and `!divided`. An editor starting with `union` alone
+therefore needs both f and the denial of division (d). Neither
+the denial of change (c) nor the denial of separation (s) supplies
+either missing premise.
 
 All three differ **exactly when f and d are present and t is
 absent**. The two optional qualifications account for the four
@@ -1172,10 +1239,11 @@ make two readings equally opposed.
 ### Can the distinction disappear in one move?
 
 In this hypothetical [dialogue](../dialogues/README.md), T begins
-without documents, grants or readings and uses explicit formulas for
-the most cautious mapping. Even after T denies division, union in the
-weak sense remains OPEN. Only when T also denies fusion do all three
-verdicts differ. The comments record the answers observed in a fresh
+without documents, grants, or readings and adopts the most cautious
+reading of Vincent, granting only `union`. Even after T denies
+division, union without fusion or division (`united`) remains OPEN.
+Only when T also denies fusion do all three verdicts differ. The
+comments record the answers observed in a fresh
 `python3.12 -B dialogue.py` session.
 
 ```text
@@ -1192,8 +1260,9 @@ T ? count(natures,one)    # OPPOSED
 ```
 
 To see why that difference can disappear, we need only the questions
-about F and N. Deleting moves 1–3 and 5 leaves T asking both questions
-in a fresh session before and after granting the count.
+about fusion (F) and the count of one nature (N). Deleting moves
+1–3 and 5 leaves T asking both questions in a fresh session before
+and after granting the count of two.
 
 ```text
 T - fusion
@@ -1227,6 +1296,9 @@ python3.12 -B -m unittest tests.test_foundations_target
 ```
 
 ## Reproduction
+
+The following checks cover the selection of witnesses and the
+Agda proofs about observations.
 
 ```sh
 python3 -B -m unittest tests.test_observations
