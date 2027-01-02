@@ -4,12 +4,17 @@ The creed of 381 names the Father twice in a few words about the Spirit.
 The second time it names the Son alongside him. If we were making an
 index of the Spirit’s origins, should we enter both names?
 
-Even an accurate index of names can hide a parallel. A reader
-looking under the Father might miss a triad in which the last member
-takes its origin from the middle one. We’ll compare the creed with
-just such an imaginary triad, first indexing the two accounts by
-the relationship they share, then asking how far we can shorten
-the index and still find our way back to the right clause.
+The creed names the Father as the one from whom the Spirit proceeds.
+It names Father and Son together in speaking of worship. But even
+an accurate index of names can hide a parallel. A reader looking
+under the Father might miss an account in which the last member
+of a triad takes its origin from the middle one.
+
+We’ll compare the creed with just such an imaginary triad. Each
+gives the last member an immediate source, though the source differs.
+We’ll first see how to record that relationship without losing
+either answer. Then we’ll ask how far we can shorten the record
+and still find our way back to the clause a reader marked.
 
 [Studies and tools](../studies/README.md) · [Reproduction](#reproduce-the-fourth-witness) · [Verification and scope](#verification-and-scope)
 
@@ -21,9 +26,8 @@ The local catalog attributes this passage to the creed of Constantinople I
 > τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον, τὸ σὺν πατρὶ καὶ υἱῷ συμπροσκυνούμενον
 
 The catalog’s editorial gloss reads “Who proceeds from the Father, who is worshipped
-together with Father and Son.” The Son appears beside the Father
-in worship. For procession we enter the Father, following the
-[mapping of the Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18),
+together with Father and Son.” For procession we enter the Father,
+following the [mapping of the Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18),
 which grants `proceeds(spirit,father)`.
 
 Does a single entry imply a sole source? Reading “from the Father” as
@@ -37,7 +41,8 @@ Son clause gives us `begotten(word,father)`, where `word` names the
 Son. Both entries put the recipient first, as in the
 [Nicene dialogue](../../sources/01-nicaea/README.md). We draw arrows
 from source to recipient. Counting generation and procession alike
-as immediate links of origin gives us a **fork**.
+as immediate links of origin gives us a **fork** from the Father
+to the Son and the Spirit.
 
 Our imaginary **chain** runs from source through articulation to
 enactment. We pair enactment with the Spirit to compare their
@@ -54,11 +59,14 @@ both links in the creed, is ours.
 
 ## Who can fill the blank?
 
-Read $E(x,c)$ as “___ points directly to $c$.” A **witness** is a value
-that fills the blank truthfully. The fork offers $a$ (the Father), the
-chain $b$ (articulation). Keeping only shared named arrows leaves
-$a\to b$ and loses the fact that each diagram gives $c$ a source.
-Pooling the arrows gives $c$ two named sources. Neither diagram does that.
+In $E(x,c)$ the letter $x$ marks a blank in “___ points directly to $c$.”
+A **witness** is a value that fills the blank truthfully. The fork
+offers $a$ (the Father), the chain $b$ (articulation). Keeping only
+shared named arrows leaves $a\to b$ and loses the fact that each
+diagram gives $c$ a source. Pooling the arrows gives $c$ two named
+sources. Neither diagram does that. The absence of an arrow from
+the Son to the Spirit in our fork supplies no signed denial in
+the dialogue.
 
 We can keep both answers by pairing each vertex of the fork with
 each vertex of the chain, in that order. In this **product** each
@@ -66,35 +74,39 @@ name $i$ stands for $(i,i)$. In particular, $c$ stands for $(c,c)$,
 the Spirit paired with enactment. An arrow must work in both
 coordinates, so only $w=(a,b)$ points to $(c,c)$. This fourth vertex
 alongside the three named pairs records both answers without adding
-a person to the creed. A missing arrow in the fork carries no signed
-denial in the dialogue.
+a person to the creed.
 
-How small can we make the index? A **retraction** folds vertices
+Now suppose a reader marks the Spirit’s procession as a parallel to
+the chain’s **first** step. Can we shorten the index and still tell
+which clause to cite? This time we know the source and want the
+recipient. The question “Where does $a$ point?” has only one answer
+in the chain, articulation. In the creed we could cite either the
+generation of the Son or the procession of the Spirit.
+
+To shorten the index we use a **retraction**. It folds vertices
 together, sending arrows to arrows while fixing the names and every
-vertex we keep. A smallest such substructure of a finite model is a
-**core**. To see what a fold can cost, count the ways to fill each
-blank, allowing a named value. The second row asks “Where does $a$ point?”
+vertex we keep. A smallest substructure we can obtain this way from
+a finite model is a **core**. The table counts the ways to fill each
+blank, allowing named values.
 
 | Required fact | Fork | Chain | Product | Core |
 | --- | --- | --- | --- | --- |
 | `E(x,c)` | 1 | 1 | 1 | 1 |
 | `E(a,y)` | 2 | 1 | 2 | 1 |
 
-Suppose a reader marks a clause of the creed as a parallel to
-the chain’s first step. That step always leads to articulation,
-but the second row shows why we need to know what the reader
-marked. The two targets of $(a,a)$ in the product are $(b,b)$
-for the generation of the Son and $(c,b)$ for the procession
-of the Spirit.
+Only the count of recipients falls when we pass from the product
+to the core. The two targets of $(a,a)$ in the product are $(b,b)$
+for generation and $(c,b)$ for procession. Our reader marked $(c,b)$.
+Why doesn’t keeping the Spirit’s name protect that choice?
 
-Why doesn’t keeping the Spirit’s name protect the second answer?
 The name $c$ fixes $(c,c)$, the Spirit paired with enactment.
 The only arrow involving $(c,b)$ comes from $(a,a)$, which already
 points to $(b,b)$. We can therefore fold $(c,b)$ onto $(b,b)$.
 **A recipient survives, but the reader’s choice can disappear.**
-If we carry the reader’s mark along with the fold, it points to
-the Son in either case. The product keeps both possibilities distinct.
-To tell which one the reader chose, we need the original mark as well.
+Following the mark through the fold would send us to the Son clause
+even though the reader marked the Spirit clause. The product keeps
+the alternatives distinct. To tell which one the reader chose, we
+need the original mark as well.
 
 [Named.four and unnamed](../../agda/Comparisons.agda#L145-L163)
 certify the core and exclude every named predecessor of $c$ in it.
@@ -106,11 +118,12 @@ even for the identity map on the product.
 
 ## Reproduce the fourth witness
 
+The two queries below use `381` alone to check whether the evidence
+for procession from the Father also establishes exclusivity.
+
 Run the examples from the [repository root](../../README.md) with
 Python 3.10 or newer and the standard library. Replace `python3.12`
-or `python3` with the name of your interpreter as needed. Both
-queries use `381` alone so we can see whether the same evidence
-establishes procession and exclusivity.
+or `python3` with the name of your interpreter as needed.
 
 ```sh
 python3.12 -B -m casaubon source 381 'proceeds(spirit,father)'
@@ -122,9 +135,10 @@ The second prints `OPEN`. Its `BLOCKED` line explains that `jointnotsole`
 could establish a denial of exclusivity given a premise of joint origin,
 which the clause lacks.
 
-To check the comparison, use `explore`. It starts with the fork and
-chain defined in the program. Changing a source query leaves those
-diagrams untouched.
+Once we have drawn the arrows, how many pairs do we need to keep?
+The command `explore` computes a core for each of five comparisons.
+It uses diagrams defined in the program, so changing a source query
+leaves the diagrams untouched.
 
 ```sh
 python3 -m casaubon explore
@@ -146,12 +160,14 @@ enactment.
 | Nonempty path, inward fork control | None | Yes | 9 | Full product |
 
 The first two runs differ only in whether the names must stay fixed.
-Releasing all three lets one arrow stand for both. The last three
-runs instead require certain vertices to stay apart.
+The last three leave the names free but require pairs that differ
+in both positions to stay apart.
 
-To reproduce the [counts of sources and recipients](#who-can-fill-the-blank)
-with names fixed, count arrows into $c$ and out of $a$. The final
-assertion checks where the fold sent $(c,b)$.
+The printed core shows which arrows remain. To follow the reader’s
+mark we also need the map `retract` returned by `core(p)`. The example
+reproduces the [counts of sources and recipients](#who-can-fill-the-blank)
+by counting arrows into $c$ and out of $a$ with names fixed. The
+final assertion checks that the fold sent $(c,b)$ to $(b,b)$.
 
 ```python
 from casaubon.explore import CHAIN, FORK, core, graph, product
@@ -188,18 +204,25 @@ Each row shows how to keep one recipient for its source.
 | $(a,a)$ | $(b,b)$ and $(c,b)$ | $(c,b)\mapsto(b,b)$ |
 | $(a,b)$ | $(b,c)$ and $(c,c)$ | $(b,c)\mapsto(c,c)$ |
 
-The other endpoints stay fixed. The three unused vertices can go to any retained vertex. This gives a retraction onto $a\to b$ and $w\to c$.
+The other endpoints stay fixed. The three unused vertices can go
+to any retained vertex. This gives a retraction onto $a\to b$ and
+$w\to c$.
 
-**Why four are necessary.** We want exactly the shared patterns.
-Merging two names would add an equality
+**Why four are necessary.** Merging two names would add an equality
 absent from both inputs. Yet $\exists x\,E(x,c)$ (“someone points to
 $c$”) must hold, and each named answer adds an arrow missing from
-at least one input. The witness must therefore be a fourth vertex. Any map of
-this core to itself preserving names and arrows must fix $w$, the
-sole predecessor of $c$. Reading off its coordinates (projecting)
-gives a different named vertex on each side.
+at least one input. To record exactly the shared patterns we need
+a fourth vertex.
+
+Any map of this core to itself preserving names and arrows must
+fix $c$ and hence $w$, its only predecessor. Projecting $w$ back
+to the diagrams gives $a$ in the fork and $b$ in the chain.
 
 ## Which logic does the comparison preserve?
+
+So far each question about an arrow has had one blank. If we ask
+for several arrows at once, can we still trust the shorter index
+to tell us whether both diagrams have an answer?
 
 A finite **pattern** $Q$ asks us to satisfy a list of facts and
 equalities, giving the same answer wherever a blank recurs. Asking
@@ -215,60 +238,77 @@ while respecting sorts, names, and facts.
 
 ### The product remembers assignments
 
-Write $\operatorname{Hom}(Q,A)$ for all solutions in $A$. The product
-$A\times B$ pairs values of like sort and corresponding constants.
-A fact holds exactly when both entries give facts. Thus every prescribed
-pair of solutions has exactly one joint assignment.
+Suppose $f$ and $g$ solve $Q$ in models $A$ and $B$ of the same
+signature. The product $A\times B$ pairs values of like sort and
+corresponding constants. A fact holds exactly when both entries
+give facts, so $x\mapsto(f(x),g(x))$ solves $Q$ in the product.
+Writing $\operatorname{Hom}(Q,A)$ for all solutions in $A$, we get
 
 $$
 \operatorname{Hom}(Q,A\times B)
 \cong \operatorname{Hom}(Q,A)\times\operatorname{Hom}(Q,B).
 $$
 
-Read off the two entries to go from left to right. Going back, pair
-the answers as $x\mapsto(f(x),g(x))$. This is the product’s universal
-mapping property. [Patterns.agda](../../agda/Patterns.agda) proves the
+Reading off the two entries recovers the chosen solutions. Pairing
+them again restores every value of the original assignment. This
+is the product’s universal mapping property.
+[Patterns.agda](../../agda/Patterns.agda) proves the
 [projection laws and uniqueness](../../agda/Patterns.agda#L80-L93)
 by comparing values at each element, regardless of how preservation
 of facts was proved.
 
 ### The core remembers existence
 
-Folding a solution into the core $K$ of the finite product still
-satisfies the list. Conversely, every solution in $K$ already works
-in the product. Reading $Q\to K$ as “there is a solution in $K$,” we get
+A fold can change those choices, as it did for the reader who marked
+procession. But if we apply the same fold at every blank, repeated
+values stay equal and every fact still holds. So a solution in the
+finite product gives a solution in its core $K$. Conversely, every
+solution in $K$ already works in the product. Reading $Q\to K$ as
+“there is a solution in $K$,” we get
 
 $$
 Q\to K \quad\Longleftrightarrow\quad (Q\to A)\ \land\ (Q\to B),
 $$
 
-which tells us whether a solution exists. To recover the individual
-solutions and their multiplicities, keep the product.
+so the core answers the question of existence for the whole list.
+To recover the individual solutions and their multiplicities, we
+need the product.
 
-[explore.py](../../casaubon/explore.py) looks for folds that shrink
-the model and have no further effect when repeated (proper idempotent
-endomorphisms). It fixes names, prunes partial assignments that lose
-a fact and composes successive folds. This single-sort core search
-can take exponential time. The Agda product allows many sorts.
+How does the program know when to stop folding?
+[explore.py](../../casaubon/explore.py) looks for maps of the model
+to itself that preserve its structure, merge vertices, and have
+no further effect when repeated (proper idempotent endomorphisms).
+It fixes names, prunes partial assignments that lose a fact, and
+composes successive folds. This single-sort core search can take
+exponential time. The Agda product allows many sorts.
 
-Why does that search suffice? On a finite model, repeating a
-noninjective map to itself that preserves structure eventually puts
-every vertex on a cycle. A sufficiently large common multiple of the cycle
-lengths fixes every cycle point, giving a proper retraction. Thus
-every endomorphism of a finite core is injective and hence reversible
-(an automorphism). Between two such cores with maps both ways, both
-composites are reversible, so the maps are isomorphisms. This gives
-uniqueness up to isomorphism.
+Why look only for idempotent maps? Once an endomorphism merges
+two vertices, every positive power merges them too. On a finite
+model every vertex eventually reaches a cycle. A sufficiently large
+common multiple of the cycle lengths sends every vertex onto a cycle
+and fixes every cycle point, giving a proper retraction.
+
+Thus every endomorphism of a finite core is injective and hence
+a permutation. Its inverse is a power of the same map, so it too
+preserves the structure. Between two such cores with maps both
+ways, both composites are therefore reversible (automorphisms).
+For maps $f$ and $g$ in opposite directions, $(gf)^{-1}g$ is a
+left inverse of $f$ and $g(fg)^{-1}$ a right inverse. Thus $f$ is
+an isomorphism, giving uniqueness up to isomorphism.
 
 ## Python reference
 
 ### Identify vertices
 
-Use distinct hashable vertices. As with Python dictionary keys, two references
-denote the same vertex when `x is y or x == y`. This applies to names, facts,
-path joins and fixed points of a retraction. For example, if `v = float("nan")`,
-reuse `v` wherever that vertex occurs. A fresh `float("nan")` is a distinct
-vertex. The map sending `v` to itself fixes it even though `v == v` is false.
+A fold fixes each vertex it keeps. How does Python recognize that
+vertex when it occurs again in a name or an arrow?
+
+Use distinct hashable vertices. As with Python dictionary keys, two
+references denote the same vertex when `x is y or x == y`. This applies
+to names, facts, path joins, and fixed points of a retraction. For
+example, if `v = float("nan")`, reuse `v` wherever that vertex occurs.
+A fresh `float("nan")` is a distinct vertex. The map sending `v` to
+itself fixes it even though `v == v` is false.
 
 ### Declare the arity of an empty table
 
@@ -282,6 +322,11 @@ model vertices. All rows must match the declared or inferred length.
 Declared arities must be nonnegative integers (booleans are rejected).
 The optional `names` dictionary maps constants to vertices.
 
+In the example below, `E` has no arrows in `a`, while `Ready` has
+no rows in `b`. The assertions check that the product and its core
+still distinguish a two-place relation from a zero-place one even
+when both tables are empty.
+
 ```python
 from casaubon.explore import Model, core, product
 
@@ -293,36 +338,70 @@ assert p.arities == k.arities == {"E": 2, "Ready": 0}
 assert k.relations == {"E": set(), "Ready": set()}
 ```
 
-The nullary relation `Ready` is true in `a` and false in `b`, so it is false in the product. Its arity stays zero. An undeclared empty table has **unknown** arity and its key is absent from `model.arities`. Products require matching relation and constant names. They retain the known arity from either factor and raise `ValueError` if two known arities disagree, even on empty tables. Two unknowns stay unknown. Declare every empty table when you need a fully specified signature.
+The only possible row of the nullary relation `Ready` is the empty
+tuple `()`. Its presence makes `Ready` true in `a`. The row is absent
+in `b`, so `Ready` is false in the product. Its arity stays zero.
+
+An undeclared empty table has **unknown** arity and its key is
+absent from `model.arities`. Products require matching relation and
+constant names. They retain the known arity from either factor and
+raise `ValueError` if two known arities disagree, even on empty
+tables. Two unknowns stay unknown. Declare every empty table when
+you need a fully specified signature.
 
 ## A disjunction breaks the construction
 
-Could our index say that the source of $c$ is **either** $a$ **or**
-$b$? Both diagrams satisfy $E(a,c)\lor E(b,c)$. But any ordinary model
-that says yes must pick at least one of the two named arrows. Whichever
-it includes, it gains a fact missing from one diagram. Even for these
-three sentences no such model records exactly the common truths.
+The fourth witness lets us say that $c$ has a source without
+naming one. Could our index also say that the source of $c$ is
+**either** $a$ **or** $b$? Both diagrams satisfy $E(a,c)\lor E(b,c)$.
+But any ordinary model that says yes must include at least one of
+the two named arrows. Whichever it includes, it gains a fact missing
+from one diagram. Even for the two individual claims and their
+disjunction, no such model records exactly the common truths.
 
 We can still track who says what. The **support** of $\varphi$ is
 the set of inputs where it holds. “And” intersects supports, while
 “or” takes their union. Here each arrow has one supporter and together
-they cover both diagrams. This records a change of standpoint without
-assuming a rule for gluing local observations.
+they cover both diagrams. We can see where the witness changes
+without assuming a rule for gluing local observations.
 
 ## Change one assumption at a time
 
-Without names or apartness, read the fork coordinate and fold its
-leaves together. The surviving arrow embeds back into the product
-as $(a,a)\to(b,b)$. It cannot shrink further since neither input has a loop.
+How much of the four-vertex count depends on the names we chose?
+Without names or apartness, we can project onto the fork and fold
+its leaves together. The surviving arrow embeds back into the
+product as $(a,a)\to(b,b)$. It cannot shrink further since neither
+input has a loop.
 
-The six alignments at the end of `explore` use `named=True`.
-Matching the fork’s root to the start, middle or end of the chain
-(`abc`, `bac`, `cab`) gives sizes four, three and four respectively.
-Exchanging the leaves repeats each result. The two fours hide a
-difference. At the start we need two arrows, at the end one arrow
-beside two isolated names. In the middle one named vertex is isolated.
+We can also keep all three names and vary which positions they
+pair. The six alignments at the end of `explore` use `named=True`.
+Each string lists the chain positions matched to fork positions
+$a$, $b$, and $c$, in order. Matching the fork’s root to the start,
+middle, or end of the chain (`abc`, `bac`, `cab`) gives sizes four,
+three, and four respectively. Exchanging the leaves repeats each
+result.
 
-With `apart=True`, each input carries the positive relation $\operatorname{Apart}(x,y)$ for distinct $x,y$. Two pairs in the product are apart exactly when they differ in **both** coordinates. For example, $(a,a)$ and $(a,b)$ are distinct pairs, but their first projections agree. Ordinary inequality of pairs would fail preservation by that projection.
+The two fours hide a difference. Matching the root to the start
+requires two arrows. Matching it to the end isolates $(a,c)$, since
+the root has no incoming arrow and the end has no outgoing arrow.
+Pairing a leaf with the start reverses the difficulty. The leaf
+has no outgoing arrow and the start has no incoming arrow. We must
+keep both isolated names alongside one arrow. In the middle
+alignment only the leaf paired with the start is isolated.
+
+Instead of fixing names, we might want to keep two positions
+distinct whenever both diagrams distinguish them. With `apart=True`,
+each input carries the positive relation $\operatorname{Apart}(x,y)$
+for distinct $x,y$. Two pairs in the product are apart exactly when
+they differ in **both** coordinates. For example, $(a,a)$ and $(a,b)$
+are distinct pairs, but their first projections agree. That projection
+would fail to preserve ordinary inequality of pairs.
+
+With apartness fixed and names free, we can compare immediate
+arrows with reachability by nonempty paths. Does allowing paths
+always shrink the core? The control replaces the chain with the
+inward fork $a\to c\leftarrow b$. The last two assertions test
+whether it matters when we count paths.
 
 ```python
 from casaubon.explore import CHAIN, FORK, INWARD, closure, core, graph, product
@@ -345,19 +424,53 @@ assert edge not in closure(direct.relations["E"])
 The first assertion checks the last three sizes in the output.
 The next two show why **order matters**. With `reach=True` we count
 nonempty paths before pairing arrows, so the fork’s one step from
-$a$ to $c$ can match two in the chain. Closing the product afterwards
-requires walks of equal length, and the fork has no two-step walk.
-The control replaces the chain with the inward fork $a\to c\leftarrow b$.
+$a$ to $c$ can match two in the chain. In the product each step
+uses one arrow from each diagram. Closing the product afterwards
+therefore requires walks of equal length, and the fork has no
+two-step walk.
 
 ### Why nine becomes three
 
-**Proposition.** Let $A,B$ be directed graphs with $n\ge 2$ vertices each, at least one edge each, no constants and full apartness. The product core has size $n$ if a bijective edge-preserving map exists in either direction. Otherwise it has size $n^2$.
+Why does adding one arrow to the chain let us discard six vertices?
+The new arrow lets us match the fork’s two branches to two arrows
+from the same source. With apartness and no names, the following
+criterion explains why that match suffices.
 
-**Proof.** Each output coordinate of an endomorphism colors the $n\times n$ board with $n$ available colors. Cells in different rows and different columns must have different colors. A color class lies in a single row or column. Indeed, if two cells of a color occupy different columns, they share a row, and every other cell of that color must lie in that row. Each class has at most $n$ cells. Counting forces all classes to be full lines, and disjointness forces the lines to be parallel.
+**Proposition.** Let $A,B$ be directed graphs with $n\ge 2$ vertices
+each, at least one edge each, no constants, and full apartness. The
+product core has size $n$ if a bijective edge-preserving map exists
+in either direction. Otherwise it has size $n^2$.
 
-Each output coordinate is therefore a permuted projection. When the coordinates use different axes, the endomorphism is bijective. When they use the same axis, one coordinate gives a bijective edge-preserving map between the factors. Preservation follows by pairing any edge of that axis with a fixed edge of the other graph.
+**Proof.** We arrange the pairs on an $n\times n$ board with a row
+for each vertex of $A$ and a column for each vertex of $B$. We’ll
+use apartness to determine how a map can move the cells, then use
+the edges to decide whether it can merge any of them.
 
-Conversely, given such a map $f\colon A\to B$, a retraction onto its graph is given by $(x,y)\mapsto(x,f(x))$. All distinct vertices of this graph are apart, so it is already a core. The other direction is symmetric. $\square$
+For an endomorphism of the product, each output coordinate colors
+the board with $n$ available colors. Cells in different rows and
+different columns must have different colors. A color class lies in
+a single row or column. Indeed, if two cells of a color occupy
+different columns, they share a row, and every other cell of that
+color must lie in that row. Each class has at most $n$ cells. To
+cover $n^2$ cells we need $n$ full lines. They must be parallel
+because a row and a column intersect.
+
+Each output coordinate is therefore a permuted projection. When
+the coordinates use different axes, the endomorphism is bijective.
+When both use the row, the second coordinate gives a bijection
+from $A$ to $B$. Pairing any edge of $A$ with a fixed edge of $B$
+gives a product edge, so its image in the second coordinate is an
+edge of $B$. When both use the column, the same argument gives an
+edge-preserving bijection from $B$ to $A$. Without either bijection
+no fold can shrink the board.
+
+Conversely, given such a map $f\colon A\to B$, we can retract the
+product onto the graph of $f$ by $(x,y)\mapsto(x,f(x))$. This fixes
+each pair on the graph and preserves edges because $f$ does. Apart
+pairs have different first entries, so injectivity of $f$ keeps
+their images apart. All distinct vertices of the graph are apart,
+so none of its $n$ vertices can merge. The other direction is
+symmetric. $\square$
 
 The immediate chain has no branching vertex and the fork has no
 two-step walk, ruling out both bijections. After path closure the
@@ -368,12 +481,15 @@ why the control stays at nine.
 
 ## What did we forget about the source?
 
-The fourth witness answered a question about arrows. Could a fourth
-person enter the account as easily? In [Trinity.agda](../../agda/Trinity.agda)
-a weak system assigns each person in $P$ a divine essence in $O$
-by a map $\epsilon\colon P\to O$. The *fibre* over $o$ collects each
-person together with evidence that their essence is $o$. This pairing
-is called a dependent sum.
+The fourth vertex pairs two answers to a question about origin.
+Our arrows say nothing about essence. What would rule out a fourth
+**person** sharing the divine essence?
+
+In [Trinity.agda](../../agda/Trinity.agda) a weak system assigns
+each person in $P$ a divine essence in $O$ by a map
+$\epsilon\colon P\to O$. The *fibre* over $o$ collects each
+person together with evidence that their essence is $o$. This
+pairing is called a dependent sum.
 
 $$
 \operatorname{Person}(o)=\sum_{p:P}(\epsilon(p)=o).
@@ -381,24 +497,31 @@ $$
 
 Naming three members of one fibre leaves room for a fourth. A closed
 profile requires every essence to equal the Father’s ($O$ is contractible)
-and gives inverse maps between $P$ and the three positions Father, Son
-and Spirit. Going from a person to a position and back shows that the
-names cover everyone. Going the other way shows that the names are
-distinct. A separate predicate requires each person to be eternal.
+and gives inverse maps between $P$ and the three positions Father,
+Son, and Spirit. Going from a person to a position and back shows
+that the names cover everyone. Going the other way shows that the
+names are distinct. A separate predicate requires each person to
+be eternal.
 
-A weak system can even identify Father and Son. Any name-preserving
-map would carry that equality into its target, so there is no such
-map to a profile that separates them. This is the obstruction `noUnit`.
-It rules out a left adjoint to the inclusion of separated profiles
-in this weak category, since its unit would supply precisely that map.
+Without the distinctness condition a weak system can even identify
+Father and Son. Any name-preserving map would carry that equality
+into its target, so this system admits no such map to a profile
+that separates them. This is the obstruction `noUnit`. It rules out
+a left adjoint to the inclusion of separated profiles in this weak
+category, since its unit would supply precisely that map.
 
 ### A source can have two participant positions
 
-The closed profiles distinguish generation, procession and making.
+Even if we fix the three persons, how many of them can take part
+in a single principle of procession? Florence speaks of Father and
+Son together as one principle. We can record both participants
+while counting the source once.
+
+The closed profiles distinguish generation, procession, and making.
 For persons $F,S,H$ (Father, Son, Spirit), a source in
 $D(P)=P+(P\times P)$ can be single $s(x)$ or joint $j(x,y)$.
 The latter is one expression with two ordered places. Each profile
-admits exactly the facts in its row.
+admits exactly the facts of origin in its row.
 
 | Profile | Generation | Procession |
 | --- | --- | --- |
@@ -406,16 +529,17 @@ admits exactly the facts in its row.
 | `jointPrinciple` | $\operatorname{Gen}(s(F),S)$ | $\operatorname{Proc}(j(F,S),H)$ |
 
 Both profiles exclude making the Son. Only the source of procession
-changes. The joint expression draws on Florence’s language of a single
-principle. Closing the tables goes beyond the reading of `381` in the
-[Florence dialogue](../../sources/09-florence/README.md), where exclusivity
-remains open.
+changes. Treating either row as exhaustive goes beyond the reading
+of `381` in the [Florence dialogue](../../sources/09-florence/README.md),
+where exclusivity remains open.
 
 #### Reproduce the profile check
 
-Agda checks whether a proof fits the claim written above it. To check
-the `sole` row against its own model, put this in a fresh `agda/Trial.agda`
-and run `(cd agda && agda --no-libraries Trial.agda)` from the repository root.
+Agda checks whether a proof fits the claim written above it.
+Will the same proof work if we change only the model? First check
+the `sole` row against its own model. Put this in a fresh
+`agda/Trial.agda` and run `(cd agda && agda --no-libraries Trial.agda)`
+from the repository root.
 
 ```agda
 {-# OPTIONS --safe --without-K #-}
@@ -434,46 +558,72 @@ model uses a joint one.
 
 #### A mixed witness
 
-We can still ask whether **some** source fills the blank in both
-procession tables. Give persons and sources separate sorts and use
-relations to record how each source is constructed. As with the fork
-and chain, we get exactly one pair of answers.
+The two rows disagree about who takes part in procession. Do they
+still agree that the Spirit has **some** source? As with the fork
+and chain, we can pair the answers. We give persons and sources
+separate sorts and use relations to record how each source is
+constructed. Each row supplies just one source for the Spirit, so
+the product gives us exactly one pair.
 
 $$
 u=(s(F),j(F,S))\in D(P)\times D(P).
 $$
 
 Could we first pair the people and then construct a source? A single
-source would project to two single sources, a joint one to two joint
-sources. Since $u$ has one of each, it lies outside the image of
+source would project to two single sources and a joint one to two
+joint sources. Since $u$ has one of each, it lies outside the image of
 $D(P\times P)\to D(P)\times D(P)$. Even adding people in a third system
 cannot yield one expression mapping to both tables by maps that
 preserve constructors. The relational comparison allows the mixed
-witness. The proofs are `common`, `noUniform` and `noCommonSource` in
+witness because it need not classify every pair as single or joint.
+The proofs are `common`, `noUniform`, and `noCommonSource` in
 [Origins.agda](../../agda/Origins.agda).
 
 ### What belongs over the Son
 
-The incarnational record fixes one subject and tags wills and operations
-by nature. For distinct natures $d,h$, the first entries distinguish
-$(d,u)$ from $(h,v)$. A map from this dependent sum to the bearers can
-keep them distinct (the identity) or merge them (a constant map to a
-singleton). [Independence.agda](../../agda/Independence.agda) varies
-the two maps independently. The [dialogue on wills](../../sources/07-wills/README.md)
-shows why a count of natural faculties can leave the personal count open.
+In the procession tables we distinguished the number of sources
+from the number of participants. When we turn to the Son’s will,
+we need to say whether we are counting faculties by nature or
+attributing a will to the person who acts.
+
+The incarnational record fixes the Son as the one subject. It tags
+each will and operation with its nature, divine $d$ or human $h$.
+The first entries of $(d,u)$ and $(h,v)$ distinguish the two
+occurrences because the natures differ. For each kind of faculty
+we can map this dependent sum to a set of bearers. The identity keeps the
+two occurrences distinct, while a constant map to a singleton
+merges them. [Independence.agda](../../agda/Independence.agda)
+varies the maps for wills and operations independently.
+
+Which counts do the sources warrant? The two readers in the
+[dialogue on wills](../../sources/07-wills/README.md) begin with
+the *Exposition of faith* of Constantinople III (680–681). The
+council counts two natural wills in Christ. Under the rules of
+the dialogue, the selected clauses leave the personal count open.
+The second reader adds the Anglican–Oriental Orthodox Agreed
+Statement on Christology (Cairo revision, 2014). Its §8 attributes
+one personal will to Christ while retaining both natural wills.
 
 ## Does the fourth witness yield a fourfold?
 
-Four vertices might suggest four roles. To try the two tests from
-§7 of *Constructed Theophany*, count an outgoing arrow as producing
-and an incoming one as receiving. With all vertices in view, the core
-has producers $Q_{10}=\{a,w\}$ and recipients $Q_{01}=\{b,c\}$.
-Nobody does both. Anyone who did would sit in the middle of a two-step
-walk. A homomorphism to the outward fork would carry that walk into
-the fork, which has none. Restricting which neighbors count (the
-boundary) cannot supply the missing $Q_{11}$ role.
+In the core of the named fork and chain, four vertices survived.
+Do they play four different roles? We can apply the two tests from
+§7 of *Constructed Theophany* by counting an outgoing arrow as
+producing and an incoming one as receiving. With all vertices in
+view, the arrows $a\to b$ and $w\to c$ give us producers
+$Q_{10}=\{a,w\}$ and recipients $Q_{01}=\{b,c\}$.
 
-For a boundary $B$, let $c_B(x)$ record an edge from $x$ into $B$ and $k_B(x)$ an edge from $B$ into $x$. On a rectangular boundary in the product,
+Could the fold have hidden someone who does both? Such a vertex
+would sit in the middle of a two-step walk. Projecting the product
+onto the outward fork would carry that walk into the fork, which
+has none. Restricting which neighbors count (the boundary) can
+only remove witnesses, so it cannot supply the missing $Q_{11}$ role.
+
+When can we apply the tests separately in the two diagrams and
+combine the answers? For a boundary $B$, let $c_B(x)$ record an
+edge from $x$ into $B$ and $k_B(x)$ an edge from $B$ into $x$.
+If we choose boundaries $B$ and $C$ independently, they give a
+rectangular boundary $B\times C$ in the product.
 
 $$
 \begin{aligned}
@@ -485,38 +635,72 @@ $$
 A rectangular boundary allows every pairing of the two sets of
 neighbors. We can therefore read off the witnesses in each diagram
 or pair them to go back. A correlated boundary can exclude the very
-pair we need. And since a fold can discard isolated vertices, tests
-that depend on their presence require the full structure. See `Bits`
-and `obstruction` in [Fourfold.agda](../../agda/Fourfold.agda).
+pair we need. A fold can also discard isolated vertices, so tests
+that depend on their presence require the full structure. The
+results `Bits` and `obstruction` in [Fourfold.agda](../../agda/Fourfold.agda)
+cover the rectangular boundary and the missing middle role.
 
 ## A different universal question
 
-We lost a reader’s choice while keeping a correct answer. How much
-can we forget about **one** system and still reproduce every response?
-In the $\Lambda$-system of §8, fixing the ground gives the manifestation
-map $\mu\colon O\times C\to R$. It takes an origin and a context to a
-response state. Write down the responses for one origin in every
-context, then look up the entry for $c$. This gives a processional chain
+Our shorter index could tell us that the Father had a recipient
+even after we lost the reader’s choice. Suppose instead that we
+want to reproduce **every response** of one system. Which origins
+can we then afford to treat as the same?
+
+In the $\Lambda$-system of §8 of *Constructed Theophany*, fixing the
+ground gives the manifestation map $\mu\colon O\times C\to R$. It
+takes an origin and a context to a response state. For each origin
+$o$ we can collect its responses in all contexts into a single
+function $\ell(o)$. Evaluating that function at $c$ gives the
+response in that context. These two steps form a processional chain.
 
 $$
 O\xrightarrow{\ell}R^C\xrightarrow{\operatorname{ev}_c}R,
 \qquad \ell(o)(c)=\mu(o,c).
 $$
 
-The intermediate role is the response law $\ell(o)$, obtained by currying $\mu$. A vessel enters at $\sigma\colon R\to V^\ast$, with interpretation $\iota\colon R\times V^\ast\to R$. Neither map updates the origin. In a stochastic model a law can return distributions, with sampling data needed to obtain a trajectory.
+The intermediate role is the response law $\ell(o)$, obtained by
+currying $\mu$. A response state can in turn supply a list of
+vessels via $\sigma\colon R\to V^\ast$. Interpretation
+$\iota\colon R\times V^\ast\to R$ takes a state and such a list
+to a state. Neither map updates the origin. In a stochastic model
+a law can return distributions, with sampling data needed to
+obtain a trajectory.
 
-Two origins satisfy $o\sim o'$ exactly when $\mu(o,c)=\mu(o',c)$ for all $c$. In sets, $O/{\sim}$ identifies with the image of $\ell$. Any exact factorization $\mu(o,c)=d(e(o),c)$ supplies a unique surjection
+For example, suppose $O=\{0,1\}^2$, $C=R=\{0,1\}$, and
+$\mu((x,y),c)=xc$. The response at $c=1$ reveals $x$, while
+$c=0$ always gives zero. Even the entire law hides $y$. An
+observer with access to the origin can inspect both coordinates.
+
+An exact record can forget $y$ because varying it never changes
+a response. In general we put $o\sim o'$ exactly when
+$\mu(o,c)=\mu(o',c)$ for all $c$. In sets, $O/{\sim}$ identifies
+with the image of $\ell$, since each class corresponds to one
+response law and every law in the image comes from an origin.
+
+Suppose we encode each origin by $e(o)$ and use a decoder $d$ to
+recover its response in any context. Every exact factorization
+$\mu(o,c)=d(e(o),c)$ gives a unique surjection satisfying
 
 $$
 e(O)\longrightarrow O/{\sim},\qquad e(o)\longmapsto [o].
 $$
 
-Equality of encodings forces equality of response laws, so the map is well defined. Every class has a representative, and the formula fixes every value on the reachable image.
+If $e(o)=e(o')$, the decoder receives identical inputs for every
+$c$, so the two origins have the same response law. This makes
+the map well defined. Every class has a representative, and the
+formula fixes every value on the reachable image $e(O)$.
 
-For example, suppose $O=\{0,1\}^2$, $C=R=\{0,1\}$ and $\mu((x,y),c)=xc$. The response at $c=1$ reveals $x$. Even the entire law hides $y$. An observer with access to the origin can inspect both coordinates. [Manifestation.agda](../../agda/Manifestation.agda) proves the kernel inclusion, uniqueness of the decoder on the reachable image and the impossibility of recovering both indistinguishable origins by an extensional decoder.
+[Manifestation.agda](../../agda/Manifestation.agda) proves this
+inclusion of kernels, uniqueness of the response decoder on the
+reachable image, and the impossibility of recovering both
+indistinguishable origins by an extensional decoder. In the
+example, a decoder that gives the same answer for equal laws
+cannot recover two different values of $y$.
 
 ## Verification and scope
 
+Agda checks the proposed maps and proofs for the models we supplied.
 To check the formal proofs together, run the following from the
 repository root with Agda 2.6.4.3 and its built-ins.
 
@@ -524,14 +708,25 @@ repository root with Agda 2.6.4.3 and its built-ins.
 (cd agda && agda --no-libraries All.agda)
 ```
 
-[Comparisons.agda](../../agda/Comparisons.agda) supplies `Plain.two`, `Named.four`, `Separated.nine` and `Reachable.three` along with the disjunction and path-order counterexamples. [Nine.agda](../../agda/Nine.agda) proves injectivity in the nine-cell example. [Patterns.agda](../../agda/Patterns.agda) supplies `CoreOf.bound`, showing that every homomorphically equivalent model has room for the certified core on each sort.
+[Comparisons.agda](../../agda/Comparisons.agda) supplies `Plain.two`,
+`Named.four`, `Separated.nine`, and `Reachable.three` along with the
+disjunction and path-order counterexamples.
+[Nine.agda](../../agda/Nine.agda) proves injectivity in the nine-cell
+example. [Patterns.agda](../../agda/Patterns.agda) supplies
+`CoreOf.bound`, showing that every homomorphically equivalent model
+has room for the certified core on each sort.
 
-The general square-or-diagonal argument, disjunctions by supports
-and the quotient in sets are paper proofs. Python searches independently
-of Agda. The inward fork and the missing middle role show why testing
-a proposed common Form requires choosing relations and allowable
-interpretations in advance. The tests leave metaphysical priority
-undecided.
+The general square-or-diagonal argument, disjunctions by supports,
+and the quotient in sets are paper proofs. Python searches
+independently of Agda.
+
+Allowing paths let us reduce the comparison with the chain to
+three vertices. With the same apartness requirement, the inward
+fork still needed nine. And if we interpret a middle role as both
+producing and receiving, the outward fork rules it out even before
+we fold the product. To test a proposed common Form we therefore
+have to say which relations count and which interpretations we
+allow. The tests leave metaphysical priority undecided.
 
 Back in the creed, the Son’s place beside the Father still belongs
 to worship. A pair of answers can preserve a link of origin across
@@ -541,6 +736,6 @@ diagrams. It cannot move the Son’s name into the preceding clause.
 
 No external edition was consulted for this comparison.
 
-- B. ten Cate, V. Dalmau, M. Funk and C. Lutz, [*Extremal Fitting Problems for Conjunctive Queries*](https://doi.org/10.1145/3584372.3588655), PODS 2023, §3. The direct product encodes common conjunctive patterns.
+- B. ten Cate, V. Dalmau, M. Funk, and C. Lutz, [*Extremal Fitting Problems for Conjunctive Queries*](https://doi.org/10.1145/3584372.3588655), PODS 2023, §3. The direct product encodes common conjunctive patterns.
 - A. Kazda and M. Máróti, [*Constraint Satisfaction Problem*, chapter 2](https://www2.karlin.mff.cuni.cz/~barto/student/csp-notesold.pdf), Definition 2.13 and Theorem 2.14. These give the finite core criterion and uniqueness up to isomorphism.
 - [*Catechism of the Catholic Church*, §§245–248](https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_one/article_1/paragraph_2_the_father.html). The discussion of procession motivates the joint expression in the closed model.
