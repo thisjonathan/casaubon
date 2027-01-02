@@ -194,10 +194,11 @@ of Mary from the start?
 
 ## Two controls with the same pooled grants
 
-**Divided premises.** In this hypothetical trial A grants the Word’s
-human birth directly, dispensing with the first inference and hence
-with B’s identification. A still needs B to supply divinity,
-just as B needs A to supply the birth.
+**Divided premises.** In the reduced dialogue A says that Mary bore
+the child. In this hypothetical trial A says that Mary bore the Word
+in his humanity. A now grants directly what the two speakers
+could previously infer only together. We can drop B’s
+identification, though A still needs B to supply divinity.
 
 ```text
 A + born(word,mary,human)      # OPEN
@@ -207,8 +208,9 @@ A ? theotokos(mary)            # OPEN
 A&B ? theotokos(mary)          # SUPPORTED
 ```
 
-**Shared premises.** When each speaker grants both premises, the pool
-gains nothing. The difference appears in the two solo answers.
+**Shared premises.** We keep those same two premises in the pool
+and give each speaker both. Now each can make the whole argument
+on a private page.
 
 ```text
 A + born(word,mary,human)      # OPEN
@@ -268,7 +270,7 @@ is less a dog, whereas the objectors, as he represents them,
 give the Son second place in honour. We have the exchange as
 Gregory stages it, without an independent account from his opponents.
 
-To see what depends on the concession, return to the divided
+To see what depends on the concession, we return to the divided
 trial. A still grants the Word’s human birth. That premise comes
 entirely from our example, since neither voice in these chapters
 is arguing for Mary’s title. In this hypothetical replay B takes
@@ -292,8 +294,11 @@ A&B ? theotokos(mary)
 END
 ```
 
-Only the two moves about divinity vary across fresh sessions.
-Each speaker either reports (`~`) or grants (`+`) the claim.
+Each row starts a fresh session in which A grants the Word’s
+human birth. In the first two rows B grants divinity while we
+try the two readings of the objectors’ reply. Does A merely
+report the claim (`~`) or grant it (`+`)? The last two rows are
+controls in which B merely reports the claim.
 
 | A | B | A on divinity | B on divinity | A on the title | Pool on the title |
 | --- | --- | --- | --- | --- | --- |
@@ -302,21 +307,24 @@ Each speaker either reports (`~`) or grants (`+`) the claim.
 | `+` | `~` | SUPPORTED | OPEN | SUPPORTED | SUPPORTED |
 | `~` | `~` | OPEN | OPEN | OPEN | OPEN |
 
-What turns on the meaning of “properly”? In the first two rows
-B grants divinity, so the pool proves the title on either reading.
-If A merely reports the claim, the proof depends on B. If the
-objectors accept Gregory’s criterion, A can finish the proof alone.
-Even then, the only conclusion common to both speakers is `god(word)`.
+What turns on the meaning of “properly”? In the first row A
+needs B’s grant to prove the title. If the objectors
+accept Gregory’s criterion, A can finish the proof alone. Even
+then, the only conclusion common to both speakers is `god(word)`.
 B still lacks the birth.
+
+Between the second and third rows B goes from granting divinity
+to reporting it. The speakers lose their one common premise.
+The pool loses nothing, since A still grants divinity. Any
+redistribution that preserves the union of grants leaves its
+closure unchanged.
 
 The direct birth case of
 [WordBirthObservations.reconstruct](../../agda/Pooling.agda#L272-L279)
-explains why the pooled proof survives every change of speaker
-in the first three rows. Given the Word’s human birth, a grant
-of divinity from either speaker suffices. Any redistribution
-preserving the union of grants leaves its closure fixed. The
-pooled verdict therefore cannot tell us how far the objectors’
-concession extends.
+shows why the pooled answer changes only in the last row.
+Given the Word’s human birth, a grant of divinity from either
+speaker suffices. As long as B grants it, the pooled verdict
+cannot tell us how far the objectors’ concession extends.
 
 The Greek excerpts follow the local *De Filio (Orat. 29)*, §§13–14,
 without changes. The English glosses are
@@ -330,27 +338,27 @@ identifies the key `oration-29` and credits
 
 ## How many witnesses does a coalition need?
 
-In the original dialogue, withdrawing B’s testimony costs us
-two premises at once, the Word’s divinity and the identification
-of the child. Should we count them as one contribution or two?
+In the third row above, A still grants what B merely reports.
+Back in the reduced dialogue, our two invented readers share
+no premises. A grants only that Mary bore the child in his
+humanity. B identifies the child with the Word and grants the
+Word’s divinity. What would it take to prove the title without B?
 
-The deletion test let us withdraw them separately. The
-[search for arguments across documents](../research/hidden-bridges.md)
-keeps each of the 22 mappings intact. There we accept or set
-aside all three premises from `431` together.
+The deletion test let us withdraw either of B’s premises
+separately. Setting B aside as a witness costs us both at once.
+The [search for arguments across documents](../research/hidden-bridges.md)
+faces the same choice. It keeps each of the 22 mappings intact,
+so all three premises from `431` stand or fall together.
 
-A reader who accepts only part of an editor’s account falls between
-these extremes. Suppose A and B keep their parts of the reduced
-dialogue and an editor E offers further evidence. Each letter
-after `#` marks a unit we can withdraw. B’s grants travel together,
-while E offers identity (I), divinity (D), and the Word’s human
-birth (W) separately. I and D repeat B’s grants on purpose. If
-the proof survives the loss of B, we can ask which of B’s premises
-it still needs.
+Suppose an editor E repeats B’s grants of identity (I) and
+divinity (D). A and E can now make the original argument without
+B. We have replaced a witness while keeping every premise.
+If E also grants the Word’s human birth (W) directly, can we
+dispense even with the identification?
 
-With W the editor can dispense with the identification altogether.
-The precedent for granting the Word’s human birth directly comes from
-the local mapping of
+In the dialogue below each letter after `#` marks a unit we can
+withdraw. B’s two grants carry the same letter because we always
+take them together. We single out W from the local mapping of
 [`1994`, Union and Marian titles](../../sources/04-ephesus/case.json#L41-L48).
 Importing the whole
 [declaration](https://www.vatican.va/content/john-paul-ii/en/speeches/1994/november/documents/hf_jp-ii_spe_19941111_dichiarazione-cristologica.html)
@@ -374,34 +382,38 @@ A&B&E ? theotokos(mary)
 The full pool gives `SUPPORTED`. We call a successful selection
 minimal if **every proper subset** fails. Each selection starts
 afresh, with the declarations keeping the question legal even when
-all six commitments are deleted. In the first row we can withdraw
-I, D, and W separately. In the second we can only withdraw E’s whole
-contribution.
+all six commitments are deleted. In the first row a reader can
+accept I, D, and W separately. In the second the reader must
+accept or set aside E’s whole account.
 
 | Units | Subsets | SUPPORTED | All minimal coalitions |
 | --- | ---: | ---: | --- |
 | ABIDW | 32 | 17 | AB, BW, DW, AID |
 | ABE | 8 | 5 | E, AB |
 
-Without editorial help A and B still need each other, which is
-why AB is minimal in both rows. To see why the rows differ, follow
-the editor’s direct grant of the birth, W. In BW it is B who supplies
-divinity, whereas in DW the editor supplies that premise too.
-Counting DW as two witnesses would turn one editor into two people.
-When we count by witness, E alone suffices.
+In DW the editor supplies both premises for the title. We can
+omit the identification because W gives us directly what we
+would otherwise have to infer from A’s account of the birth
+and I. In BW the same argument draws on B for divinity. B’s
+identification comes with it but does no work in the proof.
+Counting DW as two witnesses would turn one editor into two
+people. When we count by witness, E alone suffices.
 
-Withhold W and E can no longer prove the title alone, though AB
-still proves it. The editor now needs A’s account of the birth,
-and A needs both I and D from the editor. That makes AID minimal
-even though DW is shorter. No contribution to AID can be spared.
+Without W we need A’s account of the birth together with
+identity and divinity. B supplies both, so AB is minimal
+in either row. If we set B aside too, we need I
+and D from the editor. That makes AID minimal even though DW
+is shorter. No contribution to AID can be spared.
 Since no subset supplies a denial, every unsuccessful pool gives
 `OPEN` in this fragment.
 
-Now give A and B a single page on which to record what they can
-establish together. How much of it could E write independently?
+AB and E each suffice for the title. How much of their argument
+do they share? We first compare A’s private page with B’s. Then
+we give A and B a single page for everything they can establish
+together and compare that page with E’s.
 Here C stands for the child’s human birth and T for the title.
-Each side first pools its own grants. Common consequences include
-common grants. The last column keeps only claims absent from **both**
+Common consequences include common grants. The last column shows
+what follows when we pool the two sides but is absent from **both**
 separate pages.
 
 | Left and right | Common grants | Common consequences | Left alone | Right alone | Pooled only |
