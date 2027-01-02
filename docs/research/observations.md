@@ -244,11 +244,8 @@ print(dict(result.verdicts))
 | The Spirit proceeds from the Son | Open | Supported | Possible, without an opposing witness |
 | The Spirit is created | Open | Open | Underdetermined |
 
-The count of one excludes two principles on either reading. The
-last two rows both start with OPEN, but only the question about
-the Son gets an answer when we restore the context. Neither
-reading opposes his participation. Even the fuller reading leaves
-us without evidence either way on creation.
+The last two questions tie at OPEN on the count alone. Only the
+question about creation remains open when we restore the context.
 
 A claim is *robust* if every mapping supplies affirmative evidence
 and *possible* if any does. It is *underdetermined* if it remains
@@ -260,28 +257,22 @@ verdicts. The reader decides which mappings to admit.
 
 ## Does a rebuttal explain the plural?
 
-Both editors find one principle in Augustine, though only one
-includes the surrounding argument. In Samlai’s exchange with his
-visitors and students, we can keep every word of both replies and
-still disagree about what they explain.
+Two editors can keep the same words and disagree about what they
+explain. In the [local paraphrase of *Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
+visitors hear several gods in “let us make” (Genesis 1:26).
+Rabbi Samlai counters their inference by pointing to the singular
+verb and possessive in 1:27. Yet “he created” would follow
+“I will make” just as naturally.
 
-In the [local paraphrase of
-*Genesis Rabbah* 8.9](../history/divine-plurals.md#what-did-the-visitors-hear),
-Rabbi Samlai answers visitors who hear several gods in “let us make”
-(Genesis 1:26). He points to the singular verb and possessive in 1:27.
-The singular verb gives grounds to resist their inference. Yet “he
-created” would fit “I will make” equally well. What accounts for the
-plural that the visitors actually heard?
-
-After they leave, Samlai distinguishes for his students the first pair
-from later generations, in which a man, a woman and the divine presence
-take part. **The editorial step is to let the proposal in 1:26 anticipate
-the birth of descendants.** Only then does this contrast supply a reason
-for plural speech. A reader who confines the proposal to the formation
-of Adam and Eve can accept the entire reply and still find the wording
-unexplained. An explicit application of the verse to descendants would
-favour the first reading. The paraphrase leaves even the precise demand
-of the students uncertain.
+After the visitors leave, Samlai tells his students how the formation
+of Adam and Eve differs from later births, in which the divine presence
+takes part alongside a man and a woman. The students’ precise question
+is uncertain. If they want to know why God used the plural, the three
+participants explain it **only if the proposal in 1:26 looks ahead
+to descendants**. If God meant the first pair alone, Samlai has
+placed the three participants in the very births the proposal
+excludes. An explicit application of the verse to descendants would
+favour the anticipatory reading.
 
 The [trial rules](../../casaubon/plurals.py) credit a citation of the
 singular verb with rebuttal and require both parts of the contrast for
@@ -294,15 +285,16 @@ chosen test. It says nothing about denial or the audience’s satisfaction.
 | First pair alone | (1, 0) | (0, 0) |
 | Includes descendants | (1, 0) | (0, 1) |
 
-Cover the last column. Within either row the rebuttal score
-identifies the reply. To recover its explanation score, always
-return zero in the first row and reverse the rebuttal score in
-the second. In neither row does a successful rebuttal explain
-the plural.
+Could we recover the explanation scores from a record of rebuttals?
+Within either row the rebuttal score identifies the reply. If the
+proposal concerns the first pair alone, the explanation score is
+always zero. If it includes descendants, we reverse the rebuttal
+score. Neither reply does both jobs on either reading.
 
-Now hide the editor’s choice as well. Even if we know **who
-received which rebuttal**, the students’ zero could go with either
-explanation score. The same record would have to yield two answers.
+Suppose we know **who received the rebuttal** but lack the editor’s
+reading. The same zero for the students must now yield zero for
+explanation on one reading and one on the other. No single procedure
+can recover both answers from that record.
 
 This gives a general test. Let $R(x)$ be the record we see for
 case $x$ and $E(x)$ the answer we want. One procedure $h$ can
@@ -324,9 +316,8 @@ when they agree wherever their records overlap.
 case with no editorial label disclosed. `TwoAudiences.obstruction`
 uses the two rows as cases. The proof would still work if we
 mistakenly credited the students alone with the rebuttal in both
-rows. The [finite check](../../tests/test_warrant_explanation.py)
-therefore tests the attribution separately. It
-derives the scores for each reply and compares both columns
+rows. The [check on the attribution of the replies](../../tests/test_warrant_explanation.py)
+therefore derives the scores for each reply and compares both columns
 in visitor–student order with the Agda definitions. Agda verifies the
 two resulting equalities, `first-pair` and `descendants`.
 
@@ -347,11 +338,9 @@ we rely on the linked local paraphrases. The editions were not consulted.
 
 ## A limit on the equivalence relation
 
-Samlai’s replies always differ on rebuttal. They **tie** on
-explanation until we let the plural anticipate later births.
-Then only the students’ reply explains it. With three readings
-of a phrase, an editor’s choice can move a tie from one pair
-to another.
+Whether Samlai’s replies **tie** on explanation depends on how
+we read the proposal. With three readings of a phrase, an editor’s
+choice can move a tie from one pair to another.
 
 Consider *one nature* at Constantinople II. Keep anathema 10 intact
 and vary just one premise from anathemas 7–8. The exclamation mark
@@ -420,23 +409,20 @@ records the union and the child’s identity with the Word but leaves
 the mind unrecorded. For [Chalcedon’s final confession, `451`](https://www.papalencyclicals.net/councils/ecum04.htm),
 the [source note](../../sources/05-chalcedon/README.md#L10) expressly
 takes a rational human soul to warrant the narrower claim `mind(word)`.
-We consulted the local quotation, gloss and mappings only. Neither
+We consulted the local quotation, gloss, and mappings only. Neither
 linked edition was checked.
 
-Here the aim is to preserve the answers attributed to each witness.
-A [triangle of shared conclusions](agreement-topology.md#when-one-triangle-replaces-another)
-shows why it matters which witness affirms the mind. Give each
-witness a corner and join two whenever they affirm the same claim
-about the child’s human birth, the Word’s human suffering or his
-human mind. A claim common to all three fills the triangle.
-
-Cyril and Chalcedon share the birth. Cyril and
+Why keep track of **which** witness affirms the mind? In the
+[triangle of shared conclusions](agreement-topology.md#when-one-triangle-replaces-another),
+Cyril and Chalcedon agree on the child’s human birth. Cyril and
 [Constantinople II, `553`](../../sources/06-one-nature/case.json)
-share suffering, although Cyril’s argument here turns on the child’s
-identity and the council’s on crucifixion in Anathema 10. Chalcedon
-and `553` (Anathemas 4–5) close the loop by affirming the mind.
-The centre stays empty. Pooling the premises would hide which pair
-supplies each side.
+agree on the Word’s human suffering. Cyril identifies the suffering
+child with the Word, while the council gives us the crucifixion
+in Anathema 10.
+Chalcedon’s agreement with `553` (Anathemas 4–5) on the human mind
+closes the triangle. Its centre stays empty because none of these
+claims is common to all three witnesses.
+Pooling the premises would hide who supplies each side.
 
 Suppose both descriptions of the soul are in scope. Write 1 for
 granting the mind on that evidence and 0 for withholding it, keeping

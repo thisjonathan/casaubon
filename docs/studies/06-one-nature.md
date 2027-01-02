@@ -111,12 +111,9 @@ column gives the precise claim Casaubon tests at each line.
 | 7 · B · `fusion` | `fusion` | **OPPOSED** directly by `!fusion`. The very denial that helped A now defeats B. |
 | 9 · C · `number` | `count(natures,one)` | **OPPOSED** by `!count(natures,one)`. The [exact count rule](../../casaubon/corpus.py#L94-L101) derives it from `count(natures,two)` on the same axis. |
 
-B and C get the same answer for different reasons. Rejecting fusion
-would answer B, yet C would still have to explain how exactly
-one distinguishable nature could be two. Of the three readers
-only A can affirm both “one nature” and “two natures” here. A uses
-the first formula to say how divinity and humanity are united and
-leaves the counting to the second.
+Only A can affirm both “one nature” and “two natures” here.
+A uses the first formula to say how divinity and humanity are
+united and leaves the counting to the second.
 
 A’s weak reading leaves much of miaphysite Christology unspecified.
 The checker cannot decide what a historical speaker meant or
@@ -145,7 +142,7 @@ the grants of `553` and their consequences. After the replays of
 [case 06](../../sources/06-one-nature/dialogue.txt) and
 [case 11](../../sources/11-counterpositions/dialogue.txt), the last
 command starts a [dialogue](../dialogues/README.md). Each block
-begins without documents, commitments or readings. Comments give
+begins without documents, commitments, or readings. Comments give
 the expected results.
 
 The first ten moves reproduce lines 2–11 of case 06. Keeping `553`
@@ -284,7 +281,7 @@ supplies both reasons as well as the title itself. A list of the
 would hide this second argument because the pair already belongs
 to a larger group that grants the title directly.
 
-The [comparison](../../tests/test_warrant_scope_553.py) keeps the
+The [comparison of passages](../../tests/test_warrant_scope_553.py) keeps the
 other 21 documents separate. Two witnesses agree if each reaches
 the conclusion independently. They share a proof if the same
 minimal set of direct grants suffices in each. Each row shows what
@@ -296,17 +293,16 @@ In the second row both readings omit 6.
 | All six | None | 1994 |
 | Without 6 | 1994, 431, 451, 681, Gregory101 | 1994 |
 
-Without 6, combining passages gives the council its first proof
-of the title, so all five agreements are new. The last column
-stays the same because only `1994` grants both the Word’s human
-birth and his divinity directly. [Ephesus](../../sources/04-ephesus/case.json)
-and Chalcedon must first identify Mary’s child with the Word to
-establish his birth. They reach the same last step from different
-starting points.
+Without 6 the council needs both 2–3 and 10 to establish the
+title. Of the five witnesses who agree on the title, only `1994`
+grants both premises directly. [Ephesus](../../sources/04-ephesus/case.json)
+and Chalcedon, for instance, must first identify Mary’s child
+with the Word to establish his birth. They reach the same last
+step from different starting points.
 
-What happens to those shared proofs if we keep the passages
-together and withdraw just the direct grant of the title?
-Of the [fifteen direct grants](../../tests/test_warrant_warrant_553.py)
+With the passages together, we can now ask which witnesses lose
+a shared proof when we withdraw the title at 6. Of the
+[fifteen direct grants](../../tests/test_warrant_warrant_553.py)
 in `553`, only this one can be withdrawn on its own while leaving
 every affirmation and denial derivable as before. All 21 comparisons
 of conclusions therefore stay fixed. To see who loses a shared
@@ -320,14 +316,13 @@ Can they recover it from the premises they still share with `553`?
 | 681 | No | Yes | OPEN |
 | 1994 | Yes | Yes | SUPPORTED |
 
-Both [Gregory’s Letter 101](../../sources/12-gregory/case.json#L12-L16)
+[Gregory’s Letter 101](../../sources/12-gregory/case.json#L12-L16)
 and [Constantinople III, Exposition following the five synods](../../sources/07-wills/case.json#L8-L15)
-still call Mary *Theotokos*. Gregory shares neither premise,
-while Constantinople III shares the divinity of the Word but lacks
-the birth connecting him to Mary. Only the declaration can still
-give the council’s second argument from common grounds.
+still call Mary *Theotokos*. Neither grants directly that Mary
+bore the Word in his humanity, so neither can give the council’s
+second argument from common premises.
 
-Did the council itself argue this way? The registry guide reads
+Did the council itself argue from birth and divinity? The registry guide reads
 [Anathema 6](https://www.papalencyclicals.net/councils/ecum05.htm)
 as giving reasons for the title. The mapping records only the
 title there. To locate the argument shared with `1994` within 6
@@ -341,44 +336,41 @@ The denial of fusion has no such alternative proof. Without it
 in 7–8, even the rest of `553` together leaves A’s and B’s
 questions OPEN, while the count of two still opposes C.
 
-Anathema 10 helps us recover Mary’s title by affirming the Word’s
-divinity. Its other grant, that the Word was crucified in the
-flesh, is one we cannot recover from any other passage here.
-From that premise alone, 10 and [Leo’s Letter 28, V](../../sources/04-ephesus/README.md#god-suffered)
-both support the conclusion that the Word suffered in the flesh.
-Combining passages adds nothing to this comparison, but losing
-the premise would cost us a way to distinguish suffering in
-Christ’s humanity from suffering in his divinity.
+Anathema 10 supplies the Word’s divinity for the argument about
+Mary. Its other grant, the Word’s crucifixion in the flesh, gives
+the council a proof it shares with [Leo’s Letter 28, V](../../sources/04-ephesus/README.md#god-suffered).
+From crucifixion alone each can infer suffering in the flesh.
+No other passage in `553` supplies the crucifixion. Could another
+passage still establish the suffering?
 
 ## Does the minimum depend on crucifixion?
 
-We have already seen how an answer can conceal the question.
-B and C both hear OPPOSED from `553`. To tell from the answers
-which reading a speaker chose, we need at least one witness that
-responds differently to the two questions.
+The answer matters when we choose witnesses to distinguish rival
+readings. Across seven disputed phrases there are eleven pairs of
+senses to tell apart. For each pair we need at least one witness
+that gives different answers when read on its own. Only two pairs
+of witnesses suffice on the registered readings. Both depend on
+`553` for the distinction between suffering in Christ’s humanity
+and suffering in his divinity.
 
-Across seven disputed phrases there are eleven pairs of senses
-to tell apart. For each pair, at least one selected witness must
-give different answers when read on its own. With the registered
-readings just two selections of two witnesses succeed. Both rely
-on `553` to distinguish the two senses of suffering.
-
-In the [single omissions study](../research/observations.md#the-clause-that-changes-the-minimum)
-only one omission from `553` raises the minimum from two witnesses
-to three. Without the Word’s crucifixion in the flesh, the fragment
-ceases to distinguish suffering in the flesh from suffering in
-divinity. Yet an editor could decline **both** grants from anathema
-10 and preserve the distinction if another passage supported human
-suffering while leaving divine suffering open.
+When we [withhold one grant at a time](../research/observations.md#the-clause-that-changes-the-minimum)
+from `553`, only the loss of the crucifixion costs us that distinction
+and raises the minimum from two witnesses to three. Yet an editor
+could withhold **both** grants from Anathema 10 and preserve the
+distinction if another passage supported human suffering while
+leaving divine suffering open.
 
 ### What survives for 553?
 
 For [Constantinople II, anathema 10](https://www.papalencyclicals.net/councils/ecum05.htm),
 the [case file](../../sources/06-one-nature/case.json#L31-L34) assigns
-`crucified(word,human)` and `god(word)`. To assess the first grant
-we would need to know whether the Word himself is the subject of
-crucifixion and whether a qualification locates the event in his
-humanity. The second turns on whether that same subject is called God.
+`crucified(word,human)` and `god(word)`. In the parallel edition’s
+English extract E11, the relative clause places the crucifixion
+in the flesh and the main clause calls Jesus Christ true God.
+To credit the council with both claims about the Word, we must
+identify Jesus Christ with the Word and take the confession as
+the council’s own. The accompanying note says that the council
+condemns a refusal to make that confession.
 
 The [source note](../../sources/06-one-nature/README.md#try-changing-the-subject)
 connects the passion in the flesh to the Word **jointly** under
@@ -395,7 +387,7 @@ Counting that presupposition as an affirmation would give us
 independent grounds for suffering. The registered mapping leaves
 it out so we can see what depends on 10 alone.
 
-The quotation from 3 cannot settle the wording of 10. None of the
+The extract from 10 gives us only part of the canon. None of the
 24 [catalog records](../../sources/catalog.json) belongs to `553`,
 and neither the [two texts of John](../../sources/_texts/README.md)
 nor the 13 [First1KGreek editions](../../sources/_texts/first1k/editions.json)
@@ -421,7 +413,7 @@ step.
 
 Even here the grammar leaves a choice. The [Cyril mapping](04-ephesus.md#cyril12--cyril-of-alexandria-twelve-anathemas)
 takes the required content as asserted, identifies the bearer as
-`word` and renders each dative as the human respect. A reader who
+`word`, and renders each dative as the human respect. A reader who
 understands flesh strictly as bodily tissue could suspend both
 translations, since the vocabulary cannot express that distinction.
 
@@ -429,9 +421,9 @@ The editors grant both events directly, though the inference
 runs only one way. Keeping just `suffered(word,human)` leaves
 crucifixion OPEN, whereas keeping just the crucifixion recovers
 suffering by [`cross`](../../casaubon/corpus.py#L70-L73). Neither
-participle denies suffering in divinity. Cyril shows what independent
-grounds for suffering can look like without supplying any of the
-missing words of Constantinople II.
+participle denies suffering in divinity. Cyril gives us independent
+grounds for suffering. Whether the council does so in 3 still
+turns on whom we take to have endured the sufferings.
 
 ### Which difference must a witness preserve?
 
@@ -463,12 +455,17 @@ remain OPEN. **Both respects** attributes suffering to the Word
 in humanity and divinity. Neither the attribution to the child
 nor suffering in divinity has a local warrant in 10.
 
-All four claims concern the Word. To distinguish the readings of
-[“God suffered”](../../casaubon/dialogue.py#L47-L61), compare the
-two suffering columns. The readings differ only in the respect in
-which he suffered, so neither requires a separate proof of
-`god(word)`. The last columns count how few witnesses distinguish
-all eleven pairs and how many selections of that size succeed.
+In all four alternatives the loss of `god(word)` blocks one proof
+of Mary’s title, though 6 still supplies the title itself. Does
+that loss also affect the readings of [“God suffered”](../../casaubon/dialogue.py#L47-L61)?
+Both take the Word as subject and vary only the respect in which
+he suffered. Neither requires a separate proof of `god(word)`.
+
+All four claims in the table concern the Word. The two suffering
+columns show whether `553` distinguishes the readings. The last
+two columns give the minimum number of witnesses needed to tell
+all eleven pairs apart and the number of selections of that size
+that succeed.
 
 | Assignment | Crucified in flesh | God | Suffered in humanity | Suffered in divinity | Minimum | Selections at minimum |
 | --- | --- | --- | --- | --- | ---: | ---: |
@@ -478,30 +475,22 @@ all eleven pairs and how many selections of that size succeed.
 | Child | OPEN | OPEN | SUPPORTED | OPEN | 2 | 2 |
 | Both respects | OPEN | OPEN | SUPPORTED | SUPPORTED | 3 | 33 |
 
-Narrow and Child preserve the distinction by different routes,
-one directly and one through the identity of the child. In each,
-divine suffering remains OPEN under the selected rules and evidence.
-Withheld and Both respects lose the distinction for opposite reasons.
 Two unanswered questions tell us as little about which sense a
-reader chose as two affirmations do. In all four alternatives
-the loss of `god(word)` blocks one proof of Mary’s title, but 6
-still supplies the title itself.
+reader chose as two affirmations do. Either tie costs us both
+[original pairs of witnesses](../research/witnesses.md#why-two-become-five).
+The only partners for `553` are `681` and `2014`. Neither can
+distinguish the readings of suffering. Since no witness gains a distinction,
+no new pair can take their place. Three witnesses still suffice,
+as the selection `362`, `451`, `681` shows.
 
-To see why either tie costs us a witness, consider the
-[only baseline pairs](../research/witnesses.md#why-two-become-five).
-Each joins `553` to `681` or `2014`. Neither companion distinguishes
-the readings of suffering. If `553` loses that distinction, both
-pairs fail. Since no witness gains a distinction, no new pair can
-take their place. Three witnesses still suffice, as the selection
-`362`, `451`, `681` shows.
-
-The same reasoning explains why Narrow and Child preserve **every**
-selection’s coverage. The only comparison at risk was suffering,
-and each preserves it. A selection covers the
-[union of distinctions](../research/observations.md#what-does-a-collection-let-us-observe)
-its members make independently. If one document changes on one
-comparison, the change matters exactly when that document is
-selected and no other member distinguishes the pair.
+Narrow and Child preserve the distinction by different routes,
+one directly and one through the identity of the child. In both,
+divine suffering remains OPEN. Since suffering was the only
+comparison at risk, **every** selection retains its coverage.
+Each covers the [union of distinctions](../research/observations.md#what-does-a-collection-let-us-observe)
+its members make independently. If a document gains or loses
+one distinction, a selection’s coverage changes exactly when it
+includes that document and no other witness to the distinction.
 
 More generally, if we require at least *k* witnesses to distinguish
 a pair, the change crosses that threshold precisely when the
@@ -523,11 +512,9 @@ size (at most three). [Answers 57–58](../../agda/Sessions.agda#L758-L784)
 certify the registered inference from crucifixion through `cross`,
 while the alternatives and counts are Python checks.
 
-The minimum comes back to two whether we begin with the Word’s
-suffering or with the child’s. To tell whom Anathema 10 names
-as the sufferer we must turn from the joint summary to the
-wording of 10 itself. Neither the certificate nor the recovery
-of the minimum can establish a translation.
+The minimum cannot tell us whether to start with the Word’s
+suffering or the child’s. Both readings restore it to two.
+Neither that result nor the certificate can establish a translation.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_cross
@@ -579,7 +566,7 @@ To isolate the step C would have to take, a trial reader R
 tentatively renders the relation in §3 as `sameessence(word,father)`.
 The rendering retains both names while leaving the manner of
 generation unspecified. R begins a fresh [dialogue](../dialogues/README.md)
-without documents, commitments or readings. The
+without documents, commitments, or readings. The
 [reader key](../../sources/_texts/first1k/README.md) itself supplies
 no document or grant.
 
@@ -673,11 +660,11 @@ denial `proof-2` alone could never do that work.
 [Forward closure and backward certificate search](../../agda/README.md#what-the-check-establishes)
 start from the same grants and rules. The first works out what
 follows, while the second works back from a question to its grounds.
-Agda checks the proofs in the emitted contexts. For example,
-[answer 59](../../agda/Sessions.agda#L792-L794) leaves
-`suffered(father,human)` `OPEN` because neither the claim nor its
-denial follows in this fragment. The additional trials above
-run in Python.
+Agda checks the proofs in the emitted contexts. Where Answer 53
+pairs a denial with a proof of absence, [Answer 59](../../agda/Sessions.agda#L792-L794)
+pairs two proofs of absence, one for each sign of
+`suffered(father,human)`. The Father’s suffering remains `OPEN`
+in this fragment. The additional trials above run in Python.
 
 A can confess “one incarnate nature” and still distinguish two
 natures because the first formula describes their union. Only

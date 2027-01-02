@@ -10,8 +10,8 @@ Suppose two readers agree that the portrait shows Christ. One
 calls him the Word, the Son of God. The other calls him the
 child Mary bore. Even if both agree that the child is the Word,
 only the first description lets Casaubon trace the honour to him.
-To see why the name matters, consider what we can say about the
-picture before we name the sitter.
+Where does the name enter the argument? We can begin by asking
+what the local account leaves to the editor’s choice.
 
 <a id="read-the-two-passages-separately"></a>
 
@@ -75,10 +75,9 @@ anyone actually venerated it.
 ### Can we cite one passage for both answers?
 
 In this shortened [exchange](../../sources/08-images/dialogue.txt),
-A asks whether Christ’s depictability is denied and then calls
-for the argument about honour. Omitting the intervening questions
-about worship makes the two moves look like steps in a single
-argument.
+A goes straight from asking whether Christ’s depictability is
+denied to calling for the argument about honour. Does the second
+answer depend on the first?
 
 ~~~text
 use 787
@@ -86,24 +85,18 @@ A ? !depictable(word,human)
 A by honour
 ~~~
 
-The council record opposes the denial and supports the inference.
-Yet the argument about honour still succeeds if we keep only
-the Definition as mapped here. It supplies both permission and
-the sitter, even though it leaves the first question open.
-Conversely, the anathema alone opposes the denial but supplies
-neither premise for honour, leaving its destination open. Each
-answer has a citation, yet neither passage can serve as
-[one fixed citation](../research/theory.md#a-criterion-for-a-fixed-selection)
-for both.
+On the local reading, the anathema alone opposes the denial but
+leaves the destination of honour open. The Definition alone leaves
+the first question open but supplies both premises for the second.
+Neither passage can serve as [one fixed citation](../research/theory.md#a-criterion-for-a-fixed-selection)
+for both answers.
 
-What do we gain by citing the council as a whole? We can now
-cite the anathema’s answer alongside any of the Definition’s
-four answers, three given directly and one inferred. That makes
-**four new pairs** of arguments and **no new inference**. Here
-the [supplier theorem](../research/theory.md#one-theorem-about-all-selections)
-has a simple application. The only passage that supplies the
-sitter already supplies permission, so it can complete the
-argument on its own.
+Citing the council as a whole lets us pair the anathema’s answer
+with each of the Definition’s four answers, three given directly
+and one inferred. We gain **four new pairs** of arguments and
+**no new inference**. Here the [supplier theorem](../research/theory.md#one-theorem-about-all-selections)
+applies because the only passage that identifies the sitter
+already supplies permission to venerate the icon.
 
 This count treats an argument as a signed conclusion together
 with its minimal grounds, the grants left once we remove
@@ -242,17 +235,15 @@ Definition remains undecided.
 
 ### Could two names for the same sitter give different answers?
 
-The Father trial gives the icon a second sitter while keeping
-the first. We can now try the closer parallel with Cyril. Let
-the picture remain a portrait of Christ throughout, but describe
-him as the child Mary bore.
+In the Father trial we added a second sitter. For the closer
+parallel with Cyril we keep one sitter and vary how we name him.
+Does a portrait of the child Mary bore count as a portrait of
+the Word once we identify the child with the Word?
 
-To see whether the name makes a difference, we need to keep
-the descriptions separate. Following the
-[guide to alternative assignments](../research/observations.md),
-we give each row its own set of grants. For each of the five
-questions, [`assess`](../../casaubon/observations.py) reports what
-follows from that row alone under the registered rules.
+Following the [guide to alternative assignments](../research/observations.md),
+we give each row its own grants. For each of five questions,
+[`assess`](../../casaubon/observations.py) reports what follows from
+that row alone under the registered rules.
 
 Starting with all four grants of `787` (**Registered**), I remove
 only `represents(icon,word)` to get **Unnamed**. I assume we can
@@ -279,26 +270,21 @@ and the denial of *latria*.
 | Identified | supported | opposed | open | open | open |
 | Permission withheld | open | opposed | supported | open | open |
 
-The middle three rows look identical even though by **Identified**
-we know both whom the portrait shows and who that child is.
-The column to watch is **Depicts Word**. No rule lets us use the
-child’s identity to redescribe the painting. Pooling these grants
-with Registered would conceal the gap by supplying the very
-description at issue.
-
-Although the first four rows agree that we may venerate the icon
-and may not adore it, only Registered carries the honour to the
-Word. The last row shows why naming him alone also falls short.
-None of the five gives grounds for denying that honour reaches him.
+In **Identified** we know both whom the portrait shows and who
+that child is. Why is **Depicts Word** still open? No registered
+rule lets us use the child’s identity to redescribe the painting.
+Pooling this row with Registered would conceal the gap by
+supplying the very description at issue. None of the five rows
+gives grounds for denying that honour reaches the Word.
 
 ### Which rule could the evidence distinguish?
 
-The two omissions illustrate the Agda proof
+Unnamed and Permission withheld illustrate the Agda proof
 [`VerdictJoin.SplitHonour`](../../agda/KnowledgeOrder.agda#L900-L931).
 Permission to venerate the icon and the statement that it depicts
 the Word together support honour reaching the Word. Either premise
-alone leaves the question open. The other grants in Unnamed and
-Permission withheld play no part in that inference.
+alone leaves the question open. The other grants in these two
+rows play no part in that inference.
 
 Identified poses a different difficulty. Must we redescribe
 the portrait before the honour can reach the Word, or can it
@@ -359,11 +345,8 @@ A ? honourreaches(icon,child)
 | With Identity | supported | open |
 | With Any sitter | open | supported |
 
-Only the first row reports dialogue answers. The two proposed
-rules each support one answer, but for different reasons.
-Identity changes the description of the portrait, so the
-existing rule can carry honour to the Word. Any sitter keeps
-the description and carries honour to the child.
+Only the first row reports dialogue answers. The other two show
+what would follow if we added each proposed rule separately.
 
 No move can be dropped if these answers are to distinguish all
 three accounts. Without permission or without the depiction of
@@ -373,32 +356,32 @@ rules. Asking only about the Word would hide the effect of Any
 sitter, while asking only about the child would hide the effect
 of Identity.
 
-Return to “the depicted person” in the
-[local account](../../sources/08-images/README.md#L15). Our two
-readers agree about which icon they may venerate. Does the honour
-follow the sitter across names, or does it reach him under the
-name attached to the portrait? Athanasius’s account of renewal
-supplies no rule for transferring cultic honour. Neither proposal
+Our two readers can agree about which icon they may venerate
+and whom it depicts. What they might dispute is how to apply
+the phrase [“the depicted person” in the local account](../../sources/08-images/README.md#L15).
+Does the honour follow the sitter across names, or does it reach
+him under the name attached to the portrait? Neither proposal
 changes the reading of §14.2 or establishes what the council intended.
 
 ## Reproduction
 
-The portrait example above displays §14.2 and starts a fresh session
-with only the four grants of `787` and no private readings or
-commitments. To reproduce the reduced Identified exchange, start
-a separate `python3.12 -B dialogue.py` session without documents,
-grants or readings. Under the registered rules both questions
-remain open after A’s three commitments.
+Run each dialogue separately from the repository root, starting
+with no documents, commitments, or private readings. The portrait
+example displays §14.2 and loads only the four grants of `787`.
+For the reduced Identified exchange, enter A’s three commitments
+and two questions in `python3.12 -B dialogue.py` without loading
+the council record. Otherwise the editor’s choice of sitter
+would already settle the question about the Word.
 
-Run the following commands from the repository root. The first
-three show the empty catalog result for case 08, the four grants
-and one inference of `787`, and the five judgments of the
-[original exchange](../../sources/08-images/dialogue.txt).
-The last source command checks the separate Ephesus inference,
-while the [offline test](../../tests/test_foundations_honour.py)
+The first three commands show the empty catalog result for case
+08, the four grants and one inference of `787`, and the five
+judgments of the [original exchange](../../sources/08-images/dialogue.txt).
+
+The last source command checks the separate Ephesus inference.
+The [test of the rival rules](../../tests/test_foundations_honour.py)
 checks the assignments and the two hypothetical extensions. The
 [passage comparison](../../tests/test_warrant_scope_787.py) checks
-the two citations, their union and the separate choice of sitter.
+the two citations, their union, and the separate choice of sitter.
 These trials have no Agda answers.
 
 ```sh
@@ -410,11 +393,10 @@ python3.12 -B -m unittest tests.test_foundations_honour
 python3.12 -B -m unittest tests.test_warrant_scope_787
 ```
 
-Start a fresh `python3.12 -B dialogue.py` session without documents,
-commitments or private readings. The first eight moves reproduce
-lines 2–9 of the original exchange. The rest are hypothetical.
-The comments give the expected replies, with each `APPLIES` ending
-in `SUPPORTED  honourreaches(icon,word)`.
+In `python3.12 -B dialogue.py`, the first eight moves below
+reproduce lines 2–9 of the original exchange. The rest are
+hypothetical. The comments give the expected replies, with each
+`APPLIES` ending in `SUPPORTED  honourreaches(icon,word)`.
 
 ```text
 use 787
@@ -436,18 +418,18 @@ pop
 
 For the shorter comparison that isolates the effect of adding
 the Father as a sitter, keep only `use 787`, the first Father
-question and the block from `push` through `pop`. The `+` move
+question, and the block from `push` through `pop`. The `+` move
 reports the premise’s status before adding it, and the final
 `pop` removes the trial commitment.
 
 ### Does depictability identify this icon’s prototype?
 
-The Father trial retains all four grants of `787`, including the
-editor’s choice of a Christ icon. Can we recover that choice from
-permission and depictability alone? For this hypothetical control,
-start a **fresh** `python3.12 -B dialogue.py` session without
-documents, commitments or private readings. Each `+` records A’s
-own commitment.
+Withdrawing A’s claim that the icon depicts the Father leaves
+the editor’s choice of a Christ icon intact. Could A recover
+that choice from permission and depictability alone? For this
+hypothetical control, leave `787` out of the new
+`python3.12 -B dialogue.py` session. With the first two `+` moves A commits only to
+permission and depictability.
 
 ```dialogue
 A + permitted(veneration,icon)

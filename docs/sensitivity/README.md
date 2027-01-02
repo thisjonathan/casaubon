@@ -1,20 +1,22 @@
 # What depends on one rule or a pair of rules?
 
-In the [local account of the *Exposition of faith*](../../sources/07-wills/README.md)
-at Constantinople III, Christ’s human will follows his divine will.
-A reader might take their agreement to imply a single natural will, or their
-distinction to imply opposition. In the
-[wills dialogue](../../sources/07-wills/dialogue.txt#L2-L9) A tests both
-claims. Both receive the answer OPPOSED, but only the first denial
-requires an inference.
+Christ’s human will follows his divine will, according to the
+[notes on Constantinople III’s *Exposition of faith*](../../sources/07-wills/README.md).
+A reader might take their agreement to imply a single natural will,
+or their distinction to imply opposition. In the
+[wills dialogue](../../sources/07-wills/dialogue.txt#L2-L9) A tests
+both claims and gets OPPOSED for each. Which denial comes directly
+from our reading of the passage?
 
 The [editorial mapping for `681`](../../sources/07-wills/case.json#L16-L21)
-records two natural wills and a denial of opposition (`!opposition`)
-from the passage on natural volitions and action. Casaubon calls
-these starting claims **grants**. To exclude exactly one natural
-will we also need the [rule](../../casaubon/corpus.py#L94-L101)
+records both a count of two natural wills and a denial of opposition
+(`!opposition`) from the passage on natural volitions and action.
+Casaubon calls these starting claims **grants**. To deny that
+Christ has exactly one natural will, we apply the
+[rule for exact counts](../../casaubon/corpus.py#L94-L101)
 `naturalwillsTwoExcludesOne`. An exact count of two excludes one
-when both counts concern the same natural faculties.
+when both counts concern the same natural faculties. We keep all
+the grants and omit just this rule in the last column.
 
 | Question about `681` alone | With all rules | Without that step |
 | --- | --- | --- |
@@ -22,17 +24,13 @@ when both counts concern the same natural faculties.
 | `count(naturalwills,two)` | SUPPORTED | SUPPORTED |
 | `opposition` | OPPOSED | OPPOSED |
 
-Without that rule we can still cite the council for two wills that
-agree. Only the denial of one disappears. OPEN means neither claim
-nor denial follows in this fragment under the remaining rules.
-
-B reaches OPEN with **all** the rules. The speakers share the council
-passage so we can see the effect of changing **what they count**.
-Initially “one will” is AMBIGUOUS. Where A counts natural faculties,
-B asks about the will of the person who acts. The selected clauses
-give no personal count. When B adds [Cairo §8](../studies/07-wills.md)
+OPEN means that neither the claim nor its denial follows in this
+fragment. B reaches OPEN with **all** the rules and the same passage.
+Initially “one will” is AMBIGUOUS. A counts natural faculties,
+but B asks whether the acting person has one will. The council
+clauses give no personal count. When B adds [Cairo §8](../studies/07-wills.md)
 (`2014`), one personal will becomes SUPPORTED. Cairo also affirms
-the council’s count of two natural wills.
+two natural wills.
 
 ## What survives either omission but disappears under both?
 
@@ -41,10 +39,11 @@ suffered in his humanity? In the opening paragraph of section V,
 the local Latin excerpt
 [leo-cross](../../sources/catalog.json#L142-L154) has *crucifixus dicitur*,
 “is said to have been crucified” in the catalog gloss. The
-[reading of Leo28](../../sources/04-ephesus/README.md#god-suffered)
-takes Leo to attribute crucifixion to the Son. We identify the Son
-with the Word and use Leo’s contrast with divinity to locate the
-crucifixion in his humanity. That gives us one grant,
+[case notes for Leo28](../../sources/04-ephesus/README.md#god-suffered)
+take Leo to attribute crucifixion to the Son and describe the
+contrast with divinity that follows the excerpt. We identify the Son
+with the Word and use that contrast to locate the crucifixion in
+his humanity. That gives us one grant,
 `crucified(word,human)`. From it the rule `cross` yields
 `suffered(word,human)`.
 
@@ -164,10 +163,10 @@ loses only `proceeds(spirit,father)`.
 
 ## Finding cuts for one sign
 
-The [focused check](../../tests/test_grounds_rule_interaction.py)
-checks the cuts by deriving the conclusions afresh under all sixteen
-selections of `cross`, `passion`, `birth` and `title`. The example
-below allows every registered rule to be omitted.
+The [test of the cuts for suffering and Mary’s title](../../tests/test_grounds_rule_interaction.py)
+derives the conclusions afresh under all sixteen selections of
+`cross`, `passion`, `birth`, and `title`. The example below allows
+every registered rule to be omitted.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -259,15 +258,13 @@ agreement between speakers.
 
 ### Single and paired withdrawals
 
-What grounds remain for saying that the Word suffered in his humanity
-if we set aside the inference from crucifixion? For each selection
-of documents, `analyze` starts with all the rules and keeps the grants
-fixed. The two labels in `rules` name the rules to omit in separate
-trials. The example prints only the trial without `cross`.
-
-The transcription at [sources/catalog.json#142](../../sources/catalog.json#L142)
-gives Leo’s wording. The grants for all three documents appear in
-[sources/04-ephesus/case.json](../../sources/04-ephesus/case.json).
+Which grounds for the Word’s human suffering survive if we set
+aside the inference from crucifixion?
+We take Leo’s wording from [sources/catalog.json#142](../../sources/catalog.json#L142)
+and [the grants for all three documents](../../sources/04-ephesus/case.json)
+from the case mapping. For each selection, `analyze` starts with all
+the rules and omits one rule named in `rules` per trial.
+The example prints only the trial without `cross`.
 
 ```sh
 python3.12 -B - <<'PY'
@@ -385,10 +382,10 @@ propagate unchanged.
 
 ### Limits and proof steps
 
-* **Selection.** Both functions validate, deduplicate and sort exact
+* **Selection.** Both functions validate, deduplicate, and sort exact
   document keys and rule labels. Passing
   `rules=casaubon.corpus.RULES` selects every rule for trial. Unknown
-  keys, invalid local mappings, literals or origin strings raise
+  keys, invalid local mappings, literals, or origin strings raise
   `ValueError` even at `max_checks=0`.
 * **Budget.** The nonnegative integer `max_checks` bounds trials only.
   In `analyze`, `trials` maps labels to results. In `analyze_pairs` it
@@ -426,12 +423,12 @@ emit certificates.
 
 ### Sources consulted
 
-The comparisons use the local notes, catalog and mappings. External
+The comparisons use the local notes, catalog, and mappings. External
 references for [Constantinople III](https://www.papalencyclicals.net/councils/ecum06.htm),
 [Cairo §8](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5),
 [Leo’s Latin](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
 [the linked translation](https://www.newadvent.org/fathers/3604028.htm),
 [431 and Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm),
-[the Greek anathemas](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml)
+[the Greek anathemas](https://earlychurchtexts.com/main/cyrilofalex/twelve_anathemas.shtml),
 and [the Latin Quicumque](https://sourcebooks.fordham.edu/source/quicumque.asp)
 were not consulted.

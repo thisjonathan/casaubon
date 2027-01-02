@@ -1,6 +1,6 @@
 # Does a smallest repair preserve everything the speakers agree on?
 
-[Investigations](README.md) · [Procession](../studies/13-procession.md) · [Executable comparison](../../tests/test_inquiry_sign_repair.py)
+[Investigations](README.md) · [Who counts as one principle?](../studies/13-procession.md) · [Executable comparison](../../tests/test_inquiry_sign_repair.py)
 
 Cross out “alone” in “the Spirit proceeds from the Father alone”
 and you can still read “the Spirit proceeds from the Father”.
@@ -10,8 +10,9 @@ Suppose a reader takes the clause to name every source of the Holy
 Spirit’s eternal origin and records only “from the Father alone”.
 
 A reader of Augustine takes Father and Son together to be the source.
-If “from” means that each has a part in the Spirit’s origin, both
-readers can say “from the Father”. They disagree about the Son.
+If we can say “from” of each participant without implying that
+either acts separately, both readers can say “from the Father”.
+They disagree about the Son.
 
 What happens to their agreement if John’s reader withdraws the claim
 that the Father alone is the source? In this comparison we can strike
@@ -28,18 +29,20 @@ can raise the cost of ending a dispute when other speakers join in.
 
 ## What does each reader grant?
 
-A **grant** is a claim a reader accepts directly. The
-[registered reading](../../sources/13-procession/case.json) of
+A **grant** is a claim a reader accepts directly. For
 [`John1526`, Nova Vulgata, 15:26](https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_nt_evang-ioannem_lt.html)
-grants procession from the Father (**F**, `proceeds(spirit,father)`)
-and leaves exclusivity open. In the trial called **exclusive
-replacement** we substitute the Father alone (**E**,
-`soleorigin(spirit,father)`) for F. The [source note](../../sources/13-procession/README.md)
-suggests adding E to F instead. Neither trial takes “alone” from the Latin.
+the [registered reading](../../sources/13-procession/case.json)
+records one grant, procession from the Father (**F**, `proceeds(spirit,father)`),
+leaving exclusivity open. We call the choice in the opening example
+**exclusive replacement** because the claim that the Father alone
+is the source (**E**, `soleorigin(spirit,father)`) takes the place of F.
+The [source note](../../sources/13-procession/README.md) suggests
+adding E to F instead. Neither trial takes “alone” from the Latin.
 
 The [Quicumque, Spirit clause](https://sourcebooks.fordham.edu/source/quicumque.asp)
-gives us *a Patre et Filio*. Applying “from” to each name separately,
-we grant F and procession from the Son (**S**, `proceeds(spirit,word)`).
+gives us *a Patre et Filio*. Of the [two readings of the creed](../studies/13-procession.md#can-q-accept-an-open-claim-without-a-clash)
+we use the one that applies “from” to each name separately.
+We grant F and procession from the Son (**S**, `proceeds(spirit,word)`).
 Here `word` names the Son. The creed also denies that the Spirit was
 created.
 
@@ -57,19 +60,14 @@ principle). Its [mapping](../../sources/09-florence/case.json) likewise
 grants J and the count. We used the local excerpts and notes. The
 external editions remain unconsulted.
 
-The [rules](../../casaubon/corpus.py#L78-L89) give the readers of
-John and Augustine different grounds for F. If the Father is the
-sole source (E), he is a source. If Father and Son are the source
-together (J), we take each to participate in the Spirit’s origin.
-That step lets us infer both F and S from J without assuming that
-either acts separately.
-
-The same step brings the readers into conflict over S, since E
-excludes the Son’s participation. And each account rules out the
-other’s starting point. E denies J, and J denies E. Pooling the two
-accounts therefore gives us three **clashes**. For each of S, E,
-and J we can prove both signs, the affirmation and the denial.
-A denial supplies no proof that the affirmation is underivable.
+Under the [procession rules](../../casaubon/corpus.py#L78-L89),
+E and J each imply F. They give opposite answers about the Son.
+E excludes his participation, while J implies S because we take
+both Father and Son to participate. E also denies J, and J denies E.
+Pooling the two accounts
+thus gives us three **clashes**. For each of S, E, and J we can
+prove both signs, the affirmation and the denial. A denial supplies
+no proof that the affirmation is underivable.
 
 ## Which agreements survive?
 
@@ -107,31 +105,26 @@ left afterwards (∅ means none).
 | John1526 / Augustine5 | S, E, J | F | John1526 E → ∅ | Augustine5 J → ∅ | 0 |
 | John1526 / 1439 | S, E, J | F | John1526 E → ∅ | 1439 J → ∅ | 0 |
 
-Nicaea and Arius can each surrender the disputed claim and still
-affirm that the Father begets the Son. In the second row only the
-reader of the creed has that freedom. Since we recorded a separate
-grant for each name in *a Patre et Filio*, the reader can give up
-“from the Son” and keep “from the Father”.
+Why can the reader of the creed give up “from the Son” and keep
+“from the Father” when Augustine’s reader cannot? We recorded a
+separate grant for each name in *a Patre et Filio*. For Augustine
+we recorded a single claim about the pair. Withdrawing J leaves
+a count of one principle but no way to identify the Father.
 
-Why does neither withdrawal preserve the agreement in the third row?
-We have seen what John’s reader loses by withdrawing E. If Augustine’s
-reader yields instead, withdrawing J leaves a count of one principle
-but no way to identify the Father as a participant. John’s reader can
-still prove F from E. Either way, **the pool still gives us F**.
-Only when we ask each reader separately do we discover that we can
-no longer cite both. The same holds for Florence because we recorded
+In that case John’s reader still proves F from E. If John’s reader
+yields instead, Augustine’s reader still proves F from J. Either
+way, **the pool still gives us F**, but we can no longer cite both
+readers for it. The same holds for Florence because we recorded
 *ex utroque* as a single joint claim.
 
 ## Why can an apparently redundant grant matter?
 
-The [procession study](../studies/13-procession.md#can-q-accept-an-open-claim-without-a-clash)
-explains why the creed gives one clash and the joint reading three.
-Yet one withdrawal clears all three. To prove both signs of S we
-need J for the affirmation and E for the denial. To prove both signs
-of E we need E itself and J for its denial. For J the roles reverse.
-The same two entries thus appear in every dispute. What would we
-have to check if a reader had more than one way to prove a sign?
+What makes one withdrawal enough to clear all three clashes between
+the readers of John and Augustine? Every proof of a clash needs
+both E and J. For instance, without J we cannot affirm S, and
+without E we cannot deny it.
 
+What if a reader has more than one way to prove a sign?
 The whole-document [union theorem](theory.md#one-theorem-about-all-selections)
 does not cover cuts within a passage. We can instead use the
 [minimal support argument](theory.md#constructing-the-classes-without-a-table-of-partners).
@@ -153,10 +146,9 @@ the entries common to all the lists.
 To keep every agreement as well, we must spare any entry that either
 speaker needs in every proof of some shared sign.
 
-In the third row both E and J occur on every combined list, yet
-each is indispensable to its owner’s proof of F. Recording F
-alongside E gives John’s reader a second proof. Could that extra
-entry also prevent a repair?
+John’s reader needs E to prove F, and Augustine’s reader needs J.
+Recording F alongside E would let John’s reader surrender E without
+losing F. Could that extra entry also prevent a repair?
 
 ## Which repairs survive a separate record of the conclusion?
 
