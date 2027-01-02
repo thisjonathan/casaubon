@@ -35,7 +35,7 @@ Cyril’s argument separately.
 How much of Cyril’s letter do we need? In the
 [closing explanation of the title Theotokos](../../sources/catalog.json#L95-L109)
 the phrase *τὴν ἀρχὴν τοῦ εἶναι* occurs in a negative clause.
-In the local catalog entry for `431`, the editor renders it as
+In the local catalog entry for `431`, the editor renders the clause as
 “Not as though the nature of the Word, that is, his divinity, took its
 beginning from the holy Virgin.”
 
@@ -86,12 +86,16 @@ select the council because we take those passages together.
 
 ## What would certify a guard or a failure?
 
-These four documents are the only ones that can establish the
-Word’s human birth individually. Every one of them also establishes
-Mary’s title. We call the Word’s human birth a **guard** for the
-rule `title`. To apply the rule we still need the premise that
-the Word is God. The guard tells us *where to find* the conclusion,
-even if the witness grants it directly.
+Suppose a proof of Mary’s title cites three documents. How can
+we tell whether we need all three? We call a document a *supplier*
+of a claim if it grants the claim or can establish it alone.
+The four documents we have just considered are the only suppliers
+of the Word’s human birth. Every one also establishes Mary’s title.
+
+We call the Word’s human birth a **guard** for the rule `title`.
+To apply the rule we still need the premise that the Word is God.
+The guard tells us *where to find* the conclusion, even if the
+witness grants it directly.
 
 Checking the last step alone would leave a gap. What if a group
 could establish the Word’s human birth when none of its members
@@ -226,9 +230,17 @@ enumerating subsets or expanding shared derivations into trees.
 </details>
 
 In the reference edition we checked the 22 rows and found a
-guard for each of the 61 registered rules. To see how a rule
-could fail this test, we can keep all 22 mappings and change
-what we allow a reader to infer from them.
+guard for each of the 61 registered rules. So if three documents
+together establish a sign, we can follow the guards back to one
+of the three that establishes it alone. Either pair containing
+that witness will do. This answers our opening question for the
+selected passages taken together under each document key. It
+leaves open which witnesses a writer actually relied on.
+
+How much turns on the inferences we allow? We keep all 22 mappings
+and try two readings of the evidence that the Spirit shares the
+Father’s essence. The stricter reading requires one more premise.
+Whether we need another witness depends on who supplies it.
 
 ## Does the stricter reading need a third witness?
 
@@ -306,15 +318,19 @@ We used local mappings and catalog excerpts. The [parallel creeds](https://www.f
 and [*Tomus*](https://www.newadvent.org/fathers/2818.htm) were not
 consulted separately.
 
-To check which argument survives a deletion, we need to consider
-every route to the same conclusion. In an acyclic program we can
-put prerequisites before their consequences. Take the first head
-with an unguarded rule. The union theorem applies to the earlier
-rules, since all have guards and no later rule can establish an
-earlier sign. Thus for **every** route to this head, any premise
-the pool can prove has an individual supplier in it. A guarded
-route cannot work in the audit’s pool, for then the supplier of
-its guard would already prove the head alone.
+How can we tell from the individual rows whether *any* argument
+survives a deletion? We have to check every route to the same
+conclusion, and a premise might itself require several witnesses.
+
+In an acyclic program we can put prerequisites before their
+consequences. Consider the first conclusion in that order for
+which a rule lacks a guard. In this trial it is the claim that
+the Spirit shares the Father’s essence. All earlier rules have
+guards, and no later rule can establish an earlier sign. By the
+union theorem, then, for **every** route to this first failing
+head, any premise the pool can prove has an individual supplier
+in it. A guarded route cannot work in the audit’s pool, for then
+the supplier of its guard would already prove the head alone.
 
 We can therefore [try deleting each witness](../../casaubon/supports.py)
 and check all unguarded routes against the surviving rows. Once
@@ -323,11 +339,11 @@ cannot restore it. This property, called monotonicity, makes one
 pass enough. We can then name a rule that still applies and a
 surviving witness for each premise.
 
-Deletion alone cannot tell us how few witnesses would suffice.
+Suppose again that we allow only the stricter of the two additions.
+Can we find the fewest witnesses by deleting from the audit’s pool?
 With the four documents in the order `381`, `Quicumque`, `362`, `382`,
-the first three supply the strict rule’s premises in turn. All
-three survive deletion because removing a document cannot bring
-the letter into the proof. In the order `381`, `382`, `362`,
+the audit picks the first three. Deleting from that triple can
+never bring the letter into the proof. In the order `381`, `382`, `362`,
 `Quicumque`, the first two suffice. To find the minimum we must
 allow substitutions.
 
@@ -367,21 +383,30 @@ rule changes the registered reading.
 
 ## Can a guarded addition break the result?
 
-The Spirit rule left every individual closure intact, so all
-the old guards survived. An added rule with a guard of its own
-can have the opposite effect. It can give a document a premise
-of an older rule without giving it the conclusion.
+On the recorded reading of the letter, neither proposed Spirit
+rule has a guard. No witness supplies all the premises of either
+rule, so the individual rows stay fixed and all the old guards
+survive. Could we prevent any gain from pooling simply by insisting
+that each rule we add have a guard of its own?
 
-For an extension by rules alone, write
+We set aside both Spirit rules and return to the four witnesses
+to the Word’s human birth. We could rely on any of them for
+Mary’s title. Suppose a new inference lets us attribute that
+birth to the Word on the authority of a fifth document. Unless
+this witness also supplies the title, the birth no longer guards
+the old rule.
+
+When we add rules alone, we use a prime to mark the supplier
+sets after the addition. We write
 $\Delta(p)=W'(p)\setminus W(p)$ for the new suppliers.
 **An old guard $p$ for $q$ survives exactly when
 $\Delta(p)\subseteq W'(q)$.** All the old suppliers keep their
 proofs of the head, so only a new supplier can break the inclusion.
 Even then another position may guard the rule.
 
-For Mary’s title, the guard at risk is the Word’s human birth.
-How much does a writer tell us about that birth by saying that
-the Word united himself to humanity? In
+Could we count Vincent of Lérins as a witness to the birth on
+the strength of his claim that the Word united himself to
+humanity? In
 [Vincent, *Commonitorium* XIV, analogy of soul and flesh](../../sources/catalog.json#L285-L301),
 the [mapping for `Vincent14`](../../sources/05-chalcedon/case.json#L28-L38)
 reads *uniendo se homini* as `union`. It also denies that the Word
@@ -438,14 +463,17 @@ SUPPORTED for the title.
 
 ## Which argument needs the fewest witnesses?
 
+Suppose we allow both the strict Spirit inference and the
+inference from union to human birth. Will the first failure
+we find also need the fewest witnesses?
+
 In the [Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
 the mapping of `381` assigns shared worship to the Spirit clause
 and the Word’s divinity to the clause on the Son. The same creed can
 therefore take the place of Nicaea in the argument about Mary while
-retaining its role in the argument about the Spirit. We keep `381`,
-`Quicumque`, and `362`, bring in `Vincent14` as the fourth witness,
-and allow both the strict Spirit inference and the inference from
-union to human birth. Both remain editorial experiments.
+retaining its role in the argument about the Spirit. For this
+editorial experiment we keep `381`, `Quicumque`, and `362` and
+bring in `Vincent14` as the fourth witness.
 
 If we take conclusions in the checker’s prerequisite order, the first
 failure concerns the Spirit. To establish that the Spirit shares the
@@ -491,9 +519,10 @@ might require.
 Across the whole collection, a single document such as Cyril’s
 letter suffices for Mary’s title. A search for the fewest witnesses
 would miss both of Vincent’s trial pairs. Yet within each pair,
-removing the creed costs us the proof. To find out whether any
-three documents need each other in this way under the registered
-rules, we must keep every minimal support.
+removing the creed costs us the proof. The guards already tell
+us that no three documents need each other in this way under the
+registered rules. To check that answer independently, we return
+to the reference edition and keep every minimal support.
 
 We can [compare readings within documents](witnesses.md) or ask
 [whether substituting one fragment for another changes a verdict](silent-pairs.md).
@@ -527,7 +556,8 @@ later in the argument.
 For an independent check we need a bound on the documents required
 by a *whole proof*. The earlier bound of $k$ concerns a single
 unguarded rule. The rule for Mary’s title has only two premises,
-yet proving the Word’s human birth may itself require two witnesses.
+yet the proof of the Word’s human birth can have two premises of
+its own.
 
 Think of the proof as a tree with a direct grant at each leaf.
 Count one for a grant, add the counts of the premises at each
