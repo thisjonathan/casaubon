@@ -2,17 +2,17 @@
 
 Could the Word, God’s Son, have taken a human body and soul without
 taking a human mind? In Letter 101 to Cledonius, Gregory of Nazianzus
-answers the objection with a maxim about healing. Whatever the Word
+answers with a maxim about healing. Whatever the Word
 leaves out when he becomes human remains unhealed. If that holds for
 each part of us, leaving out the mind would cost us the hope that
 our very power of thought has been healed.
 
 Suppose we grant that the intellect has been healed. Can we now
 conclude that the Word took a human mind? In Casaubon’s dialogue,
-applying the maxim to the intellect gives us a reason to resist
-the objection. Accepting it would commit us to denying the very
-healing we just affirmed. The rules leave it open which claim to
-give up.
+the maxim gives us a reason to resist the objection that the Word
+took no human mind. If we apply the maxim to the intellect and
+accept the objection, we must deny the very healing we just
+affirmed. The rules leave it open which claim to give up.
 
 To see what the maxim contributes to Gregory’s answer, we first
 ask whether the words of the letter let us single out the intellect.
@@ -35,10 +35,12 @@ force of a wider argument.
 
 The local catalog gives the gloss “For what is unassumed is unhealed.”
 The opening word of the gloss renders *γὰρ*. Gregory is giving a
-reason, but the words quoted here never mention the mind. According to the
+reason. How does it answer the objection that Christ took a body
+and soul without a human mind? The maxim itself never mentions
+the mind. According to the
 [case notes](../../sources/12-gregory/README.md#L5-L21), the argument
-in Letter 101 (Ep. CI) leads from the objection about a mindless human
-through the example of half of Adam to the distinction between soul
+in Letter 101 (Ep. CI) leads from this objection through the
+example of half of Adam to the distinction between soul
 and intellect. The notes also report that Gregory explicitly affirms
 a human mind. The catalog gives no separate Greek quotation for that
 affirmation. Neither the edition above nor
@@ -47,8 +49,8 @@ consulted.
 
 Two starting premises, or *grants*, share the reference
 [Ep. CI, against a Christ without a human mind](../../sources/12-gregory/case.json#L8-L11).
-The editor takes `mind(word)`, the affirmation that the Word took a
-human mind, from the wider argument. The catalog attaches only
+Casaubon’s editor takes `mind(word)`, the affirmation that the Word,
+God’s Son, took a human mind, from the wider argument. The catalog attaches only
 `requires(intellect)` to the maxim. Here the editor applies it to
 one faculty. If the Word failed to assume the intellect, that is,
 to take it as his own, it would remain unhealed.
@@ -63,29 +65,30 @@ exclamation mark records an explicit denial. No rule takes us back
 from an affirmation of healing to an affirmation of assumption.
 
 Gregory’s entry leaves out the objection and both answers about
-healing. Even the application to the intellect calls for a choice.
+healing.
 
 ### Does “what is unassumed” range over each faculty?
 
-The two terms *ἀπρόσληπτον, ἀθεράπευτον* describe the same “what”
-in the catalog gloss. Whatever is left out is itself what goes
-unhealed. The excerpt names neither a faculty nor the one who
-assumes it. Does the wording allow us to single out one faculty?
+In Gregory’s maxim in Letter 101, the two terms *ἀπρόσληπτον, ἀθεράπευτον*
+describe the same “what” in the catalog gloss. Whatever is left out
+is itself what goes unhealed. The excerpt names neither a faculty
+nor the one who assumes it.
 
 On a **distributive** reading, we can take each component of humanity
-in turn. The objection about a mindless human gives us reason to
-single out the intellect. The more sharply Gregory distinguishes
-intellect from soul, the more natural it seems to ask what would
-become of the intellect if the Word took the soul but left the
-intellect out. Taking the Word as the one who assumes and applying
-the maxim to this faculty gives the editor R, `requires(intellect)`.
+in turn. The case notes report an objection about the Word, God’s
+Son. What if he took a human soul but left out the mind? The more
+sharply Gregory distinguishes intellect from soul, the more reason
+we have to ask what would become of the intellect itself. On this
+reading it would go unhealed. We call this application of the maxim
+to the intellect R, `requires(intellect)`.
 
 A reader concerned with **the whole** can give the distinction between
 soul and intellect a different role. If the example of half of Adam
 shows why the Word had to take our humanity in full, the distinction
 explains why even a body with a soul would fall short without a mind.
-That reader can affirm A, `mind(word)`, while withholding R. What
-remains in doubt is whether we can speak of the intellect’s healing
+That reader can affirm that the Word took a human mind
+(A, `mind(word)`) while withholding R. What remains in doubt
+is whether we can speak of the intellect’s healing
 separately. The local excerpt gives too little of the surrounding
 Greek to settle the scope.
 
@@ -101,14 +104,15 @@ maxim nor a proof about the whole.
 How could we tell whether two readers who agree that the Word took
 a human mind also apply the maxim to the intellect? **Whole** grants A alone.
 **Passage** adds R, giving us the registered **first passage** of
-Ep. CI. **Clause** and **Application** let us vary R in the same way
+Letter 101. **Clause** and **Application** let us vary R in the same way
 without A. The empty set ∅ means the clause has supplied no grant
 in this vocabulary.
 
 The [`assess` comparison](../research/observations.md#a-family-of-mappings-for-augustine)
 follows each row separately. After the initial questions about mind
-and healing, Reader raises the objection M, `!mind(word)`, then adds
-the hope H, `healed(intellect)`, in the last column. **SUPPORTED**
+and healing, the dialogue speaker Reader denies that the Word took
+a human mind (M, `!mind(word)`), then adds the hope that the intellect
+has been healed (H, `healed(intellect)`) in the last column. **SUPPORTED**
 means that only the affirmation follows from the evidence and rules
 at that point, **OPPOSED** that only the denial follows. **OPEN**
 means neither follows and **BOTH** means both do.
@@ -130,30 +134,35 @@ in every row.
 
 ### When can the answers reveal the application?
 
-The objection revealed the difference because neither reader had
-another reason to deny healing. To see when answers about mind and
-healing alone can reveal the application, we can ask
+Suppose two readers of Gregory’s Letter 101 differ only over the
+application of the maxim to the intellect (R). For the reader who
+accepts R, the intellect would remain unhealed if the Word took no
+human mind. To see when the readers’ answers about mind and healing
+will differ, we can ask
 [what each proof still needs](../research/theory.md#constructing-the-classes-without-a-table-of-partners).
 
-Start with any set of direct grants, affirmative or negative, that
-omits R. No registered rule concludes R, M, A, or H, so adding R
-cannot change the mind verdict or supply a hope of healing. There
-are just two minimal ways to establish `!healed(intellect)`. Reader
-can grant it directly or supply R and M together. Adding R therefore
+No registered rule concludes R, the affirmation that the Word took
+a human mind (A), the objection that he did not (M), or the hope
+that the intellect has been healed (H). Adding R to any set of
+direct grants that omits it therefore leaves the answer about the
+mind unchanged and cannot supply H. There are just two minimal ways
+to deny healing, `!healed(intellect)`. A reader can grant the denial
+directly or supply R and M together. Adding R therefore
 changes the healing verdict **exactly when M is present and a direct
 denial of healing is absent**.
 
 A direct denial in both readings hides the difference permanently
 from these questions. Whatever we add to both, each already has the
 conclusion R could help prove. Otherwise M completes the proof only
-for the reader with R. The verdict changes from OPEN to OPPOSED
-unless H is present, in which case it changes from SUPPORTED to BOTH.
+for the reader with R. Without H, the verdict changes from neither
+answer (OPEN) to denial alone (OPPOSED). With H, it changes from
+affirmation alone (SUPPORTED) to both answers (BOTH).
 
-We can isolate the role of hope with just
+We can see what happens without the hope of healing by keeping just
 lines 3, 8, and 10 of the [case 12 dialogue](../../sources/12-gregory/dialogue.txt).
 In a fresh `python3.12 -B dialogue.py` session with no documents,
-commitments, or readings, Reader affirms (`+`) the application,
-denies (`-`) assumption, and asks (`?`) about healing.
+commitments, or readings, the speaker Reader affirms (`+`) the
+application, denies (`-`) assumption, and asks (`?`) about healing.
 
 ~~~dialogue
 Reader + requires(intellect)
@@ -162,29 +171,34 @@ Reader ? healed(intellect)
 ~~~
 
 The answer is OPPOSED. Removing either commitment leaves healing
-OPEN. With only the objection we are back at the Clause trial.
-Hope makes the denial a source of conflict, but the argument for
-the denial is complete without it. Where, then, might we find
-positive evidence for the mind?
+OPEN. Hope makes the denial a source of conflict, but the argument
+for the denial is complete without it.
 
 ## Does Oration 30 give the same argument?
 
-**§1** In Oration 30 Gregory has to explain how the same Son can be
-spoken of in ways that seem incompatible. He distinguishes two kinds
-of sayings about Christ.
+In Letter 101 Gregory of Nazianzus asks what would go unhealed
+if the Word, God’s Son, took no human mind. Does Oration 30 give
+us grounds for saying that the Son took a mind, and do those
+grounds depend on healing?
+
+**§1** Gregory distinguishes two kinds of sayings about Christ
+to explain how the same Son can be spoken of in ways that seem
+incompatible.
 He assigns the higher sayings *τῇ θεότητι* (“to the divinity”)
 and the more human ones *τῷ νέῳ δι’ ἡμᾶς Ἀδὰμ* (“to the new Adam for our sake”).
-This distinction helps us read the editor’s two claims about suffering
-in the letter. The first, `suffered(word,human)`, says that the Word
+This distinction helps us see how Casaubon’s editor can attribute
+two apparently conflicting claims about suffering to Letter 101.
+The first, `suffered(word,human)`, says that the Word
 suffered as man. The second, `!suffered(word,divine)`, denies that
 he suffered as God. The subject remains the same while the respect
 in which we speak of him changes. The distinction by itself cannot
 establish [that suffering occurred](#who-suffered).
 
 **§15** A similar difficulty arises over what the Son knows.
-Ignorance of the last day might seem particularly good evidence
-for a human mind. Yet *Δέκατον αὐτοῖς* (“tenth for them”)
-introduces the opponents’ objection. Gregory’s reply turns on a
+If the Son does not know when the last day will come, his ignorance
+might seem particularly good evidence for a human mind. Yet the
+words *Δέκατον αὐτοῖς* (“tenth for them”) introduce the objection
+of Gregory’s opponents. Gregory’s reply turns on a
 change of verb in *γινώσκει μέν, ὡς θεός, ἀγνοεῖν δέ φησιν, ὡς ἄνθρωπος*
 (“he knows as God, but says he does not know as man”). He adds a condition,
 *ἄν τις τὸ φαινόμενον χωρίσῃ τοῦ νοουμένου* (“if one distinguishes
@@ -204,7 +218,8 @@ The note’s alternative distinguishes the appearance of the saying from
 its meaning. A casual reader might hear an assertion of absolute
 ignorance where closer attention to “as man” reveals a qualification.
 The condition would then tell us how to hear the saying without
-specifying which faculties the Son assumed. Neither reading alone warrants `mind(word)`.
+specifying which faculties the Son assumed. Neither reading alone warrants `mind(word)`,
+the claim that the Word took a human mind.
 
 What makes the human attribution seem so clear to Gregory? The
 [*γὰρ* (“for”)](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L1794)
@@ -267,9 +282,10 @@ python3.12 -B -m casaubon.patristics oration-30 21
 In a fresh `python3.12 -B dialogue.py` session without documents,
 grants, or readings, the voice Trial provisionally accepts the §21
 reading that the Son took a human mind.
-Trial then entertains Reader’s hypothetical objection. By delaying
-the application of the maxim until after the first question about
-healing, we can see how much turns on that further step.
+Trial then tries out the opposite claim, that the Son took no human
+mind. We ask about healing before and after applying the maxim to
+see whether the clash over the mind alone tells us anything about
+healing.
 
 ```dialogue
 Trial + mind(word)
@@ -279,9 +295,10 @@ Trial + requires(intellect)
 Trial ? healed(intellect)
 ```
 
-Trial’s two claims about the mind already give **BOTH**, yet healing
-stays **OPEN** until the maxim makes it **OPPOSED**. Which of the
-two claims did the work? Remove the affirmation drawn from §21 and
+Trial can both affirm and deny that the Son took a mind (**BOTH**).
+Neither answer about healing follows (**OPEN**) until the application
+of the maxim gives grounds for denial alone (**OPPOSED**). Which
+claim about the mind did the work? Remove the affirmation drawn from §21 and
 the mind verdict falls to OPPOSED, but healing still goes from OPEN
 to OPPOSED. Remove the objection instead and both answers about
 healing are OPEN, just as they are when both mind moves are removed.
@@ -292,13 +309,15 @@ has supplied no such denial.
 
 ## Two objections, one clash
 
-Where Trial has grounds only to deny healing, Reader in the original
-dialogue has also affirmed it. Could we trace the resulting clash
-back to the objection about the mind if all we knew was the verdict
-on healing? Even someone who accepts the need for complete humanity
-could challenge the hope of healing itself. We keep Reader’s
-application of the maxim and hope of healing fixed as we vary the
-objections.
+In the original dialogue, Reader applies Gregory’s maxim to the
+intellect and affirms that the intellect has been healed. When
+Reader tries the objection that the Word took no human mind, the
+maxim gives grounds to deny healing as well. Could we infer from
+that clash alone which objection Reader tried?
+
+Even someone who accepts the need for complete humanity could
+challenge the hope of healing itself. We keep Reader’s application
+of the maxim and hope of healing fixed as we vary the objections.
 
 | Hypothetical addition to Reader | Healing | Human mind | Ground for denying healing |
 | --- | --- | --- | --- |
@@ -328,8 +347,9 @@ healing as a separate premise
 
 ## What changes with constructive negation?
 
-In Reader’s original trial, why can’t we reject the objection that
-led to the clash and affirm that the Word took a human mind?
+In the dialogue, Reader can both affirm and deny that the intellect
+has been healed. Why can’t we reject the objection that led to this
+clash and affirm that the Word took a human mind?
 As `undecided` shows in [Reports](../../agda/Healing.agda#L9-L46),
 the maxim and the hope of healing leave the mind question open.
 Withdrawing the extra premise `denyMind` resolves the clash over
@@ -394,9 +414,10 @@ Word had left the mind out. Our power of thought would remain unhealed.
 
 ## Replay the argument
 
-In the dialogue we return to signed affirmations and denials.
-Reader begins by affirming healing and has no answer about the mind.
-How do the answers change when we take our premises from the letter?
+In the dialogue a denial is a claim a speaker can make. Reader
+applies the maxim to the intellect and affirms its healing, yet
+has no answer about the mind. How do the answers change when we
+take our premises from Gregory’s Letter 101?
 
 Run the commands from the repository root. The catalog search
 identifies the grant attached to the maxim. For the wider letter the
@@ -424,6 +445,9 @@ the editor’s reading of the letter.
 sign follows in the current fragment.
 
 ### Original trial, lines 3–13 and 15–17
+
+Reader tries denying that the Word took a human mind. How does
+that change the answer about healing?
 
 ```text
 Reader + requires(intellect)    # OPEN  requires(intellect)
@@ -459,6 +483,9 @@ which is why intersecting their separate conclusions would lose it.
 
 ### Counterfactual · a direct denial of healing
 
+What would the healing rule contribute if Reader denied healing
+outright before raising the objection about the mind?
+
 ```
 Reader + requires(intellect)
 Reader + healed(intellect)
@@ -481,8 +508,9 @@ route to the denial of healing.
 
 ### What if the denial meets an affirmation?
 
-Here Author is the dialogue voice who provisionally admits the
-objection alongside the letter’s own affirmation.
+Author accepts the editor’s reading of Letter 101, including the
+claim that the Word took a human mind. If Author provisionally
+denies that claim too, does the clash extend to healing?
 
 ```text
 Author uses Gregory101
@@ -497,26 +525,29 @@ Author ? mind(word)             # SUPPORTED  mind(word)
 Author ? healed(intellect)      # OPEN  healed(intellect)
 ```
 
-The clash now concerns the mind. The letter’s affirmation stands
-alongside the denial that activates the healing rule. Since Author
-lacks Reader’s extra premise, only the negative sign of healing
-follows. Neither clash settles the unrelated creation question.
+The denial activates the healing rule. Since Author has never
+affirmed healing as Reader did, only the denial of healing follows.
+Neither clash settles the unrelated question of whether the Word
+was created.
 
 The [NoMind trial in case 11](11-counterpositions.md#index-by-signed-objection)
 shows how the clash over the mind can arise independently of Gregory’s
 maxim. In separate pools the objection meets the affirmation from
-`382` or `451`. Each pool gives `BOTH` on the mind without invoking
-healing.
+the synodal letter of Constantinople (`382`) or from Chalcedon
+(`451`). Each pool gives `BOTH` on the mind without invoking healing.
 
 ## Who suffered?
 
-On [line 18](../../sources/12-gregory/dialogue.txt#L18) Author can
-affirm that the Word suffered in the flesh. Nothing in the argument
-about the human mind and its healing establishes that the Word
-suffered. The registered reading of Letter 101 gives Author the
-event as a separate premise. What evidence entitles us to cite
-Gregory alongside Cyril of Alexandria as a witness to the Passion,
-Christ’s suffering on the cross?
+What evidence entitles us to cite Gregory of Nazianzus alongside
+Cyril of Alexandria as a witness to the Passion, Christ’s suffering
+on the cross?
+
+In the dialogue, Author speaks for Casaubon’s reading of Gregory’s
+Letter 101 to Cledonius. On [line 18](../../sources/12-gregory/dialogue.txt#L18)
+Author can affirm that the Word, God’s Son, suffered in the flesh.
+The editor grants this event as a separate premise and denies that
+the Word suffered in his divinity. Neither claim follows from the
+argument about the human mind and its healing.
 
 For `Gregory101`, [gregory-passion](../../sources/catalog.json#L175-L190),
 “Contrast of flesh and divinity”, the catalog transcribes *παθητὸν σαρκί, ἀπαθῆ θεότητι*.
@@ -533,16 +564,17 @@ We can see what such evidence would look like in
 In *τὸν τοῦ Θεοῦ Λόγον παθόντα σαρκὶ* the participle *παθόντα*
 attributes suffering to the Word of God by name. The catalog gloss
 begins “The Word of God having suffered in flesh”. The editor
-takes the content of the confession Cyril requires as a premise of
-his argument. That is an editorial decision, but the event is
-already there in the confession.
+chooses to count the content of Cyril’s required confession as a
+premise of his argument. The confession itself supplies the event.
 
-The parallel edition takes Gregory’s adjectives as evidence only
-of capacity in one respect and incapacity in the other. It records
-the contrast in prose because the vocabulary has no predicate for
-capacity to suffer. With both judgments about the event withheld, Author’s
-answer on line 18 becomes OPEN. We can no longer cite the two
-excerpts together for the event, but we have no evidence here
+How much of this agreement survives if we rely on Gregory’s
+adjectives alone? Casaubon’s parallel edition takes them as evidence
+only of capacity in one respect and incapacity in the other. It
+records the contrast in prose because the vocabulary has no predicate
+for capacity to suffer. With both judgments about the event withheld,
+Author’s answer on line 18 becomes OPEN. These premises give us no
+grounds to affirm or deny that the Word suffered in the flesh.
+We lose a second witness to the event without gaining evidence
 that Gregory disagrees with Cyril.
 
 There is a reason to treat the two halves of Gregory’s phrase
@@ -550,20 +582,23 @@ differently. A capacity may go unexercised, but if the Word was
 incapable of suffering in his divinity at the time of the Passion,
 we can exclude suffering in that respect. We could therefore retain
 `!suffered(word,divine)` alone and still leave the event in the flesh
-open. Both readings preserve Mary’s title Mother of God.
+open. Both readings retain a separate premise of the letter’s
+second passage, Mary’s title Mother of God.
 
 Can Gregory’s other writings help us separate the identity of the
-sufferer from the question of what happened? Return to the new Adam
-in [Oration 30 §1](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L116-L160).
-The phrase continues with *θεῷ παθητῷ κατὰ τῆς ἁμαρτίας*
+sufferer from the question of what happened? In
+[Oration 30 §1](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L116-L160)
+Gregory assigns the more human sayings about Christ to the new
+Adam. The phrase continues with *θεῷ παθητῷ κατὰ τῆς ἁμαρτίας*
 (“to God capable of suffering against sin”). Here the adjective
 agrees with “God”. Even if we identify this God with the Son, naming
 him tells us who can suffer without implying that it is by virtue
 of his divinity that he can suffer.
 
 [Mason’s footnote](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L152-L157)
-goes further. In his reading the divine person suffered by virtue
-of the nature he assumed, while the Godhead itself remained free
+in his edition of the oration goes further. In his reading the
+divine person suffered by virtue of the nature he assumed, while
+the Godhead itself remained free
 from suffering. His [note on the continuation](../../sources/_texts/first1k/tlg2022.tlg010.1st1K-grc1.xml#L179-L182)
 helps explain how he gets from a capacity to a deed. Mason takes
 the action against sin to mean overcoming sin by suffering. If the
@@ -594,13 +629,12 @@ Letter 101.
 
 ### How much of the letter must we cite?
 
-On the editor’s reading, Gregory and Cyril agree that the Word
-suffered, and Cyril and the Second Council of Constantinople agree
-that the Word was crucified. Gregory and the council complete the
-[triangle of agreements](../research/agreement-topology.md#what-the-editor-can-change)
-in two ways. They agree about the human mind and about Mary’s title.
-Can a single passage of Gregory establish both his agreement with
-Cyril and his agreement with the council?
+Can a single passage of Gregory’s Letter 101 establish his agreement
+with both Cyril of Alexandria and the Second Council of Constantinople?
+In the [triangle of agreements](../research/agreement-topology.md#what-the-editor-can-change)
+the editor credits Gregory and Cyril with the claim that the Word
+suffered in the flesh. Gregory and the council agree on two other
+points, the Word’s human mind and Mary’s title Mother of God.
 
 The [mapping of Ep. CI](../../sources/12-gregory/case.json#L7-L16)
 puts the mind beside the maxim in one passage and groups the Passion
@@ -612,6 +646,10 @@ We compare the two passages as separate witnesses and as one
 letter while keeping the other 21 witnesses intact, including
 [Constantinople II in 553](../../sources/06-one-nature/case.json#L15-L34),
 where mind, title, and crucifixion come from different anathemas.
+Cyril and the council both affirm that the Word was crucified in
+the flesh. Under the editor’s rule they can therefore infer that
+he suffered in the flesh.
+
 In each comparison we join witnesses whenever their common premises
 prove either suffering in the flesh or the claim named in the second
 column. Three witnesses fill a triangle only if all three share such
@@ -651,8 +689,10 @@ literary boundary in Gregory’s argument.
 
 ### Can another passage restore the agreement?
 
-Suppose our reader keeps the denial of divine suffering but withholds
-the claim that the Word suffered in his humanity. The
+Suppose a reader of Gregory’s Letter 101 keeps the denial of divine
+suffering but withholds the claim that the Word suffered in his
+humanity. Could Gregory and Cyril still share grounds for affirming
+that the Word suffered in the flesh? The
 [Chalcedon study](05-chalcedon.md#does-the-word-suffer-in-the-divine-respect)
 offers a way to reach that conclusion from a different premise. In
 [Oration 29 §20](../../sources/_texts/first1k/tlg2022.tlg009.1st1K-grc1.xml#L2324-L2326)
@@ -669,7 +709,8 @@ The table keeps the mind, maxim, and Marian title throughout. The
 first two answers in each row belong to the reader alone. For the
 last two, we keep only the **direct grants in common** with
 [Cyril12, Anathema XII](../../sources/04-ephesus/case.json#L53-L60)
-or [553, Anathema 10](../../sources/06-one-nature/case.json#L31-L34)
+or the Second Council of Constantinople
+([553, Anathema 10](../../sources/06-one-nature/case.json#L31-L34))
 and ask whether those premises suffice for P. These comparisons
 use the local mappings and all registered rules. The linked editions
 of the anathemas were not consulted.
@@ -742,13 +783,18 @@ python3.12 -B -m unittest tests.test_grounds_wording
 ## Verification
 
 The [mapping test](../../tests/test_foundations_gregory.py) checks the
-first table by comparing `assess` with independent rounds of rule
-application. It also replays the reduced exchange and checks the
-effect of deleting each commitment in turn. Across the 16 subsets
-of A, H, M, and a direct denial of healing, adding R changes four
-healing verdicts and no mind verdicts. In precisely those four cases
-the objection is present and no one has granted a denial of healing
-directly.
+four readings of Gregory’s maxim in the first table by comparing
+`assess` with independent rounds of rule application. It also
+replays the reduced exchange and checks the effect of deleting
+each commitment in turn.
+
+The test varies four premises independently. We can affirm that
+the Word took a human mind (A), affirm that the intellect was
+healed (H), raise the objection that he took no mind (M), or deny
+healing directly. Across the 16 subsets of these premises, applying
+the maxim to the intellect (R) changes four healing verdicts and
+no mind verdicts. In precisely those four cases the objection is
+present and no one has granted a denial of healing directly.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_gregory

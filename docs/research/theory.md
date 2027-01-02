@@ -20,19 +20,24 @@ crucifixion. If we omit Cyril’s first clause and
 we lose the only premise they share for Christ’s suffering.
 
 If we [pool the evidence](#which-distinctions-between-presentations-matter-under-which-operations),
-the cut costs us no conclusion under the editor’s rules. We can
-infer suffering from crucifixion even before adding Gregory. Cyril
-gives both clauses, leaving it to the editor to supply that inference.
+we can use a premise from either author. Under the editor’s rules
+the cut costs us no conclusion. We can infer suffering from
+crucifixion even before adding Gregory. Cyril gives both clauses,
+leaving it to the editor to supply that inference.
 For a [reader who withholds the inference](#what-if-the-inference-itself-is-in-dispute),
 the shorter record alone leaves suffering OPEN. Neither affirmation
 nor denial follows from this fragment under that reader’s rules.
 
-In this example we can even answer the pooled question simply by
-consulting the two individual answers. The [theorem on whole documents](#one-theorem-about-all-selections)
+To tell whether the pooled evidence establishes suffering under
+the editor’s rules, we need only ask whether either author supports
+the claim on his own. The [theorem on whole documents](#one-theorem-about-all-selections)
 explains why that shortcut works for every affirmation and denial
 across the 22 fragments in the reference edition. It depends on
 which premises come together in a fragment. Divide a letter between
 two speakers and two inconclusive answers can conceal a complete proof.
+We will ask what each speaker must report if we are to recognize
+such a proof. Where the speakers’ premises depend on how we read
+a phrase, we will also ask whether one reading works across texts.
 
 ## Which distinctions between presentations matter under which operations?
 
@@ -42,15 +47,16 @@ grants and adds everything the rules let us infer. A reader may
 save just the answers to selected questions about that closure.
 These are the reader’s *observations*.
 
-In the [two presentations of Cyril’s confession](agreement-topology.md#three-witnesses-three-grounds),
+In the [two presentations of Cyril’s Twelfth Anathema](agreement-topology.md#three-witnesses-three-grounds),
 $K$ says the Word, God’s Son, was crucified and $P$ that he suffered,
 both “in the flesh,” understood here as in his humanity. Since the
 editor accepts $K\Rightarrow P$, the short record $A=\{K\}$ and the
 full record $B=\{K,P\}$ have the same closure.
 
-**Pooling** takes the union ($\cup$) of the grants. On the wider
-reading Gregory supplies $P$ without $K$, so pooling with him
-restores the omitted clause directly. But even a partner who
+**Pooling** takes the union ($\cup$) of the grants. On our wider
+reading of Gregory of Nazianzus’s Letter 101, Gregory affirms the
+event of suffering ($P$) without granting crucifixion ($K$).
+Pooling with him restores the omitted clause directly. But even a partner who
 says nothing about suffering cannot expose the cut by pooling.
 For any partner’s grants $X$ and closure $C$ we have
 
@@ -80,10 +86,15 @@ although both witnesses separately support it.
 
 ### When is a particular comparison safe?
 
-A comparison is *safe* if a reader who saved only the closure can
-recover everything the original grants would establish in common
-with a fixed witness. In other words, equal closures must remain
-equal after intersection with that witness’s grants $X$.
+Suppose we saved all the conclusions of a passage but forgot
+which of them we took directly from it. Can we still tell what
+the passage and a second witness establish on common grounds?
+
+Write $C(A)$ for the closure of a record $A$, its direct premises
+or *grants* together with everything we can infer from them.
+We fix the second witness’s grants $X$ and reason from the grants
+the two share. The comparison is *safe* if records with equal
+closures still give equal closures after we intersect each with $X$.
 
 If any affirmation or denial (either *sign*) can be a grant, we
 can test one rule at a time. A positive Horn rule licenses one
@@ -98,7 +109,10 @@ $$
 **Why the test is necessary.** If a rule fails, compare its premises
 $U$ with the fuller record $U\cup\{q\}$. The rule makes their
 closures equal, yet only the fuller record proves $q$ after
-intersection. Cyril’s two records give just such a pair.
+intersection. For example, the editor infers suffering from
+crucifixion. Gregory’s Letter 101, as we read it, grants suffering
+but omits crucifixion. Only the fuller record of Cyril’s Twelfth
+Anathema retains suffering when we compare it with Gregory’s letter.
 
 **Why it suffices.** Suppose the editor can prove a sign that the
 witness grants, so $q\in C(A)\cap X$. Can we rebuild the proof
@@ -110,8 +124,9 @@ proofs from $A\cap X$ and substitute them to recover $q$. Closing
 the result gives $C(C(A)\cap X)=C(A\cap X)$. The left side uses only
 the saved closure and the witness’s grants.
 
-Eight fragments fail the test as the fixed witness $X$. Each listed
-rule supplies a pair of records that the witness distinguishes.
+Of the 22 fragments in the reference edition, eight fail the test
+as the fixed witness $X$. Each listed rule supplies a pair of
+records that the witness distinguishes.
 
 | Retained grants of | Failing rules |
 | --- | --- |
@@ -144,7 +159,7 @@ from crucifixion by the rule `cross`, Cyril shares the reader’s
 premise. How could a record of the reader’s conclusions still leave
 us unsure whether the two share grounds for suffering?
 
-A reader might have an entirely different proof. In the [second letter](../../sources/04-ephesus/README.md),
+A reader might have an entirely different proof. In [Cyril’s Second Letter to Nestorius](../../sources/04-ephesus/README.md),
 our reading under `431` identifies Mary’s child with the Word ($I$)
 and attributes human suffering to the child ($S$). Together they
 yield $P$ by the rule `passion`, yet [Anathema XII](../../sources/04-ephesus/case.json)
@@ -155,9 +170,11 @@ reach all the same conclusions. This example depends on which
 premises a reader may offer.
 
 Suppose readers may enter **any subset** of a finite stock $V$,
-though proofs may pass through signs outside it. We can test whole
-routes by stripping each proof down to the grants it needs. Such
-a *minimal support* for $q$ is a set $M\subseteq V$ with $q\in C(M)$
+though proofs may pass through other affirmations or denials
+(*signs*). Write $C(A)$ for all the signs that follow from $A$,
+including the grants themselves, and $X$ for the fixed witness’s
+grants. We strip each proof down to the grants it needs. A
+*minimal support* for $q$ is a set $M\subseteq V$ with $q\in C(M)$
 and no proper subset proving $q$. Equal full closures remain equal
 after comparison with $X$ **if and only if**
 
@@ -254,11 +271,11 @@ the difference reaches it.
 
 In the Early Church Texts excerpt indexed under the
 [closing explanation of *Theotokos* (Mother of God)](../../sources/catalog.json#L95-L109),
-Cyril denies that the Word’s divinity took its beginning from Mary.
+Cyril of Alexandria denies that the Word’s divinity took its beginning from Mary.
 That denial alone supplies no positive argument for the title. The
-[wider reading of the second letter](../studies/04-ephesus.md#431--cyrils-second-letter-to-nestorius)
+[wider reading of Cyril’s Second Letter to Nestorius](../studies/04-ephesus.md#431--cyrils-second-letter-to-nestorius)
 under `431`, “Cyril II, union and birth”, identifies the child with
-the Word ($I$), attributes human birth from Mary to the child ($H$)
+the Word ($I$), attributes human birth from Mary to the child ($H$),
 and affirms the Word’s divinity ($D$). The rule `birth` lets us
 attribute the child’s human birth to the Word ($W$). Combining
 $W$ with $D$ by `title` then yields *Theotokos*.
@@ -266,11 +283,12 @@ $W$ with $D$ by `title` then yields *Theotokos*.
 An editor might take Cyril’s attribution as grounds to record $W$
 directly. Consider the [1994 Catholic–Assyrian declaration](../../sources/04-ephesus/README.md#try-an-extra-premise).
 Our [mapping](../../sources/04-ephesus/case.json) under `1994`,
-“Union and Marian titles”, grants $D$, $W$ and the title itself
-but neither $I$ nor $H$. Only $D$ survives comparison with
-$\{I,H,D\}$. Even the declaration’s affirmation of the title cannot
-help because the editor left it to inference in Cyril. The title
-remains OPEN on common evidence.
+“Union and Marian titles”, grants $D$, $W$, and the title itself
+but neither $I$ nor $H$. Of Cyril’s three premises
+$\{I,H,D\}$, only $D$ occurs directly in both records. Even the
+declaration’s affirmation of the title cannot help because the
+editor left it to inference in Cyril. The title remains OPEN on
+common evidence.
 
 Adding $W$ changes none of Cyril’s conclusions but gives the two
 witnesses both premises of `title`. Their common answer becomes
@@ -280,14 +298,17 @@ already share the longer route through $I,H,D$. Direct attribution
 of $W$ remains hypothetical for `431`. We used the local catalog
 and mappings without consulting the linked editions.
 
-The preceding test on $V=\{I,H,D,W\}$ finds only the loss of $W$
-on $\{I,H\}$ against `1994`. That pair with or without $W$ tells us
-nothing yet about the title, since both versions lack $D$. We need
+Suppose we allow any subset of $V=\{I,H,D,W\}$ as a direct record.
+The test for lost premises finds only one minimal way to lose $W$
+against `1994`. We can infer it from $\{I,H\}$, but neither premise
+survives comparison. Adding $W$ to that pair still tells us
+nothing about the title, since both versions lack $D$. We need
 a test for one particular sign $q$, even one outside $V$.
 
-Try the comparison twice. First use the direct record. Then enter
-every conclusion eligible as a grant and compare again. For a
-record $A\subseteq V$ this fullest version is $E(A)=C(A)\cap V$.
+We compare twice, first with the direct record $A\subseteq V$,
+then with every eligible conclusion entered as a grant. If $C(A)$
+is the full set of grants and consequences, this second record is
+$E(A)=C(A)\cap V$.
 It has the same closure because $A\subseteq E(A)\subseteq C(A)$,
 and every record with that closure lies inside it. With the
 witness’s grants $X$ fixed, collect the minimal inputs that prove
@@ -363,10 +384,11 @@ In Cyril’s second letter the argument about birth has a parallel
 in the account of [suffering in §2](../../sources/04-ephesus/README.md).
 Because the child is the Word ($I$), we can attribute both the
 child’s human birth ($H$) and his suffering in the flesh ($S$)
-to the Word. Keeping only the signs in $V=\{I,H,D,S,W,P\}$ from
-the [two passages](../../sources/04-ephesus/case.json) of `431`
-gives $A=\{I,H,D,S\}$. From these grants we infer the Word’s
-birth $W$ by `birth` and his suffering $P$ by `passion`. Cyril’s
+to the Word. Our reading of the [two passages](../../sources/04-ephesus/case.json)
+under `431` also gives us the Word’s divinity ($D$). From these
+four grants $A=\{I,H,D,S\}$ we infer the Word’s birth $W$ by
+`birth` and his suffering $P$ by `passion`. We keep just these
+six signs, $V=\{I,H,D,S,W,P\}$. Cyril’s
 denial that Mary gave divinity its beginning stays fixed outside
 this projection.
 
@@ -437,32 +459,46 @@ every grant in a record must belong to it.
 Suppose an archive preserves every conclusion we drew from Cyril’s
 Second Letter to Nestorius. Can we tell whether Cyril and the
 Catholic–Assyrian declaration of 1994 share a proof that Mary is
-Mother of God? We still need to know whether the editor recorded
-the Word’s human birth from Mary directly in Cyril’s letter.
-One extra bit settles that question. How much more information
-would cover every comparison the archive offers?
+Mother of God? We leave the title to inference in Cyril. Both
+records affirm the Word’s divinity. The declaration also attributes
+human birth from Mary directly to the Word. In Cyril we can infer
+that birth by identifying Mary’s child with the Word, a step the
+declaration’s record lacks. To know whether the two share both
+premises for the title, we need one extra bit. Did the editor
+record the Word’s birth directly in Cyril?
 
-Give each record a row in a table. For each comparison, start
-afresh from that record, keep only the grants the witness shares,
-then mark which of the reader’s questions we can prove. Formally,
-fix a nonempty family of admissible presentations over a finite
-vocabulary $V$, a closure $C$, a set of signs $Q$ to ask about and
-a family of retained sets $\mathcal X\subseteq 2^V$. The **response
-row** of $A$ gives $C(A\cap X)\cap Q$ for each $X\in\mathcal X$.
+How much more information would cover every comparison the archive
+offers? We give each record a row in a table. For each comparison
+we start afresh from that record, keep only the direct premises
+it shares with the witness, and mark which claims still follow.
 
-By the same minimality argument, we can recover the row from the
-minimal successful tests for each sign. Every successful test
-contains one and every allowed test containing one succeeds. An
+Formally, we fix a nonempty family of admissible records over a
+finite vocabulary $V$. The closure $C$ adds all consequences to
+the premises. We ask about a set $Q$ of affirmations and denials
+and allow a family of tests $\mathcal X\subseteq 2^V$, each specifying
+which premises to retain. The **response row** of a record $A$
+gives $C(A\cap X)\cap Q$ for each $X\in\mathcal X$.
+
+For each affirmation or denial (a *sign*), a test succeeds if the
+sign follows from the grants we retain. Since $V$ is finite, every
+successful test contains a minimal one. Every allowed test containing
+one succeeds because adding grants preserves a proof. These minima
+determine the row. An
 empty list records no successes. The row in turn identifies these
 minima. They depend on the tests offered, since a witness may
 bring along premises the proof never uses.
 
 If readers can **restrict an already shortened record**, the table
-must also cover intersections of tests. Consider two records built
-from the documents below. To the same four grants $A=\{S,I,H,D\}$
-one adds the Word’s suffering $P$, the other his crucifixion $K$.
-Both establish suffering, birth and title. Keeping just $\{P,K\}$
-leaves suffering alone in both, since crucifixion implies suffering.
+must also cover intersections of tests. Why can two tests tell us
+more in succession than they do separately? Consider two records
+that both give us the suffering of Mary’s child ($S$), his identity
+with the Word ($I$), his human birth ($H$), and the Word’s divinity ($D$).
+To these four grants $A=\{S,I,H,D\}$ one record adds the Word’s
+suffering $P$, the other his crucifixion $K$. Both establish the
+Word’s suffering, his human birth $W$, and Mary’s title.
+
+Keeping just $\{P,K\}$ leaves suffering alone in both, since
+crucifixion implies suffering.
 Keeping $\{P,S,I,H,D\}$ from the originals leaves all three answers
 intact, since $I$ lets the second record attribute the child’s
 suffering to the Word. In succession the tests keep only $P$.
@@ -492,7 +528,7 @@ subset succeeds, the answer tells us whether the entire support
 was present. Fewer tests may reveal less than the profile.
 
 The [atlas](../visualize.md#what-can-another-question-distinguish)
-asks about the Word’s human suffering and birth, the Marian title
+asks about the Word’s human suffering and birth, the Marian title,
 and procession from the Father and from the Son separately. These
 are five positive signs. The eleven distinct minimal supports use
 eleven premises in all. Projecting the direct grants of the 22
@@ -514,7 +550,7 @@ The two nines measure different losses. Knowing the five original
 answers can leave nine possible rows after just the first comparison.
 A reader who knows every signed consequence faces that much
 uncertainty only after the second. Applying the bound gives successive
-costs of 0, 4, 6 and 7 bits given the answers, or 0, 2, 4 and 5
+costs of 0, 4, 6, and 7 bits given the answers, or 0, 2, 4, and 5
 given closure. The final costs cover every other restriction too.
 The three comparisons together with the original answers distinguish
 all 216 profiles, and each profile determines every response.
@@ -553,10 +589,10 @@ tests. A disputed reading can break that assumption.
 
 ### What if a reader cannot accept a test?
 
-In the CCEL translation of Cyril’s commentary on John, Christ’s
-command and touch in raising a girl display
+In the CCEL translation of Cyril of Alexandria’s commentary on John,
+Christ’s command and touch in raising a girl display
 [“one kindred operation”](../../sources/_reception/command-and-touch.json#L2-L9).
-Whose activity gives life? Our account of Maximus’s
+Whose activity gives life? Our account of Maximus the Confessor’s
 [*Opusculum* 7, PG 91, 85C–88A](../../sources/_reception/command-and-touch.json#L67-L90)
 connects touch and voice with “his essential activity”. The power
 of the command suggests a divine reading, but in
@@ -566,7 +602,7 @@ A reader who takes that parallel to settle the phrase in 7 must
 retract a commitment before trying the divine reading.
 
 In the [comparison of three readers](../history/command-and-touch.md#can-a-third-reader-vouch-for-agreement),
-A reserves judgment, B adopts the bodily reading and C accepts only
+A reserves judgment, B adopts the bodily reading, and C accepts only
 the inference that identifying one life-giving power in command and
 touch settles the reference of Cyril’s singular. Their baseline is
 the answer to one question in each of four works. Does the singular
@@ -575,8 +611,13 @@ three leave this open in *Opuscula* 8 and 7 and affirm it in the
 reply to Pyrrhus and *Opusculum* 9. Agreement on these answers
 conceals a difference in what the readers can be asked next.
 
-Offer the divine reading of “his essential activity” as a second
-test. A and C now identify the same divine power in both acts,
+Suppose each reader must send a message before learning which
+of two tests we will ask them to take. Can we recover their answers
+from the message once we know the test? The first leaves the
+readers’ commitments unchanged. The second asks them to add the
+divine reading of “his essential activity”. B cannot take it.
+
+A and C now identify the same divine power in both acts,
 but only C infers that Cyril names it. They differ in 7 alone,
 OPEN for A and SUPPORTED for C. If the recipient knows the test
 is admissible, **two messages suffice**. Give A and B one message
@@ -596,7 +637,7 @@ message, draw a line between any two readers who disagree on a
 test both can take. Work within one baseline group of a finite
 family of readers and tests. Each reader sends one deterministic
 message before the test is named. The recipient knows the baseline,
-the message and the test. If reader $i$ gives answers $f_i$ on
+the message, and the test. If reader $i$ gives answers $f_i$ on
 admissible tests $D_i$, the graph has an edge from $i$ to $j$
 whenever some $t\in D_i\cap D_j$ has $f_i(t)\ne f_j(t)$.
 
@@ -670,13 +711,15 @@ neither historical grants nor dialogue certificates.
 Suppose we have saved a complete list of conclusions for each
 document under the same rules. To find out whether a selection
 of documents warrants calling Mary *Theotokos*, Mother of God,
-the opening pooling law lets us combine their lists and apply the
-rules again. Could we simply check whether the title appears on
-at least one of the selected lists?
+we can pool the lists and apply the rules again. Each list
+includes the document’s premises, and every proof from those
+premises still works when we pool the documents. Could we simply check
+whether the title appears on at least one of the selected lists?
 
-Imagine finding the child’s human birth in Cyril’s second letter
-and the Word’s divinity in another document. Do we need both
-documents? On the editor’s reading of the wider letter (`431`),
+Imagine finding an account of the human birth of Mary’s child
+in Cyril’s Second Letter to Nestorius and an affirmation of the
+Word’s divinity in another document. Do we need both documents?
+On the editor’s reading of the wider letter (`431`),
 Cyril identifies the child with the Word. We can therefore say
 that Mary bore the Word in his humanity. Since the letter also
 affirms the Word’s divinity on this reading, we can infer the title
@@ -751,8 +794,12 @@ this collection.
 
 ### What explains the 177 singleton supports?
 
-The [audit](../../casaubon/theory.py) needs only the 22 individual
-closures. Of 61 rules, **36** have a premise with no supplier.
+Could a rule require us to combine documents to reach a conclusion
+that none of them supplies alone? The [audit](../../casaubon/theory.py)
+checks each rule for a premise whose every supplier also establishes
+the conclusion. It needs only the 22 individual closures.
+
+Of 61 rules, **36** have a premise with no supplier.
 Gregory’s conditional, for instance, requires a denial of mind.
 Its empty supplier set lies in every $W(q)$. Another **20** rules
 have a single, witnessed premise, so any supplier can apply the
@@ -784,18 +831,23 @@ reach the same conclusion could do so on common grounds.
 
 ### When can a single grant predict every pooled and shared answer?
 
-If a pool establishes the Marian title, the supplier theorem
-guarantees a witness who can establish it alone. What if we find
-two such witnesses? Our mapping of Gregory’s Letter 101 grants
-the title without supplying the Word’s human birth. Cyril’s second
-letter supplies that birth but leaves the title to inference.
+If a selection of whole fragments from the reference edition
+establishes Mary’s title *Theotokos*, Mother of God, the supplier
+theorem guarantees a witness who can establish it alone. Do two
+such witnesses necessarily share a proof?
+
+Our mapping of Gregory’s Letter 101 grants the title without
+supplying the Word’s human birth. On our reading of Cyril’s
+Second Letter to Nestorius, the Word was born of Mary in his
+humanity and is divine. We infer the title from those two claims.
 On [common ground](common-ground.md) we lose both routes. Cyril’s
 grants omit the title itself, and Gregory’s omit the premises
 from which we infer the birth in Cyril.
 
 Suppose we alternate pooling and taking common grants, drawing
 conclusions only at the end. Can we predict the answer for a
-particular sign from the individual answers alone? We predict
+particular affirmation or denial (a *sign*) from the individual
+answers alone? We predict
 success for a pool if either input succeeds (OR) and for a
 comparison if both succeed (AND).
 
@@ -803,8 +855,10 @@ The danger for AND is greatest when we keep only what **all**
 suppliers grant. For OR it is greatest when we let **all**
 nonsuppliers contribute to a pool, since each may supply a
 premise another lacks. For a sign $q$ in a finite collection,
-write $W$ for its suppliers, $L$ for their common grants, and
-$U$ for the pooled grants of all nonsuppliers.
+write $D_d$ for document $d$’s grants and $W$ for the documents
+that prove $q$ individually. We need two sets of grants, $L$ for
+what these suppliers share and $U$ for what all nonsuppliers can
+pool.
 
 $$
 L=\bigcap_{d\in W} D_d,\qquad U=\bigcup_{d\notin W}D_d.
@@ -832,7 +886,7 @@ contained in $U$.
 Monotonicity now carries success up from $L$ and failure down from $U$.
 The Agda development proves the bounds and, in
 [Agreement.exact](../../agda/Closure.agda), sufficiency given decidable
-individual answers, a proof from $L$ and failure at $U$.
+individual answers, a proof from $L$, and failure at $U$.
 If there are no suppliers, every expression lies within $U$ and only
 the second test matters. The argument works for
 **any monotone query**, even if other signs fail the union test.
@@ -853,7 +907,7 @@ exactly the right documents, while for 19 a different grant
 predicts the answer.
 
 The five exceptions concern the Word’s human birth, the Marian
-title, the Word’s human suffering and procession from the Father
+title, the Word’s human suffering, and procession from the Father
 and from the Son. For `title` the inclusion that sufficed for
 pooling runs only one way. Every supplier of the Word’s human birth
 proves the title, but Gregory shows that the converse fails.
@@ -876,14 +930,12 @@ collections of pairs, each consisting of an input set and an answer
 bit, and closed them under both operations until no new values
 appeared.
 
-We could rule out a failure of OR because we checked every rule
-against the individual lists. Suppose two readers agree on every
-entry in those lists but one allows a further inference. Must
-they still agree on what a pool can prove?
-
 ### A rule invisible on every individual document
 
-The [Spirit clause](../studies/03-constantinople.md) of 381 associates
+Could two readers agree on everything each document establishes
+alone yet disagree about what follows when they pool the documents?
+
+The [Spirit clause](../studies/03-constantinople.md) of the creed of 381 associates
 the Spirit with Father and Son in worship. The mapping of the letter
 of 382 denies that the Spirit is created, and the
 [Quicumque](../studies/13-procession.md) likewise says *nec creatus*.
@@ -904,13 +956,15 @@ Only 381 supplies shared worship, while only 382 and Quicumque
 supply the denial of creation. No document supplies both, so
 **all 22 individual closures stay unchanged**. No document by
 itself establishes that the Spirit shares the Father’s essence.
-Yet the pool of all nonsuppliers now proves it. OR fails.
+Yet pooling their premises now proves it. Taking the disjunction
+(OR) of the individual answers would miss that proof.
 
 How small a pool would reveal the difference? Neither premise
-passes the inclusion test for the new head, since each has a
-supplier and the head has none. But the experimental rule alone
-produces that head, and no rule uses it as a premise. Adding the
-rule leaves the proofs of both premises untouched.
+has the property the supplier theorem requires. Each has a
+supplier, and the new conclusion (the rule’s head) has none.
+Only the experimental rule produces that head, and no rule uses
+it as a premise. Adding the rule leaves the proofs of both
+premises untouched.
 
 We can thus apply the supplier theorem **on the old rules** to
 each premise. A pool proves both exactly when it includes a
@@ -936,11 +990,14 @@ and a partner can establish Mary’s title *Theotokos*, Mother of
 God? Suppose she grants only the human birth of Mary’s child in
 one exchange and only the Word’s divinity in another. Her own
 verdict leaves the two records [indistinguishable](silent-pairs.md).
-In each case the title remains OPEN.
+In each case the title remains OPEN. Her premise alone warrants
+neither the title nor its denial.
 
 In both exchanges her partner identifies the child with the Word
 and grants the Word’s divinity. In the first she supplies the birth
-he needs to [complete the proof](minimal-pool.md). In the second
+he needs to [complete the proof](minimal-pool.md). Identifying the
+child with the Word lets them attribute the birth to the Word.
+His divinity then warrants the title. In the second
 she merely repeats one of his grants and the pooled verdict stays
 OPEN.
 
@@ -987,31 +1044,42 @@ can change the problem.
 
 ### When can a partner complete a proof?
 
-In the [constructed exchange](../../sources/10-premises/README.md)
-the speakers adopt no documents. A grants only the child’s human
-birth $H$. B grants the Word’s divinity $D$ and temporarily
+Can two speakers establish Mary’s title *Theotokos*, Mother of
+God, when neither can prove it alone? In the [constructed exchange](../../sources/10-premises/README.md)
+the speakers adopt no documents. A grants only the human birth
+of Mary’s child ($H$). B grants the Word’s divinity $D$ and temporarily
 identifies the child with the Word ($I$). During that supposition,
 before A denies the title, each speaker alone leaves it OPEN.
 
-The failure of the supplier hypothesis occurs already at `birth`.
-A supplies $H$ and B supplies $I$, yet neither speaker alone can
-attribute the birth to the Word. Together they can infer the title.
-On the five atlas questions B’s $\{I,D\}$ looks like the
-empty record under every restriction. Substituting that empty
-record in the pool leaves both birth and title OPEN. The column
-that separates the two rows is A’s offer of $H$ alone.
+A supplies $H$ and B supplies $I$, yet neither alone can attribute
+the birth to the Word. The rule `birth` thus fails the supplier
+hypothesis. Each premise has a supplier who lacks the conclusion.
+Together the speakers can infer the Word’s birth and then use
+B’s $D$ to establish the title.
 
-In the atlas A cannot make that offer. Every fragment granting $H$
+Would the answers saved by the atlas reveal B’s contribution?
+The atlas asks about the Word’s suffering and birth in his humanity,
+Mary’s title, and the Spirit’s procession from the Father and from
+the Son separately. Even if we retain any subset of B’s $\{I,D\}$,
+we get the same five answers as for the empty record. Yet if A
+pools $H$ with the empty record, both the Word’s birth and the
+title remain OPEN.
+
+The atlas allows only records built by unions and intersections
+of the fragments’ grants on the relevant premises. That restriction
+rules out A’s offer of $H$ alone. Every fragment granting $H$
 also grants $I$ and $D$. Unions and intersections preserve that link.
 Attributing the birth to the Word requires only $I$ and $H$, yet
 the smallest available record containing both already includes the
 divinity premise for the title. The two arguments have the same
 **threshold**, $\{I,H,D\}$.
 
-Let any member of a finite family $L$ of records over $V$ serve as
-a partner. Assume $L$ includes $\varnothing$ and $V$ and is closed
-under union and intersection. For each minimal support $m$, its
-threshold collects the grants common to all records containing it.
+Fix a vocabulary $V$ of grants. Either partner may offer any
+record from a finite family $L$ of subsets of $V$. Assume $L$
+includes $\varnothing$ and $V$ and is closed under union and
+intersection. A minimal support $m$ is a set of grants that proves
+a claim and has no proper subset proving it. Its threshold collects
+the grants common to all allowed records containing $m$.
 
 $$
 t_m=\bigcap\{A\in L:m\subseteq A\}
@@ -1069,10 +1137,11 @@ extending the scope of the Agda results cited above.
 In the atlas the [calculation](../../tests/test_retained_profile.py)
 finds every required component among the thresholds, so the same
 216 profiles suffice for pooling before comparison. Suppose we keep
-the registered reading and add a version of the projected letter
-that grants the Word’s human birth $W$ directly. The comparison
-with 1994 changes, but the 288 profiles of the enlarged family of
-432 presentations still suffice for pooling.
+the registered reading of Cyril’s Second Letter to Nestorius and
+add a version that grants the Word’s human birth $W$ directly
+among the atlas premises. Cyril and the Catholic–Assyrian declaration
+of 1994 now share a proof of the title. The 288 profiles of the
+enlarged family of 432 presentations still suffice for pooling.
 
 Allowing A to offer $\{H\}$ alone instead leaves the number of
 profiles at 216. Yet the birth threshold splits into $\{H\}$ and
@@ -1090,8 +1159,10 @@ subset** of the vocabulary, we can describe the whole row by listing
 what each proof still needs. We begin by removing from each proof’s
 premises the grants the speaker already supplies.
 If one remaining request includes another, the smaller request
-suffices. Start with the family $M$ of minimal supports for a
-monotone sign. No member properly contains another, so they form
+suffices. For an affirmation or denial that remains proved when
+we add grants, let $M$ collect the minimal supports, the sets of
+grants that prove it and lose the proof if we remove any member.
+No support properly contains another, so they form
 an *antichain*. The outstanding requests for a record $A$ are
 
 $$
@@ -1116,12 +1187,14 @@ many subsets. The calculation therefore terminates, though the
 antichains can be exponentially large. The independent test compares
 the classes with all rows of the actual verdict table.
 
-For the [Marian title](minimal-pool.md) we allow five private grants.
+For the [Marian title](minimal-pool.md) *Theotokos*, Mother of God,
+we allow five private grants.
 In this example C denotes the child’s human birth (earlier $H$),
 I the child’s identity with the Word, D the Word’s divinity, W his
-human birth and N a denial of the title. The minimal positive supports
-are CID and WD, the negative support N. The speaker’s two possible
-records now differ in what remains to be proved.
+human birth, and N a denial of the title. Writing letters together
+for a set of grants, we have two minimal supports for the title,
+CID and WD, and one for its denial, N. What distinguishes a speaker
+who grants only C from one who grants only D?
 A partner offering ID completes CID for the holder of C but leaves
 the holder of D without either route to the title.
 
@@ -1134,32 +1207,38 @@ the holder of D without either route to the title.
 For the affirmation of the title, W and CI each leave only D outstanding.
 Asking about C separates them, raising the count from 16 to 20.
 Even after asking about I we have 28 classes for 32 states.
-The opening pooling law explains the gap. Since CI already derives
-W, adding W to CI preserves closure in every pool. Independent
-choices about D and N give four such pairs, exhausting the gap.
+Since CI already gives us W, adding W to CI preserves closure in
+every pool. Independent choices about D and N give four such pairs,
+exhausting the gap.
 Together the three questions distinguish every different closure
 of the private grants.
 
-For Augustine and Florence, asking more questions could never
-separate the two predictors of the denial of two principles.
-The count and joint origin travelled together in every available
-record. To separate them we had to vary the reading of Augustine.
+Extra questions help only if the available records differ.
+In our readings of Augustine and Florence, for instance, the claim
+that Father and Son together are the Spirit’s origin always travels
+with the count of one principle. Both predict the denial of two
+principles, though only the count warrants it. To separate the two
+predictors we had to vary the reading of Augustine.
 How [robust](observations.md) a distinction is then depends on
 whether an editor can change the reading of one passage independently
 of another.
 
 ## When a convention must travel between texts
 
-The three readers of Maximus agreed on his later gloss of Cyril’s
-“one kindred operation through both.” In the
-[*Disputation with Pyrrhus*, PG 91, 344A–345A](https://migne.app/pg/91/disputatio/),
-the reply identifies the activity with that which the Word shares
+When Christ raises a girl by command and touch, Cyril of Alexandria
+speaks of “one kindred operation through both.” Does Maximus the
+Confessor always take Cyril to mean the divine activity alone?
+
+The three readers in our experiment differ over which inferences
+to allow in *Opusculum* 7. All three accept Maximus’s later gloss
+in the [*Disputation with Pyrrhus*, PG 91, 344A–345A](https://migne.app/pg/91/disputatio/).
+There the reply identifies the activity with that which the Word shares
 with the Father, while the movement of the hand still attests human
 activity. [Hans van Loon](https://doi.org/10.31802/BCA.2021.10.2.004)
 finds a change from two activities in union in the early gloss to
 divine activity alone in the later one. A uniform divine reading
-also allows the human gesture. Can we defend that reading in both
-early works on the same terms?
+also allows the human gesture. Can we defend that reading on the
+same terms in the two early works, *Opuscula* 8 and 7?
 
 In [Cyril’s commentary on John 6:53, IV, pp. 418–419](https://www.ccel.org/ccel/pearse/morefathers/files/cyril_on_john_04_book4.htm),
 Cyril argues from the life-giving touch to the power of the flesh
@@ -1173,7 +1252,8 @@ also illustrates how the flesh can exercise that power. The cue
 the singular itself to name the activities in union draws further
 support from the surrounding account of both activities.
 
-The rival reading turns on the scope of the objection at 108C–109A.
+To judge whether divine reference is possible in *Opusculum* 8,
+we need to know what Maximus rules out at 108C–109A.
 If Maximus excludes only an operation natural to the incarnate
 whole, divine reference remains possible. A broader objection
 that includes divine reference counts against it. The same choice
@@ -1196,20 +1276,27 @@ were independently consulted here.
 
 ### When do shared permissions force a clash?
 
-Pooling the clauses would let a later gloss answer for both early
-works. Instead we [find what each proof still needs](#constructing-the-classes-without-a-table-of-partners)
-from a reader who can contribute only permissions. Each work keeps
-its own evidence. **One choice of permissions** must work throughout.
+Does Cyril’s phrase for the one operation displayed in Christ’s
+command and touch name divine activity alone? We want to know
+whether a reader can defend that gloss consistently in four works
+of Maximus. Pooling the clauses would let the reply to Pyrrhus
+or *Opusculum* 9 answer for the earlier *Opuscula* 8 and 7.
+We [find what each proof still needs](#constructing-the-classes-without-a-table-of-partners)
+from a reader who can authorize an inference, for instance the step
+from one life-giving power to what Cyril’s singular names. Each
+work keeps its own evidence. **One choice of permissions** must
+work throughout.
 
-For each work list the minimal permissions that establish the
-claim and, separately, those that establish its denial. Take a
-finite stock $V$ of permissions. For each act of interpretation $i$
-fix evidence $D_i$ and a monotone signed closure $C_i$. A choice
+We want a proof of the claim $q$ in every work and a proof of its
+denial in none. We start with a finite stock $V$ of permissions.
+For each act of interpretation $i$ we fix evidence $D_i$ and a
+monotone signed closure $C_i$. A choice
 $S\subseteq V$ lets us look for $q$ and its explicit denial in
 $C_i(D_i\cup S)$. Failure of proof supplies neither a denial nor
-a constructive negation. Write $P_i,N_i$ for the two lists of
-minimal choices, obtained by removing fixed evidence from local
-supports and minimizing again.
+a constructive negation. Write $P_i$ for the minimal choices
+that establish $q$ and $N_i$ for those that establish its denial.
+We obtain both lists by removing fixed evidence from local supports
+and minimizing again.
 
 For uniform support combine one positive route from **every** work.
 For opposition a negative route in **any** work suffices. Keeping
@@ -1457,16 +1544,24 @@ member of the group for every comparison in which the group takes
 part? The [maximal group test](common-ground.md#a-test-on-maximal-groups)
 allows a fresh choice of representatives for each comparison.
 A fixed selection requires those choices to agree whenever the
-same group of witnesses appears in two comparisons.
+same group of witnesses appears in two comparisons. For instance,
+if we pool John 15:26 with Augustine’s *De Trinitate* V.14.15
+on the Spirit’s procession from the Father, could the same passage
+represent the pair on both readings of the creed known as the
+*Quicumque*?
 
-Partition finitely many names into nonempty blocks and pool each
-block’s grants. Each admissible reading gives each name finitely
-many grants and fixes a monotone closure under its accepted rules.
-For each reading and sign, list the minimal supports in the available
-stock. By the common ground test, the maximal nonempty groups of
-blocks whose pools contain a common support are exactly the maximal
-successful groups. Every successful intersection contains a minimal
-support by finiteness and any intersection containing one succeeds.
+We divide finitely many witnesses’ names into nonempty blocks
+and pool each block’s direct premises, or grants. A group of blocks
+succeeds for a given affirmation or denial (a *sign*) if the grants
+common to their pools prove it. Each admissible reading gives each
+name finitely many grants and fixes a monotone closure under its
+accepted rules. For each reading and sign we list the minimal
+supports, the sets of available grants that prove the sign and
+have no proper subset that does. By the common ground test, the
+maximal nonempty groups of blocks whose pools contain a common
+support are exactly the maximal successful groups. Every successful
+intersection contains a minimal support by finiteness, and any
+intersection containing one succeeds.
 
 Give each maximal group a table with one column per block. For
 each minimal support enter all combinations of names whose own
@@ -1476,7 +1571,7 @@ If any block lacks such a name, that support contributes no rows.
 **A fixed selection preserving every success exists exactly when
 we can choose one row per table with matching names in all shared
 columns.** In other words, the natural join of these tables across
-all groups, signs and readings is nonempty.
+all groups, signs, and readings is nonempty.
 If editorial restrictions govern which names may be selected together,
 at least one joined row must extend to an admissible total selection.
 
@@ -1491,12 +1586,22 @@ blocks only enlarges the intersection, so the chosen proof still
 works. A failed comparison stays failed because replacing a pool by
 one member can only shrink its grants. This proves the criterion.
 
+On the distributive reading of the *Quicumque*, we record
+procession from the Father and procession from the Son separately.
+Of the two witnesses, only John grants the first relation directly.
+On the collective reading used here, we replace both direct relations
+with the claim that Father and Son together are the Spirit’s origin.
+On our reading of Augustine’s argument, he alone shares that premise
+with the creed. From it we infer procession from the Father. The
+two tables therefore require different names in the same column.
+
 The join fixes names alone. A hypothetical witness granting both
-joint origin and the direct relation could stand beside the creed
-on both readings by changing proofs. Requiring one proof throughout
-would exclude that witness. At the other extreme, preservation on
-**all original names** requires every expansion of a maximal group
-to succeed with all members of its blocks present together. Even on
+the direct relation to the Father and joint origin could stand
+beside the creed on both readings by changing proofs. Requiring
+one proof throughout would exclude that witness. At the other
+extreme, preservation on **all original names** requires every
+expansion of a maximal group to succeed with all members of its
+blocks present together. Even on
 the distributive reading alone John works as a fixed choice among
 the three passages, yet using the pool under Augustine’s name gives
 him a shared proof he lacked.
@@ -1540,21 +1645,25 @@ concerns how to count, even checking every pair can miss it.
 
 ### An obstruction that every pair misses
 
+The creed known as the *Quicumque* names the Father and the Son
+as contributors to the Spirit’s procession. In *De Trinitate*
+V.14.15 Augustine counts one principle relative to the Spirit.
 Suppose we count contributors and principles in the same respect
-of procession, allowing only one or two for each count. The creed
-names two contributors and Augustine supplies one principle. The two
-passages are compatible until an editor requires us to count as
-many principles as contributors.
+of procession, allowing only one or two for each count. We can
+accept both passages until an editor requires us to count as many
+principles as contributors.
 
 With the creed alone the editor can meet this requirement by counting
 two principles. With Augustine alone the editor can meet it by counting
 one contributor. Each pair of constraints admits an answer precisely
 because the editor can choose differently in the two comparisons.
 
-The same joining test now fixes counts instead of names. Each
-possible choice gives a row of values for the variables it covers.
-Restricting a row forgets variables. Rows agreeing on overlaps
-combine by union. But when each constraint offers a **family**
+To see why all three constraints fail together, we can put the
+possible counts in a table for each constraint. The editor’s two
+rows give equal counts, both one or both two. Each text fixes
+just one count. Restricting a row to one column forgets the other
+count. Rows agreeing on overlaps combine by union. But when each
+constraint offers a **family**
 of rows, the choice that meets one constraint may fail another.
 Neither of the editor’s rows satisfies both texts. The
 [natural join and deletion test](../../casaubon/theory.py) return
@@ -1573,7 +1682,7 @@ way, the Father and the Son are the bearers eligible to be counted,
 and we count principles relative to the Spirit in that procession.
 Together these choices fix a [count frame](../../casaubon/counting.py),
 which specifies a finite set of eligible bearers of a common sort,
-the axis of the count, the person relative to whom the claim is made
+the axis of the count, the person relative to whom the claim is made,
 and the respect in which it holds.
 
 What varies is how we group the bearers before counting. Distinguishing
@@ -1607,16 +1716,19 @@ from eternal procession to temporal mission changes the frame
 itself, so the Python comparison rejects it.
 
 The prototype leaves the original count predicate intact. The
-creed’s two names still supply no count of principles, whereas
+two names in the *Quicumque* still supply no count of principles, whereas
 Augustine’s *unum principium* warrants the denial of two relative
-to the Spirit even on the narrower reading. Of the two predictors
-in Augustine and Florence, only the count explains the denial
-under the editor’s rule. Which criterion of identity the passage
-supports remains a historical question.
+to the Spirit even if we retain only the count. In our readings
+of Augustine and Florence, naming Father and Son together as origin
+predicts that denial as reliably as the count does. Only the count
+explains the denial under the editor’s rule. Which criterion of
+identity the passage supports remains a historical question.
 
-The same distinction explains why Cyril’s first clause matters.
-A reader who accepts the inference from crucifixion can recover
-suffering in any pool. Knowing that each pooled conclusion has
+A premise that predicts an answer can thus leave us unsure of
+the grounds for it. That was the risk in shortening Cyril’s
+Twelfth Anathema. A reader who accepts the inference from
+crucifixion can recover suffering in any pool containing the
+shortened confession. Knowing that each pooled conclusion has
 an individual witness among the selected fragments still leaves
 her unable to say which grounds two witnesses share. To cite
 Cyril and Gregory directly for the event, she must keep the clause

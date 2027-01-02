@@ -10,9 +10,9 @@ describes a visit to Rabbi Samlai. His visitors ask whether “let us make”
 implies several gods. Samlai points to the singular verb in the next verse.
 
 After [the visitors leave](#what-did-the-visitors-hear), Samlai’s students
-ask what answer he would give *them*. We know the exchange only through
-a paraphrase that leaves their precise question open. Yet we can see
-why a reader might want a second answer. “He created” would follow
+ask what answer he would give *them*. We have only a local paraphrase,
+which leaves their precise question open. Yet we can see why a
+reader might want a second answer. “He created” would follow
 “I will make” just as naturally. What explains the plural?
 
 Only the students hear Samlai distinguish the making of Adam and Eve
@@ -22,28 +22,34 @@ presence take part in each later birth. Those three could account for
 
 Whatever the origins of the shift in number, we can trace how readers
 used it to answer objections. At [Babel in Genesis 11](babel.md#which-verb-does-the-reader-choose),
-for example, the rabbis in *Sanhedrin* also appeal to a singular verb.
-This time “he descended” comes *before* “let us descend”.
+for example, the rabbis in the Babylonian Talmud, *Sanhedrin* 38b,
+also appeal to a singular verb. This time “he descended” comes
+*before* “let us descend”.
 
 In the creation story, what if God has only the first human being
-in view? [Philo](#why-would-a-creator-employ-help) gives those God addresses
-a share in the work. But does “let us make” require a second worker?
-One ancient reader invites us to picture [a sculptor](#the-sculptors-self-address) working alone.
+in view? [Philo](#why-would-a-creator-employ-help) gives those God
+addresses a share in the work. We can ask how far “let us make”
+warrants that step and whether knowing who did the work would
+tell us whose image the human being bears. We can test the first
+inference with an ancient comparison drawn from the workshop of
+[a sculptor](#the-sculptors-self-address).
 
 ## The sculptor’s self-address
 
-In [Eusebius of Caesarea, *Against Marcellus* 2.2.38](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788),
+Why would a craftsman working alone speak in the plural? In a
+passage quoted by
+[Eusebius of Caesarea, *Against Marcellus* 2.2.38](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788),
 a sculptor has pictured the statue, worked out the proportions of
-its parts and prepared the bronze. Only as he turns to the physical
+its parts, and prepared the bronze. Only as he turns to the physical
 work does he say
 *ἄγε ποιήσωμεν, ἄγε πλάσωμεν ἀνδριάντα* (“come, let us make, come,
 let us fashion a statue”). Whom could he be summoning at this late
 stage? He speaks to his own reason *πρὸς αὐτὸν ὡς πρὸς ἕτερον*,
 “as if addressing someone else”.
 
-The comparison turns on a second invitation. As God fashions a living
-figure from earth, he says *ποιήσωμεν ἄνθρωπον* (“let us make a human
-being”). This time the author spells out the contrast,
+The comparison turns on God’s invitation in Genesis. As God fashions
+a living figure from earth, he says *ποιήσωμεν ἄνθρωπον* (“let us make a human
+being”). This time the passage names the one God addresses,
 *οὐκ ἄλλῳ τινὶ ἀλλὰ τῷ ἑαυτοῦ λόγῳ*, “to no one else but his own
 Word”. The Greek *λόγος* does double duty. As the sculptor addresses
 his reason, so God addresses his Word.
@@ -89,9 +95,11 @@ God’s name? The answer singles out the Word who helped fashion
 the human being. Begin with the sculptor and we lose the reason
 it mattered to identify the Father’s interlocutor.
 
-The reader’s `marcellus_quotation_chains("2.2.38")` follows the
-edition’s `blockquote, merge` markings across three sections.
-The question in §36 `[73:205]`, the answer in §37 `[0:369]` and
+The edition numbers the extracts that Eusebius quotes. To trace a
+single extract across section breaks, the offline reader’s
+`marcellus_quotation_chains("2.2.38")` follows the edition’s
+`blockquote, merge` markings.
+The question in §36 `[73:205]`, the answer in §37 `[0:369]`, and
 the sculptor in §38 `[0:922]` all belong to Nr. 52, where Eusebius
 introduces a human analogy. The reverse difficulty arises in
 [§31](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L766-L770),
@@ -250,8 +258,9 @@ the invitation assign the Word a separate task in shaping the figure.
 To **count every addressee who contributes as an external helper**
 would be to decide in advance how far the analogy holds. The
 sculptor speaks only *as if* to another. Even if the Word is a
-distinct maker, what task does the Father entrust to him? Philo
-can point to a division of the soul or to [the execution of punishment at
+distinct maker, what task does the Father entrust to him? Philo assigns
+the making of the mortal part of the soul to God’s powers. He also
+entrusts others with [the execution of punishment at
 Babel](babel.md#who-takes-responsibility). In the workshop the design
 is complete before anyone speaks.
 
@@ -261,7 +270,7 @@ A new assistant might need to be told what the statue should look
 like. The sculptor’s reason helped him settle that very question. In
 [Athanasius, *Against the Arians* II §31](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L1399-L1411)
 (`arians-2 31`), “let us make a human being” follows three commands
-in Genesis 1, for light to come into being, the water to gather and
+in Genesis 1, for light to come into being, the water to gather, and
 the earth to bring forth (vv. 3, 9, 11, 26). The plural might seem
 to introduce a new worker at the last moment. Yet Athanasius sums
 up the whole series in the psalmist’s words, “he commanded, and they
@@ -271,7 +280,7 @@ Does a command imply that someone had to learn what God wanted done?
 Athanasius devotes two sentences to rejecting that account. The
 denial falls on the purpose of the speech. God did not speak so that
 (*οὐχ ἵνα*) an assistant (*ὑπουργός*) might hear, learn the speaker’s
-intention and go off to do the work. Such a sequence belongs
+intention, and go off to do the work. Such a sequence belongs
 to creatures, he says, and “to think or say this of the Word is
 unfitting” (*ἐπὶ δὲ τοῦ Λόγου τοῦτο νοεῖν ἢ λέγειν ἀπρεπές*).
 His reason is that the Word who creates is himself *ἡ τοῦ Πατρὸς βουλή*,
@@ -282,14 +291,14 @@ Only now does Athanasius appeal to Scripture’s silence. “For this
 reason” (*Διὰ τοῦτο*) introduces what Scripture did not say (*οὐκ
 εἶπεν ἡ θεία γραφὴ*). It records no hearer answering God about how
 or what he wants made. Instead, “let there be” passes straight to
-“and it was so”. As with the sculptor’s two invitations, the
+“and it was so”. The
 [same record](../research/theory.md#how-much-must-accompany-the-conclusions)
 fits two readings. The narrator could have passed over a reply or
 had none to record. Even a silent assistant might have understood
 the order and carried it out.
 
 There is a reason to resist that last possibility. When God commands
-angels, speaks to Moses or makes a promise to Abraham, Athanasius says,
+angels, speaks to Moses, or makes a promise to Abraham, Athanasius says,
 “then the hearer answers” (*τότε ὁ ἀκούων ἀποκρίνεται*). Consider
 [the angel’s two speeches](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L1412-L1423).
 “Thus says the Lord” is the angel’s proclamation to Zechariah. Stop
@@ -347,9 +356,9 @@ into conflict with II §31 we must first decide [what to hold fixed](../research
 across the accounts. Would a purpose attributed to the Father’s
 speech in III §29 also apply to his speech in II §31? In
 [III §61](../../sources/_texts/first1k/tlg2035.tlg132.1st1K-grc1.xml#L2543-L2550)
-(`arians-3 61`) Athanasius again takes the sayings about light, earth
-and humanity as a sign of the maker’s will. Bright’s margin points
-to II §31. That parallel gives us reason to read the two accounts
+(`arians-3 61`) Athanasius again takes the sayings about light, earth,
+and humanity as a sign of the maker’s will. A marginal note in Bright’s
+edition points to II §31. That parallel gives us reason to read the two accounts
 together. Even then, to infer a purpose of instruction from the
 address would be the editor’s choice. We would need some indication
 that the Son acquires knowledge of the plan by hearing the command.
@@ -394,7 +403,8 @@ equate an offspring with a work. A reader might grant Asterius the
 consistency he asks for and still question that equation. Must
 willing have the same bearing on the origin of both?
 
-The answer turns on a change of object just after the sayings.
+In III §61 Athanasius turns from the things God wills to make
+to the Word through whom he makes them.
 The Creator deliberates about making things that once did not exist.
 Of his own Word, begotten from him by nature (*φύσει γεννώμενον*),
 Athanasius says that the Father “does not deliberate beforehand”
@@ -427,10 +437,11 @@ leaving us to defend the inference from Genesis.
 
 ### When do we become sons?
 
-Athanasius distinguishes the Son whom the Father begets from the
-things he decides to make. Yet among those things are the people
-whose creation he finds announced in Genesis 1 (II §31). Moses
-also says that God begot them. If “work” and “offspring” mean
+In *Against the Arians* Athanasius distinguishes the Son whom the
+Father begets from the things the Father decides to make. Yet Moses
+speaks of human beings in both ways. In Genesis 1 he announces
+our creation (II §31). In Deuteronomy 32:18 he says that God
+begot us. If “work” and “offspring” mean
 the same thing when applied to us, what answer has Athanasius
 to someone who calls the Son a creature?
 
@@ -440,15 +451,17 @@ In [II §58, p. 128](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#
 and *ποίημα* (“work”) mean the same thing.
 When he turns to Genesis, however, “you maintain” gives way to
 “lest these men find a pretext to say” (*ἵνα μὴ … πρόφασιν εὕρωσιν
-οὗτοι λέγειν*). Athanasius now supplies the speech he thinks Moses
-has forestalled. In that speech Moses first reported God saying
+οὗτοι λέγειν*). Athanasius now supplies the argument he thinks Moses
+has forestalled. In this imagined speech his opponents say that
+Moses first reported God saying
 *Ποιήσωμεν ἄνθρωπον*, “let us make a human being”, and afterwards
 said in his own voice (*μετὰ ταῦτα ἔφησε*), “You forsook the God
 who begot you.” On the proposed reading Moses can
 pass freely from making to begetting because the words are
-interchangeable. Take away this imagined argument and the charge
-remains. To credit the opponents themselves with this particular
-use of Genesis we would need independent testimony.
+interchangeable. Even without that speech we have Athanasius’s
+charge that his opponents equate the two terms. To credit the
+opponents themselves with this particular use of Genesis we would
+need independent testimony.
 
 When Athanasius replies “But after …” (*Ἀλλὰ μετὰ*), what can he
 gain by appealing to the order of the verbs? The projected objection
@@ -486,7 +499,7 @@ addresses.
 Where “afterwards” in the proposed argument dated a saying of Moses,
 “later, having received the grace of the Spirit” (*ὕστερον δὲ,
 δεξάμενοι τὴν τοῦ Πνεύματος χάριν*) tells us when the description
-applies. Earlier in §59 Athanasius [explains](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2580-L2589)
+applies to us as sons. Earlier in §59 Athanasius [explains](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2580-L2589)
 that God “later becomes Father by grace” (*πατὴρ κατὰ χάριν
 ὕστερον γίνεται*) when those he made receive the Spirit of his Son.
 He goes on to say that they could not become sons unless they
@@ -501,7 +514,7 @@ and “Father” second (*δεύτερον*), Athanasius says, to show that
 we are creatures by nature from the beginning and “later we are
 adopted as sons” (*ὕστερον δὲ υἱοποιούμεθα*).
 
-Would that argument work with the verse in front of us? The
+Would a reader of another version of Malachi find the same order? The
 [Hebrew](https://mechon-mamre.org/p/pt/pt2402.htm) asks about the
 Father first. So does [one Greek text](https://www.septuagint.bible/-/malachias-kephalaio-2),
 whereas the [Greek transcription of Swete’s edition](https://beta.perseus.tufts.edu/urn%3Acts%3AgreekLit%3Atlg0527.tlg047.1st1K-grc1%3A2/)
@@ -555,7 +568,7 @@ The [local Greek editions](../../sources/_texts/first1k/README.md#editions-and-r
 are Klostermann’s Eusebius (1906) and Bright’s Athanasius (1884),
 digitized by Open Greek and Latin, First1KGreek (CC BY-SA 4.0).
 The references to Zechariah 1:17 and 1:12, Genesis 1:26,
-Deuteronomy 32:6 and 18, Malachi 2:10 and Proverbs 8:22 and 25 follow Bright’s
+Deuteronomy 32:6 and 18, Malachi 2:10, and Proverbs 8:22 and 25 follow Bright’s
 marginal notes. The comparison of Malachi follows the linked texts.
 It establishes neither which copy Athanasius used nor how the two
 orders arose. Bright’s [scan](https://archive.org/details/orationsofstatha00atha)
@@ -565,10 +578,12 @@ readings enters the registered dialogues.
 
 ## Why would a creator employ help?
 
-For Athanasius “let there be light” expresses God’s will as clearly
-as “let us make”. In [Philo, *On the Creation* §§72–75](https://www.earlychristianwritings.com/yonge/book1.html),
+In *Against the Arians* III §61 Athanasius finds an expression of
+God’s will in both “let there be light” and “let us make”. What
+does the plural add when God proposes to make a human being?
+In [Philo, *On the Creation* §§72–75](https://www.earlychristianwritings.com/yonge/book1.html),
 the plural suggests an appeal for help. Why would the creator of
-heaven, earth and sea need help with one short-lived creature?
+heaven, earth, and sea need help with one short-lived creature?
 
 Philo looks for a reason to share the work in what the human being
 can do once made. Because we can choose well or badly, he conjectures,
@@ -579,7 +594,7 @@ His comparison with plants and irrational animals in §73 brings out
 what sets us apart. Neither can make a culpable choice.
 
 [*On Flight and Finding* §§68–72](https://www.earlychristianwritings.com/yonge/book19.html)
-identifies the interlocutors as God's powers and gives them the mortal
+identifies those God addresses as his powers and gives them the mortal
 part of the soul to make. The ruling, rational part belongs to God.
 Philo can now distinguish two referents of “man”. The composite being
 has several makers, while pure intellect has one. In §§71–72 he appeals
@@ -615,10 +630,12 @@ for carrying that exclusion across the two senses of “man”.
 
 The [patterns guide](../laws/Patterns.md#does-a-maker-need-the-powers-he-employs)
 says that Philo “reserves” the rational part for God. Take that word
-in its strongest sense and grant that God also makes pure intellect.
+in its strongest sense, so that God alone makes the rational part.
+Suppose also that God makes pure intellect.
 Write $R$ for the makers of the rational part and $T$ for those of
-pure intellect. Every maker of the rational part now makes pure
-intellect too ($R \subseteq T$). Yet the powers could still help God
+pure intellect. Since God is the only member of $R$ and belongs
+to $T$, every maker of the rational part now makes pure intellect
+too ($R \subseteq T$). Yet the powers could still help God
 make pure intellect or leave him to make it alone. In the
 [trial](../../tests/test_warrant_plural_14.py) we count the powers
 collectively as the only other party. The two accounts agree on who
@@ -626,7 +643,7 @@ makes each part of the composite human and differ only over whether
 the powers belong to $T$. By the [test for recovery](../research/observations.md#does-a-rebuttal-explain-the-plural),
 the division of labour cannot settle the count.
 
-Now reverse the condition. **Anyone who makes pure intellect must
+What if we require the converse? **Anyone who makes pure intellect must
 also make the rational part** ($T \subseteq R$). Reserving the
 rational part to God then excludes every other maker from $T$,
 however many candidates we consider. Since we have granted that God
@@ -636,7 +653,7 @@ help with both if we dropped the reservation.
 
 To judge the argument in §§71–72 we would need to check the Greek
 of each citation, where the article occurs, which sense of “man”
-Philo assigns to each form and whether he makes the count depend on
+Philo assigns to each form, and whether he makes the count depend on
 that contrast. An independent argument from the division of labour
 would need wording in §§68–72 that excludes other makers of the
 rational part and carries that exclusion over to pure intellect.
@@ -655,9 +672,9 @@ even where his ability to do the work is beyond dispute.
 
 ### Who gets credit if the builders improve?
 
-At Babel the very reason for entrusting work to others raises a
-difficulty. In the [local account of *Confusion* §§180–182](babel.md#who-takes-responsibility)
-others inflict the punishment so that God remains the source of good.
+Why does God entrust the punishment of the tower builders at Babel
+to others? In the [local account of Philo’s *Confusion* §§180–182](babel.md#who-takes-responsibility)
+they inflict the punishment so that God remains the source of good.
 Yet §171 allows that correcting wrongdoing can itself do good. If the
 builders mend their ways, has God entrusted a good work to others?
 The reason for choosing the executors tells us what the arrangement
@@ -674,7 +691,8 @@ when we [withdraw the supposition](../../tests/test_warrant_plural_3.py).
 Only the second reader still has grounds to say the penalty could
 help these builders. Neither can point to a benefit achieved or
 credit God with it, though neither denies that the builders improved.
-Their three original answers alone would have concealed the difference.
+Their original agreement about the possibility of reform, its success,
+and the credit due to God concealed that difference.
 
 Why should the readers agree about credit in the first place? A
 third reader might follow the second in applying §171 to Babel yet
@@ -702,24 +720,30 @@ builders’ punishment would favour the second reader on scope. We
 would still want a report of their reform and wording that assigns
 its good to God or reserves it to the executors.
 
-At Babel Philo explains why God entrusts punishment to others.
-At creation the risk of wrongdoing itself explains why God shares
-the work. Why share the making of an animal that could never do wrong?
+In Philo’s account of creation it was the risk of wrongdoing that
+explained why God shared the work. Why share the making of an
+animal that could never do wrong?
 
 ## Who made the animals?
 
 [Julian, *Against the Galilaeans* I](https://www.tertullian.org/fathers/julian_apostate_galileans_1_text.htm)
 places Genesis beside the maker’s speech in Plato’s *Timaeus* 41a–d.
 In our local account of Wright’s translation, pp. 339–341, Julian
-passes from quotation to exposition. Humans, animals and plants
+first quotes Plato and then explains why the maker in the dialogue
+entrusts work to others. Humans, animals, and plants
 must all die, he reasons, yet if the first maker alone made them
 they would be immortal. Hence the role of the subordinate makers,
 who receive their productive power from him. Julian’s account of
 Plato’s three mortal kinds is distinct from his criticism of Moses’ silence.
 
-Humans can choose badly and must die. We take each feature in turn
-as sufficient to predict a role for subordinate makers. A dash means
-that this reason yields no prediction. Others remain possible.
+In *On the Creation* §§72–75 Philo conjectures that God shares the
+work because humans can choose badly. Since humans must also die,
+either explanation leads us to expect help in making them. Would
+the two explanations still agree about animals and plants?
+
+We take each feature in turn as sufficient to predict a role for
+subordinate makers. A dash means that this reason yields no
+prediction. Others remain possible.
 
 | Subject | Culpable choice | Mortality |
 | --- | --- | --- |
@@ -742,11 +766,11 @@ choice ($C$) warrants predicting some delegated work ($D$). One
 allows that the creator might have other reasons to divide the work.
 The other takes the contrast in *Creation* §73 to exclude delegation
 wherever a creature lacks that capacity. Both still predict help
-with a human being. For the plant, the first reader has exhausted
-one explanation, while the second has ruled out every subordinate
-maker. These are the answers **OPEN** and **OPPOSED** in the
-[local trial](../../tests/test_warrant_plural_17.py). Withhold the
-evidence of incapacity and both leave the plant question open.
+with a human being. A plant cannot choose badly. For the first reader
+that leaves help with the plant undecided (**OPEN**). For the
+second it rules out every subordinate maker (**OPPOSED**).
+In the [local trial](../../tests/test_warrant_plural_17.py) both leave the plant
+question open if we withhold the evidence of incapacity.
 Mortality does no work here because we are comparing two readings
 of Philo’s argument, keeping Julian’s explanation separate.
 
@@ -763,8 +787,9 @@ $\neg C \to \neg D$.
 The latter needs evidence of incapacity. Silence about choice will
 never suffice.
 
-The two identical rows now conceal a difference in the grounds
-available for denial. Suppose both readers take §72 to mean that
+The rows for the animal and the plant in our table look alike.
+Yet §72 gives us a possible ground for denial in the animal’s
+case alone. Suppose both readers take §72 to mean that
 God made the animal unaided, down to its parts. Even the first
 reader can now deny help with the animal while leaving the plant
 question open. The second denies help with both. Yet if we set
@@ -774,9 +799,10 @@ still rules out help with the animal.
 
 This is the same [test of independent grounds](../research/theory.md#how-much-must-accompany-the-conclusions)
 we used for correction at Babel. For the second reader either
-ground alone sustains the animal denial, so dropping the strong
-reading of §72 while retaining incapacity leaves both denials
-intact. Withhold both grounds and neither question is settled.
+ground alone rules out help with the animal. If we drop the strong
+reading of §72 but keep the evidence of incapacity, that reader
+can still deny help with both the animal and the plant. Withhold
+both grounds and neither question is settled.
 
 Our paraphrase records a contrast in §72 without settling whether
 it extends to parts. To credit Philo himself with the wider
@@ -813,7 +839,7 @@ can affirm neither assignment. The same is true of a reader whose
 reason predicts nothing. By the [criterion for recovering an answer](../research/theory.md#how-much-must-accompany-the-conclusions),
 we cannot recover the general prediction from those two answers.
 The [trial](../../tests/test_warrant_part_whole.py) keeps all five
-possibilities apart by recording the role, the part and the whole.
+possibilities apart by recording the role, the part, and the whole.
 Each omission loses one of the distinctions just made. An unanswered
 question supplies no denial.
 
@@ -839,8 +865,9 @@ without attributing an interpretation of Genesis to Proclus.
 
 ### Who supplied the first vehicle?
 
-Suppose an abridgement named both parties and listed all three
-contributions to the living being. A reader could still give the
+Suppose an abridgement of this account of Proclus gave us two
+lists, one of the makers and one of the three things they contribute
+to the living being. A reader could still give the
 first vehicle to the young gods. The Demiurge would retain the
 rational soul and the young gods their perishable constituents, so
 neither list would change. Even a reader who knew that two parties
@@ -848,14 +875,14 @@ contributed to one being and found no component credited to both
 could make this mistake.
 
 The [local record](../../casaubon/plurals.py) therefore keeps the
-contributor, occasion, component and whole together. In *Flight*
+contributor, occasion, component, and whole together. In *Flight*
 the two entries concern the formation of the composite human. One
 credits God with the rational part, the other the powers with the
 mortal part. These entries and the three in the report about Proclus
 answer the same question about divided work. We can pick out two
 parties contributing to one whole on one occasion in each account
 without identifying the powers with the young gods. The comparison
-leaves address, delegation and responsibility unspecified. At
+leaves address, delegation, and responsibility unspecified. At
 [Babel](babel.md#who-takes-responsibility), executing a punishment
 gives us no component of a composite to record.
 
@@ -946,11 +973,13 @@ What if all we knew was that God had asked someone for advice?
 
 ## What does consultation settle?
 
-In [Genesis Rabbah 8](https://sugya.org/book/bereshit-rabbah/8)
-the teachers propose several different advisers. By 8.8 the
-question has changed. Even if we knew whose advice God sought,
-why should Scripture record the consultation at the risk of
-making readers think there were several gods?
+If the plural in Genesis 1:26 means that God sought advice before
+making a human being, whom did he consult? In the Jewish commentary [Genesis Rabbah 8](https://sugya.org/book/bereshit-rabbah/8)
+the teachers propose several different advisers. In our local
+paraphrase of 8.8 Moses raises a different question. Even if we
+knew whose advice God sought, why should Scripture record the
+consultation at the risk of making readers think there were
+several gods?
 
 | Passage | What the speaker contributes |
 | --- | --- |
@@ -977,7 +1006,7 @@ This [test case](../../tests/test_warrant_plural_5.py) combines the
 possibilities without attributing the combination to any teacher.
 
 Why can the second adviser disappear from view? Keep just one kind of
-participant, one fixed name for God and the relation “consults”. In
+participant, one fixed name for God, and the relation “consults”. In
 any scene where God consults himself, sending every participant to
 God preserves every consultation, since each becomes that one
 self-consultation. Conversely, the scene consisting of God consulting
@@ -1041,7 +1070,7 @@ work after they agree.
 
 But one angel might have spoken in favour while others continued
 to argue. Suppose the debate began, an angel agreed, God finished
-making the human and then announced it. Move that angel’s reply
+making the human, and then announced it. Move that angel’s reply
 to just after completion, leaving the announcement last. Both
 histories fit the same [record of whom God consulted](../../casaubon/plurals.py),
 yet only in the first did the angel assent in time to be heard
@@ -1074,7 +1103,7 @@ to the paraphrase. The linked edition was not consulted.
 
 The [chronology test](../../tests/test_warrant_plural_4.py) takes the
 start of the debate as the onset of consultation. Without supplying
-an assent at all, we can place that onset before, at or after
+an assent at all, we can place that onset before, at, or after
 completion, provided the debate is under way when God speaks.
 Only the first possibility survives if we require prior counsel.
 Silence about assent gives us no refusal. Whether any adviser
@@ -1125,15 +1154,16 @@ means to teach rulers how to govern.
 
 ### What did the visitors hear?
 
-In the Jewish commentary *Genesis Rabbah* 8.9, visitors ask Rabbi
-Samlai whether “let us make a human being” in Genesis 1:26 implies
-several gods. In the preceding story (8.8), Moses worries that readers
-might draw just this conclusion. Samlai’s reply draws on Genesis 1:27.
-Both the verb in “he created” and the possessive in “his image” are
+In our paraphrase of the Jewish commentary *Genesis Rabbah* 8.9,
+visitors ask Rabbi Samlai whether “let us make a human being” in
+Genesis 1:26 implies several gods. In the preceding story (8.8),
+Moses worries that readers might draw just this conclusion.
+Samlai replies by pointing to Genesis 1:27. Both the verb in “he created” and the possessive in “his image” are
 singular. We cannot tell whether the visitors left persuaded.
 
 Once the visitors have gone, Samlai’s students ask what he would tell
-them. He distinguishes the formation of Adam and Eve from the
+them. Our paraphrase leaves open what they found wanting in his answer.
+Samlai distinguishes the formation of Adam and Eve from the
 births of their descendants, in which a man, a woman, and
 the divine presence take part. Why draw that distinction here?
 Suppose the students want to know why God chose the plural. If
@@ -1153,10 +1183,11 @@ In the [Babylonian Talmud, *Sanhedrin* 38b](https://sugya.org/sanhedrin/38b)
 the question we have to conjecture for the students is explicit.
 After answering 1:26 with 1:27, the discussion associated with
 Rabbi Yoḥanan asks why Scripture uses plurals at all. The appeal
-to Daniel’s watchers puts the heavenly household on the scene when
-God speaks. He has reason to say “us” because he consults them,
-even if they do none of the making. Our local paraphrase records
-neither the possessive nor a change of audience. We have not
+to the watchers in the book of Daniel places God’s heavenly household
+on the scene when he speaks. He has reason to say “us” because he
+consults them, even if they do none of the making. Our local
+paraphrase records neither the possessive nor a change of audience.
+We have not
 consulted the linked editions of either discussion.
 
 In [comparing the replies](../../tests/test_warrant_adequacy.py)
@@ -1166,11 +1197,12 @@ both discussions rebut the inference to several gods. If God speaks
 only of the first pair, *Sanhedrin* alone also explains the plural.
 Allow anticipation and Samlai too can explain the plural.
 
-**No individual reply does both.** Even if we grant anticipation,
-the visitors get only the rebuttal. The explanation comes in
-Samlai’s reply to his students. Only by **pooling** the two replies
-can we say that the exchange meets both demands. That is the one
-conclusion the pool adds.
+In *Sanhedrin* we count the answers to the two questions separately.
+For Samlai the change of audience gives us a further reason to do so.
+**No individual reply does both.** The visitors get only the rebuttal.
+On the reading by anticipation, the students get the explanation.
+Only by **pooling** the two replies can we say that the exchange
+meets both demands. That is the one conclusion the pool adds.
 The [theorem on pooling](../research/theory.md#one-theorem-about-all-selections)
 shows how much depends on who heard what. Had Samlai also told
 the visitors what he told the students, one reply would have
@@ -1185,9 +1217,12 @@ entry per audience would suffice, at the cost of the contrast that
 makes the second answer intelligible.
 
 The [two uses of Genesis in Athanasius](#when-do-we-become-sons)
-show why the identity of those born matters. In the objection he
-imagines in [II §58, p. 128](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2536-L2556)
-(`arians-2 58`), another saying of Moses follows “let us make”.
+bring out a danger in comparing accounts of making and begetting.
+Are those begotten the very people God made, or their descendants?
+In the objection Athanasius imagines in *Against the Arians*
+[II §58, p. 128](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2536-L2556)
+(`arians-2 58`), the saying of Moses about God begetting his people
+follows “let us make”.
 In his reply in [II §59, p. 130](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L2607-L2617)
 (`arians-2 59`), what follows making is our reception of the Spirit’s
 grace. Making comes first in both Athanasius’s reply and Samlai’s,
@@ -1199,15 +1234,16 @@ In Samlai’s account the change of generation creates the difficulty.
 Imagine two editors who remove it by giving the three participants
 in later births a part in forming Adam too, against the paraphrase.
 They agree on all four points we record. The singular answers the
-visitors, the three participate on both occasions and “us” has an
-explanation. Only one editor, however, also hears a reference to
-the future. Restore the distinction Samlai draws, withdrawing the
-claim about Adam, and only that editor can still explain “us”.
+visitors, the three participate in forming Adam, they take part in
+later births, and “us” has an explanation. Only one editor, however,
+also hears a reference to the future. If we restore Samlai’s
+distinction by withdrawing the claim about Adam, only that editor
+can still explain “us”.
 
 The [difference survives](../../tests/test_warrant_plural_6.py) even
-if we omit the visitors’ exchange. Omit the students’ reply instead
+if we omit the visitors’ exchange. Omit Samlai’s reply to the students instead
 and both editors retain the rebuttal while losing the explanation.
-As with the angels’ assent, the [conditional response bound](../research/theory.md#how-much-must-accompany-the-conclusions)
+The [conditional response bound](../research/theory.md#how-much-must-accompany-the-conclusions)
 shows why one extra yes or no suffices here. Does the explanation
 survive when the three take part only in later births?
 
@@ -1298,8 +1334,9 @@ not consulted the linked edition.
 Even two readers who choose the same pair of verses can be
 answering different opponents. In [Eusebius, *Against Marcellus*
 1.4.53–54](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L567-L571)
-the turn from plural speech to singular narration at creation
-answers a question about the power of the Word. The difficulty is
+Eusebius quotes Marcellus replying to Narcissus. Marcellus appeals
+to the change from plural speech to singular narration at creation
+to answer a question about the power of the Word. The difficulty is
 that the extract gives the invitation twice, identical down
 to the last word of *ποιήσωμεν ἄνθρωπον κατ’ εἰκόνα ἡμετέραν καὶ
 καθ’ ὁμοίωσιν* (“let us make a human being in our image and likeness”).
@@ -1326,7 +1363,8 @@ artist’s speech. Here even the complete biblical wording is the
 same. To [tell the two uses apart](../research/theory.md#how-much-must-accompany-the-conclusions)
 we need only ask whether the challenge has begun.
 
-There is a good reason to hear the visitors’ question here too.
+Could the singular also answer the question Samlai’s visitors
+asked about several gods?
 In [§§39–40](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L525-L529)
 Marcellus charges an opponent with calling the Word *ἕτερον θεὸν*,
 “another god”, standing apart from the Father *οὐσίᾳ τε καὶ δυνάμει*,
@@ -1345,7 +1383,7 @@ supplies as evidence? In [§41](../../sources/_texts/first1k/tlg2018.tlg007.1st1
 the extract begun in §40 continues with “he has written in these
 very words as follows” (*γέγραφεν δ’ αὐταῖς λέξεσιν οὕτως*). The
 image and that of which it is the image count as two substances,
-two things and two powers (*δύο μὲν οὐσίαι καὶ δύο πράγματα καὶ δύο
+two things, and two powers (*δύο μὲν οὐσίαι καὶ δύο πράγματα καὶ δύο
 δυνάμεις*). The last few words, “with as many appellations”
 (*ὡς καὶ τοσαῦται προσηγορίαι*), bring us closest to the charge
 in §40, which turns on what Eusebius dared to *call* the Word
@@ -1420,11 +1458,13 @@ comes into view. Whose image does God mean by “our image” in 1:26?
 
 ## What can a comparison carry across?
 
-In the argument Eusebius attributes to Marcellus in
+In Genesis 1:26 God proposes to make a human being in “our image”.
+Can two readers agree about who bears the image and still disagree
+about whose image it is? In *Against Marcellus* Eusebius quotes
+an argument he attributes to Marcellus. In extract
 [Nr. 84](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L901)
-(`marcellus 2.3.29`), the clue to “our image” comes from Paul’s
-“form of a servant”. The speaker takes the servant’s form to mean
-human flesh. When he turns to Genesis, he quotes “let us make a
+(`marcellus 2.3.29`), the speaker takes Paul’s “form of a servant”
+to mean human flesh. When he turns to Genesis, he quotes “let us make a
 human being” and “according to our image and likeness”. The
 [Genesis citation](../../tests/test_warrant_greek_9.py) ends there,
 but Eusebius is still quoting his opponent. God was right to call
@@ -1439,9 +1479,8 @@ In our local paraphrase of I.32 the Trinity addresses itself, so a reader
 cannot reserve the image for the Father to the exclusion of the Son,
 or conversely. We have not consulted the linked translation.
 
-For a reader seeking a common account of whose image the human
-bears, identifying the flesh with the human being God proposes to make
-still leaves the model undecided. Nr. 84 names the Word as the model
+Agreement about the bearer still leaves the model undecided.
+Nr. 84 names the Word as the model
 while Cyril places a limit on what we may claim for either Father or
 Son alone. Taken by itself, “of his own Word” would suit even a reader
 who reserved the image for the Son alone.
@@ -1565,7 +1604,8 @@ to answer. An objection in I.33 that expressly included helpers whose
 image the human would never bear would decide against that restriction.
 Our local paraphrases leave both readings possible.
 
-To see where they part company, take the Father in §175 as the maker.
+We can see where the two readings part company by applying Cyril’s
+objection to the Father’s choice of agents in Philo’s *Confusion* §175.
 Suppose we identify the powers with independent gods (G) and the work
 entrusted to them with making humanity (T). Even then we have to read
 the assignment as recruitment (H) before the proposal meets Cyril’s
@@ -1602,8 +1642,10 @@ and the third addressing the first. **All three addresses stay within
 the group, yet none returns to its speaker.** Draw the three voices
 addressing a single group of outside helpers instead and we lose
 self-address just as surely.
-To carry Cyril’s single arrow into either drawing we must send its
-two ends to the same participant, since they began at the same point.
+If we draw an arrow from each speaker to the one addressed, Cyril’s
+Trinity has a single arrow back to itself. To carry it into either
+drawing we must send its two ends to the same participant, since
+they began at the same point.
 Give the first voice an arrow to itself and it can stand for that
 point in either drawing, even with the helpers still there.
 
@@ -1628,7 +1670,7 @@ takes up the invitation.
 
 With both reports in hand, four readers can include the group.
 One requires both reports, one relies on “our”, one counts the work
-alone and one accepts either ground. Only an editor who draws no
+alone, and one accepts either ground. Only an editor who draws no
 inference from these reports lacks a reason to include the group.
 
 To see [what distinguishes the four](../research/theory.md#constructing-the-classes-without-a-table-of-partners),
@@ -1688,7 +1730,7 @@ differences he attributes to the companions involve deterioration.
 If we read resemblance as equal honour and difference as corruption,
 Cyril appears to have answered Julian point for point. In
 [comparing the two reports](../../tests/test_warrant_plural_12.py)
-we can allow either step alone, both together or neither. For now
+we can allow either step alone, both together, or neither. For now
 we set aside Cyril’s reasons for objecting and ask how closely the
 claims he contests fit those we can recover for Julian.
 
@@ -1721,7 +1763,7 @@ from one witness to another.
 With the lines crossed, we need X and Y together whichever report
 we hope to recover. What matters is how the lines are scattered.
 Suppose instead that four fragments survive, A on
-resemblance, B on differences of character, C on equal honour and D
+resemblance, B on differences of character, C on equal honour, and D
 on moral corruption. We can reconstruct Julian’s argument from A
 and B and the targets of Cyril’s objections from C and D. If we lose
 C, we can still infer equal honour from A. What we lose is evidence
@@ -1736,15 +1778,16 @@ keep every list that would lose part of its report if we dropped
 any source. Shortening two lists that share no name can never give
 them one in common.
 
-But two copies can descend from the same excerpt. Return to the
-first arrangement, where X preserves Julian’s argument and Y the
-claims Cyril contests. Suppose X took its line about resemblance
+But two copies can descend from the same excerpt. For this question
+we set the four fragments aside and return to the first arrangement,
+where X preserves Julian’s argument and Y the claims Cyril contests.
+Suppose X took its line about resemblance
 and Y its line about equal honour from a single excerpt, while their
 lines about character came from separate traditions. Citing X for
 one report and Y for the other would count the same excerpt twice.
 
-Here the fragment A on resemblance could give us **the only
-independent reconstruction**. If A preserves the resemblance
+If we now restore just the fragment A on resemblance, it could give
+us **the only independent reconstruction**. If A preserves the resemblance
 independently, we can cite A for that line and X for differences
 of character. Neither line then depends on the excerpt behind Y.
 If we trimmed our list of sources first, we would drop A because
@@ -1756,10 +1799,13 @@ the excerpt behind Y’s claim of equal honour while X preserved
 the resemblance independently. We must now take both of Julian’s lines
 from X. Each genealogy allows an independent reconstruction, but
 **neither choice of witness for resemblance survives both accounts**.
-Set either genealogy aside and the difficulty disappears. A third
-witness B to resemblance, independent on both accounts, would give
-us exactly one choice that works throughout. We would cite B for
-resemblance, X for differences of character and Y for both targets.
+Set either genealogy aside and the difficulty disappears.
+
+Suppose a third witness B preserves the resemblance independently
+on both accounts. Here B names a new witness, distinct from the
+fragment on character in the earlier example. We now have exactly
+one choice that works throughout. We would cite B for
+resemblance, X for differences of character, and Y for both targets.
 
 The [fixed selection criterion](../research/theory.md#a-criterion-for-a-fixed-selection)
 asks us to choose a witness for each of the four lines and keep
@@ -1776,7 +1822,7 @@ The [trial](../../tests/test_warrant_plural_12.py) requires an explicit
 origin for each line in each witness. Even one compilation could
 preserve two independent accounts. Our paraphrases supply no such
 genealogy. In IV.15 we would need to locate the boundaries of
-Cyril’s quotations, distinguish his reply from Julian’s wording and
+Cyril’s quotations, distinguish his reply from Julian’s wording, and
 trace each line through the witnesses. Cyril may have drawn out
 implications he thought Julian should accept. To credit Julian
 himself with either inference we would need wording specifying how
@@ -1863,8 +1909,9 @@ a product. The Word’s work alongside the Father requires a further
 entry, since two makers contributing different parts to one whole
 need never perform the same operation.
 
-Cyril rejects both the recruitment of outside helpers and the
-claim that the maker needs them. Philo lets us [compare two
+In *Against Julian* I.33 Cyril rejects both the recruitment of other
+gods to make humanity and the claim that the maker needs them.
+Philo lets us [compare two
 passages in which the powers receive work](../../tests/test_warrant_agency.py).
 In *Flight* §§68–72 they make the mortal part of the soul.
 Whether God needs them remains open. In *Confusion* §175 the
@@ -1884,8 +1931,8 @@ Temple period. The compilation of *Genesis Rabbah* is generally placed
 in the [early fifth century](https://www.cambridge.org/core/books/abs/new-cambridge-history-of-the-bible/from-innerbiblical-interpretation-to-rabbinic-exegesis/14639FDE1250E44DA2FA5A91C5A4B93E).
 The date of a compilation cannot date each exchange it preserves.
 [Maren Niehoff](https://doi.org/10.1163/157006308X297741) compares
-Philo and the midrash on this very question. Resemblance alone leaves
-transmission open. The fourth-century Julian and his fifth-century
+Philo and the midrash on the plural in Genesis 1:26. Resemblance
+alone leaves transmission open. The fourth-century Julian and his fifth-century
 respondent Cyril present a different evidential problem. Much of
 Julian's text [survives through the rebuttal](https://www.tertullian.org/fathers/julian_apostate_galileans_0_intro.htm).
 As with Eusebius and Marcellus, the critic’s choice of what to
