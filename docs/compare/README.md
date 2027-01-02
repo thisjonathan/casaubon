@@ -2,93 +2,86 @@
 
 # Does agreement on a conclusion establish common premises?
 
-The Latin creed known as the *Quicumque* names Father and Son when it
-says where the Holy Spirit comes from. Augustine speaks of *unum principium*,
-one principle or source. Can we cite both for the claim that the Spirit
-proceeds from the Son? The answer depends on how far back we read in
-Augustine.
+Suppose we want to cite two witnesses for the claim that the Holy
+Spirit proceeds from the Son. The Latin creed known as the *Quicumque*
+names Father and Son together. Augustine speaks of *unum principium*,
+one principle or source. On the reading adopted here, both citations
+belong in the margin. Could we also give a single argument for the
+claim and cite either passage in its support?
 
-On the reading adopted here, we can cite both for that conclusion.
-But could we also cite them for the same argument? We can see the
-difference by tracing each answer back to the [Latin evidence](../studies/13-procession.md).
-Then we can ask what a reader who combines the two accounts might
-mistake for agreement.
+To find out, we trace each answer back to its premises and ask
+which of them the passages share. We can then see what a reader
+who combines the evidence might mistake for agreement.
 
 ## Read the comparison
 
-In the Spirit clause of the [Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp),
-the catalog glosses *a Patre et Filio* as “from Father and Son”
+The [Latin creed](https://sourcebooks.fordham.edu/source/quicumque.asp)
+says *a Patre et Filio*, “from Father and Son”
 ([quicumque-spirit](../../sources/catalog.json#L221-L237)).
-On a distributive reading, *from* goes with each name in turn.
-The [case mapping](../../sources/13-procession/case.json) therefore
-records two **grants**, premises the editor takes directly from the
-passage. One says the Spirit proceeds from the Father, the other
-from the Son. In the second, `proceeds(spirit,word)`, the Word is the Son.
+The [case mapping](../../sources/13-procession/case.json) gives
+`Quicumque` three **grants**, premises the editor assigns to the
+passage. Two come from reading *from* distributively, once with
+each name. The Spirit proceeds from the Father and from the Son.
+In the second claim, `proceeds(spirit,word)`, the Word is the Son.
+The third grant denies that the Spirit was created.
 
-The Son goes unnamed in the few words quoted here from
-[Augustine, *De Trinitate* V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm).
-The catalog renders *sic relative ad Spiritum Sanctum unum principium*
-as “So in relation to the Holy Spirit, one principle.”
-That gives us a count, `count(principles,one)`. Who constitutes that
-one principle? According to the [augustine-principle](../../sources/catalog.json#L238-L253)
-record, the preceding argument identifies Father and Son together.
-The editor therefore grants `Augustine5` a second premise,
-`jointorigin(spirit,father,word)`.
+For [Augustine, *De Trinitate* V.14.15](https://www.augustinus.it/latino/trinita/trinita_05_libro.htm),
+the catalog gives *sic relative ad Spiritum Sanctum unum principium*,
+“So in relation to the Holy Spirit, one principle.”
+We take this as an [exact count of principles of procession](../studies/13-procession.md),
+`count(principles,one)`. The excerpt names neither Father nor Son.
+In [augustine-principle](../../sources/catalog.json#L238-L253) the
+editor identifies them jointly as the source on the strength of
+the preceding argument. We rely on that account for the second
+grant in `Augustine5`, `jointorigin(spirit,father,word)`, since
+the preceding Latin is missing from the local record.
 
-From joint origin alone, the rules
+From joint origin the rules
 [`jointfather` and `jointson`](../../casaubon/corpus.py#L78-L81)
-let us name each participant separately. Augustine’s argument thus
-yields both relations that `Quicumque` grants outright.
+let us infer each person’s participation. Both relations of
+procession thus belong to each passage’s **closure**, the set of
+its grants and everything the rules let us infer from them.
+The report lists claims in both closures under **Common**.
 
-A passage’s **closure** includes its grants and everything the rules
-let us infer from them. The comparison lists claims that occur in
-both closures under **Common**. There we find both relations of
-procession. For `proceeds(spirit,word)` the report cites the creed’s
-Spirit clause on one side and the inference by `jointson` on the other.
-
+For `proceeds(spirit,word)` the report cites the creed’s Spirit
+clause on one side and the inference by `jointson` on the other.
 Those two proofs differ, but there could still be another argument
-available to both. The study of [common ground across the collection](../research/common-ground.md)
-asks how to tell. Here we can settle the question by comparing the
-full lists of grants.
+available to both. The [study of common ground](../research/common-ground.md)
+shows how a direct grant can hide a second proof. Here the full
+lists of grants settle the question. Neither the count nor joint
+origin appears among the creed’s three grants, so **the two lists
+have no premise in common**.
 
-The creed’s third and final grant is a denial that the Spirit was
-created. Augustine’s two grants are the count and the joint origin.
-Neither occurs on the creed’s list. **The two passages have no
-premise in common** on this reading. That is why the first row
-below gives two SUPPORTED answers yet leaves the question OPEN
-under **Shared grants**. Starting with only what both grant, we
-can establish neither procession from the Son nor its denial.
-The [offline examples](#reproduction-and-reference) show how to
-recover this column from the grants.
-
-For **Pooled grants** we start with everything *either* passage
-grants. We apply the same rules in all four columns. The second
-row asks whether naming two persons gives us reason to count two
-principles.
+That is why **Shared grants** gives OPEN in the first row even
+though each passage supports the claim. Starting with only what
+both grant, we can establish neither procession from the Son nor
+its denial. The [worked calculation](#reproduction-and-reference)
+shows how to recover this column. For **Pooled grants** we start
+with everything *either* passage grants. We apply the same rules
+in all four columns.
 
 | Question | Quicumque | Augustine5 | Shared grants | Pooled grants |
 | --- | --- | --- | --- | --- |
 | `proceeds(spirit,word)` | SUPPORTED | SUPPORTED | OPEN | SUPPORTED |
 | `count(principles,two)` | OPEN | OPPOSED | OPEN | OPPOSED |
 
-The creed leaves the number of principles OPEN. Augustine’s exact
-count of one excludes two, so his answer is OPPOSED. The pool
-inherits that answer from Augustine alone. The pooled column thus
-matches Augustine’s in both rows, though the two passages agree
-only on the first.
+The pooled answers match Augustine’s in both rows. Only the
+first reflects agreement. The pooled verdict OPPOSED in the second
+row comes entirely from Augustine’s count of one, which excludes
+two principles. The creed leaves the count OPEN.
 
 The [alternative readings](../../sources/13-procession/README.md#three-readings)
-show how much the pooled answers conceal. If we read *a Patre et Filio*
-collectively, we replace the creed’s two relations with joint origin.
-Now both passages supply the very premise that `jointson` needs.
-The first row changes under **Shared grants** from OPEN to SUPPORTED.
+show what the pool conceals. If we read *a Patre et Filio*
+collectively, joint origin replaces the creed’s two separate
+relations. Now either citation warrants the same argument by
+`jointson`, and **Shared grants** changes from OPEN to SUPPORTED
+in the first row.
 
-If instead we keep the distributive reading of the creed and quote
-Augustine only for the count, we lose the premise that `jointson`
-needs. His answer to the first question becomes OPEN, though he still
-excludes two principles. In all three comparisons the creed can
-supply procession from the Son and Augustine can supply the count,
-so neither pooled answer changes.
+If instead we keep the distributive reading and cite Augustine
+only for the count, `jointson` loses its premise on his side.
+His answer about the Son becomes OPEN. Throughout these changes
+the creed still supplies procession from the Son and Augustine
+still excludes two principles, so both pooled answers stay fixed.
 
 ### Where silence ends
 
@@ -210,11 +203,11 @@ produce a diagnostic on stderr and exit status 2.
   already present on one side. The independent results show where each
   sign arose. A conflict need add no new claim.
 
-In the first comparison, **Common** lists both relations of
-procession. The three query verdicts for the Son are all SUPPORTED.
-The table’s **Shared grants** column requires a separate calculation.
-With `direct_origins=True` we can match grants by signed claim even
-when their passage labels differ. Here the two indexes have no key
+The first command gives three SUPPORTED verdicts for the Son. The
+table’s **Shared grants** column requires a separate calculation
+from the complete lists of grants. With `direct_origins=True` we can
+match grants by signed claim even when their passage labels differ.
+Here the two indexes have no key
 in common, so we apply the rules to an empty set of grants.
 
 ```python
@@ -275,7 +268,7 @@ john = Speaker(books=("John1526",))
 assert proof_diff(john, "Augustine5") == proof_diff("John1526", "Augustine5")
 ```
 
-Each side of `compare`, `proof_diff` or `pooled_proof` takes a document
+Each side of `compare`, `proof_diff`, or `pooled_proof` takes a document
 key or a `Speaker`. The comma in `("John1526",)` makes a one-element
 tuple. Validation and the contexts must be able to read the same keys
 repeatedly, so `Speaker.books` requires standard tuple iteration.
@@ -291,11 +284,11 @@ different rules yield no row. Pooled results and alternative proofs
 are excluded. The filter accepts two positional inputs and an optional
 exact signed formula. It cannot accompany `--matrix` or `--claim`.
 
-JSON gives `documents`, the normalized `query` (or null) and sorted
+JSON gives `documents`, the normalized `query` (or null), and sorted
 `rows`. Each side reports its status and chosen proof, conclusion first,
 visiting each signed premise once per side per row. Each step’s
 `premises` link to its support. Origins retain rule names and reasons,
-document locators or local labels for hypothetical grants.
+document locators, or local labels for hypothetical grants.
 
 ### Which passages supply the same premise?
 
@@ -325,7 +318,7 @@ premise and the entire row.
 
 This Python option adds a list to each direct step in retained rows,
 leaving rule steps and proof choice unchanged. Each granting book
-appears once in first-use order with `document`, `locator` and `url`.
+appears once in first-use order with `document`, `locator`, and `url`.
 A purely local grant has an empty list. The default omits these lists.
 
 ### Can one citation serve every comparison?
@@ -506,7 +499,7 @@ at least the grants forced there, so their proof survives, even if it
 differs from the pools’ proof.
 
 The potentially exponential search for supports, indexing suppliers,
-computing retained grants and finding maximal groups all fall outside
+computing retained grants, and finding maximal groups all fall outside
 `max_checks`.
 
 ### Use the API with distributed premises
@@ -531,17 +524,17 @@ deduction clashing with a local denial.
 
 A `Speaker` lists document keys in the tuple `books` and maps canonical
 signed literals to origin strings in `claims`. Include shared books on
-both sides. The API ignores phrase readings, leaves speakers unchanged
+both sides. The API ignores phrase readings, leaves speakers unchanged,
 and raises `ValueError` for invalid keys or formulas.
 
 In the returned dictionary (the `--json` payload), `documents` records
-keys by side. Each of `left`, `right` and `pooled` indexes one proof per
+keys by side. Each of `left`, `right`, and `pooled` indexes one proof per
 sign. Its `premises` point within that index and are empty for grants.
-The `origin` names a document and passage, local label or rule and reason.
+The `origin` names a document and passage, local label, or rule and reason.
 Swapping inputs can change the chosen pooled origin without changing
 membership.
 
-The lists `common`, `left_only`, `right_only` and `new` are sorted.
+The lists `common`, `left_only`, `right_only`, and `new` are sorted.
 Each `conflicts` pair gives the affirmation and denial as keys into
 `pooled`. Without a formula, `query` is null.
 
@@ -566,7 +559,7 @@ count(naturalwills,two)  OPEN       OPEN       OPEN       OPEN
 
 Each cell answers the displayed sign. SUPPORTED means only that
 sign follows, OPPOSED means only its opposite follows, BOTH means both
-follow and OPEN means neither follows in this fragment. Removing the `!`
+follow, and OPEN means neither follows in this fragment. Removing the `!`
 exchanges SUPPORTED and OPPOSED. The other two verdicts stay fixed.
 
 Each named column closes just that document. The second row has independent
