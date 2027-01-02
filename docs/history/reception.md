@@ -2,16 +2,21 @@
 
 [What the councils counted](../history.md) · [Why Christ took the girl’s hand](command-and-touch.md) · [How to tell whether two authors share an argument](../research/agreement-topology.md)
 
-Cyrus of Phasis reports that he appealed to Leo’s letter to Flavian
-as openly proclaiming two activities in Christ. Yet he also tells
-us that he hesitated. The difficulty comes into focus when Sergius
-asks him to name an authority who had actually said **two**.
+In §IV of his letter to Flavian, Leo distinguishes what Christ
+does as God from what he does as a human being. Cyrus of Phasis
+reports that he appealed to the letter as openly proclaiming
+two activities in Christ. Yet he also tells us that he hesitated.
+Sergius asked him to name an authority who had actually said **two**.
 
-Cyrus could point to the way Leo distinguishes what Christ does
-as God from what he does as a human being. Would that answer
-Sergius? A demand for a precedent might concern the wording
-alone. Sergius could also have doubted the count itself, even
-though he would later cite Leo approvingly.
+Did Sergius dispute the count itself, or did he want a precedent
+for the wording alone? His later letter might seem to settle the
+question, for there he cites Leo approvingly. Much depends on
+what he cites Leo to establish.
+
+John Maxentius quotes the same section of Leo before a
+passage from Cyril of Alexandria on the suffering of the Word,
+the divine Son. Does reading Leo first limit what a reader can
+take Cyril to mean?
 
 The [open reading exercise](../research/reading-test.md) invites
 readers to judge Leo’s paragraph independently before considering
@@ -20,21 +25,20 @@ to that exercise.
 
 ## When could Leo’s words authorize a formula?
 
-In the English excerpt preserved in the
-[reading exercise](../research/reading-test.md#first-reading),
+What could Cyrus have pointed to in Leo? In the English excerpt
+preserved in the [reading exercise](../research/reading-test.md#first-reading),
 [Letter 28 to Flavian, §IV](https://www.newadvent.org/fathers/3604028.htm)
 reads “For each form does what is proper to it with the co-operation
 of the other”. In this translation “each form” is the subject of
-*does*. What belongs to each becomes clearer as Leo distinguishes
-the works of the Word, the divine Son, from those of the flesh
-in the next sentences. I take “each” and “the other” to distinguish
-two forms, Christ’s divinity and humanity.
+*does*. In the next sentences Leo distinguishes the works of the
+Word from those of the flesh. I take “each” and “the other” to
+distinguish two forms, Christ’s divinity and humanity.
 
 The clause never says “two”. Yet the verb gives a reader reason
 to go beyond counting forms. If each does something proper to it,
-must each have a distinct source of action? Miracles and injuries
-might distinguish kinds of work within one undertaking and leave
-the number of sources undecided.
+must each have a distinct source of action? Leo’s examples of
+miracles and injuries might distinguish kinds of work within one
+undertaking and leave the number of sources undecided.
 
 For comparison with the council of 681, I take the formula of two
 activities to count **two natural principles of action**, one by
@@ -58,25 +62,28 @@ Cyrus leaves us uncertain what he came to doubt.
 
 ### What approving citation can show
 
-In his [second letter, p. 179](https://almuslih.org/wp-content/uploads/2024/11/Allen-P-%E2%80%93-Sophronius.pdf#page=185)
-Sergius invokes Leo’s cooperation clause in welcoming the
-Alexandrian agreement of 633. In the English translation “each”
-invites us to distinguish the forms, while “the co-operation of
-the other” tells us how they act together. A reader who doubts
-that distinct works require distinct principles
-can welcome that cooperation as readily as one who
-accepts the count but wants a precedent for the wording.
+Cyrus appealed to Leo for the number of activities. Sergius
+cites Leo for the cooperation of the forms in his
+[second letter, p. 179](https://almuslih.org/wp-content/uploads/2024/11/Allen-P-%E2%80%93-Sophronius.pdf#page=185),
+where he welcomes the Alexandrian agreement of 633. In the
+English translation “each” invites us to distinguish the forms, while “the co-operation
+of the other” tells us how they act together.
 
-Both letters make sense without a change of policy. To show that
-wording alone stood in the way, we would need evidence that
-Sergius accepted the inference from Leo.
+A reader who doubts that distinct works require distinct
+principles can welcome that cooperation as readily as one who
+accepts the count but wants a precedent for the wording. Both letters
+make sense without a change of policy. To show that wording alone
+stood in the way, we would need evidence that Sergius accepted
+the inference from Leo.
 
 Could his appeal to Cyril show that he rejected it? The local
-reports do not identify his passage. To see why the passage
-matters, we can follow Maximus the Confessor as he reads Cyril’s
-commentary on John 6:53. Christ commands a dead girl to rise
-and takes her hand. In the English translation Cyril writes,
-“He shews that there was one kindred operation through both.”
+reports do not identify the passage Sergius had in mind. Even
+where we know the passage, as we do for Maximus the Confessor,
+we still have to ask what the reader took Cyril to be counting.
+
+In his commentary on John 6:53 Cyril describes how Christ commands
+a dead girl to rise and takes her hand. In the English translation
+he writes, “He shews that there was one kindred operation through both.”
 Cyril asks what those who receive Christ’s body and blood in the
 Eucharist can expect if even a touch restores life. Maximus asks
 how that one operation fits with two natural activities.
@@ -88,12 +95,12 @@ later the divine activity alone. **Both readings preserve the
 human action of the hand.** Neither requires us to count just
 one natural principle of action in Christ.
 
-In *Opusculum* 8 the iron that burns by union with fire may
-illustrate only how flesh gives life by union with the Word. If
-the analogy already identifies “one” with divine activity alone,
-Maximus may agree throughout with his later reply
-in the *Disputation with Pyrrhus* (*Patrologia Graeca* 91, 101A–D
-and 344A–345A respectively). The [study of command and touch](command-and-touch.md)
+In *Opusculum* 8 Maximus compares the flesh to iron that burns
+by union with fire. The analogy may illustrate only how flesh
+gives life by union with the Word. If it already identifies “one”
+with divine activity alone, Maximus may agree throughout with his
+later reply in the *Disputation with Pyrrhus* (*Patrologia Graeca*
+91, 101A–D and 344A–345A respectively). The [study of command and touch](command-and-touch.md)
 also asks whether he grants his opponent’s wording only for
 argument’s sake.
 
@@ -106,9 +113,10 @@ of interpretation attributed to Maximus do not give us four
 independent witnesses to an event. Neither reading of “one” can
 be assigned to Sergius on this evidence.
 
-With the [definition of Constantinople III in 681](https://www.newadvent.org/fathers/3813.htm)
-we can say exactly who supplies the number. The council affirms
-two natural operations, or activities, while appealing to Leo.
+We can be more certain about who supplies the number in the
+[definition of Constantinople III in 681](https://www.newadvent.org/fathers/3813.htm).
+The council itself affirms two natural operations, or activities,
+while appealing to Leo.
 The [Exposition, natural volitions and action](../../sources/07-wills/case.json#L16-L21)
 shows where the editors record this count as a direct statement
 of the council, `count(operations,two)` under the document key
@@ -120,11 +128,13 @@ the letters tell us about Sergius. If we knew both when he could
 cite Leo and when he could teach the formula, could we recover
 his judgment about the count?
 
-In this comparison I let every reader cite the English clause
-for cooperation and initially supply no separate precedent. The
-first column asks whether the reader accepts the inference from
-the forms to distinct natural principles. The second asks whether
-establishing the sense alone would license teaching the formula.
+I imagine four readers, all free to cite Leo for cooperation
+on the strength of the English clause. At first none has a
+separate precedent for the wording. I vary two judgments
+independently. The first column asks whether the
+reader accepts the inference from the two forms to exactly two
+natural principles of action. The second asks whether establishing
+that sense would suffice to teach the formula without a precedent.
 A “no” under “May teach” means that these grounds supply no license.
 It implies no prohibition.
 
@@ -136,16 +146,16 @@ It implies no prohibition.
 | yes | yes | no | yes | yes | yes |
 
 The [criterion for lossless selection](../../agda/README.md#what-makes-a-selection-lossless)
-gives us a way to tell how much of the last four columns we need.
-If two readers agree on everything we keep, they must agree on
+lets us test whether the two permissions tell us when the count
+follows. If two readers agree on everything we keep, they must agree on
 the answer we want to recover.
 
-Suppose we keep just the two permissions. The first and third
-readers may both cite Leo, and neither has grounds to teach the
-formula. Yet the first lacks an argument for the count from Leo
-and the third lacks only a precedent for the wording. Keeping
-just the wording and the count would leave us with the reverse
-difficulty. The last two readers agree on both, yet only the last
+The first and third readers may both cite Leo, and neither has
+grounds to teach the formula. Yet the first lacks an argument
+for the count from Leo, and the third lacks only a precedent
+for the wording. Conversely, knowing whether the numeral appears
+in the clause and whether the count follows cannot tell us who
+may teach. The last two readers agree on both points, yet only the last
 may teach the formula because only that reader accepts the sense
 alone as sufficient.
 
@@ -196,18 +206,19 @@ On [Anna Zhyrkova’s identification of the passages, “A Paradigm for Reunifyi
 Schism,” p. 53, note 16](https://www.analogiajournal.com/wp-content/uploads/2025/12/Analogia_Vol10.pdf#page=55)
 Leo explains how the impassible God became a man capable of
 suffering. Cyril then requires the reader to affirm that the Word
-actually suffered. By the time we reach Cyril, Leo may already
-have settled for us in what respect the Word could suffer. Much
-depends on how far Cyril’s own words settle the point.
+actually suffered. If Leo has already explained in what respect
+the Word could suffer, a reader may carry that qualification
+over to Cyril. How much does Cyril himself specify?
 
 In the [catalog fragment, `cyril-cross`](../../sources/catalog.json#L125-L140)
 the same Word is the subject of παθόντα σαρκὶ (having suffered in the flesh)
 and ἐσταυρωμένον σαρκὶ (having been crucified in the flesh). The
 catalog takes each σαρκὶ to mean in his humanity. Could a reader
 affirm both statements and add that the Word suffered **also in
-his divinity**? The repetition weighs against the addition. If
-Cyril’s repeated qualification already excludes divine suffering,
-Leo need supply no further restriction.
+his divinity**? Cyril qualifies both the suffering and
+the crucifixion, which weighs against the addition. If the
+repeated qualification already excludes divine suffering, Leo
+need supply no further restriction.
 
 Suppose, though, that Cyril’s wording alone leaves the addition
 possible. A reader might take Leo to mean that even after the
@@ -218,20 +229,20 @@ of Leo from the reported order. The local notice gives no such
 argument by Maxentius.
 
 On a rival account the two authors offer complementary testimony.
-Leo explains how suffering was possible for this subject and Cyril
-confesses that it happened. Reversing the order could serve equally
-well, raising the difficulty before giving its solution. Both
+Leo explains how the Word could suffer, and Cyril confesses
+that he did. Reversing the order could serve equally well,
+raising the difficulty before giving its solution. Both
 accounts depend on Leo’s words about capacity. The cooperation
 clause in the [independent reading exercise](../research/reading-test.md)
 supplies no premise here.
 
 ### What would Leo V have changed?
 
-The opening of §V takes us from the capacity to suffer to the
-crucifixion itself. Substituting it for §IV lets an editor ask
-whether a passage closer to Cyril’s account of the event would
-place the same limit on how we read him. This is a modern
-comparison. We do not know whether Maxentius had §V before him.
+In the opening paragraph of §V Leo speaks of the crucifixion
+itself. Would a passage that agrees more closely with Cyril about
+what happened place the same limit on how we read him? The
+substitution of §V for §IV is ours. We do not know whether
+Maxentius had §V before him.
 
 In the [Latin excerpt, `leo-cross`](../../sources/catalog.json#L141-L155),
 *Filius Dei crucifixus dicitur* means that the Son of God is said
@@ -250,24 +261,25 @@ The [common proof comparison](../research/agreement-topology.md#three-witnesses-
 begins with just the claims both passages affirm or deny directly
 and counts everything that follows, including those starting claims.
 For the [registered readings](../../sources/04-ephesus/case.json#L51-L69)
-`Leo28` and `Cyril12`, one shared premise thus yields a count of
-two, K and P. Substituting §IV brings the count down to zero.
-The capacity to suffer establishes neither event.
+`Leo28` and `Cyril12`, the one shared premise K thus gives us
+a count of two, K and P. With §IV in place of §V the count falls
+to zero. The capacity to suffer establishes neither event.
 
-Reversing two quotations leaves their shared premises unchanged,
-so any calculation from those premises alone must miss whatever
-difference the order makes. To test the suggestion that Leo limits
-how we read Cyril, we need to ask which readings of the second
-passage remain possible once we have settled the first.
+Reversing the quotations leaves their shared premises unchanged,
+so no calculation from those premises alone can tell us whether
+the order matters. To test the suggestion that Leo limits how we
+read Cyril, we need to ask which readings of the second passage
+remain possible once we have settled the first.
 
 ### What must the reader have settled first?
 
-Let D mean that the Word suffered in his divinity. A reader can
-deny D and affirm P without changing the subject of either claim.
-Both registered excerpts leave D **OPEN**. Neither an affirmation
-nor a denial follows from the selected material. To see what a
-stronger reading would change, I allow the following alternatives
-for Cyril’s Anathema XII and §§IV and V of Leo’s letter.
+The addition we are testing is the claim that the Word suffered
+in his divinity (D). A reader can deny D and affirm that the Word
+suffered in his humanity (P) without changing the subject of either
+claim. Both registered excerpts leave D **OPEN**.
+Neither an affirmation nor a denial follows from the selected
+material. I vary what the reader takes each passage to settle
+about suffering and crucifixion as follows.
 
 * **XII** keeps K and P throughout. The registered reading is **silent**
   about D. An **exclusive** reading adds its denial, while **also divine**
@@ -283,18 +295,19 @@ for Cyril’s Anathema XII and §§IV and V of Leo’s letter.
   takes the contrast with divinity to deny D as well. Both alternatives
   come from the case notes. The report grants nothing on these questions.
 
-Each row starts by fixing one reading of the first passage. The
-**common count** compares it with a single reading of the second
-passage (continuing IV, attribution V, or silent XII). To see what
-the first reading **excludes**, I try every listed reading of the
-second passage instead.
+In each row I fix one reading of the first passage. For the
+**common count** I compare it with just one reading of the
+second passage (continuing IV, attribution V, or silent XII).
+To see what the first reading **excludes**, I compare it in
+turn with every listed reading of the second passage.
 
 I work out what follows from each passage separately so that
 neither can borrow a premise from the other. A reading survives
 unless one passage affirms something the other denies. The fraction
 gives the number excluded out of those available for the second
 passage. Losing one of two thus differs from losing one of three.
-The options have equal weight whatever their historical frequency.
+I give the options equal weight whatever their historical frequency.
+If none survives, I record a conflict.
 
 | Order of reading | Common count | Surviving readings | Excluded |
 | --- | ---: | --- | ---: |
@@ -308,8 +321,8 @@ The options have equal weight whatever their historical frequency.
 
 In the first row, a reader convinced by Leo that divinity remains
 incapable of suffering must reject the proposed addition to Cyril.
-Starting instead with Cyril’s silence about divine suffering leaves both
-readings of Leo available. Even a complete list of conclusions
+Starting instead with Cyril’s silence about divine suffering leaves
+both readings of §IV available. Even a complete list of conclusions
 from shared premises fails the [lossless selection criterion](../../agda/README.md#what-makes-a-selection-lossless)
 here. The list is empty in both directions, yet the first order
 excludes a reading and the second excludes none.
@@ -320,31 +333,35 @@ two) and exclusive V (one of three). At the other extreme, denying
 P contradicts every reading of XII, leaving no reconciliation to
 interpret.
 
-Does §IV at least have an advantage over the substitute? The
-registered reading of §V leaves every reading of Cyril available,
-but the first and sixth rows show how easily the advantage vanishes.
-Read the contrast in §V as excluding divine suffering and it rules
-out exactly what continuing IV rules out, even though §V shares
-an argument with Cyril and §IV does not.
+Could §V do the work we have proposed for §IV? The registered
+reading of §V leaves every reading of Cyril available. But if
+we take Leo’s contrast with divinity in §V to exclude divine
+suffering, the sixth row gives us the same survivors as the first.
+Why do the two passages rule out the same reading when only
+§V gives us a common argument with Cyril?
 
-To see why, fix a list of internally consistent readings of the
-second passage. For each affirmation or denial that follows from
-any of them, ask whether the first passage supports its opposite.
-Two internally consistent readings of the first passage that give
-the same answers must exclude exactly the same candidates. One
-opposing claim suffices for rejection, and whichever claim does
-the work for one reading will do it for the other. Here the only
-such claim in either reading of Leo under comparison is the denial
-of D.
+All three readings of Cyril affirm K and P. Neither continuing
+IV nor exclusive V denies either claim. The only point on which
+these readings of Leo can contradict Cyril is D, and both deny
+it. So both exclude just the reading that adds D.
 
-Even deleting Cyril’s direct affirmation of P leaves the exclusions
-unchanged because K restores P. The
-[comparison with Gregory](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
-shows what that deletion costs elsewhere. Cyril and Gregory lose
+The same reasoning applies to any fixed list of internally
+consistent readings of the second passage. For each affirmation
+or denial that follows from any candidate on the list, we ask
+whether the first passage supports its opposite. If two internally
+consistent readings of the first passage give the same answers,
+they exclude exactly the same candidates. Any claim that rules
+out a candidate on one reading will rule it out on the other.
+
+What matters for exclusion is whether a claim follows, however
+we reach it. Even if we omit Cyril’s direct affirmation of P,
+the inference from K restores P, so the exclusions stay the same.
+The [comparison with Gregory](../research/theory.md#which-distinctions-between-presentations-matter-under-which-operations)
+shows what that omission costs elsewhere. Cyril and Gregory lose
 a common proof because they no longer share P as a starting point.
 
 The strongest objection concerns what it means to read Leo first.
-Why assume that a reader has settled his meaning before turning
+Why assume that a reader has settled Leo’s meaning before turning
 to Cyril? If a second reading need only fit **some** reading of
 the first quotation, every candidate survives in both directions.
 Outset IV and attribution V each accommodate every reading of Cyril,
@@ -354,15 +371,17 @@ was never a live possibility.
 
 ### What could decide between these accounts?
 
-The place to look is where the quotations meet. The Latin of
-XIII.26.329–339 and its surroundings would let us check their
-boundaries and order, how long Leo’s description of God as
-impassible holds, and how the Latin renders both qualifications
-in Cyril. We would also need to identify the speaker of any
-connecting words. If Maxentius himself directs the reader to carry
-Leo’s exclusion of divine suffering over to Cyril, that would favour
-the view that the order matters. If the quoted Cyril already denies
-divine suffering, the option Leo was supposed to exclude has gone.
+The crucial evidence would come where the quotations meet.
+In the Latin of XIII.26.329–339 and its surroundings we could
+check the boundaries and order of the quotations, how long Leo’s
+description of God as impassible holds, and how the Latin renders
+both qualifications in Cyril. We would also need to identify the
+speaker of any connecting words.
+
+If Maxentius himself directs the reader to carry Leo’s exclusion
+of divine suffering over to Cyril, that would favour the view
+that the order matters. If the quoted Cyril already denies divine
+suffering, the option Leo was supposed to exclude has gone.
 Juxtaposition alone still allows the two authors to offer
 complementary testimony.
 
@@ -381,14 +400,16 @@ python3.12 -B -m unittest -v tests.test_reception_order
 
 ## What would count as evidence against a reconstruction?
 
-Even if we could show why Maxentius put Leo before Cyril, we
-would still need to know which passages of Leo he could consult.
-If he lacked §V, an editor could still compare the passages but
-could hardly explain his choice as a preference for §IV over §V.
+The order of the quotations and the choice of passages call for
+different evidence. Even if we could show why Maxentius put Leo
+before Cyril, we would still need to know which passages of Leo
+he could consult. If he lacked §V, an editor could still compare
+the passages but could hardly explain his choice as a preference
+for §IV over §V.
 
-In the case of Maximus it is the order of his own explanations
-that matters. The strongest evidence for a change would pair two
-explanations of Cyril’s singular in Maximus’s own voice. For van
+For Maximus the question is whether he changed his mind about
+what Cyril’s singular names. The strongest evidence for a change
+would pair two explanations in Maximus’s own voice. For van
 Loon’s account to hold, the explanation that includes both activities
 must come before the one that names the divine activity alone,
 with human action affirmed in both. A different chronology could
