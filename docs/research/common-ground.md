@@ -85,9 +85,6 @@ while C answers OPEN. The shorter dialogue reaches the lower bound.
 Since every rule requires a premise, J and A each need at least one
 grant to answer affirmatively.
 
-Could the readers recover a common argument simply by agreeing
-to draw another inference?
-
 ### What would John’s reader have to concede?
 
 With no shared premise, even a reader free to use every rule has
@@ -159,49 +156,61 @@ premise the other lacks. Pooling would let Augustine’s reader borrow
 John’s affirmation. Keeping only shared grants costs even John’s
 reader that affirmation.
 
-What if two passages share a premise that only one of them needs? In
-[`Cyril12`, Anathema 12](../../sources/04-ephesus/README.md#god-suffered),
-the twelfth of his formal condemnations, Cyril of Alexandria asks
-his readers to affirm that the Word of God suffered in the flesh
-and was crucified in the flesh. Leo’s Letter 28 (`Leo28`, V) speaks
-of the crucifixion of the Son of God. The editor takes Leo to be
-attributing crucifixion to the very person Cyril calls the Word.
-The editor reads “in the flesh” in both of Cyril’s clauses as
-“in his humanity”. In Leo it takes the contrast with divinity
-to supply the same qualification.
+John’s reader cites a passage and Augustine’s draws an inference.
+When Casaubon displays two different proofs like these, can we
+conclude that the witnesses lack a common argument?
+
+In [Anathema 12](../../sources/04-ephesus/README.md#god-suffered)
+(`Cyril12`), Cyril of Alexandria asks his readers to affirm both
+that the Word of God suffered in the flesh and that he was crucified
+in the flesh. The editor reads “in the flesh” as “in his humanity”
+in both clauses.
+
+For [Leo’s Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
+the [local Latin excerpt](../../sources/catalog.json#L142-L155)
+has *Filius Dei crucifixus dicitur*. On the
+[reading for `Leo28`](../../sources/04-ephesus/README.md#god-suffered),
+the editor takes Leo to attribute crucifixion to the Son of God
+and identifies the Son with the Word. The editor relies on the
+following contrast with divinity to place the crucifixion in the
+Son’s humanity.
 
 On this reading crucifixion in the flesh is a **common direct
-premise**. Once we set aside the citations, the displayed proofs
-are identical. Each points straight to the passage. For suffering
-the witnesses **share a conclusion**, yet the [proof comparison](../compare/README.md#find-direct-grants-that-another-fragment-derives)
+premise**. Apart from the citations, the displayed proofs are
+identical. Each points straight to the passage. For suffering the
+witnesses **share a conclusion**, yet the [comparison of direct and inferred claims](../compare/README.md#find-direct-grants-that-another-fragment-derives)
 shows **different proofs**. Casaubon displays one proof per witness
-and gives a direct grant precedence over any inference. It stops at
-Cyril’s first clause. Leo’s record grants only crucifixion, so his
-reader must infer suffering. So far the comparison looks just like
-John’s direct affirmation beside Augustine’s inference.
+and prefers a direct grant to an inference. It stops at Cyril’s
+first clause. Leo’s record grants only crucifixion, so his reader
+must infer suffering.
 
-Set aside Cyril’s first clause, since Leo’s record gives us no
-corresponding grant. We still have the premise of Cyril’s second
-clause on both sides. If the Word was crucified in his humanity,
-he suffered in his humanity. That is the rule `cross`. **One
-argument available to both is enough**, even when only one reader
-needs to use it.
+When we set aside Cyril’s first clause because Leo lacks a corresponding
+grant, both witnesses still supply the premise of the second.
+If the Word was crucified in his humanity, he suffered in his humanity.
+That is the rule `cross`. **One argument available to both is enough**,
+even when only one reader needs to use it.
 
-Now cite Cyril’s Second Letter (`431`) alongside Leo instead.
-The editor draws on two passages of the letter. One identifies
-Mary’s child with the Word, and the other attributes suffering to
-the child in his humanity. The rule `passion` lets us attribute
-that suffering to the Word without changing the respect in which
-he suffered. Both readers now infer the event, but Leo’s record
-lacks the premises about the child and the letter’s record lacks
-crucifixion. Neither grants the conclusion directly. Those are
-all the ways to establish it under the editor’s rules.
+What if we keep Leo and change the passage of Cyril? The
+[mapping for `431`](../../sources/04-ephesus/case.json) joins two
+passages of [Cyril’s Second Letter](https://www.papalencyclicals.net/councils/ecum03.htm).
+The account of the union identifies Mary’s child with the Word.
+The editor takes §2 to attribute suffering to the child in his
+humanity. The rule `passion` lets us attribute that suffering to
+the Word without changing the respect in which he suffered.
+Leo’s record lacks the premises about the child,
+and the letter’s record lacks crucifixion. Neither grants the Word’s
+suffering directly. That exhausts the ways to establish it under the
+editor’s rules.
 
 A search for a direct grant on just one side thus picks out the
 pair with a common proof and misses the pair without one.
 The same reversal occurs when the Second Council of Constantinople
 (`553`) takes Leo’s place. On the registered reading the council too
 supplies crucifixion and leaves suffering to follow by `cross`.
+It shares the letter’s identification of the child with the Word,
+but only the letter’s record says that the child suffered in his
+humanity. Without that premise the identification alone cannot
+carry the argument.
 
 The 22 fragments give us 231 pairs, counting each pair of distinct
 witnesses once. Let G and H be their lists of direct grants, ignoring
@@ -212,8 +221,7 @@ The **closure** C(G) consists of G together with everything that
 follows from it under the 61 rules. The symbol ∩ keeps what occurs
 in both sets.
 
-* C(G) ∩ C(H) gives the ordinary [comparison](../../casaubon/dialogue.py#L484-L489).
-  Let each witness draw conclusions first, then keep the ones they share.
+* C(G) ∩ C(H) gives the conclusions both witnesses reach independently.
 * C(G ∩ H) keeps only the shared premises first, then draws conclusions
   from them.
 
@@ -230,26 +238,23 @@ directly. When both do, the conclusion survives as its own proof.
 | 1 | 2 | 0 | 24 | 0 |
 | 0 | 8 | 61 | 2 | 0 |
 
-There are 26 matches with a direct grant on just one side and 26
-losses in the whole table. Yet **only 24 belong to both counts**.
-The four comparisons we just made account for the entire discrepancy.
-Paired with Leo or the council, the anathema gives us the two
-affirmations kept in the middle row. With the same partners the
-letter gives us the two lost in the last row. All four concern the
-human suffering of the Word.
+Of the 26 matches with a direct grant on just one side, **only 24
+belong to the 26 losses**. The four exceptions all concern the human
+suffering of the Word. Paired with Leo or the council, the anathema
+accounts for the two matches kept in the middle row and the letter
+for the two lost in the last row.
 
 ## Can the last step predict survival?
 
-For both losses in the last row, the difference between the
-arguments is visible at the very end of each proof. Cyril’s
+In those two losses the proofs end with different rules. Cyril’s
 reader appeals to the identity of the child, while readers of Leo
 and the council appeal to crucifixion.
 
 Even allowing every alternative proof, only **three** losses admit
 different final rules on the two sides. A direct grant counts as
-no rule. The third pairs `431` with `Cyril12`. Behind the anathema’s
-direct affirmation lies the same inference by `cross` that saved
-its agreement with Leo. The letter cannot use it.
+no rule. The third pairs `431` with `Cyril12`. Behind the
+anathema’s direct affirmation lies the same inference by `cross`
+that saved its agreement with Leo. The letter cannot use it.
 
 Conversely, a shared last step can conceal a difference further
 back. Consider Mary’s title *Theotokos*, Mother of God. The rule
@@ -264,12 +269,9 @@ They share `god(word)` but lose the birth, so neither can complete
 itself. These four losses of the title are the only losses in which
 both sides can finish with the same rule.
 
-The test works in both directions. Any argument the witnesses can
-both make starts from premises in their intersection, where the same
-rules still apply. Conversely, any proof from the intersection works
-for each witness. A missing premise rules out just the proof we
-traced. To establish a loss we must rule out every route, including
-those hidden by a direct affirmation like Cyril’s.
+A missing premise rules out only the proof we traced. To establish
+a loss we must rule out every route, including those hidden by a
+direct affirmation like Cyril’s.
 
 Of the 231 pairs, 152 have no signed conclusion in common. Of those
 that do, 61 retain everything they share and 18 lose at least one
@@ -413,14 +415,12 @@ the difficulty we first encountered in John and Augustine.
 
 ## When do pairwise proofs suffice?
 
-The [triangle of agreements](agreement-topology.md) lets the question
-change from pair to pair. If Gregory of Nazianzus’s Letter 101 affirms
-that Christ actually suffered, Gregory and Cyril can cite the event
-directly. Cyril and Constantinople II can infer it from crucifixion
-if both accept `cross`. Dropping Cyril’s first clause would cost him
-his common proof with Gregory even though all three would still
-affirm suffering. Gregory and the council already lack a common
-proof of suffering. What they grant together is Mary’s title.
+The [triangle of agreements](agreement-topology.md) allows the
+claim to change from pair to pair. If Gregory of Nazianzus affirms
+the Word’s suffering directly, Cyril’s anathema shares that grant
+with Gregory and the argument by `cross` with Constantinople II.
+The premises Gregory and the council share establish Mary’s title
+but leave the Word’s suffering unproved.
 
 Here we keep **one claim fixed**. If every pair can prove that claim
 from shared premises, could the whole group still lack a common
@@ -473,30 +473,19 @@ can bring two different arguments to the comparison.
 
 ### What changes when each reader brings two letters?
 
-Take the letters of Cyril, Gregory and Leo. Whether they supply
-three distinct arguments depends first on what Gregory says happened. In the
+Cyril’s Second Letter (`431`, C) gives us the argument from the
+child’s identity and suffering. Leo’s Letter 28 (`Leo28`, L) gives
+us the premise for `cross`. Can Gregory (G) supply a third
+argument for the Word’s human suffering? In the
 [catalog’s `gregory-passion`](../../sources/catalog.json#L176-L190),
 [Letter 101, contrast of flesh and divinity](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml),
 παθητὸν σαρκί describes the capacity to suffer in the flesh.
 The [mapping for `Gregory101`](../../sources/12-gregory/case.json)
 goes further in taking the letter to attribute actual suffering
-directly to the Word. By contrast, the [mapping for `431`](../../sources/04-ephesus/case.json)
-joins the union and suffering passages of
-[Cyril’s Second Letter](https://www.papalencyclicals.net/councils/ecum03.htm).
-The identification with the Word lets us transfer the child’s
-suffering in §2 without changing the respect in which he suffered.
+directly to the Word. We rely on the local records for all three
+letters. The linked editions have not been independently consulted.
 
-In [Leo’s Letter 28, V, opening paragraph](https://la.wikisource.org/wiki/Epistola_ad_Flavianum),
-the [local Latin excerpt](../../sources/catalog.json#L142-L155)
-has *Filius Dei crucifixus dicitur*. The
-[reading for `Leo28`](../../sources/04-ephesus/README.md#god-suffered)
-accepts the attribution to the Son and uses the following contrast
-to identify the human respect of the crucifixion. It leaves suffering
-to follow by `cross`. These are readings of the local records. The
-linked editions have not been independently consulted.
-
-Let C stand for Cyril, G for Gregory and L for Leo. Each
-reader pools the direct grants of two whole fragments before comparison.
+Each reader pools the direct grants of two whole fragments before comparison.
 The overlap is deliberate. **CG and CL** share Cyril’s premises for
 `passion`, **CG and GL** share Gregory’s direct attribution, and
 **CL and GL** share Leo’s premise for `cross`. No pair has a second
@@ -708,7 +697,8 @@ An empty family means no repair is possible. A pair of empty sets
 means the proof is already shared. The test independently tries each
 single acceptance by forward inference after every deletion of the
 four inputs, including deletion of none. Rule restrictions apply only
-in this experiment. The dialogues above use the full calculus.
+in this experiment. The dialogues above use the full calculus, as does the
+[replay of the registered dialogues](../../casaubon/dialogue.py#L484-L489).
 
 From the repository root, the first command prints the one relation
 John and Augustine share. The second checks both orders of comparison
