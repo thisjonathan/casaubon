@@ -15,26 +15,19 @@ with a new subject, the Father, and a negative. In Gregory’s
 account the Father was never begotten. There is no second birth
 to reckon from.
 
-If begetting marks the beginning of existence, “When was the Son
-begotten?” amounts to “When did the Son first exist?” Gregory’s
-next reply shows why he keeps the questions apart. In Athanasius’s
-account, his opponents appeal to a mother’s experience to argue
-that begetting does mark a beginning. Their argument helps us see
-how Arius and the bishops at Nicaea could agree that the Father
-begot the Son and still disagree over whether the Son existed
-before he was begotten.
-
-Does Gregory mean that the Son’s own begetting lies outside time?
+Has Gregory merely declined to give a date, or does he mean
+that the Son’s own begetting lies outside time?
 A few lines before the exchange he says *ὑπὲρ τὸ πότε ταῦτα*
 (“these things are beyond ‘when’”). Mason’s footnote to line 11
 takes “these things” to mean what is begotten and what proceeds.
-Gregory gives us more precise evidence in his reply to the question
-of when the Spirit proceeded. Again the reply begins with “when”
-and the subject changes. This time Gregory says that the Son
-did not proceed but was begotten. The word
-*ἀχρόνως* (“timelessly”) qualifies “was begotten”. In answering
-a question about the Spirit, Gregory tells us why he gave no date
-for the Son.
+
+Gregory speaks more precisely about the Son in his reply to the
+next question, which asks when the Spirit proceeded. Again the
+reply begins with “when” and the subject changes. This time
+Gregory says that the Son did not proceed but was begotten.
+The word *ἀχρόνως* (“timelessly”) qualifies “was begotten”.
+In answering a question about the Spirit, Gregory tells us why
+he gave no date for the Son.
 
 Gregory concedes how hard it is to strip “when,” “before,” and
 “after” of their suggestion of time. How, then, can the Father
@@ -45,10 +38,12 @@ without coming **after** him.
 
 ## A question about sunlight
 
-What would we have to suppose about the sun to ask when it
-acquired its radiance? In [*Against the Arians* I §25](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L1131-L1148)
+If the sun is no older than its light, how could we date the
+moment it acquired its radiance? In
+[*Against the Arians* I §25](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L1131-L1148)
 Athanasius imagines an observer who *ἐρωτᾷ, πότε, καὶ ποῦ* (“asks when
-and where”) about the sun’s radiance. The question sounds open,
+and where”) about the sun’s radiance. The observer’s “when”
+sounds like an open question,
 especially as the list continues *καὶ εἰ πεποίηται* (“and whether it
 has been made”). Yet for Athanasius the mistake precedes any answer.
 Of the very radiance that comes from the light, he says
@@ -59,13 +54,16 @@ Father’s natural offspring as a work. As the observer imagines
 radiance coming to the light from elsewhere, so the opponent
 imagines the Son coming to the Father from outside. It is this
 opponent who says *Οὐκ ἦν πρὶν γεννηθῇ*
-(“he was not before he was begotten”). The observer’s “when” concerned
-the radiance. In the claim about the Son, “before he was begotten”
-qualifies “he was not”. Where Gregory denied that the Father was
-begotten, the speaker Athanasius imagines denies that the Son
-**existed** before his begetting.
+(“he was not before he was begotten”).
 
-How might someone argue for that absence? In
+Gregory denied that the Father was begotten. Here “before he was
+begotten” qualifies “he was not”. The opponent denies that the Son
+**existed** before his begetting. If begetting marks the beginning
+of existence, “When was the Son begotten?” amounts to “When did
+the Son first exist?”
+
+How might someone argue that the two questions come to the same
+thing? In
 [I §22](../../sources/_texts/first1k/tlg2035.tlg130.1st1K-grc1.xml#L1015-L1032)
 Athanasius depicts his opponents asking a woman
 *Εἰ εἶχες υἱὸν πρὶν τέκῃς ;* (“Did you have a son before you gave
@@ -77,63 +75,71 @@ God did not exist before he was begotten”).
 The symmetry of “just as” and “so too” makes it easy to miss the
 change of verb. With the first “before” we look back from childbirth
 and ask what the mother **had**. With the second we look back from
-the Son’s begetting and ask whether he **existed**. Even if the
-woman agreed that she had no son before she gave birth, could we
-infer that her son did not exist before then? Even granting that
-step, we would still have to assume that human birth tells us
-how God begets a son.
-Athanasius objects to that very comparison. We have his polemical
-account and no independent reply from the woman.
+the Son’s begetting and ask whether he **existed**.
+
+Even if the woman agreed that she had no son before she gave birth,
+could we infer that her son did not exist before then? Even granting
+that step, we would still have to assume that human birth tells us
+how God begets a son. Athanasius objects to that very comparison.
+We have his polemical account and no independent reply from the woman.
 
 ## What would count as an answer?
 
 Who endorses the conclusion that Athanasius attributes to his
-opponents in §22? In [case 01](../studies/01-nicaea.md) Casaubon
-calls the claim that the Son did not exist before his begetting
-`priorabsence(word)`, where `word` names the Son.
-Its [vocabulary](../../casaubon/corpus.py#L12-L27) records no date
-and leaves open whether “before” marks an interval of time or an
-order of origin.
+opponents in §22? The [case mapping](../../sources/01-nicaea/case.json)
+credits both Arius and the bishops at Nicaea with
+`begotten(word,father)`, the claim that the Father begot the Son.
+To agree with the opponents of Athanasius on this point, each
+would also have to affirm that the Son did not exist before
+his begetting.
 
-The [case mapping](../../sources/01-nicaea/case.json) credits both
-Arius and the bishops at Nicaea with `begotten(word,father)`, the
-claim that the Father begot the Son. To find the point of disagreement
-we have to follow “before” to the end of the clause in each text.
+In [case 01](../studies/01-nicaea.md) Casaubon calls this second
+claim `priorabsence(word)`, where `word` names the Son. Its
+[vocabulary](../../casaubon/corpus.py#L12-L27) records no date and
+leaves open whether “before” marks an interval of time or an
+order of origin. To compare the two texts we need to know what
+“before” qualifies and who endorses the claim.
 
 In [§4, arius-before](../../sources/catalog.json#L18-L31), near the
 close of Arius’s letter to Eusebius of Nicomedia, “before” introduces
 four alternatives. Only after listing all four does Arius say
-“he was not”. The editor takes Arius to be speaking for himself and singles
-out the first alternative, begetting, as the point of reference for
-“he was not”. On that reading Arius affirms prior absence (`Arius`,
-`SUPPORTED`). If the four terms qualify one another, we may hesitate
-to take begetting on its own. With the separate claim of prior
-absence withheld, the remaining premises leave it `OPEN`.
+“he was not”. The editor takes Arius to be speaking for himself
+and singles out the first alternative, begetting, as the point
+of reference for “he was not”. On that reading Arius affirms
+prior absence (`Arius`, `SUPPORTED`). If the four terms qualify
+one another, we may hesitate to take begetting on its own. With
+the separate claim of prior absence withheld, the remaining
+premises leave it `OPEN`.
 
-In the closing anathemas §2 at Nicaea, “before he was begotten”
-qualifies “he was not” without any intervening alternatives. The
-difficulty here is whose judgment we hear. As in
+In the closing anathemas of the Nicene creed (§2), “before he was
+begotten” qualifies “he was not” without any intervening alternatives.
+The quoted speaker denies that the Son existed before his begetting.
+Do the bishops agree? As in
 [Athanasius’s reports elsewhere](countervoice.md), quotation alone
 leaves assent uncertain. The [note on nicaea-before](../../sources/catalog.json#L65-L77)
-identifies a condemnation that the excerpt omits. The quoted speaker
-denies that the Son existed before his begetting. The editor takes
-the bishops to reject that whole claim, `!priorabsence(word)`
+identifies a condemnation that the excerpt omits. The editor takes
+the bishops to reject the whole claim, `!priorabsence(word)`
 (`325`, `OPPOSED`).
 
-What if we had only the point on which the two witnesses agree?
-In the trial below, begetting alone leaves prior absence `OPEN`.
+On the editor’s reading, then, the two sides disagree over prior
+absence. Could we have inferred either answer from their agreement
+that the Father begot the Son? In the trial below we start with
+begetting alone. Neither prior absence nor its denial follows (`OPEN`).
 Even if we accept the claim of Athanasius’s opponent in §25 that
 the Son is a work and take making to mean creation, the answer
 stays `OPEN`.
+
+Both results follow from the
+[case 01 argument about isolated claims](../studies/01-nicaea.md#how-much-does-each-frame-supply).
 No [rule](../../casaubon/corpus.py#L65-L101) mentions prior absence
 or its denial, so neither can follow unless we supply it as a
-premise. This is an instance of the
-[case 01 argument about isolated claims](../studies/01-nicaea.md#how-much-does-each-frame-supply).
+premise. Only when the reader affirms prior absence separately
+does the answer become `SUPPORTED`.
 
-Only when the reader affirms prior absence separately does the
-answer become `SUPPORTED`. To hear that affirmation in Gregory’s
-“when” would concede the very point the speakers in §22 needed the
-analogy with human birth to establish.
+In the opening exchange, “when” asks about the Son’s begetting.
+To hear in it a question about when the Son first existed would concede
+the very point the speakers in §22 needed the analogy with human
+birth to establish.
 
 ## Reading the passages offline
 
