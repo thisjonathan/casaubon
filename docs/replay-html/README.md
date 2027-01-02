@@ -1,16 +1,16 @@
 # Replay a dialogue offline
 
 Constantinople III counts two natural wills in Christ, one human and
-one divine. The Anglican–Oriental Orthodox agreement of 2014 also
-affirms both, yet §8 speaks of one personal will. Does the council’s
-own account of a single acting subject already give us grounds to
-count one personal will?
+one divine. The editors read §8 of the 2014 Anglican–Oriental
+Orthodox agreement at Cairo as affirming both natural wills and
+one personal will. Does the council’s own account of a single
+acting subject already give us grounds to count one personal will?
 
 In case 07, two readers share the council’s *Exposition* (`681`).
 For A, “one will” means that Christ has just one natural faculty
 of willing. The council’s count of two rules that out.
 B asks about the will of the person who acts. By following B’s
-question before and after B accepts the 2014 Cairo agreement, we can see
+question before and after B accepts the Cairo agreement, we can see
 which count Cairo adds and which the two documents share.
 
 The first command exports this exchange. From the repository root,
@@ -66,10 +66,11 @@ a complete published page.
 
 ## Print a range of turns
 
-To print B’s reading with both questions, start at line 10.
-`--print-range` counts physical lines from 1, including comments, blank
-lines and both endpoints. Open the file offline and choose Print or
-Save as PDF. Page breaks depend on the browser and paper size.
+To print B’s choice of reading and both questions about one will,
+start at line 10. `--print-range` includes both endpoints and counts
+physical lines from 1, including comments and blank lines. Open the
+file offline and choose Print or Save as PDF. Page breaks depend on
+the browser and paper size.
 
 ```sh
 python3.12 -B -m casaubon.replay_html 07 --print-range 10 14 --output wills-excerpt.html
@@ -77,22 +78,22 @@ python3.12 -B -m casaubon.replay_html 05 --print-range 20 20 --output restoratio
 python3.12 -B -m casaubon.replay_html 11 --print-range 40 40 --output objection.html
 ```
 
-In [07](../../sources/07-wills/dialogue.txt), the initial context already
+In [07 · Wills](../../sources/07-wills/dialogue.txt), the initial context already
 includes shared `681` and A’s natural reading. Tab to **Jump to evidence
 key** and press Enter to check both readings and the grant under 2014 §8.
 The return link goes back to the initial context. Both links disappear
 in print.
 
-In [05](../../sources/05-chalcedon/dialogue.txt), the single printed
-`pop` removes B's hypothetical `fusion` from turn 16. The signed denial
+In [05 · Chalcedon](../../sources/05-chalcedon/dialogue.txt), the single printed
+`pop` removes B’s hypothetical `fusion` from turn 16. The signed denial
 `!fusion` from 451 remains. The sheet shows the active context at both
 boundaries and changes in between. It omits the saved supposition stack.
 
-In [11](../../sources/11-counterpositions/README.md), depth zero means
+In [11 · Counterpositions](../../sources/11-counterpositions/README.md), depth zero means
 no supposition is open. Trial claims remain hypothetical. Monothelite
 names a constructed objection, without historical attribution.
 To reproduce line 40 from empty grants and readings, keep
-[lines 9, 38 and 40](../../sources/11-counterpositions/dialogue.txt).
+[lines 9, 38, and 40](../../sources/11-counterpositions/dialogue.txt).
 
 ```text
 Third uses 681
@@ -100,9 +101,9 @@ Monothelite + count(naturalwills,one)
 Third&Monothelite ? count(naturalwills,two)
 ```
 
-Expect BOTH. The [681 Exposition](../../sources/07-wills/case.json)
-grants two natural wills directly. Pooling adds the trial count of
-one, which rules out two.
+Under **BOTH**, the printed reply cites the [681 Exposition](../../sources/07-wills/case.json)
+for two natural wills and Monothelite’s trial count of one to rule
+out two.
 
 The exporter replays the whole case from empty, rejecting invalid
 transcripts and reversed or out-of-bounds ranges before opening the
@@ -113,13 +114,13 @@ omitting per-line comparisons of proof origins. Earlier turns can
 appear as origins. The key lists each document once, even initial and
 withdrawn ones. Check the final context for active grants. Locators
 identify editorial mappings. The sheet supplies no transcriptions,
-replay input or Agda certificate.
+replay input, or Agda certificate.
 
 ### Why does the same phrase appear on opposite sides?
 
 At [line 11 of case 01](../../sources/01-nicaea/dialogue.txt#L11), the
 two readers pool their documents and get **BOTH**. The words *οὐκ ἦν*
-occur in both Greek transcriptions. Reading the council's quotation as
+occur in both Greek transcriptions. Reading the council’s quotation as
 its own assertion would put both witnesses on the same side.
 
 ```sh
@@ -134,7 +135,7 @@ proposition reported in the closing anathemas. The short transcription
 omits the condemnation. The [editorial mapping](../../sources/01-nicaea/case.json)
 takes that framing into account when assigning the denial.
 
-`--excerpts` adds catalog IDs, language codes and edition locators beside
+`--excerpts` adds catalog IDs, language codes, and edition locators beside
 the original passage labels only for the same document and signed grant.
 The Greek and Latin references under `!created(word)` describe one grant.
 Grants without matches remain visible. Neither document in case 07
@@ -142,11 +143,10 @@ has a matching excerpt, so lines 10–14 look identical either way.
 
 ## Inspect one speaker
 
-Return to `wills.html#line-11` and select A under **Speaker**.
-A’s natural reading appears alongside B’s **OPEN**. The menu changes
-whose records you inspect while preserving shared documents and the
-original reply, including any pooled proof. Every snapshot remains in
-the file, so filtering offers no confidentiality.
+At `wills.html#line-11`, select A under **Speaker**. A’s natural
+reading appears alongside B’s **OPEN**. The filter leaves shared
+documents and the original reply visible. Every snapshot remains
+in the file, so filtering offers no confidentiality.
 
 Up and Down step through either menu. Home and End reach the first
 and last options. **Previous** and **Next** step by physical line with
@@ -160,49 +160,53 @@ reading. Unknown fragments start at the first line. Each move replaces
 the address, so step back with **Previous**.
 
 At [line 40 of case 11](../../sources/11-counterpositions/dialogue.txt#L40),
-why does **BOTH** survive when only Third is visible? Open the following
-export at `objections.html#line-40`, select Third and expand **681**.
+does the clash over natural wills belong to Third alone? Open the
+following export at `objections.html#line-40` and select Third.
 
 ```sh
 python3.12 -B -m casaubon.replay_html 11 --output objections.html
 ```
 
-The [681 Exposition](../../sources/07-wills/case.json) grants two
-natural wills and two operations. Although selecting Third hides
-Monothelite’s records, the pooled objection still cites the trial
-claim at turn 38. Hence the note about hypothetical premises.
+Expand **681**. The [council’s Exposition](../../sources/07-wills/case.json)
+counts two natural wills and two operations. Under **Opposite**,
+the objection to two wills cites Monothelite’s trial claim at
+turn 38. Selecting Third hides Monothelite’s records but leaves
+the pooled reply intact.
 
 At [line 41](../../sources/11-counterpositions/dialogue.txt#L41-L43)
-the same pair asks about operations. The council alone supplies the
-proof, so **SUPPORTED** appears without the note. With Monoenergist
-the order reverses. Only the council figures in the proof about wills
-at 42, while the objection about operations at turn 39 brings back
-**BOTH** and the note at 43.
+the pair asks about operations. Monothelite’s objection concerns
+only wills, so the reply is **SUPPORTED** and the note about
+hypothetical premises disappears.
 
-The note covers every proof in the reply. Even if the first proof
-cites a document directly, a successful `by` may use a trial premise
-in the requested rule. New commitments carry their
-own hypothetical label whatever the prior verdict.
+At lines 42 and 43, Third keeps `681` and repeats the questions in
+the same order with Monoenergist in place of Monothelite. The
+council’s count of two natural wills stands **SUPPORTED**. At 43
+Monoenergist’s trial claim of one operation at turn 39 brings back
+**BOTH** and the note.
+
+Any proof in the reply can trigger the note. A successful `by`
+may use a trial premise even when the first proof cites a document
+directly. New commitments carry their own hypothetical label
+whatever the prior verdict.
 
 Even after a jump, **Changes on this line** compares adjacent physical
-lines. Arrows track readings, ordered document lists and origins of
+lines. Arrows track readings, ordered document lists, and origins of
 signed commitments. Repeating a commitment can change its turn number.
 A new reading affects future utterances and leaves earlier commitments
 intact.
 
-For each speaker separately, **Evidence changed** compares the first
-proof of each affirmation and denial. **Before only** marks a loss,
-**After only** a gain. Paired proofs show a change even if it lies
-deep in the premises. For a history of other grounds for one claim,
-use the timeline. To compare questions across two versions of a
-transcript, use dialogue diff.
+**Evidence changed** compares first proofs for each speaker and
+each sign. **Before only** marks a loss, **After only** a gain.
+Paired proofs can differ even deep in their premises. The timeline
+tracks grounds for one claim across turns. Dialogue diff compares
+questions across two transcripts.
 
 At entry or departure the viewer compares the speaker’s evidence
 with the shared documents alone, using the list in force while the
 speaker was present. An ambiguous question can introduce a speaker
 without adding evidence. To see a departure, reduce
 [case 05](../../sources/05-chalcedon/dialogue.txt#L15-L20) to lines
-15, 16 and 20 so B first appears inside the supposition.
+15, 16, and 20 so B first appears inside the supposition.
 
 ```text
 push
@@ -217,11 +221,11 @@ remains in scope with 451’s denial intact.
 
 ## What changes on a line?
 
-Each case starts without documents, speakers, readings, local claims
-or suppositions. Python calls [Session.turn](../../casaubon/dialogue.py)
-once per line. The browser switches between saved results, so jumping
-back never repeats a commitment. Comparing snapshots adds no transcript
-judgments or Agda certificates.
+[Session.turn](../../casaubon/dialogue.py) runs once per line, starting
+without documents, speakers, readings, local claims, or suppositions.
+The browser displays saved results. Jumping back never repeats a
+commitment, and comparing snapshots adds no judgments or Agda
+certificates.
 
 * **After this line** shows the state restored by `pop`. Depth counts
   open suppositions. All speakers share the common documents but keep
@@ -235,10 +239,14 @@ judgments or Agda certificates.
   rival readings without choosing one. Neither yields a judgment.
 * **As asked** follows the signed question. If it begins with `!`,
   the opposite is an affirmation. **OPEN** means neither sign follows
-  from these grants and rules. A signed denial differs from a constructive
-  proof that no derivation exists. [Agda](../../agda/README.md) checks
-  emitted judgment contexts. It leaves the page and historical readings
-  unchecked.
+  from these grants and rules.
+
+Compare the two judgments on line 16 of case 05. Both show
+Chalcedon’s signed denial of fusion (`!fusion`) under **Opposite**.
+Before B commits, a separate constructive proof rules out any
+derivation of `fusion` from B’s grants. Afterward B’s own commitment
+supplies a derivation. [Agda checks the emitted judgment contexts](../../agda/README.md).
+The page and the historical readings lie outside that check.
 
 ## Try these lines
 
@@ -246,8 +254,8 @@ These reductions start empty. The linked transcripts give the original
 line numbers. We used local mappings and catalog entries throughout,
 without consulting the external editions.
 
-[07 · Wills](../../sources/07-wills/dialogue.txt), lines 3, 5, 11 and 14,
-should give AMBIGUOUS, OPPOSED, OPEN and SUPPORTED in order.
+[07 · Wills](../../sources/07-wills/dialogue.txt), lines 3, 5, 11, and 14,
+should give AMBIGUOUS, OPPOSED, OPEN, and SUPPORTED in order.
 
 ```text
 use 681
@@ -260,15 +268,14 @@ B uses 2014
 B ? one will
 ```
 
-In the [681 Exposition and 2014 §8 mapping](../../sources/07-wills/case.json)
-both documents count two natural wills, which excludes one natural
-will. Assuming that sense from the start would erase A’s ambiguity.
-Reading Cairo’s personal count back into the council would erase B’s
-OPEN.
+Choosing the natural reading before A asks would erase the ambiguity.
+Giving `681` the personal count that the [editors assign to Cairo §8](../../sources/07-wills/case.json)
+would erase B’s OPEN.
 
 [05 · Chalcedon](../../sources/05-chalcedon/dialogue.txt), lines 13–21,
-distinguishes reporting from committing. The [451 Definition, final
-confession](../../sources/05-chalcedon/case.json) grants `!fusion`.
+lets us compare a report with a commitment. The [mapping of the 451
+Definition, final confession](../../sources/05-chalcedon/case.json)
+gives B the denial `!fusion` before the trial begins.
 
 ```text
 use 451
@@ -279,17 +286,18 @@ pop
 B ? fusion
 ```
 
-Line 16 of the original shows OPPOSED before B commits and BOTH for
-the new clash. After discharge the last answer is OPPOSED again.
-Try the following export and open `chalcedon.html#line-21`.
+Why does B get OPPOSED again after the clash? Open the full replay
+at `chalcedon.html#line-21` and select B.
 
 ```sh
 python3.12 -B -m casaubon.replay_html 05 --output chalcedon.html
 ```
 
-Select B and step back to line 20. **Local claims** is empty because
-`pop` removed B’s trial claim. Compare line 16, where it appears, with
-line 14, where B asks about it after reporting it at 13.
+Step back to line 20. Under **Evidence changed**, **Before only**
+traces the lost proof of `fusion` to B’s commitment at turn 16,
+when OPPOSED became BOTH. Once `pop` removes that claim,
+**Local claims** is empty again. B’s report at 13 added no premise, so
+the same denial settles B’s questions at 14 and 21.
 
 [10 · Premises](../../sources/10-premises/dialogue.txt), lines 9–11,
 gives two individual OPEN answers. Pooling premises lets B’s
@@ -311,7 +319,7 @@ A&B ? theotokos(mary)
 ```
 
 [13 · Procession](../../sources/13-procession/dialogue.txt), lines 19–23,
-shows Q's local count alongside the opposing deduction from Augustine5.
+shows Q’s local count alongside the opposing deduction from Augustine5.
 
 ```text
 Q uses Quicumque
