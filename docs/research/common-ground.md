@@ -47,7 +47,7 @@ We can see which part of Augustine’s argument matters by giving two
 hypothetical readers, J and A, the grants for John and Augustine
 respectively. A third voice, C, receives only the grants common to
 both lists. Here the lists have no entry in common, so C receives
-nothing. All three begin without books, commitments or choices of
+nothing. All three begin without books, commitments, or choices of
 reading. Each + adds a premise for the named reader, and each ? asks
 whether the Spirit proceeds from the Father. In the joint premise
 `word` names the Son, also called the Word of God.
@@ -269,9 +269,11 @@ They share `god(word)` but lose the birth, so neither can complete
 itself. These four losses of the title are the only losses in which
 both sides can finish with the same rule.
 
-A missing premise rules out only the proof we traced. To establish
-a loss we must rule out every route, including those hidden by a
-direct affirmation like Cyril’s.
+One proof can settle the question if both witnesses grant all its
+starting premises. Their agreement then survives intersection.
+If a premise is missing, we have ruled out only that proof. To
+establish a loss we must also rule out alternatives like the argument
+from crucifixion hidden by Cyril’s direct affirmation.
 
 Of the 231 pairs, 152 have no signed conclusion in common. Of those
 that do, 61 retain everything they share and 18 lose at least one
@@ -302,37 +304,49 @@ grants. Only John paired with Augustine or with
 
 ## Why do all the denials survive?
 
-The last row poses a further puzzle. Why do all 61 denials that
-both sides infer survive when two affirmations in the same row
-disappear? For an affirmative question, keeping the signs present
-in both answers gives what mathematicians call the *meet* of the
-verdicts. The proof checker Agda verifies in
+In the last row of the table, both witnesses have to infer the
+conclusion. Two affirmations disappear when we keep only shared
+grants, yet all 61 denials survive. Could the witnesses have reached
+the same denial from different premises?
+
+For an affirmative question, keeping the signs present in both
+answers gives what mathematicians call the *meet* of the verdicts.
+The proof checker Agda verifies in
 [`VerdictMeet.shared-opposite`](../../agda/KnowledgeOrder.agda#L1016-L1021)
 that a denial occurs in this meet exactly when each side can prove
 the denial. Each proof can draw on its own premises.
 
 The [general bound and passion example](../../agda/KnowledgeOrder.agda#L1023-L1075)
-show why the distinction matters. A common context can yield at most
-what both sides establish independently. To recover a denial in the
-other direction we need to know what every proof of it requires.
+show that a common context can yield at most what both sides
+establish independently. To explain why we always recover the
+denial here, we need to know which premises every proof of it
+requires.
 
 The [test for shared grants](theory.md#when-can-a-single-grant-predict-every-pooled-and-shared-answer)
 asks whether the grants common to all suppliers of a sign suffice to
-prove it. Here an editor may separate even the count and the joint
-origin that Augustine and Florence always supply together. In Agda’s
-[vocabulary of grants](../../agda/Councils.agda#L79-L86), our stock Ω
-therefore consists of the 46 distinct direct signs as local premises.
-Using whole books as grants would keep their clauses together. We
-allow every subset of Ω and make no assumption about pooling.
+prove it. The table compares the 22 fragments as the editor
+recorded them. If two premises always occur together, as the
+count and the joint origin do in Augustine and Florence, those
+comparisons alone cannot tell us which premise a proof needs.
 
-A sign is reachable if some selection of grants proves it.
+We therefore let a reader take either premise without the other.
+In Agda’s [vocabulary of grants](../../agda/Councils.agda#L79-L86),
+we use the 46 distinct direct signs as local premises. Taking whole
+books as grants would keep their clauses together. We allow every
+subset of this stock Ω and make no assumption about pooling.
+
+A sign is reachable if some selection of grants proves it. We call
+any such selection a *support* for the sign. A support is *minimal*
+if no proper subset suffices. For example, the count and the joint
+origin together support procession from the Father. Only the joint
+origin is needed for Augustine’s proof.
+
 For a reachable sign, **all pairs of grant sets preserve agreement
 on intersection if and only if the sign has a unique minimal support**.
-A support is a set of grants sufficient to prove the sign. It is
-minimal if no proper subset suffices. Since Ω is finite, every
-sufficient set contains a minimal support. Among its sufficient
-subsets, one of smallest size will do. A unique minimal support
-must therefore be a *least support*, contained in every sufficient set.
+Since Ω is finite, every sufficient set contains a minimal support.
+Among its sufficient subsets, one of smallest size will do.
+A unique minimal support must therefore be a *least support*,
+contained in every sufficient set.
 This is the hypothesis of
 [`EvidenceLattice.least-implies-exact`](../../agda/EvidenceLattice.agda#L51-L53).
 Whenever both witnesses prove the sign, they share every premise
@@ -354,16 +368,25 @@ of 65 reachable signs, precisely the five affirmations that
 account for the 26 losses have more than one minimal support. For
 each of the 30 denials the unique minimal support consists of a single grant.
 Thirteen denials are themselves direct grants, sixteen follow from
-exact counts and one follows from joint origin. Consequently, however
-many grants an editor withdraws, a denial that both witnesses can
-still derive will follow from what they still grant in common.
+exact counts, and one follows from joint origin.
 
-There are exactly two ways to erase any such match with a single
-withdrawal. We can withdraw the supporting grant from either witness.
-Every other withdrawal leaves both witnesses with a sufficient premise.
-How many agreements can depend on the same premise?
+Suppose we have seen just one witness’s proof of a denial. Once we
+identify the single grant that suffices, we know that every other
+witness to the denial must grant it too. However many grants we
+withdraw, if both witnesses can still prove the denial, they can
+prove it on common ground.
+
+For a given pair, exactly two single withdrawals erase the match.
+We can withdraw the supporting grant from either witness. Every
+other withdrawal leaves that grant in both records.
 
 ## What disappears when Augustine supplies only the count?
+
+Augustine’s count did no work in his proof of procession from the
+Father. John gave us no count to compare with it. Florence, however,
+shares both of Augustine’s premises on the registered reading.
+Which denials can we still attribute to both witnesses if we take
+only the count from Augustine?
 
 In the [local record for Florence](../../sources/catalog.json#L255-L269)
 (`1439`, [*Laetentur caeli*, §1300, concluding clause](https://www.clerus.org/bibliaclerusonline/en/dvr.htm)),
@@ -371,35 +394,33 @@ In the [local record for Florence](../../sources/catalog.json#L255-L269)
 The catalog glosses them as “from both” and “from one principle”.
 Its reading takes “both” to refer to the Father and Son identified
 in the preceding clause. With that identification and the wider
-reading of Augustine V.14.15, the two fragments agree on three
-denials. They exclude two principles, three principles and the
-Father as sole origin. Their shared premises sustain all three.
+reading of Augustine V.14.15, the two witnesses share three denials.
+The exact count excludes both two and three principles. From the
+joint origin the rule `jointnotsole` excludes the Father as sole
+origin.
 
-Restricting Augustine to *unum principium* separates the numerical
-questions from the question of identity. The exact count still
-excludes two and three principles for Augustine, for Florence and
-on their common ground. But only Florence now supplies
-the joint origin from which the rule `jointnotsole` excludes the
-Father alone. Asked whether the Father is the sole origin, Augustine,
-Florence and their common ground answer OPEN, OPPOSED and OPEN
-respectively. Only Florence can establish the denial, and it has no
-proof of the affirmation. Augustine’s selected words leave the question
-unsettled. The agreement disappears before comparison, when the editor
-withholds a premise from one side.
+Keeping Florence fixed, we first restrict Augustine to *unum principium*.
+The shared count still excludes two and three principles.
+Asked whether the Father is the sole origin, Augustine, Florence,
+and their common ground answer OPEN, OPPOSED, and OPEN respectively.
+Only Florence still supplies the joint origin, and nothing in its
+record supports the Father alone. Here the agreement disappears
+**before comparison**. Augustine’s selected words already leave
+the question unsettled.
 
 The reverse experiment keeps joint origin and withholds the count
 from Augustine. The two witnesses still exclude the Father alone,
 but now Augustine and the common ground leave both numerical questions
-OPEN. This trial isolates the work of the numeral in the argument.
-In the registered fragments the two premises always occur together,
-so either one [predicts](theory.md#when-can-a-single-grant-predict-every-pooled-and-shared-answer)
+OPEN. As long as we keep the registered fragments intact,
+either premise [predicts](theory.md#when-can-a-single-grant-predict-every-pooled-and-shared-answer)
 agreement against two principles. Only the count suffices to prove
 that denial, and withdrawing it erases two matches at once.
 
-Although a single withdrawal can erase several matches, each of
-the 85 original denial matches disappears in exactly two of the
-114 trials. Removing each document grant in turn and comparing all
-231 pairs therefore leaves
+For the full collection we withdraw one grant from one document
+at a time, restoring it before the next trial. In one trial we remove
+the count from Augustine, in another from Florence.
+We compare all 231 pairs in each of the 114 trials. Each of the
+85 original denial matches disappears in exactly two trials, leaving
 85 × 114 − 2 × 85 = 9,520 denial matches. Across these trials neither
 order loses a denial that the other retains, although intersecting
 first reduces the total number of signed matches from 27,300 to 24,400.
@@ -415,6 +436,10 @@ the difficulty we first encountered in John and Augustine.
 
 ## When do pairwise proofs suffice?
 
+If we draw our grants from Ω again, any number of witnesses who
+prove the same denial share its one indispensable grant. For the
+Word’s human suffering, different pairs can share different proofs.
+
 The [triangle of agreements](agreement-topology.md) allows the
 claim to change from pair to pair. If Gregory of Nazianzus affirms
 the Word’s suffering directly, Cyril’s anathema shares that grant
@@ -422,9 +447,9 @@ with Gregory and the argument by `cross` with Constantinople II.
 The premises Gregory and the council share establish Mary’s title
 but leave the Word’s suffering unproved.
 
-Here we keep **one claim fixed**. If every pair can prove that claim
-from shared premises, could the whole group still lack a common
-argument?
+Here we keep **one claim fixed** and ask more of each pair. Suppose
+every pair can prove that very claim from shared premises. Could
+the whole group still lack a common argument?
 
 For **any nonempty family of readers drawing grants from Ω**, a fixed
 sign follows from the intersection of their grants exactly when they
@@ -447,7 +472,7 @@ prove the sign, a failure invisible in pairs requires at least three
 minimal supports.
 
 With the 46 direct signs and 61 rules fixed, the computation finds
-60 reachable signs with one minimal support, three with two and two
+60 reachable signs with one minimal support, three with two, and two
 with three. Only the Marian title and human suffering can therefore
 pose the difficulty. For the title, the two fragments that grant
 both the Word’s human birth and his divinity (`1994` and `553`) also
@@ -456,25 +481,26 @@ can therefore dispense with the inference. That leaves just the
 direct title and the proof through the child’s birth to consider.
 For suffering, the three routes remain distinct, but only `431`
 supplies both the child’s identity and the child’s suffering. It
-shares no proof of the event with any other fragment. Among the others only two routes remain.
+shares no proof of the event with any other fragment. Among the
+others only two routes remain.
 
 The [independent check](../../tests/test_inquiry_common_ground.py)
 joins two fragments proving a given sign whenever their shared grants
 prove it too. A group in which every pair is joined is called a clique.
 A **maximal clique** admits no further member, so an isolated fragment
-also counts. Sixty signs have one maximal clique each, four have two
+also counts. Sixty signs have one maximal clique each, four have two,
 and human suffering has three. Forward inference succeeds on the
 grants common to each maximal clique. Every clique in a finite collection
 lies in a maximal one, and removing readers can only enlarge the set
 of shared grants. Thus **pairwise proofs suffice for
-every nonempty selection of individual suppliers**. The restriction
-to individual fragments matters because a reader with two letters
-can bring two different arguments to the comparison.
+every nonempty selection of individual suppliers**.
 
 ### What changes when each reader brings two letters?
 
-Cyril’s Second Letter (`431`, C) gives us the argument from the
-child’s identity and suffering. Leo’s Letter 28 (`Leo28`, L) gives
+Two readers can share the argument from the child’s identity and
+suffering if both bring Cyril’s Second Letter (`431`, C). Suppose
+each also brings a different letter and a third reader brings
+just those two other letters. Leo’s Letter 28 (`Leo28`, L) gives
 us the premise for `cross`. Can Gregory (G) supply a third
 argument for the Word’s human suffering? In the
 [catalog’s `gregory-passion`](../../sources/catalog.json#L176-L190),
@@ -506,9 +532,11 @@ reachable sign has at most three minimal supports there.
 
 ## Which comparisons survive a change of witness?
 
-In the trial with two letters per reader, each pair could name the
-letter that gave them a common proof. An editor who combines John
-and Augustine in one record risks obscuring which passage to cite.
+Each pair of readers could name the letter that gave them a common
+proof. Suppose an editor combines John and Augustine in a single
+record. Both support procession from the Father on different grounds.
+If the combined record shares a proof with a third witness, are we
+free to cite either passage?
 
 In the Latin [`Quicumque`, Spirit clause following *Filius a Patre solo*](https://sourcebooks.fordham.edu/source/quicumque.asp),
 the words *a Patre et Filio* in the [local excerpt](../../sources/catalog.json#L221-L236)
@@ -524,7 +552,7 @@ shared grants prove `proceeds(spirit,father)`. A successful group is
 Before the merger there are two maximal groups. The three witnesses
 {381, John1526, Quicumque} grant procession from the Father directly.
 That gives seven successes, counting the three witnesses singly,
-the three pairs and the trio. The two witnesses {1439, Augustine5}
+the three pairs, and the trio. The two witnesses {1439, Augustine5}
 share the argument from joint origin, giving three more.
 
 A partition divides the records into blocks. Here John and Augustine
@@ -536,13 +564,15 @@ groups**. In each we can still identify a passage that warrants
 the comparison. John can represent the block in proofs by direct
 grant and Augustine in proofs by joint origin.
 
-To check a particular citation we must keep the **original names**.
-Either name now gives access to both passages. Alongside the creed
-we can cite John, Augustine or both, though only John supplied the
-shared premise. The group sharing the direct grant now has four
-names, giving 15 selections once we exclude the empty one. The group
-sharing joint origin has three names, giving seven. John alone,
-Augustine alone and the two together occur on both lists, leaving
+Finding one passage for each proof still leaves us to ask whether
+we can substitute the other. We keep the **original names** but
+let either name give access to both passages. The merged record
+now lets us cite John, Augustine, or both alongside the creed,
+though only John supplied the shared premise. The group sharing
+the direct grant now has four names, giving 15 selections once we
+exclude the empty one. The group sharing joint origin has three
+names, giving seven. John alone,
+Augustine alone, and the two together occur on both lists, leaving
 $15+7-3=19$ distinct successes. Pooling the entire collection would
 hide the change, since the total stock of grants stays fixed.
 
