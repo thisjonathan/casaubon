@@ -1,6 +1,6 @@
 # Who endorses prior absence?
 
-[Investigations](README.md) · [Case 01](../studies/01-nicaea.md) · [Executable check](../../tests/test_research_attribution.py)
+[Investigations](README.md) · [Case 01 · Nicaea and Arius](../studies/01-nicaea.md) · [Check the nine assignments](../../tests/test_research_attribution.py)
 
 “Before he was begotten he was not.” Can we cite both Arius and
 the bishops at Nicaea for this claim about the Son of God? The last
@@ -15,11 +15,12 @@ bishops. **One named answer suffices because we already know there
 was a disagreement.** What should the reader record if even that
 is in doubt?
 
-We first trace the disagreement to the way we read each passage.
-Then we ask how much of that reading we can recover from a record
-of who affirmed or denied the claim. Even a complete record of
-those answers leaves out the act of quotation. With Athanasius
-we face the converse difficulty. We can see him quoting Peter,
+We first ask what entitles us to attribute a position to each
+witness and how much of that evidence survives if we record only
+their answers. Even a correct record of who denies a claim can
+leave us unaware that the speaker quoted it.
+In [Athanasius’s reading of Peter](#does-athanasius-adopt-peters-premise)
+we face the converse difficulty. We can see whom Athanasius quotes,
 but does he adopt Peter’s words as a premise of his own?
 
 ## What the words supply
@@ -119,20 +120,19 @@ neither sign OPEN, and both signs BOTH.
 | `0-` | OPEN | OPPOSED | OPEN | OPPOSED |
 | `00` | OPEN | OPEN | OPEN | OPEN |
 
-In `+-` the letter’s affirmation and the council’s denial give
-BOTH in Pool. Neither witness can supply the other’s answer, so
-Shared gives OPEN. **Reversing the names changes neither answer.**
-From Shared and Pool alone we cannot tell `+-` from `-+`. Once
-we have narrowed the choice to those two rows, either named answer
-settles which row we have.
+In `+-` the letter affirms what the council denies. **Reversing the
+names changes neither Shared nor Pool.** In both `+-` and `-+`
+the witnesses have neither sign in common (OPEN),
+but the pool contains both signs (BOTH). Once we know the choice
+lies between these two rows, either named answer settles who affirms
+and who denies.
 
 When Pool gives just one sign, Shared tells us whether it has a
-second witness. In `++` and `+0` the letter’s affirmation suffices
-for SUPPORTED in Pool. Only in `++` does the council concur, so
-only there does Shared give SUPPORTED. The same reasoning applies
-to a denial. If Pool gives OPEN, neither witness supplies either
-sign. Together Shared and Pool thus recover exactly the six pairs
-we get by ignoring order.
+second witness. For instance, Pool gives SUPPORTED in both `++`
+and `+0`, but only in `++` does Shared give SUPPORTED too. The
+same reasoning applies to a denial. If Pool gives OPEN, neither
+witness supplies either sign. Shared and Pool thus distinguish
+exactly the six pairs we get by ignoring order.
 
 Suppose instead that we choose **two columns in advance**. If we
 keep A and Pool, we could mistake a bare report by the bishops for
@@ -152,13 +152,12 @@ Shared–Pool distinguish 9, 5, 7, 5, 7, and 6 classes respectively.
 
 ## What the reader can recover
 
-The two named answers are worth saving if we keep only verdicts.
-In the [original dialogue](../../sources/01-nicaea/dialogue.txt) two
-invented readers begin without commitments or phrase readings.
-When they pool their premises, the proofs behind BOTH already name
-the source of each sign. Even without those labels, four moves
-suffice to recover the attribution. Each reader accepts one document
-and then answers the same question (`?`) from that document alone.
+In the [original dialogue](../../sources/01-nicaea/dialogue.txt)
+the proofs behind the pooled verdict BOTH already name the source
+of each sign. If we save only verdicts, four moves suffice to recover
+the attribution. Two invented readers start without commitments or
+phrase readings. Each accepts one document and answers the same
+question (`?`) from that document alone.
 
 ```text
 Reader uses Arius
@@ -187,10 +186,6 @@ Nor would the full proof of Nicaea’s OPPOSED tell us that οὐκ ἦν
 occurs in the creed. It supplies the council’s denial and a separate
 constructive proof that no affirmation can be derived in that context.
 We owe our knowledge of the quotation to the framing of the passage.
-
-In [Athanasius’s reading of Peter](#does-athanasius-adopt-peters-premise)
-the quotation is plain to see. The difficulty is deciding how much
-of it Athanasius needs for his own argument.
 
 ## Does Athanasius adopt Peter’s premise?
 
@@ -230,25 +225,24 @@ On the reading of flesh as humanity in the
 [catalog entry `cyril-cross`](../../sources/catalog.json#L125-L140),
 `Cyril12` grants both P and K.
 
-As the [two records of Cyril](theory.md#what-if-the-inference-itself-is-in-dispute)
-illustrate, we can cite suffering directly or infer it from crucifixion
-by the rule `cross`. The inference is ours. Athanasius was explaining
-“made”, and we are asking what his explanation commits him to about
-suffering.
+The [two records of Cyril](theory.md#what-if-the-inference-itself-is-in-dispute)
+illustrate how we can cite suffering directly or infer it from
+crucifixion by the rule `cross`. The inference is ours. Athanasius
+was explaining “made”.
 
-Shared in the first table asked whether each witness could reach
-the conclusion independently. A **common argument** requires the
-same direct premises and permission to use the same rules. It is
-minimal if removing any one of those inputs breaks the argument.
+The Shared column in the first table records what both witnesses
+can establish independently. A **common argument** requires
+the same direct premises and permission to use the same rules.
+It is minimal if removing any one of those inputs breaks the argument.
 
-The [criterion for shared
-proofs](agreement-topology.md#which-proofs-travel-together), with
-[rule permissions included](../studies/04-ephesus.md#reproducing-the-comparison),
-explains when adding K makes a minimal argument common. For a fixed
-partner and vocabulary this happens precisely when the partner has
-every input and the first reader lacks K alone. Adding K leaves
-arguments that do without it unchanged and cannot supply a missing
-permission.
+Since Cyril supplies K, readers who both accept the rule need only
+find K in Athanasius to share the argument from crucifixion.
+This is an instance of the [criterion for shared proofs](agreement-topology.md#which-proofs-travel-together)
+with [rule permissions included](../studies/04-ephesus.md#reproducing-the-comparison).
+For a fixed partner and vocabulary, adding K makes a minimal argument
+common precisely when the partner has every input and the first
+reader lacks K alone. Adding K cannot supply a missing permission
+or change an argument that does without K.
 
 Whether Peter’s words fill such a gap depends on how much else we
 read. In [II §13](../../sources/_texts/first1k/tlg2035.tlg131.1st1K-grc1.xml#L621-L639)
@@ -276,15 +270,13 @@ readers accept all the rules.
 | II §§12–13 | K via `cross` | K via `cross` |
 
 With §12 alone, crediting Athanasius with K changes the verdict on
-common grounds from OPEN to SUPPORTED. In both longer selections the
-verdict stays SUPPORTED either way, but only one of them gives us
-a way to tell the readings apart.
-
-With §18.1 we can already cite both writers directly for P. If we
-stopped at that proof, we would miss the second argument they gain
-when Athanasius adopts Peter’s claim. With §13 even a complete list
-of minimal arguments cannot recover the attribution in §12. Two
-passages can warrant K, but the argument from K needs it only once.
+common grounds from OPEN to SUPPORTED. Both longer selections give
+SUPPORTED either way. With §18.1 we can already cite both writers
+directly for P, so adopting Peter’s claim adds a **second argument**
+for suffering. On my reading of §13, Athanasius already supplies K.
+Crediting him with K in §12 as well gives us a **second passage**
+for the same premise. Even a complete list of minimal arguments
+cannot tell us whether he adopted Peter’s claim in §12.
 
 Gregory of Nazianzus shows how two witnesses can agree on P without
 sharing either argument. The [catalog’s `gregory-passion`](../../sources/catalog.json#L175-L190)
@@ -300,10 +292,8 @@ argument from K. In every trial the partner supplies P directly to
 the pool. An OPEN verdict on common grounds means that neither sign
 follows from the inputs both readers accept in this fragment.
 
-Reading on into §13 can thus help us decide whether to attribute
-crucifixion to the Word on Athanasius’s authority. To decide whether
-he takes that step *here*, we still have to judge what he means by
-“the body” in §12.
+To decide whether Athanasius himself attributes crucifixion to the
+Word *here*, we still have to judge what he means by “the body” in §12.
 
 These selections are hypothetical. The [reader keys](../../sources/_texts/first1k/README.md)
 `arians-2` and `incarnation` identify editions outside the registered
@@ -318,14 +308,13 @@ remain unconsulted.
 
 ## Offline reproduction
 
-From the repository root, the first command replays the original
-dialogue. The second checks the four-move reduction and varies the
-disputed grants in private copies. For all nine assignments it
-compares predictions from the direct grants with the results of
-separate and pooled forward closure. It checks all 16 subsets of
-the four columns, including the empty set. It also checks the
-inconsistent letter and deletion of the report. The third command
-checks the [comparison with Athanasius](../../tests/test_grounds_scope.py).
+Run these commands from the repository root to replay case 01,
+check the attribution table, and [compare the readings of Athanasius](../../tests/test_grounds_scope.py).
+The table check replays the four moves and varies the disputed
+grants in private copies. It compares predictions from those grants
+with separate and pooled forward closure for all nine assignments,
+checks all 16 subsets of the four columns (including the empty set),
+and tests the inconsistent letter and deletion of the report.
 
 ```sh
 python3.12 -B -m casaubon run 01
