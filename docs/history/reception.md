@@ -41,7 +41,7 @@ activities to count **two natural principles of action**, one by
 virtue of which Christ acts as God and one by virtue of which he
 acts as a human being. To get that count from Leo’s two forms I
 must assume that each has exactly one such principle, that the
-principles are distinct and that there are no others. Withholding
+principles are distinct, and that there are no others. Withholding
 that inference gives me no reason to count just one. Whether Cyrus
 counted in precisely this sense remains open.
 
@@ -60,55 +60,51 @@ Cyrus leaves us uncertain what he came to doubt.
 
 In his [second letter, p. 179](https://almuslih.org/wp-content/uploads/2024/11/Allen-P-%E2%80%93-Sophronius.pdf#page=185)
 Sergius invokes Leo’s cooperation clause in welcoming the
-Alexandrian agreement of 633. Read the English clause again with
-that agreement in view. Where “each” invites us to distinguish
-the forms, “the co-operation of the other” tells us how they act
-together. A reader who doubts that distinct works require distinct
-principles can welcome that cooperation as readily as one who
+Alexandrian agreement of 633. In the English translation “each”
+invites us to distinguish the forms, while “the co-operation of
+the other” tells us how they act together. A reader who doubts
+that distinct works require distinct principles
+can welcome that cooperation as readily as one who
 accepts the count but wants a precedent for the wording.
 
 Both letters make sense without a change of policy. To show that
 wording alone stood in the way, we would need evidence that
-Sergius accepted the inference from Leo. Conversely, he might
-grant the terms and still object that the works fail to distinguish
-natural principles. The local reports establish neither position.
+Sergius accepted the inference from Leo.
 
-Sergius’s appeal to Cyril leaves a further difficulty. The
-local evidence does not identify his passage, and even a singular
-like the one Maximus the Confessor discusses need not settle the
-count. In his commentary on John 6:53 Cyril describes Christ
-commanding a dead girl to rise and taking her hand. In the English
-translation Cyril writes, “He shews that there was one kindred
-operation through both.” For Cyril the question is what Christians
-can expect from receiving Christ’s body and blood in the Eucharist
-if even a touch can restore life. Maximus asks how that one
-operation can be reconciled with two natural activities.
+Could his appeal to Cyril show that he rejected it? The local
+reports do not identify his passage. To see why the passage
+matters, we can follow Maximus the Confessor as he reads Cyril’s
+commentary on John 6:53. Christ commands a dead girl to rise
+and takes her hand. In the English translation Cyril writes,
+“He shews that there was one kindred operation through both.”
+Cyril asks what those who receive Christ’s body and blood in the
+Eucharist can expect if even a touch restores life. Maximus asks
+how that one operation fits with two natural activities.
 
 On [Hans van Loon’s interpretation of Maximus](https://doi.org/10.31802/BCA.2021.10.2.004),
 as summarized in the [local account of his argument, notes 50–70](command-and-touch.md#what-did-maximus-take-cyril-to-mean),
 Maximus first takes “one” to name both activities together and
 later the divine activity alone. **Both readings preserve the
-human action of the hand.** Even if the same divine power gives life
-through command and touch, Christ reaches for the girl as a human
-being. Does Cyril include that act in what he calls one?
+human action of the hand.** Neither requires us to count just
+one natural principle of action in Christ.
 
-The iron that burns by union with fire in *Opusculum* 8 may explain
-only how flesh gives life by union with the Word. If the analogy
-already identifies “one” with divine activity alone, Maximus may
-agree throughout with the later reply in the *Disputation with Pyrrhus*
-(*Patrologia Graeca* 91, 101A–D and 344A–345A respectively).
-The [study of command and touch](command-and-touch.md) also asks
-whether he grants his opponent’s wording only for argument’s sake.
+In *Opusculum* 8 the iron that burns by union with fire may
+illustrate only how flesh gives life by union with the Word. If
+the analogy already identifies “one” with divine activity alone,
+Maximus may agree throughout with his later reply
+in the *Disputation with Pyrrhus* (*Patrologia Graeca* 91, 101A–D
+and 344A–345A respectively). The [study of command and touch](command-and-touch.md)
+also asks whether he grants his opponent’s wording only for
+argument’s sake.
 
-To distinguish objection from reply we can consult the editor’s
-[record](../../sources/_reception/command-and-touch.json) clause by clause.
-For each of four works attributed to Maximus the editor identifies
-the reader, approximate date, occasion and location, the reading
-advanced, the alternative excluded and the inference drawn. All
-four share entries for Cyril’s passage, his question and the modern study.
-Four acts of interpretation attributed to one reader do not give
-us four independent witnesses to an event. Neither reading of
-“one” can be assigned to Sergius on this evidence.
+The [editor’s record of four works](../../sources/_reception/command-and-touch.json)
+helps us distinguish objection from reply. Each entry identifies
+the reader, approximate date, occasion, location, reading advanced,
+alternative excluded, and inference drawn. All four draw on the
+same passage, Cyril’s question, and the modern study. Four acts
+of interpretation attributed to Maximus do not give us four
+independent witnesses to an event. Neither reading of “one” can
+be assigned to Sergius on this evidence.
 
 With the [definition of Constantinople III in 681](https://www.newadvent.org/fathers/3813.htm)
 we can say exactly who supplies the number. The council affirms
@@ -139,21 +135,19 @@ It implies no prohibition.
 | yes | no | no | yes | no | yes |
 | yes | yes | no | yes | yes | yes |
 
-The first and third readers look identical if we keep only the two
-permissions. Both may cite Leo and neither has grounds to teach the
-formula. Yet the first lacks an argument for the count from Leo
-and the third lacks only a precedent for the wording. Even if we
-had an explicit refusal to teach alongside an approving citation,
-we could still explain the pair in either way.
+The [criterion for lossless selection](../../agda/README.md#what-makes-a-selection-lossless)
+gives us a way to tell how much of the last four columns we need.
+If two readers agree on everything we keep, they must agree on
+the answer we want to recover.
 
-This is the [criterion for lossless selection](../../agda/README.md#what-makes-a-selection-lossless)
-at work. Take the last four columns as the full record. To recover
-an answer from a shorter record, every pair that agrees on what we
-keep must agree on that answer. The first and third rows show why
-the permissions fail to tell us whether the count follows. The
-last two show why keeping the wording and the count loses something
-too. The readers agree on both, yet only the last may teach the
-formula because only that reader accepts the sense alone as sufficient.
+Suppose we keep just the two permissions. The first and third
+readers may both cite Leo, and neither has grounds to teach the
+formula. Yet the first lacks an argument for the count from Leo
+and the third lacks only a precedent for the wording. Keeping
+just the wording and the count would leave us with the reverse
+difficulty. The last two readers agree on both, yet only the last
+may teach the formula because only that reader accepts the sense
+alone as sufficient.
 
 An approved precedent could distinguish the first reader from the
 third **if it supplied wording alone**. Under my rules everyone
@@ -165,7 +159,7 @@ give the first reader a reason to accept the count, spoiling the test.
 
 **Evidence and reproduction.** I rely on the local summaries here
 for the letters and the appeal in 681. I have not independently
-consulted the linked editions, translations or modern study. The
+consulted the linked editions, translations, or modern study. The
 [Greek cues](../../sources/_reception/command-and-touch.json) locate
 passages in Maximus and supply no critical text of the correspondence.
 
@@ -190,11 +184,10 @@ python3.12 -B -m unittest -v tests.test_reception_warrant
 
 ## Why this passage and in this order?
 
-We have been asking whether Leo’s account of what each form does
-in §IV warrants the count Cyrus found there. In the same section
-John Maxentius finds words about what Christ could undergo. If
-God is impassible, meaning incapable of suffering, how could he
-have suffered?
+Where Cyrus found grounds for counting activities in §IV of
+Leo’s letter, John Maxentius found words about what Christ could
+undergo. If God is impassible, meaning incapable of suffering,
+how could he have suffered?
 
 In *Libellus fidei* XIII.26.329–339 Maxentius quotes
 [Leo, Letter 28, §IV](https://www.newadvent.org/fathers/3604028.htm)
@@ -245,7 +238,7 @@ In the [Latin excerpt, `leo-cross`](../../sources/catalog.json#L141-L155),
 to have been crucified. Does Leo endorse what he reports? The
 [local reading of the following contrast](../../sources/04-ephesus/README.md#god-suffered)
 takes *dicitur* to authorize attributing the event to the Son,
-identifies the Son with the Word and uses the contrast with
+identifies the Son with the Word, and uses the contrast with
 divinity to locate the crucifixion in his humanity.
 
 On these assumptions Leo and Cyril share a starting point, the
@@ -292,7 +285,7 @@ for Cyril’s Anathema XII and §§IV and V of Leo’s letter.
 
 Each row starts by fixing one reading of the first passage. The
 **common count** compares it with a single reading of the second
-passage (continuing IV, attribution V or silent XII). To see what
+passage (continuing IV, attribution V, or silent XII). To see what
 the first reading **excludes**, I try every listed reading of the
 second passage instead.
 
@@ -313,15 +306,13 @@ The options have equal weight whatever their historical frequency.
 | V exclusive → XII | 2 | silent, exclusive | 1/3 |
 | Denial of P → XII | 0 | none | conflict |
 
-The first two rows have identical common counts. In fact, even
-a complete list of conclusions from shared premises would be empty
-in both directions. Yet a reader convinced by Leo that divinity
-remains incapable of suffering must reject the proposed addition
-to Cyril. Starting instead with Cyril’s silence about divine
-suffering leaves both readings of Leo available. The list fails
-the [lossless selection criterion](../../agda/README.md#what-makes-a-selection-lossless)
-because the same list would have to tell us both that a reading
-was excluded and that none was.
+In the first row, a reader convinced by Leo that divinity remains
+incapable of suffering must reject the proposed addition to Cyril.
+Starting instead with Cyril’s silence about divine suffering leaves both
+readings of Leo available. Even a complete list of conclusions
+from shared premises fails the [lossless selection criterion](../../agda/README.md#what-makes-a-selection-lossless)
+here. The list is empty in both directions, yet the first order
+excludes a reading and the second excludes none.
 
 The result depends on what the reader grants at the outset. A reader
 beginning with **also divine** would exclude continuing IV (one of
@@ -366,7 +357,7 @@ was never a live possibility.
 The place to look is where the quotations meet. The Latin of
 XIII.26.329–339 and its surroundings would let us check their
 boundaries and order, how long Leo’s description of God as
-impassible holds and how the Latin renders both qualifications
+impassible holds, and how the Latin renders both qualifications
 in Cyril. We would also need to identify the speaker of any
 connecting words. If Maxentius himself directs the reader to carry
 Leo’s exclusion of divine suffering over to Cyril, that would favour
@@ -376,11 +367,11 @@ Juxtaposition alone still allows the two authors to offer
 complementary testimony.
 
 This study relies on the local report of Zhyrkova’s identification
-and the catalog and case notes. The linked article, editions and
+and the catalog and case notes. The linked article, editions, and
 Maxentius’s Latin were not independently consulted. The Greek cues
 are fragments, insufficient to establish the wording of a Latin
-quotation. Nothing here establishes that §V was available to Maxentius,
-why he chose §IV or how often he preferred one order. The
+quotation. The local report gives no reason for Maxentius’s choice
+of §IV or indication of how often he preferred one order. The
 [offline comparison](../../tests/test_reception_order.py) keeps the
 extra readings outside the dialogue rules and Agda certificates.
 

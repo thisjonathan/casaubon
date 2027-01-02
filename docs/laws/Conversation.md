@@ -346,34 +346,35 @@ reading of the iron and testing each work on its own clauses.
 python3.12 -B -m unittest tests.test_reception_locality tests.test_reception
 ```
 
-Pooling would let just one later work answer for the rest. What
-if no witness can supply the whole argument?
+Pooling would let one later work answer for all the rest. In the
+argument for Mary’s title, the premises can be divided so that
+no single speaker can answer for the pool.
 
 ## Can two open answers predict a joint verdict?
 
-Return to Mary’s title. With no grants, neither A nor B can defend
-or deny it. The pool also answers OPEN. Now let A say that
-Mary bore the child in his humanity and B that the child is the
-Word and the Word is divine. Each speaker still answers OPEN.
-Together they can make Cyril’s argument.
+With no grants, A, B, and the pool all answer OPEN about *Theotokos*.
+Now A grants that Mary bore the child in his humanity. B identifies
+the child with the Word and affirms the Word’s divinity. Each speaker
+still answers OPEN, but together they can establish the title.
 
 [Pooling.noVerdictCombiner](../../agda/Pooling.agda) rules out **every**
-function of those two verdicts. On the same input it would have to return
-both `unsettled` in the empty world and `supported` in the second world.
-The uniqueness of a [certified verdict](../../agda/StatusLaws.agda)
-makes the two requirements incompatible. A reader who sees the underlying
-grants has more information and can recompute the joint closure.
+function that predicts the pooled verdict from the two private
+verdicts on the title alone. By [uniqueness of the certified verdict](../../agda/StatusLaws.agda),
+the same input (OPEN, OPEN) would require two different outputs,
+`unsettled` in the empty world and `supported` in the second.
 
 ## Try the strict inclusion
 
-Even a list of everything either speaker can prove alone can leave
-out a pooled conclusion. To see what survives a challenge, start
-`python3.12 -B dialogue.py` at the repository root in a fresh session.
-This hypothetical variation of [case 10](../../sources/10-premises/dialogue.txt)
-uses no books or readings. It keeps the identity premise in scope
-and adds a second denial. Here `+` and `-` commit the speaker to
-an affirmation and a denial respectively. A question (`?`) draws
-on the speaker named at the left, or on both for `A&B`.
+Every conclusion either speaker can reach alone carries into the
+pool. The title shows why the pool can prove more. In
+[the original exchange in case 10](../../sources/10-premises/dialogue.txt),
+B grants the identification only temporarily. What if B keeps that
+premise and joins A in denying the title?
+
+This hypothetical exchange starts in a fresh `python3.12 -B dialogue.py`
+session without books or readings. After the affirmations (`+`) and
+again after the denials (`-`), we put the same question (`?`) to A,
+B, and the pool (`A&B`).
 
 ```text
 use none
@@ -395,20 +396,23 @@ A&B ? theotokos(mary)
 | Γ₃ | OPEN | OPEN | SUPPORTED | none |
 | Γ₅ | OPPOSED | OPPOSED | BOTH | denial only |
 
-After three commitments (Γ₃), B’s identification lets the pool
-attribute the birth A describes to the Word (`birth`). B’s account
-of the Word’s divinity completes the argument (`title`). The proofs `pooled` and `neither`
-establish the strict inclusion. In Γ₅ the speakers agree in denying
-the title. Yet neither has withdrawn a premise, so `jointConflict`
-keeps the pooled argument and adds the shared denial. BOTH records
-that coexistence. A function from a derivation to ⊥, the empty type,
-would have ruled the derivation out.
+In Γ₃, B’s identification lets the pool attribute the birth A
+describes to the Word (`birth`). With B’s affirmation of the Word’s
+divinity, `title` completes the proof (`pooled`). A lacks the divinity
+premise and B lacks the birth premise. The proof `neither` takes any
+proposed individual derivation of the title to ⊥, the empty type.
+So the title lies outside the union of the two speakers’ conclusions.
 
-The [local mapping](../../sources/04-ephesus/case.json) for
-[431, Cyril II, union and birth](https://www.papalencyclicals.net/councils/ecum03.htm)
-supplies the three starting premises together. The trial distributes them
-by hand. Both objections in Γ₅ are hypothetical. Attributing either to
-a participant in the exchange of letters would require a further reading.
+In Γ₅ **the only sign both speakers can prove is the denial**. Why then
+does the pool answer BOTH? Neither speaker withdrew a premise, so
+`jointConflict` carries the earlier proof forward by `preservePool`
+and adds the shared denial by `sharedToPool`.
+
+We distributed by hand three premises that the
+[local mapping](../../sources/04-ephesus/case.json) supplies together
+under [431, Cyril II, union and birth](https://www.papalencyclicals.net/councils/ecum03.htm).
+Attributing either hypothetical objection to a participant in the
+exchange of letters would require a further reading.
 
 ## Does a preference for Christotokos count as a denial?
 
@@ -486,15 +490,10 @@ of private title verdicts.
 
 ## Which questions recover the pooled proof?
 
-The two OPEN answers in Γ₃ exclude a pooled denial of the title.
-To decide whether the pool can affirm it, we need to find out who
-can supply each premise. Without B’s identification, for instance,
-we know of a human birth and of the Word’s divinity but have no
-reason to connect the child with the Word.
-
-Begin with the narrowest version of the argument. The **only**
-grants allowed are the three local affirmations below, each at
-neither voice, one voice or both. The table shows Γ₃.
+Two OPEN answers about Mary’s title exclude a pooled denial. Can
+we settle the affirmation by asking about the premises? Suppose
+the **only** grants allowed are the three local affirmations below,
+each available to neither speaker, one, or both. The table shows Γ₃.
 
 | Signed question | A | B |
 | --- | --- | --- |
@@ -504,10 +503,9 @@ neither voice, one voice or both. The table shows Γ₃.
 
 Under this restriction (`Only Γ`), [TitleObservations.reconstruct](../../agda/Pooling.agda)
 says the pool supports `theotokos(mary)` exactly when **every row
-has a proof in at least one column**. Γ₃ has no complete column
-and no premise common to both speakers. What makes the proof possible
-is that the supplier can change from row to row. The two answers
-about the title alone hide that information (`noVerdictCombiner`).
+has a proof in at least one column**. In Γ₃ the supplier changes
+after the first row. The private verdicts on the title conceal
+that division of labour (`noVerdictCombiner`).
 
 Given the suppliers, `combine` applies `birth` and then `title` in the
 pool. Working backwards, `recover` finds those same steps forced by
@@ -524,7 +522,7 @@ a pooled affirmation. Since the restriction also excludes a denial,
 the verdict is OPEN in this fragment. No general procedure for
 deciding which grants a speaker holds is assumed.
 
-In this fresh trial without books, commitments or readings, the
+In this fresh trial without books, commitments, or readings, the
 individual questions declare both voices even if we omit a commitment.
 
 ```text
@@ -543,26 +541,23 @@ B ? theotokos(mary)
 A&B ? theotokos(mary)
 ```
 
-The last three answers are OPEN, OPEN and SUPPORTED. Deleting any
+The last three answers are OPEN, OPEN, and SUPPORTED. Deleting any
 one commitment changes the pool to OPEN. Both personal title answers
-and the other two rows stay fixed. In `NoBirth`, `NoIdentity` and
-`NoDeity`, the proofs `stillOpen`, `unchanged` and `lost` certify these
+and the other two rows stay fixed. In `NoBirth`, `NoIdentity`, and
+`NoDeity`, the proofs `stillOpen`, `unchanged`, and `lost` certify these
 comparisons with Γ₃. Each row therefore matters in this scheme, even
 with both personal title verdicts available. This gives no lower bound
 for arbitrary encodings of the argument.
 
-What if an editor grants the Word’s human birth directly? In a fresh
-trial with only `A + born(word,mary,human)` and `B + god(word)`, both
-personal titles remain OPEN and the pool still supports the title,
-even though the first two rows are empty. Granting the title itself
-would bypass all three rows. A denial as in Γ₅ would allow BOTH.
-Each change falls outside `Only`.
+Outside `Only`, a direct grant of the title would bypass all three
+rows, and a denial as in Γ₅ would allow BOTH.
 
 The [Python check](../../tests/test_theorem_title_observations.py)
 replays the trial and its deletions. Across all 64 distributions of
 the six commitments it finds 27 SUPPORTED pools and 37 OPEN. It also
 isolates each individual answer by putting the other two premises at
-the other voice and checks both direct-grant counterexamples.
+the other voice and checks the effects of granting
+the title or the Word’s human birth directly.
 Run `python3.12 -B -m unittest tests.test_theorem_title_observations`
 from the repository root.
 
@@ -578,15 +573,17 @@ would therefore hide the effect of the birth premise. Only the local
 mapping and [source notes](../../sources/04-ephesus/README.md) were consulted.
 
 [WordBirthObservations.reconstruct](../../agda/Pooling.agda) allows a
-fourth local affirmation, `born(word,mary,human)`. Books, denials and
+fourth local affirmation, `born(word,mary,human)`. Books, denials, and
 all other grants remain excluded. The pool supports the title exactly
 when **someone supplies divinity** and **either** someone grants the
 Word’s human birth directly **or** the speakers supply the child’s
 human birth and identity with the Word. Both routes can be available.
 The three suppliers in the second argument need not coincide.
 
-This hypothetical trial in a fresh `python3.12 -B dialogue.py` session
-starts without books, commitments or readings.
+In this hypothetical trial A grants the Word’s birth directly,
+leaving the first two rows of the earlier table empty. The
+`python3.12 -B dialogue.py` session starts without books, commitments,
+or readings.
 
 ```text
 use none
@@ -599,28 +596,24 @@ B ? theotokos(mary)
 A&B ? theotokos(mary)
 ```
 
-Only A supports the Word’s birth. Both speakers leave the title
-OPEN, yet the pool answers SUPPORTED. Delete A’s commitment and
-the pool loses its only proof of the birth, leaving the title OPEN.
-
-Could we detect the loss by asking the six questions from the
-earlier three rows and adding both personal verdicts on the title?
+Only A can establish the Word’s birth. Would the six earlier questions
+and the two personal verdicts on the title reveal that contribution?
 [WordBirthObservations.noOriginalPredictor](../../agda/Pooling.agda)
-compares B’s divinity grant alone (`Trial.deityOnly`) with the same
-grant plus A’s account of the Word’s birth (`Trial.withBirth`).
-Both satisfy `WordBirthObservations.Only`. Here is the complete
-record of those eight answers in **either** trial (`Trial.sameAnswers`).
+compares this trial (`Trial.withBirth`) with B’s divinity grant
+alone (`Trial.deityOnly`). Both satisfy `WordBirthObservations.Only`
+and give the same eight answers (`Trial.sameAnswers`).
 
 | Voice | Child’s human birth | Child is the Word | Word is divine | *Theotokos* |
 | --- | --- | --- | --- | --- |
 | A | OPEN | OPEN | OPEN | OPEN |
 | B | OPEN | OPEN | SUPPORTED | OPEN |
 
-Only B’s answer about divinity is positive. Any function of this
-table must return the same verdict twice, yet `Trial.baseline`
-certifies OPEN and `Trial.extended` certifies SUPPORTED for the pool.
-Even a ninth answer from B about the Word’s birth would be OPEN
-both times. [WordBirthObservations.noPredictorWithoutA](../../agda/Pooling.agda)
+The table asks about the child’s birth but omits the Word’s. Any
+function of these eight answers must return the same verdict twice,
+yet the pool goes from OPEN without A’s commitment (`Trial.baseline`) to
+SUPPORTED with it (`Trial.extended`). Even a ninth answer from B
+about the Word’s birth would be OPEN both times.
+[WordBirthObservations.noPredictorWithoutA](../../agda/Pooling.agda)
 therefore rules out predicting the pooled title from those nine
 verdicts under `WordBirthObservations.Only`.
 

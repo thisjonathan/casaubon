@@ -1,46 +1,58 @@
 # A guide to Casaubon
 
-[When do two counts disagree?](research/first-reading.md) introduces
-the method through three historical disputes. From there the choice
-of reading depends on what you want to do with a passage.
+A historian comparing two passages might begin with a disputed
+word. What did each writer mean by it, and would the difference
+change the argument? [When do two counts disagree?](research/first-reading.md)
+shows how to work through those questions. The three sections below
+offer ways to pursue them in the sources, in the logic of the
+arguments, and in the software.
 
 ## Historical interpretation
 
-The [studies by question](studies/README.md) put rival readings
-side by side. The [historical sequence](history.md) follows the
-controversies in time, and the [glossary](glossary/theology.md)
-explains how the participants use terms such as *nature*, *person*,
-and *union*. The [source index](../sources/README.md) gives the
-passages behind each dialogue.
+If you have a particular dispute in mind, the [case studies](studies/README.md)
+show how different readings of a passage affect what we can
+attribute to each speaker. The [source index](../sources/README.md)
+identifies the passages, and the [glossary](glossary/theology.md)
+explains terms such as *nature*, *person*, and *union*. To follow
+the controversies over time, the [historical sequence](history.md)
+arranges the cases from Nicaea to Cairo.
 
-The [historical essays](history/README.md) follow arguments as
-they pass from one audience to another. In the [Genesis study](history/divine-plurals.md),
-a teacher gives his visitors one answer and his students another.
-In [Command and touch](history/command-and-touch.md), later readers
-turn to a passage about the Eucharist to ask how Christ acts. How far can we carry an argument beyond the occasion
-on which someone made it?
+A different question arises when an argument reaches a new audience.
+How much of the original argument does the later reader have reason
+to accept? Two [historical essays](history/README.md) illustrate the
+problem at different scales. In the [Genesis study](history/divine-plurals.md),
+the audience changes in the course of a single conversation. A
+teacher’s visitors leave before he gives his students a fuller
+explanation. In [Command and touch](history/command-and-touch.md),
+centuries separate a writer who explains why the Eucharist gives
+life from readers who cite his explanation in a dispute about how
+Christ acts.
 
 ## Logic and mathematics
 
-The [type system](language.md) describes the distinctions a reader
-can make. [What can we recover from a summary?](research/what-survives.md)
-asks which distinctions we can afford to leave out. The
-[research directory](research/README.md) groups the investigations by
-what we want to compare, from a pair of translations to the arguments
-shared by a whole group of witnesses.
+Once we have worked out a reading, we need to decide what to record
+so that another reader can follow the argument. The [type system](language.md)
+lets us specify, for example, whether a claim concerns a person or
+a nature. If we record only the conclusions, can we still tell which
+premises the speakers shared?
 
-In the [offline atlas](atlas.html) we can change the evidence and
-follow the effect on a proof. The [atlas guide](visualize.md)
-explains the diagrams and how to regenerate them.
+[What can we recover from a summary?](research/what-survives.md)
+answers that question for two readings of a letter. The
+[research directory](research/README.md) extends the comparison to
+groups of witnesses. In the [offline atlas](atlas.html) we can see
+a proof change as we vary a premise. The [atlas guide](visualize.md)
+explains how to read and reproduce the diagrams.
 
 ## Software and verification
 
-The [dialogue interpreter](dialogues/README.md) lets readers try
-their own premises. The [example below](README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
-traces an answer to both a Latin passage and a checked proof.
-The [command reference](cli/README.md) lists the available tools.
-[Verification](verification.md) covers the registered dialogues,
-the [Agda proofs](../agda/README.md), and the offline distribution.
+The [dialogue interpreter](dialogues/README.md) lets readers
+try a different interpretation of a passage. The [example below](README.md#how-does-evidence-travel-from-a-passage-to-a-proof)
+shows how to trace one of its answers back to Augustine’s Latin
+and then see what happens if we withhold a premise. For similar
+experiments, the [command reference](cli/README.md) gives examples
+of each tool. The [verification guide](verification.md) explains
+how to check the dialogues, the [Agda proofs](../agda/README.md),
+and the offline distribution.
 
 ## Tools by task
 
@@ -62,49 +74,57 @@ the [Agda proofs](../agda/README.md), and the offline distribution.
 ## How does evidence travel from a passage to a proof?
 
 Does Augustine say that the Holy Spirit proceeds from the Son?
-The catalog entry
-[augustine-principle](../sources/catalog.json#L238-L253) gives us
-a fragment of *De Trinitate* V.14.15.
+One place to look is *De Trinitate* V.14.15. The catalog entry
+[augustine-principle](../sources/catalog.json#L238-L253) preserves
+the following words.
 
 > sic relative ad Spiritum Sanctum unum principium
 
-“So in relation to the Holy Spirit, one principle.” In the
-[study of procession](studies/13-procession.md#augustine5--augustine-de-trinitate),
-a *principle* is a source of the Spirit’s eternal origin. The
-Latin counts one such source. Only the Spirit is named. The
-opening *sic* points back to an argument for which we have the
-[editor’s account](../sources/13-procession/README.md#three-readings)
-here. It identifies Father and Son together as that source.
+The catalog translates this as “So in relation to the Holy Spirit,
+one principle.” In the [study of procession](studies/13-procession.md#augustine5--augustine-de-trinitate),
+a *principle* is a source of the Spirit’s eternal origin. Augustine
+counts one such source, yet the only person named in the excerpt is
+the Spirit himself. Where does the Son enter the argument?
 
-We can tell exactly where this identification enters the answer.
+The first word, *sic* (“so”), points back to the preceding argument.
+We lack the preceding Latin here, but the [editor’s account](../sources/13-procession/README.md#three-readings)
+identifies the Father and the Son together as the one source.
 The [record for Augustine](../sources/13-procession/case.json#L24-L33)
-supplies two premises. The proof uses only the second.
+lets us distinguish the count we can read in the Latin from the
+identification we owe to the editor. The distinction matters
+because only the second premise gives us a reason to speak of
+procession from the Son.
 
 | Premise | What follows |
 | --- | --- |
 | `count(principles,one)` | One principle rules out two. |
 | `jointorigin(spirit,father,word)` | By the rule `jointson`, the Son participates in the Spirit’s origin. |
 
-At [line 16 of the dialogue](../sources/13-procession/dialogue.txt#L16),
-A asks whether the Spirit proceeds from the Son. The
-[crosswalk](crosswalk/README.md) leads to the certificate
-[Scope-48.answer-145](../agda/Sessions.agda#L2016). In
-[A’s context](../agda/Sessions.agda#L1998-L2017), the first step
-cites [the joint origin](../agda/Councils.agda#L314), and the second
-applies [the rule](../agda/Councils.agda#L351). The certificate also
-rules out a derivation of the denial. To derive it we would have
-to establish that the Father alone is the source.
+We can follow this inference in the proof attached to the
+dialogue. At [line 16](../sources/13-procession/dialogue.txt#L16)
+a reader called A asks whether the Spirit proceeds from the Son.
+The [crosswalk](crosswalk/README.md) pairs that question with
+the certificate [Scope-48.answer-145](../agda/Sessions.agda#L2016).
+In [A’s proof](../agda/Sessions.agda#L1998-L2017) the first step
+cites [the premise of joint origin](../agda/Councils.agda#L314).
+The second applies [the rule for the Son](../agda/Councils.agda#L351).
+The certificate also rules out a proof of the denial. Under these
+rules, deriving the denial would require evidence that the Father
+alone is the source.
 
-Why count the Son’s participation as procession *from the Son*?
-A reader who reserves that expression for a separate act might
-accept both premises and dispute the rule. [Agda checks](../agda/README.md#what-the-check-establishes)
-the consequence given the premises and rules. It leaves both the
-meaning of “from” and the interpretation of *sic* open to debate.
+A reader might accept the joint origin and still question the
+second step. Is the Son’s participation enough to speak of
+procession *from the Son*, or would those words imply a separate
+act? [Agda checks](../agda/README.md#what-the-check-establishes)
+that the answer follows under the supplied rules. The meaning
+of “from” remains a question for the interpreter.
 
-We can isolate the contribution of the numeral by giving a fresh
-reader the count alone. In a new session of `python3 dialogue.py`
-the following lines leave procession from the Son OPEN, while the
-suggestion of two principles is OPPOSED.
+We can check the part played by the editor’s identification by
+giving a new reader only the count. In a fresh session of
+`python3 dialogue.py`, the following lines ask first about the
+Son’s participation and then about the number of principles. The
+first question stays OPEN because we have no evidence either way.
+The second answer is OPPOSED because the count of one excludes two.
 
 ```text
 A + count(principles,one)

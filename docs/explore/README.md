@@ -1,16 +1,14 @@
 # When can two models share a pattern without sharing a named witness?
 
 The creed of 381 says that the Spirit proceeds from the Father.
-Suppose we are looking for parallels in other accounts of origin.
-If we require a direct link from the first member of a triad to
-the last, we will miss a chain in which the last step comes from
-an intermediary. On what grounds could we cite the two accounts
-together?
+Imagine comparing it with a triad in which the last member takes
+its origin from the middle one. Could we still detect the intermediary
+if we had no grounds for matching the members of the two triads?
 
-In the table we put the Spirit and the last member of an imagined
-chain in the same position, `c`. Each arrow marks an immediate link.
-A **witness** for `E(x,c)` is a value of `x` that answers the question
-**Who points to `c`?**
+We begin with a match we can later withdraw. Let `c` stand for the
+Spirit in the fork and for the last member of the imagined chain.
+Each arrow marks an immediate link. A **witness** for `E(x,c)` is
+a value of `x` that answers the question **Who points to `c`?**
 
 | Model | Immediate arrows | Witness for `E(x,c)` |
 | --- | --- | --- |
@@ -20,15 +18,14 @@ A **witness** for `E(x,c)` is a value of `x` that answers the question
 Both rows answer yes to “Does anyone point to `c`?” Keeping only
 the common arrow `a → b` loses that answer. Pooling the arrows gives
 `c` two predecessors where each row has just one. The
-[fork and chain comparison](../patterns/README.md#who-can-fill-the-blank)
-keeps the answers in order, fork first. The pair `(a,b)` records a source
-for `c` without identifying `a` with `b`.
+[guide to pairing witnesses](../patterns/README.md#who-can-fill-the-blank)
+shows how the pair `(a,b)` records both answers, fork first, without
+identifying `a` with `b`.
 
-To see how far the parallel extends, we first trace the fork back
-to two clauses of the creed. Then we ask how much of the comparison
-we can keep in a smaller diagram. By setting the names aside we
-can also see whether the arrows alone reveal which diagram has
-an intermediary.
+We trace the fork back to the creed to see what the names stand
+for. Keeping those names fixed limits how far we can shrink the
+diagram of shared answers. Once we drop them, we can search for
+the shortest question that still distinguishes the two accounts.
 
 ## Where do the arrows come from?
 
@@ -39,10 +36,11 @@ for the Spirit clause in the 381 column of the parallel creeds
 > τὸ ἐκ τοῦ πατρὸς ἐκπορευόμενον, τὸ σὺν πατρὶ καὶ υἱῷ συμπροσκυνούμενον
 
 The editorial gloss is “Who proceeds from the Father, who is worshipped
-together with Father and Son.” The Son appears here in the clause
-about worship. In the [mapping of the Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
-the passage on the Son grants the first claim below and the Spirit
-clause grants the second. The reader A asks all three questions
+together with Father and Son.” The Son appears here in the worship
+clause. A separate passage speaks of his own origin. The
+[mapping of the Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
+grants the first claim below from that passage and the second
+from the Spirit clause. The reader A asks all three questions
 of `381` alone.
 
 ```text
@@ -58,25 +56,22 @@ would add the third claim as a premise. The
 [exclusivity rule](../../casaubon/corpus.py#L84-L89) would then yield
 the signed denial `!proceeds(spirit,word)`.
 
-The two supported claims put the recipient first. We reverse that
-order to draw arrows from the Father (`a`) to the Son (`word`, here
-`b`) and the Spirit (`c`). To obtain the fork we treat generation
-and procession as instances of one relation `E`. In the imagined
-chain the same letters stand for source, articulation, and enactment.
-Both the choice of relation and the alignment belong to the experiment.
-The searches use these two diagrams as given. A missing arrow
-supplies no signed denial or dialogue verdict.
+Both grants put the recipient first. Drawing arrows from source
+to recipient gives us the fork from the Father (`a`) to the Son
+(`word`, here `b`) and the Spirit (`c`). We count generation and
+procession as instances of one relation `E` and align `a`, `b`, and
+`c` with source, articulation, and enactment in the imagined chain.
+These choices belong to the experiment. The searches take the
+diagrams as given. A missing arrow supplies no signed denial or
+dialogue verdict.
 
 ## What survives the fold?
 
-The **product** pairs each vertex of the fork with each vertex
-of the chain. An arrow must work in both coordinates. Each fixed
-name denotes a pair of like letters, so we look for an arrow
-into `(c,c)`. Reading `(a,b) → (c,c)` one
-coordinate at a time gives us `a → c` in the fork and `b → c` in
-the chain. These are the only arrows into `c` on their respective
-sides. Of the nine pairs, then, only `(a,b)` points to `(c,c)`,
-and none of the three names denotes that pair.
+The **product** has nine vertices, one for each pairing of a fork
+vertex with a chain vertex. Each fixed name denotes a pair of like
+letters. An arrow into `(c,c)` must work in both coordinates, so
+the witness column of the table gives its only possible starting
+point, `(a,b)`. None of the three names denotes that pair.
 
 A map assigns each vertex an image, preserving names, sorts
 (kinds of vertices), and facts.
@@ -105,32 +100,25 @@ searches below run independently and have no Agda certificate.
 
 ## Find a smallest distinguishing question
 
-In `E(x,c)` we fixed the destination `c` and let each diagram
-supply its own source. In the chain that source has a source of
-its own. In the fork nothing points to `a`. Could we still detect
-the intermediary if we had no grounds for matching even the last
-member of one triad with the last member of the other?
-
-Without fixed names we can ask for an arrow `E(x,y)` anywhere in
-the diagram. Either diagram supplies one. Even the two arrows of
-the fork, `E(x,y)` and `E(x,z)`, can be matched in the chain.
-We can use `a → b` twice by giving `y` and `z` the same value `b`.
-But in `E(x,y)` and `E(y,z)` the same vertex `y` must receive
-one arrow and send out the other.
-
 The examples run offline from the repository root with Python 3.10
 or later and the standard library. `python3 -m casaubon explore`
-prints the five example cores and all six name alignments. In the
-`Immediate, named` example, the `E` line includes `(a,b)→(c,c)`,
-which tells us that both diagrams give `c` a source. In `Immediate`
-only one arrow survives. Once we release the names, that single
-arrow can serve twice, just as `a → b` did in the chain.
+prints the five example cores and all six name alignments. Compare
+the `E` lines for the same immediate arrows with and without names.
+In `Immediate, named` we can still find `(a,b)→(c,c)`. In `Immediate`
+only one arrow survives.
 
-To find where the diagrams differ, `distinguish` compares the
-original graphs directly. It looks for a question with the fewest
-requirements (atoms) that has a solution on just one side. By
-default `graph` keeps the letters as labels for reporting answers
-but leaves them out of the questions.
+The single arrow records what the diagrams share. To find where
+they differ, `distinguish` compares the **original graphs**. Among
+questions with a solution on just one side, it looks for one with
+the fewest requirements (atoms). By default `graph` keeps the letters
+as labels for reporting answers but leaves them out of the questions.
+
+Without names, either diagram can supply an arrow `E(x,y)`. Even
+the two arrows of the fork, `E(x,y)` and `E(x,z)`, can be matched
+in the chain. We can use `a → b` twice by giving `y` and `z` the
+same value `b`. To ask for an intermediary we repeat a blank in
+a different position. In `E(x,y)` and `E(y,z)`, the vertex `y`
+must receive one arrow and send out the other.
 
 ```python
 from casaubon.explore import CHAIN, FORK, distinguish, graph
@@ -165,9 +153,7 @@ make this distinction without names.
 With `named=True` we can ask about particular endpoints again.
 Even with no blanks allowed (`max_variables=0`), `E(a,c)` picks out
 the fork (`left`), while `E(b,c)` picks out the chain. Each question
-has just one assignment to check, the empty one. The diagrams agree
-that `c` has a source. Specifying the source is enough to tell them
-apart.
+has just one assignment to check, the empty one.
 
 ### Specify sorts
 
@@ -196,7 +182,7 @@ For `distinguish` and `enumerate_homomorphisms`, give each side
 a dictionary covering exactly its vertices. Omitting `sorts` assigns
 all vertices the sort `vertex`. Sort labels and constant names must
 be nonblank strings. Both models must agree on names, their sorts,
-relation keys and known arities (numbers of arguments). Each argument
+relation keys, and known arities (numbers of arguments). Each argument
 position has one sort across all rows on both sides. Two empty tables
 supply no argument sorts or true atoms. Invalid signatures and bounds
 raise `ValueError`. Python product and core remain single-sort operations.
@@ -229,7 +215,7 @@ enumerations would report truncation. The product takes arity zero
 from `ready` but leaves the table empty because only one side has
 the fact.
 
-`distinguish`, `enumerate_homomorphisms` and `product` recheck current
+`distinguish`, `enumerate_homomorphisms`, and `product` recheck current
 rows against recorded arities before comparing signatures, leaving
 both inputs unchanged. Both searches validate before charging steps,
 even at `limit=0`. Declaring `arities={"R": 1}` on `empty` would make
@@ -256,13 +242,13 @@ The bounds default to `max_atoms=3`, `max_variables=3`, `limit=100_000`.
 Use nonnegative integers excluding booleans. Constants are free.
 The cumulative count `steps` charges one per candidate, even over
 the variable bound, and one per target assignment tried. Validation,
-indexing, sorting and tuple reads cost no steps. Fact subsets grow
+indexing, sorting, and tuple reads cost no steps. Fact subsets grow
 combinatorially and assignments can grow exponentially in the variable bound.
 
 ### Why subsets suffice
 
 Take a successful assignment on one side and keep just the facts it
-uses. Drop duplicates, give blanks with the same value a single term
+uses. Drop duplicates, give blanks with the same value a single term,
 and use a name wherever possible. If the other side could match this
 shorter list, each original blank could take its representative’s
 value. This assumes that names for the same vertex still agree and
@@ -277,11 +263,11 @@ Each stage or size tries left before right. Facts use relation name and
 vertex index order. Variables are numbered at first occurrence. This
 removes permutations of conjuncts and variable spellings. Isomorphic
 subsets can still recur. Target assignments run in vertex order with
-repetition. There is no implicit inequality, negation or disjunction.
+repetition. There is no implicit inequality, negation, or disjunction.
 An explicit positive relation such as `Apart` can require distinct images.
 
 `python3.12 -B -m unittest tests.test_countermodels` checks the examples,
-budget boundaries and a brute-force comparison over all pairs of
+budget boundaries, and a brute-force comparison over all pairs of
 two-vertex directed graphs with and without a fixed root.
 
 ## Can the model fold even once?
@@ -382,7 +368,7 @@ nonnegative integer excluding booleans. Zero stops before the root.
 
 Use small single-sort models. Search can take exponential time and
 recursion depth depends on vertex count. The limit excludes tuple
-checks, map copies and induced model construction.
+checks, map copies, and induced model construction.
 `python3.12 -B -m unittest tests.test_pattern_search` checks the boundaries.
 
 The witness guide (`docs/witness/README.md`) shows how to check

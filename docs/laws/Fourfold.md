@@ -132,13 +132,12 @@ How much of the chain must we admit before b counts as a middle?
 | {a,b,c} | a | c |
 | {a,c} | a | c |
 
-Admitting b alone misses both arrows because neither neighbour counts.
-The last two rows agree even though the last drops b itself. What
-matters is keeping a and c. In [Fourfold.agda](../../agda/Fourfold.agda),
-`ChainGrowth.noSmallMiddle` excludes a middle **anywhere** for {b},
-while `ChainGrowth.fullMiddle` supplies both witnesses at b for the full
-boundary. Since the first boundary lies inside the full one, absence
-at b can fail to persist as the boundary grows (`ChainGrowth.notStable`).
+The last two rows show why we can drop b itself. Only its neighbours
+a and c need to count. For {b} alone, [Fourfold.agda](../../agda/Fourfold.agda)
+goes further than the table. `ChainGrowth.noSmallMiddle` excludes a
+middle **anywhere** in the chain. Enlarging {b} to the full boundary
+gives b both witnesses (`ChainGrowth.fullMiddle`), so absence need
+not persist as the boundary grows (`ChainGrowth.notStable`).
 
 For any type X in `Set`, fix a binary relation E on X and a query x.
 An inclusion B ⊆ C supplies a function from B(u) to C(u) at every u.
@@ -171,20 +170,18 @@ outside both sets, in the larger alone, or in both.
 
 ## Who supplies both arrows?
 
-In the [Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
-as mapped for `381`, pooling generation and procession gives the Father
-two recipients and the Son none. Could the Son also be a source of
-the Spirit? The [Spirit clause](../../sources/catalog.json#L79-L94)
-names him in worship, leaving his participation in procession open.
-An exclusive reading of “from the Father” would
-[rule it out](../../casaubon/corpus.py#L84-L89).
+Could we cite the [Exposition of the 150](../../sources/03-constantinople/case.json#L8-L18)
+for both steps of a chain from the Father through the Son to the Spirit?
+The mapping for `381` supplies the Son’s generation (a → b). We would
+have to add the premise that the Spirit proceeds from the Son (b → c).
+The [local reading of the Spirit clause](../../sources/catalog.json#L79-L94)
+leaves that claim open. An exclusive reading of “from the Father” would
+[give grounds to deny it](../../casaubon/corpus.py#L84-L89).
 
-Try the additional premise that the Spirit proceeds from the Son.
-To isolate its effect, keep only generation a → b in E and put the
-proposed b → c in F. At the full boundary the Son (b) receives in E
-(01) and produces in F (10). Neither relation has a middle anywhere
-(`SplitChain.neither`), yet their union gives b both roles (11),
-witnessed by c and a (`SplitChain.pooled`).
+With just a → b in E and b → c in F, the Son receives in E (01) and
+produces in F (10) at the full boundary. Neither relation has a middle
+anywhere (`SplitChain.neither`). Their union gives the Son both roles
+(11), witnessed by c and a (`SplitChain.pooled`).
 
 For any two immediate relations E and F on the same type X in `Set`,
 fix one boundary B and one point x. Each bit of the union is a
@@ -207,7 +204,7 @@ arrows can always be taken in F. No decision procedure is assumed.
 
 The [finite check](../../tests/test_theorem_relation_union.py) compares
 endpoint sets for all ordered pairs of the 16 relations on two points,
-all four boundaries and both queries, then checks the split chain on
+all four boundaries, and both queries, then checks the split chain on
 three points. Sets forget which input supplied a shared arrow. Neither
 calculation closes the arrows under inference. In the product comparison
 that follows, each arrow needs evidence in **both** coordinates. The
@@ -244,21 +241,21 @@ ever asks us to reconstruct anything, even on a diagonal.
 
 ## One edge tests both directions
 
-Take two copies of the chain a → b → c, with one vertex sort, one
-immediate binary arrow relation and no names in the signature. Of the
-nine pairs admit only (a,a), (b,b) and (c,c) into D. Each projection
-still contains all three vertices. Follow the edge (a,b) → (b,c)
-first from its tail and then back from its head.
+In two copies of the chain a → b → c, the signature has one vertex
+sort, one immediate binary arrow relation, and no names. Of the nine
+pairs, D admits only (a,a), (b,b), and (c,c). Each projection still
+contains all three vertices. The edge (a,b) → (b,c) lets us see
+what the projections lose in both directions.
 
 | Query | Separate witnesses | Only possible joint witness | In D? |
 | --- | --- | --- | --- |
 | Outgoing at (a,b) | b and c | (b,c) | No |
 | Incoming at (b,c) | a and b | (a,b) | No |
 
-The outgoing test needs the head to count and the incoming test
-needs the tail. Both lie off the diagonal. In `Diagonal`, `separateOut` and
-`separateIn` supply the individual witnesses, while `noOut` and `noIn`
-turn any proposed joint witness into a contradiction. These constructive
+The chain gives each coordinate just one successor at the tail and
+one predecessor at the head. In `Diagonal`, `separateOut` and `separateIn`
+supply these witnesses. Since neither forced pair lies on the diagonal,
+`noOut` and `noIn` rule out joint witnesses. These constructive
 proofs of impossibility supply no signed denial or historical grant.
 
 ## Which factor lacks an outgoing witness?
@@ -352,7 +349,7 @@ python3.12 -B -m unittest tests.test_law_fourfold tests.test_theorem_boundary_gr
 The [finite test](../../tests/test_law_fourfold.py) checks both directions
 at all nine points. For equality arrows it tries all 512 boundaries and
 expects precisely the missing pairs in L × R to obstruct reconstruction.
-For chain arrows it checks all rectangles, the diagonal and the boundary
+For chain arrows it checks all rectangles, the diagonal, and the boundary
 missing only (a,c). Python uses membership in
 finite sets for inhabitation and [product](../../casaubon/explore.py) for
 paired edges. Agda checks the proof independently. The correspondence
@@ -360,11 +357,11 @@ between these representations remains informal.
 
 ## When is a change of names harmless?
 
-When A and B both ask about “one will”, does B merely rename what
-A counts? The [original exchange](../../sources/07-wills/dialogue.txt)
-deliberately gives both readers the same council clauses so we can
-hear the effect of the reading alone. Starting with no grants or
-readings and dropping the other questions leaves these moves.
+In the [dialogue on Christ’s will](../../sources/07-wills/dialogue.txt),
+A and B share the clauses of Constantinople III so we can isolate
+the effect of their readings of “one will”. Does B merely rename
+what A counts? This shortened exchange omits the other questions
+and starts, like the original, without grants or readings.
 
 ```text
 use 681
@@ -377,50 +374,47 @@ B uses 2014
 B ? one will
 ```
 
-In both runs **AMBIGUOUS** asks what to count before any verdict
-is possible. A chooses natural faculties. The [local mapping](../../sources/07-wills/case.json)
-of 681, *Exposition*, natural volitions and action, supplies two.
-Since different exact counts on the same axis exclude one another,
-one natural will is **OPPOSED**.
+In both runs **AMBIGUOUS** asks A to specify what to count. A chooses
+natural faculties. In the [mapping for 681](../../sources/07-wills/case.json),
+the *Exposition* on natural volitions and action supplies two natural
+wills, excluding one (**OPPOSED**). B changes the axis of the count
+to *personal* wills. To repeat A’s argument on that axis, B would
+need a count of two or three personal wills. The mapping supplies neither.
 
-For B to make the same argument against one *personal* will, the
-council would have to supply a count of two or three personal wills.
-Neither count is available. What about the council’s one acting
-subject? That count would settle the question if we took unity of
-subject to imply one personal will.
-Without that extra inference neither sign follows in this fragment.
-B’s question is **OPEN**.
+Could B argue instead from the one acting subject in the passage
+following the five synods? That argument would work if unity of
+subject implied one personal will. The rules contain no such
+inference. With 681 alone, B’s question is **OPEN**.
 
-In the original exchange, `answer-66` in `Sessions.agda` rules out
-every derivation of either sign with only 681 available to B. Ruling
-out a proof of one personal will is only half the work here. If it
-amounted to a denial, B would already have the same verdict as A.
-Agda checks both halves of the proof against the grants and rules
-in the generated context. Whether the council’s words warrant those
-grants remains a question for the reader.
+For this turn in the original exchange, `answer-66` in `Sessions.agda`
+rules out every derivation of one personal will and, separately,
+every derivation of its denial. If the first proof of impossibility
+already counted as a denial, B would have A’s verdict. Agda checks
+both proofs against the grants and rules in the generated context.
+Whether the council’s words warrant those grants remains a question
+for the reader.
 
-B alone adds 2014, Cairo §8, p. 5. One personal will is now
-**SUPPORTED** by direct grant alongside two natural wills. The
-[source notes](../../sources/07-wills/README.md) link both documents.
-Only the local summaries and mappings were consulted.
+B alone adds 2014. The mapping of Cairo §8, p. 5, grants one personal
+will (**SUPPORTED**) alongside two natural wills. Only the
+[local summaries of the council and Cairo](../../sources/07-wills/README.md)
+and mappings were consulted.
 
 A’s denial and B’s affirmation can stand together because they answer
-different questions. To see what a mere change of names would preserve,
-we need to follow each argument through the change.
+different questions. A mere change of names would have to preserve
+A’s argument for the denial.
 
 ### What has to move with a term?
 
-[KnowledgeOrder.transport](../../agda/KnowledgeOrder.agda) shows how
-to keep a proof when we keep all its grants. The exchange argument in
-[Conversation](../../agda/Conversation.agda) uses two such lifts, one
-in each direction. Both leave the question and rules fixed.
+[KnowledgeOrder.transport](../../agda/KnowledgeOrder.agda) preserves a
+proof whenever we retain its grants. The
+[exchange argument in Conversation](../../agda/Conversation.agda)
+uses this result in both directions, keeping the question and rules fixed.
 
-[SignSymmetry](../../agda/SignSymmetry.agda) allows the vocabulary to
-change. The two presentations share sorts (kinds of terms), predicates
-and a finite list of argument sorts for each predicate. For instance,
-a count takes an axis and a number. Each presentation supplies its own
-terms of each sort, signed grants and ground rules with finite ordered
-lists of premises.
+[SignSymmetry](../../agda/SignSymmetry.agda) lets us rename the axis
+in A’s question. The two presentations share sorts (kinds of terms),
+predicates, and a finite ordered list of argument sorts for each
+predicate. Each supplies its own terms of each sort, signed grants,
+and ground rules with finite ordered lists of premises.
 
 A `Map` replaces terms within their sorts, keeping predicates and signs
 fixed. Every translated grant must be available, and each rule must
@@ -428,35 +422,37 @@ travel with all its premises and its conclusion. Thus `transport` can
 rebuild a finite proof from its leaves up, translating the grants and
 then each inference that uses them.
 
-If the translation also introduced a proof of the opposite claim,
-a supported answer could become BOTH. How can we exclude that risk?
-Suppose a return map meets the same requirements and undoes the first
-map on source terms. By induction over the arguments the round trip
-restores the original signed question. Now `reflect` brings any proof
-of the translated question back to the source. This one inverse law
-suffices here. An `Iso` requires both laws so either presentation can
-serve as source, without requiring equality of proof witnesses.
+Carrying A’s denial forward still leaves room for a new affirmation
+that would make the verdict BOTH. To exclude it, suppose a return
+map meets the same requirements and undoes the first map on source
+terms. By induction over the arguments, the round trip restores the
+original signed question. Thus `reflect` brings any proof of the
+translated question back to the source. This one inverse law suffices
+here. An `Iso` requires both laws so either presentation can serve as
+source, without requiring equality of proof witnesses.
 
-The same reasoning applies to the opposite sign. A signed denial
-travels forward like any derivation. To show that a derivation is
-impossible in the target, `preserveStatus` brings any proposed proof
-back by reflection and applies the source refutation, a function to
-the empty type. `reflectStatus` reverses the roles. All four verdicts
-therefore travel both ways without a decision procedure. `agrees`
-checks the clauses for supported, opposed, unsettled (OPEN) and both
-against [Councils.Status](../../agda/Councils.agda). The generic proof
-does not match every generated constructor to a rule in this presentation.
+For either sign, `preserveStatus` carries a derivation forward.
+Where the source rules out a derivation, it brings any proposed
+proof back by reflection and applies the source refutation, a
+function to the empty type. `reflectStatus` reverses the roles.
+All four verdicts therefore travel both ways without a decision
+procedure. `agrees` checks the clauses for supported, opposed,
+unsettled (OPEN), and both against [Councils.Status](../../agda/Councils.agda).
+The generic proof does not match every generated constructor to a
+rule in this presentation.
 
 ### What if the two axes become one?
 
 The hypothetical `Counts` example retains two natural wills and one
 personal will as grants. Its sole rule derives the denial of one
 natural will from two. In `exchange` the axis names trade places
-throughout, including in the rule. Numbers stay fixed. The translated
-question about one personal will remains OPPOSED. Swapping the grants alone
-would leave it OPEN because the rule would still concern natural wills.
+throughout, while the numbers stay fixed. Now the first grant gives
+two personal wills and the translated rule excludes one. A’s question
+has become a question about one personal will, yet the verdict remains
+OPPOSED. Swapping the grants alone would leave it OPEN because the
+rule would still concern natural wills.
 
-Now file both counts under natural. The two questions about one
+If we instead file both counts under natural, the two questions about one
 coincide (`coalesce`). The second grant affirms one and the rule
 denies it, giving BOTH (`merged`). We cannot carry that affirmation
 back to the original natural count (`failsReflection`), so arbitrary
@@ -465,7 +461,7 @@ In the dialogue B changes the question within a fixed vocabulary,
 and Cairo preserves the distinction that the merger erased.
 
 The [offline check](../../tests/test_foundations_rename.py) compares the
-swap on every subset of eight signed grants (two axes, two numbers and
+swap on every subset of eight signed grants (two axes, two numbers, and
 two signs), asking all eight questions each time. One rule application
 suffices because the only head is negative and the premise positive.
 This trial neither changes the registry nor checks the whole interpreter.

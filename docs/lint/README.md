@@ -4,14 +4,12 @@ If the honour paid to an image of Christ reaches Christ himself, can
 we also say of the image that it suffered in the flesh?
 
 In case 08, we choose an icon of Christ and read the Definition of
-Nicaea II (`787`) as permitting its veneration. From those two premises
-the rule `honour` lets us conclude on line 6 that the honour would
-reach the Word, the person the icon depicts.
+Nicaea II (`787`) as permitting its veneration. On line 6 the rule
+`honour` lets us conclude that the honour would reach the Word, the
+person the icon depicts.
 
-The next two questions put the image in the person’s place. Replay
-continues past both questions, yet neither yields a judgment for
-Agda to check. The linter helps us spot such gaps before we generate
-certificates.
+Replay continues, but the judgments for Agda skip from line 6 to
+line 9. The linter explains the gap.
 
 Run the linter from the repository root with Python 3.10 or newer.
 
@@ -27,28 +25,27 @@ no certificates. Omit filenames to read standard input through EOF.
 
 ## Reading the results
 
-The first command prints two warnings for case 08. On line 7, A asks
-whether the icon and the Word are the same person. The question
-requires two terms that name persons, and the first names an image.
-On line 8, A makes the same image the subject of suffering, prompting
-the second warning.
+The first command flags two questions in case 08. On line 7, A asks
+whether the icon and the Word are the same person. On line 8, A asks
+whether the icon suffered in the flesh. Both questions put an image where
+the [dialogue language](../dialogues/README.md) requires a person.
+The second warning identifies the subject of `suffered`.
 
 ```text
 sources/08-images/dialogue.txt:8: warning ILL-TYPED suffered argument 1 needs Person, got icon (Image).
 ```
 
-In the [dialogue language](../dialogues/README.md), the first argument
-of `suffered` must name a person. If you meant to ask whether Christ
-suffered, replace `icon` with `word` on line 8. We keep `icon` in
-case 08 to show where the substitution fails. Neither warning
+If you meant to ask whether Christ suffered, replace `icon` with `word`
+on line 8. We keep `icon` to show that the rule about honour does
+not let us attribute Christ’s suffering to his image. Neither warning
 amounts to a denial.
 
-On line 9, A returns to the question of honour and asks whether it
-reaches the Father. The image is the same as on line 6, but A has
-changed the proposed recipient. The Father, like the Word, is a
-person, so the linter gives no warning. The selected passages and
-rules establish neither the claim nor its denial. Replay therefore
-reports `OPEN`, a judgment Agda can check for this fragment.
+On line 9, A asks whether honour paid to the same icon reaches the
+Father. Only the proposed recipient has changed since line 6. The
+Father, like the Word, is a person, so the linter gives no warning.
+The selected passages and rules establish neither the claim nor its
+denial. Replay therefore reports `OPEN`, a judgment Agda can check
+for this fragment.
 
 | Code | Meaning |
 | --- | --- |
@@ -57,8 +54,8 @@ reports `OPEN`, a judgment Agda can check for this fragment.
 | `UNCLOSED` | The indicated `push` still needs a `pop` at the end of the input. |
 | `INPUT` | The input could not be read or decoded. The linter skips that input and continues with later files. |
 
-File replay stops at the first rejection. Lint continues, so an earlier
-error that left a speaker undeclared can explain a later rejection.
+File replay stops at the first rejection. Lint continues, so a rejected
+move that leaves a speaker undeclared may explain a later rejection.
 A type error in a pooled question also causes rejection. Blocked rules,
 opposed answers, and conflicts are valid results.
 
@@ -84,7 +81,7 @@ printf '  use 681 ξ  # trial\n\tA ? ONE   WILL\npop\n' | python3.12 -B -m casau
 In [case 07](../../sources/07-wills/dialogue.txt) the warning on line 3
 selects `A ? one will`. A hasn’t specified what to count. `--ranges`
 implies `--json` and adds two fields, preserving all existing fields,
-diagnostic order and exit status.
+diagnostic order, and exit status.
 
 ```json
 {
@@ -99,14 +96,14 @@ diagnostic order and exit status.
 Display the one-based `line`. Within `range`, lines and offsets start at
 zero and `end` is exclusive. Count UTF-16 units from the original line
 start using the [same line breaks as replay](#matching-replay). A tab,
-a Greek letter in the BMP and a combining mark each count as one unit,
+a Greek letter in the BMP, and a combining mark each count as one unit,
 a supplementary character as two.
 
-The selection drops indentation, trailing whitespace and comments from
+The selection drops indentation, trailing whitespace, and comments from
 the first `#` onward, preserving case and internal spacing. An unclosed
 frame selects its opening `push`, a binding its definition. The pipe
 above exits 1 and selects `use 681 ξ` at offsets [2, 11),
-`A ? ONE   WILL` at [1, 15) and `pop` at [0, 3). Lint reports only the
+`A ? ONE   WILL` at [1, 15), and `pop` at [0, 3). Lint reports only the
 first problem per turn.
 
 Python callers can use `check_input(path, ranges=True)` or
@@ -124,7 +121,7 @@ dispatch and the message for display.
 Both input failures have a null `range`. Only `invalid_utf8` adds
 `byte_range` with zero-based `start` and exclusive `end` in the original
 byte stream. It covers the first sequence rejected by the decoder.
-The message still counts bytes from one. The entire input is skipped.
+The message still counts bytes from one.
 
 ### What if Python cannot open the filename?
 
@@ -152,20 +149,20 @@ binary write. If the buffer accepts zero bytes or returns `None`,
 
 ### Why does a pool reject “one will”?
 
-In [case 07](../../sources/07-wills/dialogue.txt), A counts natural wills
-and B counts personal wills. Pooling combines their evidence but leaves
-each reading in place. To ask B’s question of the combined evidence,
-name the count explicitly as in `A&B ? count(personalwills,one)`.
+In [case 07](../../sources/07-wills/dialogue.txt), pooling evidence leaves
+A counting natural wills and B counting personal wills. To ask B’s
+question of the pool, line 16 specifies `A&B ? count(personalwills,one)`.
 
-In this example the two reports declare A and B without adding premises.
-The five questions all produce `REJECTED` and the command exits 1.
+The next example uses the phrase instead. Two reports declare A and B
+without adding premises. All five questions yield `REJECTED` and the
+command exits 1.
 
 ```sh
 printf 'A ~ fusion\nB ~ fusion\nA&B ? one will\nA&B ? one  will\nA&B ? one\twill\nA&B ? ! one will\nA&B ? !!one will\n' | python3.12 -B -m casaubon.lint --ranges
 ```
 
 The first four questions share the reason `pooled_phrase` because the
-linter lowercases the body, collapses whitespace and strips at most one
+linter lowercases the body, collapses whitespace, and strips at most one
 leading `!` and any space after it before looking up a phrase. The second
 denial marker in `!!one will` defeats that lookup, giving `syntax`.
 An undeclared speaker takes precedence (`invalid_pool`), and a formula
@@ -178,25 +175,24 @@ markers in `A&B ? !!one will` at [0, 16).
 
 ## Trace readings and commitments
 
-Use `--bindings` to trace an unexpected answer. First fix any rejected
-move or unclosed supposition. Either suppresses the binding history
-for that input alone. Warnings for `AMBIGUOUS`
-and `ILL-TYPED` contribute no bindings or uses.
+Why might a proof pass over a claim the speaker still holds?
+Use `--bindings` to trace readings and commitments.
 
 ```sh
 python3 -m casaubon.lint --bindings sources/02-hypostasis/dialogue.txt
 python3 -m casaubon.lint --bindings --json sources/10-premises/dialogue.txt
 ```
 
-In [case 02](../../sources/02-hypostasis/dialogue.txt) Lucian reads
+In [case 02](../../sources/02-hypostasis/dialogue.txt), Lucian reads
 “one hypostasis” as one essence on line 4 and asserts it on line 5.
-Line 12 switches the count to persons for question 13. The `pop` on
-line 14 restores the earlier reading for question 15. Lucian’s claim
-stays active throughout, yet the proofs on lines 8 and 15 cite document
-362 because it supplies the same claim and takes precedence.
+He counts persons instead on lines 12–13. The `pop` on line 14 restores
+the first reading for question 15. His assertion stays active throughout.
+Yet the proofs on lines 8 and 15 cite document 362, which supplies
+the same premise and takes precedence.
 
 Each `info BINDING` row points to the definition and leaves exit status
-unchanged even under `--strict`. JSON adds these fields.
+unchanged even under `--strict`. In JSON, look under `masked` on
+Lucian’s line 5 to find both references to 362.
 
 | Fields | Meaning |
 | --- | --- |
@@ -207,16 +203,21 @@ unchanged even under `--strict`. JSON adds these fields.
 | `utterances` | Other lines where a reading resolves a phrase for `+`, `-` or `~`. A later reading change leaves the signed commitment intact. |
 | `masked` | For each proof that takes the same signed premise from a document or an earlier speaker in the pool, the query `line` and selected `origin`. |
 
-In [case 10](../../sources/10-premises/dialogue.txt), B supposes on line 8
-that the child Mary bore is the Word. B alone lacks A’s premise about
-the birth, so the identity goes unused in question 9. In the pooled
-proofs on lines 11 and 13, it helps establish Mary’s title through
-two rules. The supposition ends on line 15.
+In [the dialogue about Mary’s title](../../sources/10-premises/dialogue.txt)
+(case 10), B supposes on line 8 that the child Mary bore is the Word.
+Why does `queries` list lines 11 and 13 but omit line 9? B alone
+lacks A’s premise about the birth. In the pooled proofs, the identity
+helps establish Mary’s title through two rules. The supposition ends
+on line 15.
 
 The trace follows one proof per sign. It cannot tell you whether another
 proof exists or whether deleting a line would change the verdict. The
-query list excludes rule checks, pre-commitment judgments and automatic
+query list excludes rule checks, pre-commitment judgments, and automatic
 clash reports.
+
+A rejected move or unclosed supposition suppresses the history for
+that input alone. `AMBIGUOUS` and `ILL-TYPED` warnings contribute no
+bindings or uses.
 
 In `casaubon.lint`, `lint(lines, label, bindings=True)` and
 `check_input(path, bindings=True)` return the same rows as JSON mode.

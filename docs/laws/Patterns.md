@@ -116,20 +116,18 @@ generation and procession alike.
 
 ## Check the fourth witness
 
-Now let the readers use different diagrams. Keep the fork a → b and
-a → c from the [reading of the Spirit clause](../patterns/README.md#from-a-clause-to-an-arrow).
-Compare it with a hypothetical chain a → b → c, matching like letters.
-Both diagrams supply an immediate predecessor of c. Can we name one
-that works in both?
+Can two readers agree that c has an immediate predecessor without
+agreeing on who it is? We compare the [fork drawn from the creed](../patterns/README.md#from-a-clause-to-an-arrow),
+a → b and a → c, with a hypothetical chain a → b → c, matching like
+letters. Only a points to c in the fork, and only b does in the chain.
 
-In the product the names a, b and c stand for (a,a), (b,b) and (c,c).
-Only a points to c in the fork and only b does in the chain. Pooling
-the arrows would give c two named predecessors. Comparing the diagrams
-requires **one pair** w = (a,b) to point to (c,c). That fourth vertex
-records who supplied each answer and adds no person to the
+Pooling the arrows would give c two named predecessors. In the
+product the names a, b, and c denote (a,a), (b,b), and (c,c).
+Only w = (a,b) points to (c,c). This fourth vertex records the
+two answers in order and adds no person to the
 [mapping of 381](../../sources/03-constantinople/case.json#L8-L18).
 
-The four-vertex core retains the three named pairs as α, β and γ,
+The four-vertex core retains the three named pairs as α, β, and γ,
 along with w. Its arrows are α → β and w → γ.
 [`Named.unnamed`](../../agda/Comparisons.agda) excludes every named
 predecessor of c. A map from a model to itself is an *endomorphism*.
@@ -268,9 +266,10 @@ This time Q has three named vertices and two more vertices x,y with
 the single fact E(x,y). Variables may map to named vertices. Each edge
 therefore determines exactly one assignment, since the names are fixed.
 
-Write A, B and C for (a,a), (b,b) and (c,c), with w = (a,b) as
-before. Expansion includes the two core edges unchanged. Reading
-across the table shows what compression does to each product assignment.
+Write A, B, and C for (a,a), (b,b), and (c,c), with w = (a,b) as
+before. Expansion includes the two core edges unchanged. To see
+which choices we can recover, compare the targets before and after
+compression at each source.
 
 | Product edge | Core edge |
 | --- | --- |
@@ -279,12 +278,11 @@ across the table shows what compression does to each product assignment.
 | w → C | w → C |
 | w → (b,c) | w → C |
 
-The last two rows agree even on the unusual source w. What disappears
-is the fork’s choice of recipient. Expanding w → C gives c on the
-fork side, though the last row chose b. In the first two rows the
-fold favours b instead. Each original pair of choices determines a
-unique product assignment up to pointwise agreement. The core retains
-a solution at each source without retaining both choices.
+At either source the chain’s answer survives. The fork’s answer
+can change in either direction. At A we recover b even if the fork
+supplied c, while at w we recover c even if it supplied b. Each pair
+of choices determines a unique product assignment up to pointwise
+agreement, but the core keeps only one solution per source.
 
 Run `python3.12 -B -m unittest tests.test_law_patterns` from the root.
 The tests check the declarations and example text and exhaust the edges
@@ -506,12 +504,12 @@ changed = refl
 
 ## Is the product of two cores a core?
 
-Return to the two readers of the [named fork](../patterns/README.md#from-a-clause-to-an-arrow).
-The local mapping of [381, Exposition of the 150, Son and Spirit](../../sources/03-constantinople/case.json#L8-L18)
-distinguishes generation from procession. For the comparison we again
-draw a → b and a → c with one kind of immediate arrow. Naming all
-three vertices forces every endomorphism of the fork to be the
-identity on vertices. Each reader thus starts with a core.
+Each reader’s [named fork](../patterns/README.md#from-a-clause-to-an-arrow)
+is already a core. We use one kind of immediate arrow for the two
+relations distinguished in the [mapping of 381, Exposition of the 150,
+Son and Spirit](../../sources/03-constantinople/case.json#L8-L18),
+generation (a → b) and procession (a → c). Even so, every endomorphism
+fixes all three vertices because each has a name.
 
 In the product of the fork with itself, its *square*, only diagonal
 pairs carry names. Repeating the first coordinate, (x,y) ↦ (x,x),
@@ -558,11 +556,10 @@ the same predicate.
 
 ### When can a retract recover whole assignments?
 
-In the last row of the fork and chain table, the fork supplies
-a → b and the chain supplies b → c. Together they give w → (b,c),
-where w = (a,b). The fold sends this arrow to w → (c,c), which
-still records the chain’s choice but now attributes a → c to the
-fork. Could another arrow in the smaller model restore both choices?
+Could a different solution in the smaller model recover both choices
+when the fold fails? In the last row of the fork and chain table,
+the fork’s a → b and the chain’s b → c give w → (b,c), where
+w = (a,b). The fold gives us w → (c,c), changing the fork’s answer.
 
 Let f and g fill the blanks of a pattern Q in A and B respectively.
 Their pairing (f,g) fills each blank x with (f(x),g(x)) in A ⊗ B.
@@ -657,18 +654,17 @@ It runs with `python3.12 -B -m unittest tests.test_theorem_diagonal`.
 
 ## Does it matter which two witnesses we compare first?
 
-Even a reversible map can change which reader gets credit for
-a choice. Put the hypothetical chain between two copies of the
-named fork. As [in the original comparison](../patterns/README.md#from-a-clause-to-an-arrow),
-we use one arrow E for generation and procession in `381`. The two
-copies let the readers choose different recipients for the same
-source. Keeping the predicates separate would change the question.
+A reversible change can still give the wrong reader credit for a
+choice. Suppose we put the hypothetical chain between two copies
+of the [named fork drawn from `381`](../patterns/README.md#from-a-clause-to-an-arrow).
+As before, one arrow E covers generation and procession. Keeping
+the predicates separate would change which choices we could pair.
 
-From the named triple a, one edge ends at ((b,b),c). The first fork
-reports b and the last reports c. Grouping the chain with the last
-fork first gives (b,(b,c)). Why insist on that order? Exchanging
-the forks gives (c,(b,b)), preserves every name and edge and can
-be undone. Yet it credits the first reader with the last one’s choice.
+From the named triple a, one edge ends at ((b,b),c). The first
+reader chose b and the last chose c. Grouping the chain with the
+last fork first gives (b,(b,c)). Exchanging the forks as well gives
+(c,(b,b)). Both changes preserve every name and edge, and both can
+be undone. Only the first keeps each reader’s choice in its place.
 
 [`AssociateProduct`](../../agda/Patterns.agda) keeps the observations
 in order. For any three models A, B, C of one signature, write
@@ -679,14 +675,12 @@ L = (A ⊗ B) ⊗ C and R = A ⊗ (B ⊗ C).
 | `forward` from L to R | ((x,y),z) ↦ (x,(y,z)) | `back-forward` returns every input in L |
 | `backward` from R to L | (x,(y,z)) ↦ ((x,y),z) | `forward-back` returns every input in R |
 
-Follow the middle answer y across the table. It occupies the second
-place in the first pair in L and the first place in the second
-pair in R. Either way the chain supplied it. The laws
-`observe-A`, `observe-B` and `observe-C` establish that agreement
-for all three positions in both directions. Pairing the projections
-regroups each name’s three interpretations and each fact’s three
-pieces of evidence, leaving every argument at its original port
-and sort.
+The chain’s answer y changes places within a pair, yet we can still
+attribute it to the middle witness. The laws `observe-A`, `observe-B`,
+and `observe-C` establish this for all three positions in both
+directions. Pairing the projections regroups each name’s three
+interpretations and each fact’s three pieces of evidence, leaving
+every argument at its original port and sort.
 
 Thus changing brackets recovers all three assignments from any
 pattern Q pointwise, without finiteness or a core certificate.
@@ -749,51 +743,44 @@ The [finite check](../../tests/test_theorem_swap_product.py) covers
 all nine vertices and four edges of this square. It runs with
 `python3.12 -B -m unittest tests.test_theorem_swap_product`.
 The exchange works just as well with all three names in place.
-The freedom to merge the two recipients depends on what we leave
-out of the signature.
+Merging the two recipients would then be impossible.
 
 ## Do two recipient variables require two recipients?
 
-In the [381 column, Spirit clause](../../sources/catalog.json#L79-L94),
-the catalog gloss names the Father as the source of procession.
-The Son appears alongside him in worship. Reading “from the Father”
-as exclusive would add `soleorigin(spirit,father)`. Neither that
-claim nor its denial follows in the selected fragment of `381`,
-so the question remains `OPEN`.
+With only the source a named, we can put both readers’ choices
+into a single [assignment](#which-assignments-survive-a-round-trip)
+and ask whether the recipients must differ.
+In the [fork](../patterns/README.md#from-a-clause-to-an-arrow) we draw
+one kind of arrow E from source to recipient. The [local mapping of
+the Exposition of the 150, Son and Spirit clauses](../../sources/03-constantinople/case.json#L8-L18)
+puts the recipient first and grants `begotten(word,father)` and
+`proceeds(spirit,father)` separately. Keeping those predicates would
+prevent a map from sending procession to generation. Naming b and c
+would fix both under every endomorphism.
 
-The [Exposition of the 150, Son and Spirit clauses](../../sources/03-constantinople/case.json#L8-L18)
-supplies two direct grants, `begotten(word,father)` and
-`proceeds(spirit,father)`. We use the local gloss and mapping.
+Naming only the Father in the diagram says nothing about whether
+he alone is the source of procession. In the [381 column, Spirit clause](../../sources/catalog.json#L79-L94),
+the local gloss names the Father as source and the Son alongside him
+in worship. Reading “from the Father” as exclusive would add
+`soleorigin(spirit,father)`. Neither that claim nor its denial follows
+in the selected fragment of `381`, so the question remains `OPEN`.
 The [catalog edition](https://www.fourthcentury.com/nicaea-325-constantinople-381-creed-greek/)
 and [case reference](https://www.papalencyclicals.net/councils/ecum02.htm)
 identify the sources and were not consulted.
 
-As in [the fork](../patterns/README.md#from-a-clause-to-an-arrow),
-reverse the arguments and draw one kind of arrow E from source to
-recipient. This time fix only the source a. The letters b and c
-label vertices that a map may move. Keeping both as names would
-fix them under every endomorphism. Keeping the predicates separate
-would also prevent a map from sending the procession arrow to the
-generation arrow.
-
-In the [map argument above](#which-assignments-survive-a-round-trip)
-one assignment fills every blank of a pattern Q. Now put the two
-readers’ choices into a single question. Can we fill both recipient
-places while using the same source? [`SourceFork.fork`](../../agda/Patterns.agda)
-writes this as
+In [`SourceFork.fork`](../../agda/Patterns.agda) both arrows must
+start at the named source, so x occupies the first place in each.
 
 ```text
 ∃ x y z. x = source ∧ E(x,y) ∧ E(x,z)
 ```
 
 The symbol ∃ asks for values that meet all the conditions joined
-by ∧. The repeated x requires one source for both arrows. Giving
-their targets different letters still lets us choose the same
-value twice.
-
-The fork has edges (a,b) and (a,c). Project it onto a single edge
-by sending a to root and both b and c to leaf. Inclusion takes root
-back to a and leaf to b. Each entry below lists x, y and z in order.
+by ∧. The letters y and z leave us free to choose the same recipient
+twice. To see when that choice becomes unavoidable, we project the
+fork with edges (a,b) and (a,c) onto a single edge. Projection sends
+a to root and both b and c to leaf. Inclusion takes root back to a
+and leaf to b. The table lists x, y, and z in order.
 
 | Additional condition | Assignments on the fork | Assignments on the edge |
 | --- | --- | --- |
@@ -801,32 +788,28 @@ back to a and leaf to b. Each entry below lists x, y and z in order.
 | y = z | (a,b,b), (a,c,c) | (root,leaf,leaf) |
 | y ≠ z | (a,b,c), (a,c,b) | none |
 
-The first two rows give the same answer on the edge. Even without
-asking for equality we get it, since both arrows must end at leaf.
-For instance, `original` chooses (a,b,c). Its projection `compressed`
-satisfies the extra equality in `merged`. Including it gives (a,b,b),
-so the original z is lost (`lost`).
+The assignment `original` chooses (a,b,c). Its projection `compressed`
+even satisfies y = z (`merged`), since both arrows must end at leaf.
+Including it gives (a,b,b), so the original z is lost (`lost`).
 
-Only the last row insists on two different recipients. The proof
-`distinct` shows that the original choices qualify. On the edge
-every proposed pair would have to differ even though both entries
-equal leaf (`no-distinct`). This constructive refutation supplies
-no signed denial in a dialogue.
+Insisting on y ≠ z changes the answer to the question of existence.
+The original choices qualify (`distinct`), but on the edge we would
+need leaf to differ from itself (`no-distinct`). This constructive
+refutation supplies no signed denial in a dialogue.
 
 ### Can the answers restore the order of the recipients?
 
-If the editor tells us the recipients differed, the last row leaves
-(a,b,c) and (a,c,b). Asking whether y and z coincide cannot tell us
-their order. Asking for y settles it, provided the editor recorded
-the answer **before** projection. Afterwards we hear leaf either way.
+If the editor tells us the recipients differed, only (a,b,c) and
+(a,c,b) remain. Knowing y would settle their order, provided the
+editor recorded it **before** projection. Afterwards we hear leaf
+either way.
 
-In [`Recovery.MixedRecipients`](../../agda/Recovery.agda) each possible
-original choice of y and z is called an *origin*, with x fixed at a.
-The cases `ordered` and `merged` read y directly and through
-`SourceFork.down` respectively. An editor can record the labels b
-and c without requiring maps to fix them. Adding them as constants
-would invalidate the fold, as would retaining the distinction
-between generation and procession made in the two grants of `381`.
+In [`Recovery.MixedRecipients`](../../agda/Recovery.agda) each choice
+of y and z with x fixed at a is an *origin*. For the two origins above,
+`ordered` recovers the pair by reading y directly. If we can read y
+only through `SourceFork.down`, `merged` rules out recovery at any
+finite depth. An editor can record b or c without requiring maps to
+fix either label or distinguish the two predicates of `381`.
 
 How much must an editor record when all four assignments are possible?
 An editor might record y, record z, or say whether they coincide.
@@ -934,7 +917,7 @@ budget. This argument assumes faithful answers throughout.
 
 `AdaptiveFork` checks all three answers for each assignment, the two
 depths for full recovery and both partial requirements in Agda.
-The [independent finite check](../../tests/test_theorem_separating_questions.py)
+The [independent check of adaptive questions](../../tests/test_theorem_separating_questions.py)
 compares the decision with direct evaluation of every tree through
 depth two for all 64 selections of pairs, before and after projection.
 It runs with `python3.12 -B -m unittest tests.test_theorem_separating_questions`.
@@ -1057,14 +1040,13 @@ tests every subset, including the empty set, under each policy.
 | I, B, H | 8 | 3 | {I, H} or {B, H} |
 | I, B | 4 | 0 | None |
 
-The first two policies both reveal the convention in one question.
-They differ in what that question costs. G occurs in both inferred
-supports, so withdrawing it alone suffices. Once G is protected,
-the editor must withhold H and also interrupt the identification
-route by removing I or B. Protecting H as well preserves {G, H} even
-if the editor withdraws everything permitted. Whenever the accounts
-do separate, the first becomes OPEN in this fragment and the second
-remains SUPPORTED. Neither supplies a denial of the title.
+Why can one question cost either one grant or two? Withdrawing G
+breaks both inferred proofs at once. If G is protected, we must
+withdraw H and also interrupt the identification route by removing
+I or B. Protecting H as well leaves {G, H} intact even if we withdraw
+everything permitted. Whenever the accounts separate, the first
+becomes OPEN in this fragment and the second remains SUPPORTED.
+Neither supplies a denial of the title.
 
 The same argument applies when a denial makes the difference.
 For instance, SUPPORTED and BOTH agree on the affirmation and differ
@@ -1363,10 +1345,11 @@ with need added. On the three mapped values each search tries all
 with the composite. In each comparison adding both signs to the
 vocabulary leaves one forward map and eliminates the reverse map.
 
-The [independent check](../../tests/test_theorem_separating_questions.py)
-covers all eight selections of the three questions and all 24 candidate
-orders for each separating selection. For every other selection it tries
-every decoder on the reachable records. It runs with
+The [check for ordered recipients](../../tests/test_theorem_separating_questions.py)
+covers all eight selections from y, z, and whether y = z. It tries
+all 24 candidate orders for each separating selection and every
+decoder on the reachable records for each remaining selection.
+It runs with
 `python3.12 -B -m unittest tests.test_theorem_separating_questions`.
 
 The [successive reductions test](../../tests/test_theorem_retract_compose.py)

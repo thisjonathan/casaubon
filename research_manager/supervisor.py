@@ -157,7 +157,8 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
             a["ordinal"] - 1,
         )
     guide = (PACKAGE / "guidance.md").read_text()
-    if prose.profile(t, parse(t["scope"])):
+    editorial_pass = prose.profile(t, parse(t["scope"]))
+    if editorial_pass:
         # The same exception is visible to both writer and independent critic.
         info["objective"] += (
             "\nFor this dedicated editorial pass, the single-paper scope and editing criteria "
@@ -166,6 +167,12 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
             "Do not write tests or request more paths. Evaluate the writing as well as accuracy."
         )
         info["implementation_followup_paths"] = []
+        if purpose == "work":
+            info["objective"] += (
+                " In your summary identify a passage by its wording. Explain what a reader "
+                "already knew there, which connection was missing, and how the revision "
+                "supplies it. Keep the editorial assessment out of the article."
+            )
     if purpose == "replan":
         from . import replan
 
@@ -179,7 +186,17 @@ def prompt(s, a, t, c, scratch, followup_paths=(), session=None):
     if session:
         info["browser_results"] = str(session.output)
         guide += "\n" + browser.GUIDE
-    return guide + "\n" + encode(info)
+    brief = guide + "\n" + encode(info)
+    if editorial_pass and purpose == "critic":
+        # Save the exact brief for the audit. The critic gets a disposable copy
+        # after seeing only the page assignment in the initial prompt.
+        name = "editorial-review.txt"
+        atomic(s.folder(a["id"]) / name, brief)
+        atomic(scratch / name, brief)
+        initial = {key: info[key] for key in ("role", "oid", "scratch_dir", "allowed_edits", "deadline")}
+        initial.update(inputs=parse(t["scope"]), review_file=name)
+        return prose.FIRST_READING + "\n" + encode(initial)
+    return brief
 
 
 def author(s, t):

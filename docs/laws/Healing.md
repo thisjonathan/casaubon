@@ -1,31 +1,32 @@
 # What can a denial of healing tell us?
 
 Gregory’s [Letter 101](../../sources/12-gregory/README.md) says that
-whatever the Word, God’s Son, did not assume remains unhealed. If the
-Word took no human mind when he became human, what becomes of the
-reader’s hope that the human intellect is healed?
+whatever the Word, God’s Son, did not assume remains unhealed.
+For a reader who hopes that the human intellect is healed, much
+depends on whether the maxim applies to this faculty. If it does,
+then denying that the Word took a human mind when he became human
+gives the reader grounds to deny that the intellect is healed.
 
-Suppose an account of a debate tells us only that the reader had
-grounds both to affirm and to deny the healing of the intellect.
-Could we conclude that someone had raised the objection about
-the mind? A direct challenge to the reader’s hope would explain
-the clash just as well.
+Suppose an account of a debate records grounds both for affirming
+and for denying that the intellect is healed. Can we tell whether
+anyone raised the objection about the mind? A direct challenge to
+the reader’s hope would explain the clash just as well.
 
-In Casaubon’s dialogue we can trace the affirmation back to the
-reader’s own premise. To trace the denial we need to distinguish
-what the reader granted from what followed by Gregory’s maxim.
-We can sometimes make that distinction even when two speakers
-divide the argument between them. We then ask how much further
-the reader’s hope takes us if denying a claim means refuting it.
+In Casaubon’s dialogue we can trace the affirmation to the reader.
+To recover the objection we need to know more about the denial.
+Even when two speakers divide the argument between them, their
+separate replies can sometimes rule out a direct denial. We then ask
+what the reader’s hope can establish if denying a claim means
+refuting it.
 
 ## Two ways to get the same clash
 
 The reader grants the maxim for the intellect (`requires(intellect)`)
 and affirms its healing. A `+` records an affirmation and a `-` a
-denial. Between `push` and `pop` the reader temporarily admits
-the objection about the mind. Once `pop` restores the two
-starting grants, the reader tries denying healing directly. Each time,
-`?` asks what follows about healing and then about the mind.
+denial. Between `push` and `pop` the reader admits the objection
+about the mind. Once `pop` restores the two starting grants, the
+reader denies healing directly. We ask the same questions (`?`)
+in both trials.
 
 ```text
 Reader + requires(intellect)
@@ -46,16 +47,14 @@ Reader ? mind(word)
 | `!mind(word)` | BOTH | OPPOSED | `healing` applied to the maxim and objection |
 | `!healed(intellect)` | BOTH | OPEN | Local grant |
 
-In the first **BOTH** row the reader denies that the Word took a
-human mind. Applying the maxim to the very faculty the Word is
-supposed to have left out gives the reader a reason to deny its
-healing. In the second **BOTH** row the reader grants that conclusion
-directly. The mind question stays **OPEN** because the reader’s
-premises and the rules now warrant neither answer.
+If only the replies survive, we can still distinguish the two
+**BOTH** rows by asking about the mind. In the trial with a direct
+denial of healing, that question stays **OPEN** because the premises
+and rules warrant neither answer.
 
-The timing matters when we read the exchange. Since the reader
-already affirms healing, Casaubon marks the direct denial **OPPOSED**
-before admitting it. **BOTH** records the evidence afterwards.
+The direct denial itself appears as **OPPOSED** just before the
+reader commits to it. At that point the reader already affirms
+healing. **BOTH** records the evidence after the commitment.
 
 To replay these hypothetical trials, start `python3.12 -B dialogue.py`
 from the repository root with no books, commitments, or readings.
@@ -67,10 +66,8 @@ the mind question before `pop`.
 
 Even pooling all 22 books without local grants leaves healing
 **OPEN** in the [Python check](../../tests/test_theorem_positive_healing.py).
-The editor credits the wider letter with the affirmation that the
-Word assumed a human mind and applies the maxim to the intellect.
-Inferring healing from those grants would treat a necessary
-condition as sufficient.
+Inferring healing from the maxim and the Word’s assumption of a
+human mind would treat a necessary condition as sufficient.
 
 The [general account of a single sufficient grant](../../agda/GrantSupports.agda#L642-L655)
 asks when one grant suffices on its own and occurs in every successful
@@ -97,13 +94,11 @@ clash, `Reports.conflict`.
 
 ## The exact extra premise
 
-Suppose we still have the reader’s premises but have lost the
-argument for denying healing. Can we at least establish that the
-objection about the mind was available to the reader? If the reader
-used the [healing rule](../../agda/Councils.agda#L317-L319), the
-objection was one of its two premises. If the reader simply granted
-the denial of healing, we need independent grounds for the objection
-in the same context.
+If the record preserves the premises but omits the argument for
+denying healing, can we still recover the objection about the mind?
+The [healing rule](../../agda/Councils.agda#L317-L319) requires it.
+Only a direct denial of healing calls for independent grounds for
+the objection in the same context.
 
 Fix any grant predicate Γ in [Healing.Inversion](../../agda/Healing.agda).
 It specifies which books and local premises we admit. Write N for
@@ -144,12 +139,10 @@ the reader used.**
 
 ## Who supplies the objection when neither speaker denies healing?
 
-When two speakers pool their premises, their separate answers can
-sometimes rule out a direct denial of healing. Anyone who granted
-that denial could already establish it alone. In a fresh session
-without books, grants, or readings, A takes the reader’s premises
-from lines 3–4 of case 12, and B raises the hypothetical objection
-from line 8.
+We can learn more if the denial first appears when we pool two
+speakers’ premises. In a fresh session without books, grants, or
+readings, A takes the reader’s premises from lines 3–4 of case 12,
+and B raises the hypothetical objection from line 8.
 
 ```text
 A + requires(intellect)
@@ -193,23 +186,27 @@ python3.12 -B -m unittest tests.test_theorem_joint_clash
 
 ## Where the reading matters
 
-[Gregory101, Letter 101](../../sources/catalog.json#L191-L205), “Maxim
-following the objection about a mindless human”, transcribes
-“Τὸ γὰρ ἀπρόσληπτον, ἀθεράπευτον”. The local gloss is “For what is
-unassumed is unhealed.” The catalog specializes this to `requires(intellect)`.
-The [wider mapping](../../sources/12-gregory/case.json#L8-L11), “Ep. CI,
-against a Christ without a human mind”, also grants `mind(word)` directly.
-The quoted words do not mention the mind. Neither denial figures
-among the grants for the passage. The linked
-[edition](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml)
-and [letter](https://www.newadvent.org/fathers/3103a.htm) were unconsulted.
+In the trial without the reader’s hope, replacing A’s lone maxim
+with `A uses Gregory101` leaves healing **OPPOSED** in the pool.
+Yet A now affirms that the Word took a human mind, the very claim
+B denies.
 
-Unlike the objection, the maxim need not be local. Replacing A’s lone
-maxim in the reduced trial with `A uses Gregory101` still gives **OPPOSED**
-in the pool. A now affirms that the Word took a human mind, but
-B’s denial remains available to the rule. A reading that applies
-the maxim only to humanity as a whole would withhold the premise about
-the intellect and leave this inference without its warrant.
+The [catalog entry for Gregory101, Letter 101](../../sources/catalog.json#L191-L205),
+“Maxim following the objection about a mindless human”, gives
+“Τὸ γὰρ ἀπρόσληπτον, ἀθεράπευτον”. The local gloss is “For what is
+unassumed is unhealed.” The words do not name the mind. The editor
+applies the maxim to the intellect (`requires(intellect)`). The
+[mapping of the wider passage](../../sources/12-gregory/case.json#L8-L11),
+“Ep. CI, against a Christ without a human mind”, also grants
+`mind(word)` directly and supplies neither denial. The linked
+[Early Church Texts edition](https://earlychurchtexts.com/main/gregoryofnaz/apollinarianism_critique_01.shtml)
+and [letter at New Advent](https://www.newadvent.org/fathers/3103a.htm) were unconsulted.
+
+A’s affirmation leaves B’s objection available to the rule. If A
+instead takes the maxim to concern humanity only as a whole, A can
+still affirm that the Word took a human mind. Without the application
+to the intellect, however, B’s objection no longer warrants denying
+its healing.
 
 Could the reader’s hope in turn establish assumption? On a constructive
 reading, A now means that the Word assumed a human intellect and H

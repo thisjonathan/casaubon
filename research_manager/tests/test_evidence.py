@@ -32,7 +32,16 @@ else:
     prompt=sys.stdin.read()
     context=json.loads(prompt.splitlines()[-1])
     scratch=Path(context['scratch_dir'])
-    assert scratch.parent.parent==Path.cwd().parent.parent and not list(scratch.iterdir())
+    assert scratch.parent.parent==Path.cwd().parent.parent
+    if 'review_file' in context:
+        assert purpose=='critic' and context['allowed_edits']==[]
+        review=scratch/context['review_file']
+        assert list(scratch.iterdir())==[review]
+        assert (Path.cwd()/context['inputs'][0]).is_file()
+        context=json.loads(review.read_text().splitlines()[-1])
+        assert context['role']=='critic' and context['allowed_edits']==[]
+    else:
+        assert not list(scratch.iterdir())
     assert 'shell_environment_policy.set.TMPDIR='+json.dumps(str(scratch),ensure_ascii=False) in sys.argv
     (scratch/'Session.agda').write_text('module Session where')
     (scratch/'Session.agdai').write_bytes(b'cache')

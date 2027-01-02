@@ -29,8 +29,9 @@ The bishops quote that claim to condemn it. Case 01 records
 `!` in `!priorabsence(word)` for
 [`325`, Closing anathemas §2](../sources/01-nicaea/case.json#L14-L16).
 
-Even the name at the head of a work can mislead us. Both *De decretis*
-headers name Athanasius and give chapters 41 and 42, yet the sender
+To identify the speaker in a letter we sometimes have to read
+past the heading. Both *De decretis* headers name Athanasius
+and give chapters 41 and 42, yet the sender
 who addresses [the church at Nicomedia](history/nicomedia.md) in
 [Greek 1.1](../sources/_texts/first1k/tlg2035.tlg003.1st1K-grc1.xml#L115-L121)
 and [Latin 1.1](../sources/_texts/first1k/tlg2035.tlg003.1st1K-lat1.xml#L112-L118)
@@ -69,7 +70,7 @@ Son has by nature.
 
 At [Alexandria in 362](studies/02-hypostasis.md) the speakers
 themselves distinguish two senses of *hypostasis*. Those who say
-one mean what Father, Son and Spirit share, the divine essence.
+one mean what Father, Son, and Spirit share, the divine essence.
 Those who say three count the persons themselves, or personal
 subsistences. Accepting the other party’s explanation need not mean
 adopting its vocabulary.
@@ -84,15 +85,12 @@ to supply the noun *persons*?
 | Three essences | `count(essences,three)` | OPPOSED | OPPOSED |
 | Three personal subsistences | `count(hypostases,three)` | OPEN | SUPPORTED |
 
-Both passages as read here give one essence. Since Casaubon treats
-these counts as exact, one essence rules out three essences
-without telling us how many persons share it. At Alexandria the
-speakers supply that second count. For Tertullian the count of
-three persons remains OPEN. Here and throughout,
-OPEN means that the selected passages and rules warrant neither
-the claim nor its denial. Taking *tres* itself to count personal
-subsistences would turn OPEN into SUPPORTED. Tertullian’s views
-beyond the excerpt remain a separate question.
+We take both passages to affirm one essence. An exact count of
+one rules out three essences without telling us how many persons
+share it. OPEN in Tertullian’s column means that the selected
+passage and rules warrant neither the claim nor its denial. Taking *tres*
+itself to count personal subsistences would turn OPEN into SUPPORTED.
+Tertullian’s views beyond the excerpt remain a separate question.
 
 ```sh
 python3 -m casaubon.readings 'three hypostases' Tert25 362
@@ -160,7 +158,7 @@ python3.12 -B -m casaubon run 03
 
 The [local editions](../sources/_texts/first1k/README.md#editions-and-reuse)
 follow Loeschke and Heinemann (1918) for the Greek and Latin
-*De decretis*, Bright (1884) for Athanasius and Mason (1899) for
+*De decretis*, Bright (1884) for Athanasius, and Mason (1899) for
 Gregory. The two short oration excerpts are unchanged from Open
 Greek and Latin’s [First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek/tree/7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888/data)
 ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
@@ -213,31 +211,28 @@ the council’s rejection of fusion helps us make the case for union
 without fusion or division. If the phrase means fusion itself,
 the very same rejection defeats it.
 
-It is one thing to distinguish the two natures in a confession
-of faith. How would we recognise both in a single gesture?
+How would we recognise both natures in a single gesture?
 
 ## What happened to Cyril’s argument about the Eucharist?
 
-Christ takes a dead girl by the hand and commands her to rise.
+In his *Commentary on John* (book IV, on John 6:53), Cyril recalls
+how Christ took a dead girl by the hand and commanded her to rise.
+The English translation excerpted here (pp. 418–419) reads
 “He shews that there was one kindred operation through both.”
-So reads the English translation of Cyril’s *Commentary on John*
-excerpted in the local collection (book IV, on John 6:53,
-pp. 418–419).
-For his argument about the Eucharist, much depends on *both*.
-If the command alone raised the girl, what could her recovery
-tell us about the flesh the communicant receives? If even a touch
-of Christ’s hand gives life, what might one expect from receiving
-his body?
+By saying *both*, Cyril gives the touch a share in restoring life.
+The girl’s recovery can thus illustrate the power of the very
+flesh that communicants receive in the Eucharist.
 
-Seventh-century readers had a different reason to scrutinise
-the wording. Could Leo’s words
-[authorize a formula of faith](history/reception.md) that counted
-two activities when the passage itself never said “two”? Cyril
-does give a number. While *both* refers to command and touch,
-*one* qualifies the operation, or activity, at work through them.
+Seventh-century readers had reason to ask what *one* counted.
+Cyrus of Phasis reports that he found two activities in Leo’s
+letter to Flavian. Could [Leo’s wording authorize a formula of
+faith](history/reception.md) that said “two” when the clause we
+have in English does not?
+In Cyril’s sentence the number is explicit. *One* qualifies the
+operation, or activity, at work through command and touch.
 
-[Command and touch](history/command-and-touch.md) traces the use
-of Cyril’s words in four works attributed to Maximus the Confessor.
+[Did Maximus the Confessor change his reading of Cyril?](history/command-and-touch.md)
+The dispute turns on four works attributed to him.
 On Hans van Loon’s account, Maximus at first took Cyril to
 include the human act of reaching for the girl along with
 the divine activity of giving life. Later he understood Cyril to
@@ -308,34 +303,30 @@ turned on whom Mary bore. The selected reply attributed
 to Nestorius accepts *Christotokos* but leaves *Theotokos* open.
 It lacks the premise that Mary bore the Word in his humanity.
 
-When the bishops at Constantinople III say that Christ’s human
-will follows his divine will, can we take that agreement to mean
-“one will”? To see what the [Cairo statement of 2014](studies/07-wills.md)
-adds, we can try both senses of the phrase against each document
-on its own.
+What premise does the [Cairo statement of 2014](studies/07-wills.md)
+add to the discussion of Christ’s will? Constantinople III says
+that his human will follows his divine will. To see whether that
+agreement amounts to “one will”, we try each sense of the phrase
+against each document separately.
 
 | Reading of “one will” | Claim | Constantinople III (`681`) | Cairo (`2014`) |
 | --- | --- | --- | --- |
 | Natural faculty | `count(naturalwills,one)` | OPPOSED | OPPOSED |
 | Will of the acting subject | `count(personalwills,one)` | OPEN | SUPPORTED |
 
-Both witnesses exclude one natural will because each counts two,
-one for each nature. In the council’s column that objection falls
-away as soon as we ask about the will of the acting subject.
-The selected clauses tell us that one person acts, yet leave
-the number of personal wills open. Cairo §8 supplies that count
-directly, attributing one personal will to the person who acts.
+Both documents count two natural wills, one for each nature.
+Cairo §8 goes further by attributing one personal will to the
+acting subject. The selected council clauses tell us that one
+person acts, yet leave the number of personal wills open.
 
 ```sh
 python3 -m casaubon.readings 'one will' 681 2014
 ```
 
-In both tables only the later witness supplies the count in the
-second row. At Alexandria the parties themselves explain how one
-and three can stand together. Cairo reconciles one and two within
-its own account of Christ’s will. Reading that reconciliation back
-into Constantinople III would give the council a premise we owe
-to Cairo.
+At Alexandria the parties themselves explained how one and three
+could stand together. If we credited Constantinople III with
+reconciling one will and two, we would be giving the council
+a premise we owe to Cairo.
 
 ## Two experiments outside the chronology
 
