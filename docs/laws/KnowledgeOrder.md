@@ -2,8 +2,8 @@
 
 At the close of his second letter to Nestorius, Cyril of Alexandria
 denies that the Word’s divinity took its beginning from Mary. How,
-then, can he call her *Theotokos*, Mother of God? On the reading we
-follow here, the title depends on whom she bore. Cyril attributes
+then, can he call her *Theotokos*, Mother of God? Our reading of the
+wider letter turns on whom she bore. Cyril attributes
 a human birth to Mary’s child, identifies the child with the Word,
 the Son of God, and affirms that the Word is God. He can therefore
 call Mary the mother of God without making her the source of divinity.
@@ -86,10 +86,10 @@ In `Example.transport-title` Agda checks by reduction that carrying
 this proof forward gives exactly the proof we would build by using
 the retained book grant at all three leaves.
 
-In this hypothetical exchange, `use` makes Cyril’s letter available,
-`?` asks about the title, and `-` commits A to its denial. The session
-starts empty in `python3.12 -B dialogue.py` at the repository root.
-The formulas are explicit, so no phrase readings are needed.
+In this hypothetical exchange, A asks about the title (`?`) before
+and after committing to its denial (`-`).
+To try it, start `python3.12 -B dialogue.py` at the repository root
+with no grants or readings. The first move (`use`) supplies Cyril’s letter.
 
 ```text
 use 431
@@ -103,8 +103,7 @@ answer is **SUPPORTED** because neither the mapped letter nor any
 rule supplies a denial. The intervening **OPPOSED** answers a
 different question. The dialogue evaluates A’s proposed *denial*
 **before** adding it, when Cyril’s argument already counts against
-it. Once A commits,
-both the clash and the repeated question give **BOTH**.
+it. Once A commits, both the clash and the repeated question give **BOTH**.
 
 Could we cite Nestorius for A’s objection? In the
 [reply](../../sources/04-ephesus/README.md) as mapped under `Nestorius`,
@@ -389,8 +388,8 @@ models. Neither hypothetical reading changes the registry.
 
 ### Why allow a model to contain both signs?
 
-In a fresh `python3.12 -B dialogue.py` session with no grants or readings,
-A adds a hypothetical objection to the human event.
+Starting without grants or readings, A accepts Leo’s letter and
+then, for argument’s sake, denies that the Word suffered in his humanity.
 
 ```text
 use Leo28
@@ -436,17 +435,15 @@ In a disposable copy of the [Agda directory](../../agda/README.md),
 
 ## When does a verdict certificate exist?
 
-We have been comparing verdicts on the assumption that we can certify
-them. Leo’s contrast shows why this takes two decisions. The
+To certify **OPEN** on divine suffering we had to exclude proofs of
+both signs. Could Leo’s contrast itself supply a denial? The
 [local notes on `Leo28`](../../sources/04-ephesus/README.md#god-suffered)
 read [Letter 28 to Flavian, V, opening paragraph](https://www.newadvent.org/fathers/3604028.htm)
 as locating the crucifixion in the human nature. The
 [mapping](../../sources/04-ephesus/case.json) grants only
 `crucified(word,human)`, yielding human suffering by `cross`.
-Does the contrast also exclude divine suffering? A tries that stronger
-reading as a local denial in a fresh `python3.12 -B dialogue.py`
-session without commitments or readings. The linked edition was not
-consulted.
+The linked edition was not consulted. Starting without commitments
+or readings, A tries the stronger reading as a local denial.
 
 ```text
 use Leo28
@@ -655,8 +652,7 @@ Permission alone leaves the identity of the prototype unspecified.
 Neither premise reports an act of veneration. Only the repository mapping
 and [source notes](../../sources/08-images/README.md) were consulted here.
 
-What if each speaker grants just one premise? This hypothetical trial runs
-in a fresh `python3.12 -B dialogue.py` session without books or readings.
+Starting without books or readings, A and B each grant one premise.
 
 ```text
 use none
@@ -674,15 +670,15 @@ individual questions still declare the speakers, so the pool remains legal.
 
 ### What information survives in the two answers?
 
-The pool can use premises that neither individual answer mentions.
-If we have only the verdicts for one signed question, their *join*
-(`VerdictJoin.join`) keeps every sign present in **either**. A comparison
-for common conclusions keeps signs present in **both**. So when A
-supports the claim and B opposes it, their join is `both` even though
-they share no sign. A proof of impossibility contributes no sign.
+Neither **OPEN** answer tells us which premise the speaker can supply.
+What can the two verdicts alone guarantee about the pool?
+For a fixed signed question, their *join* (`VerdictJoin.join`) keeps
+every sign present in **either**. A proof of impossibility contributes
+no sign.
 
-In [KnowledgeOrder.agda](../../agda/KnowledgeOrder.agda), the following
-laws hold for arbitrary verdicts, independently of any grants.
+The first three [laws of the join](../../agda/KnowledgeOrder.agda)
+make it the least upper bound for any two verdicts, independently
+of the grants.
 
 | Declaration | Result |
 | --- | --- |
@@ -691,16 +687,16 @@ laws hold for arbitrary verdicts, independently of any grants.
 | `VerdictJoin.least` | `v ⊑ u → w ⊑ u → join v w ⊑ u` |
 | `VerdictJoin.swap-join` | `swap (join v w) ≡ join (swap v) (swap w)` |
 
-Comparable answers have the larger answer as their join. For the
-incomparable pair, any upper bound must retain the affirmation from
-one and the denial from the other. This forces `both`. Reversing the
-question exchanges the two coordinates by [`status-opposite`](../../agda/StatusLaws.agda).
+Comparable answers have the larger answer as their join. If A supports
+the claim and B opposes it, they share no sign, yet any upper bound
+must retain A’s affirmation and B’s denial. This forces `both`.
+Reversing the question exchanges the two coordinates by [`status-opposite`](../../agda/StatusLaws.agda).
 Since this exchange preserves inclusion and is its own inverse, the
 least upper bound goes to the least upper bound. Changing a reading
 can change the underlying claim and falls outside this argument.
 
 Suppose Ω retains every grant of Γ and of Δ. Given certificates for
-the same question with verdicts v in Γ, w in Δ and u in Ω, transport
+the same question with verdicts v in Γ, w in Δ, and u in Ω, transport
 puts every sign from either reader into Ω. Since the join is the least
 verdict containing all those signs, `VerdictJoin.joint-bound` gives
 `join v w ⊑ u`.
@@ -709,14 +705,13 @@ Even an exact pool can exceed that bound. In `VerdictJoin.SplitHonour`,
 `alone₁` and `alone₂` certify answers whose join reduces to `unsettled`.
 Yet `pooled` applies `rule-honour` to one grant from each reader.
 The terms `lower` and `strict` prove the bound and refute its converse.
-The [title example](Conversation.md#can-two-open-answers-predict-a-joint-verdict)
-shows why no other function of verdict pairs can recover the lost premises
-well enough to predict every joint answer.
+The [two pools in the dispute over Mary’s title](Conversation.md#can-two-open-answers-predict-a-joint-verdict)
+show why no function of the two verdicts can predict every joint answer.
 
 The [Python check](../../tests/test_theorem_join.py) runs with
 `python3.12 -B -m unittest tests.test_theorem_join`. It checks all 16
 ordered pairs of direct sign sets against the four candidate bounds,
-reverses the question and replays the split trial and its deletions.
+reverses the question, and replays the split trial and its deletions.
 
 ## Can two letters agree without sharing a premise?
 
@@ -747,9 +742,8 @@ The linked editions and translations were not consulted.
   and leave the question **OPEN**. Granting suffering directly as well
   would preserve the answer but give the letters a common premise.
 
-In a fresh hypothetical `python3.12 -B dialogue.py` session without
-commitments or readings, C takes only the grants common to A and B.
-For these two letters that leaves C empty-handed.
+We start without commitments or readings and give C only the grants
+A and B share. Their books differ, so C receives none.
 
 ```text
 use none
@@ -818,9 +812,9 @@ B ? suffered(word,human)
 A&B ? suffered(word,human)
 ```
 
-Each denial is **OPPOSED** before commitment. The three final answers
-are **BOTH**. To see what the pool conceals, each row below starts a
-fresh session without grants or readings and keeps both book selections.
+Each denial is **OPPOSED** before commitment. Can we tell from the
+pool whether both readers objected? In each row we start without
+grants or readings, keep both book selections, and vary the objections.
 
 | Local objections | A | B | Comparison | Common grants closed | Pool |
 | --- | --- | --- | --- | --- | --- |
@@ -829,9 +823,8 @@ fresh session without grants or readings and keeps both book selections.
 | Delete B’s | BOTH | SUPPORTED | SUPPORTED | OPEN | BOTH |
 
 One objection suffices for the pool, but it takes **two** to make
-the denial common. That is why the last two rows agree despite the
-change of speaker. Neither reader loses the argument for the event,
-yet with either deletion no common grant supports either sign.
+the denial common. The affirmation stays common even when the readers
+share no grants. Each can still prove the event from a different letter.
 
 For arbitrary grant predicates Γ and Δ, the only inputs beyond a fixed
 signed question s and verdicts v and w are `Status Γ s v` and
@@ -849,13 +842,13 @@ row. In `VerdictMeet.Passion`, `shared-event` recovers the different
 event proofs and `shared-objection` turns the local denials into the
 second shared sign. Neither requires identical grounds.
 
-Why does closing the common grants in the first trial give **OPPOSED**?
+Which grants do the readers share when both object?
 `VerdictMeet.Passion.CommonChallenge` requires the same grant in
 `Challenged Gregory` and `Challenged Leo`. The book keys differ,
 leaving only the readers’ denial (`VerdictMeet.Passion.only-objection`).
 `VerdictMeet.Passion.common-opposed` derives it from the two objections
 and separately excludes the affirmation. There is no direct attribution,
-no suffering of the child for `passion` and no crucifixion for `cross`.
+no suffering of the child for `passion`, and no crucifixion for `cross`.
 
 Projecting each shared grant to either reader lets
 `VerdictMeet.common-bound` give `VerdictMeet.Passion.challenged-lower`,
@@ -866,7 +859,7 @@ The [Python check](../../tests/test_theorem_greatest_lower.py) expands
 each book into its mapped direct claims, adds that reader’s local
 commitments, then intersects the two sets before closure. The five
 Gregory claims and the one Leo claim are disjoint, so this calculation
-also leaves just the denial in the first row. The distinction matters
+also leaves just the denial when both object. The distinction matters
 on the alternative reading that grants suffering directly in Leo.
 The mapped claims would then share the event even though the Agda
 book grants would still have different keys. The three trials run with
@@ -883,8 +876,7 @@ takes flesh as the human respect in each phrase. Thus `Cyril12` grants
 suffering directly, even though its crucifixion grant would also suffice
 by `cross`. The linked edition was not consulted.
 
-In a fresh hypothetical session with no grants or readings, only B’s
-book selection changes from the preceding trial.
+We repeat the trial with both objections, starting without grants or readings.
 
 ```text
 use none
@@ -949,9 +941,8 @@ The human mind and the maxim come from the argument against a Christ
 without a human mind. The Marian title remains, as does the denial of
 divine suffering, a separate editorial choice.
 
-A enters these hypotheses individually in a fresh
-`python3.12 -B dialogue.py` session without grants or readings.
-Choosing the whole letter would restore the disputed premise.
+Starting without grants or readings, A enters the four premises
+separately because choosing the whole letter would restore the disputed event.
 
 ```text
 use none
@@ -1204,9 +1195,8 @@ support, while the subset search below checks all the book supports.
 
 ### What can a reader check in the dialogue?
 
-Each transcript starts in a fresh `python3.12 -B dialogue.py` session
-with no grants or readings. A pools the shared book with three personal
-selections. The question uses an explicit formula.
+In three trials we keep the explicit question fixed and vary A’s
+books. Each starts without grants or readings.
 
 ```text
 use 431
@@ -1214,7 +1204,8 @@ A uses 451 Cyril12 Leo28
 A ? suffered(word,human)
 ```
 
-Deleting the middle move preserves **SUPPORTED** through `passion`.
+Deleting A’s three personal selections leaves the shared book `431`.
+It supplies both premises of `passion`, preserving **SUPPORTED**.
 
 ```text
 use 431
@@ -1462,19 +1453,24 @@ their individual conclusions.
 
 ### When does one grant decide the answer?
 
-Return to the icon. In the [local account of Nicaea II](../../sources/08-images/README.md),
-the Definition moves from the figures that may be depicted to the
-honour accorded their images. Under “Definition, honour
+One book can supply both premises needed to establish that honour
+paid to an icon reaches the Word. In the
+[local account of Nicaea II](../../sources/08-images/README.md),
+the first anathema affirms that Christ can be depicted in his humanity.
+It supplies neither premise about this particular image. Under “Definition, honour
 of a Christ icon” the [mapping for 787](../../sources/08-images/case.json)
 identifies the Word as the prototype and permits veneration while
-excluding adoration. The [rule of honour](../../casaubon/corpus.py)
-needs both representation and permission. Reading the first anathema
-as affirming Christ’s depictability in his humanity supplies neither
-for this particular image. The [linked edition](https://www.papalencyclicals.net/councils/ecum07.htm)
+excluding adoration.
+The [rule of honour](../../casaubon/corpus.py) needs both representation
+and permission. The [linked edition](https://www.papalencyclicals.net/councils/ecum07.htm)
 was not consulted.
 
-In a fresh dialogue without books or readings, the speakers can
-separate the two premises.
+Of the 22 fragments in the
+[study of whole documents](../research/theory.md#when-can-a-single-grant-predict-every-pooled-and-shared-answer),
+only `787` supplies either premise. No union or intersection of the
+fragments’ direct grants can separate the pair, so either premise
+predicts the conclusion. In the dialogue A and B can separate them.
+They start without books or readings.
 
 ```text
 A + represents(icon,word)
@@ -1484,22 +1480,16 @@ B ? honourreaches(icon,word)
 A&B ? honourreaches(icon,word)
 ```
 
-Only the pool reaches **SUPPORTED**. Both private answers are **OPEN**,
-as are all three with either commitment deleted. A rule requiring
-representation alone would already settle A’s question. The registered
-rule concerns where permitted veneration goes and leaves open whether
-anyone venerated the image.
+If representation alone sufficed, A could already answer **SUPPORTED**.
+Instead both private answers are **OPEN**. Only the pool reaches
+**SUPPORTED**, and deleting either commitment leaves all three answers
+**OPEN**. We have kept the reading of the Definition fixed. The
+rule still leaves open whether anyone venerated the image.
 
-Yet either premise predicts the answer in the
-[document study](../research/theory.md#when-can-a-single-grant-predict-every-pooled-and-shared-answer).
-Of the 22 fragments only `787` supplies either premise, and it supplies
-both. No union or intersection of their direct grants can separate the
-pair. The dialogue admits two selections the documents cannot yield,
-without changing the reading of the Definition.
-
-There is a sharper result for these independent choices. Fix a stock
-of grants that proves a given sign. **Pooling and intersection both
-preserve the answer exactly when one available grant is necessary
+What matters here is which grants readers can choose separately.
+Suppose a stock of independently selectable grants proves a given
+sign. **Pooling and intersection both preserve the answer exactly
+when one available grant is necessary
 and sufficient for that sign.** The answer here is one bit of the
 closure, whether the sign follows. Pooling takes the union of the
 inputs and should give OR of the two bits. Intersection keeps only
