@@ -16,9 +16,8 @@ In [Cyril’s Anathema 12](https://earlychurchtexts.com/main/cyrilofalex/twelve_
 *παθόντα σαρκὶ* and *ἐσταυρωμένον σαρκὶ* put suffering and crucifixion
 side by side. Taking the required confession as given and reading
 flesh in the same human sense, we get both claims directly from
-`Cyril12`. As the [study of supports](../supports/README.md) shows,
-a reader could put down Cyril and pick up Leo without changing a
-single answer.
+`Cyril12`. A reader could [exchange Cyril for Leo](../supports/README.md)
+without changing a single answer.
 
 Now imagine two readers. We know everything each can affirm or deny
 and everything they can establish by pooling their evidence. Could
@@ -27,21 +26,23 @@ and everything they can establish by pooling their evidence. Could
 Among Casaubon’s 22 fragments, exactly three nonempty agreements
 survive complete replacement with the pooled answers fixed. They
 concern Christ’s suffering and crucifixion (the Passion), the origin
-of the Holy Spirit (procession), or both. Each can survive even with
-every answer attached to its reader. All three require the readers
-to share a document at least once.
+of the Holy Spirit (procession), or both. In each case even the
+individual readers can keep all their answers. The difficulty is
+that at some point they must consult a document in common.
 
 If the readers always consult separate documents, some pooled answer
 must change. Yet the seven [dialogue phrases](#what-do-the-phrase-answers-conceal)
 can miss the change entirely. In one case the readers agree
-on procession, yet only a question about worship reveals the exchange. Whether we need a [second question](#when-does-the-second-question-matter)
+on procession, yet only a question about worship reveals the exchange.
+Whether we need a [second question](#when-does-the-second-question-matter)
 to cover the other cases depends on how we read Leo and Gregory of
 Nazianzus.
 
 ## What counts as replacement?
 
-Each row below records the documents chosen by two readers, A and B.
-Each may choose any subset, with no extra premises or readings.
+Each row below records the choices of two readers, A and B.
+Each may choose any subset of the 22 whole fragments, with no extra
+premises or readings.
 A reader’s **closure** contains the claims the editor takes directly
 from those passages (the **grants**) and everything that follows
 under the rules. Affirmation and denial count as separate **signs**.
@@ -54,28 +55,27 @@ the intersection of their closures. **Pooling** combines their grants
 and draws all the consequences. For now we keep both the intersection
 and the pooled conclusions fixed across rows.
 
-Why let each reader draw conclusions before comparing? For Cyril’s
-anathema and Leo, [intersecting direct grants](common-ground.md)
-preserves crucifixion, so we can still infer suffering by `cross`.
-In his Second Letter (`431`), Cyril reaches the same conclusion
-by identifying Mary’s suffering child with the Word. The letter
-and Leo agree on suffering yet share no premise from which to prove it.
+Why compare conclusions? Suppose A reads Cyril’s Second Letter
+(`431`) in place of his anathema. A can still attribute suffering
+to the Word by identifying him with Mary’s suffering child. B reaches
+the same conclusion from Leo by `cross`, yet [keeping only their
+shared premises](common-ground.md) would leave us unable to prove it.
 
-To trace a change of witnesses, [identifying a speaker](attribution.md)
-is only a start. A **minimal support** for a sign is a set of documents
-that proves it and loses that power if any member is removed. For
-each common sign we list **all** its minimal supports in each pool.
-Complete replacement means no document appears on both lists for
-that sign. Merely passing a witness from A to B leaves it on the list.
+Knowing [who affirms a claim](attribution.md) still leaves us to
+ask which documents warrant it. For each common sign we list **all
+its suppliers** in each pool. A document supplies a sign if it can
+establish it alone, even when neither reader cites it. Replacement
+is complete if the two lists for each sign have no document in
+common. Passing Cyril’s anathema from A to B would leave it on
+the list for suffering.
 
 | Record | A selects | B selects |
 | --- | --- | --- |
 | First | `Augustine5 Cyril12 787` | `Augustine5 Cyril12 Tert25` |
 | Second | `1439 Leo28 787` | `1439 Leo28 Tert25` |
 
-A and B deliberately read the same two texts together, exchanging
-Cyril’s anathema for Leo and Augustine for Florence. Each also
-keeps a text the other never consults. The
+Both readers exchange Cyril’s anathema for Leo and Augustine for Florence.
+Each also keeps a text the other never consults. The
 [icon clauses](../../sources/08-images/case.json) (`787`) give A five
 private signs and the [reading of Tertullian, 25.1](../../sources/02-hypostasis/case.json)
 (`Tert25`) gives B three.
@@ -92,18 +92,19 @@ alone. In [Florence, §1300, concluding clause](https://www.clerus.org/bibliacle
 
 Each of the seven signs thus rests on `Augustine5` alone in the first
 pool and `1439` alone in the second. A keeps the same 14 signs, B the
-same 12 and the pool the same 17. Omit Augustine and Florence from
-their respective rows and only the Passion remains in common. Omit
-Cyril and Leo instead and only procession remains.
+same 12, and the pool the same 17. Without Augustine and Florence
+the readers share only the Passion. Without Cyril and Leo they share
+only procession.
 
 ## Why can no tenth sign survive?
 
-The [union theorem](theory.md#one-theorem-about-all-selections)
-explains why we can count documents one at a time. In this collection
-every pooled sign follows from some single document in the pool.
-Each minimal support therefore consists of one document, a **supplier**.
-Two further constraints limit which suppliers can change together
-in any finite collection with this property.
+Could two documents together establish a tenth sign that neither
+supplies alone? By the [union theorem](theory.md#one-theorem-about-all-selections),
+every sign proved from whole fragments in this collection already
+follows from one of them. We can set the others aside and still
+prove the sign, so each **minimal support** consists of a single
+supplier. In any finite collection with this property, two constraints
+limit which suppliers can change together.
 
 First, if only one document supplies a sign, that sign reveals
 whether the pool contains the document. With pooled answers fixed,
@@ -160,16 +161,12 @@ selection A and B share no document in either record, so we need
 four suppliers. Only procession from the Father has four eligible
 suppliers, and it forces procession from the Son, which falls short.
 
-Allow the pooled answers to change and four different documents
-can preserve an agreement on human suffering alone. Pair `431` with
-`Cyril12`, then `Gregory101` with `Leo28`. There are
-15 signs in the first pool and 6 in the second.
-
 ## Must the readers share a source in both records?
 
-Keep the pooled answers fixed, but let A and B start with different
-witnesses and end by reading Leo together. How can A exchange a
-council as wide-ranging as `553` for a passage with one premise?
+For the Passion we can manage with three suppliers if A and B start
+with different witnesses and end by reading Leo together. But how
+can A exchange a council as wide-ranging as `553` for a passage with
+one premise and keep every pooled answer?
 
 | Record | A selects | B selects |
 | --- | --- | --- |
@@ -197,18 +194,21 @@ in either record, neither would be available for the other.
 
 ## What do the phrase answers conceal?
 
-Return to the four documents that took the pool from 15 signs to 6.
+If we let the pooled answers change, four different documents can
+preserve agreement on human suffering alone. In the example below
+there are 15 signs in the first pool and 6 in the second. Would we
+notice the change if we asked only about “God suffered”?
+
 In [Cyril’s second letter, §2](../../sources/04-ephesus/README.md)
 (`431`), the argument starts with Mary’s child. Both readings of
-“God suffered” already name the Word. Asking whether he suffered in
+the phrase already name the Word. Asking whether he suffered in
 his humanity or in his divinity could miss the very step that
 identifies him with the child.
 
 A and B now read disjoint selections in each record. We keep their
 **entire nonempty intersection** fixed and replace every supplier of
-each common sign. Outside that agreement, answers can change unseen.
-One question about a claim reveals both signs for A, B and the pool,
-in that order. The seven [dialogue phrases](../../casaubon/dialogue.py#L34-L73)
+each common sign. Each question tells us which signs follow for A,
+B, and the pool, in that order. The seven [dialogue phrases](../../casaubon/dialogue.py#L34-L73)
 give 16 readings but only 13 distinct questions, since the two
 formulations of “one nature” repeat the same three. The last column
 asks a question outside that list.
@@ -234,10 +234,10 @@ The rule runs only from child to Word, so A can no longer answer
 ### Which questions have to be on a fixed list?
 
 Of the 436 questions the vocabulary allows, 13 distinguish those
-rows, all outside the phrase list. Giving A the same background texts
-in both rows narrows the choice to three. In the procession pair,
-B’s background texts leave just one. Compare I with II within
-each pair. Each supplier in the last column suffices alone.
+rows, all outside the phrase list. But a question that reveals the
+loss of one witness can fail if the reader has a second witness
+for the same claim. We compare I with II within each pair below
+to see how much the books the readers keep can conceal.
 
 | Record | A selects | B selects | Sole common sign | Suppliers |
 | --- | --- | --- | --- | --- |
@@ -246,29 +246,26 @@ each pair. Each supplier in the last column suffices alone.
 | Procession I | `1439` | `325 381 Arius` | `proceeds(spirit,father)` | `1439`, `381` |
 | Procession II | `Augustine5` | `325 Arius John1526` | `proceeds(spirit,father)` | `Augustine5`, `John1526` |
 
-Start with **Procession I and II**. A exchanges Florence for Augustine
+In **Procession I and II**, A exchanges Florence for Augustine
 without disturbing any of the seven signs. B gives up the creed
 of 381 for [John 15:26](../../sources/13-procession/README.md).
 John preserves the one point B shares with A, procession from the
 Father. But what becomes of the creed’s claims about the Son?
 
-B keeps [the Nicene profession, its anathemas and the close of Arius’s letter](../../sources/01-nicaea/case.json).
-Nicaea calls the Son divine, begotten, uncreated and of the same
-essence as the Father. Arius places him before the ages. Between
-them they cover all five claims about the Son recorded for `381`.
+B keeps [Nicaea and Arius](../../sources/01-nicaea/case.json).
+The Nicene profession calls the Son divine, begotten, uncreated,
+and of the same essence as the Father. The close of Arius’s letter
+places him before the ages. Between them they cover all five claims
+about the Son recorded for `381`.
 
 Keeping both texts also preserves a disagreement. Arius says the
-Word did not exist before he was begotten, a proposition Nicaea
-condemns. Whether “before” implies elapsed time or marks an order
+Word did not exist before he was begotten, a proposition the Nicene
+anathemas condemn. Whether “before” implies elapsed time or marks an order
 of origin remains open to dispute. On either reading B and the pool
 retain BOTH on `priorabsence(word)`, with evidence for affirmation
 and denial. Only `coworship(spirit)` changes, from OPEN, SUPPORTED,
 SUPPORTED to three OPEN answers. The first pool owes its affirmation
 to B alone.
-
-Agreement on the Father can now stand alone because the phrase
-questions miss the loss of worship. Fixing every pooled answer
-would have ruled out this exchange.
 
 Asking about worship leaves **Passion I and II** tied. Here
 [Chalcedon](../../sources/05-chalcedon/case.json) preserves the child’s
@@ -286,7 +283,7 @@ Chalcedon already says he did.
 Both pairs preserve all the phrase answers. Among the 423 remaining
 questions, any fixed list guaranteed to expose a change must include
 `coworship(spirit)` and at least one of `suffered(child,human)`,
-`originates(mary,divine)` or `requires(intellect)`. Why should the
+`originates(mary,divine)`, or `requires(intellect)`. Why should the
 evidence that identifies a witness to procession lie in a clause
 about worship?
 
@@ -306,7 +303,7 @@ Suppose instead that an editor interested in procession records only
 the first attribution from the Spirit clause. Withholding only `coworship(spirit)` from `381`
 leaves Procession I and II with the same 7 signs for A, 8 for B and 14 for the pool.
 The two suppliers in each row still establish procession from the
-Father independently. Even if we saw **every verdict** for A, B and
+Father independently. Even if we saw **every verdict** for A, B, and
 the pool, we could no longer detect the exchange.
 
 With both clauses restored, could the questions these pairs require
@@ -360,17 +357,12 @@ changes from `1994 Cyril12 Nestorius` to `431` and B from `325` to
 `sameessence(word,father)`, A changes from `325` to `381` and B
 from `362` to `382`.
 
-The two pairs of records showed why a single question chosen in
-advance must fail. Only shared worship distinguishes Procession I
-from II, and it leaves Passion I and II indistinguishable. The
-second row now tells us how much that question accomplishes across
-the whole collection. If the answers to the phrases and to worship
-stay the same, the only agreement whose witnesses could all have
-changed unseen is that the Word suffered in his humanity.
-
-Each of the three Passion questions on its own rules out that
-agreement and leaves the other three signs in the bound. In the
-last two rows we ask about worship as well, and no sign remains.
+Once we add the worship question required by Procession I and II,
+the only agreement that can conceal a complete exchange of witnesses
+is that the Word suffered in his humanity. Each of the three Passion
+questions on its own rules out that agreement and leaves the other
+three signs in the bound. When we ask about worship as well, no
+sign remains.
 **Two extra questions are necessary and sufficient in advance**, and
 these three pairs exhaust the minimum lists.
 
@@ -386,11 +378,9 @@ the phrases.
 
 ### When does the second question matter?
 
-The case for including a Passion question in advance depends on
-two readings. In Passion I, A infers the Word’s suffering from
-Cyril’s Second Letter and B finds it explicit in his Twelfth
-Anathema. In Passion II, A turns to Gregory and B to Leo. What
-licenses us to cite each of these passages for the same event?
+The need for a second question depends on whether we can replace
+both of Cyril’s accounts of the Passion. In Passion II, what
+licenses A to cite Gregory and B to cite Leo for the same event?
 
 To call someone capable of suffering in the flesh is to leave open
 whether he suffered. In Gregory’s Letter 101 to Cledonius,
@@ -451,11 +441,10 @@ about worship.
 | Yes | No | 65 → 12 → 10 → 6 → 4 → 1 → 0 | Empty |
 | No | No | 65 → 11 → 9 → 5 → 4 → 1 → 0 | Empty |
 
-With both grants in place, Passion I and II realize the first row.
-They give identical answers about worship while differing on the
-three Passion questions. With either grant withdrawn, exactly four
-documents still supply suffering. We need all four, one for each
-reader in each record. Could we pair them differently?
+Passion I and II realize the first row. If we withdraw just one
+grant, exactly four documents still supply suffering. We need all
+four, one for each reader in each record. Could we pair them
+differently?
 
 If both readers could establish crucifixion in either record,
 we would have to preserve that agreement in the other. That would
