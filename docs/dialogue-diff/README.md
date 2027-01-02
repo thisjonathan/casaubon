@@ -5,12 +5,10 @@ A and B ask about “one incarnate nature.” C asks about “one nature.”
 B and C both meet an objection. If we shortened B’s question to
 match C’s, would the same argument answer both?
 
-**The two objections would still differ.** As long as each speaker
-keeps the same reading, all three can exchange the long and short
-forms without changing a single answer or its grounds. We can see
-what makes the difference by shortening B’s question first and then
-letting B adopt C’s reading. Only the second edit changes the argument
-against B’s claim.
+**The two objections would still differ.** Suppose B first adopts
+C’s wording and then takes the words in C’s sense. B gets the
+same verdict throughout, but the grounds change with the second
+revision.
 
 ## What does the objection rule out?
 
@@ -21,8 +19,8 @@ a speaker appeals to “one incarnate nature” to argue that Christ’s
 humanity and divinity blend into a single substance. The
 [editorial mapping of `553`](../../sources/06-one-nature/case.json#L16-L30)
 takes anathemas 7–8 to rule out that blending (fusion) and to count
-two natures. Those two premises explain why B and C can both receive
-the answer OPPOSED for different reasons.
+two natures. Which of these premises bears on each question depends
+on what the speaker means by *one*.
 
 | Speaker | Reading of either phrase | Answer | Grounds |
 | --- | --- | --- | --- |
@@ -30,23 +28,23 @@ the answer OPPOSED for different reasons.
 | B | Fusion (`fusion`) | OPPOSED | The direct denial `!fusion` |
 | C | Exactly one nature (`count(natures,one)`) | OPPOSED | The count of two excludes one on the same axis |
 
-For A, *one* expresses how Christ’s humanity and divinity are united.
-That is why the very denial that defeats B completes A’s proof.
-C could accept that denial and still face an objection. Only C takes
-*one* as an exact count of the natures we can distinguish in Christ,
-and a count of two excludes one.
+The same denial of fusion that completes A’s proof answers B’s
+question outright. C could accept that denial and still face
+an objection, since only C takes *one* to count the natures
+we can distinguish in Christ.
 
-The [interpreter](../../casaubon/dialogue.py#L43-L76) looks up both
-phrases under `nature`. Once a speaker chooses a reading,
-either wording gives the same precise claim, or **formula**. In any
-fixed context the search for proofs for and against that claim
+All three readings are available for either phrase because the
+[interpreter](../../casaubon/dialogue.py#L43-L76) looks up both
+under `nature`. Once a speaker chooses a reading, either
+wording gives the same precise claim, or **formula**. With the
+evidence fixed, the search for proofs for and against that claim
 therefore starts from identical inputs.
 
 A reader who took *incarnate* itself to exclude fusion would bar
 B’s reading of the longer form. On that account, shortening B’s
 question would make a reading available that the original wording
 ruled out. As the
-[study of the anathemas](../studies/06-one-nature.md#what-the-anathemas-distinguish)
+[study of what the anathemas condemn](../studies/06-one-nature.md#what-the-anathemas-distinguish)
 explains, we have only a summary of 7–8 here. The English questions
 belong to a constructed exchange. The external edition was not consulted.
 
@@ -82,14 +80,13 @@ C read nature number
 C ? one incarnate nature
 ```
 
-On line 5 of each block, B asks whether Christ’s humanity and
-divinity fuse. The comparison pairs B’s two questions because both
-have the formula `fusion`. In each version the objection comes
-straight from `!fusion` in anathemas 7–8. The heading of B’s row
-reads `typed · same verdict and grounds`. A and C each get that
-heading too. In the JSON for all three **typed** rows, `left.text`
-and `right.text` preserve the different words, and `changes` is
-empty because the verdict and selected proofs agree.
+The comparison pairs B’s questions on line 5 of the two blocks
+because both have the formula `fusion`. Both draw the same objection
+from the premise `!fusion` assigned to anathemas 7–8. All three
+speakers’ rows read `typed · same verdict and grounds`. In the JSON
+for these **typed** rows, `left.text` and `right.text` preserve the
+different words, and `changes` is empty because the verdict and
+selected proofs agree.
 
 For the second revision we change just line 4 of the block above
 to `B read nature number`. Comparing the two revisions, we now find
@@ -111,28 +108,26 @@ new one as an insertion.
 
 ## Change one reading or one source
 
-To see what a change of evidence can do, we need two questions
-with the same formula. In [case 07](../../sources/07-wills/dialogue.txt),
-“one will” gets AMBIGUOUS, OPPOSED, OPEN, and SUPPORTED at lines 3,
-5, 11, and 14. Only the last two replies answer the same claim.
+To see what a change of evidence does to an argument, we need to
+hold the formula fixed. In the [wills dialogue](../../sources/07-wills/dialogue.txt)
+of case 07, A and B share Constantinople III (`681`) and each asks
+“one will” twice. Only B has settled on a reading the first time.
 
-A and B share Constantinople III (`681`) so that we can vary the
-reading while keeping the evidence fixed. At line 3 A has yet to
-say what kind of will to count. By line 5 A is counting natural
-faculties. The [local mapping](../../sources/07-wills/case.json) of
-“Exposition, natural volitions and action” counts two natural wills.
-Two such wills rule out just one. At line 11 B asks whether the
-acting subject has one personal will. Neither that claim nor its
-denial follows from these clauses and rules, so B gets OPEN.
+A’s first question is AMBIGUOUS at line 3. By line 5 A is counting
+natural faculties and gets OPPOSED. The [local mapping](../../sources/07-wills/case.json)
+of “Exposition, natural volitions and action” grants two natural
+wills, which rules out just one.
 
-B keeps the personal reading chosen at line 10. The replay viewer
-shows B adding the Cairo agreement (`2014`) at line 13. The local
-mapping of Cairo’s “§8, natural faculties and personal will” grants
-one personal will. That is why the timeline shows B can already
-prove the claim at 13, before asking again at 14. Reading that count
-back into the council would erase the difference between B’s answers.
-The [edition links](../../sources/07-wills/README.md) identify both sources.
-Neither external edition was consulted.
+B chooses the personal reading at line 10 and asks twice whether
+the acting subject has one personal will. At line 11 the answer is
+OPEN because neither the claim nor its denial follows from the
+selected council clauses and rules. At line 13 B adds the Cairo
+agreement (`2014`). The mapping of “§8, natural faculties and personal will”
+grants one personal will, so B already has the proof a line before
+getting SUPPORTED at line 14. Reading that count back into the council
+would erase the difference between B’s answers. The
+[source notes and edition links](../../sources/07-wills/README.md)
+identify both passages. Neither external edition was consulted.
 
 We can isolate Cairo’s contribution by comparing the transcript
 with a copy in which `B uses none` replaces `B uses 2014` at line 13.
@@ -189,11 +184,11 @@ To compare the two revisions, use the second block as `left.txt`
 and a copy with `B read nature number` on line 4 as `right.txt`.
 Run the same command again.
 
-The Python interface takes one string per physical line. In this
-reduction of case 07, switching A to the personal reading gives a
-**meaning** row. Removing Cairo from B’s evidence leaves the first
-OPEN intact and takes the second answer from SUPPORTED to OPEN.
-The last check swaps sources for the natural count.
+The Python interface takes one string per physical line. This
+reduction of case 07 combines two edits in one comparison. Switching
+A to the personal reading gives a **meaning** row. Removing Cairo
+leaves both of B’s questions available for **typed** matches.
+The last check swaps sources for the natural count alone.
 
 ```python
 from casaubon.dialogue_diff import compare, render
