@@ -1,17 +1,14 @@
 # Florence · Does “from the Father” mean “from the Father alone”?
 
-The creed attributed to Constantinople I names the Father when it
-speaks of the Holy Spirit’s procession, his eternal origin. A few
-words later it names Father and Son together in worship. If the
-writers meant to include the Son in both places, why name him
-only in the second?
+The creed attributed to Constantinople I says that the Holy Spirit
+proceeds “from the Father”. At Florence the decree speaks of the
+Spirit proceeding “from both”. If we take the pair to be Father
+and Son, do the two accounts of the Spirit’s eternal origin disagree?
 
-I read “from the Father” as leaving the Son’s part undecided.
-To supply “alone” is to assume that the creed names **everyone**
-from whom the Spirit proceeds. Even if we accept that assumption,
-why should counting persons tell us how many principles, or sources
-of procession, there are? The decree of Florence speaks of two
-persons as one principle.
+Much turns on the Son’s absence from the first clause. If the creed
+means “from the Father alone”, it excludes the very person Florence
+includes. Yet Florence can include the Son and still count just one
+principle, or source, of procession. What warrants that count?
 
 I use the local catalog’s transcriptions and glosses. The external
 links identify editions and council pages recorded in the catalog
@@ -38,7 +35,8 @@ The writers could deliberately have named the Father alone in the
 first clause without claiming that the Spirit proceeds from the
 Father alone.
 
-The inclusive reading in
+I take the first clause to leave the Son’s part undecided. The
+inclusive reading in
 [Exposition of the 150, Spirit](../../sources/03-constantinople/case.json#L15-L18)
 ([council page](https://www.papalencyclicals.net/councils/ecum02.htm))
 keeps the two relations separate. Casaubon records what the editor
@@ -46,9 +44,10 @@ takes each clause to affirm as a premise, or *grant*. The first
 gives `proceeds(spirit,father)`, the second `coworship(spirit)`.
 In Casaubon `word` names the Son. On this reading,
 `proceeds(spirit,word)` is `OPEN`. The selected premises and rules
-yield neither the claim nor its denial. If we supply “alone”, the
-rules let us deny procession from the Son. Where, then, would we
-find grounds for counting principles?
+yield neither the claim nor its denial. To infer “alone” from the
+omission, we would have to assume that the clause names **everyone**
+from whom the Spirit proceeds. That would rule out the Son’s part.
+Would it also tell us how many principles to count?
 
 ## 1439 · What does “one” count?
 
@@ -84,17 +83,18 @@ gives joint origin and the count separate grants.
 | *ex utroque* | `jointorigin(spirit,father,word)` | The Spirit is the recipient. Two contributor terms follow, Father and Son. |
 | *tamquam ab uno principio* | `count(principles,one)` | One principle of procession. This count has its own premise. |
 
-Although the language of unity helps me interpret *ex utroque*,
-we can test what follows from each grant on its own. Keep only
+Two **hypothetical** readers in the extended dialogue each accept
+one grant and withhold judgment on the other. Trial accepts only
 joint origin. Under the inclusive
-[rules](../../casaubon/corpus.py#L78-L101), the Spirit proceeds from
-the Father (`jointfather`) and from the Son (`jointson`). Joint origin
-also excludes “from the Father alone” (`jointnotsole`), yet leaves
-us without grounds for choosing between one principle and two.
+[origin and count rules](../../casaubon/corpus.py#L78-L101), the Spirit
+then proceeds from the Father (`jointfather`) and from the Son
+(`jointson`). Joint origin also excludes “from the Father alone”
+(`jointnotsole`), yet leaves Trial without grounds for choosing
+between one principle and two.
 
-Keep only the count warranted by *ab uno principio* and we can
-rule out two principles (`principlesOneExcludesTwo`), though the
-numeral gives us no names. It takes both grants to express the
+CountOnly accepts the count warranted by *ab uno principio* and
+can rule out two principles (`principlesOneExcludesTwo`), though
+the numeral gives us no names. It takes both grants to express the
 reading that Father and Son together constitute one principle of
 the Spirit’s procession. This comparison leaves aside the manner
 of spiration and the meaning of “through the Son”.
@@ -171,7 +171,7 @@ Open Greek and Latin’s [First1KGreek XML](https://github.com/OpenGreekAndLatin
 The [header](../../sources/_texts/first1k/tlg2022.tlg011.1st1K-grc1.xml#L6-L80)
 dates Arthur James Mason’s print source to 1899 and the digital publication
 to 2014. Neither date belongs to the oration. I omit markup and intervening notes,
-collapse whitespace and retain the Greek spelling. English renderings
+collapse whitespace, and retain the Greek spelling. English renderings
 here are my tentative local glosses.
 
 ### How much of the distinction survives in the grants?
@@ -208,10 +208,9 @@ I drop “divided” and take “principles” to mean principles of the
 Spirit’s procession. Both choices go beyond the Greek. Even so,
 how close does the denial of three bring us to Florence?
 
-The reader starts without documents, commitments or readings.
-The first line shows where the denial stands (`OPEN`) just before
-the reader adopts it as the sole premise. The questions that follow
-show what changes.
+The reader starts without documents, commitments, or readings.
+The first line reports the standing of the denial (`OPEN`) just
+before the reader adopts it as the sole premise.
 
 ```dialogue
 Reader - count(principles,three)  # OPEN
@@ -229,16 +228,13 @@ since the denial names no contributors. The
 [Python test](../../tests/test_context_09.py) checks this trial separately
 from the certified case.
 
-The creed gives us a name instead. What changes if we take it to
-exhaust the list?
-
 ## Try the rival readings
 
-The creed (`381`) affirms procession from the Father directly.
-Florence (`1439`) reaches the same conclusion by `jointfather`.
-It is the only affirmation or denial the fragments share when read
-separately. Even “from the Father alone” would yield it by
-`solefather`, so we need to ask about the Son.
+The creed (`381`) and Florence (`1439`) share just one conclusion
+when read separately. The creed affirms procession from the Father
+directly. At Florence we infer it by `jointfather`. Even “from the
+Father alone” would yield it by `solefather`. To find a disagreement
+we have to ask about the Son.
 
 In the dialogue GreekText reads the creed and UnionText reads
 Florence. Suppose GreekText adds “alone” as a **hypothetical**
@@ -280,31 +276,27 @@ With only procession from the Father granted in `John1526`, adding
 “alone” still changes the answer about the Son from `OPEN` to
 `OPPOSED`. In John as in the creed, one principle remains `OPEN`.
 
-The two **hypothetical** readers at the end of the dialogue each
-withhold one of Florence’s premises without denying it. Trial keeps
-joint origin and can include the Son without settling either count.
-CountOnly keeps one principle and can exclude two without identifying
-the contributors.
-
 ## Can one policy make joint origin and one principle agree?
 
-Reading each passage whole can hide the difference. On the registered
-readings, the creed leaves joint origin and one principle equally open,
-while Florence supports both. I call a match between the two verdicts
-**within one passage** a tie. The
-[question about local ties](../research/observations.md#when-do-local-ties-combine)
-is whether an editor can keep both ties while following one policy
-across the passages.
+Trial and CountOnly could distinguish joint origin from one principle
+by taking Florence’s grants one at a time. What happens when we read
+each passage whole? On the registered readings the creed leaves both
+claims open and Florence supports both. I call a match between the
+two verdicts **within one passage** a tie. Can an editor
+[keep both ties under a single policy](../research/observations.md#when-do-local-ties-combine)?
 
-The [assessment](../../casaubon/observations.py) works out what
-follows from each reading separately. The first two rows vary the
-reading of the creed, the last two that of Florence. Each keeps the
-whole fragment except for the changes described below. Father and
-Son ask whether the Spirit proceeds from each, Sole whether he
-proceeds from the Father alone, Joint whether he proceeds jointly
-from Father and Son. To check for a tie, compare Joint with One,
-the claim that there is one principle of procession. Two gives the
-rival count.
+The [assessment of each reading](../../casaubon/observations.py) keeps
+the documents separate. For the creed, **Named** retains the grants
+of `381` and **Exhaustive** adds only `soleorigin(spirit,father)`.
+For Florence, **Joint** retains the grants of `1439`. **Participants**
+keeps the count but distributes *ex utroque* over the two persons
+identified in the catalog. In place of `jointorigin(spirit,father,word)`
+it grants `proceeds(spirit,father)` and `proceeds(spirit,word)`.
+
+The Father and Son columns ask whether the Spirit proceeds from each,
+Sole whether he proceeds from the Father alone, and Joint whether he
+proceeds jointly from Father and Son. One and Two count principles
+of procession. A tie occurs where the Joint and One columns match.
 
 | Mapping | Father | Son | Sole | Joint | One | Two |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -313,52 +305,34 @@ rival count.
 | Participants | SUPPORTED | SUPPORTED | OPEN | OPEN | SUPPORTED | OPPOSED |
 | Joint | SUPPORTED | SUPPORTED | OPPOSED | SUPPORTED | SUPPORTED | OPPOSED |
 
-Only the Father column shows agreement across the whole table.
-Even if we compare every affirmation and denial, procession from
-the Father is all the witnesses share in any of the four pairings.
-Within the creed, however, **Named** keeps the tie by leaving
-`381` as it stands. **Exhaustive** adds only
-`soleorigin(spirit,father)`, taking the omission beside the worship
-clause as exclusion. Joint now meets opposition while One stays
-open. A direct denial of procession from the Son would have left
-Joint open too.
-
-The last two rows agree about the Father, the Son and the count.
-Why, then, does only one of them support joint origin? **Joint** keeps
-the collective reading of *ex utroque* registered in `1439`. A cautious
-editor might instead distribute the phrase over the two contributors,
-accepting the catalog’s identification of both while reserving judgment
-on their joint role. **Participants** accordingly replaces
-`jointorigin(spirit,father,word)` with two direct grants,
-`proceeds(spirit,father)` and `proceeds(spirit,word)`. Even with the
-explicit count retained, no rule assembles joint origin from those
-individual grants.
-
-The [distinction also arises for Augustine](13-procession.md#can-both-persons-participate-without-a-grant-of-joint-origin).
-What weighs with me at Florence is that *ab uno principio* and
-*unica spiratione* occur in the very clause that refers to the pair.
-That language of unity gives me reason to read *ex utroque*
-collectively. Does it also commit me to reading the creed’s silence
-as exclusion?
+Across all four pairings of creed and decree, procession from the
+Father remains the only affirmation or denial the two fragments share.
+What breaks the tie in each passage? In the creed, supplying
+“alone” gives us grounds to deny joint origin.
+Simply denying procession from the Son would have left joint origin
+open. At Florence, even with both contributors identified and the
+count fixed at one, no rule assembles joint origin from the individual
+grants. We face [the same choice in reading Augustine](13-procession.md#can-both-persons-participate-without-a-grant-of-joint-origin).
 
 ### How much does silence decide?
 
-Suppose an editor treats **every list as exhaustive**. Among the
-two candidates, Father and Son, only the creed omits a name.
-Reading *ἐκ τοῦ πατρὸς* as exclusive breaks the tie there. At
-Florence *utroque* already includes both. Holding Joint fixed at
-Florence, we can move from Named to Exhaustive without changing
-either count in either text. To infer one principle from one named
-contributor would require a further
-[criterion of counting](../research/theory.md#what-does-the-numeral-count).
+Does treating **every list as exhaustive** commit us to the collective
+reading of *ex utroque*? In the creed, taking *ἐκ τοῦ πατρὸς* as an
+exhaustive list excludes the Son. At Florence *utroque* already
+includes both candidates, Father and Son, on either reading. We can
+therefore hold Joint fixed at Florence and move from Named to
+Exhaustive in the creed. That breaks the creed’s tie without changing
+either count in either text.
+To infer one principle from one named contributor would require a
+further [criterion of counting](../research/theory.md#what-does-the-numeral-count).
 
 Now suppose we bind the two decisions together and allow only
 two **hypothetical** policies. An editor who records only individual
 contributions pairs Named with Participants. Only Florence then
 separates joint origin from one principle (OPEN against SUPPORTED).
-An editor who takes
-each list as a complete description of the source pairs Exhaustive
-with Joint. Now only the creed separates them (OPPOSED against OPEN).
+An editor who takes each list as a complete description of the
+source pairs Exhaustive with Joint. Now only the creed separates
+them (OPPOSED against OPEN).
 
 The latter policy takes a single name to imply exclusion and a
 pair to imply collective action. Neither choice requires the other.
@@ -403,12 +377,10 @@ outside the emitted sessions. The Agda example proves the abstract
 result. It gives us no historical reason to bind the two decisions
 together.
 
-Back at the comma in the creed, a reader might still hear an
-exclusion in the move from one name to two. That would settle
-the Son’s part without giving us Florence’s numeral. At Florence
-even a reader hesitant about the collective force of *ex utroque*
-can point to *uno* for the count. The matching verdicts establish
-neither equivalence of the claims nor agreement about the Son.
+On the registered readings, only Florence affirms the Son’s part,
+and even there we need a separate premise to count one principle.
+The ties establish neither agreement about the Son nor equivalence
+of the two claims.
 
 ```sh
 python3.12 -B -m unittest tests.test_foundations_origin
@@ -419,7 +391,7 @@ python3.12 -B -m unittest tests.test_foundations_origin
 Because case 09 borrows the creed from case 03, the searches use
 document keys. From the repository root, the first two commands locate
 the excerpts, the third compares the conclusions each fragment yields
-on its own and the fourth replays the original dialogue. All run offline.
+on its own, and the fourth replays the original dialogue. All run offline.
 
 ```sh
 python3.12 -B -m casaubon catalog --document 381 'ἐκ τοῦ πατρὸς'
@@ -430,7 +402,7 @@ python3.12 -B dialogue.py
 ```
 
 The last command, `python3.12 -B dialogue.py`, opens a [fresh session](../dialogues/README.md)
-with no shared sources, commitments or lexical readings. In the extended
+with no shared sources, commitments, or lexical readings. In the extended
 dialogue below, GreekText and UnionText each select a whole fragment
 with `uses`. Trial and CountOnly work without documents. The comments
 give the expected answers, which for `+` and `-` describe the standing
@@ -517,5 +489,4 @@ searches use the same grants and rules.
 [Agda checks the emitted contexts](../../agda/README.md#what-the-check-establishes),
 while the [extended replay](../../tests/test_study_09.py) checks the
 printed example in Python. Neither check decides how to translate
-“from”. Adding “alone” changes the answer about the Son. Florence’s
-count still rests on *uno*.
+“from”.
