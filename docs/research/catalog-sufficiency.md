@@ -5,9 +5,10 @@ Chalcedon’s final confession describes Christ *ἐν δύο φύσεσιν*,
 Four adverbs follow. If we say that the natures are neither confused
 nor divided, have we already said that they are united?
 
-Consider three ways of hearing “one nature”. The speaker might mean
-that divinity and humanity are united without fusion or division,
-that they fuse, or simply that the number of natures is one.
+Could a speaker who says “one nature” agree with Chalcedon?
+The speaker might mean that divinity and humanity are united
+without fusion or division, that they fuse, or simply that the
+number of natures is one.
 On the catalog reading, the first adverb excludes fusion and the
 count of two rules out exactly one. To accept the first reading
 by elimination we would have to assume that the council must
@@ -80,8 +81,9 @@ In the [dialogue about one incarnate nature](../../sources/06-one-nature/dialogu
 A has only `553`. On the union reading, [A’s proof](../../agda/Sessions.agda#L691-L712)
 costs **two** passages because all three premises must come from
 that council. Anathemas 4–5 supply two and Anathemas 7–8 exclude fusion.
-The tie explains how to complete a pooled argument. It gives no reason
-to assign the later council’s premise to the earlier excerpt.
+The two additions tie only when we can draw on both councils.
+Borrowing a premise from the later council gives us no reason
+to attribute it to the earlier excerpt.
 
 Pooling Chalcedon’s excerpt with [Vincent of Lérins](../../sources/catalog.json#L286-L301)
 costs nothing. In *Commonitorium* XIV (`Vincent14`), the catalog
@@ -207,11 +209,12 @@ If the second reader accepts the Word’s divinity at Anathema 10,
 both can use the first reader’s pair. Keeping only the second
 reader’s shortest proof would still send us to Anathema 6.
 
-Inferring the title still leaves us short of a citation for the
-council’s **defence** of it. Even at Anathema 6 the mapping records
-only the title. An explicit appeal there to the birth and divinity
-of the one born would support attributing the editor’s reasoning
-to the council.
+Could we cite Anathemas 2–3 and 10 as the council’s **defence** of
+the title? We have supplied the step from birth and divinity to the
+title ourselves. Even at Anathema 6 the mapping records only the
+title. An explicit appeal there to the birth and divinity of the
+one born would support attributing the editor’s reasoning to the
+council.
 
 ## Can every pair share an argument that the three lack together?
 
@@ -221,10 +224,9 @@ reading of the [final confession at `451`](../../sources/05-chalcedon/case.json)
 Mary bore the child according to his humanity. Since the child is
 the same person as the Word, the [rule `birth`](../../casaubon/corpus.py#L68-L69) attributes
 that human birth to the Word. The confession also supplies his
-divinity, so `title` applies. A reader who starts instead from
-Anathemas 2–3 at `553` can take the Word’s human birth directly.
-The two readers can agree on the last inference while disagreeing
-about what warrants its first premise.
+divinity, so `title` applies. At `553` we can make the same last
+inference using Anathemas 2–3 and 10. There we take the Word’s
+human birth directly from Anathemas 2–3.
 
 Two readers share an argument here if they can start from the same
 **direct premises**. Once we drop any premise we can spare, these
@@ -233,17 +235,18 @@ title by inference, and only `birth` yields the Word’s human birth
 by inference. Taking divinity from the confession or Anathema 10
 makes no difference to this count.
 
-Consider three editors who have both councils before them. Each
+Suppose now that three editors can each draw on both councils. Each
 suspends just one attribution in the wider mappings, leaving the
 excerpt links intact. The first withholds the title at Anathema 6,
 the second the Word’s human birth at Anathemas 2–3, and the third the
 child’s human birth in the confession. None denies the claim in question.
 
-The first two editors can still start with the child. The first and
-third can start with the Word, while the second and third can cite
-the title itself. **Every pair shares grounds, but each argument
-loses one reader.** Even with all eight passages before them, the
-three cannot agree on where to begin.
+The first two editors can still start with the child’s birth at
+Chalcedon. The first and third can start with the Word’s birth at
+Constantinople II, while the second and third can cite the title
+itself. **Every pair shares grounds, but each argument loses one
+reader.** Even with all eight passages before them, the three
+cannot agree on where to begin.
 
 If we allow two arguments, **two passages suffice in exactly two ways**.
 Chalcedon gives the first two readers the argument from the child.
@@ -291,46 +294,54 @@ a subset of its passages and a subset of its arguments. Adding
 the requirements of further readers preserves both inclusions.
 We then keep the shortest passage lists within the argument limit.
 
-For the three editors, agreement may turn on the subject of
-Chalcedon’s birth clause. If the qualification about humanity
-attaches to the Son identified as the Word, a reader might take
-the confession to attribute the birth directly to the Word.
-Recording that birth at `451` would give all three both premises
-of `title` in the confession alone, even with their omissions in
-force.
+What would let all three editors start with the Word’s birth?
+The second editor withholds that premise at Constantinople II
+but can still infer it at Chalcedon. The third withholds the child’s
+birth, the starting point of that inference. If Chalcedon’s
+qualification about humanity attaches to the Son identified as
+the Word, a reader might take the confession to attribute the
+birth directly to the Word. Recording that birth at `451` would
+give all three both premises of `title` in the confession alone,
+even with their omissions in force.
 
 ## What can Gregory and the council prove on the same grounds?
 
-According to the local account of Constantinople II’s
-[second anathema](https://www.papalencyclicals.net/councils/ecum05.htm),
-the council calls Mary Mother of God while recounting the Word’s
-human birth. In Anathema 6 it explains why the title applies.
-The registered mapping directs a reader seeking a defence of
-*Theotokos* to Anathema 6. A reader collecting uses of the title
-would have reason to mark the earlier passage too.
+An editor could take the Word’s birth from Constantinople II and
+his divinity from Chalcedon. To establish Mary’s title on grounds
+that Constantinople II shares with Gregory of Nazianzus, we need
+each witness to supply every direct premise of the argument.
+Can we still leave out Anathema 6?
 
-What difference would that second citation make to a reader comparing
-the council with Gregory of Nazianzus? We start with the catalog
-excerpts, which give us Gregory’s claims about suffering but lack
-the title. We can add any of six council passages (`553`) and two
-from the [mapping of Letter 101](../../sources/12-gregory/case.json)
-(`Gregory101`).
+In the local excerpt from Constantinople II’s
+[second anathema](https://www.papalencyclicals.net/councils/ecum05.htm),
+the council calls Mary *mother of God and ever-virgin* while
+recounting the Word’s human birth. According to the local account,
+Anathema 6 explains why the title applies. The registered mapping
+grants *Theotokos* directly only there. A reader collecting uses
+of the title has reason to mark the earlier passage too.
+
+The catalog has no excerpt from the council (`553`). We keep the
+links for both excerpts from Gregory’s Letter 101 (`Gregory101`).
+One contrasts the capacity to suffer in the flesh with impassibility
+in divinity. The other gives Gregory’s maxim about healing. Neither
+has a link to Mary’s title. We can add any of six council passages
+and two from the [wider mapping of Letter 101](../../sources/12-gregory/case.json).
 
 Suppose we choose Anathemas 2–3 and Gregory’s
 “Ep. CI, attribution of the passion and the Marian title”.
-On the registered reading, only Gregory’s passage supplies the
-title directly, so it suffices if we **pool** the passages.
-Adding Anathema 10 lets the council’s reader reach the same
-conclusion independently. It supplies the Word’s divinity,
-and Anathemas 2–3 supply his human birth from Mary.
+On the registered reading Gregory alone supplies the title in this
+selection. Adding Anathema 10 gives us the Word’s divinity to go
+with his human birth from Mary in Anathemas 2–3. We can now establish
+the title from the council independently of Gregory.
 
 For **common grounds** we first keep only the premises both witnesses
-grant, then ask what follows. Gregory’s mapping supplies neither
-premise of the inference, so the only argument the two can share
-for the title is the direct attribution itself.
+grant directly, then ask what follows. Even the full mapping of
+Gregory’s letter supplies neither the Word’s birth nor his divinity.
+The only argument the two can share for the title starts with the
+title itself.
 
-For a pooled proof, **one addition** to the excerpts suffices, either
-Gregory’s passage on the title or Anathema 6. A shared proof needs
+If we **pool** the evidence, **one addition** to the excerpts suffices,
+either Gregory’s passage on the title or Anathema 6. A shared proof needs
 **both**. Of the [208 selections with a pooled proof](../../tests/test_warrant_coverage.py),
 exactly 64 contain both passages, since each of the other six can
 be included or left out.
@@ -350,9 +361,11 @@ selections with the birth and neither alternative gain a proof,
 raising the pooled count **from 208 to 224**.
 
 **The whole documents give the same answers under either reading.**
-With Anathema 6 always present, a second occurrence adds a place
-to cite the title while leaving the council’s direct claims and
-everything that follows from them intact.
+Anathema 6 is always present, so the earlier occurrence adds a place
+to cite the title without changing the council’s direct claims or
+their consequences. If we count the council’s use of the title in
+passing, we can cite the birth passage alongside Gregory for the
+title itself. For the council’s defence we still need Anathema 6.
 
 The [common support criterion](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title)
 tells us which gaps a further citation can fill. Every shared proof
@@ -360,8 +373,8 @@ rests on some minimal set of premises that all witnesses grant.
 If even one witness lacks a premise in its full mapping, as Gregory
 lacks the birth, that route fails. Otherwise, for each premise missing
 from a witness’s excerpts, we can choose among its [occurrences](../registry/README.md#when-one-claim-occurs-twice)
-in that witness. Combining the citations, counting each passage once
-and keeping the shortest lists gives all the [minimum additions](../../casaubon/crosswalk.py).
+in that witness. We combine the citations, count each passage once,
+and keep the shortest lists to find all the [minimum additions](../../casaubon/crosswalk.py).
 
 For suffering in the flesh, **no selection succeeds on common grounds**.
 Gregory’s full record affirms the event, whereas the editor infers it
