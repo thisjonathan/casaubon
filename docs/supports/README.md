@@ -211,9 +211,16 @@ The earlier bound of two counted only the two rule trials.
 
 ## What if an editor keeps only one of Cyril’s two claims?
 
-An editor can accept a passage while disputing one of the claims
-we draw from it. What if we allow the loss of any one grant across
-the three texts, keeping both rules available?
+Losing the anathema costs us both clauses. An editor who accepts the
+text may still dispute what we draw from just one of them. Suppose
+we keep both rules and allow the editor to withdraw any one grant
+from any one of the three documents.
+
+In these three texts the mapping records each grant just once in
+its document. Omitting Cyril’s first clause therefore removes his
+direct testimony to suffering in the anathema. If two passages in
+a document supplied the same grant, omitting one passage would leave
+the other available. Withdrawing the grant would remove both occurrences.
 
 An editor who keeps only crucifixion can still infer suffering by
 `cross`, while one who keeps only suffering needs no inference.
@@ -239,8 +246,12 @@ sufficient under individual grant withdrawal.
 
 ## What would it take to lose every proof?
 
+So far we have chosen documents to withstand a limited loss. If we
+cite all three, which combinations of objections would defeat every
+argument for the Word’s suffering in the flesh?
+
 Suppose we read Leo’s *dicitur* as mere report, withhold the inference
-`passion` and omit Cyril’s direct assertion of suffering from our account
+`passion`, and omit Cyril’s direct assertion of suffering from our account
 of Anathema 12. The Word’s suffering still follows. Cyril’s own
 crucifixion clause supplies exactly what we declined to take from Leo.
 If instead the whole anathema drops out, that last proof disappears too.
@@ -275,14 +286,15 @@ including proofs that draw on different documents.
 
 ## When would a reader notice the shorter confession?
 
-Suppose one account of Anathema 12 records both clauses and another
-keeps only crucifixion. We now want to defeat every proof in the
-shorter account while sparing a proof in the fuller one. The same
-withdrawals must apply to **both**.
+Suppose one editor records both clauses of Anathema 12 and another
+keeps only crucifixion. Every cut we found at passage scale removes
+the whole anathema, leaving the two accounts identical. To see when
+the first clause matters, we need to defeat every proof in the shorter
+account while sparing a proof in the fuller one. The same withdrawals
+must apply to **both**.
 
-With the rules fixed, no loss of whole passages can do this. As long
-as the anathema survives, its crucifixion clause suffices by `cross`.
-Once it goes, the two accounts have exactly the same evidence left.
+With the rules fixed, keeping the anathema also gives the same answer
+in both accounts. Its crucifixion clause suffices by `cross`.
 An editor who can withdraw individual grants has more freedom. Both
 Cyril’s and Leo’s crucifixion grants must go, leaving Cyril’s direct
 affirmation of suffering intact. To block the remaining argument in
@@ -584,8 +596,9 @@ the three documents together.
 
 Can the second clause of the anathema still do its work if an editor
 drops the first? `survive_grant_loss` changes the unit of loss to one
-`(document, signed claim)`. Other claims at the same locator, the same
-claim elsewhere, and independent inferences remain available.
+`(document, signed claim)`. The loss covers every direct occurrence
+of that claim in the document. Other claims at the same locator, the
+same claim in other documents, and independent inferences remain available.
 
 ```python
 from casaubon.supports import analyze
@@ -655,12 +668,21 @@ during minimization. Time and space can grow exponentially.
 
 ### Compare two accounts under the same withdrawals
 
-Which losses would make us notice the omission of Cyril’s direct
-assertion of suffering?
+Why didn’t the previous search list the withdrawal of `cross` and
+`passion` alone? With both rules gone, Cyril’s direct assertion of
+suffering still stands. In an account that omits just that assertion,
+the same two losses defeat every proof. The pair distinguishes the
+accounts, and we need both losses. Restoring either rule gives the
+shorter account a proof from one of the letters.
+
 `distinguishing_withdrawals` first omits one direct grant, a
 `(document, signed claim)` in the pool, from the shorter account
-alone. This happens before grouping grants by passage. Leo’s reading
-stays fixed and every subsequent withdrawal applies to both accounts.
+alone. At passage scale the order matters. In the fuller account the
+anathema alone suffices, so a list of minimal requirements drops the
+proof that also needs `cross`. By making the omission before grouping
+grants by passage, we retain that proof in the shorter account.
+Leo’s reading stays fixed and every subsequent withdrawal applies to
+both accounts.
 
 ```python
 from casaubon.supports import distinguishing_withdrawals
