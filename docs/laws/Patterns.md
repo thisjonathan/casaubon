@@ -723,35 +723,49 @@ get, the unique pairing in reverse order up to `≈`. Applying
 `involutive` in both orders gives both inverse laws without
 finiteness or equality of proof terms.
 
-What if each witness undergoes a different reduction? For arbitrary
-homomorphisms f from A to X and g from B to Y, `mapFactors` applies
-one map per coordinate. The law `natural` says
+What if we shorten each account in a different way before exchanging
+them? For arbitrary homomorphisms f from A to X and g from B to Y,
+`mapFactors` applies one map per coordinate. The law `natural` says
 
 ```text
 swap X Y ∘ᵐ mapFactors f g ≈ mapFactors g f ∘ᵐ swap A B
 ```
 
 Both routes send (x,y) to (g(y),f(x)), even if the maps merge choices.
-The need to exchange the maps is easiest to miss when A and B coincide.
-Consider two copies of the fork with only the source a named. Let f
-send both leaves to b and g send both to c. Each fixes a and preserves
-both arrows. Folding the target (b,c) and then swapping gives (c,b).
-Swapping first but leaving f on the left gives (b,c), another legal
-target. Checking only that an edge survives would miss the error.
+We could spot a reversal in the earlier comparison because only the
+chain had the arrow b → c. What if both readers use the same fork?
+
+Suppose only the source a is named in each copy. The first reader’s
+map f sends both leaves to b, and the second reader’s map g sends
+both to c. Each fixes a and preserves both arrows. Folding the target
+(b,c) and then swapping gives (c,b). If we swap first, c moves to
+the left, so we must apply the second reader’s map g there.
+Leaving f on the left gives (b,c) instead. Both targets receive an
+arrow from (a,a), so checking only that an arrow survives would
+miss the reversal.
+
+Naming b and c as well as a would still allow the exchange. It
+would rule out f and g, since each would move a named vertex in
+its own fork. In the square those names fix only the diagonal
+pairs, leaving (b,c) and (c,b) free to change places.
 
 The [finite check](../../tests/test_theorem_swap_product.py) covers
-all nine vertices and four edges of this square. It runs with
+all nine vertices and four edges of the square with only a named
+in each fork. It runs with
 `python3.12 -B -m unittest tests.test_theorem_swap_product`.
-The exchange works just as well with all three names in place.
-Merging the two recipients would then be impossible.
 
 ## Do two recipient variables require two recipients?
 
-With only the source a named, we can put both readers’ choices
-into a single [assignment](#which-assignments-survive-a-round-trip)
-and ask whether the recipients must differ.
-In the [fork](../patterns/README.md#from-a-clause-to-an-arrow) we draw
-one kind of arrow E from source to recipient. The [local mapping of
+In the square, the pair (b,c) filled **one blank** at the end of
+an arrow from (a,a). We can also record the two marks on a single
+copy of the [fork](../patterns/README.md#from-a-clause-to-an-arrow).
+One [assignment](#which-assignments-survive-a-round-trip) now fills
+three blanks with (a,b,c). The source x is common to both arrows,
+while y records the first reader’s choice and z the second’s.
+What would we lose if we let one arrow serve for both marks?
+
+To allow the two arrows to merge, we name only a and use one kind
+of arrow E from source to recipient. The [local mapping of
 the Exposition of the 150, Son and Spirit clauses](../../sources/03-constantinople/case.json#L8-L18)
 puts the recipient first and grants `begotten(word,father)` and
 `proceeds(spirit,father)` separately. Keeping those predicates would
@@ -768,8 +782,9 @@ The [catalog edition](https://www.fourthcentury.com/nicaea-325-constantinople-38
 and [case reference](https://www.papalencyclicals.net/councils/ecum02.htm)
 identify the sources and were not consulted.
 
-In [`SourceFork.fork`](../../agda/Patterns.agda) both arrows must
-start at the named source, so x occupies the first place in each.
+In [`SourceFork.fork`](../../agda/Patterns.agda) the repeated x
+requires the two arrows to start at the same vertex. The equation
+x = source fixes which vertex that is.
 
 ```text
 ∃ x y z. x = source ∧ E(x,y) ∧ E(x,z)
@@ -791,6 +806,9 @@ and leaf to b. The table lists x, y, and z in order.
 The assignment `original` chooses (a,b,c). Its projection `compressed`
 even satisfies y = z (`merged`), since both arrows must end at leaf.
 Including it gives (a,b,b), so the original z is lost (`lost`).
+Could we send leaf back to c instead? That would restore z at the
+expense of y. A single map back to the fork must give leaf the
+same image wherever it occurs.
 
 Insisting on y ≠ z changes the answer to the question of existence.
 The original choices qualify (`distinct`), but on the edge we would
