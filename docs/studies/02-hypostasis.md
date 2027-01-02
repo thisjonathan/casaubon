@@ -3,8 +3,8 @@
 At Alexandria in 362, one party spoke of one
 [*hypostasis*](../glossary/theology.md#hypostasis) and the other
 of “three hypostases”. How could either accept the other’s answer?
-In the account of the meeting, the bishops asked each party what
-it counted.
+In their letter to Antioch, Athanasius and his fellow bishops
+report asking each party what it counted.
 
 Those who said three counted the Father, the Son, and the Holy
 Spirit. They distinguished three persons, or **personal subsistences**,
@@ -24,12 +24,19 @@ count can be hard to establish. In his earlier reading of John
 10:30, Tertullian says that the three are one. What entitles us
 to supply the noun *persons* after *three*?
 
+We begin with the Latin, where a translator supplies a noun, and
+return to Alexandria, where the speakers explain their own usage.
+By withholding one premise at a time we can see which claims of
+agreement depend on the editor’s judgment.
+
 ## Read the two witnesses
 
 ### Tert25 · Tertullian, *Adversus Praxean* 25.1, gloss on John 10:30
 
-In explaining how Jesus and the Father can be one, Tertullian puts
-*tres* (three) and *unum* (one thing) side by side. The [local catalog](../../sources/catalog.json#L271)
+In John 10:30 Jesus speaks of himself and the Father. In explaining
+how they can be one, Tertullian puts *tres* (three) and *unum*
+(one thing) side by side. Which words belong to the verse?
+The [local catalog](../../sources/catalog.json#L271)
 credits [The Latin Library](https://www.thelatinlibrary.com/tertullian/tertullian.praxean.shtml)
 for the passage transcribed under `tertullian-unity`.
 
@@ -67,22 +74,28 @@ share without assigning an exact number to substance.
 
 ### 362 · Athanasius and the Alexandrian synod
 
-For the synod, or assembly of bishops, we have a [local account](../../sources/02-hypostasis/README.md)
-of the [*Tomus ad Antiochenos* §§5–6](https://www.newadvent.org/fathers/2818.htm).
-There is no local Greek transcription of these sections. Neither
-external edition was consulted.
+At Alexandria the synod, or assembly of bishops, asked each party
+what it meant by *hypostasis*. The [local account](../../sources/02-hypostasis/README.md)
+of their letter to Antioch, the [*Tomus ad Antiochenos* §§5–6](https://www.newadvent.org/fathers/2818.htm),
+records both replies. There is no local Greek transcription of
+these sections. Neither the external edition of the letter nor
+that of Tertullian’s *Adversus Praxean* was consulted.
 
-The speakers in §5 insist that the three are real. By rejecting
-three separate gods they give the speakers in §6 a reason to
-accept their language without surrendering divine unity. If each
-party went only so far as to recognise the other’s use of the word,
-the two counts would still be compatible, but we could cite
+Those who say “three hypostases” in §5
+insist on three real subsistences, or persons, and reject three
+separate gods. Those who say “one hypostasis” in §6 use the word
+for the divine essence. Each party accepts the other’s explanation.
+
+The rejection of three gods gives the speakers in §6 a reason to
+accept the language of §5 without surrendering divine unity. If
+each party went only so far as to recognise the other’s use of the
+word, the two counts would still be compatible, but we could cite
 neither as a joint affirmation.
 
 Under “Tomus ad Antiochenos §§5–6, senses agreed” the editor
-credits the whole synod with both counts. The first of the
-[three direct grants](../../sources/02-hypostasis/case.json#L7)
-for `362` records what the speakers in §6 count as one,
+credits the whole synod (`362`) with both counts. The first of the
+[three direct grants](../../sources/02-hypostasis/case.json#L7),
+or premises, records what the speakers in §6 count as one,
 `count(essences,one)`. The second records what the speakers in §5
 count as three, `count(hypostases,three)`. In a formula
 `hypostases` always counts persons. Reading the Greek word that
@@ -122,8 +135,9 @@ differences, yet finds two cherubim counted singly despite their
 likeness.
 
 Gregory’s “one, one, one” would still give a total of three.
-The “one” of §6 is itself a total. If both parties counted essences,
-§5 would contradict §6 however we recited the numbers. What resolves
+At Alexandria, by contrast, the “one” of §6 is itself a total.
+If both parties counted essences, §5 would contradict §6 however
+we recited the numbers. What resolves
 the difficulty is the speakers’ account of what each counts *as a
 hypostasis*. The comparison implies no dependence between the texts.
 Gregory supplies neither a definition for the parties nor a grant
@@ -140,9 +154,11 @@ under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 ## Change the question, then change the evidence
 
 What happens if we keep the number three and change what we count?
-In each column we reason from one document’s grants alone. Both
-give us one essence (`SUPPORTED`) and so rule out three essences
-(`OPPOSED`). For three persons the Latin column reads `OPEN`.
+We take the premises the editor assigns to Tertullian’s gloss on
+John 10:30 (`Tert25`) and to the Alexandrian synod (`362`) separately.
+Both give us one essence (`SUPPORTED`) and so rule out three essences
+(`OPPOSED`). For three persons Alexandria gives us `SUPPORTED`,
+while the Latin column reads `OPEN`.
 Neither that count nor its denial follows from the excerpt under
 the rules we are using.
 
@@ -163,10 +179,11 @@ A parallel rule excludes two persons. With `Tert25` we lack the
 personal count that would let us make either inference.
 
 The [comparison of natural and personal wills](07-wills.md#replay-the-two-readings)
-shows why the source of that second count matters. Both `681` and
-`2014` count two natural wills, the divine and human capacities to
-will. Only Cairo §8 supplies one will for the person who acts.
-The selected clauses of `681` leave that question open.
+shows why the source of a second count matters. The council of
+Constantinople III (`681`) and the agreed statement at Cairo (`2014`)
+both count two natural wills in Christ, the divine and human
+capacities to will. Only Cairo §8 supplies one will for the person
+who acts. The selected clauses of `681` leave that question open.
 
 ## Check the comparison
 
@@ -226,11 +243,18 @@ now rule out one person and retain the one essence supplied by
 
 ### Reproduction · can the other two Alexandrian grants recover three?
 
-At Alexandria we can withhold the count of three persons and ask
-whether it follows anyway. In `python3.12 -B dialogue.py` the reader
-A takes the other two grants of `362` as hypothetical commitments.
-Both additions report `OPEN` before commitment. A then keeps the
-personal reading fixed while adding the full document.
+Suppose we credit the Alexandrian synod with one essence and
+with the claim that the Word (the Son) shares the Father’s essence.
+Can we infer three persons without taking that count directly
+from the speakers in §5 of the synod’s letter to Antioch?
+
+In a fresh `python3.12 -B dialogue.py` session, the reader A starts
+without documents, commitments, or readings. A adds the two premises
+in turn (`+`) as hypothetical commitments. Each move reports `OPEN`
+before commitment, since neither the claim nor its denial follows
+from what A has so far. A then takes *hypostasis* to mean person
+and asks (`?`) about three persons and one. A repeats both questions
+with the full Alexandrian record (`362`).
 
 ```dialogue
 A + count(essences,one)
@@ -244,14 +268,16 @@ A ? one hypostasis   # OPPOSED
 ```
 
 Knowing that the Word and Father share an essence adds names to
-the account of unity. It still gives A no total for persons. Only
-one formula is new when A adds `362`, the count of three from which
-`hypostasesThreeExcludesOne` derives the denial of one.
+the account of unity. It still gives A no total for persons. The
+only new premise in `362` is the count of three (`SUPPORTED`).
+From it the rule `hypostasesThreeExcludesOne` derives the denial
+of one (`OPPOSED`).
 
 ### Reproduction · the two witnesses separately
 
-This time T and A each select one document and try both senses
-in turn. The [reading commands](../../casaubon/dialogue.py#L31)
+T reads Tertullian (`Tert25`) and A the Alexandrian synod (`362`).
+What can each establish alone as we change the sense of *hypostasis*
+from essence to person? The [reading commands](../../casaubon/dialogue.py#L31)
 determine what the English phrases count. The explicit formula for
 two asks about personal subsistences regardless of that choice.
 
@@ -295,10 +321,11 @@ separate replies. `T ? three hypostases` returns `OPEN` and
 
 ### Reference · common conclusions and the original exchange
 
-The comparison `python3.12 -B dialogue.py --common Tert25 362`
-asks what each witness can establish independently. Both affirm
-one essence and deny two and three essences. What if we read
-*unitatem* as sharing and withhold the exact count?
+What can Tertullian (`Tert25`) and the Alexandrian synod (`362`)
+each establish independently? The comparison
+`python3.12 -B dialogue.py --common Tert25 362` finds that both
+affirm one essence and deny two and three essences. What if we
+read Tertullian’s *unitatem* as sharing and withhold the exact count?
 
 In a pool the change is invisible whenever the other witness
 already supplies one essence. Besides Alexandria, two passages
@@ -327,10 +354,12 @@ the denial directly, while the editor of `Tert25` infers it from
 one essence. Withhold the count and we lose a common conclusion.
 There was never a common premise to lose.
 
-At Alexandria those who counted three persons could hear an
-affirmation of divine unity in the other party’s answer. In their
-own sense of *hypostasis*, the same words would deny the distinction
-between the three.
+In that example the reader and editor agree on what they deny.
+At Alexandria even the meaning of the claim is at issue.
+Those who counted three persons could hear an
+affirmation of divine unity in the other party’s “one hypostasis”.
+In their own sense of *hypostasis*, the same words would deny the
+distinction between the three.
 
 The [original exchange](../../sources/02-hypostasis/dialogue.txt),
 replayed by `python3.12 -B -m casaubon run 02`, gives both invented
@@ -366,14 +395,15 @@ how far the parties went in accepting one another’s language.
 
 ## Whose essence is one?
 
-Suppose we grant that both parties affirmed one essence and three
-persons. Can we now cite them together for the claim that the Word
-shares the Father’s essence?
+Suppose we grant that both parties at Alexandria affirmed one
+essence and three persons. Can we now cite them together for
+the claim that the Word (the Son) shares the Father’s essence?
 
-We may well read §6 as describing what the three persons of §5
-share. If we identify those three as the Father, the Son, and the
-Spirit, the Word as Son shares the Father’s essence. But neither
-count names anyone. The [rules for exact counts](../../casaubon/corpus.py#L94-L101)
+We may well read §6 of the *Tomus ad Antiochenos* as describing
+what the three persons of §5 share. If we identify those three
+as the Father, the Son, and the Spirit, the Word as Son shares
+the Father’s essence. But neither count names anyone. The
+[rules for exact counts](../../casaubon/corpus.py#L94-L101)
 can exclude rival totals but cannot supply names. The editor
 records the relation between the Word and the Father separately.
 
@@ -415,9 +445,11 @@ share the premise that proves it. Conversely, any proof from shared
 premises is available to each witness. This explains why the two
 comparisons agree even after any deletion from either record.
 
-The [Twelfth Anathema](../../sources/04-ephesus/case.json) shows
-why we need both questions. Even if we retain only crucifixion in
-`Cyril12`, the editor’s rule still gives us suffering in the flesh.
+Why distinguish common conclusions from common premises if the
+two comparisons always agree here? In the [Twelfth Anathema](../../sources/04-ephesus/case.json)
+(`Cyril12`), Cyril says that the Word suffered in the flesh and was
+crucified in the flesh. Even if we retain only crucifixion, the
+editor’s rule still gives us suffering in the flesh.
 On the [reading of Letter 101](12-gregory.md) that credits Gregory
 with actual suffering, the two witnesses still agree on the event,
 but they have lost their common premise for it. If Gregory affirms
@@ -434,8 +466,9 @@ in a list of losses. Only the second retains a common proof.
 
 ### Could the two counts do the work of the third premise?
 
-The same council lets us test what an editor would commit to by
-making the Alexandrian inference a general rule. The [mapping of
+If one essence and three persons suffice to show that the Word
+shares the Father’s essence at Alexandria, what follows when we
+find both counts at Constantinople II? The [mapping of
 Anathema 1](../../sources/06-one-nature/case.json#L8-L11) gives
 `553` one essence and three personal subsistences. Nowhere in the
 selected grants does it say that the Word shares the Father’s
@@ -469,9 +502,10 @@ how we read Anathema 1.
 ## Which witnesses survive a change of editor?
 
 Even if we set aside the question of who shares the one essence,
-we still have to decide whose count it is. In the registered
-exchange Lucian changes from essence to person, and the answer
-to “one hypostasis” changes from support to opposition. A reader
+we still have to decide whose count it is. In the reconstruction
+of the Alexandrian exchange, the imaginary reader Lucian changes
+the sense of *hypostasis* from essence to person. The answer to
+“one hypostasis” changes from support to opposition. A reader
 of Tertullian making the same switch goes from support to silence.
 Either difference lets us recover the reading from the answer.
 
@@ -481,14 +515,18 @@ the synod affirmed or what Tertullian meant by *one*?
 
 ### What did the parties agree to count?
 
-The [local account of the *Tomus*](../../sources/02-hypostasis/README.md)
-allows a range of judgments about assent. At one extreme,
-**Agreement**, the registered reading of `362`, credits the synod
-with both one essence, **E** (`count(essences,one)`), and three
-personal subsistences, **H** (`count(hypostases,three)`). At the
-other, **Accommodation** takes mutual acceptance as evidence that
-each party recognises the other’s usage and withholds both counts
-from the joint formula.
+At Alexandria one party used *hypostasis* to count three real
+subsistences, or persons (§5 of the synod’s letter to Antioch).
+The other counted one divine essence (§6). The [local account of the *Tomus*](../../sources/02-hypostasis/README.md)
+says each party accepted the other’s explanation. Which counts
+can we attribute to the synod as a whole?
+
+The registered reading of the synod (`362`), **Agreement**, credits
+both parties with one essence, **E** (`count(essences,one)`), and
+three personal subsistences, **H** (`count(hypostases,three)`).
+At the other extreme, **Accommodation** takes mutual acceptance
+as evidence that each party recognises the other’s usage. On this
+reading we withhold both counts from the joint formula.
 
 An editor might also give one explanation more weight. **Essence**
 takes the definition in §6 as the basis for a joint affirmation
@@ -499,33 +537,43 @@ reading the synod affirms H, while §6 explains how one party could
 say “one” without denying the three. The editor attributes E
 only to the speakers in §6.
 
-All four readings set aside the trial rule and retain **R**
-(`sameessence(word,father)`) directly. Holding R fixed preserves
-the common premise with Nicaea even under Accommodation and lets
-us vary just the counts. R alone entails neither count, and the
-summary alone does not establish R. Although the [local XML inventory](../../sources/_texts/first1k/README.md)
+In all four readings we grant directly that the Word (the Son)
+shares the Father’s essence, **R** (`sameessence(word,father)`).
+We set aside the trial rule that would infer R from E and H.
+Holding R fixed preserves the common premise with the creed of
+Nicaea even under Accommodation and lets us vary just the counts.
+R alone entails neither count, and the summary alone does not
+establish R. Although the [local XML inventory](../../sources/_texts/first1k/README.md)
 includes other works under Athanasius, it supplies no Greek text of
 the *Tomus* against which to test either asymmetry.
 
-For `Tert25` the editor must decide how far Tertullian’s
-explanation of *unum* warrants an exact count. **Substance**
-retains the registered E. **Sharing** gives more weight to
-*non ad numeri singularitatem* and withholds even that count.
-Its empty list of grants reflects the limits of the available
-predicates.
+Tertullian poses a different problem. In his gloss on John 10:30
+(`Tert25`) he explains how the three are one thing (*unum*) by
+appealing to unity of substance. Does that give us an exact count?
+**Substance** retains the editor’s count of one essence (E).
+**Sharing** gives more weight to Tertullian’s rejection of
+numerical singularity (*non ad numeri singularitatem*) and
+withholds even that count.
+Its empty list of premises reflects the limits of the available
+predicates, which cannot express this description of sharing.
 
-Either reading can accommodate **D** (`!count(hypostases,one)`) if
-we take the “person” supplied by the gloss in the technical sense
-of personal subsistence. Adding D to Substance gives **Gloss** and
-adding it to Sharing gives **Denial**. Neither move commits us to a
-positive personal count. As a further stress test, **Three** takes
-*tres* to supply H alongside E. Here D follows by exclusion without
-a further direct grant.
+The catalog translator supplies “person” for *unus* in *non unus*.
+If we understand “person” as personal subsistence, either reading
+can accommodate a denial of one person, **D** (`!count(hypostases,one)`).
+Adding D to Substance gives **Gloss** and adding it to Sharing gives
+**Denial**. Neither move commits us to a positive personal count.
+As a further stress test, **Three** takes *tres* (three) to count
+persons, giving us H alongside E. Here D follows by exclusion
+without a further direct grant.
 
-Each row replaces one document’s grants in full for the sake of
-the trial. To see whether the witness distinguishes the senses of
-a phrase, we compare the verdicts for the same number **within the
-same row**, first as a count of essences and then of persons.
+Can we tell which sense of *hypostasis* a reader chose from the
+answer to “one hypostasis” or “three hypostases”? Each row gives
+one document’s full set of premises, or grants, for the trial.
+We compare the verdicts for the same number **within the same
+row**, first as a count of essences and then of persons. Here
+`SUPPORTED` means the premises establish the count, `OPPOSED`
+means they rule it out, and `OPEN` means neither follows under
+the rules in use.
 
 | Mapping | Grants | One essence | One person | Three essences | Three persons |
 | --- | --- | --- | --- | --- | --- |
@@ -563,10 +611,11 @@ document’s mapping fixed across both numbers.
 
 Accommodation and Denial each leave three essences and three
 persons open. The [Agda lemma Independent.combine](../../agda/Observations.agda)
-explains why both witnesses can fail us at once. For a fixed pair
-of readings, if each document admits a choice that gives them the
-same answer, independent choices let all those ties occur together.
-The lemma assumes independence and leaves the choices to the editor.
+explains why both witnesses can fail us at once. Suppose that for
+each document an editor can choose premises that give the two
+readings of a phrase the same answer. If the choices are independent,
+the editor can make them all at once. The lemma assumes independence
+and leaves the choices to the editor.
 
 In 18 of the 20 assignments at least one witness distinguishes
 both phrases on its own. The two exceptions differ over “one
@@ -577,10 +626,13 @@ distinctions.
 
 ### Which minimum selections still work across all seven phrases?
 
-Of the four witnesses among 22 that distinguish both hypostasis
-phrases in the reference edition, only the letter of `382` and
-the council of `553` still do so in all 20 assignments. We vary
-`362` and `Tert25` alone. Which selections depend on their testimony?
+In the reference edition four of the 22 documents distinguish
+essence from person for both “one hypostasis” and “three hypostases”.
+Across the 20 ways of reading Alexandria (`362`) and Tertullian
+(`Tert25`), only the letter of `382` and the council of `553`
+always do so. We leave those two witnesses and the rest of the
+collection unchanged. Which selections depend on the disputed
+passages?
 
 The [study of how many witnesses we need](../research/witnesses.md#why-two-become-five)
 covers eleven pairs of readings. The two hypostasis phrases,
@@ -589,11 +641,13 @@ pair. “One nature” and “one incarnate nature” each have three
 readings and so contribute three pairs apiece.
 
 One witness per pair suffices to distinguish all the readings.
-By the [deletion theorem](../../agda/Separation.agda#L103) (`classification`),
-a selection does so before and after any single loss exactly when
-each pair has at least two distinct witnesses. Essence and
-Subsistences serve equally well here because both keep `362`
-available for both hypostasis phrases.
+What if we lose a document? By the [deletion theorem](../../agda/Separation.agda#L103)
+(`classification`), a selection works before and after any single
+loss exactly when each pair has at least two distinct witnesses.
+If we lose one, the other remains. Conversely, removing the first
+witness must leave us a second. Essence and Subsistences serve
+equally well here because both keep `362` available for both
+hypostasis phrases.
 
 The [finite check](../../tests/test_foundations_hypostasis.py) compares
 full verdicts using [`assess` and `distinctions`](../research/observations.md).
@@ -648,6 +702,10 @@ distinction.
 
 ### Can one comparison survive alone?
 
+If we take Tertullian’s *non unus* to rule out one person, can we
+distinguish the two senses of “one hypostasis” even if we cannot
+distinguish those of “three hypostases”?
+
 In a fresh `python3.12 -B dialogue.py` session B starts without
 documents, commitments, or readings and uses explicit formulas
 throughout. With no grants, as in Sharing, all four questions
@@ -689,8 +747,9 @@ python3.12 -B -m unittest tests.test_foundations_hypostasis
 
 B can now tell the two senses of “one hypostasis” apart without
 knowing how many persons there are. That is how far the “person”
-in the gloss of *non unus* can take us on its own. In §5 we have
-what the gloss lacks, an explicit count of three real subsistences.
+in the gloss of *non unus* can take us on its own. In §5 of the
+Alexandrian *Tomus* we have what the gloss lacks, an explicit
+count of three real subsistences.
 To attribute that count to the whole synod we would need evidence
 that those who accepted the explanation also affirmed the count
 themselves. The local summary leaves that question open.
