@@ -12,16 +12,13 @@ def headings(text):
 
 
 class ResearchRoutes(unittest.TestCase):
-    def test_opening_links_to_worked_results(self):
+    def test_links_to_worked_results(self):
         guide = ROOT / "docs/research/README.md"
         self.assertTrue(guide.is_file())
         root = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("](docs/research/README.md)", root)
         text = guide.read_text(encoding="utf-8")
-        sections = dict(headings(text))
-        argument = "what-does-agreement-on-a-doctrine-tell-us-about-its-grounds"
-        self.assertIn(argument, sections)
-        links = re.findall(r"\]\(([^)]+)\)", text[:sections[argument]])
+        links = re.findall(r"\]\(([^)]+)\)", text)
         for page, anchor in (
             ("agreement-topology.md", "when-one-triangle-replaces-another"),
             ("witnesses.md", "why-two-become-five"),

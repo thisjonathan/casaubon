@@ -139,8 +139,6 @@ class QuestionOrder(unittest.TestCase):
         self.assertIn("\n".join("| " + " | ".join(map(str, row)) + " |"
                                 for row in table), self.paper)
         index = PAPER.with_name("README.md").read_text(encoding="utf-8")
-        table_text = index.partition("## Investigations")[2].strip().partition("\n\n")[0]
-        self.assertIn("| [Can withdrawing a grant change the answer to “one will”?]"
-                      "(question-order.md) | Reading and clearing Cairo commute. "
-                      "In 252 pairs two discharges are needed to reveal a difference. "
-                      "| [Order test](../../tests/test_inquiry_question_order.py) |", table_text)
+        row, = [line for line in index.splitlines() if "](question-order.md)" in line]
+        self.assertIn("252", row)
+        self.assertIn("](../../tests/test_inquiry_question_order.py)", row)

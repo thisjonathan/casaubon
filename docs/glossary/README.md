@@ -4,7 +4,7 @@ At Alexandria in 362, one party spoke of **three hypostases** and
 the other of “one hypostasis”. How could each accept the other’s
 explanation? In the [local account of the *Tomus ad Antiochenos*](../../sources/02-hypostasis/README.md),
 the bishops ask what each party counts. The speakers in §5 count
-the Father, Son and Holy Spirit as three distinct persons, or
+the Father, Son, and Holy Spirit as three distinct persons, or
 personal subsistences. Those in §6 count the one divine essence
 they share.
 
@@ -18,9 +18,10 @@ we write `count(essences,one)`.
 
 The [Alexandrian mapping](../../sources/02-hypostasis/case.json#L7-L11)
 records this claim and `count(hypostases,three)` as separate **grants**,
-claims the editor attributes directly to the passage. Whether each
-party also adopted the other’s count is less clear. For `362` we have
-a local summary and mapping but no Greek transcription in the catalog.
+claims the editor attributes directly to the passage. Accepting
+another party’s explanation need not mean adopting its count.
+For `362` we have a local summary and mapping but no Greek
+transcription in the catalog.
 
 ## Follow the evidence
 
@@ -29,16 +30,14 @@ fill each place in a formula. In `count(Axis,Number)`, the first
 place tells us what we count (the **axis**) and the second gives
 the total. The [offline glossary](#offline-reference) lists the
 possible entries under their types, or **sorts**. Under **Sorts → Number**,
-the link **count · 2** shows where `one`, `two` and `three` fit
-in the predicate `count`. Follow **1 · Axis** to see the choices
-for the first place.
+the link **count · 2** shows where `one`, `two`, and `three` fit
+in the predicate `count`. The link **1 · Axis** lists the choices
+for the first place, including `essences` and `hypostases`.
 
-What if both parties meant persons? Since `essences` and
-`hypostases` both pass the type check for the first place, we can
-try that reading simply by replacing `essences` with `hypostases`
-and keeping `one`. The [dialogue readings](../../casaubon/dialogue.py#L33-L38)
-let us test both senses of each phrase against Alexandria (`362`)
-and Tertullian (`Tert25`) separately.
+What if both parties meant persons? Replacing `essences` with
+`hypostases` while keeping `one` still gives a well-typed question.
+The table tests both [dialogue readings of *hypostasis*](../../casaubon/dialogue.py#L33-L38)
+against Alexandria (`362`) and Tertullian (`Tert25`) separately.
 
 | Phrase | Reading | Typed question | `362` | `Tert25` |
 | --- | --- | --- | --- | --- |
@@ -47,18 +46,15 @@ and Tertullian (`Tert25`) separately.
 | `three hypostases` | `essence` | `count(essences,three)` | OPPOSED | OPPOSED |
 | `three hypostases` | `person` | `count(hypostases,three)` | SUPPORTED | OPEN |
 
-Follow **count · 1** back to the examples to see why the first two
-answers differ at Alexandria. Under **Direct · 362**, the grants
-for one essence and three persons both cite
-“Tomus ad Antiochenos §§5–6, senses agreed”. One essence is given
-directly, while the denial of one person follows from three.
-
-Under **Derived · 362**, the `!` marks that denial in
-`!count(hypostases,one)`. The entry links to
-`hypostasesThreeExcludesOne` and its premise `count(hypostases,three)`.
-The [exclusion rule](../../casaubon/corpus.py#L94-L101) rules out rival
-totals only on the same axis. The signature `count(Axis,Number)`
-alone says nothing about which totals exclude each other.
+In the Alexandrian column, the denial in the second row follows from
+the grant in the fourth. The glossary link **count · 1** leads to the examples.
+Under **Direct · 362**, the grants for one essence and three persons
+both cite “Tomus ad Antiochenos §§5–6, senses agreed”.
+Under **Derived · 362**, the `!` in `!count(hypostases,one)` marks
+the denial. The entry links to `hypostasesThreeExcludesOne` and its
+premise `count(hypostases,three)`. The [exclusion rule](../../casaubon/corpus.py#L94-L101)
+rules out rival exact totals only on the same axis. The signature
+`count(Axis,Number)` alone imposes no such exclusion.
 
 ### What does Tertullian count?
 
@@ -80,21 +76,20 @@ two and three undecided.
 ### Does agreement on two wills settle the count of one?
 
 In the [wills dialogue](../../sources/07-wills/dialogue.txt), A and B
-start with the same clauses of Constantinople III (`681`). Until A
-chooses what to count, “one will” is `AMBIGUOUS`. A counts Christ’s
-natural capacities to will, human and divine. Since the
-[mapping of the Exposition, natural volitions and action](../../sources/07-wills/case.json#L16-L21)
-grants `count(naturalwills,two)`, one natural will is `OPPOSED`.
+share the same clauses of Constantinople III (`681`). A’s question about “one will” is
+`AMBIGUOUS` until A counts Christ’s natural capacities to will, human
+and divine. The [grant from the *Exposition* on natural volitions and action](../../sources/07-wills/case.json#L16-L21),
+`count(naturalwills,two)`, rules out one natural will (`OPPOSED`).
 
-B counts the will of the person who acts. Although the council
-mapping grants one acting subject, no rule turns that into a count
-of personal wills. In the [offline glossary](#offline-reference),
-**count → Trial judgments** shows `B ? one will` with `will=personal`
-at lines 11 and 14. What changes is B’s evidence. At line 11
-`count(personalwills,one)` is `OPEN`. By line 14 B has added the
-Cairo agreement (`2014`), whose [direct grant from §8](../../sources/07-wills/case.json#L34-L39)
-makes it `SUPPORTED`. The English phrase belongs to the hypothetical
-exchange. Neither mapping supplies a transcription of those words.
+B asks about the will of the person who acts. In the [offline glossary](#offline-reference)
+under **count → Trial judgments**, lines 11 and 14 agree in **Phrase**
+(`B ? one will`) and **Reading** (`will=personal`) but differ in **Documents**.
+At line 11, `count(personalwills,one)` is `OPEN`. No rule converts
+the grant of one acting subject into a count of personal wills.
+By line 14, B has added the Cairo agreement (`2014`), whose
+[direct grant from §8](../../sources/07-wills/case.json#L34-L39) makes
+the answer `SUPPORTED`. The English phrase belongs to the hypothetical
+exchange. Neither mapping transcribes it.
 
 ### Can the same answer have different grounds?
 
@@ -136,7 +131,7 @@ for vocabulary or Greek and Latin phrases. Tab moves between links
 and controls, Enter follows links, and Enter or Space toggles lists
 such as the rules under **count**. Edition addresses are plain text.
 Regenerate the page after changing the signature, mappings, transcripts,
-catalog or rules.
+catalog, or rules.
 
 The command checks arguments before loading cases, so `--help` works
 even with a broken registry. Unsupported arguments exit with status 2.
@@ -180,8 +175,7 @@ EOF
 ```
 
 The glossary draws its rows from the registered transcripts. **Phrase**
-shows the command without comments and **Reading** gives the speaker’s
-choice at that turn.
+omits comments and **Reading** gives the speaker’s choice at that turn.
 An explicit formula carries no reading even if the speaker chose one.
 For a phrase commitment the glossary shows the premises available
 beforehand, then any clash in a separate row with updated premises.
@@ -201,7 +195,7 @@ python3.12 -B -m casaubon source Gregory101 'healed(intellect)'
 
 ## Scope
 
-The page lists every [declared sort, term, predicate and ground rule](../../casaubon/corpus.py).
+The page lists every [declared sort, term, predicate, and ground rule](../../casaubon/corpus.py).
 Positions start at one, even when a sort repeats. The parser checks
 the standard spelling of each affirmation or denial. For instance,
 `fusion` says that divinity and humanity blend beyond distinction.
@@ -219,7 +213,7 @@ premises. External editions were not consulted. The page enumerates
 no further combinations of arguments or documents.
 
 **Trial judgments** replay the [dialogues](../dialogues/README.md),
-including checks before commitment, clashes and pooled questions.
+including checks before commitment, clashes, and pooled questions.
 Pooling lets speakers combine premises. The table above keeps the
 witnesses separate.
 

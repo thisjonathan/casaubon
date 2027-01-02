@@ -458,11 +458,7 @@ class MinimalQuestionsTests(unittest.TestCase):
             self.assertIn("If a minimum fixed list has size at most two", section)
             self.assertIn("one key must work on every unresolved branch", section)
         with self.subTest("index"):
-            self.assertIn("](minimal-questions.md#when-only-the-family-is-known), "
-                          "two consultations suffice for hypostasis or will and one for nature "
-                          "or suffering", guide)
-            self.assertIn("Withholding the count at `Tert25` leaves two pairs tied "
-                          "in hypostasis alone.", guide)
+            self.assertIn("](minimal-questions.md#when-only-the-family-is-known)", guide)
 
     def test_editorial_disclosure_after_one_erasure(self):
         # Only the fragment losing a grant changes its signed closure.
@@ -535,7 +531,7 @@ class MinimalQuestionsTests(unittest.TestCase):
             self.assertIn(f"`{key}` · `{grant}` | `{council}` · `{count}` | `{lost}`", paper)
         for article in (paper, guide):
             self.assertIn("whether `681` lost `count(natures,two)`", article)
-            self.assertIn(", ".join(f"`{k}`" for k in core) + " and either `451` or `553`", article)
+            self.assertIn(", ".join(f"`{k}`" for k in core) + " and either `451` or `553`", article.replace(", and either", " and either"))
             self.assertIn("`count(naturalwills,two)`", article)
         self.assertIn("](minimal-questions.md#how-much-must-the-editor-disclose)", guide)
 

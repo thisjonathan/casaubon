@@ -154,6 +154,5 @@ class ExtraAxiomTests(unittest.TestCase):
             ])
         self.assertIn("\n".join(reduced), self.paper)
         index = (RESEARCH / "README.md").read_text(encoding="utf-8")
-        table = index.partition("## Investigations")[2].strip().partition("\n\n")[0]
-        self.assertRegex(table, r"\]\(extra-axiom\.md\).*two edits.*"
+        self.assertRegex(index, r"\]\(extra-axiom\.md\).*two edits.*"
                                 r"\(\.\./\.\./tests/test_inquiry_extra_axiom\.py\)")

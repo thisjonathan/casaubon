@@ -93,8 +93,7 @@ class PreservingForks(unittest.TestCase):
         page = GUIDE / "preserving-forks.md"
         self.assertTrue(page.is_file(), "missing study of partial names")
         article = page.read_text(encoding="utf-8")
-        table = (GUIDE / "README.md").read_text(encoding="utf-8").partition(
-            "## Investigations")[2].strip().partition("\n\n")[0]
+        table = (GUIDE / "README.md").read_text(encoding="utf-8")
         entry, = [line for line in table.splitlines() if "(preserving-forks.md)" in line]
         self.assertIn("(../../tests/test_inquiry_preserving_forks.py)", entry)
         self.assertIn("python3.12 -B -m unittest tests.test_inquiry_preserving_forks", article)

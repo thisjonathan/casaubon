@@ -8,33 +8,32 @@ for one personal will in Christ? He has told us whose
 will the Son **is**. To ask how many wills the Son **has** is already
 to change his place in the sentence.
 
-Consider a stronger reason for speaking of “one will”. In the local
-account of the *Exposition of faith* at Constantinople III, one
-person acts and Christ’s human will follows his divine will. Given
-their agreement, we might ascribe one will to the person who
-exercises both. Yet to say that one *follows* the other we have
-already distinguished two capacities to will, one belonging to
-Christ’s human nature and one to his divine nature.
+We have a stronger reason to speak of “one will” when we turn to
+Constantinople III. On the reading adopted here, Christ’s human
+will follows his divine will. To say that one *follows* the other
+is already to distinguish two capacities to will, one belonging
+to Christ’s human nature and one to his divine nature. Given their
+agreement, might we ascribe one will to the person who exercises
+both?
 
-In Casaubon’s dialogue “one will” is **AMBIGUOUS** until a reader
-specifies **what bears the will**. A and B put the same words to
-the same council. A asks whether Christ has just one natural
-faculty of willing. The council’s count of two rules that out
-(**OPPOSED**). B asks whether Christ as the person who acts has
-one personal will. The selected clauses leave that question
-**OPEN**. They give B grounds neither to affirm the claim nor to
-deny it.
+In Casaubon’s dialogue “one will” is **AMBIGUOUS** until we say
+**what bears the will**. A and B put those words to the same
+council. A asks about a single natural faculty of willing, which
+the council’s count of two rules out (**OPPOSED**). B asks about
+one personal will. The selected clauses give B grounds neither
+to affirm that count nor to deny it (**OPEN**).
 
-B now asks the personal question again, this time admitting a
-second witness alongside the council. On the local reading of §8,
-the Cairo agreement of 2014 attributes one personal will to the
-acting subject (**SUPPORTED**). Since §8 also assigns each nature
-its own will, B can cite Cairo alone for both counts.
+B keeps the personal reading and admits a second witness, the
+Cairo agreement of 2014. On the local reading of §8, B can now
+affirm one personal will (**SUPPORTED**). Since §8 also assigns
+a will to each of Christ’s two natures, we can cite Cairo alone
+for both counts.
 
 ## From a phrase to a count
 
-How far can we get from the count of two natures alone? Consider
-the phrase from Chalcedon’s Definition transcribed in the catalog
+How much follows from the two natures alone? We can see what
+the numeral counts in this phrase from Chalcedon’s Definition,
+transcribed in the catalog
 entry [chalcedon-natures](../../sources/catalog.json#L156-L174),
 key `451`, **Final confession, four adverbs**
 ([Early Church Texts · Greek text](https://earlychurchtexts.com/main/chalcedon/chalcedonian_definition.shtml)).
@@ -307,13 +306,13 @@ and their [editorial mapping](../../sources/07-wills/case.json).
 I have not consulted the editions linked below.
 
 **`681` · [Constantinople III (680–681)](https://www.papalencyclicals.net/councils/ecum06.htm).**
-In the local account of the *Exposition of faith*, just after the
-summary of the five synods (earlier councils), the human will
-follows the divine. Reading their agreement as identity would
-contradict the explicit count of two natural wills. The editor
-therefore records separately how many wills there are and how
-they relate. Each grant carries a sign, affirmation or denial.
-The `!` in `!opposition` denies that the wills conflict.
+The local summary directs us to the *Exposition of faith* just
+after the review of the five synods (earlier councils). The editor
+draws the count of one subject from the confession there. The
+later clauses distinguish two natural wills and describe how
+they agree. Reading agreement as identity would contradict that
+count. Each grant carries a sign, affirmation or denial. The
+`!` in `!opposition` denies that the wills conflict.
 
 | Local locator | Relevant direct signed grants |
 | --- | --- |
@@ -322,27 +321,26 @@ The `!` in `!opposition` denies that the wills conflict.
 
 **`2014` · [Anglican–Oriental Orthodox Agreed Statement on Christology, Cairo revision, §8, p. 5](https://www.anglicancommunion.org/wp-content/uploads/2026/02/anglican-oriental-orthodox-agreed-statement-on-christology-cairo-2014.pdf#page=5).**
 The local summary of §8 reads “Each nature has its own will and
-energy. The single acting subject has one personal will.” The first
-sentence assigns a will and an energy, or power to act, to each
-nature. The second turns to the person who exercises those powers.
+energy. The single acting subject has one personal will.” The
+first sentence assigns each nature a will and an energy, or
+power to act. In the second, “single” tells us how many subjects
+act. Only “one personal will” answers B. The editor records these
+two counts separately among the four grants for §8.
 
-In that second sentence “single” tells us how many subjects act.
-Only when we reach “one personal will” do we have an answer to B.
-The editor therefore makes two separate grants. If the wording of
-§8 itself warranted counting only the subject here, we could keep
-the single agent and still have to leave B’s question **OPEN**.
+If the wording of §8 itself warranted counting only the subject
+here, we could keep the single agent and still have to leave
+B’s question **OPEN**.
 
 | Local locator | Direct signed grants |
 | --- | --- |
 | [§§4–5, union and distinction](../../sources/07-wills/case.json#L28-L33) | `union`, `!fusion`, `!separated`, `!divided` |
 | [§8, natural faculties and personal will](../../sources/07-wills/case.json#L34-L39) | `count(subjects,one)`, `count(naturalwills,two)`, `count(operations,two)`, `count(personalwills,one)` |
 
-Both witnesses give us one subject, two natural wills and two
-operations. If one subject implied one personal will, the first
-passage of `681` would already answer B and §8 would repeat the
-answer. But the [exact count rule](../../casaubon/corpus.py#L94-L101)
-excludes other numbers only for the same thing counted. No rule
-takes us from a count of subjects to a count of wills.
+If one subject implied one personal will, the first passage of
+`681` would already answer B. The [exact count rule](../../casaubon/corpus.py#L94-L101)
+excludes other numbers only for the same thing counted. One
+subject rules out two subjects. No rule takes us from a count
+of subjects to a count of wills.
 
 ### What can the editor leave implicit?
 
@@ -362,7 +360,7 @@ for instance, requires both that the Word is God and that Mary bore
 him in his humanity. The second premise is missing.
 
 Losing the title also changes which witnesses we can cite together.
-The [calculation](../../tests/test_warrant_warrant_681.py) withdraws
+The [test of the council’s grants](../../tests/test_warrant_warrant_681.py) withdraws
 one council grant at a time and counts each of the other 21 witnesses
 once if the comparison changes. The first measure asks whether both
 sides reach the same conclusion, including a denial, by any argument
@@ -578,27 +576,18 @@ each document as the numeral changes from one to two.
 | personal | natural | Independent only | OPEN | OPPOSED | OPEN | SUPPORTED |
 | personal | personal | Both | OPEN | SUPPORTED | OPEN | OPPOSED |
 
-Read down the column headed “One in Cairo”. The second and fourth
-rows both affirm one personal will. Only the second looks like a
-reversal of the council’s answer, because there we have asked the
-council about a natural will. Ask Cairo that question too, as in
-the first row, and both witnesses reject one and affirm two.
-Cairo alone supports both counts we put side by side, two natural
-wills and one personal will.
-
-The fourth row shows what Cairo adds. When we ask both witnesses
-about the person, the council fragment gives neither answer and
-§8 affirms one personal will. The third row starts from the same
-silence but misses the contribution of §8 by switching back to
-natural faculties.
+The affirmation under “One in Cairo” in the second row seems to
+reverse the council’s denial. That impression disappears whichever
+bearer we hold fixed. Asked about natural faculties, both witnesses
+reject one and affirm two (first row). Asked about the person,
+Cairo still affirms one personal will, but the council fragment
+is silent (fourth row).
 
 ### When can separate answers be combined?
 
-The council rejects “one will” only on the natural reading.
-Cairo affirms it only on the personal reading. Each reply is
-available separately, but the sets {natural} and {personal} have
-no member in common. That is why no linked comparison yields the
-apparent reversal.
+For “one will” the readings that yield the council’s denial form
+the set {natural}. Those that yield Cairo’s affirmation form the
+set {personal}. Each set has a member, but they have none in common.
 
 The argument works for any list of questions under a shared
 vocabulary. Collect for each document the senses that give the
@@ -627,7 +616,7 @@ describes how the faculties relate. To see what further work the
 proposed personal count does, we can add it to one witness and
 withdraw it from the other.
 
-The [offline test](../../tests/test_foundations_faculties.py) uses
+The [test of adding and withholding the personal count](../../tests/test_foundations_faculties.py) uses
 [`assess`](../../casaubon/observations.py) to compare four readings.
 **Council** and **Cairo** retain all the editor’s grants. In
 **Unity** a reader adds only `count(personalwills,one)` to Council
@@ -788,12 +777,10 @@ python3.12 -B -m unittest -v tests.test_structure_counts
 
 ## Replay the two readings
 
-The second row of the comparison table changed the bearer and
-the witness together. The dialogue lets us make one change at a
-time. A and B deliberately share all the grants of `681` so we
-can hear two questions put to the same witness. Then B keeps
-the personal reading and adds `2014`, putting the same question
-to a larger body of evidence.
+A and B deliberately share all the grants of `681` so we can
+vary the bearer while keeping the witness fixed. When B adds
+`2014`, the evidence changes for B alone and the question stays
+the same.
 
 | Reader and evidence | Typed question | Result |
 | --- | --- | --- |
@@ -802,15 +789,14 @@ to a larger body of evidence.
 | B with `681` | `count(personalwills,one)` | **OPEN**. Neither sign follows in this fragment. |
 | B with `681` and `2014` | `count(personalwills,one)` | **SUPPORTED** directly by §8. B kept the same reading. |
 
-The first reply asks A for clarification. Only after A chooses a
-bearer can the dialogue give grounds for denial. B’s **OPEN**
-answers a precise question. Since the council fragment
-gives no grounds either way, B can accept §8 without withdrawing
-anything the readers accepted together.
+The practical difference between **AMBIGUOUS** and **OPEN** is
+what would resolve each difficulty. A need only clarify the
+question. B has already done so and needs further evidence.
+B can accept §8 without withdrawing anything the readers
+accepted together.
 
-The intervening exchanges in
-[lines 6–9](../../sources/07-wills/dialogue.txt#L6-L9) show why even
-two answers of **OPPOSED** can call for different explanations.
+[A’s questions in lines 6–9](../../sources/07-wills/dialogue.txt#L6-L9)
+show why two answers of **OPPOSED** can call for different explanations.
 A’s “two wills” means `count(naturalwills,two)` and gets support.
 One operation is ruled out by a separate count of two. When A asks
 instead about `opposition`, the question is whether the wills conflict.

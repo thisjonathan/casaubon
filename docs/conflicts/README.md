@@ -4,39 +4,32 @@ Arius writes οὐκ ἦν, “he was not”, of the Son. The same words appear
 in the creed of Nicaea. Taken in isolation they suggest agreement,
 yet the bishops quote the very claim they condemn.
 
-Does either text both affirm and deny that the Son did not exist
-before the Father begot him? **Neither does, on this reading.**
-We can make a case for both sides by putting the letter and the
-creed together. But suppose a reader accepts the creed and then,
-for the sake of argument, concedes Arius’s point. The clash now
-arises within one reader’s commitments. By tracing the affirmation
-back to its source in each case, we can see who made it and what
-we could withdraw to resolve the clash.
-
-[The two passages](#which-grounds-support-each-side) · [The readers’ trial](#reading-the-results) · [Reproduction](#which-grants-suffice-for-a-clash)
+On this reading [the two passages](#which-grounds-support-each-side)
+disagree over whether the Son existed before the Father begot him.
+Neither contradicts itself. But suppose a reader accepts the creed
+and [concedes for the sake of argument](#reading-the-results) that
+the Son did not yet exist. We can now argue both sides without
+opening Arius’s letter. Tracing the affirmation to its source tells
+us who made it and [what we could withdraw](#which-grants-suffice-for-a-clash)
+to remove the clash.
 
 ## Which grounds support each side?
 
-Near the close of his letter to Eusebius of Nicomedia, Arius has
-turned from [reporting his opponent’s teaching](../../sources/01-nicaea/README.md)
-to stating his own position. In the [opening clause of §4](../../sources/catalog.json#L18-L31)
-the catalog glosses a series of alternatives as “And before he was
-begotten or created or appointed or established, he was not.” The
-[Urkunde 1 entry](https://www.fourthcentury.com/urkunde-1/) uses the
-Theodoret column (GCS 44, pp. 25–26). The catalog notes variant wording
-in the other Greek column. Taking the first alternative, the editor
-records a premise, or *grant*, as `priorabsence(word)`. Here `word`
-names the Son and the claim is that he did not exist before the
-Father begot him.
+Near the close of his letter to Eusebius of Nicomedia, Arius
+[speaks for himself](../../sources/01-nicaea/README.md) after reporting
+his opponent’s teaching. The catalog glosses the [opening clause of §4](../../sources/catalog.json#L18-L31)
+as “And before he was begotten or created or appointed or established, he was not.”
+It follows the Theodoret column of [Urkunde 1](https://www.fourthcentury.com/urkunde-1/)
+(GCS 44, pp. 25–26) and notes variant wording in the other Greek column.
+The editor records the first alternative, absence before generation,
+as a premise, or *grant*, `priorabsence(word)`. Here `word` names the Son.
 
-In the [second proposition reported in the closing anathemas](../../sources/catalog.json#L65-L78),
-πρὶν γεννηθῆναι οὐκ ἦν, the catalog gives “Before he was begotten he
-was not” ([Urkunde 24](https://www.fourthcentury.com/urkunde-24/),
-Greek after Dossetti). The words “he was not” already belong to
-the claim Arius affirms. The extra sign in `!priorabsence(word)`
-records the bishops’ rejection of **that whole claim**. The
-[editorial mapping](../../sources/01-nicaea/case.json) relies on the
-condemnation that frames the quotation, which the excerpt omits.
+That alternative appears in the [second proposition reported in the closing anathemas](../../sources/catalog.json#L65-L78),
+πρὶν γεννηθῆναι οὐκ ἦν, “Before he was begotten he was not”
+([Urkunde 24](https://www.fourthcentury.com/urkunde-24/), Greek after Dossetti).
+The words “he was not” belong to the claim. The [editorial mapping](../../sources/01-nicaea/case.json)
+records the bishops’ rejection of **the whole claim** as `!priorabsence(word)`
+on the strength of the condemnation omitted from this short excerpt.
 If we took the excerpt only as a report and withheld the denial,
 Arius’s affirmation would stand unchallenged.
 
@@ -49,19 +42,16 @@ notes, and mappings. The external editions were not consulted.
 ## Reading the results
 
 In the [Nicene dialogue](../../sources/01-nicaea/dialogue.txt) two
-invented speakers each adopt one text. Reader takes the letter,
-Defender the creed. To find what they **share**, we ask what each
-can establish independently. Both say that the Father begets the
-Son (`begotten(word,father)`). On whether the Son once lacked
-existence, Reader can only affirm (`SUPPORTED`) and Defender can
-only deny (`OPPOSED`). Neither answer is shared.
+invented speakers adopt one text each. Reader takes the letter,
+Defender the creed. Both can establish independently that the Father
+begets the Son (`begotten(word,father)`). They part company over
+prior absence. Reader can only affirm it (`SUPPORTED`) and Defender
+can only deny it (`OPPOSED`).
 
-What happens if we allow a reader to draw on both texts at once?
-The first five moves below isolate the dispute over prior absence
-in the registered dialogue. The `&` **pools** the two readers’
-premises for one question. We then extend the dialogue to see
-what Defender can establish alone. The comments give the answers
-to the `?` moves.
+The first five moves below isolate that dispute in the registered
+dialogue. The `&` **pools** the speakers’ premises for one question.
+We extend the dialogue to see when Defender alone can give the
+same answer. The comments show the answers to the `?` moves.
 
 ```text
 Reader uses Arius
@@ -77,27 +67,22 @@ pop
 Defender ? priorabsence(word)           # OPPOSED
 ```
 
-The joint answer `BOTH` means that we have a proof of the claim
-and a proof of its denial. In the [pooled certificate](../../agda/Sessions.agda#L78-L91)
-the affirmation comes from Arius and the denial from the creed.
-Asked again alone, Defender still answers `OPPOSED`. Pooling has
-given Defender no new commitment.
+Each `BOTH` means we have a proof of the claim and a proof of its
+denial. In the [pooled certificate](../../agda/Sessions.agda#L78-L91)
+Arius supplies the affirmation and the creed the denial. Defender
+still answers `OPPOSED` alone because pooling adds no commitment.
 
-What would it take to change that answer? After `push` saves the
-two readers’ positions, Defender makes a [local commitment](../dialogues/README.md#commands)
+After `push` saves both positions, Defender makes a [local commitment](../dialogues/README.md#commands)
 with `+`, conceding that the Son did not exist before his generation.
 The interpreter prints `BEFORE COMMITMENT  OPPOSED` and then reports
-`BOTH` as soon as it records the concession. The next question
-confirms that **Defender alone** can now argue both sides.
+`BOTH`. This time the proof of the affirmation cites **`Defender, turn 8`**
+in the shortened transcript. The creed still supplies the denial.
 
-The denial still comes from the creed. In this shortened transcript,
-the proof of the affirmation cites `Defender, turn 8` where the
-joint answer cited Arius. At `pop` the concession disappears and
-the denial stands alone again. To attribute the contradiction to
-the bishops we would need evidence that they too endorsed the words
-they quoted.
+At `pop` the concession disappears and the denial stands alone again.
+To attribute the contradiction to the bishops we would need evidence
+that they too endorsed the words they quoted.
 
-Could the first clash have required a third text? By the
+The two texts in the pooled answer illustrate a general limit. By the
 [theorem on whole documents](../research/theory.md#one-theorem-about-all-selections),
 each affirmation or denial that follows from a pool of registered
 documents already follows from one of them. The witnesses may differ,
@@ -108,8 +93,8 @@ The theorem gives no such bound for arbitrary local commitments.
 
 ## Which whole documents could we drop?
 
-There is a reason to look for both signs in the letter itself.
-In §3 Arius places the Son [before the ages](../../sources/catalog.json#L2-L16).
+There is a reason to look for both signs in the letter itself. In §3
+Arius places the Son [before the ages](../../sources/catalog.json#L2-L16).
 If that excluded absence before **generation**, §3 would contradict
 §4. The rules leave the meaning of priority undecided. Adding
 [`381`, Exposition of the 150, Son](../../sources/03-constantinople/case.json)
@@ -122,8 +107,8 @@ dropping either member of the pair clears every clash. We call
 each choice a *repair* because no smaller withdrawal would work.
 Dropping both would leave prior absence `OPEN`, meaning that neither
 sign follows in this fragment. Nothing here tells us which witness
-to prefer. The guide to [retractions](../retractions/README.md)
-asks what we lose by withdrawing individual grants instead.
+to prefer. The guide to retractions asks [what survives the loss of one grant](../retractions/README.md)
+when we can keep the rest of the document.
 
 ### Why does each document have to go?
 
@@ -266,12 +251,10 @@ us nothing about what the second clause could do alone.
 
 If an editor retains only crucifixion, the clash depends on permission
 to infer suffering from it (`cross`). With permission we get `BOTH`.
-Without it only the reader’s denial remains. If we keep or drop the
-**unedited passage** as a whole, keeping crucifixion always keeps the
-direct affirmation too. We can still use `cross` when permitted, but
-we never need it.
+Without it only the reader’s denial remains.
 
-In the [mapping of Cyril’s second letter](../../sources/04-ephesus/case.json#L4-L20)
+Cyril also offers an argument independent of both clauses and of
+`cross`. In the [mapping of Cyril’s second letter](../../sources/04-ephesus/case.json#L4-L20)
 under `431`, one passage identifies Mary’s child with the Word and
 another says the child suffered in the flesh. Even with both passages
 we need `passion` to attribute the child’s suffering to the Word.
@@ -287,10 +270,11 @@ both proofs. Discarding unions that contain smaller ones therefore
 leaves exactly the minimal clashes.
 
 Here each grant belongs to one passage, identified by document and
-locator. Keeping that passage keeps all its grants. Replacing grants
-by their passages and minimizing again leaves the direct proof from the
-anathema and the independent proof through `passion`. The route
-through `cross` requires the same anathema **plus** a permission.
+locator. Keeping that passage keeps all its grants. When we replace
+grants by their passages and minimize again, only the direct proof
+from the anathema and the independent proof through `passion` remain.
+The proof through `cross` needs the same **unedited anathema** as
+the direct proof, plus permission to draw the inference.
 
 That is why an editor must account for omissions **before** grouping
 grants by passage. Every proof avoiding an omitted grant contains a
@@ -301,7 +285,7 @@ through `cross` just when we need it. The [trial with Gregory’s Letter 101](#c
 shows how grouping can even cost us an unrelated conclusion.
 
 `clash_requirements` returns both lists for one pool. Each triple
-gives evidence pairs, required rule permissions and required trial
+gives evidence pairs, required rule permissions, and required trial
 names. Only rules in `rules` vary. Named trials can be withdrawn
 independently even when their formulas agree.
 
@@ -321,7 +305,7 @@ assert clash_requirements(q, **pool, max_checks=12)["families"] is None
 ```
 
 Isolating Cyril’s anathema from the letter makes the cost of the edit
-visible. Of the eight ways to keep or drop the passage, `cross` and
+visible. Of the eight ways to keep or drop the passage, `cross`, and
 `T`, two yield a clash before the edit. Only the choice retaining all
 three does so afterwards.
 
@@ -348,7 +332,7 @@ versions of this example require seven checks.
 
 The positive `max_checks` budget defaults to 4096. After building the
 graph, the search counts each reachable proof step for either sign,
-each union of premise supports and each pair of opposing supports.
+each union of premise supports, and each pair of opposing supports.
 With the second letter, ten checks precede the final three pairs.
 If the next product would exceed the budget, the search stops before
 starting it, so `checked` may fall short of the limit. Truncation gives
@@ -380,7 +364,7 @@ assert (alone["full_status"], alone["checked"]) == ("supported", 2)
 ```
 
 For `docs`, `analyze` and `repairs` accept an iterable of key strings
-(list, tuple, set or generator). Duplicates count once. Even one key
+(list, tuple, set, or generator). Duplicates count once. Even one key
 needs a collection such as `["325"]`. Both `"325"` and `""` raise
 `ValueError` before the search. With no documents, `analyze` needs at
 least one [named trial](#how-does-a-trial-preserve-a-denial).
@@ -515,7 +499,7 @@ passage must stay because it alone supplies the title. With the
 reader’s trials fixed, that leaves no way to break the clash.
 
 In general the search excludes from each union any grant, passage,
-rule or trial needed by every proof of a protected sign. An empty
+rule, or trial needed by every proof of a protected sign. An empty
 union then rules out repair. When several proofs remain, withdrawals
 harmless in isolation may together destroy them all. The search
 therefore checks that each minimal withdrawal leaves a proof of
@@ -524,7 +508,7 @@ lost proof nor introduce a new clash.
 
 Both limits are nonnegative integers and default to 4096 each. After
 editing the graph, `requirement_checks` counts relevant proof steps,
-premise unions and opposing support pairs against `max_requirements`.
+premise unions, and opposing support pairs against `max_requirements`.
 Under `max_combinations`, `combination_checks` counts
 extensions of candidate withdrawals by one member of the next distinct
 reduced union. The grant example uses 13 and 5 respectively. Products that
@@ -540,9 +524,9 @@ Cairo. In `("union", "fusion")` the first field names the trial and
 the second affirms fusion, so the only whole-document repair drops
 Cairo. Reversing the pair affirms union and leaves the denial intact.
 
-`analyze`, `repairs` and `preserving_repairs` take `assumptions` as an
+`analyze`, `repairs`, and `preserving_repairs` take `assumptions` as an
 iterable of ordered `(name, formula)` pairs. Each row can be a tuple,
-list or one-shot iterator. A `collections.abc.Set` row, including
+list, or one-shot iterator. A `collections.abc.Set` row, including
 `set` or `frozenset`, cannot distinguish the two roles and raises
 `ValueError` before the search. In `docs={"2014"}` all keys play the
 same role, so a set works.
@@ -572,7 +556,7 @@ reports both exit successfully. Invalid input exits with code 2.
 Each result gives one proof per sign, query first, preferring grants to rules.
 A rule at either root makes the clash rule-mediated. Use `--json` for nested
 proofs, deletion verdicts under `without`, and the search fields `checked`,
-`max_checks`, `truncated` and `full_status` (null when incomplete).
+`max_checks`, `truncated`, and `full_status` (null when incomplete).
 The proof leaves carry registry locators and URLs or a separate assumption name.
 
 Every one-member deletion was checked in the preceding size layer. Adding
@@ -614,7 +598,7 @@ repairs can be larger. Time and output can grow exponentially.
 
 Explanations add one closure per dropped key per reported repair,
 at most `n * checked` and two in the wills example. They leave
-`checked`, `max_checks` and truncation unchanged. Without explanations
+`checked`, `max_checks`, and truncation unchanged. Without explanations
 there is no extra closure or `restored` field.
 
 `python3.12 -B -m unittest tests.test_local_conflicts` checks the

@@ -49,9 +49,9 @@ alongside Cyril for the event itself.
 
 ### The Trinity
 
-The Father, the Son and the Holy Spirit are three distinct persons
-who share one divine being. This is the Christian doctrine of the
-**Trinity**. **Essence** (Greek *ousia*) names what they share.
+In the Christian doctrine of the **Trinity**, the Father, the Son,
+and the Holy Spirit are three distinct persons who share one divine
+being or **essence** (Greek *ousia*).
 
 When the [creed of Nicaea](https://www.papalencyclicals.net/councils/ecum01.htm)
 calls the Son **consubstantial** (*homoousios*) with the Father, it
@@ -59,24 +59,23 @@ means that they have the same divine essence.
 
 ### Hypostasis
 
-*Hypostasis* (ὑπόστασις, plural *hypostases*) can name a distinct
-person, such as the Father or the Son. The technical term for this
-sense is **personal subsistence**. The same Greek word can also
-name the divine being the persons share.
+At Alexandria in 362 the bishops asked each party what it counted
+when it used the word *hypostasis* (ὑπόστασις, plural *hypostases*).
+According to the local summary
+of [Athanasius’s account, §§5–6](https://www.newadvent.org/fathers/2818.htm),
+those who said “three hypostases” counted distinct persons, or
+**personal subsistences**, and denied that they meant three gods.
+Those who said “one hypostasis” meant the one divine essence.
 
-At Alexandria in 362 the bishops asked each party what it counted.
-According to the local summary of [Athanasius’s account, §§5–6](https://www.newadvent.org/fathers/2818.htm),
-those who said “three hypostases” counted the Father, Son and Holy
-Spirit and denied that they meant three gods. Those who said
-“one hypostasis” meant the one divine essence. Translating the
-word as *person* both times would put the two parties in conflict.
-
-Each party accepted the other’s explanation. Did each also adopt
-the other’s count? The [study of Alexandria](../studies/02-hypostasis.md)
-weighs the evidence for attributing both counts to the whole
-assembly, as Casaubon’s editors do. The [technical glossary](README.md)
+If we translate *hypostasis* as *person* both times, we make the
+parties contradict each other. The [technical glossary](README.md)
 shows why a count of three persons rules out one person but
 cannot by itself tell us how many essences there are.
+
+Each party accepted the other’s explanation. Did each also adopt
+the other’s count? The summary leaves that question open. The
+[study of Alexandria](../studies/02-hypostasis.md) weighs the evidence
+for Casaubon’s decision to credit the whole assembly with both counts.
 
 ### Begetting and procession
 
@@ -95,11 +94,11 @@ shows why counting the persons alone cannot settle the question.
 
 ### Person and nature
 
-*Who was born of Mary?* The [account given at Chalcedon](../studies/05-chalcedon.md)
-names one **person**, Jesus Christ. *What is he?* Both divine and
-human. These are his two **natures** (Greek *physis* in the singular).
-Their union in one and the same person is called the **hypostatic
-union**.
+When we ask *who* was born of Mary, the
+[account given at Chalcedon](../studies/05-chalcedon.md) names one
+**person**, Jesus Christ. His two **natures** (Greek *physis* in
+the singular) tell us *what* he is, both divine and human. Their
+union in one person is called the **hypostatic union**.
 
 ### Fusion
 

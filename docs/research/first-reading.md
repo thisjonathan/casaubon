@@ -1,198 +1,239 @@
-# When can we cite two writers together?
+# When do two counts disagree?
 
-Cyril of Alexandria asks his readers to confess that the Word of God
-suffered in the flesh **and** was crucified in the flesh. If crucifixion
-entails suffering, an editor short of space can omit the first clause
-and still convey what happened. But what if the editor wants to cite
-Cyril alongside a writer who speaks of suffering without mentioning
-the cross? Which words can she underline in both accounts?
+Gold, silver, and bronze are three metals. Are the Father, the Son,
+and the Holy Spirit three in quite that way? In 362 the bishops
+meeting at Alexandria put this comparison to Christians who spoke
+of *three hypostases*. Their opponents spoke of *one*.
 
-The editor’s difficulty turns on the difference between what a
-text gives us directly and what we can infer from it. We begin by
-asking what Cyril and two other witnesses can establish on grounds
-they share. Then we try combining what different writers say and
-ask whose argument we have made. Two replies by a single teacher
-pose the same difficulty, and a dispute over a healing shows how
-much can turn on a later reader’s explanation of one word. By the
-time we return to Cyril, we will have reason to look more closely
-at the witness we wanted to cite alongside him.
+The answer gives us a way to tell whether the two professions
+are compatible. To find out whether the speakers actually agreed,
+we will need to read a little further. We can then try the same
+approach on a dispute over the number of wills in Christ, where
+the evidence for reconciliation runs out. Finally, we will see
+how two parties can contradict each other in almost identical
+words.
 
-## 1. [The geometry of agreement](agreement-topology.md)
+## What were the bishops afraid of?
 
-We have both clauses of [Cyril’s Twelfth Anathema in the Greek text
-from Early Church Texts](../../sources/catalog.json#L125-L140).
-For the moment, we will read Gregory of Nazianzus as affirming that
-Christ suffered in his humanity. In the record of the council of
-Constantinople in 553, we begin with crucifixion and infer suffering.
-All three witnesses now support the same conclusion.
+In the [letter from the synod of Alexandria to Antioch, §§5–6](https://www.newadvent.org/fathers/2818.htm)
+(362), Athanasius and his fellow bishops report questioning each
+party in turn. The translators use *subsistence* for the Greek
+*hypostasis*. For the moment we can leave the word untranslated.
+What matters is what each party thinks it would lose by giving up
+its number.
 
-The difference emerges when we ask which premises each pair can use
-in common. Cyril and Gregory both supply the suffering itself. Cyril
-and the council can also reach it by way of the cross. Gregory and
-the council share neither ground for suffering, although both require
-the title *Theotokos*, Mother of God, for Mary.
+Those who say *three* want to insist that the Father, the Son, and
+the Holy Spirit each really exist. The bishops ask whether they
+mean that the three differ in their very nature, as the metals do.
+The speakers reject the comparison. They acknowledge one Godhead.
 
-If we join each pair of witnesses who share an argument for either
-claim, the three lines form a triangle. Its interior remains empty
-because none of those arguments is available to all three. We can
-now see why shortening Cyril’s confession matters. The side that
-joined him to Gregory disappears. Of the two, only Cyril supplies
-the crucifixion, so the writers can no longer establish suffering
-on grounds they share.
+The bishops now put the converse suspicion to those who say *one*.
+Do they deny the reality of the Son or the Spirit? They too disclaim
+the view attributed to them. For them *hypostasis* means *essence*.
+The one thing they wish to affirm is the divine nature shared by
+all three.
 
-What if we **pool** the evidence instead? This time we can use any
-premise that either writer supplies, so Cyril’s mention of the cross
-is enough. Whatever other evidence we put beside the abbreviated
-record, we can still recover the missing clause by inference.
+What would we lose if we translated *hypostasis* as *person*
+throughout? We can find out by writing down the two counts. A
+**type** tells us what sort of thing can occupy each place in an
+expression. Here the first place tells us what we count, and the
+second takes a number. Casaubon calls the first choice the *axis*
+of the count.
 
-Cyril gives us that conclusion on his own. In fact, under Casaubon’s
-rules, every conclusion we can draw by pooling whole records in the
-reference edition already follows from one of them. What step could
-we add that would let two writers establish something together that
-neither could establish alone?
+| Words reported | What we take the speaker to count | What we write |
+| --- | --- | --- |
+| One hypostasis | The common divine essence | `count(essences,one)` |
+| Three hypostases | The distinct persons | `count(hypostases,three)` |
 
-## 2. [Gregory and Vincent](../history/gregory-and-vincent.md)
+There is a small trap in the notation. In the last row
+`hypostases` always names the personal sense. In the historical
+exchange the meaning of the word is precisely what was in question.
 
-Mary’s title gave us the third side of the triangle. What could we
-infer from it if we drew on a second writer’s account of the union
-of the Word with humanity? The [Apôtre extract from Letter 101](../../sources/_editions/passages.json#L29-L37)
-opens with a hypothetical dissenter who refuses Mary the title
-Mother of God. We credit Gregory with requiring it because the
-context note reports that he excludes the dissenter from divine
-fellowship. The other premise we need comes from the account of union in
-[Vincent of Lérins, Commonitorium XIV, The Latin Library](../../sources/catalog.json#L285-L301).
-In the local gloss the Word becomes human by “uniting himself to
-humanity”.
+An exact count of one person rules out three persons. A count of
+one essence leaves the number of persons open. So translating both
+occurrences as *person* would give us a contradiction that disappears
+on the speakers’ own explanations. We can also see why the first
+row by itself gives us no reason to accept the second. One speaker
+could have meant a single essence and still denied that there were
+three persons.
 
-Can we infer that the divine and human acts of Christ belong to
-one personal subject? Even together, the excerpts leave the count
-open under Casaubon’s rules. We can see what each writer contributes
-if we try a **hypothetical rule** under which Mary’s title and the
-union together imply a single subject. Among the records that leave
-the count open, only Gregory’s supplies the title and only Vincent’s
-supplies the union. That is why, of the 231 pairs in the reference
-edition, only Gregory and Vincent gain the conclusion.
+The rest of §6 supplies the evidence we need. The letter reports
+that **each side accepted the other’s explanation**. It adds that
+both preferred to use the language of Nicaea in future. Compatibility,
+assent, and a willingness to adopt someone else’s formula are three
+different matters. Only the first follows from comparing the counts.
 
-The inference is ours. In chapter XV, known here only through the
-essay’s account, Vincent argues the other way round. Mary deserves
-the title Mother of God because Christ was one person **at conception**.
-It was God the Word whom she bore.
+## Would the same solution work for Christ’s will?
 
-Vincent’s example of a bishop’s mother shows why the date matters.
-She gave birth to the very man who now holds office, yet he was
-no bishop then. Our proposed inference gives us a count without a
-date. It leaves open whether Mary, too, acquired her title only
-because of something that happened years after the birth.
+In [session VIII of the Third Council of Constantinople](https://ccel.org/ccel/schaff/npnf214/npnf214.xiii.vii.html)
+(680–681), the bishops under the see of Constantinople profess
+“two natural wills and two natural operations” in Christ. They go
+on to condemn the teaching of one will and one operation in his
+two natures. The emperor then calls on Macarius of Antioch to reply.
+Macarius declines to affirm two of either and professes “one will
+and one theandric operation” (*Extracts from the Acts*, NPNF,
+second series, vol. XIV, p. 342, cols. 735 and 739 of the cited acts).
 
-## 3. [The divine plurals](../history/divine-plurals.md)
+Why might anyone expect the counts to agree? A reader could ask
+**how many faculties of willing belong to Christ’s natures** or
+**how many wills belong to Christ as a person**. To speak of a natural faculty is to attribute a capacity to
+Christ in virtue of his humanity or his divinity. A single acting
+person could exercise both capacities. There is even a
+[modern statement that speaks of one personal will](../../sources/07-wills/README.md)
+alongside two natural wills.
 
-By putting Gregory and Vincent together we made an argument
-that missed the very point of Vincent’s example. Even when we
-draw both premises from a single speaker, we can still mistake
-our argument for his. In the [local paraphrase of Genesis Rabbah 8.9](../history/divine-plurals.md#L1126-L1150),
-Rabbi Samlai gives two replies. We can read them together, but his
-visitors heard only the first.
+To see what that reconciliation asks of the interpreter, we can
+vary the sense of *one* in Macarius’s reply while keeping the
+bishops’ affirmation of two natural wills.
 
-In Genesis 1:26 the visitors hear several gods in “let us make”.
-Samlai points to the narrator’s “he created” in Genesis 1:27.
-The singular gives them reason to doubt that several gods made
-the first human being. It still leaves us wondering why God spoke
-in the plural. Only after the visitors leave does Samlai tell his
-students that a man, a woman, and the divine presence take part
-in later births.
+| Proposed reading of “one will” | Does the reply exclude two natural wills? | What follows when we combine the two counts? |
+| --- | --- | --- |
+| One natural faculty, `count(naturalwills,one)` | Yes, by the rule for exact counts | We have grounds both for and against two natural wills. |
+| One personal will, `count(personalwills,one)` | The personal count leaves that question open. | We still have the bishops’ grounds for two natural wills. |
 
-The paraphrase leaves the students’ precise question open. If they
-were asking why God said “us”, the three participants in each birth
-suggest an answer, provided that “let us make” already takes in
-the generations to come. If God speaks only of making the first
-human being, the students could accept every word about later
-births and still wonder why he says “us”. Even if the invitation
-does look ahead to those births, only the students heard the
-part of the argument that could explain the plural.
+The second reading would explain how someone could affirm both
+counts. It leaves a difficulty in the record of the hearing. Why
+does Macarius expressly decline to say *two* in answer to these
+bishops? At Alexandria we could cite both parties accepting the
+explanations. Here we would need evidence that Macarius distinguished
+a personal will from two natural faculties and allowed the latter
+count. The statement from 2014 tells us how its authors made that
+distinction. It cannot tell us that Macarius made it.
 
-A [quotation preserved by Eusebius, Against Marcellus 2.2.38,
-Klostermann’s Greek text](../../sources/_texts/first1k/tlg2018.tlg007.1st1K-grc1.xml#L788)
-offers a reason to use the plural on the occasion itself. A sculptor
-has worked out the proportions of a statue and prepared the bronze
-when he says “let us make” to his own reason. The same verb recurs
-in the quotation from Genesis. The Greek *logos* can mean both
-reason and word. As the sculptor addresses his reason, so God
-addresses his Word. If we counted craftsmen by the plural verb,
-we would put a second sculptor in the workshop.
+There is a further limit to the trial. We have isolated the affirmative
+count in Macarius’s reply. We have neither treated his refusal to
+use a formula as a formal denial of each possible reading nor settled
+what he means by *theandric*, literally divine and human. Even a
+convincing account of the will would leave the question of activity
+to explain. [Command and touch](../history/command-and-touch.md)
+shows why it mattered whether a writer counted the power that
+restored a girl to life or the actions through which it worked.
 
-## 4. [Command and touch](../history/command-and-touch.md)
+## Can the same words express a disagreement?
 
-The sculptor’s plural tells us little about how many people act.
-In Cyril of Alexandria’s account of a healing we know who acts.
-Christ commands a dead girl to rise and takes her hand. The
-difficulty is deciding what Cyril counts as one. In the [English
-translation at CCEL of his Commentary on John, book IV, on 6:53,
-pp. 418–419](../../sources/_reception/command-and-touch.json) Cyril speaks
-of “one kindred operation through both.”
+Arius says that before the Son was begotten he did not exist.
+We encounter the same proposition in the closing anathemas of
+Nicaea. The change of speaker makes all the difference. At the
+[close of his letter](../../sources/01-nicaea/README.md) Arius
+states his own position. The council names a position it condemns.
 
-For Cyril, much depends on *both*. He wants to explain why receiving
-Christ’s flesh at the Eucharist gives life. If the command alone
-raised the girl, her story would tell us little about what happens
-at the table. The touch itself must have a share in giving life.
+For this comparison we treat the condemnation as grounds for
+denying the proposition. We write `priorabsence(word)` for the
+claim Arius affirms and `!priorabsence(word)` for the denial.
+Here *Word* names the Son. The sign records a judgment about who
+endorses a sentence. A search for the words alone would put both
+texts on the same side.
 
-For Maximus the Confessor, reading Cyril two centuries later, the
-difficulty lies in *one*. The same divine power can give life
-through command and touch. Yet in reaching for the girl Christ
-also acts as a human being. Does Cyril call the divine activity
-alone the one operation, or does he mean the divine and human
-activities exercised together?
+The qualification *before he was begotten* matters. Arius also says
+that the Son existed before the ages. We would need a further
+argument to show that these two uses of *before* conflict. The
+[study of attribution](attribution.md) keeps them separate.
 
-All four summaries of Maximus’s works in the local dossier credit
-him with affirming both the human gesture and the life-giving
-touch. Hans van Loon sees a change in what Maximus takes Cyril’s
-*one* to mean. On his account Maximus first includes both activities
-and later understands Cyril to name the divine activity alone.
-A rival reading finds the divine interpretation from the start.
+## How much disagreement do the records capture?
 
-Since both readings allow the same account of what happened to
-the girl, we need to know when Maximus himself explains what
-Cyril’s singular names. In debate he might grant an opponent’s
-wording for the sake of argument. Even a reader sure of what raised
-the girl could hesitate to cite Maximus for a particular reading
-of *one*.
+We can ask each pair of documents whether they affirm or deny
+the same claim. We count an answer whenever the document’s premises
+or their consequences supply either sign. If we can derive neither
+one, we learn nothing about which side the author would take.
 
-## 5. [Can we still cite Gregory alongside Cyril?](editorial-invariance.md)
+Of the 231 pairs of distinct documents in the reference edition,
+152 answer no question in common. Another 78 answer at least one
+in common without giving opposite answers to any. **Only Arius
+and Nicaea give opposite answers to the same question.**
 
-How sure are we of the words we meant to underline in Gregory?
-In [Letter 101, Early Church Texts](../../sources/_editions/passages.json#L101-L109)
-he calls Christ *capable of suffering* in flesh. To say that he
-*did* suffer, the reference edition draws on the wider letter.
-Gregory even demands worship of [“the crucified” in the Apôtre extract](../../sources/_editions/passages.json#L47-L55).
-Yet to join the extracts we still have to identify the crucified
-one as the Word suffering in his humanity.
+That is a result about [22 selected records](../../sources/README.md)
+under a shared set of rules. Macarius’s reply, for example, figures
+in our experiment here, while the registered [dialogue about wills](../studies/07-wills.md)
+compares the council’s definition with the modern statement. A
+[constructed objection](../studies/11-counterpositions.md) can
+show what would contradict a council. To attribute it to a
+particular opponent we need that opponent’s words.
 
-If we withhold that identification, we lose the line to Cyril even
-with both of Cyril’s clauses intact. Earlier, shortening Cyril left
-his account of the event unchanged. Here the uncertainty extends to
-the event itself. The [question put to Gregory](../../sources/12-gregory/dialogue.txt#L18)
-goes from SUPPORTED to OPEN because neither the event nor its denial
-follows from the selected evidence under these rules.
+The [alternative readings](editorial-invariance.md) let us vary
+four records independently. The same pair disagrees in all 16
+combinations. On the narrower reading of Gregory’s letter, the
+first two groups change to 155 and 75. In particular, two records
+can cease to answer a question in common without either one
+reversing its answer. The [comparison](../../tests/test_v1_invariance.py)
+checks each pair in each edition.
 
-There is a second way to lose the triangle even if we accept the
-wider reading of Gregory. It turns on a pronoun in the council’s third
-anathema. The text of [Anathema 3 in the Papal Encyclicals translation](../../sources/_editions/passages.json#L65-L73)
-mentions “the sufferings which he voluntarily underwent in the flesh”.
-If “he” is the Word, we can credit the council directly with what
-we already inferred from crucifixion. The empty triangle disappears
-again, this time because **all three share the ground**. Counting
-gaps alone would make the loss of a witness look just like unanimous
-testimony.
+## Trying another reading
 
-The [parallel edition](../../sources/_editions/alternative.json) lets
-us reverse the changes to [each of four documents](../../sources/_editions/index.md)
-independently, preserving all 114 original associations between
-documents and premises in the reference edition. These alternatives
-are model reconstructions. Agreement among masked readings cannot
-establish human consensus.
+The following short dialogues let us test the interpretations
+above. Each block starts a fresh session with `python3 dialogue.py`
+from the repository root. A name identifies a reader. The word
+`read` assigns a meaning to a phrase for that reader, `+` adds a
+premise, and `?` asks a question. On a line with `+` the interpreter
+reports what followed **before** the addition. The answers we want
+here are on the question lines.
 
-Taken together the four changes alter just one of 150 dialogue
-answers, Gregory’s. If we looked only at those answers, we would
-have a reason to reread his adjective and none to pause over the
-council’s pronoun. Yet if we accept the wider reading of Gregory,
-our reading of “he” decides whether we can cite all three witnesses
-on the same grounds.
+**Alexandria.** The [registered exchange](../../sources/02-hypostasis/dialogue.txt)
+begins with the reported settlement in force. Here we start a step
+earlier, with only the two professions. The first reader’s answer
+is OPEN. The ampersand lets us use the premises of both readers,
+so the second answer is SUPPORTED.
+
+<!-- dialogue: alexandria -->
+```text
+One read hypostasis essence
+One + one hypostasis
+Three read hypostasis person
+Three + three hypostases
+One ? count(hypostases,three)
+One&Three ? count(hypostases,three)
+```
+
+If we change `essence` to `person` on the first line and start
+again, the final answer becomes BOTH. One count excludes the other,
+and we have kept the evidence on both sides.
+
+**Constantinople.** The key `681` supplies the council’s later
+[definition](../../sources/07-wills/case.json) as our evidence for
+the natural count. The reply is a local assumption. On the natural
+reading we get BOTH.
+
+<!-- dialogue: will -->
+```text
+Bishops uses 681
+Reply read will natural
+Reply + one will
+Bishops&Reply ? count(naturalwills,two)
+```
+
+Changing `natural` to `personal` on the second line gives SUPPORTED.
+We can see which reader supplied the answer by asking
+`Bishops ? count(personalwills,one)`. That question remains OPEN.
+The council’s premises supply the natural count alone.
+
+**Nicaea.** This time each reader has a document. The first
+answers SUPPORTED, the second OPPOSED, and together they answer
+BOTH. Asking each reader separately preserves the information we
+need to say who objected.
+
+<!-- dialogue: nicaea -->
+```text
+Letter uses Arius
+Creed uses 325
+Letter ? priorabsence(word)
+Creed ? priorabsence(word)
+Letter&Creed ? priorabsence(word)
+```
+
+## Taking the method to another dispute
+
+The useful question to carry to a new passage is **what would
+have to be true for these two sentences to contradict each other?**
+In the dispute over [“one nature”](../studies/06-one-nature.md),
+we would first have to show that the speaker meant to give a
+number. With [“God suffered”](../studies/04-ephesus.md), we need
+to know whether the claim and its denial concern the same subject
+in the same respect. In the [study of restoration](../studies/14-restoration.md),
+a claim about human nature might leave the fate of individual
+wills unsettled.
+
+Once we can name the missing step, we can try the argument with
+and without it in the [dialogue language](../dialogues/README.md).
+If it changes the answer, we know which step to look for when
+we return to the text.
+
+[Studies by question](../studies/README.md) · [Glossary](../glossary/theology.md) · [Guide to Casaubon](../README.md)

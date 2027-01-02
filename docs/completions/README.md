@@ -4,24 +4,17 @@ Nestorius prefers to call Mary *Christotokos*, Mother of Christ.
 What would it take to argue from his reply to Cyril that she could
 also be called *Theotokos*, Mother of God?
 
-The argument turns on who was born of Mary. If Mary bore the Word
-in his humanity and the Word is God, we can call her Mother of God.
-The rule `title` captures this inference.
+The [mapping of Nestorius’s reply](../../sources/04-ephesus/case.json)
+records four *grants*, claims the editor takes the reply to warrant.
+One of them, `god(word)`, tells us that the Word is God. The rule
+`title` also requires that Mary gave birth to the Word in his humanity.
+The denial about his birth concerns his divinity alone. With his human
+birth unsettled, *Theotokos* remains **OPEN** under these rules.
+Neither `theotokos(mary)` nor its denial follows from the four grants.
 
-The [Nestorius mapping](../../sources/04-ephesus/case.json) gives us
-four *grants*, claims we take as starting points on this reading of
-the reply. Among them we find one of the two premises, that the Word
-is God (`god(word)`). We also find a denial about the Word’s birth,
-but it concerns his divinity and leaves his human birth unsettled.
-With these grants and rules the question of *Theotokos* is **OPEN**.
-Neither `theotokos(mary)` nor its denial follows.
-
-What would count as evidence for the missing premise? A writer might
-attribute the human birth directly to the Word. Or he might describe
-the birth of a child and elsewhere identify that child with the Word.
-
-The command keeps the reply’s grants fixed and offers three more as
-**hypotheses**. Run it from the repository root with Python 3.10 or newer.
+What evidence would fill the gap? The command keeps the four grants
+fixed and tries combinations of three **hypotheses**. Run it from
+the repository root with Python 3.10 or newer.
 
 ```sh
 python3 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
@@ -29,10 +22,9 @@ python3 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
   --candidate 'sameperson(child,word)'
 ```
 
-The report shows `Baseline OPEN` and gives two answers marked
-`Result SUPPORTED`. In both proofs, the line for `god(word)` cites
-Nestorius’s reply. The proofs differ at the line for the Word’s human
-birth.
+The report gives two ways to get from `Baseline OPEN` to
+`Result SUPPORTED`. Both proofs cite Nestorius’s reply for `god(word)`.
+To see what we supplied, look at the line for the Word’s human birth.
 
 * In the first proof, `born(word,mary,human)` is a `hypothetical local grant`.
   The rule `title` applies immediately.
@@ -58,7 +50,7 @@ Nestorius affirmed it. No grant is written back to a document or session.
 Put the claim to prove first. Use typed formulas throughout, prefixing
 a denial with `!`. The sign tells us which side to prove. Resolve
 phrases such as “God suffered” to a subject and respect before searching.
-Repeat `--doc` for document keys, `--local` for fixed initial grants and
+Repeat `--doc` for document keys, `--local` for fixed initial grants, and
 `--candidate` for possible additions. All three lists default to empty.
 The search checks every input even if the claim already follows.
 It pools the selected grants, so run once per document to compare
@@ -100,8 +92,18 @@ the requested denial while the original affirmation stands, hence
 BOTH. The report lists all clashes by unsigned atom. No unrelated
 claim follows from a clash.
 
-Pool the speakers’ initial grants in [case 10](../../sources/10-premises/dialogue.txt)
-and only identity is missing. Python returns the same data as `--json`.
+Add `--json` to the two middle commands to see which list is empty.
+With Cyril’s letter (`431`), the only solution has `add: []`
+because the title already follows. The same holds if both signs
+follow initially. With Nestorius, the search excludes the title
+itself and the child’s birth alone falls short. Here the empty
+`solutions` list establishes failure with the offered candidates
+only because `truncated` is false.
+
+The Python function `analyze` returns the same data as `--json`.
+In [the dialogue about pooled premises](../../sources/10-premises/dialogue.txt)
+(case 10), A grants the child’s human birth and B grants the Word’s
+divinity. If we pool those initial grants, only identity is missing.
 
 ```python
 from casaubon.completions import analyze
@@ -113,19 +115,12 @@ assert report["solutions"][0]["without"] == {"sameperson(child,word)": "open"}
 assert not report["truncated"]
 ```
 
-Read `without` to see what happens when each addition in the sorted
-`add` list is removed in turn. Here removing identity returns us to
-the OPEN baseline. Each trial starts afresh from `documents` and
+Here `without` shows that removing identity returns us to the OPEN
+baseline. It records the verdict for each single deletion from the
+sorted `add` list. Each trial starts afresh from `documents` and
 `local`. Alongside the `target`, the report gives normalized `candidates`
 and the `eligible` search pool. The `baseline` and each solution give
-lowercase `status`, `clashes` and `proof` lines keyed by available sign.
-
-Compare the two title commands above. Cyril’s letter (`431`) already
-proves the title, so the only solution has `add: []`. This also holds
-when both signs follow initially. With Nestorius, the search excludes
-the title itself and the child’s birth alone falls short. An empty
-`solutions` list establishes failure with the offered candidates only
-when `truncated` is false.
+lowercase `status`, `clashes`, and `proof` lines keyed by available sign.
 
 <details>
 <summary>How proof lines appear on different terminals</summary>
@@ -165,7 +160,7 @@ PYTHONIOENCODING=ascii python3.12 -B -m casaubon.completions 'theotokos(mary)' \
 The command checks the complete text before writing it. ASCII cannot
 represent the arrow in `!sameperson(child,word)  ←  initial local grant`,
 so this example exits with status 2, reports the encoding problem on
-stderr and leaves stdout empty. Adding `--json` preserves the arrow
+stderr, and leaves stdout empty. Adding `--json` preserves the arrow
 through an escape. With `PYTHONIOENCODING=utf-8` the text shows it directly.
 Removing the local grant leaves the identity OPEN and the text fits ASCII.
 
@@ -173,10 +168,10 @@ Removing the local grant leaves the identity OPEN and the text fits ASCII.
 
 ## Why can’t these grants complete the proof?
 
-In [case 04](../../sources/04-ephesus/dialogue.txt), the speaker who
-uses Nestorius’s reply cannot apply `title`. Suppose we offer only
-the child’s human birth. To ask which premise is still missing, add
-`--explain-blocks` to the search.
+In [the Ephesus dialogue](../../sources/04-ephesus/dialogue.txt)
+(case 04), `N by title` fails with Nestorius’s reply alone. If we
+offer only the child’s human birth, `--explain-blocks` shows where
+the argument still stops.
 
 ```sh
 python3.12 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
@@ -184,18 +179,16 @@ python3.12 -B -m casaubon.completions 'theotokos(mary)' --doc Nestorius \
 ```
 
 The baseline is OPEN, and the one trial fails. Under
-`Hypothetical pool for theotokos(mary)`, the report names two missing
-premises. Why does it list only one under `Unreachable leaves`?
+`Hypothetical pool for theotokos(mary)`, two rules each lack a
+premise, but only one claim appears under `Unreachable leaves`.
 
-Working back from `title`, we have `god(word)` from the reply and
-still need `born(word,mary,human)`. We can go back one step further.
-The rule `birth` would give us that premise if we could identify
-Mary’s child with the Word. No rule supplies `sameperson(child,word)`,
-so the search stops there. This is what makes the identity a *leaf*.
-Adding `--candidate 'sameperson(child,word)'` completes the pair
-from the opening example. The report treats the denial
-`!theotokos(mary)` separately. It too is an unreachable leaf because
-no rule concludes it.
+The premise missing from `title` is `born(word,mary,human)`. We
+could infer it by `birth` if we knew that Mary’s child was the Word.
+No rule supplies that identity, so `sameperson(child,word)` is the
+*leaf* where the search stops. Adding `--candidate 'sameperson(child,word)'`
+completes the pair from the opening example. The report considers
+the denial `!theotokos(mary)` separately. It too is an unreachable
+leaf because no rule concludes it.
 
 In Python we can ask for the same explanation even if we set the
 budget for trying subsets to zero.
@@ -212,24 +205,23 @@ assert report["blocks"][title]["leaves"] == ["sameperson(child,word)"]
 assert report["blocks"]["!" + title]["leaves"] == ["!" + title]
 ```
 
-How can the report identify the gap after zero subset checks?
-For each sign, `blocks` in Python and `--json` tries all eligible
-additions together. Adding grants preserves every derivation, so
-if the whole pool fails, every subset fails. Both signs start with
-the same documents, fixed locals and candidates. Each excludes
-itself from its own `eligible` list. Fixed grants of either sign
+To compute `blocks` in Python and `--json`, the search tries all
+eligible additions together for each sign. Adding grants preserves
+every derivation, so if the whole pool fails, every subset fails.
+Both signs start with the same documents, fixed locals, and candidates.
+Each excludes itself from its own `eligible` list. Fixed grants of either sign
 stand, and the answers may describe different trials.
 
 If `reachable` is true, `leaves` and `rules` are empty. Otherwise the
 report follows every rule for the missing sign and continues through
 unmet premises only. Each rule appears once in declaration order
-with its `rule` key, `conclusion` and `missing` premises. The sorted
+with its `rule` key, `conclusion`, and `missing` premises. The sorted
 `leaves` list collects distinct missing signs no rule produces.
 Different routes may need different leaves, so the list alone
 cannot tell us which ones to grant together.
 
 This check uses at most two extra closures outside `max_checks`, even
-at zero. It leaves `checked`, `truncated`, solutions and cost ranking
+at zero. It leaves `checked`, `truncated`, solutions, and cost ranking
 unchanged. Reachability alone gives no minimum or price. Failure supplies
 neither a signed denial nor an Agda proof of non-derivability.
 
@@ -304,7 +296,7 @@ normalization are errors. Prices are nonnegative integers
 excluding booleans. The report’s `costs` covers even ineligible
 candidates, defaulting to 1 per unpriced candidate. Each distinct
 addition costs its price once however often used. Documents, initial
-grants and rule steps are free. Omit costs for the original report
+grants, and rule steps are free. Omit costs for the original report
 and order.
 
 All inclusion-minimal explanations found remain visible, ordered by total
@@ -354,19 +346,19 @@ require a separate proof. These Python trials emit no Agda certificates.
 
 ## Reading the example
 
-The [local account of Ephesus](../../sources/04-ephesus/README.md) identifies
-[the two letters](https://www.papalencyclicals.net/councils/ecum03.htm).
-In `431`, “Cyril II, union and birth” supplies the child’s human birth,
-the Word’s divinity and the identity that connects them. Granting
-the title directly would hide those steps in the trace.
+The [local account of Ephesus](../../sources/04-ephesus/README.md)
+identifies [the two letters](https://www.papalencyclicals.net/councils/ecum03.htm).
+The pair we tried as hypotheses for Nestorius appears among Cyril’s
+grants. In `431`, “Cyril II, union and birth” supplies the child’s
+human birth, the identity of that child with the Word, and the Word’s
+divinity. Granting the title directly would hide those steps in the trace.
 
 Under `Nestorius`, “Reply on impassibility and the Marian title”
-grants `god(word)`, `christotokos(mary)`, `!suffered(word,divine)` and
-`!born(word,mary,divine)`. That last denial concerns a divine birth,
-whereas both trials concern a human birth. Reading the preference
-for *Christotokos* as an explicit denial of *Theotokos* would change
-OPEN to OPPOSED and both successful trials to BOTH. The local mapping
-leaves that denial out.
+grants `god(word)`, `christotokos(mary)`, `!suffered(word,divine)`, and
+`!born(word,mary,divine)`. The local mapping treats the preference
+for *Christotokos* as leaving *Theotokos* undecided. Reading it
+as an explicit denial of *Theotokos* would change OPEN to OPPOSED
+and both successful trials to BOTH.
 
 This comparison uses the local mappings and notes only. The linked
 edition was not consulted.

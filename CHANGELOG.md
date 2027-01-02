@@ -21,6 +21,12 @@ the canonical judgments.
 
 ### Studies and evidence
 
+* [When do two counts disagree?](docs/research/first-reading.md)
+  compares the Alexandrian exchange with Macarius’s reply at
+  Constantinople and the disagreement between Arius and Nicaea.
+  The [reading guide](docs/README.md) now separates the historical
+  studies, mathematical arguments, and software reference.
+
 * [Why read the next chapter of Vincent?](docs/history/gregory-and-vincent.md)
   follows a proposed inference back to two texts. Vincent’s account
   of Mary’s title turns on when Christ was one person.

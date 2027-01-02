@@ -79,6 +79,27 @@ class EditorialInvariance(unittest.TestCase):
         self.assertEqual(self.parallel["553"].claims[T], PAIR)
         self.assertEqual(self.base["553"].claims[T], "Anathema 6")
 
+    def test_opposing_answers_across_editions(self):
+        # Compare independently concluded signs, never silence or a pooled proof.
+        for choices in product((False, True), repeat=len(self.changes)):
+            selected = {k: doc for (k, doc), use in zip(self.changes.items(), choices) if use}
+            with self.subTest(replacements=sorted(selected)):
+                docs = self.base | selected
+                known = {k: theory.closure(d.claims) for k, d in docs.items()}
+                unanswered = compatible = 0
+                opposed = {}
+                for a, b in combinations(sorted(known), 2):
+                    other = {dialogue.flip(p) for p in known[b]}
+                    if conflict := known[a] & other:
+                        opposed[a, b] = conflict
+                    elif known[a] & known[b]:
+                        compatible += 1
+                    else:
+                        unanswered += 1
+                self.assertEqual(opposed, {("325", "Arius"): {"!priorabsence(word)"}})
+                self.assertEqual((unanswered, compatible),
+                                 (155, 75) if G in selected else (152, 78))
+
     def test_judgments(self):
         original = dialogue.examples()
         self.assertEqual(len(original), 150)

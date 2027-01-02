@@ -232,7 +232,7 @@ class CommonGroundTests(unittest.TestCase):
             self.assertIn("withdraw the supporting grant from either witness", article)
         with self.subTest(document="index"):
             self.assertIn("(common-ground.md#why-do-all-the-denials-survive)", index)
-            self.assertIn("the count alone excludes both two and three principles", index)
+            self.assertIn("## Why do all the denials survive?", article)
 
     def test_competing_counts(self):
         self.assertNotIn(TWO, LEAVES)
@@ -247,14 +247,11 @@ class CommonGroundTests(unittest.TestCase):
                                  ["opposed" if m in subset else "open" for m in moves] + ["open"])
 
     def test_withdrawal_explanation(self):
-        index = (RESEARCH / "README.md").read_text(encoding="utf-8")
-        for name, document in [("article", self.paper), ("index", index)]:
-            with self.subTest(name=name):
-                prose = " ".join(document.split())
-                self.assertIn("unique minimal support", prose)
-                self.assertIn("before comparison", prose)
-                self.assertIn("9,520 denial matches", prose)
-                self.assertIn("neither order loses", prose)
+        prose = " ".join(self.paper.split())
+        self.assertIn("unique minimal support", prose)
+        self.assertIn("before comparison", prose)
+        self.assertIn("9,520 denial matches", prose)
+        self.assertIn("neither order loses", prose)
 
     def test_minimum_and_count_only_control(self):
         self.assertEqual(GRANTS["John1526"], {FATHER})

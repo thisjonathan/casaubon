@@ -13,6 +13,12 @@ Now read the [Anglican–Oriental Orthodox Agreed Statement on Christology, Cair
 | Agreement of the wills | `concord` and `!opposition` | Both premises in 681 |
 | One personal will | `count(personalwills,one)` | Supported by 2014 §8 |
 
+The [exchange with Macarius of Antioch](../../docs/research/first-reading.md#would-the-same-solution-work-for-christs-will)
+puts a historical objection beside the modern distinction. It uses
+the reply in session VIII as a separate trial. The registered
+dialogue below draws on the council’s definition and the Cairo
+statement.
+
 ## Run
 
 From this directory run `python3 ../../dialogue.py dialogue.txt`. From the repository root run `python3 -m casaubon run 07`.

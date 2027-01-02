@@ -1,18 +1,19 @@
 # Trace a signed question offline
 
-In his twelfth anathema Cyril of Alexandria asks readers to confess
-that the Word of God suffered in the flesh and was crucified in the
-flesh. Which words would you underline to show that Cyril attributes
-suffering to the Word? The first clause says it outright. The second
-will serve too if we accept that crucifixion entails suffering.
+Cyril of Alexandria names both suffering and crucifixion in his
+twelfth anathema. When we ask whether the Word of God suffered in
+the flesh, the map cites that one passage twice. Do we need both
+clauses to make the case?
 
-The map lets us trace each argument back to its clause. By setting
-aside the first clause we can see how much depends on the inference
-from crucifixion. The cost of doing so comes into view when we look
-for a second witness to suffering in a letter by Gregory of Nazianzus.
+Tracing the branches back to Cyril’s words shows where we rely
+on the inference from crucifixion to suffering. We can then see
+what happens when we stop taking suffering as a premise,
+first in Cyril’s case and then in Gregory of Nazianzus’s Letter 101,
+where we must decide how much an adjective can establish.
 
-Both arguments lead to `suffered(word,human)`. Here `word` names the
-person, God’s Son, and `human` says in what respect he suffered.
+The map expresses our claim as `suffered(word,human)`. Here `word`
+names the person, God’s Son, and `human` says in what respect he
+suffered.
 A *signed* question asks about an affirmation or a denial (marked
 with `!`). For this question **Query** traces the affirmation and
 **Opposite** traces `!suffered(word,human)`, the denial that the Word
@@ -53,17 +54,12 @@ Space toggles a rule or source.
 
 ## Why does Cyril appear twice?
 
-In `cyril.html` the **Query** panel gives two grounds for saying
-that the Word suffered in the flesh. Either one suffices. The
-**Opposite** panel marks the denial **Missing**. Since only the
-affirmation follows, the map labels it **SUPPORTED** and the denial
-**OPPOSED**. Both labels describe the same evidence.
-
-Both grounds lead back to **Cyril12 · Twelve Anathemas, 12**.
-The [case reading](../../sources/04-ephesus/README.md#god-suffered)
-takes the content of the required confession as given. In both
-clauses the editor takes σαρκὶ (in the flesh) to refer to Christ’s
-humanity. Each clause thus supplies a premise, or *grant*.
+In `cyril.html` both grounds under **Query** lead to
+**Cyril12 · Twelve Anathemas, 12**. The
+[case notes on Cyril](../../sources/04-ephesus/README.md#god-suffered)
+take the content of the required confession as given. The editor
+reads σαρκὶ (in the flesh) as a reference to Christ’s humanity
+in both clauses. Each thus supplies a premise, or *grant*.
 
 Under **Ground 1 of 2**, the **Direct grant** ends in the very
 formula we asked about, `suffered(word,human)`. We can underline
@@ -72,6 +68,10 @@ formula we asked about, `suffered(word,human)`. We can underline
 Here it needs just one, `crucified(word,human)`. The direct grant
 under that premise takes us to ἐσταυρωμένον, the word for crucifixion.
 The inference from this verb to suffering is ours.
+
+Either ground suffices for the affirmation. The **Opposite** panel
+marks the denial **Missing**. Since only the affirmation follows,
+the map labels it **SUPPORTED** and the denial **OPPOSED**.
 
 With `cyril.html` freshly opened, use this sequence and leave `cross` open.
 
@@ -120,9 +120,8 @@ fragment under these rules. Adding `--local 'suffered(word,human)'`
 to the second command restores SUPPORTED on the reader’s authority
 alone, even at `--limit 1` where the branch is hidden.
 
-Cyril’s second clause gives us a reason to infer the event even
-when we set aside his first. Can we do the same with Gregory of
-Nazianzus’s Letter 101? The
+How much does Gregory of Nazianzus’s Letter 101 establish without
+a direct grant of suffering? The
 [catalog’s contrast of flesh and divinity](../../sources/catalog.json#L176-L189)
 describes Christ as *capable* of suffering in the flesh. The
 [registered reading](../../sources/12-gregory/case.json) takes the
@@ -208,7 +207,7 @@ Does it rule out Mother of God? To look for a denial, open a fresh
 Tab Tab Tab Tab Tab Enter Shift+Tab Shift+Tab Shift+Tab Enter
 ```
 
-The first five Tabs visit Query, Opposite, `title`, `birth` and the Nestorius
+The first five Tabs visit Query, Opposite, `title`, `birth`, and the Nestorius
 grant. Enter expands the grant. Three presses of Shift+Tab return to the
 Opposite link. Enter jumps to the panel and outlines it in blue.
 
@@ -227,16 +226,19 @@ human birth from Mary. To infer it by `birth` we would need evidence
 both that Mary bore the child in the flesh and that the child was the
 Word. The selected reply supplies neither premise.
 
-In **passion.html** the [mapping](../../sources/04-ephesus/case.json)
-gives `passion` both premises from `431`. “Cyril II, union and birth”
-supplies identity and “Cyril II, suffering” the child’s human suffering.
-[Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm),
-Twelve Anathemas, 12, grants suffering directly. Under `cross`,
-either Cyril12 or [Leo28](https://www.newadvent.org/fathers/3604028.htm),
+In **passion.html** the rule `passion` needs that same identification
+to attribute the child’s suffering to the Word. Both premises come
+from the [mapping of Cyril’s second letter](../../sources/04-ephesus/case.json)
+(`431`). “Cyril II, union and birth” identifies the child with the
+Word, and “Cyril II, suffering” supplies the child’s human suffering.
+
+Under `cross` the two sources are alternatives.
+Either [Cyril12](https://www.papalencyclicals.net/councils/ecum03.htm),
+Twelve Anathemas, 12, or [Leo28](https://www.newadvent.org/fathers/3604028.htm),
 Letter 28 to Flavian, V, opening paragraph, supplies
-`crucified(word,human)`. That choice explains why three final steps
-give four complete paths to the affirmation in this SUPPORTED map.
-The [provenance guide](../provenance/README.md) compares the proofs.
+`crucified(word,human)`. Cyril12 also grants suffering directly.
+The choice of witness explains why three final steps
+give [four complete proofs](../provenance/README.md) in this SUPPORTED map.
 
 Was there ever a time when the Son did not exist? In **conflict.html**
 the query takes the negative side. The [Nicene mapping](../../sources/01-nicaea/case.json)
@@ -266,7 +268,7 @@ The [catalog](../../sources/catalog.json) entry
 “And again the Son of God is said to have been crucified and buried.”
 Does “is said” commit Leo to the attribution? The
 [editorial reading](../../sources/04-ephesus/README.md#god-suffered)
-takes it to do so, identifies the Son with the Word and uses Leo’s
+takes it to do so, identifies the Son with the Word, and uses Leo’s
 following contrast with divinity to locate the crucifixion in his
 humanity. Only crucifixion is granted, leaving `cross` to infer
 suffering. Reading “is said” as mere report would leave Leo alone
@@ -319,8 +321,8 @@ the command line (`CLI`) with an ordinary file for `--output`.
 The CLI validates inputs before writing and needs write access to
 the output directory. It writes the complete UTF-8 page to a temporary
 file there and closes it before replacing the destination. If validation,
-writing, closing or replacement fails, the CLI reports the error on
-stderr, exits with status 2 and removes failed temporary output.
+writing, closing, or replacement fails, the CLI reports the error on
+stderr, exits with status 2, and removes failed temporary output.
 A saved map stays intact and a new destination stays absent.
 
 The CLI follows directory links even before `..`. A symbolic link at
@@ -329,7 +331,7 @@ The map inherits the temporary file’s permissions. This safeguard
 covers ordinary file errors. Recovery after power loss or forced
 termination cannot be guaranteed.
 
-Pass an explicit typed formula, ordered document keys and optionally one
+Pass an explicit typed formula, ordered document keys, and optionally one
 hypothetical origin string per canonical signed local grant, as in
 `Session.context`. The CLI also accepts `seven` or `none` and repeatable
 `--local`. Repeated keys count once. Documents are pooled before inference.
@@ -349,13 +351,13 @@ withdrawals together across the pool before imposing the display limit.
 Only rules still available to the reader can appear as blocked.
 
 The default limit is 64 nodes **per sign**, adjustable from 1 to 256.
-Count each occurrence of a claim, document grant, local grant or rule,
+Count each occurrence of a claim, document grant, local grant, or rule,
 including blocked rules. Attached catalog text costs no additional nodes.
 Expansion is depth first, with documents in selection order, then the local
-grant, enabled rules and finally blocked rules in declaration order. Premises
+grant, enabled rules, and finally blocked rules in declaration order. Premises
 follow rule order. Each panel reports TRUNCATED only when something was
 omitted, possibly inside a rule. The bound applies to displayed occurrences,
-leaving the full provenance graph, catalog validation and verdict unchanged.
+leaving the full provenance graph, catalog validation, and verdict unchanged.
 Alternatives share a claim without multiplying out proof combinations.
 Regenerate after changing inputs.
 
