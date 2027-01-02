@@ -12,7 +12,7 @@ divine. She needs just what he was about to leave out. Once she
 knows that Mary bore the child, she can put the name *Word* where
 he said *child*. The mother is still Mary and the birth is still
 human. On the reading of Cyril’s Second letter to Nestorius
-explored in [case 10](../studies/10-premises.md),
+explored in [case 10’s account of the joint proof](../studies/10-premises.md),
 the title identifies whom Mary bore. Together the readers can justify it.
 
 Call the first reader A and his colleague B. If B could ask A,
@@ -24,14 +24,12 @@ from the two accounts together. How much must A report
 when he has no idea which part of the argument B can supply?
 
 Any one of the three premises might be the only one B lacks.
-To get the verdict right every time, the listener must therefore
-be able to tell exactly which of the three A accepts. That takes
-eight possible messages per speaker. Allowing a fourth premise,
-that Mary bore the Word in his humanity, doubles the number of
-possible positions. Eight messages still suffice if the listener
-needs to know only whether the title follows. Once the Word’s human
-birth is established, all that matters for that verdict is whether
-either reader affirms his divinity.
+To get the verdict right every time, the listener must be able
+to tell exactly which of the three A accepts. That takes eight
+possible messages per speaker. If the readers can also affirm the
+Word’s human birth directly, eight still suffice for the verdict.
+Can the listener also tell whether the argument would survive
+an objection to the inference from the child’s identity?
 
 ## Whom did Mary bear?
 
@@ -47,28 +45,24 @@ unanswered. The only premise the editor takes from this excerpt is
 and [collection](https://www.papalencyclicals.net/councils/ecum03.htm)
 were not consulted externally.
 
-To reconstruct the affirmative argument, the editor draws on the
-wider account of the letter in [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
-The editor attributes all three premises to Cyril’s letter. We
-divide them between two invented readers. A premise accepted
-directly is a **grant**.
+The editor attributes all three affirmative premises to Cyril’s
+letter in the wider mapping [Cyril II, union and birth](../../sources/04-ephesus/case.json#L8-L15).
+We divide them between two invented readers. Each premise
+a reader accepts directly is a **grant**. A grants the child’s human
+birth (C), `born(child,mary,human)`. B identifies the child with the
+Word (I), `sameperson(child,word)`, and affirms the Word’s divinity
+(D), `god(word)`.
 
-A’s grant C says that Mary bore the child in his humanity,
-`born(child,mary,human)`.
-B’s grants I and D identify the child with the Word,
-`sameperson(child,word)`, and affirm the Word’s divinity, `god(word)`.
-
-Under the editor’s [rules](../../casaubon/corpus.py#L68-L77), I
-allows us to change the name of the person in C while keeping the
-birth human. The resulting claim W, `born(word,mary,human)`, combines
-with D to yield `theotokos(mary)` without making Mary the source of
-the Word’s divinity. Granting the title outright would bypass the
-very steps that show where the speakers need each other.
+Under the editor’s [rules for birth and the title](../../casaubon/corpus.py#L68-L77),
+C and I together establish the Word’s human birth (W),
+`born(word,mary,human)`. W and D then yield `theotokos(mary)`.
+Granting the title outright would bypass the very steps that show
+where the speakers need each other.
 
 ## What could a shorter report hide?
 
 The speakers in the [original dialogue](../../sources/10-premises/dialogue.txt)
-start without documents, grants or readings. When A grants C and B
+start without documents, grants, or readings. When A grants C and B
 grants D, the title remains OPEN for B and for the two together.
 Within these rules the available premises establish neither the
 title nor its denial. No one has yet identified the child with the Word.
@@ -87,40 +81,37 @@ A ? theotokos(mary)
 A&B ? theotokos(mary)
 ```
 
-B and A each answer OPEN, yet the pool answers SUPPORTED because
-B’s identification lets the listener apply the name *Word* to the
-child in A’s account of the birth. Suppose A’s one grant had been I
-instead. B would gain a second witness to the child’s identity and
-lose the only witness to his birth. The pool would answer OPEN.
-Even a report giving both private verdicts and the number of grants
-at each voice would sound exactly the same in the two exchanges.
-
-Before A objects, [Conversation.neither](../../agda/Conversation.agda)
+B and A each answer OPEN, yet the pool answers SUPPORTED.
+For this stage of the original dialogue, before A objects,
+[Conversation.neither](../../agda/Conversation.agda)
 shows that any proposed proof of the title from either speaker’s
 premises alone would lead to a contradiction. This **constructive
 negation** concerns the possibility of a proof. A denial of the
 title requires a further commitment.
 
-In the original dialogue A makes that commitment after the joint
-proof succeeds. Adding N, `!theotokos(mary)`, leaves the proof
-intact, so the pool answers BOTH. The origin of divinity remains
-OPEN because neither speaker has imported Cyril’s denial. Ending
-the supposition with `pop` removes I and N together, leaving the
-pooled title OPEN again.
+In the original dialogue A then adds N, `!theotokos(mary)`.
+The proof remains intact, so the pool answers BOTH. The origin of
+divinity remains OPEN because neither speaker has imported Cyril’s
+denial. Ending the supposition with `pop` removes I and N together,
+leaving the pooled title OPEN again.
 
 ## Which private states can share a message?
 
-Return to the two exchanges in which A grants either C or I.
-B has exactly the same evidence in both, so her code gives her
-the same message to send in either case.
-If A could use one message for C and I, the listener would receive
-identical messages in the two exchanges and would have to give the
-wrong verdict in one of them.
+Suppose A’s one grant in the shortened exchange had been I
+instead of C. He would merely repeat B’s identification, leaving
+the pool without evidence of a birth. The title would stay OPEN.
+A listener who heard only the private verdicts and the number of
+grants each speaker made could never tell the two exchanges apart.
+
+B grants I and D in both, so her message stays the same. To give
+the right verdict in each exchange, the listener must receive
+different messages from A for C and I. How many other distinctions
+must A preserve?
 
 Each speaker chooses a **private state**, the set of premises they
 grant, independently of the other. Either can grant nothing or
 repeat any of the other’s grants. A’s eight choices are ∅, C, I, D,
-CI, CD, ID and CID, where ID means I and D together.
+CI, CD, ID, and CID, where ID means I and D together.
 
 The freedom to repeat a grant lets B make **any one** of the three
 premises decisive. Take any two sets that differ over C and give
@@ -179,7 +170,7 @@ grants it. Conversely, even when A denies the title, the earlier
 partners can still tell whether the proof succeeds. They now get
 BOTH where they got SUPPORTED and OPPOSED where they got OPEN.
 Denial therefore doubles the minimum. Each speaker needs four
-fixed yes-or-no answers, or bits, one for N and three for C, I and D
+fixed yes-or-no answers, or bits, one for N and three for C, I, and D
 after replacing W with CI.
 
 ## What if neither speaker can prove the title?
@@ -187,39 +178,37 @@ after replacing W with CI.
 Suppose the listener knows in advance that both speakers answer
 OPEN alone. With only the positive grants CID or CIDW available,
 this rules out just the report CID. Anyone who could send it already
-proves the title, counting W as CI. The other seven reports still
-suffice, and crucially the three partners ID, CD and CI all remain
-eligible. Each falls one premise short of a proof and can make that
-premise decisive for the pool. So the minimum falls only to seven.
+proves the title, counting W as CI. The other seven reports remain
+necessary because the partners ID, CD, and CI all qualify. Each
+falls one premise short of a proof and can make that premise
+decisive for the pool.
+
+What if everyone also knows both grant counts before the messages
+go out? We count distinct direct grants at each voice. W counts
+once, CI twice, and a premise both speakers grant counts at each.
+The listener can now interpret the same message differently at
+different counts. The last column gives the minimum with this
+additional information.
 
 | Inputs | Promised pairs | Pooled OPEN | Pooled SUPPORTED | Messages each | With public counts |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | CID | 49 | 37 | 12 | 7 | 3 |
 | CIDW | 121 | 85 | 36 | 7 | 4 |
 
-Knowing the counts saves messages in both rows. Why does it save
-one fewer in the second? Of the eleven private sets that leave the
-title open there, W, CW, IW and CIW can all share a report with CI.
-What sets W apart is that it does the work of CI **as a single grant**.
-Against D, W proves the title where C fails, even though both
-speakers in each exchange grant one premise and answer OPEN alone.
+With CID a speaker needs at most three messages at any given
+count. There are three possible single grants, three pairs, and
+just one empty set. With CIDW there are eleven private sets that
+leave the title OPEN. At one grant the reader now has to reckon
+with W alongside C, I, and D. W does the work of CI **as a single grant**.
+Against D alone, W proves the title where C fails, though each
+reader grants one premise and answers OPEN alone.
 
-In the last column everyone knows both grant counts before the
-messages go out. We count distinct direct grants at each voice
-before drawing inferences. W counts once, CI twice, and a premise
-both speakers grant counts at each. A speaker can now reuse the
-same message for a different purpose at each count. The listener
-knows which list of possibilities to consult and checks the two
-reports together for CID as before.
-
-With CID there are three possible reports apiece for one and two
-grants, and just one for none. With CIDW a single grant can mean
-C, I, D or a completed birth (W). Two grants still give only CI,
-CD and ID because CW and IW count as completed births and DW
+At two grants the listener still needs to distinguish only CI,
+CD, and ID. CW and IW count as completed births like CI, and DW
 already proves the title. The only legal triple, CIW, also reports
 a completed birth.
 
-Knowing the partner’s count might shorten a list still further.
+Could knowing the partner’s count let a speaker use fewer messages?
 Fixing both counts leaves a rectangle of the original table. Within
 it each speaker need distinguish only the rows or columns that
 still differ. Since everyone knows which rectangle applies, the
@@ -228,8 +217,8 @@ the common minimum. The argument needs only independent choices
 within each rectangle. Pooling two eligible sets, such as C and ID,
 can take us outside the promise.
 
-One grant against two forces the full list. Among CI, CD and ID,
-only ID completes C, only CD completes I and only CI completes D.
+One grant against two forces the full list. Among CI, CD, and ID,
+only ID completes C, only CD completes I, and only CI completes D.
 W succeeds with **both** CD and ID because each supplies D. No
 other single grant succeeds with both. So even when A knows that B
 has exactly two grants, A still needs a fourth message for CIDW
@@ -294,11 +283,11 @@ the speaker grants D privately.
 | IW | W | W | W+CI |
 | CIW | W+CI | W+CI | W+CI |
 
-D alone distinguishes W, CI and CIW, since only CIW gives both
+D alone distinguishes W, CI, and CIW, since only CIW gives both
 proofs. But CW and IW still look just like W. A partner who adds I
 to D completes a second route for CW alone among those three.
 Adding C instead does the same for IW. Thus every row differs.
-Together with ∅, C and I that makes eight birth reports, each
+Together with ∅, C, and I that makes eight birth reports, each
 with or without D, exhausting all sixteen private sets.
 
 There is a general reason why the last count recovers every grant.
@@ -320,18 +309,15 @@ yes-or-no questions will distinguish the different closures?
 
 ## How many signs distinguish a system of reports?
 
-With just C, I and D, one question distinguishes eight reports
-when we vary the partner. Does the title follow from the pool?
-A partner supplying identity and divinity (ID) makes
-the answer turn on the child’s birth (C). With CD we learn whether
-the speaker has I, and with CI whether the speaker has D.
+With just C, I, and D, we could distinguish all eight reports by
+asking one question of the pool, varying the partner each time.
+Does the title follow? Suppose instead that we ask each speaker
+separately and combine the answers by **OR**. The pool must answer
+yes exactly when at least one speaker answers yes. The title
+question fails at once. C and ID together prove the title although
+neither does alone. Asking separately about C, I, and D works.
 
-Suppose the listener must combine private answers by **OR**. The
-pool answers yes exactly when at least one speaker answers yes.
-Asking separately about C, I and D works. Asking about the title
-fails because C and ID together prove it although neither does alone.
-
-Why are three questions necessary? Each of ID, CD and CI falls
+Why are three questions necessary? Each of ID, CD, and CI falls
 one premise short of CID. To distinguish each from CID we need a
 no for the incomplete report and a yes for CID. But any two of the
 incomplete reports pool to give CID. If both answered no to the
@@ -360,7 +346,7 @@ OR. Such a sign is called a join homomorphism.
 ID has just one immediate step up, to CID. An **upper cover** of
 $m$ lies strictly above it with nothing in between. Let $M$ collect
 the reports $m$ with exactly one upper cover $m^+$. For CID these
-are CI, CD and ID. None contains another. In a chain every two
+are CI, CD, and ID. None contains another. In a chain every two
 reports are comparable. Let $h$ be the largest number of members
 of $M$ in a chain, zero if $M$ is empty.
 
@@ -435,7 +421,7 @@ needs no questions. The cut embedding itself never requires a bottom.
 On a four-element chain the three elements below the top form a
 chain in $M$. Despite its four possible answers, one verdict fails
 even in context because each of its two signs can change only once.
-For the eight CID reports ordered by inclusion, CI, CD and ID are
+For the eight CID reports ordered by inclusion, CI, CD, and ID are
 all maximal zeros of the same sign, support for the title. Here
 $h=1$ even though OR takes three signs.
 
@@ -498,7 +484,7 @@ use I. In the third pair, the empty state and N, the only difference
 is N itself, which no rule consumes. In each case the original
 difference is the most any partner can expose.
 
-The reader must therefore ask about C, I and the title, up to sign.
+The reader must therefore ask about C, I, and the title, up to sign.
 Those questions also suffice. C and I are visible immediately, and
 the title records N. To recover the remaining two letters the reader
 can vary the partner. A partner supplying D alone tests for W through
@@ -507,7 +493,7 @@ tests still work when the verdict becomes BOTH.
 
 The progression from [16 to 20 to 28 reports](theory.md#constructing-the-classes-without-a-table-of-partners)
 measures what the reader asks of the same evidence. For each choice
-of D and N the title treats W, CW, IW and CIW alike. Asking about C
+of D and N the title treats W, CW, IW, and CIW alike. Asking about C
 separates the two states that include the child’s birth from the two
 that lack it. Asking about I as well distinguishes all four.
 
@@ -642,7 +628,7 @@ the class of records that agree throughout.
 
 The [finite check](../../tests/test_warrant_contexts.py) finds a minimum
 of **12 messages** for the 16 records. Grouping records by their title
-answers after at most zero, one, two and three moves gives respectively
+answers after at most zero, one, two, and three moves gives respectively
 **2, 6, 10 and 12 classes**. Each round separates two records if some
 permitted first move takes them to different classes of the preceding
 round. A fourth round leaves every class intact, so no continuation
@@ -670,7 +656,7 @@ who grants the child’s birth but says nothing about his identity.
 
 Compare an empty record with C alone. To make the title turn on C,
 we must supply I without also supplying C. Of the five passage
-projections (the empty set, D, DW, CID and IW), only IW will do.
+projections (the empty set, D, DW, CID, and IW), only IW will do.
 But IW gives both records an independent route to the title as soon
 as D is available. To make C decisive we must subsequently remove W
 by intersection, and neither that intersection nor the supply of IW
@@ -790,10 +776,10 @@ Availability detects I, the very grant missed by the **12 classes**
 of ordinary verdicts in the four pairs lacking C. Together the tests
 therefore distinguish all **16 records**. A direct comparison of
 every pair under the guarded moves gives the same partition, with
-**2, 11 and 16 classes** at depths zero, one and two.
+**2, 11 and 16 classes** at depths zero, one, and two.
 
 Why do two moves now suffice when C against silence took three?
-The reader can already locate I, W and D by the comparisons above.
+The reader can already locate I, W, and D by the comparisons above.
 Where I is present, retaining CID and supplying D removes W and
 makes C decisive. Where I is absent but D present, supplying IW
 and retaining CID does the same. Where both are absent, the very
@@ -953,7 +939,7 @@ fuller records disclose.
 
 In the [comparison with the declaration of 1994](theory.md#can-we-still-tell-whether-the-witnesses-share-a-proof-of-the-title),
 the editor of `431` leaves W to inference. The [declaration’s mapping](../../sources/04-ephesus/case.json#L37-L48)
-grants W, D and the title itself. Of those three, only D is a direct
+grants W, D, and the title itself. Of those three, only D is a direct
 grant in the registered letter. If we also enter W directly in the
 letter, the common premises establish the title where they previously
 left it OPEN. Both readings preserve Cyril’s denial about the origin
@@ -1101,6 +1087,11 @@ on C yet separate when a partner supplies D and withholds `birth`.
 
 ## Exhaustive check
 
+How often can the speakers prove the title together under the
+original rules?
+The table counts ordered pairs of private sets with no promise
+about either speaker’s verdict or grant count.
+
 | Inputs | States each | Pairs | Messages each | OPEN | SUPPORTED | OPPOSED | BOTH |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | CID | 8 | 64 | 8 | 37 | 27 | 0 | 0 |
@@ -1108,18 +1099,13 @@ on C yet separate when a partner supplies D and withholds `birth`.
 | CIDW | 16 | 256 | 8 | 85 | 171 | 0 | 0 |
 | CIDWN | 32 | 1024 | 16 | 85 | 171 | 255 | 513 |
 
-Allowing W raises the number of SUPPORTED pairs from 27 to 171,
-yet CID and CIDW both require eight messages per speaker. Many more
-pairs can complete the proof because a speaker can now contribute W
-directly. Every such contribution fits an existing report.
+Allowing W raises the number of SUPPORTED pairs from 27 to 171
+without adding a message because W fits the existing report CI.
+Allowing N leaves the OPEN and SUPPORTED counts intact. Those columns count precisely
+the pairs in which both speakers withhold N. For the remaining
+pairs, support distinguishes BOTH from OPPOSED.
 
-Adding N to either inventory leaves the OPEN and SUPPORTED counts
-intact because those two columns count precisely the pairs in which
-both speakers withhold N. For the remaining pairs the reader still
-needs to know whether the title has support. That is what separates
-OPPOSED from BOTH.
-
-The [test](../../tests/test_inquiry_minimal_pool.py) starts a fresh
+The [dialogue replay](../../tests/test_inquiry_minimal_pool.py) starts a fresh
 dialogue for each ordered pair, declaring both speakers even for
 empty sets. It checks the messages against every verdict and the
 distinguishing partners against every pair of states at each voice,
@@ -1131,7 +1117,7 @@ counts.
 For CIDW the dialogue displays W in 144 of the 256 exchanges.
 How often does that display hide an argument from identity?
 Comparing the display with provenance on the same pooled inputs
-gives 63 proofs by W alone, 27 by CI alone and **81 exchanges
+gives 63 proofs by W alone, 27 by CI alone, and **81 exchanges
 with both routes**. These account for all 171 supported pairs.
 The other 85 are OPEN. At a limit of two proofs per sign, neither
 sign was truncated.
@@ -1158,7 +1144,7 @@ together with the personal title verdicts can miss the difference
 between W and silence, as `WordBirthObservations.noOriginalPredictor`
 shows. `PooledTitle.affirmation` characterizes pooled derivability,
 and `Contextual.Pool.lower` gives the general constraint on encoders.
-The numerical minima, the trials with N and Python’s choice among
+The numerical minima, the trials with N, and Python’s choice among
 birth proofs lie outside those Agda results. Forward closure and
 backward certificates share inputs. Agda checks the emitted contexts.
 [Agreement](../../agda/Agreement.agda)
@@ -1176,26 +1162,26 @@ that dropping even one maximal zero loses distinctions. Removing
 any individual OR cut merges its index with its cover. The general
 bounds are paper proofs.
 
-What should A tell his colleague? If she already has identity and
-divinity, it matters whether he can attest the child’s birth or
-merely repeat her identification. If she has only divinity, it
-matters whether he can affirm the Word’s human birth or must remain
-silent. Eight messages cover every such possibility for CID and
-still suffice with W, provided both speakers accept the inference
-from CI and neither can supply N.
+What should A tell his colleague if she doubts the inference
+from identity? Suppose she supplies D alone. If A sends the report
+CI, she knows that together they can prove the title under the
+original rules. To tell whether the proof survives her objection,
+she needs to know whether A granted W directly.
 
-If she wants only the verdict after withdrawing that inference,
-four messages suffice. She needs to know whether the speakers
-granted W and D between them. To recover **both the original and
-the later verdict**, she must also recognize a proof that depended
-on CI. That takes ten messages, as does identifying which birth
-route the dialogue displays. A direct grant can still hide an
-argument from identity. Recovering every route takes sixteen messages,
-as does answering even the title question if the reader may freely
-restrict the evidence before pooling it.
+With every subset of CIDW available to either reader, eight
+messages per speaker suffice for the original verdict and four
+for the later verdict alone. To recover **both the original and
+the later verdict**, the listener must distinguish CI from CIW.
+That takes ten messages.
+
+Those ten messages also identify the birth proof the dialogue
+displays. They still let A report W and CIW alike, concealing
+whether he can also argue from identity. Recovering every route takes
+sixteen messages, as does answering even the title question if
+the reader may freely restrict the evidence before pooling it.
 
 These minima apply to the hypothetical divisions of premises here.
-They leave interactive questioning, other grants and fully attributed
+They leave interactive questioning, other grants, and fully attributed
 proofs aside. In Cyril’s letter the denial that divinity began with
 Mary would count against a title about the origin of divinity.
 Whether *Theotokos* identifies whom Mary bore, and whether Cyril
