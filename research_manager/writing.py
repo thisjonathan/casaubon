@@ -1,6 +1,10 @@
 """Print a reviewable batch of dependent article revisions without touching campaign state."""
 
+import argparse
 import json
+from pathlib import Path
+
+from . import prose, reading
 
 
 # Each brief names the difficulty a reader should be able to resolve after the edit.
@@ -65,5 +69,49 @@ def batch():
     return dict(name="scholarly-revision-v1", criteria=CRITERIA, seeds=seeds)
 
 
+def context_batch(pages):
+    """Schedule a single contextual reading per eligible file, busiest routes first."""
+    routes = reading.incoming(pages)
+    criteria = [
+        "Check the title and opening and every linked section as independent entries. "
+        "Orient a newcomer before a person, quotation, technical term, or symbol does work. "
+        "State the question an example helps answer. Make the supplied evidence and the "
+        "editor’s inferences distinguishable, especially at a change of speaker.",
+        "Read the whole page in order, including the middle and the return from examples. "
+        "Where a sentence needs information from later on, introduce the missing fact or "
+        "change the order. Check each repair against its neighbours. Preserve sound prose "
+        "and earlier reorganization. No generic preambles, duplicated summaries, or new research.",
+        CRITERIA[1],
+        "Check local sources and relevant offline examples independently. Editor and critic "
+        "each identify one entry and a different transition by their wording and explain "
+        "what a newcomer could know at each. Account for the linked sections inspected. "
+        "Use human_judgment for literary choices. No software changes or follow-ups.",
+    ]
+    seeds = []
+    for path in sorted(pages):
+        if not prose.context_page(path):
+            continue
+        prose.inventory(pages[path])
+        visitors = set().union(*routes[path].values())
+        priority = 100 if "README.md" in visitors else min(95, 20 + len(visitors))
+        seeds.append(dict(
+            key=f"edit_context_{len(seeds) + 1:03d}", role="implement",
+            inputs=[path], paths=[path], priority=priority,
+            question=(
+                f"Where does {path} ask readers to use information they have yet to receive? "
+                "Edit those passages locally. Respect the page’s own audience and subject. "
+                "A guide should explain what a reader can learn or do. A study should let "
+                "a reader follow the argument and judge its limits."
+            ),
+            accept=["Read the revised page from each point of entry before comparing drafts."],
+        ))
+    return dict(name="contextual-precedence", criteria=criteria, seeds=seeds)
+
+
 if __name__ == "__main__":
-    print(json.dumps(batch(), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--context", action="store_true",
+                        help="Plan one pass per eligible page from the repository root")
+    args = parser.parse_args()
+    plan = context_batch(reading.pages(Path.cwd(), "HEAD")) if args.context else batch()
+    print(json.dumps(plan, ensure_ascii=False, indent=2))

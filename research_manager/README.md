@@ -326,29 +326,51 @@ Use `./rmgr monitor catalog-continuation --once` for progress and
 
 ### Dedicated writing passes
 
-The [writing programme](writing.py) assigns each study and research paper,
-the historical narrative, the Nicomedia study and the language guide to
-two successive editors. The first develops the argument through the evidence.
-Once that revision has been accepted, the second reads the whole piece for
-continuity, rhythm and precision. Each pass receives an independent critique.
-Different papers can proceed in parallel.
+A reader who follows a link to the middle of a study may know the history
+well and still have no idea which of two speakers a paragraph calls
+“the reader”. An editor who has read the entire study can easily miss
+that difficulty. The [worker guide](guidance.md) calls for two readings
+because a repair that helps someone arriving midway can sound repetitive
+to someone reading from the beginning.
 
-The [worker guide](guidance.md) asks editors to read each sentence on
-its own and then in context. The editor’s report identifies one passage
-where the reader needed a connection and explains how the revision
-supplies it.
+For each dedicated pass the manager [locates incoming links](reading.py)
+in the pinned Markdown files, including jumps within the same page. The
+editor and the independent critic each read the opening and the linked
+sections on their own. They then read the page in order, checking what
+the reader knows before each example, change of speaker, or inference.
+Both reports identify one entry and a separate transition in the body.
 
-A critic who has already seen that explanation may overlook a gap in
-the prose. For a dedicated writing pass the critic therefore receives
-the page assignment first. The critic reads the page in order, identifies
-what the reader knows at a transition, and looks for the words that
-connect the next sentence to it. The critic then opens the full brief,
-checks the evidence, and includes that assessment in the review.
+The critic receives the page and its list of destinations first. The
+manager looks up the headings again in the candidate so the critic can
+find them even after paragraphs have moved. The critic then opens the full
+brief, compares drafts, and checks the local sources and relevant tests.
 
 This sequence relies on the critic following the instructions. The full
 brief is available from the start in the attempt’s private scratch
 directory. The manager retains a copy as `editorial-review.txt` alongside
 the initial prompt. Both readings take place within one critic call.
+
+The [writing programme](writing.py) offers two plans. Its original plan
+pairs an argument edit with a later prose pass on selected articles.
+For a collection that has already been reorganized, `--context` instead
+plans one local pass per eligible page, giving priority to pages linked
+from the root README. From the repository root, the following command
+prints that plan without starting a worker.
+
+```sh
+python3.12 -B -m research_manager.writing --context
+```
+
+The context plan covers articles and guides in `docs/`, the Python and
+Agda introductions, and the guides to sources, editions, and local texts.
+The front page, changelog, numbered case notes with line citations, and
+the manager’s own documents remain with the project editor. The plan
+recognizes the collection’s inline Markdown links, heading fragments,
+explicit anchors, and line references. It cannot anticipate every external
+link. A heading that receives no links still deserves a check in sequence.
+
+The original two-pass plan can be previewed and appended to an existing
+campaign whose permitted paths include the articles.
 
 ```sh
 python3.12 -B -m research_manager.writing > /tmp/casaubon-writing.json
@@ -357,15 +379,16 @@ python3.12 -B -m research_manager.writing > /tmp/casaubon-writing.json
 ```
 
 An editor can work on one article (`edit_argument_` or `edit_prose_`) or
-one reader’s guide (`edit_guide_`). A guide might condense a repeated
+one reader’s guide (`edit_guide_`). A contextual edit (`edit_context_`)
+also has a single file as its scope. A guide might condense a repeated
 explanation into a sentence that tells a newcomer why to follow an existing
 link. The linked paper remains responsible for the argument and its evidence.
 The guide prefix covers the indexes under `docs/`, the theology glossary,
-the atlas guide and the six proof essays. Each implementation seed must
-name exactly one [eligible file](prose.py) as its scope and change only
+the atlas guide and the six proof essays. Each editorial implementation seed
+must name exactly one [eligible file](prose.py) as its scope and change only
 that file to qualify for the editorial check. The check compares
-headings, tables, block quotations, fenced examples, display equations
-and link destinations with the original file. New and deleted files fail.
+headings, explicit anchors, tables, block quotations, fenced examples,
+display equations, and link destinations with the original file. New and deleted files fail.
 This comparison takes the place of a new failing software regression test.
 Replay, verdict comparisons, the full existing tests and combined checkout
 checks still apply. Critics assess the reasoning, accuracy of quotations
