@@ -2,47 +2,40 @@
 
 # How much evidence is there for an editorial mapping?
 
-If Christ’s human will follows the divine will, can the two ever be
-opposed? The [local account of the *Exposition of faith*](../../sources/07-wills/README.md#L5-L14)
-of Constantinople III says that the wills agree and remain distinct.
-A reader might accept that the wills agree and still doubt that
-agreement excludes opposition. How much of the argument about Christ’s
-wills depends on that last step? We can follow two answers back to
-the premises they use, then ask which of those premises we can check
-against a quotation. The same question arises when two councils agree
-on a count or two languages give us versions of a single clause.
+According to the [local summary of Constantinople III’s *Exposition of faith*](../../sources/07-wills/README.md#L5-L14),
+Christ’s human will follows his divine will. The two agree and remain
+distinct. A reader might accept that the wills agree and still doubt
+that agreement excludes opposition. What words of the council could
+we cite to settle the dispute?
 
-The catalog quotes none of the council’s words. Our starting point is
-the editor’s [mapping of natural volitions and action](../../sources/07-wills/case.json#L16-L21).
+The catalog gives us no quotation from the council. We do have the
+editor’s [mapping of natural volitions and action](../../sources/07-wills/case.json#L16-L21).
 Casaubon calls each claim the editor takes directly from a passage a
 *grant*. Here the editor records agreement (`concord`) and the denial
 of opposition (`!opposition`) as separate grants. A third grant counts
 exactly two natural wills.
 
-In the [dialogue](../../sources/07-wills/dialogue.txt#L2-L14), the reader
-A receives the verdict **OPPOSED** for both questions below. The proof
-of each answer, called a certificate, lets us distinguish the denial
-we might dispute from one we can derive by counting.
+In the [dialogue](../../sources/07-wills/dialogue.txt#L2-L14), the reader A
+receives the verdict **OPPOSED** for both questions below. By tracing
+each answer back to its premises in the proof, or *certificate*, we
+can see how much turns on the disputed denial.
 
 | A’s question about Constantinople III (`681`) | Direct grant | How the certificate answers |
 | --- | --- | --- |
 | Do the wills oppose each other? | `!opposition` | [Answer 64](../../agda/Sessions.agda#L848-L856) takes the denial directly from the document. |
 | Is there one natural will? | `count(naturalwills,two)` | [Answer 61](../../agda/Sessions.agda#L806-L821) derives the denial by excluding a rival exact count. |
 
-Only the first answer depends on the editor’s decision to exclude
-opposition. For the second, the [counting rule](../../casaubon/corpus.py#L94-L101)
-rules out rival exact counts of the same thing. Once we accept exactly
-two natural wills, we can exclude exactly one even if we suspend
-judgment about how the two wills act.
+Only the first answer needs a passage about how the wills act.
+For the second we need words warranting the count of two. Even if
+we suspend judgment about opposition, the [counting rule](../../casaubon/corpus.py#L94-L101)
+excludes exactly one natural will because rival exact counts of
+the same thing are incompatible.
 
-That difference tells us where to look for a quotation. The inventory
-lists the two grants in the middle column under the council’s document
-key, `681`. Both rows show **zero excerpt links**. To check the first
-denial against the council’s words we would need the passage about how
-the wills act. For the second we would look for the words that warrant
-the count of two. The denial `!count(naturalwills,one)` has no row of
-its own. The editor grants the count of two and leaves the denial
-to the counting rule.
+Under the council’s document key, `681`, the inventory gives each
+grant in the middle column a row with **zero excerpt links**.
+The denial `!count(naturalwills,one)` has no row of its own.
+The inventory lists the premises the editor grants directly and
+leaves out conclusions we reach only by inference.
 
 In both answers the exclamation mark records a signed denial. Proving
 the denial settles only part of what **OPPOSED** means. Conflicting
@@ -52,30 +45,26 @@ contradiction. This second step is constructive negation of derivability.
 
 ## What the blank leaves undecided
 
-Even if we accept the count of two natural wills, we still need to
-know what a reader means by “one will”.
-In [case 07](../studies/07-wills.md), the phrase belongs to the trial
-readers’ English vocabulary. The question begins **AMBIGUOUS** because
-the readers have yet to say what they are counting. A and B deliberately
-share `681` so that only the reading varies. A counts natural faculties,
-so the grant of two rules out one. B asks whether the one person who
-acts has one personal will.
+The absence of a quotation tells us little about what the readers
+can prove. In [case 07 on the two readings of “one will”](../studies/07-wills.md),
+the trial readers share `681` to keep the evidence fixed. Their English
+phrase is **AMBIGUOUS** until they say what they are counting. A counts
+natural faculties. B asks whether the person who acts has one personal will.
 
-Why doesn’t the [one subject](../../sources/07-wills/case.json#L8-L15)
-of the *Exposition* settle B’s question? To infer one personal will
-from one subject we would need a rule connecting the two counts.
-The registered rule compares numbers only within a single category.
-With the selected clauses and rules, [answer 66](../../agda/Sessions.agda#L868-L885)
-rules out derivations of both the affirmation and the denial of
-`count(personalwills,one)`. B’s question is **OPEN** in this fragment.
+The *Exposition* already gives B [one subject](../../sources/07-wills/case.json#L8-L15)
+on the editor’s reading. But the counting rule compares numbers within
+a single category, so it cannot take us from one subject to one personal
+will. B’s question is **OPEN** in this fragment. With the selected clauses
+and rules, [answer 66](../../agda/Sessions.agda#L868-L885) rules out derivations
+of both `count(personalwills,one)` and its denial.
 
 B keeps that reading and adds the Anglican–Oriental Orthodox agreement
 of Cairo (`2014`). The [mapping of §8, p. 5](../../sources/07-wills/case.json#L34-L39)
 grants one personal will directly, so [answer 67](../../agda/Sessions.agda#L887-L908)
-is **SUPPORTED**. Adding Cairo changes what B can prove while leaving
-the gaps in the catalog untouched. Neither document has a transcription
-or gloss there. The inventory shows how many of each document’s grants
-have an excerpt link, **0/10** for Constantinople III and **0/8** for Cairo.
+is **SUPPORTED**. B can now prove the claim even though the catalog
+has neither a transcription nor a gloss for either document. The share
+of grants with an excerpt link is **0/10** for Constantinople III and
+**0/8** for Cairo.
 
 Python works forward from the grants to find conclusions. The certificate
 search works backward from a question using the same premises and rules.
@@ -85,7 +74,8 @@ we need the wording of the particular document that supplied the grant.
 
 ## The same count in two documents
 
-Consider a count we can check against the Greek. In the
+Two councils agree on the number of Christ’s natures, but the catalog
+quotes only one of them. In the
 [Definition of Chalcedon](../../sources/05-chalcedon/case.json),
 “Final confession, four adverbs”, the catalog entry
 [chalcedon-natures](../../sources/catalog.json#L156-L174) transcribes
@@ -177,16 +167,13 @@ historical importance or verifies a translation.
 
 ## Reproduction and inventory reference
 
-The commands run offline from the repository root. Compare the
-`count(natures,two)` rows under `451` and `681` in the first report
-with the two `source` results. Both results give **SUPPORTED** and name
-different passages. Only the `451` row gives an excerpt ID. The catalog
-search for case 07 returns no excerpts.
-
-The `run 07` command follows the readers as they change the meaning of
-“one will” and then the evidence available to B. The
-[replay with additional trials](../studies/07-wills.md#reproduction)
-isolates what changes when B adds Cairo.
+Run these commands offline from the repository root. Use the two
+`source` results to identify the passages that support `count(natures,two)`,
+then look up that grant under `451` and `681` in the first report
+to see which row gives an excerpt ID.
+The catalog search for case 07 returns no excerpts. To trace the
+answers to the question about “one will”, follow `run 07` or the
+[additional trials that isolate Cairo’s contribution](../studies/07-wills.md#reproduction).
 
 ```sh
 python3.12 -B -m casaubon.coverage
@@ -346,11 +333,11 @@ and has an empty route list.
 
 At [case 07 line 8](../../sources/07-wills/dialogue.txt#L8), A asks whether
 the wills are opposed. The [mapping of the Exposition, natural volitions
-and action](../../sources/07-wills/case.json) records both `concord` and
-`!opposition` for `681`. The second grant answers A directly. With no
-documents or local commitments the same question is OPEN. Copying that
-answer into the council sample would give an editor a route to a denial
-while claiming that neither sign could be derived.
+and action](../../sources/07-wills/case.json) gives A a direct denial,
+`!opposition`, without any inference from `concord`. With no documents
+or local commitments the same question is OPEN. The worklist rejects
+that verdict if we copy it into the `681` sample, since OPEN would
+mean that neither sign follows.
 
 ```python
 from casaubon import catalog, coverage, dialogue
